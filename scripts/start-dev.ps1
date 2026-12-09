@@ -1,0 +1,68 @@
+<#
+.SYNOPSIS
+  Builds Complice, updates the local database when needed, starts the app and opens the default browser.
+
+.DESCRIPTION
+  One-click development run, no Visual Studio needed. Started by the desktop shortcut
+  "Complice - Build and run" (see scripts/install-desktop-shortcut.ps1).
+  This window shows the app's log, including sign-in codes. Close it (or press Ctrl+C) to stop the app.
+
+.EXAMPLE
+  ./scripts/start-dev.ps1               # normal run
+  ./scripts/start-dev.ps1 -PublishDb    # force a database publish
+#>
+param(
+    [switch]$PublishDb
+)
+
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$url = "https://localhost:7180"
+$Host.UI.RawUI.WindowTitle = "Complice (dev) - close this window to stop the app"
+Set-Location $root
+
+function Write-Step([string]$text) { Write-Host "`n== $text" -ForegroundColor Cyan }
+
+# 1. Stop a copy that is still running (it would lock the build output and the port).
+Get-Process Complice.Web -ErrorAction SilentlyContinue | Stop-Process -Force
+
+# 2. Build everything.
+Write-Step "Building the solution"
+dotnet build (Join-Path $root "Complice.slnx") --nologo -v quiet
+if ($LASTEXITCODE -ne 0) { throw "Build failed. See the errors above." }
+
+# 3. Publish the database only when its files changed since the last publish on this laptop (or when asked).
+$dbFolder = Join-Path $root "src/Complice.Database"
+$stateFile = Join-Path $env:LOCALAPPDATA "Complice\db-published.hash"
+$fileHashes = Get-ChildItem $dbFolder -Recurse -File -Include *.sql, *.sqlproj |
+    Where-Object FullName -notmatch '\\(bin|obj)\\' | Sort-Object FullName |
+    Get-FileHash -Algorithm SHA256 | ForEach-Object Hash
+$sha = [Security.Cryptography.SHA256]::Create()
+$hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($fileHashes -join ""))))
+$dbExists = (sqlcmd -S ".\SQLEXPRESS" -E -C -h -1 -W -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.databases WHERE name = 'Complice'" 2>$null |
+    Select-Object -First 1) -eq "1"
+
+if ($PublishDb -or -not $dbExists -or -not (Test-Path $stateFile) -or (Get-Content $stateFile -Raw).Trim() -ne $hash) {
+    Write-Step "Database changed: publishing to .\SQLEXPRESS"
+    & (Join-Path $PSScriptRoot "db-publish.ps1")
+    New-Item -ItemType Directory -Force (Split-Path $stateFile) | Out-Null
+    Set-Content -Path $stateFile -Value $hash -Encoding ascii
+} else {
+    Write-Step "Database is up to date"
+}
+
+# 4. Open the default browser as soon as the app answers.
+Start-Job -ArgumentList $url -ScriptBlock {
+    param($url)
+    for ($i = 0; $i -lt 120; $i++) {
+        try { if ((curl.exe -sk "$url/health") -eq "Healthy") { break } } catch { }
+        Start-Sleep -Milliseconds 500
+    }
+    Start-Process $url
+} | Out-Null
+
+# 5. Run the app in this window. Its log (including sign-in codes) appears below.
+Write-Step "Starting Complice on $url (your browser opens when it is ready)"
+Write-Host "Sign-in codes appear in this log and in $env:LOCALAPPDATA\Complice\mail" -ForegroundColor DarkGray
+Write-Host "Close this window or press Ctrl+C to stop the app.`n" -ForegroundColor DarkGray
+dotnet run --project (Join-Path $root "src/Complice.Web") --no-build --launch-profile https

@@ -51,7 +51,25 @@ BMAD (the AI method we use to analyse, plan and build) is already in the reposit
 
 **SQL Server:** install it with the instance name **`SQLEXPRESS`** (the default for Express). Then the committed connection string works with no change.
 
-## 5. Local development
+## 5. Desktop shortcut: build and run without Visual Studio
+
+Run this once on each computer, from `c:\git\Complice`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-desktop-shortcut.ps1
+```
+
+It creates a **Complice** folder on the desktop with a **Build and run** shortcut. It also trusts the local HTTPS certificate; Windows may ask you to confirm once.
+
+Double-click **Build and run** to:
+1. Stop the app if it is already running.
+2. Build the whole solution.
+3. Publish the database to `.\SQLEXPRESS`, only when its files changed since the last run on this computer (for example after a `git pull`).
+4. Start the app and open `https://localhost:7180` in your default browser.
+
+The window that opens shows the app's log, including sign-in codes. **Close the window to stop the app.** After changing code, close the window and double-click the shortcut again.
+
+## 6. Local development
 
 Each computer has its own SQL Server and its own files. Nothing runs on Azure until deployment. Git holds everything needed to rebuild the same state on any computer.
 
@@ -78,7 +96,7 @@ dotnet run --project src/Complice.Web        # start the app on https://localhos
 - **Province:** `https://localhost:7180/?jurisdiction=QC` shows the app as Québec would see it (development only).
 - **Seeing tenant rows in SSMS:** Row-Level Security hides them until you run `EXEC sp_set_session_context N'TenantId', 1;` in the same query window.
 
-## 6. Daily routine between the two computers
+## 7. Daily routine between the two computers
 
 - **Before starting:** `git pull`
 - **When stopping:** commit and push (or ask Claude: "commit and push")
@@ -97,4 +115,4 @@ Claude Code's conversation history and memory stay on each computer: they are no
 
 ---
 
-**Résumé en français :** installez Git, VS Code (avec Claude Code), uv, Node.js, le SDK .NET, SQL Server Developer, SSMS et SqlPackage ; clonez le dépôt dans `c:\git\Complice` ; définissez l'identité git du projet (étape 3) ; ouvrez le projet et tapez `bmad setup`. Ensuite : `git pull` avant de travailler, commit et push en fin de séance.
+**Résumé en français :** installez Git, VS Code (avec Claude Code), uv, Node.js, le SDK .NET, SQL Server Developer, SSMS et SqlPackage ; clonez le dépôt dans `c:\git\Complice` ; définissez l'identité git du projet (étape 3) ; ouvrez le projet et tapez `bmad setup` ; lancez une fois `scripts\install-desktop-shortcut.ps1` pour créer le dossier **Complice** sur le bureau, puis double-cliquez **Build and run** pour compiler, mettre à jour la base de données et ouvrir l'application dans votre navigateur. Ensuite : `git pull` avant de travailler, commit et push en fin de séance.

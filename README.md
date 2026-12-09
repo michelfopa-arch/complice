@@ -27,12 +27,13 @@ _bmad-output/            Planning documents: brief, architecture, content plan, 
 
 ## Getting started
 
-See [docs/SETUP.md](docs/SETUP.md). In short:
+See [docs/SETUP.md](docs/SETUP.md). In short, once per computer:
 
 ```powershell
-./scripts/db-publish.ps1
-dotnet run --project src/Complice.Web    # https://localhost:7180
+powershell -ExecutionPolicy Bypass -File scripts\install-desktop-shortcut.ps1
 ```
+
+Then double-click **Complice → Build and run** on the desktop: it builds, updates the local database when needed, starts the app and opens https://localhost:7180 in the default browser.
 
 ## Planning documents
 
