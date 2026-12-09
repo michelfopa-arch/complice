@@ -1,0 +1,19 @@
+-- A person who signs in (owner or accountant) with an email code (AD-11).
+-- Not under Row-Level Security: sign-in looks the user up by email before the tenant is known.
+-- Procedures in [auth] filter explicitly.
+CREATE TABLE [auth].[AppUser]
+(
+    [UserId]           INT              IDENTITY (1, 1) NOT NULL,
+    [PublicId]         UNIQUEIDENTIFIER NOT NULL CONSTRAINT [DF_AppUser_PublicId] DEFAULT (NEWID()),
+    [Email]            NVARCHAR(256)    NOT NULL,
+    [DisplayName]      NVARCHAR(200)    NULL,
+    [TenantId]         INT              NULL,
+    [PreferredCulture] CHAR(2)          NOT NULL CONSTRAINT [DF_AppUser_PreferredCulture] DEFAULT ('en'),
+    [CreatedUtc]       DATETIME2(0)     NOT NULL CONSTRAINT [DF_AppUser_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
+    [LastSignInUtc]    DATETIME2(0)     NULL,
+    CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
+    CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
+    CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),
+    CONSTRAINT [FK_AppUser_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
+    CONSTRAINT [CK_AppUser_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr'))
+);

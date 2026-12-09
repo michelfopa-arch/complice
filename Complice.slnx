@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Complice.Core/Complice.Core.csproj" />
+    <Project Path="src/Complice.Database/Complice.Database.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" />
+    <Project Path="src/Complice.Web/Complice.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Complice.Tests/Complice.Tests.csproj" />
+  </Folder>
+</Solution>

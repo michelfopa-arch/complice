@@ -14,7 +14,7 @@ This guide covers Windows. Each step lists the command to run in PowerShell.
 | .NET SDK (current LTS) | Builds and runs the web app | `winget install Microsoft.DotNet.SDK.10` |
 | SQL Server Developer edition | Local database (free for development) | Download from microsoft.com/sql-server, choose **Developer** |
 | SQL Server Management Studio | Browse the database, run scripts | `winget install Microsoft.SQLServerManagementStudio` |
-| SqlPackage | Publishes the SQL Database Project to the local server | `dotnet tool install -g microsoft.sqlpackage` |
+| SqlPackage | Publishes the SQL Database Project to the local server | `dotnet tool install -g microsoft.sqlpackage --version 170.4.83` (see note below) |
 | Visual Studio (Community or higher) | Optional: IDE for C# and SQL Database Projects | `winget install Microsoft.VisualStudio.Community` |
 
 After installing, close and reopen PowerShell so the new tools are on the `PATH`.
@@ -47,16 +47,26 @@ BMAD (the AI method we use to analyse, plan and build) is already in the reposit
 1. Open `c:\git\Complice` in VS Code.
 2. In Claude Code, type **`bmad setup`**. It recreates `_bmad/custom/config.user.toml` (personal settings) and checks that everything is current.
 
-## 5. Local development (once the code exists)
+**SqlPackage note:** each SqlPackage release needs a minimum .NET 10 patch. Version 170.4.83 runs on .NET 10.0.8. If the computer has a newer .NET 10 (check with `dotnet --list-runtimes`), the latest SqlPackage works too.
 
-Each computer has its own SQL Server and its own files. Nothing runs on Azure until deployment. Git holds everything needed to rebuild the same state on any computer:
+**SQL Server:** install it with the instance name **`SQLEXPRESS`** (the default for Express). Then the committed connection string works with no change.
 
-1. **Database:** publish the SQL Database Project to the local SQL Server. It creates the schema and stored procedures, then loads the reference data (obligations, templates, test businesses). Run it again after each `git pull` that changes the database.
-2. **Settings for this computer:** set the connection string and the local file folder in .NET user secrets. They are never committed.
-3. **Files:** the app writes to a local folder (outside the repository) while `Storage:Provider` is `Local`. On Azure the setting becomes `AzureBlob`.
-4. **Emails:** while `Email:Provider` is `File`, emails are written to a local folder instead of being sent.
+## 5. Local development
 
-The exact commands go here when the project is created.
+Each computer has its own SQL Server and its own files. Nothing runs on Azure until deployment. Git holds everything needed to rebuild the same state on any computer.
+
+```powershell
+cd c:\git\Complice
+./scripts/db-publish.ps1                     # create or upgrade the database, with test data
+dotnet test                                  # run the tests (some use the local database)
+dotnet run --project src/Complice.Web        # start the app on https://localhost:7180
+```
+
+- **Database:** `db-publish.ps1` builds `src/Complice.Database` and publishes it to `.\SQLEXPRESS`, database `Complice`. Run it again after each `git pull` that changes the database: it upgrades in place and keeps your local data. To start from zero, drop the `Complice` database and run it again.
+- **Settings:** `src/Complice.Web/appsettings.Development.json` is committed and works on every computer whose instance is `SQLEXPRESS`. A different computer overrides only what differs, once, with `dotnet user-secrets` in `src/Complice.Web`.
+- **Files and emails:** files go to `%LOCALAPPDATA%\Complice\files`, and emails are written as `.eml` files to `%LOCALAPPDATA%\Complice\mail` instead of being sent.
+- **Province:** `https://localhost:7180/?jurisdiction=QC` shows the app as Québec would see it (development only).
+- **Seeing tenant rows in SSMS:** Row-Level Security hides them until you run `EXEC sp_set_session_context N'TenantId', 1;` in the same query window.
 
 ## 6. Daily routine between the two computers
 

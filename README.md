@@ -1,29 +1,43 @@
 # Complice
 
-Le complice des entrepreneurs pour valider la conformité de leurs documents.
+Workplace compliance for small businesses: the obligations that apply, the templates to meet them, employee signatures, reminders and an inspection binder. Information and tools, not legal advice.
 
-## Vision
+*Le complice des entrepreneurs pour leurs obligations en milieu de travail. Ontario d'abord, Québec ensuite.*
 
-Aider les entrepreneurs à vérifier que leurs documents respectent la législation applicable, avec une approche simple, humaine et proche des gens.
+## Status
 
-## Applications prévues
-
-| Application | Législation | Statut |
+| Product | Jurisdiction | Status |
 |---|---|---|
-| Complice Québec | Lois et règlements du Québec | Collecte d'idées |
-| Complice Ontario | Lois et règlements de l'Ontario | Collecte d'idées |
+| Complice Ontario | Ontario employment and workplace-safety rules | In development |
+| Complice Québec | Québec | Later, same app and database |
 
-Chaque application web est spécifique à sa législation. Toutes partagent une même base de données SQL Server.
+One web app and one database serve every province: the request's domain picks the province, and the rules are data.
 
-## Structure (prévue)
+## Structure
 
 ```
-apps/quebec/     application web — législation du Québec
-apps/ontario/    application web — législation de l'Ontario
-database/        schéma SQL Server partagé
-docs/            analyses et documents de planification (BMAD)
+src/Complice.Web/        ASP.NET Core Razor Pages: public site, free tools, owner app
+src/Complice.Core/       Stored-procedure calls (Dapper), file and email providers
+src/Complice.Database/   SQL Database Project: tables, stored procedures, Row-Level Security, seed data
+tests/Complice.Tests/    xUnit tests
+scripts/db-publish.ps1   Builds and publishes the database to the local SQL Server
+docs/SETUP.md            Setting up a computer and running the app locally
+_bmad-output/            Planning documents: brief, architecture, content plan, brainstorm
 ```
 
-## Méthode
+## Getting started
 
-Le projet est mené avec la méthode [BMAD](https://docs.bmad-method.org) (analyse → planification → architecture → développement).
+See [docs/SETUP.md](docs/SETUP.md). In short:
+
+```powershell
+./scripts/db-publish.ps1
+dotnet run --project src/Complice.Web    # https://localhost:7180
+```
+
+## Planning documents
+
+- [Product brief](_bmad-output/brief-complice-ontario/brief-complice-ontario.md) and [screen mockups](_bmad-output/brief-complice-ontario/brief-complice-ontario-mockups.html)
+- [Architecture spine](_bmad-output/arch-spine-complice-ontario/arch-spine-complice-ontario.md)
+- [Content plan](_bmad-output/content-plan-complice-ontario.md)
+
+The project follows the [BMAD method](https://docs.bmad-method.org): analysis → planning → architecture → development.

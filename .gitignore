@@ -1,4 +1,4 @@
-# OS / éditeurs
+﻿# OS / éditeurs
 .DS_Store
 Thumbs.db
 .vs/
@@ -18,5 +18,4 @@ build/
 # Secrets et configuration locale
 .env
 .env.*
-appsettings.Development.json
 *.pfx

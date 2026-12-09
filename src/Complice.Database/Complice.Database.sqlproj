@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.4.0" />
+  <PropertyGroup>
+    <Name>Complice.Database</Name>
+    <!-- Target Azure SQL Database (AD-12): the build rejects features Azure SQL lacks,
+         even though development publishes to the local SQL Server. -->
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureV12DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <ProjectGuid>8F1C2B7E-4D7A-4E1B-9C3A-2E5D6F7A8B90</ProjectGuid>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Seed scripts are pulled in by the post-deployment script, not built as schema objects. -->
+    <Build Remove="Seed\**\*.sql" />
+    <None Include="Seed\**\*.sql" Exclude="Seed\Script.PostDeployment.sql" />
+    <PostDeploy Include="Seed\Script.PostDeployment.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 1 = load test businesses and users (laptops only). Production publishes with 0 (AD-14). -->
+    <SqlCmdVariable Include="SeedTestData">
+      <DefaultValue>0</DefaultValue>
+      <Value>$(SqlCmdVar__1)</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>

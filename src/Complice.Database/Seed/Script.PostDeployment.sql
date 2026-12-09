@@ -1,0 +1,12 @@
+/*
+Post-deployment script (AD-14). Runs after every publish; every statement is safe to run again.
+- Reference data: always.
+- Test data: only when the SQLCMD variable SeedTestData is 1 (laptops). Production uses 0.
+*/
+:r .\ReferenceData.sql
+
+IF '$(SeedTestData)' = '1'
+BEGIN
+    PRINT 'Loading test data (SeedTestData = 1).';
+    :r .\TestData.sql
+END;

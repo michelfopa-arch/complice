@@ -88,7 +88,7 @@ flowchart LR
 | `tenant` | Businesses, their profile answers, users, employees, adopted policies, acknowledgments, evidence, reminders, file records | Yes |
 | `billing` | Subscriptions, processed Stripe events | Yes (subscriptions) |
 | `ops` | Email outbox, job runs | Mixed |
-| `auth` | Login identities and tokens | Yes |
+| `auth` | Users' sign-in codes and employee signing tokens | Carries `TenantId`, but no Row-Level Security: sign-in finds the user before the tenant is known. Procedures filter explicitly |
 
 **Tenancy, audit and telemetry backbone:**
 - **Tenancy:** every row in `tenant`, `billing` and `auth` carries `TenantId`. See tenant isolation (AD-4).
@@ -111,8 +111,7 @@ flowchart LR
 ### AD-3 — The app reaches data only through stored procedures
 - **Binds:** all
 - **Prevents:** ad-hoc SQL in C#, and an app login that can read every table if the app is compromised.
-- **Rule:** C# calls procedures with Dapper (`CommandType.StoredProcedure`). No inline SQL in C#. The app's database login has `EXECUTE` on the schemas and no direct table permissions.
-- **Exception:** the login tables in `auth` (see AD-11).
+- **Rule:** C# calls procedures with Dapper (`CommandType.StoredProcedure`). No inline SQL in C#. The app's database login has `EXECUTE` on the schemas and no direct table permissions. There are no exceptions, including for login.
 
 ### AD-4 — Tenant isolation by `TenantId` plus Row-Level Security `[ADOPTED]`
 - **Binds:** all
@@ -151,13 +150,14 @@ flowchart LR
 - **Prevents:** card data on our servers; billing state that drifts from Stripe.
 - **Rule:** Sign-up for a paid plan goes through Stripe Checkout, and plan changes through the Stripe Customer Portal. A webhook endpoint verifies the Stripe signature, skips events already recorded in `billing.StripeEvent`, then calls a procedure that updates `billing.Subscription`. Features check the subscription status through a procedure, not through Stripe on each request.
 
-### AD-11 — Owner logins use ASP.NET Core Identity with Google sign-in; employees use one-time links
+### AD-11 — Owners sign in with an email code; employees use one-time links
 - **Binds:** all
-- **Prevents:** hand-written password storage; employee accounts nobody wants.
-- **Rule:** Owners and accountants sign in with ASP.NET Core Identity (password hashing, lockout, email confirmation, optional two-factor). Its tables live in the `auth` schema, defined in the SQL Database Project. Identity's Entity Framework Core store reads them, with no EF migrations. This is the single exception to AD-3, accepted by the owner.
-- **Rule:** Owners can also **sign in with Google** (Gmail accounts) through Identity's external login. The first Google sign-in creates the user from the verified Google email. A Google login whose email matches an existing account links to it only after the user signs in to that account once. Google sign-in appears only when its client ID and secret are configured; without them the app runs with email and password only.
+- **Prevents:** passwords to store, reset and protect; login configuration on each laptop; an exception to the procedures-only rule.
+- **Rule:** Owners and accountants sign in without a password. They enter their email (Gmail or any address). `auth.LoginCode_Create` stores a 6-digit code and a link token, both hashed, valid 10 minutes and single use. The email holds the code and a link to a "Confirm sign-in" page; the page needs a button press, so email scanners that open links cannot consume it. `auth.LoginCode_Verify` checks the code and returns the user. ASP.NET Core cookie authentication then signs the user in for 30 days.
+- **Rule:** `auth.LoginCode_Create` refuses more than 5 codes per email per hour. `auth.LoginCode_Verify` invalidates a code after 5 wrong attempts.
+- **Rule:** In Development, the email goes to the `File` provider and the code is also written to the console log.
 - **Rule:** Employees never get an account: they sign through a link holding a random token. The database stores only the token's hash, with an expiry date and single use.
-- **Why:** Identity is proven security code. Rewriting its stores for Dapper costs days and adds risk. Many small-business owners use Gmail, and "Sign in with Google" removes one more password.
+- **Why:** no password code to write or secure, no Google or Microsoft keys to manage, and every login step stays in stored procedures. "Sign in with Google" can be added later as an option.
 
 ### AD-12 — The database project targets Azure SQL Database `[ADOPTED]`
 - **Binds:** all
@@ -167,7 +167,7 @@ flowchart LR
 ### AD-13 — The same settings work on both laptops `[ADOPTED]`
 - **Binds:** all
 - **Prevents:** editing a setting after each laptop switch.
-- **Rule:** `appsettings.Development.json` is committed with the connection string `Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True`. The `.` means "this computer". Both of the owner's laptops use the instance name `SQLEXPRESS`, so the same string works on both with no override. A future machine with a different instance overrides it once with .NET user secrets. The development HTTPS port is fixed at `7180` in the committed `launchSettings.json`, so Google sign-in redirect URIs match on every laptop. The local file and email folders default to `%LOCALAPPDATA%\Complice\files` and `%LOCALAPPDATA%\Complice\mail`, which also work on both laptops.
+- **Rule:** `appsettings.Development.json` is committed with the connection string `Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True`. The `.` means "this computer". Both of the owner's laptops use the instance name `SQLEXPRESS`, so the same string works on both with no override. A future machine with a different instance overrides it once with .NET user secrets. The development HTTPS port is fixed at `7180` in the committed `launchSettings.json`. The local file and email folders default to `%LOCALAPPDATA%\Complice\files` and `%LOCALAPPDATA%\Complice\mail`, which also work on both laptops.
 
 ### AD-14 — The database is rebuilt from git, with idempotent seed data
 - **Binds:** all
@@ -207,8 +207,7 @@ Versions are **from memory, not verified on the web**. Confirm and pin the curre
 | SqlPackage | Current | Publishes the DACPAC (`dotnet tool install -g microsoft.sqlpackage`) |
 | Microsoft.Data.SqlClient | Current 6.x | Connection to SQL Server and Azure SQL |
 | Dapper | Current 2.x | Procedure calls |
-| ASP.NET Core Identity + EF Core SqlServer | Same as .NET | Owner logins only (AD-11) |
-| Microsoft.AspNetCore.Authentication.Google | Same as .NET | "Sign in with Google" (AD-11) |
+| ASP.NET Core cookie authentication | Same as .NET | Session after email-code sign-in (AD-11) |
 | QuestPDF | Current | Community licence: check revenue terms |
 | Stripe.net | Current | Checkout, Customer Portal, webhooks |
 | Azure.Storage.Blobs | Current | `AzureBlob` file provider |
@@ -261,6 +260,7 @@ erDiagram
   Tenant ||--o{ TenantProfileAnswer : answers
   ProfileQuestion ||--o{ TenantProfileAnswer : "answered in"
   Tenant ||--o{ AppUser : "has"
+  AppUser ||--o{ LoginCode : "signs in with"
   Tenant ||--o{ Employee : employs
   Tenant ||--o{ AdoptedPolicy : adopts
   TemplateVersion ||--o{ AdoptedPolicy : "source of"
@@ -317,6 +317,5 @@ erDiagram
 
 ## Open questions
 
-- Create a Google OAuth client (Google Cloud console, free) with redirect URIs for `https://localhost:7180/signin-google` and each production domain. The client ID and secret go in user secrets on each laptop and in Key Vault on Azure. (Owner, before the login feature.)
 - Which domain names? Availability not yet checked. (Owner, before the first Azure deployment.)
 - Check the exact current versions in the Stack table when the solution is created. (Winston, at solution creation.)

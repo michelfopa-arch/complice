@@ -1,0 +1,48 @@
+using Complice.Core.Data;
+using Complice.Core.Email;
+using Complice.Core.Health;
+using Complice.Core.Jurisdictions;
+using Complice.Core.Rules;
+using Complice.Core.Storage;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace Complice.Core;
+
+public static class ServiceCollectionExtensions
+{
+    /// <summary>Registers data access and the providers chosen in configuration (AD-8).</summary>
+    public static IServiceCollection AddCompliceCore(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddSingleton<SqlConnectionFactory>();
+        services.AddSingleton<JurisdictionData>();
+
+        var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
+        services.AddSingleton(jurisdictions);
+        services.AddSingleton<JurisdictionResolver>();
+
+        var storage = configuration.GetSection(StorageOptions.SectionName).Get<StorageOptions>() ?? new();
+        services.AddSingleton<IFileStore>(_ => storage.Provider switch
+        {
+            "Local" => new LocalFileStore(storage.LocalRoot),
+            "AzureBlob" => new AzureBlobFileStore(
+                new Uri(storage.BlobServiceUri ?? throw new InvalidOperationException("Storage:BlobServiceUri is required for AzureBlob.")),
+                storage.BlobContainer),
+            _ => throw new InvalidOperationException($"Unknown Storage:Provider '{storage.Provider}'. Use Local or AzureBlob."),
+        });
+
+        var email = configuration.GetSection(EmailOptions.SectionName).Get<EmailOptions>() ?? new();
+        services.AddSingleton<IEmailSender>(sp => email.Provider switch
+        {
+            "File" => new FileEmailSender(email.FileFolder, email.FromAddress, sp.GetRequiredService<ILogger<FileEmailSender>>()),
+            "AzureCommunicationServices" => new AcsEmailSender(
+                new Uri(email.AcsEndpoint ?? throw new InvalidOperationException("Email:AcsEndpoint is required for AzureCommunicationServices.")),
+                email.FromAddress),
+            _ => throw new InvalidOperationException($"Unknown Email:Provider '{email.Provider}'. Use File or AzureCommunicationServices."),
+        });
+
+        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
+        return services;
+    }
+}
