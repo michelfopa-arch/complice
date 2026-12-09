@@ -110,6 +110,14 @@ The main screens are sketched in the [screen mockups](brief-complice-ontario-moc
 - **Same pattern for email:** a `File` provider writes emails to a local folder for testing; the `AzureCommunicationServices` provider sends them for real.
 - **Per-laptop settings stay out of git:** the connection string and file folder live in .NET user secrets or an uncommitted `appsettings.Development.json`.
 
+**Backup on Azure (recommended):**
+- Azure SQL automatic backups with point-in-time restore (14–35 days on a Standard tier or above) and geo-redundant backup storage kept in Canada (Canada Central paired with Canada East).
+- Long-term retention: one backup per week for 5 weeks, one per month for 12 months, one per year for 7 years.
+- Blob Storage: soft delete and versioning (30 days), geo-redundant.
+- A monthly BACPAC export, made from a database copy, kept outside Azure as a last resort.
+- Resource locks against accidental deletion, MFA on the Azure account, Key Vault purge protection.
+- A restore test every quarter.
+
 **Hosting cost estimate (to confirm with the Azure Pricing Calculator):**
 
 | Phase | Setup | Approximate cost |

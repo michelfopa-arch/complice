@@ -1,0 +1,322 @@
+---
+title: "Complice Ontario — Architecture Spine"
+template: arch-spine
+label: "Architecture Spine"
+version: 1.0.0
+status: draft
+created: "2026-12-09"
+updated: "2026-12-09"
+sources:
+  - _bmad-output/brief-complice-ontario/brief-complice-ontario.md
+  - _bmad-output/brief-complice-ontario/brief-complice-ontario-mockups.html
+  - _bmad-output/content-plan-complice-ontario.md
+---
+
+# Complice Ontario — Architecture Spine
+
+## Table of Contents
+
+- [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
+- [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-14
+- [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
+- [Stack](#stack): versions to pin
+- [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
+- [Explicitly deferred decisions](#explicitly-deferred-decisions)
+- [Open questions](#open-questions)
+
+## Context and inherited invariants
+
+This spine is the build substrate for one standalone app, built by one developer. There is no PRD or initiative yet; it builds directly on the [product brief](../brief-complice-ontario/brief-complice-ontario.md), its [screen mockups](../brief-complice-ontario/brief-complice-ontario-mockups.html) and the [content plan](../content-plan-complice-ontario.md).
+
+**Targets that bound the design** (from the brief's success criteria, still assumptions there):
+- Up to about 100 paying businesses in year one, each with 5 to 99 employees. That is under 10,000 employee records and a few thousand page views a day at most. One small App Service and one small database carry this load.
+- Support under 3 hours a week. The design favours self-serve flows and few moving parts.
+- Hosting about $20–35 CAD a month at launch.
+
+**Hard boundaries from the brief:**
+- **Information and tools, not legal advice.** No feature judges a customer's own document or gives an opinion on a situation.
+- **Every obligation shows its official source** and a "last checked" date.
+- **Ontario first; Québec later from the same engine.**
+- **Data stays in Canada.**
+
+**Owner decisions taken as settled** (marked `[ADOPTED]` below): Microsoft stack on Azure; business logic in stored procedures; Dapper; SQL Database Project; one app and one database for all provinces; one domain per province; local development on each laptop's own SQL Server with no Azure until deployment; switchable file and email providers; Stripe; QuestPDF; Canada Central.
+
+## Design paradigm and boundaries
+
+**Paradigm: modular monolith with a database-centred core.** One ASP.NET Core web app serves the public pages, the owner app, the employee signing page and the background jobs. The database owns the rules and the state changes through stored procedures. The C# code receives requests, calls procedures, renders pages and talks to outside services: files, email, Stripe, PDF.
+
+```mermaid
+flowchart LR
+  subgraph Web["Complice.Web (ASP.NET Core)"]
+    Pub["Public pages + free tools<br/>(Razor Pages)"]
+    App["Owner app<br/>(Razor Pages)"]
+    Sign["Employee signing page<br/>(token link)"]
+    Jobs["Background services<br/>(reminders, email outbox)"]
+    Hooks["Stripe webhook"]
+  end
+  subgraph Core["Complice.Core"]
+    Data["Procedure calls (Dapper)<br/>+ tenant session context"]
+    Prov["Providers: IFileStore, IEmailSender"]
+    Pdf["PDF documents (QuestPDF)"]
+    Pay["Stripe client"]
+  end
+  DB[("SQL Server / Azure SQL<br/>tables + stored procedures + RLS")]
+  Files[("Local folder / Azure Blob")]
+  Mail[("Local folder / Azure Communication Services")]
+  Stripe[("Stripe")]
+  Pub --> Data
+  App --> Data
+  App --> Pdf
+  App --> Pay
+  Sign --> Data
+  Jobs --> Data
+  Jobs --> Prov
+  Hooks --> Data
+  Pdf --> Prov
+  Data --> DB
+  Prov --> Files
+  Prov --> Mail
+  Pay --> Stripe
+```
+
+**Module boundaries inside the database** (one schema each):
+
+| Schema | Owns | Tenant-scoped |
+|---|---|---|
+| `rules` | Jurisdictions, profile questions, obligations, conditions, sources, templates and versions, localized texts | No (shared reference data) |
+| `tenant` | Businesses, their profile answers, users, employees, adopted policies, acknowledgments, evidence, reminders, file records | Yes |
+| `billing` | Subscriptions, processed Stripe events | Yes (subscriptions) |
+| `ops` | Email outbox, job runs | Mixed |
+| `auth` | Login identities and tokens | Yes |
+
+**Tenancy, audit and telemetry backbone:**
+- **Tenancy:** every row in `tenant`, `billing` and `auth` carries `TenantId`. See tenant isolation (AD-4).
+- **Audit:** acknowledgments and adopted policies are insert-only evidence. See immutable evidence (AD-7).
+- **Telemetry:** Application Insights on Azure, console logs locally. Custom events measure the brief's targets: `tool.used` (which free tool), `account.created`, `subscription.started`, `policy.adopted`, `ack.signed`.
+
+## Invariants and decisions
+
+### AD-1 — One server-rendered web app, Razor Pages everywhere
+- **Binds:** all
+- **Prevents:** two UI paradigms to maintain; public pages that search engines index poorly.
+- **Rule:** Public pages, free tools, the owner app and the signing page are ASP.NET Core Razor Pages in one project. Interactivity uses small vanilla JavaScript where needed. No Blazor in v1.
+- **Why:** Razor Pages renders on the server (good for SEO), keeps no live connection per user (unlike Blazor Server), and one paradigm is easier for a solo developer.
+
+### AD-2 — Business logic lives in stored procedures `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** rules split between C# and SQL, so a rule change touches two places.
+- **Rule:** Stored procedures own rule evaluation, validation of business state and every data change. C# checks input shape (required fields, lengths) and maps results to pages. C# never decides whether an obligation applies.
+
+### AD-3 — The app reaches data only through stored procedures
+- **Binds:** all
+- **Prevents:** ad-hoc SQL in C#, and an app login that can read every table if the app is compromised.
+- **Rule:** C# calls procedures with Dapper (`CommandType.StoredProcedure`). No inline SQL in C#. The app's database login has `EXECUTE` on the schemas and no direct table permissions.
+- **Exception:** the login tables in `auth` (see AD-11).
+
+### AD-4 — Tenant isolation by `TenantId` plus Row-Level Security `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** one business seeing another business's employees, policies or signatures.
+- **Rule:** Every tenant-scoped table has `TenantId`. Every tenant procedure takes `@TenantId` as its first parameter and filters on it. The connection factory sets `SESSION_CONTEXT(N'TenantId')` when it opens a connection for a signed-in user. A Row-Level Security policy on each tenant table filters rows on that value, as a safety net behind the procedure filter.
+- **Why:** two layers: a bug in one procedure still cannot leak another tenant's rows. Row-Level Security works on SQL Server Express and Azure SQL alike.
+
+### AD-5 — The request's domain picks the province; the path picks the language `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** province logic scattered through pages; Québec forcing a second app.
+- **Rule:** A middleware maps the host name to a jurisdiction code (`ON`, later `QC`) from configuration, and `/en` or `/fr` to the culture. Unknown hosts fall back to `ON`. In Development, `localhost` maps to `ON`, and the query string `?jurisdiction=QC` overrides it for testing.
+
+### AD-6 — Rules are versioned data, never edited in place
+- **Binds:** all
+- **Prevents:** a law change silently rewriting what a business adopted last year; losing proof of which rule applied when.
+- **Rule:** Obligations, conditions and template versions carry `EffectiveFromUtc` and `EffectiveToUtc`. A law change adds new rows and closes the old ones. A published template version is immutable. An adopted policy points to the exact template version it came from.
+- **Why:** the "kept up to date" promise needs a diff between the version a business adopted and the current one.
+
+### AD-7 — Evidence is insert-only
+- **Binds:** all
+- **Prevents:** altered or deleted signatures, which would make the inspection binder worthless.
+- **Rule:** Acknowledgment and adopted-policy records are inserted, never updated or deleted, by any procedure. Each acknowledgment stores the employee, the adopted policy, the UTC time, the typed name, the IP address, the user agent and a SHA-256 hash of the exact document text signed. A correction is a new record.
+
+### AD-8 — Files and email go through switchable providers `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** code tied to disk paths or to Azure; a different code path on the laptops and in production.
+- **Rule:** `IFileStore` has two implementations, `Local` (a folder outside the repository) and `AzureBlob`. `IEmailSender` has `File` (writes `.eml` files to a folder) and `AzureCommunicationServices`. Configuration picks each one. The database stores only relative file keys such as `tenants/{tenantPublicId}/binders/{fileId}.pdf`, never full paths or URLs.
+
+### AD-9 — Background work runs inside the app, through an outbox
+- **Binds:** all
+- **Prevents:** a dependency on SQL Agent (Azure SQL Database has none, SQL Express has none); emails sent twice or lost.
+- **Rule:** A .NET `BackgroundService` in the web app wakes every 5 minutes. It calls procedures that create due reminders and claim pending rows in `ops.EmailOutbox`, sends them, then marks them sent or failed. Procedures write emails to the outbox; the background service is the only sender. On Azure, App Service "Always On" stays enabled.
+
+### AD-10 — Stripe owns billing; the app mirrors status
+- **Binds:** all
+- **Prevents:** card data on our servers; billing state that drifts from Stripe.
+- **Rule:** Sign-up for a paid plan goes through Stripe Checkout, and plan changes through the Stripe Customer Portal. A webhook endpoint verifies the Stripe signature, skips events already recorded in `billing.StripeEvent`, then calls a procedure that updates `billing.Subscription`. Features check the subscription status through a procedure, not through Stripe on each request.
+
+### AD-11 — Owner logins use ASP.NET Core Identity with Google sign-in; employees use one-time links
+- **Binds:** all
+- **Prevents:** hand-written password storage; employee accounts nobody wants.
+- **Rule:** Owners and accountants sign in with ASP.NET Core Identity (password hashing, lockout, email confirmation, optional two-factor). Its tables live in the `auth` schema, defined in the SQL Database Project. Identity's Entity Framework Core store reads them, with no EF migrations. This is the single exception to AD-3, accepted by the owner.
+- **Rule:** Owners can also **sign in with Google** (Gmail accounts) through Identity's external login. The first Google sign-in creates the user from the verified Google email. A Google login whose email matches an existing account links to it only after the user signs in to that account once. Google sign-in appears only when its client ID and secret are configured; without them the app runs with email and password only.
+- **Rule:** Employees never get an account: they sign through a link holding a random token. The database stores only the token's hash, with an expiry date and single use.
+- **Why:** Identity is proven security code. Rewriting its stores for Dapper costs days and adds risk. Many small-business owners use Gmail, and "Sign in with Google" removes one more password.
+
+### AD-12 — The database project targets Azure SQL Database `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** code that works on the laptops and fails on Azure.
+- **Rule:** The SQL Database Project's target platform is Azure SQL Database, while it deploys to the local SQL Server during development. Features Azure SQL lacks (SQL Agent, cross-database queries, CLR, `xp_cmdshell`) do not build.
+
+### AD-13 — The same settings work on both laptops `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** editing a setting after each laptop switch.
+- **Rule:** `appsettings.Development.json` is committed with the connection string `Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True`. The `.` means "this computer". Both of the owner's laptops use the instance name `SQLEXPRESS`, so the same string works on both with no override. A future machine with a different instance overrides it once with .NET user secrets. The development HTTPS port is fixed at `7180` in the committed `launchSettings.json`, so Google sign-in redirect URIs match on every laptop. The local file and email folders default to `%LOCALAPPDATA%\Complice\files` and `%LOCALAPPDATA%\Complice\mail`, which also work on both laptops.
+
+### AD-14 — The database is rebuilt from git, with idempotent seed data
+- **Binds:** all
+- **Prevents:** laptops drifting apart; production receiving test businesses.
+- **Rule:** Publishing the SQL Database Project creates or upgrades the schema and procedures. Its post-deployment script loads reference data (jurisdictions, profile questions, obligations, sources, templates) with `MERGE` statements that are safe to run again. Test businesses, users and employees load only when the SQLCMD variable `SeedTestData` is `1`. Production publishes with `SeedTestData=0`.
+
+## Consistency conventions
+
+| Concern | Convention |
+|---|---|
+| Table names | Singular PascalCase inside a schema: `rules.Obligation`, `tenant.Employee` |
+| Procedure names | `<schema>.<Entity>_<Verb>`: `tenant.Employee_List`, `tenant.Policy_Adopt`, `rules.Obligation_EvaluateForTenant` |
+| Procedure parameters | `@TenantId` first on tenant procedures; `@ActorUserId` second when a user makes a change |
+| Procedure results | Result sets with stable column names mapped by Dapper to C# records of the same name: `EmployeeListItem` |
+| Errors | Procedures raise business errors with `THROW` numbers 50000–50999 and a message code such as `POLICY_ALREADY_ADOPTED`. C# maps the code to a localized message. Other errors are logged and show a generic page. |
+| Primary keys | `INT IDENTITY` named `<Entity>Id` |
+| Public IDs | Anything in a URL uses `PublicId UNIQUEIDENTIFIER` (default `NEWID()`), never the integer key |
+| Dates and times | `DATETIME2(0)` in UTC, column suffix `Utc`. Display in `America/Toronto` |
+| Localized text | Child table `<Entity>Text (<Entity>Id, Culture, …)` with `Culture` in `en`, `fr`. UI strings in `.resx` files |
+| Jurisdiction codes | Two letters: `ON`, `QC` |
+| Soft delete | None for evidence (AD-7). Other tenant data uses `IsArchived BIT` |
+| Configuration | Options classes bound to sections `Storage`, `Email`, `Stripe`, `Jurisdictions`, `Jobs` |
+| Secrets | User secrets locally; Azure Key Vault references in production. Never in git |
+| Logging | `ILogger` with structured properties; never log personal data such as employee names or emails |
+| Free tools | Run without an account. Their rule checks use the same `rules` procedures as the app |
+
+## Stack
+
+Versions are **from memory, not verified on the web**. Confirm and pin the current releases when the solution is created.
+
+| Name | Version | Note |
+|---|---|---|
+| .NET SDK / ASP.NET Core | 10 (LTS) | `net10.0` |
+| SQL Server (local) | Express, current installed version | Must be 2016 SP1 or later for Row-Level Security; any current version qualifies |
+| Azure SQL Database | Current | Target platform of the database project |
+| SQL Database Project | `Microsoft.Build.Sql` SDK, current | SDK-style `.sqlproj`, builds a DACPAC with `dotnet build` |
+| SqlPackage | Current | Publishes the DACPAC (`dotnet tool install -g microsoft.sqlpackage`) |
+| Microsoft.Data.SqlClient | Current 6.x | Connection to SQL Server and Azure SQL |
+| Dapper | Current 2.x | Procedure calls |
+| ASP.NET Core Identity + EF Core SqlServer | Same as .NET | Owner logins only (AD-11) |
+| Microsoft.AspNetCore.Authentication.Google | Same as .NET | "Sign in with Google" (AD-11) |
+| QuestPDF | Current | Community licence: check revenue terms |
+| Stripe.net | Current | Checkout, Customer Portal, webhooks |
+| Azure.Storage.Blobs | Current | `AzureBlob` file provider |
+| Azure.Communication.Email | Current | Email provider on Azure |
+| Azure.Identity | Current | Managed identity to Blob, SQL and Key Vault on Azure |
+| xUnit | Current | Tests |
+
+## Structural seed and operations
+
+### Solution layout
+
+```
+Complice.slnx
+src/
+  Complice.Web/         ASP.NET Core Razor Pages: public site, free tools, owner app,
+                        signing page, Stripe webhook, background services
+    Pages/Public/  Pages/App/  Pages/Sign/
+    Resources/          .resx (en, fr)
+  Complice.Core/        Procedure calls (Dapper) + tenant connection factory,
+                        IFileStore / IEmailSender and their providers,
+                        PDF documents (QuestPDF), Stripe client
+  Complice.Database/    SQL Database Project (target: Azure SQL Database)
+    rules/ tenant/ billing/ ops/ auth/   tables, procedures, RLS policy per schema
+    Security/           app role with EXECUTE only
+    Seed/               Script.PostDeployment.sql + reference and test data
+tests/
+  Complice.Tests/       xUnit: procedure tests against the local database,
+                        rule-evaluation cases, provider tests
+scripts/
+  db-publish.ps1        Builds the DACPAC and publishes it to the local server
+docs/
+  SETUP.md
+```
+
+### Core data model (names and relationships only)
+
+Column lists are left to the build of each feature.
+
+```mermaid
+erDiagram
+  Jurisdiction ||--o{ ProfileQuestion : asks
+  Jurisdiction ||--o{ Obligation : defines
+  Obligation ||--o{ ObligationCondition : "applies when"
+  ProfileQuestion ||--o{ ObligationCondition : "tested by"
+  Obligation ||--o{ ObligationSource : "cites"
+  Obligation ||--o{ ObligationText : "localized as"
+  Obligation ||--o{ Template : "met by"
+  Template ||--o{ TemplateVersion : "published as"
+  Jurisdiction ||--o{ Tenant : "hosts"
+  Tenant ||--o{ TenantProfileAnswer : answers
+  ProfileQuestion ||--o{ TenantProfileAnswer : "answered in"
+  Tenant ||--o{ AppUser : "has"
+  Tenant ||--o{ Employee : employs
+  Tenant ||--o{ AdoptedPolicy : adopts
+  TemplateVersion ||--o{ AdoptedPolicy : "source of"
+  AdoptedPolicy ||--o{ Acknowledgment : "signed through"
+  Employee ||--o{ Acknowledgment : signs
+  Employee ||--o{ SigningToken : receives
+  Tenant ||--o{ ObligationEvidence : records
+  Obligation ||--o{ ObligationEvidence : "proved by"
+  Tenant ||--o{ Reminder : schedules
+  Tenant ||--o{ StoredFile : owns
+  Tenant ||--o| Subscription : "pays through"
+  Tenant ||--o{ EmailOutbox : queues
+```
+
+**How the rules engine works:** a business answers the profile questions (headcount band, sector, uses AI in hiring…). `rules.Obligation_EvaluateForTenant` returns each obligation whose conditions all match the answers and whose effective dates cover today. It joins the business's adopted policies and evidence to give a status: done, missing, or review due. The free quiz runs the same procedure on answers that are not saved.
+
+### Local development (each laptop)
+
+1. Install the tools in [SETUP.md](../../docs/SETUP.md). SQL Server Express with the instance name `SQLEXPRESS` needs no settings change (AD-13).
+2. `scripts/db-publish.ps1`: builds `Complice.Database` and publishes it to `.\SQLEXPRESS`, database `Complice`, with `SeedTestData=1`.
+3. `dotnet run --project src/Complice.Web`: files and emails land in `%LOCALAPPDATA%\Complice\`.
+4. After a `git pull` that changes the database, run step 2 again. It upgrades the schema in place and keeps local data.
+5. To start from zero: drop the `Complice` database, then run step 2.
+
+### Azure (when ready to deploy)
+
+| Piece | Choice |
+|---|---|
+| Region | Canada Central, with geo-redundant backups paired to Canada East |
+| Hosting | App Service plan Basic B1 on **Linux** at launch, "Always On" enabled; Standard S1 later for deployment slots |
+| Database | Azure SQL Database, Basic at launch, Standard when customers arrive (14–35 days point-in-time restore) |
+| Files | Storage account with a `files` container, soft delete and versioning |
+| Email | Azure Communication Services with a verified domain |
+| Secrets | Key Vault, read through the App Service's managed identity |
+| Access | Managed identity to SQL, Blob and Key Vault: no passwords in configuration |
+| Domains | One `.ca` per province, bought outside Azure, each bound to the App Service with a free managed certificate |
+| Deployment | GitHub Actions: build and test, publish the DACPAC with `SeedTestData=0`, deploy the web app |
+| Monitoring | Application Insights; a health endpoint at `/health`; an Azure budget alert at $50 a month |
+| Backups | As in the brief: point-in-time restore, long-term retention, monthly BACPAC kept outside Azure, quarterly restore test |
+
+**Cost envelope:** about $20–35 CAD a month at launch; $100–150 USD a month during growth (from the brief, to confirm with the Azure Pricing Calculator).
+
+## Explicitly deferred decisions
+
+| Deferred | Decided when | Trigger to revisit |
+|---|---|---|
+| Column lists of each table and each procedure's parameters | While building each feature | Start of that feature |
+| Québec rules, French-language rules, Law 25 module | Before the Québec launch | Ontario reaches its 12-month target |
+| Accountant multi-business access (one login, several tenants) | Accountant plan | First accountant partner asks |
+| Staging environment and deployment slots | Move to App Service Standard | First paying customers |
+| Caching of rules and public pages | Performance work | Page response over 500 ms at the 95th percentile |
+| Full-text search across guides | Content passes about 100 pages | Visitors cannot find pages |
+| Infrastructure as code (Bicep) | First Azure deployment | Before production goes live |
+
+## Open questions
+
+- Create a Google OAuth client (Google Cloud console, free) with redirect URIs for `https://localhost:7180/signin-google` and each production domain. The client ID and secret go in user secrets on each laptop and in Key Vault on Azure. (Owner, before the login feature.)
+- Which domain names? Availability not yet checked. (Owner, before the first Azure deployment.)
+- Check the exact current versions in the Stack table when the solution is created. (Winston, at solution creation.)
