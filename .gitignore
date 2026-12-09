@@ -19,3 +19,6 @@ build/
 .env
 .env.*
 *.pfx
+
+# Front-end libraries shipped with the web app (their folders are named dist/)
+!src/Complice.Web/wwwroot/lib/**/dist/
