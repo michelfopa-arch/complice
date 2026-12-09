@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-14
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-16
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -174,6 +174,21 @@ flowchart LR
 - **Prevents:** laptops drifting apart; production receiving test businesses.
 - **Rule:** Publishing the SQL Database Project creates or upgrades the schema and procedures. Its post-deployment script loads reference data (jurisdictions, profile questions, obligations, sources, templates) with `MERGE` statements that are safe to run again. Test businesses, users and employees load only when the SQLCMD variable `SeedTestData` is `1`. Production publishes with `SeedTestData=0`.
 
+### AD-15 — French and English at every level
+- **Binds:** all
+- **Prevents:** pages, emails or legal text that exist in only one language; English shown silently where French was expected.
+- **Rule:** URLs carry the language: `/en/…` and `/fr/…`, with a slug per language for guide pages and `hreflang` links between the twins. The bare domain redirects to the saved preference, then the browser language, then the province default (`en` for Ontario, `fr` for Québec).
+- **Rule:** Interface text lives in `.resx` resource files (`SharedResource.resx`, `SharedResource.fr.resx`). A test fails when a key is missing in either language.
+- **Rule:** Database content uses `<Entity>Text` tables with `Culture` in `en`, `fr`. Procedures take `@Culture`. A rule, obligation or template version cannot be published until both languages exist: no silent fallback for legal content.
+- **Rule:** Emails go out in the recipient's `PreferredCulture`. An acknowledgment records the language of the text signed, with that text's hash.
+- **Rule:** Dates and amounts use `en-CA` or `fr-CA` formatting. Law names and links in French use the official French versions on e-Laws.
+
+### AD-16 — One business, one province
+- **Binds:** all
+- **Prevents:** obligations from one province shown for employees who work in another.
+- **Rule:** In v1 a business belongs to one jurisdiction (`Tenant.JurisdictionCode`), and all its employees work there. Onboarding asks whether all employees work in that province. IF the owner answers no, THEN Complice explains that it covers single-province businesses for now and does not show an obligations list.
+- **Why:** most businesses with 5 to 99 employees work in one province; the simpler model is faster to build. Multi-province support is deferred (see Explicitly deferred decisions).
+
 ## Consistency conventions
 
 | Concern | Convention |
@@ -309,6 +324,8 @@ erDiagram
 |---|---|---|
 | Column lists of each table and each procedure's parameters | While building each feature | Start of that feature |
 | Québec rules, French-language rules, Law 25 module | Before the Québec launch | Ontario reaches its 12-month target |
+| Businesses with employees in several provinces: a `Workplace` table per jurisdiction, employees attached to a workplace, obligations evaluated per workplace. Migration creates one workplace per existing business | Second province launch, or repeated requests | Several businesses decline at the "all employees in this province?" question |
+| New provinces (Alberta, others) and federally regulated businesses (Canada Labour Code as `FED`): a jurisdiction row, a domain or a path, and rules content. No code change for the rules themselves | After Ontario is profitable | Ontario reaches its 12-month target |
 | Accountant multi-business access (one login, several tenants) | Accountant plan | First accountant partner asks |
 | Staging environment and deployment slots | Move to App Service Standard | First paying customers |
 | Caching of rules and public pages | Performance work | Page response over 500 ms at the 95th percentile |
