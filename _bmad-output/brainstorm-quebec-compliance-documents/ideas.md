@@ -1,0 +1,135 @@
+---
+topic: 'Find the SaaS idea for Complice: compliance help for Ontario businesses first, Quebec later'
+goal: One idea a solo developer can build and run, that customers find through search (no ads), and that ports to Quebec
+mode: autonomous
+created: 2026-12-09T14:33
+status: complete
+---
+
+- (direction) Techniques chosen: Yes And Building, Brain Writing Round Robin, Random Stimulation, Role Playing
+- (direction) Session in English and French
+- (technique) started Yes And Building
+- (direction) Change of focus: build for Ontario first; Quebec version comes later from the same idea
+- (direction) Constraint: stay the only developer (solo-runnable product)
+- (direction) Constraint: customers must find it through search (inbound/SEO), little or no paid advertising
+- (direction) Topic widened: the SaaS idea itself is still open, not only document compliance; goal is to find the idea (Ontario, solo dev, search-driven)
+- (decision) User switched stance to Ideate for me: coach generates the ideas
+- (idea by coach) Seed: a checklist telling an Ontario business which written policies the law requires at its headcount (harassment, violence, disconnecting from work, electronic monitoring, health and safety)
+- (idea by coach) Yes and: the checklist asks 3 questions (employees, sector, city) and returns only the obligations that apply, with a plain-language why
+- (idea by coach) Yes and: each missing policy can be generated from a template filled with the business data, ready to sign
+- (idea by coach) Yes and: the generated policy is dated and versioned, so the owner can prove when it was adopted if an inspector asks
+- (idea by coach) Yes and: when a law changes (Working for Workers acts come almost every year), Complice emails which policy must be updated and offers the new version in one click
+- (idea by coach) Yes and: an annual review reminder, because the harassment policy and program must be reviewed at least once a year
+- (idea by coach) Yes and: an employee acknowledgment link: each worker reads the policy on the phone and signs, the owner gets a register of who signed
+- (idea by coach) Yes and: the register doubles as proof of training (worker awareness, WHMIS) with certificates uploaded per employee
+- (idea by coach) Yes and: a single Compliance score per business (green/yellow/red) that the owner can show to a client, insurer or bank
+- (idea by coach) Yes and: a public badge Complice Verified that a contractor can put on the website and in tenders
+- (idea by coach) Yes and: contractors bidding for municipalities and large clients must often prove H&S programs; Complice exports the full prequalification package
+- (idea by coach) Yes and: job postings: from Jan 2026, Ontario employers with 25+ employees must disclose pay ranges, AI use in screening, whether the job is a real vacancy; Complice checks a job posting before it goes live
+- (idea by coach) Yes and: a free public job-posting checker (paste text, get errors) as the SEO magnet that brings the traffic
+- (idea by coach) Yes and: the checker also flags the Canadian-experience requirement ban and missing 45-day interview follow-up
+- (idea by coach) Yes and: after the posting, Complice tracks the 45-day deadline to answer interviewed candidates and sends the template reply
+- (idea by coach) Yes and: employment contracts: Ontario courts keep striking down termination clauses; a contract checker flags risky clauses (non-compete, termination, for-cause wording)
+- (idea by coach) Yes and: the checker explains each red flag in plain words and offers a safer clause reviewed by a partner lawyer
+- (idea by coach) Yes and: a Send to a lawyer button with a fixed-price review from a partner firm, Complice earns a referral fee
+- (idea by coach) Yes and: new written information to give employees before the first day (employer name, pay, hours) generated automatically from the hiring form
+- (idea by coach) Yes and: an onboarding pack: contract, required info sheet, ESA poster, policies to sign, all in one link to the new hire
+- (idea by coach) Yes and: the same pack in French and English, ready for the Quebec version later
+- (idea by coach) Yes and: an offboarding pack: termination letter checked against ESA minimum notice and severance, Record of Employment reminder
+- (idea by coach) Yes and: a notice and severance calculator (free, public, SEO) that leads into the paid letter generator
+- (idea by coach) Yes and: per-city bylaw add-ons (Toronto, Ottawa, Mississauga) for licences and signs, sold as extra modules
+- (idea by coach) Yes and: an accountant/bookkeeper portal where one professional manages compliance for 30 small clients
+- (technique) started Brain Writing Round Robin (sheets passed between an SEO marketer, a solo SaaS builder, an Ontario HR consultant)
+- (idea by coach) Sheet A (SEO): one landing page per obligation and per question people google: do I need a harassment policy Ontario, right to disconnect policy template, electronic monitoring policy Ontario
+- (idea by coach) Sheet A round 2 (builder): those pages are generated from the same rules database that powers the app, so every page stays accurate when a rule changes
+- (idea by coach) Sheet A round 3 (HR): each page ends with Check if this applies to you in 30 seconds, the free mini-quiz is the funnel
+- (idea by coach) Sheet A round 4 (SEO): free downloadable template on every page in exchange for an email, then nurture emails on the next obligation
+- (idea by coach) Sheet A round 5 (builder): programmatic pages by sector x obligation (restaurant + WHMIS, construction + H&S rep, retail + violence policy) = hundreds of long-tail pages
+- (idea by coach) Sheet A round 6 (HR): a What changed in Ontario employment law this year page updated each January, a yearly traffic spike
+- (idea by coach) Sheet B (builder): the product core is a rules engine: business profile in, list of obligations with deadlines out
+- (idea by coach) Sheet B round 2 (HR): profile questions an owner can answer without a lawyer: headcount, sector, unionized or not, provinces, uses AI to hire, has vehicles
+- (idea by coach) Sheet B round 3 (SEO): the rules engine powers a free Ontario Employer Obligations Report PDF, shareable, links back
+- (idea by coach) Sheet B round 4 (builder): the same engine with a Quebec rules file = Complice Quebec without rewriting the app
+- (idea by coach) Sheet B round 5 (HR): deadlines become a compliance calendar (annual return, AODA report, policy reviews, WSIB) synced to Google/Outlook
+- (idea by coach) Sheet B round 6 (builder): Stripe subscription with three tiers by headcount, no sales calls, no demos, self-serve only
+- (idea by coach) Sheet C (HR): owners fear the inspector visit; a Mock inspection walkthrough that asks what a Ministry of Labour inspector would ask
+- (idea by coach) Sheet C round 2 (SEO): blog series What happens during a Ministry of Labour inspection with real orders anonymized from public data
+- (idea by coach) Sheet C round 3 (builder): an Inspection binder button generating one PDF with every policy, training record and poster proof
+- (idea by coach) Sheet C round 4 (HR): add the workplace harassment investigation kit: complaint form, investigation steps, report template
+- (idea by coach) Sheet C round 5 (SEO): the investigation kit gets searched in panic moments (employee filed a harassment complaint what now), high intent traffic
+- (idea by coach) Sheet C round 6 (builder): sell the investigation kit as a one-time purchase, upsell to subscription
+- (idea by coach) AODA accessibility compliance report (due every 3 years for 20+ employees) as a guided form with reminder
+- (idea by coach) Website accessibility quick scan for AODA (WCAG) as a free tool, paid monitoring after
+- (idea by coach) Ontario annual return and business name renewal (every 5 years) reminders for sole props and corporations
+- (idea by coach) Residential landlords: standard lease form, N4/N12 notices, rent increase guideline checker, a huge search market of small landlords
+- (idea by coach) Construction Act: prompt payment invoices and holdback deadlines tracker for small contractors
+- (idea by coach) WSIB clearance certificate tracker for general contractors who hire subcontractors
+- (idea by coach) Home services and renovation contracts checked against Consumer Protection Act rules (cancellation period, required content)
+- (technique) started Random Stimulation (words: lighthouse, vending machine, passport, thermostat, recipe, dentist, GPS, smoke detector)
+- (idea by coach) Lighthouse: a single weekly signal email: you are safe this week / one thing needs you, nothing else
+- (idea by coach) Lighthouse: a public Ontario law-change feed (RSS + email) for small businesses, the free beacon that builds the audience
+- (idea by coach) Lighthouse: warn before the rock: alert 60 days before a new obligation starts (example Jan 2026 job-posting rules)
+- (idea by coach) Vending machine: fixed-price documents: pick the policy, pay 29 dollars, get it instantly, no subscription needed
+- (idea by coach) Vending machine: a document store per obligation that monetizes one-time visitors who never subscribe
+- (idea by coach) Vending machine: bundles by situation: I am hiring my first employee, I reached 25 employees, I am firing someone
+- (idea by coach) Passport: a compliance passport per business that stamps each obligation as completed with date and proof
+- (idea by coach) Passport: per-employee passport (trainings, signed policies) that follows the worker in staffing agencies
+- (idea by coach) Passport: a passport a business can share by link with a client doing vendor due diligence
+- (idea by coach) Thermostat: thresholds: headcount crossing 6, 20, 25, 50 triggers new obligations; Complice watches payroll headcount and warns
+- (idea by coach) Thermostat: integrate with payroll (Wagepoint, QuickBooks Payroll) to read headcount automatically
+- (idea by coach) Thermostat: growth milestones email: congratulations on 25 employees, here are the 4 new rules
+- (idea by coach) Recipe: step-by-step recipes for situations (my employee is pregnant, an employee quit without notice, a worker got hurt) with the documents at each step
+- (idea by coach) Recipe: situation pages are perfect search content because people google the situation, not the law name
+- (idea by coach) Recipe: a WSIB injury recipe: Form 7 deadline (3 days), return-to-work offer, documents in order
+- (idea by coach) Dentist: a yearly compliance checkup appointment (30-minute self-review) that renews the subscription value
+- (idea by coach) Dentist: a semi-annual reminder with a cleaning list of outdated documents to refresh
+- (idea by coach) Dentist: x-ray = upload all your existing documents, Complice reads them and lists what is missing or outdated (AI document review)
+- (idea by coach) GPS: a guided onboarding path from zero (new business) to fully compliant, with progress bar and estimated time
+- (idea by coach) GPS: recalculating: when the business changes (new location, first vehicle, first contractor) the route updates
+- (idea by coach) Smoke detector: monitor the business own website and job ads for non-compliant wording, alert silently
+- (idea by coach) Smoke detector: detect expired items (first aid certificate, WSIB clearance, insurance) from uploaded documents
+- (idea by coach) Smoke detector: a Chrome extension that checks a job posting while the owner writes it on Indeed
+- (technique) started Role Playing (restaurant owner, bookkeeper, employment lawyer, small landlord, job seeker, inspector, the solo developer, Google)
+- (idea by coach) Restaurant owner (14 staff): I have no time, tell me only what I must do, in 10 minutes, on my phone between services
+- (idea by coach) Restaurant owner: I fear a fine more than I want perfect policies, sell me peace of mind, not software
+- (idea by coach) Restaurant owner: I will pay 30-50 dollars a month if it replaces the HR consultant I cannot afford
+- (idea by coach) Bookkeeper: I already have 40 small clients asking me HR questions; give me a multi-client dashboard and I bring all of them
+- (idea by coach) Bookkeeper: white-label it under my firm name and I sell it as my service, wholesale pricing per client
+- (idea by coach) Employment lawyer: I will not let a SaaS give legal advice, but I love qualified leads with documents already organized
+- (idea by coach) Employment lawyer: partner directory with fixed-fee packages (contract review 300 dollars) and Complice gets 10-20 percent
+- (idea by coach) Employment lawyer: I can review and sign off the templates yearly, a reviewed-by badge builds trust
+- (idea by coach) Small landlord (3 units): I google N12 form every time, a tool that fills LTB forms correctly and tracks deadlines would save me
+- (idea by coach) Small landlord: landlords are a separate market and audience, maybe a second Complice product later
+- (idea by coach) Job seeker: I want to know if the posting respects the new rules (pay range), a public posting checker gives me power
+- (idea by coach) Job seeker: anonymous reports of non-compliant postings, risky, rejected as too adversarial for a warm brand
+- (idea by coach) Inspector: show me the policy, the program, the training records, and the annual review date, nothing else
+- (idea by coach) Inspector: the inspection binder idea is validated by what the inspector actually asks
+- (idea by coach) Solo developer: I can maintain one rules database, templates, and a calculator; I cannot maintain city-by-city bylaws
+- (idea by coach) Solo developer: no phone support; everything must be self-serve, with an FAQ and a lawyer partner for hard cases
+- (idea by coach) Solo developer: start with employment law only (ESA, OHSA policies, job postings), it is stable, shared by every employer and highly searched
+- (idea by coach) Solo developer: the yearly law changes are the moat: competitors with static templates go stale, Complice updates automatically
+- (idea by coach) Google: rewards pages that answer the exact question with up-to-date dates and sources; cite e-Laws links on every page
+- (idea by coach) Google: free calculators and checkers earn backlinks from blogs, Reddit and chambers of commerce
+- (idea by coach) Google: bilingual pages double the keyword surface; French pages for Ontario francophones and later Quebec
+- (idea by coach) Chamber of commerce: partner to offer Complice free tier to members, a no-ads distribution channel
+- (idea by coach) Insurer: lower premium or discount for businesses with documented H&S program, possible partnership later
+- (idea by coach) Pricing: free tier = obligations report + 1 policy; Essentials 29 dollars/month under 25 employees; Growth 59 dollars/month 25-99 employees
+- (idea by coach) Pricing: one-time document store (29-99 dollars) for visitors who will never subscribe
+- (idea by coach) Pricing: accountant plan 149 dollars/month for 25 client businesses
+- (idea by coach) Quebec port: same engine with Quebec rules: CNESST psychological harassment policy, Law 25 privacy officer and policy, Charter of the French language for contracts and postings
+- (idea by coach) Quebec port: Law 25 becomes a module of Complice Quebec instead of a separate product
+- (idea by coach) Quebec port: the bilingual templates written for Ontario francophones are the starting point for Quebec
+- (idea by coach) Name for Ontario: Complice works in English as an accomplice for compliance; tagline Your compliance sidekick
+- (idea by coach) Wildcard: Complice answers by email: forward any HR question, get a sourced answer with the right template (AI plus rules, with limits)
+- (idea by coach) Wildcard: a yearly Ontario Small Employer Compliance Report from anonymized data, press coverage and backlinks
+- (idea by coach) Wildcard: a 5-minute Am I compliant? test that gives a score and becomes the viral entry point
+- (insight) Recommended idea: Complice Ontario = an employer compliance assistant for small businesses (5-99 employees): a rules engine turns a short business profile into the list of required policies, notices and deadlines, generates the documents, collects employee signatures, and keeps everything up to date when the law changes
+- (insight) Why it fits: one stable domain (ESA + OHSA employment law) shared by every employer, maintainable by one developer through a rules database; no city bylaws at first
+- (insight) Why it fits search: owners google situations (do I need a harassment policy, job posting pay range Ontario 2026, how much severance); free checkers and calculators built on the same rules engine are the SEO magnets, so no ads
+- (insight) Wedge for launch: the 2026 job-posting rules (pay ranges, AI disclosure, vacancy disclosure, 45-day reply) are new and searched now; a free job-posting checker is the first public tool
+- (insight) Moat: annual law changes (Working for Workers acts) make static templates stale; automatic updates justify a subscription
+- (insight) Three ideas are one: the compliance passport, the inspection binder and the compliance score are the same feature (proof of compliance) seen by owner, inspector and client
+- (insight) Distribution without ads: bookkeepers/accountants multi-client portal and chambers of commerce, plus partner lawyers for paid referrals; Complice never gives legal advice
+- (insight) Quebec later: same engine with a Quebec rules file (CNESST harassment policy, Law 25, French language charter), so Law 25 becomes a module, not a separate product
+- (insight) Set aside for later: landlords (LTB forms) and construction (prompt payment, WSIB clearances) are strong but separate markets; city bylaws too costly for a solo developer
+- (insight) Caution: legal facts in this session (thresholds, dates) must be verified against e-Laws and reviewed by an Ontario employment lawyer before building

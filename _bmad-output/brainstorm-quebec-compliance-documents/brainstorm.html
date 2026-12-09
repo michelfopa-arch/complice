@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complice: the brainstorm that found the idea</title>
+<style>
+:root{
+  --paper:#fbf6ec; --paper2:#f3ead8; --ink:#2a2420; --muted:#5c5249;
+  --terra:#b4532a; --terra-dk:#8e3d1c; --teal:#1f5f5b; --teal-lt:#d7ebe7;
+  --gold:#c99a2e; --sun:#fde9b8; --rose:#f6d9cf; --line:#d9cdb6;
+  --night:#1d2b2a; --night2:#25393a;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:1.02rem;
+  background-image:radial-gradient(circle at 1px 1px, rgba(90,70,40,.07) 1px, transparent 0);background-size:22px 22px}
+a{color:var(--teal)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .5rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+h3{font-size:1.15rem}
+.kicker{font:700 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra-dk);margin:0 0 .6rem}
+section{padding:4rem 0;border-top:1px dashed var(--line)}
+.lede{max-width:62ch;color:var(--muted);font-size:1.05rem}
+
+/* ---------- HERO ---------- */
+header.hero{padding:3.5rem 0 3rem;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.01em}
+.hero h1 em{color:var(--terra);font-style:italic}
+.tagline{font-family:var(--hand);font-size:1.35rem;color:var(--teal);margin:.25rem 0 1.25rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.meta li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.85rem}
+.sidekick{justify-self:center;width:min(300px,80vw)}
+.goal{background:#fff;border-left:5px solid var(--terra);padding:1rem 1.2rem;border-radius:0 12px 12px 0;box-shadow:0 2px 0 var(--line);max-width:60ch}
+.goal strong{color:var(--terra-dk)}
+
+/* mode switch */
+.switch{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-top:2rem;max-width:720px}
+.switch .pill{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem;font-size:.92rem}
+.switch .pill.on{border-color:var(--teal);background:var(--teal-lt)}
+.switch .arrow{font:700 1.6rem var(--serif);color:var(--terra)}
+@media (max-width:560px){.switch{grid-template-columns:1fr}.switch .arrow{transform:rotate(90deg);justify-self:center}}
+
+/* toc */
+nav.toc ol{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:.35rem .8rem;border-radius:8px;font-size:.9rem}
+nav.toc a::before{content:counter(t) ". ";color:var(--terra-dk);font-weight:700}
+nav.toc a:hover,nav.toc a:focus{background:var(--sun)}
+
+/* directions */
+.directions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem;padding:0;list-style:none}
+.directions li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;position:relative}
+.directions li b{display:block;font-family:var(--serif);color:var(--teal);margin-bottom:.25rem}
+
+/* ---------- 1. YES AND: CHAIN ---------- */
+.chain{list-style:none;margin:2.5rem 0 0;padding:0;position:relative}
+.chain::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:6px;border-radius:3px;
+  background:repeating-linear-gradient(to bottom,var(--terra) 0 18px,var(--gold) 18px 24px)}
+.chain li{position:relative;margin:0 0 1rem;padding-left:74px}
+.chain li .link{position:absolute;left:10px;top:.55rem;width:40px;height:40px;border-radius:50%;
+  background:var(--paper);border:5px solid var(--terra);display:grid;place-items:center;font:700 .8rem var(--sans);color:var(--terra-dk)}
+.chain li .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;box-shadow:0 3px 0 var(--paper2)}
+.chain li .yes{display:block;font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.15rem}
+.chain li.seed .link{background:var(--terra);color:#fff;width:48px;height:48px;left:6px}
+.chain li.seed .card{background:var(--sun);border-color:var(--gold)}
+.chain li.reveal{opacity:0;transform:translateX(-14px);transition:opacity .5s ease, transform .5s ease}
+.chain li.reveal.in{opacity:1;transform:none}
+.chain-end{padding-left:74px;font-family:var(--hand);color:var(--terra-dk);font-size:1.1rem}
+
+/* ---------- 2. ROUND ROBIN: SHEETS ---------- */
+.roles{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.roles li{display:flex;align-items:center;gap:.45rem;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem .25rem .3rem}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:700 .7rem var(--sans)}
+.r-seo{background:#7a3e8e}.r-bld{background:var(--teal)}.r-hr{background:var(--terra-dk)}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2rem}
+@media (max-width:900px){.sheets{grid-template-columns:1fr}}
+.sheet{background:#fffdf7;border:1px solid #e6dcc6;padding:1.2rem 1.1rem 1rem 2.6rem;position:relative;
+  background-image:linear-gradient(to right,transparent 1.9rem,#e9a1a1 1.9rem,#e9a1a1 calc(1.9rem + 1px),transparent calc(1.9rem + 1px)),
+  repeating-linear-gradient(to bottom,transparent 0 1.85rem,#dbe6ee 1.85rem calc(1.85rem + 1px));
+  box-shadow:6px 6px 0 var(--paper2),12px 12px 0 #ece2cc;}
+.sheet:nth-child(1){transform:rotate(-1deg)}
+.sheet:nth-child(2){transform:rotate(.8deg)}
+.sheet:nth-child(3){transform:rotate(-.5deg)}
+@media (max-width:900px){.sheet{transform:none!important}}
+.sheet h3{font-family:var(--hand);font-size:1.3rem;color:var(--ink)}
+.sheet ol{list-style:none;margin:0;padding:0}
+.sheet li{padding:.35rem 0 .55rem;border-bottom:1px dotted transparent;font-size:.95rem}
+.sheet li .who{display:flex;align-items:center;gap:.35rem;font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.1rem}
+.pass{font-family:var(--hand);color:var(--terra-dk);font-size:.85rem;text-align:right;margin-top:.4rem}
+.loose{margin-top:2.8rem}
+.loose h3{font-family:var(--serif)}
+.stickies{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;list-style:none;padding:0}
+.stickies li{background:var(--sun);padding:1rem;font-size:.93rem;box-shadow:0 6px 10px -6px rgba(0,0,0,.35);position:relative}
+.stickies li:nth-child(even){background:#e2f0d9}
+.stickies li:nth-child(3n){background:var(--rose)}
+.stickies li::before{content:"";position:absolute;top:-8px;left:50%;width:60px;height:16px;margin-left:-30px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06)}
+
+/* ---------- 3. RANDOM STIMULATION: WORD CARDS ---------- */
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:2rem}
+.word{border-radius:18px;background:#fff;border:2px solid var(--ink);overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--ink)}
+.word .face{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;background:var(--teal);color:#fff}
+.word:nth-child(even) .face{background:var(--terra-dk)}
+.word .face svg{flex:none;width:44px;height:44px}
+.word .face h3{font-size:1.5rem;color:#fff;margin:0;text-transform:lowercase;font-style:italic}
+.word ul{margin:0;padding:1rem 1.1rem 1.1rem 2.2rem;font-size:.95rem}
+.word li{margin:.35rem 0}
+
+/* ---------- 4. ROLE PLAYING: BUBBLES ---------- */
+.cast{display:grid;gap:2rem;margin-top:2rem}
+.speaker{display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:start}
+.speaker:nth-child(even){grid-template-columns:1fr 96px}
+.speaker:nth-child(even) .avatar{order:2}
+@media (max-width:560px){.speaker,.speaker:nth-child(even){grid-template-columns:1fr}.speaker:nth-child(even) .avatar{order:0}}
+.avatar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;font:700 .8rem/1.2 var(--sans);color:var(--muted)}
+.avatar .face{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 1.4rem var(--serif);border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+@media (max-width:560px){.avatar{flex-direction:row;text-align:left}.avatar .face{width:44px;height:44px;font-size:1rem}}
+.bubbles{display:flex;flex-direction:column;gap:.6rem}
+.speaker:nth-child(even) .bubbles{align-items:flex-end}
+.bubble{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:.7rem 1rem;max-width:62ch}
+.bubble.quote{font-family:var(--serif);font-size:1.05rem}
+.speaker:nth-child(odd) .bubble:first-child::before{content:"";position:absolute;left:-9px;top:16px;width:16px;height:16px;background:#fff;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
+.speaker:nth-child(even) .bubble:first-child::before{content:"";position:absolute;right:-9px;top:16px;width:16px;height:16px;background:#fff;border-right:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+@media (max-width:560px){.bubble::before{display:none}}
+.bubble.rejected{background:#f1ece4;color:var(--muted);border-style:dashed}
+.bubble.rejected .tag{display:inline-block;font:700 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--muted);color:#fff;border-radius:4px;padding:.1rem .4rem;margin-right:.4rem}
+.bubble.extra{background:var(--teal-lt);border-color:#a9cfc8}
+
+/* ---------- 5. PRICING / QUEBEC / WILDCARDS ---------- */
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.4rem;margin-top:2rem;list-style:none;padding:0}
+.tag-card{position:relative;background:#fff;border:2px solid var(--terra);border-radius:10px 10px 10px 10px;padding:1.4rem 1rem 1rem 1.4rem;clip-path:polygon(0 0,88% 0,100% 18%,100% 100%,0 100%)}
+.tag-card::after{content:"";position:absolute;top:10px;right:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--terra);background:var(--paper)}
+.tag-card .price{font:700 1.7rem var(--serif);color:var(--terra-dk);display:block}
+.tag-card .tier{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.tag-card p{margin:.4rem 0 0;font-size:.92rem}
+.qc{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:760px){.qc{grid-template-columns:1fr}}
+.route{list-style:none;margin:1rem 0 0;padding:0;border-left:4px dotted var(--teal);padding-left:1.2rem}
+.route li{position:relative;margin:0 0 1rem}
+.route li::before{content:"";position:absolute;left:-1.72rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--paper)}
+.stamp{border:3px double var(--teal);color:var(--teal);border-radius:12px;padding:1rem 1.2rem;transform:rotate(-2deg);background:#fff}
+.stamp b{font-family:var(--serif);font-size:1.6rem;display:block}
+.wild{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:1rem;list-style:none;padding:0}
+.wild li{background:var(--night);color:#f5efe2;border-radius:14px;padding:1.2rem;position:relative;min-height:150px;border:2px solid var(--gold)}
+.wild li::before{content:"W";position:absolute;top:.5rem;right:.8rem;font:700 1.2rem var(--serif);color:var(--gold)}
+
+/* ---------- 6. SYNTHESIS (CLIMAX) ---------- */
+section.climax{background:var(--night);color:#f5efe2;border:0;padding:5rem 0;position:relative;overflow:hidden}
+.climax::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 15% 10%,rgba(201,154,46,.22),transparent 40%),
+  radial-gradient(circle at 90% 85%,rgba(180,83,42,.25),transparent 45%);pointer-events:none}
+.climax .wrap{position:relative}
+.climax .kicker{color:var(--gold)}
+.climax h2{color:#fff}
+.climax a{color:#ffd88a}
+.verdict{margin:2rem 0 2.5rem;padding:2rem;border-radius:22px;background:linear-gradient(135deg,#fff7e3,#fde9b8);color:var(--ink);border:3px solid var(--gold);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.verdict .kicker{color:var(--terra-dk)}
+.verdict p.big{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.35;margin:0}
+.verdict p.big strong{color:var(--terra-dk)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.pillar{background:var(--night2);border:1px solid #3d5555;border-radius:16px;padding:1.2rem 1.3rem}
+.pillar h3{color:var(--gold);font-size:1.15rem}
+.pillar p{margin:.3rem 0 0;color:#e8e1d2}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:2.5rem 0;text-align:center}
+@media (max-width:620px){.trio{grid-template-columns:1fr}}
+.trio div{border:2px solid var(--gold);border-radius:999px;padding:.8rem;font-family:var(--serif)}
+.trio small{display:block;font-family:var(--sans);color:#cfc6b4;font-size:.8rem}
+.trio-cap{text-align:center;max-width:60ch;margin:0 auto;color:#e8e1d2}
+.aside-list{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:760px){.aside-list{grid-template-columns:1fr}}
+.shelf{border:1px dashed #6f8584;border-radius:16px;padding:1.2rem 1.3rem;color:#d6cfbf}
+.shelf h3{color:#fff}
+.caution{border:3px solid #f0b23a;background:#3a2c12;border-radius:16px;padding:1.2rem 1.3rem;color:#fff3d6}
+.caution h3{color:#ffcf6b}
+.caution .sign{display:inline-grid;place-items:center;width:30px;height:30px;background:#f0b23a;color:#2a1d05;font:900 1.1rem var(--serif);clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:6px;margin-right:.5rem;vertical-align:middle}
+
+footer{padding:2.5rem 0 3rem;text-align:center;color:var(--muted);font-size:.9rem}
+footer .sig{font-family:var(--hand);font-size:1.3rem;color:var(--terra-dk);display:block;margin-bottom:.3rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#synthesis">Skip to the recommended idea</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Brainstorm keepsake &middot; 9 December 2026</p>
+        <h1>Looking for the idea for <em>Complice</em></h1>
+        <p class="tagline">Your compliance sidekick.</p>
+        <div class="goal">
+          <p style="margin:0"><strong>Topic.</strong> Find the SaaS idea for Complice: compliance help for Ontario businesses first, Quebec later.</p>
+          <p style="margin:.5rem 0 0"><strong>Goal.</strong> One idea a solo developer can build and run, that customers find through search (no ads), and that ports to Quebec.</p>
+        </div>
+        <ul class="meta" aria-label="Session facts">
+          <li>4 techniques</li><li>Session in English and French</li><li>Status: complete</li>
+        </ul>
+      </div>
+      <svg class="sidekick" viewBox="0 0 300 300" role="img" aria-labelledby="sk-t">
+        <title id="sk-t">Two figures side by side: a small business owner and a sidekick holding a clipboard with checkmarks</title>
+        <circle cx="150" cy="150" r="140" fill="#f3ead8"/>
+        <circle cx="150" cy="150" r="140" fill="none" stroke="#d9cdb6" stroke-width="2" stroke-dasharray="6 8"/>
+        <!-- owner -->
+        <circle cx="105" cy="105" r="28" fill="#b4532a"/>
+        <path d="M60 240 q0-80 45-80 q45 0 45 80z" fill="#b4532a"/>
+        <!-- sidekick -->
+        <circle cx="195" cy="118" r="24" fill="#1f5f5b"/>
+        <path d="M155 240 q0-70 40-70 q40 0 40 70z" fill="#1f5f5b"/>
+        <!-- arm around -->
+        <path d="M165 190 q-20 -5 -35 5" stroke="#1f5f5b" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- clipboard -->
+        <rect x="205" y="168" width="52" height="66" rx="6" fill="#fffdf7" stroke="#2a2420" stroke-width="3"/>
+        <rect x="220" y="162" width="22" height="10" rx="3" fill="#c99a2e"/>
+        <path d="M213 188 l5 5 l9 -10 M213 206 l5 5 l9 -10 M213 224 l5 5 l9 -10" stroke="#1f5f5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M232 190 h16 M232 208 h16 M232 226 h16" stroke="#5c5249" stroke-width="3" stroke-linecap="round"/>
+        <!-- maple leaf hint -->
+        <path d="M150 36 l6 14 l12 -5 l-4 13 l12 2 l-14 12 l2 8 l-14 -4 l-14 4 l2 -8 l-14 -12 l12 -2 l-4 -13 l12 5z" fill="#c99a2e"/>
+      </svg>
+    </div>
+
+    <div class="switch" aria-label="How the session ran">
+      <div class="pill"><strong>Started as:</strong> facilitator mode, with the user generating ideas</div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="pill on"><strong>Switched to:</strong> &ldquo;Ideate for me&rdquo;, so the coach generated the ideas</div>
+    </div>
+
+    <nav class="toc" aria-label="Sections">
+      <ol>
+        <li><a href="#course">Setting course</a></li>
+        <li><a href="#yesand">Yes And Building</a></li>
+        <li><a href="#roundrobin">Brain Writing Round Robin</a></li>
+        <li><a href="#random">Random Stimulation</a></li>
+        <li><a href="#roles">Role Playing</a></li>
+        <li><a href="#final">Pricing, Quebec, wildcards</a></li>
+        <li><a href="#synthesis">The idea</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="course" aria-labelledby="course-h">
+  <div class="wrap">
+    <p class="kicker">Before the first idea</p>
+    <h2 id="course-h">Setting course</h2>
+    <p class="lede">The session started on compliance documents, then the frame moved. These decisions shaped every idea that followed.</p>
+    <ul class="directions">
+      <li><b>Ontario first</b>Build for Ontario first; Quebec version comes later from the same idea.</li>
+      <li><b>One developer</b>Stay the only developer (solo-runnable product).</li>
+      <li><b>Found through search</b>Customers must find it through search (inbound/SEO), little or no paid advertising.</li>
+      <li><b>Topic widened</b>The SaaS idea itself is still open, not only document compliance; goal is to find the idea (Ontario, solo dev, search-driven).</li>
+      <li><b>Stance switched</b>User switched stance to Ideate for me: coach generates the ideas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= YES AND ================= -->
+<section id="yesand" aria-labelledby="ya-h">
+  <div class="wrap">
+    <p class="kicker">Technique 1</p>
+    <h2 id="ya-h">Yes And Building</h2>
+    <p class="lede">One seed, then every link says &ldquo;yes, and&rdquo; to the one before it. The chain grew from a simple checklist into a full employer toolkit.</p>
+    <ol class="chain" id="chain">
+      <li class="seed"><span class="link" aria-hidden="true">0</span><div class="card"><span class="yes">Seed</span>A checklist telling an Ontario business which written policies the law requires at its headcount (harassment, violence, disconnecting from work, electronic monitoring, health and safety)</div></li>
+      <li><span class="link" aria-hidden="true">1</span><div class="card"><span class="yes">Yes, and</span>the checklist asks 3 questions (employees, sector, city) and returns only the obligations that apply, with a plain-language why</div></li>
+      <li><span class="link" aria-hidden="true">2</span><div class="card"><span class="yes">Yes, and</span>each missing policy can be generated from a template filled with the business data, ready to sign</div></li>
+      <li><span class="link" aria-hidden="true">3</span><div class="card"><span class="yes">Yes, and</span>the generated policy is dated and versioned, so the owner can prove when it was adopted if an inspector asks</div></li>
+      <li><span class="link" aria-hidden="true">4</span><div class="card"><span class="yes">Yes, and</span>when a law changes (Working for Workers acts come almost every year), Complice emails which policy must be updated and offers the new version in one click</div></li>
+      <li><span class="link" aria-hidden="true">5</span><div class="card"><span class="yes">Yes, and</span>an annual review reminder, because the harassment policy and program must be reviewed at least once a year</div></li>
+      <li><span class="link" aria-hidden="true">6</span><div class="card"><span class="yes">Yes, and</span>an employee acknowledgment link: each worker reads the policy on the phone and signs, the owner gets a register of who signed</div></li>
+      <li><span class="link" aria-hidden="true">7</span><div class="card"><span class="yes">Yes, and</span>the register doubles as proof of training (worker awareness, WHMIS) with certificates uploaded per employee</div></li>
+      <li><span class="link" aria-hidden="true">8</span><div class="card"><span class="yes">Yes, and</span>a single Compliance score per business (green/yellow/red) that the owner can show to a client, insurer or bank</div></li>
+      <li><span class="link" aria-hidden="true">9</span><div class="card"><span class="yes">Yes, and</span>a public badge Complice Verified that a contractor can put on the website and in tenders</div></li>
+      <li><span class="link" aria-hidden="true">10</span><div class="card"><span class="yes">Yes, and</span>contractors bidding for municipalities and large clients must often prove H&amp;S programs; Complice exports the full prequalification package</div></li>
+      <li><span class="link" aria-hidden="true">11</span><div class="card"><span class="yes">Yes, and</span>job postings: from Jan 2026, Ontario employers with 25+ employees must disclose pay ranges, AI use in screening, whether the job is a real vacancy; Complice checks a job posting before it goes live</div></li>
+      <li><span class="link" aria-hidden="true">12</span><div class="card"><span class="yes">Yes, and</span>a free public job-posting checker (paste text, get errors) as the SEO magnet that brings the traffic</div></li>
+      <li><span class="link" aria-hidden="true">13</span><div class="card"><span class="yes">Yes, and</span>the checker also flags the Canadian-experience requirement ban and missing 45-day interview follow-up</div></li>
+      <li><span class="link" aria-hidden="true">14</span><div class="card"><span class="yes">Yes, and</span>after the posting, Complice tracks the 45-day deadline to answer interviewed candidates and sends the template reply</div></li>
+      <li><span class="link" aria-hidden="true">15</span><div class="card"><span class="yes">Yes, and</span>employment contracts: Ontario courts keep striking down termination clauses; a contract checker flags risky clauses (non-compete, termination, for-cause wording)</div></li>
+      <li><span class="link" aria-hidden="true">16</span><div class="card"><span class="yes">Yes, and</span>the checker explains each red flag in plain words and offers a safer clause reviewed by a partner lawyer</div></li>
+      <li><span class="link" aria-hidden="true">17</span><div class="card"><span class="yes">Yes, and</span>a Send to a lawyer button with a fixed-price review from a partner firm, Complice earns a referral fee</div></li>
+      <li><span class="link" aria-hidden="true">18</span><div class="card"><span class="yes">Yes, and</span>new written information to give employees before the first day (employer name, pay, hours) generated automatically from the hiring form</div></li>
+      <li><span class="link" aria-hidden="true">19</span><div class="card"><span class="yes">Yes, and</span>an onboarding pack: contract, required info sheet, ESA poster, policies to sign, all in one link to the new hire</div></li>
+      <li><span class="link" aria-hidden="true">20</span><div class="card"><span class="yes">Yes, and</span>the same pack in French and English, ready for the Quebec version later</div></li>
+      <li><span class="link" aria-hidden="true">21</span><div class="card"><span class="yes">Yes, and</span>an offboarding pack: termination letter checked against ESA minimum notice and severance, Record of Employment reminder</div></li>
+      <li><span class="link" aria-hidden="true">22</span><div class="card"><span class="yes">Yes, and</span>a notice and severance calculator (free, public, SEO) that leads into the paid letter generator</div></li>
+      <li><span class="link" aria-hidden="true">23</span><div class="card"><span class="yes">Yes, and</span>per-city bylaw add-ons (Toronto, Ottawa, Mississauga) for licences and signs, sold as extra modules</div></li>
+      <li><span class="link" aria-hidden="true">24</span><div class="card"><span class="yes">Yes, and</span>an accountant/bookkeeper portal where one professional manages compliance for 30 small clients</div></li>
+    </ol>
+    <p class="chain-end">24 links from one checklist.</p>
+  </div>
+</section>
+
+<!-- ================= ROUND ROBIN ================= -->
+<section id="roundrobin" aria-labelledby="rr-h">
+  <div class="wrap">
+    <p class="kicker">Technique 2</p>
+    <h2 id="rr-h">Brain Writing Round Robin</h2>
+    <p class="lede">Three sheets passed between three imagined writers. Each round, the next person adds a line to what is already on the page.</p>
+    <ul class="roles" aria-label="Writers">
+      <li><span class="dot r-seo" aria-hidden="true">S</span>SEO marketer</li>
+      <li><span class="dot r-bld" aria-hidden="true">B</span>Solo SaaS builder</li>
+      <li><span class="dot r-hr" aria-hidden="true">H</span>Ontario HR consultant</li>
+    </ul>
+
+    <div class="sheets">
+      <article class="sheet" aria-labelledby="sa">
+        <h3 id="sa">Sheet A: the search pages</h3>
+        <ol>
+          <li><span class="who"><span class="dot r-seo" aria-hidden="true">S</span>Round 1 &middot; SEO</span>One landing page per obligation and per question people google: do I need a harassment policy Ontario, right to disconnect policy template, electronic monitoring policy Ontario</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 2 &middot; Builder</span>Those pages are generated from the same rules database that powers the app, so every page stays accurate when a rule changes</li>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 3 &middot; HR</span>Each page ends with Check if this applies to you in 30 seconds, the free mini-quiz is the funnel</li>
+          <li><span class="who"><span class="dot r-seo" aria-hidden="true">S</span>Round 4 &middot; SEO</span>Free downloadable template on every page in exchange for an email, then nurture emails on the next obligation</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 5 &middot; Builder</span>Programmatic pages by sector x obligation (restaurant + WHMIS, construction + H&amp;S rep, retail + violence policy) = hundreds of long-tail pages</li>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 6 &middot; HR</span>A What changed in Ontario employment law this year page updated each January, a yearly traffic spike</li>
+        </ol>
+        <p class="pass">passed &rarr;</p>
+      </article>
+      <article class="sheet" aria-labelledby="sb">
+        <h3 id="sb">Sheet B: the engine</h3>
+        <ol>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 1 &middot; Builder</span>The product core is a rules engine: business profile in, list of obligations with deadlines out</li>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 2 &middot; HR</span>Profile questions an owner can answer without a lawyer: headcount, sector, unionized or not, provinces, uses AI to hire, has vehicles</li>
+          <li><span class="who"><span class="dot r-seo" aria-hidden="true">S</span>Round 3 &middot; SEO</span>The rules engine powers a free Ontario Employer Obligations Report PDF, shareable, links back</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 4 &middot; Builder</span>The same engine with a Quebec rules file = Complice Quebec without rewriting the app</li>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 5 &middot; HR</span>Deadlines become a compliance calendar (annual return, AODA report, policy reviews, WSIB) synced to Google/Outlook</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 6 &middot; Builder</span>Stripe subscription with three tiers by headcount, no sales calls, no demos, self-serve only</li>
+        </ol>
+        <p class="pass">passed &rarr;</p>
+      </article>
+      <article class="sheet" aria-labelledby="sc">
+        <h3 id="sc">Sheet C: the inspector visit</h3>
+        <ol>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 1 &middot; HR</span>Owners fear the inspector visit; a Mock inspection walkthrough that asks what a Ministry of Labour inspector would ask</li>
+          <li><span class="who"><span class="dot r-seo" aria-hidden="true">S</span>Round 2 &middot; SEO</span>Blog series What happens during a Ministry of Labour inspection with real orders anonymized from public data</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 3 &middot; Builder</span>An Inspection binder button generating one PDF with every policy, training record and poster proof</li>
+          <li><span class="who"><span class="dot r-hr" aria-hidden="true">H</span>Round 4 &middot; HR</span>Add the workplace harassment investigation kit: complaint form, investigation steps, report template</li>
+          <li><span class="who"><span class="dot r-seo" aria-hidden="true">S</span>Round 5 &middot; SEO</span>The investigation kit gets searched in panic moments (employee filed a harassment complaint what now), high intent traffic</li>
+          <li><span class="who"><span class="dot r-bld" aria-hidden="true">B</span>Round 6 &middot; Builder</span>Sell the investigation kit as a one-time purchase, upsell to subscription</li>
+        </ol>
+        <p class="pass">back to the table</p>
+      </article>
+    </div>
+
+    <div class="loose">
+      <h3>Loose notes left on the table</h3>
+      <ul class="stickies">
+        <li>AODA accessibility compliance report (due every 3 years for 20+ employees) as a guided form with reminder</li>
+        <li>Website accessibility quick scan for AODA (WCAG) as a free tool, paid monitoring after</li>
+        <li>Ontario annual return and business name renewal (every 5 years) reminders for sole props and corporations</li>
+        <li>Residential landlords: standard lease form, N4/N12 notices, rent increase guideline checker, a huge search market of small landlords</li>
+        <li>Construction Act: prompt payment invoices and holdback deadlines tracker for small contractors</li>
+        <li>WSIB clearance certificate tracker for general contractors who hire subcontractors</li>
+        <li>Home services and renovation contracts checked against Consumer Protection Act rules (cancellation period, required content)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RANDOM STIMULATION ================= -->
+<section id="random" aria-labelledby="rs-h">
+  <div class="wrap">
+    <p class="kicker">Technique 3</p>
+    <h2 id="rs-h">Random Stimulation</h2>
+    <p class="lede">Eight words drawn from outside compliance. Each card was turned over and pushed until it gave up an idea.</p>
+    <div class="deck">
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M18 40 L20 14 h4 l2 26z" fill="#fff"/><rect x="17" y="8" width="10" height="7" fill="#fde9b8"/><path d="M27 11 L42 5 M27 11 L42 17" stroke="#fde9b8" stroke-width="2"/><path d="M14 8 h16 l-8 -6z" fill="#fff"/></svg><h3>Lighthouse</h3></div>
+        <ul>
+          <li>A single weekly signal email: you are safe this week / one thing needs you, nothing else</li>
+          <li>A public Ontario law-change feed (RSS + email) for small businesses, the free beacon that builds the audience</li>
+          <li>Warn before the rock: alert 60 days before a new obligation starts (example Jan 2026 job-posting rules)</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="3" width="28" height="38" rx="3" fill="#fff"/><rect x="12" y="7" width="14" height="22" fill="#8e3d1c"/><path d="M12 14 h14 M12 21 h14 M19 7 v22" stroke="#fde9b8" stroke-width="1.5"/><rect x="29" y="9" width="4" height="10" fill="#8e3d1c"/><rect x="12" y="33" width="20" height="4" fill="#8e3d1c"/></svg><h3>Vending machine</h3></div>
+        <ul>
+          <li>Fixed-price documents: pick the policy, pay 29 dollars, get it instantly, no subscription needed</li>
+          <li>A document store per obligation that monetizes one-time visitors who never subscribe</li>
+          <li>Bundles by situation: I am hiring my first employee, I reached 25 employees, I am firing someone</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="4" width="26" height="36" rx="3" fill="#fff"/><circle cx="22" cy="18" r="7" fill="none" stroke="#1f5f5b" stroke-width="2"/><path d="M15 18 h14 M22 11 q-4 7 0 14 q4 -7 0 -14" stroke="#1f5f5b" stroke-width="1.5" fill="none"/><path d="M14 31 h16" stroke="#1f5f5b" stroke-width="2"/></svg><h3>Passport</h3></div>
+        <ul>
+          <li>A compliance passport per business that stamps each obligation as completed with date and proof</li>
+          <li>Per-employee passport (trainings, signed policies) that follows the worker in staffing agencies</li>
+          <li>A passport a business can share by link with a client doing vendor due diligence</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#fff"/><circle cx="22" cy="22" r="12" fill="none" stroke="#8e3d1c" stroke-width="3" stroke-dasharray="40 40"/><path d="M22 22 L30 14" stroke="#8e3d1c" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="22" r="3" fill="#8e3d1c"/></svg><h3>Thermostat</h3></div>
+        <ul>
+          <li>Thresholds: headcount crossing 6, 20, 25, 50 triggers new obligations; Complice watches payroll headcount and warns</li>
+          <li>Integrate with payroll (Wagepoint, QuickBooks Payroll) to read headcount automatically</li>
+          <li>Growth milestones email: congratulations on 25 employees, here are the 4 new rules</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="2" fill="#fff"/><path d="M13 12 h18 M13 18 h18 M13 24 h12 M13 30 h15" stroke="#1f5f5b" stroke-width="2"/><circle cx="31" cy="30" r="4" fill="#c99a2e"/></svg><h3>Recipe</h3></div>
+        <ul>
+          <li>Step-by-step recipes for situations (my employee is pregnant, an employee quit without notice, a worker got hurt) with the documents at each step</li>
+          <li>Situation pages are perfect search content because people google the situation, not the law name</li>
+          <li>A WSIB injury recipe: Form 7 deadline (3 days), return-to-work offer, documents in order</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 10 q12 -8 24 0 q2 10 -3 18 l-3 12 q-2 3 -3 0 l-2 -9 q-1 -3 -2 0 l-2 9 q-1 3 -3 0 l-3 -12 q-5 -8 -3 -18z" fill="#fff"/><path d="M30 12 l3 -3" stroke="#fde9b8" stroke-width="2"/></svg><h3>Dentist</h3></div>
+        <ul>
+          <li>A yearly compliance checkup appointment (30-minute self-review) that renews the subscription value</li>
+          <li>A semi-annual reminder with a cleaning list of outdated documents to refresh</li>
+          <li>X-ray = upload all your existing documents, Complice reads them and lists what is missing or outdated (AI document review)</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 q-11 0 -11 11 q0 9 11 25 q11 -16 11 -25 q0 -11 -11 -11z" fill="#fff"/><circle cx="22" cy="15" r="4.5" fill="#1f5f5b"/></svg><h3>GPS</h3></div>
+        <ul>
+          <li>A guided onboarding path from zero (new business) to fully compliant, with progress bar and estimated time</li>
+          <li>Recalculating: when the business changes (new location, first vehicle, first contractor) the route updates</li>
+        </ul>
+      </article>
+      <article class="word">
+        <div class="face"><svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="16" rx="16" ry="6" fill="#fff"/><path d="M8 16 v6 q14 8 28 0 v-6" fill="#fff"/><circle cx="22" cy="19" r="2.5" fill="#8e3d1c"/><path d="M14 30 q2 -3 0 -6 M22 34 q2 -4 0 -8 M30 30 q2 -3 0 -6" stroke="#fde9b8" stroke-width="2" fill="none"/></svg><h3>Smoke detector</h3></div>
+        <ul>
+          <li>Monitor the business own website and job ads for non-compliant wording, alert silently</li>
+          <li>Detect expired items (first aid certificate, WSIB clearance, insurance) from uploaded documents</li>
+          <li>A Chrome extension that checks a job posting while the owner writes it on Indeed</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLE PLAYING ================= -->
+<section id="roles" aria-labelledby="rp-h">
+  <div class="wrap">
+    <p class="kicker">Technique 4</p>
+    <h2 id="rp-h">Role Playing</h2>
+    <p class="lede">The coach stepped into the shoes of everyone who would meet Complice, including the developer and Google itself.</p>
+    <div class="cast">
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#b4532a" aria-hidden="true">R</span><h3 style="font:inherit;margin:0">Restaurant owner<br>(14 staff)</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I have no time, tell me only what I must do, in 10 minutes, on my phone between services</p>
+          <p class="bubble quote">I fear a fine more than I want perfect policies, sell me peace of mind, not software</p>
+          <p class="bubble quote">I will pay 30-50 dollars a month if it replaces the HR consultant I cannot afford</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#1f5f5b" aria-hidden="true">B</span><h3 style="font:inherit;margin:0">Bookkeeper</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I already have 40 small clients asking me HR questions; give me a multi-client dashboard and I bring all of them</p>
+          <p class="bubble quote">White-label it under my firm name and I sell it as my service, wholesale pricing per client</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#4a3b6b" aria-hidden="true">L</span><h3 style="font:inherit;margin:0">Employment lawyer</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I will not let a SaaS give legal advice, but I love qualified leads with documents already organized</p>
+          <p class="bubble">Partner directory with fixed-fee packages (contract review 300 dollars) and Complice gets 10-20 percent</p>
+          <p class="bubble quote">I can review and sign off the templates yearly, a reviewed-by badge builds trust</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#6b5a2a" aria-hidden="true">S</span><h3 style="font:inherit;margin:0">Small landlord<br>(3 units)</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I google N12 form every time, a tool that fills LTB forms correctly and tracks deadlines would save me</p>
+          <p class="bubble">Landlords are a separate market and audience, maybe a second Complice product later</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#2f6a3a" aria-hidden="true">J</span><h3 style="font:inherit;margin:0">Job seeker</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I want to know if the posting respects the new rules (pay range), a public posting checker gives me power</p>
+          <p class="bubble rejected"><span class="tag">Rejected</span>Anonymous reports of non-compliant postings, risky, rejected as too adversarial for a warm brand</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#33424f" aria-hidden="true">I</span><h3 style="font:inherit;margin:0">Inspector</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">Show me the policy, the program, the training records, and the annual review date, nothing else</p>
+          <p class="bubble">The inspection binder idea is validated by what the inspector actually asks</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#8e3d1c" aria-hidden="true">D</span><h3 style="font:inherit;margin:0">The solo developer</h3></div>
+        <div class="bubbles">
+          <p class="bubble quote">I can maintain one rules database, templates, and a calculator; I cannot maintain city-by-city bylaws</p>
+          <p class="bubble quote">No phone support; everything must be self-serve, with an FAQ and a lawyer partner for hard cases</p>
+          <p class="bubble quote">Start with employment law only (ESA, OHSA policies, job postings), it is stable, shared by every employer and highly searched</p>
+          <p class="bubble quote">The yearly law changes are the moat: competitors with static templates go stale, Complice updates automatically</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#2a5aa0" aria-hidden="true">G</span><h3 style="font:inherit;margin:0">Google</h3></div>
+        <div class="bubbles">
+          <p class="bubble">Rewards pages that answer the exact question with up-to-date dates and sources; cite e-Laws links on every page</p>
+          <p class="bubble">Free calculators and checkers earn backlinks from blogs, Reddit and chambers of commerce</p>
+          <p class="bubble">Bilingual pages double the keyword surface; French pages for Ontario francophones and later Quebec</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#5c5249" aria-hidden="true">C</span><h3 style="font:inherit;margin:0">Chamber of commerce</h3></div>
+        <div class="bubbles">
+          <p class="bubble extra">Partner to offer Complice free tier to members, a no-ads distribution channel</p>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="avatar"><span class="face" style="background:#3e6b6b" aria-hidden="true">$</span><h3 style="font:inherit;margin:0">Insurer</h3></div>
+        <div class="bubbles">
+          <p class="bubble extra">Lower premium or discount for businesses with documented H&amp;S program, possible partnership later</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING / QUEBEC / WILDCARDS ================= -->
+<section id="final" aria-labelledby="fn-h">
+  <div class="wrap">
+    <p class="kicker">Closing round</p>
+    <h2 id="fn-h">Pricing, the road to Quebec, and three wildcards</h2>
+
+    <h3 style="margin-top:2rem">Price tags</h3>
+    <ul class="tags">
+      <li class="tag-card"><span class="tier">Free tier</span><span class="price">$0</span><p>Obligations report + 1 policy</p></li>
+      <li class="tag-card"><span class="tier">Essentials</span><span class="price">$29<small style="font-size:.9rem">/month</small></span><p>Under 25 employees</p></li>
+      <li class="tag-card"><span class="tier">Growth</span><span class="price">$59<small style="font-size:.9rem">/month</small></span><p>25-99 employees</p></li>
+      <li class="tag-card"><span class="tier">Document store</span><span class="price">$29-99</span><p>One-time, for visitors who will never subscribe</p></li>
+      <li class="tag-card"><span class="tier">Accountant plan</span><span class="price">$149<small style="font-size:.9rem">/month</small></span><p>For 25 client businesses</p></li>
+    </ul>
+
+    <div class="qc">
+      <div>
+        <h3>The Quebec port</h3>
+        <ol class="route">
+          <li>Same engine with Quebec rules: CNESST psychological harassment policy, Law 25 privacy officer and policy, Charter of the French language for contracts and postings</li>
+          <li>Law 25 becomes a module of Complice Quebec instead of a separate product</li>
+          <li>The bilingual templates written for Ontario francophones are the starting point for Quebec</li>
+        </ol>
+      </div>
+      <div>
+        <h3>The name</h3>
+        <div class="stamp">
+          <b>Complice</b>
+          Works in English as an accomplice for compliance; tagline <em>Your compliance sidekick</em>.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem">Wildcards</h3>
+    <ul class="wild">
+      <li>Complice answers by email: forward any HR question, get a sourced answer with the right template (AI plus rules, with limits)</li>
+      <li>A yearly Ontario Small Employer Compliance Report from anonymized data, press coverage and backlinks</li>
+      <li>A 5-minute Am I compliant? test that gives a score and becomes the viral entry point</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SYNTHESIS ================= -->
+<section id="synthesis" class="climax" aria-labelledby="sy-h">
+  <div class="wrap">
+    <p class="kicker">Where it all landed</p>
+    <h2 id="sy-h">The idea</h2>
+
+    <div class="verdict">
+      <p class="kicker">Recommended idea</p>
+      <p class="big"><strong>Complice Ontario</strong> = an employer compliance assistant for small businesses (5-99 employees): a rules engine turns a short business profile into the list of required policies, notices and deadlines, generates the documents, collects employee signatures, and keeps everything up to date when the law changes</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar"><h3>Why it fits</h3><p>One stable domain (ESA + OHSA employment law) shared by every employer, maintainable by one developer through a rules database; no city bylaws at first</p></div>
+      <div class="pillar"><h3>Why it fits search</h3><p>Owners google situations (do I need a harassment policy, job posting pay range Ontario 2026, how much severance); free checkers and calculators built on the same rules engine are the SEO magnets, so no ads</p></div>
+      <div class="pillar"><h3>Wedge for launch</h3><p>The 2026 job-posting rules (pay ranges, AI disclosure, vacancy disclosure, 45-day reply) are new and searched now; a free job-posting checker is the first public tool</p></div>
+      <div class="pillar"><h3>Moat</h3><p>Annual law changes (Working for Workers acts) make static templates stale; automatic updates justify a subscription</p></div>
+      <div class="pillar"><h3>Distribution without ads</h3><p>Bookkeepers/accountants multi-client portal and chambers of commerce, plus partner lawyers for paid referrals; Complice never gives legal advice</p></div>
+      <div class="pillar"><h3>Quebec later</h3><p>Same engine with a Quebec rules file (CNESST harassment policy, Law 25, French language charter), so Law 25 becomes a module, not a separate product</p></div>
+    </div>
+
+    <h3 class="vh">Three ideas are one</h3>
+    <div class="trio" aria-hidden="true">
+      <div>Compliance passport<small>seen by the owner</small></div>
+      <div>Inspection binder<small>seen by the inspector</small></div>
+      <div>Compliance score<small>seen by the client</small></div>
+    </div>
+    <p class="trio-cap"><strong>Three ideas are one:</strong> the compliance passport, the inspection binder and the compliance score are the same feature (proof of compliance) seen by owner, inspector and client.</p>
+
+    <div class="aside-list">
+      <div class="shelf">
+        <h3>Set aside for later</h3>
+        <p>Landlords (LTB forms) and construction (prompt payment, WSIB clearances) are strong but separate markets; city bylaws too costly for a solo developer</p>
+      </div>
+      <div class="caution" role="note">
+        <h3><span class="sign" aria-hidden="true">!</span>Caution</h3>
+        <p>Legal facts in this session (thresholds, dates) must be verified against e-Laws and reviewed by an Ontario employment lawyer before building</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sig">Complice, your compliance sidekick</span>
+    Brainstorm session, 9 December 2026 &middot; Yes And Building, Brain Writing Round Robin, Random Stimulation, Role Playing
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var items = document.querySelectorAll('#chain li:not(.seed)');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(li){ li.classList.add('reveal'); io.observe(li); });
+})();
+</script>
+</body>
+</html>
