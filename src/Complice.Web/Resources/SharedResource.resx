@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tagline" xml:space="preserve">
+    <value>Your workplace compliance sidekick for {0} employers.</value>
+  </data>
+  <data name="NavSignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="NavSignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="NavDashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>General information, not legal advice.</value>
+  </data>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in to Complice</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Enter your email. We will send you a 6-digit code. No password needed.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="SendCodeButton" xml:space="preserve">
+    <value>Send me a code</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="RateLimited" xml:space="preserve">
+    <value>Too many codes requested. Wait a while, then try again.</value>
+  </data>
+  <data name="VerifyTitle" xml:space="preserve">
+    <value>Check your email</value>
+  </data>
+  <data name="VerifyIntro" xml:space="preserve">
+    <value>We sent a 6-digit code to {0}. It expires in 10 minutes.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="VerifyButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="CodeInvalid" xml:space="preserve">
+    <value>This code is not correct. Check it and try again.</value>
+  </data>
+  <data name="CodeExpired" xml:space="preserve">
+    <value>This code has expired or was tried too many times. Ask for a new code.</value>
+  </data>
+  <data name="UseAnotherEmail" xml:space="preserve">
+    <value>Use another email or get a new code</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Confirm sign-in</value>
+  </data>
+  <data name="ConfirmIntro" xml:space="preserve">
+    <value>Press the button to sign in to Complice on this device.</value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="LinkExpired" xml:space="preserve">
+    <value>This link has expired or was already used. Ask for a new code.</value>
+  </data>
+  <data name="DashboardTitle" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="DashboardWelcome" xml:space="preserve">
+    <value>Signed in as {0}.</value>
+  </data>
+  <data name="NoBusinessYet" xml:space="preserve">
+    <value>Next step: set up your business. Coming soon.</value>
+  </data>
+  <data name="EmailSubject" xml:space="preserve">
+    <value>Your Complice sign-in code: {0}</value>
+  </data>
+  <data name="EmailIntro" xml:space="preserve">
+    <value>Use this code to sign in to Complice:</value>
+  </data>
+  <data name="EmailExpires" xml:space="preserve">
+    <value>The code expires in 10 minutes and works once.</value>
+  </data>
+  <data name="EmailOrLink" xml:space="preserve">
+    <value>Or open this link and confirm:</value>
+  </data>
+  <data name="EmailIgnore" xml:space="preserve">
+    <value>If you did not ask for this code, you can ignore this email.</value>
+  </data>
+</root>

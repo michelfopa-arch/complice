@@ -1,3 +1,4 @@
+using Complice.Core.Auth;
 using Complice.Core.Data;
 using Complice.Core.Email;
 using Complice.Core.Health;
@@ -17,6 +18,9 @@ public static class ServiceCollectionExtensions
     {
         services.AddSingleton<SqlConnectionFactory>();
         services.AddSingleton<JurisdictionData>();
+        services.AddSingleton<AuthData>();
+        services.AddSingleton<OutboxData>();
+        services.AddSingleton<OutboxSignal>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);
@@ -36,10 +40,15 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IEmailSender>(sp => email.Provider switch
         {
             "File" => new FileEmailSender(email.FileFolder, email.FromAddress, sp.GetRequiredService<ILogger<FileEmailSender>>()),
+            "Smtp" => new SmtpEmailSender(
+                email.Smtp.Username is null || email.Smtp.Password is null
+                    ? throw new InvalidOperationException("Email:Smtp:Username and Email:Smtp:Password are required for Smtp. Set them with dotnet user-secrets.")
+                    : email.Smtp,
+                email.FromAddress),
             "AzureCommunicationServices" => new AcsEmailSender(
                 new Uri(email.AcsEndpoint ?? throw new InvalidOperationException("Email:AcsEndpoint is required for AzureCommunicationServices.")),
                 email.FromAddress),
-            _ => throw new InvalidOperationException($"Unknown Email:Provider '{email.Provider}'. Use File or AzureCommunicationServices."),
+            _ => throw new InvalidOperationException($"Unknown Email:Provider '{email.Provider}'. Use File, Smtp or AzureCommunicationServices."),
         });
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");

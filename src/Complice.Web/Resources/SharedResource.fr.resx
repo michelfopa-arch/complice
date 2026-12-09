@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tagline" xml:space="preserve">
+    <value>Votre complice en conformité pour les employeurs de l'{0}.</value>
+  </data>
+  <data name="NavSignIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="NavSignOut" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="NavDashboard" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>Information générale, et non un avis juridique.</value>
+  </data>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Connexion à Complice</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Entrez votre courriel. Nous vous enverrons un code à 6 chiffres. Aucun mot de passe requis.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="SendCodeButton" xml:space="preserve">
+    <value>M'envoyer un code</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Entrez une adresse courriel valide.</value>
+  </data>
+  <data name="RateLimited" xml:space="preserve">
+    <value>Trop de codes demandés. Attendez un moment, puis réessayez.</value>
+  </data>
+  <data name="VerifyTitle" xml:space="preserve">
+    <value>Vérifiez vos courriels</value>
+  </data>
+  <data name="VerifyIntro" xml:space="preserve">
+    <value>Nous avons envoyé un code à 6 chiffres à {0}. Il expire dans 10 minutes.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="VerifyButton" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="CodeInvalid" xml:space="preserve">
+    <value>Ce code n'est pas le bon. Vérifiez-le et réessayez.</value>
+  </data>
+  <data name="CodeExpired" xml:space="preserve">
+    <value>Ce code a expiré ou a été essayé trop de fois. Demandez un nouveau code.</value>
+  </data>
+  <data name="UseAnotherEmail" xml:space="preserve">
+    <value>Utiliser un autre courriel ou obtenir un nouveau code</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Confirmer la connexion</value>
+  </data>
+  <data name="ConfirmIntro" xml:space="preserve">
+    <value>Appuyez sur le bouton pour vous connecter à Complice sur cet appareil.</value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="LinkExpired" xml:space="preserve">
+    <value>Ce lien a expiré ou a déjà été utilisé. Demandez un nouveau code.</value>
+  </data>
+  <data name="DashboardTitle" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="DashboardWelcome" xml:space="preserve">
+    <value>Connecté en tant que {0}.</value>
+  </data>
+  <data name="NoBusinessYet" xml:space="preserve">
+    <value>Prochaine étape : configurer votre entreprise. Bientôt disponible.</value>
+  </data>
+  <data name="EmailSubject" xml:space="preserve">
+    <value>Votre code de connexion Complice : {0}</value>
+  </data>
+  <data name="EmailIntro" xml:space="preserve">
+    <value>Utilisez ce code pour vous connecter à Complice :</value>
+  </data>
+  <data name="EmailExpires" xml:space="preserve">
+    <value>Le code expire dans 10 minutes et ne fonctionne qu'une fois.</value>
+  </data>
+  <data name="EmailOrLink" xml:space="preserve">
+    <value>Ou ouvrez ce lien et confirmez :</value>
+  </data>
+  <data name="EmailIgnore" xml:space="preserve">
+    <value>Si vous n'avez pas demandé ce code, vous pouvez ignorer ce courriel.</value>
+  </data>
+</root>

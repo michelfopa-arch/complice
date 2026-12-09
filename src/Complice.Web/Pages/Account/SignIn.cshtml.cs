@@ -1,0 +1,53 @@
+using Complice.Core.Auth;
+using Complice.Core.Email;
+using Complice.Web.Auth;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.Account;
+
+[EnableRateLimiting("signin")]
+public class SignInModel(
+    AuthData auth, OutboxSignal outbox, IStringLocalizer<SharedResource> t,
+    IWebHostEnvironment environment, ILogger<SignInModel> logger) : PageModel
+{
+    public const string EmailKey = "SignInEmail";
+
+    [BindProperty] public string? Email { get; set; }
+    [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
+
+    public void OnGet() { }
+
+    public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
+    {
+        if (!LoginCodes.TryNormalizeEmail(Email, out var email))
+        {
+            ModelState.AddModelError(nameof(Email), t["InvalidEmail"]);
+            return Page();
+        }
+
+        var language = Cultures.Current(HttpContext);
+        var code = LoginCodes.GenerateCode();
+        var token = LoginCodes.GenerateLinkToken();
+        var link = Url.Page("/Account/Confirm", pageHandler: null, values: new { culture = language, token }, protocol: Request.Scheme)!;
+
+        var result = await auth.CreateLoginCodeAsync(email, code, token, language, SignInEmail.Build(t, email, code, link), cancellationToken);
+        if (result == CreateCodeResult.RateLimited)
+        {
+            ModelState.AddModelError(nameof(Email), t["RateLimited"]);
+            return Page();
+        }
+
+        outbox.Notify();
+        if (environment.IsDevelopment())
+        {
+            logger.LogWarning("DEVELOPMENT sign-in code for {Email}: {Code}", email, code);
+        }
+
+        TempData[EmailKey] = email;
+        return RedirectToPage("/Account/Verify", new { culture = language, returnUrl = ReturnUrl });
+    }
+}

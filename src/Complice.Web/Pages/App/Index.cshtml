@@ -1,0 +1,12 @@
+@page
+@model Complice.Web.Pages.App.IndexModel
+@{
+    ViewData["Title"] = T["DashboardTitle"];
+}
+
+<h1 class="h3">@T["DashboardTitle"]</h1>
+<p>@T["DashboardWelcome", Model.Email]</p>
+@if (!Model.HasBusiness)
+{
+    <div class="alert alert-info">@T["NoBusinessYet"]</div>
+}

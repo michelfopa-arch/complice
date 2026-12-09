@@ -12,8 +12,11 @@ public sealed class EmailOptions
 {
     public const string SectionName = "Email";
 
-    /// <summary>"File" (laptops) or "AzureCommunicationServices".</summary>
+    /// <summary>"File" (laptops, default), "Smtp" (laptops, real emails through Gmail) or "AzureCommunicationServices" (Azure).</summary>
     public string Provider { get; set; } = "File";
+
+    /// <summary>Smtp provider settings. Username and password go in user secrets, never in git.</summary>
+    public SmtpOptions Smtp { get; set; } = new();
 
     public string FromAddress { get; set; } = "no-reply@complice.local";
 

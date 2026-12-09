@@ -138,7 +138,7 @@ flowchart LR
 ### AD-8 — Files and email go through switchable providers `[ADOPTED]`
 - **Binds:** all
 - **Prevents:** code tied to disk paths or to Azure; a different code path on the laptops and in production.
-- **Rule:** `IFileStore` has two implementations, `Local` (a folder outside the repository) and `AzureBlob`. `IEmailSender` has `File` (writes `.eml` files to a folder) and `AzureCommunicationServices`. Configuration picks each one. The database stores only relative file keys such as `tenants/{tenantPublicId}/binders/{fileId}.pdf`, never full paths or URLs.
+- **Rule:** `IFileStore` has two implementations, `Local` (a folder outside the repository) and `AzureBlob`. `IEmailSender` has `File` (writes `.eml` files to a folder, the laptop default), `Smtp` (laptops only, opt-in through user secrets: real emails through Gmail with an app password) and `AzureCommunicationServices` (the only provider on Azure). Configuration picks each one. The database stores only relative file keys such as `tenants/{tenantPublicId}/binders/{fileId}.pdf`, never full paths or URLs.
 
 ### AD-9 — Background work runs inside the app, through an outbox
 - **Binds:** all

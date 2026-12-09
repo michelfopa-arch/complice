@@ -1,0 +1,25 @@
+-- Emails waiting to be sent by the background service (AD-9).
+-- Status: P = pending, C = claimed by a sender, S = sent, F = failed for good.
+-- Sensitive emails (sign-in codes) have their bodies cleared once sent or abandoned.
+CREATE TABLE [ops].[EmailOutbox]
+(
+    [EmailOutboxId]  INT            IDENTITY (1, 1) NOT NULL,
+    [ToAddress]      NVARCHAR(256)  NOT NULL,
+    [Subject]        NVARCHAR(400)  NOT NULL,
+    [HtmlBody]       NVARCHAR(MAX)  NULL,
+    [TextBody]       NVARCHAR(MAX)  NULL,
+    [IsSensitive]    BIT            NOT NULL CONSTRAINT [DF_EmailOutbox_IsSensitive] DEFAULT (0),
+    [Status]         CHAR(1)        NOT NULL CONSTRAINT [DF_EmailOutbox_Status] DEFAULT ('P'),
+    [CreatedUtc]     DATETIME2(0)   NOT NULL CONSTRAINT [DF_EmailOutbox_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
+    [NextAttemptUtc] DATETIME2(0)   NOT NULL CONSTRAINT [DF_EmailOutbox_NextAttemptUtc] DEFAULT (SYSUTCDATETIME()),
+    [ClaimedUtc]     DATETIME2(0)   NULL,
+    [SentUtc]        DATETIME2(0)   NULL,
+    [FailedAttempts] TINYINT        NOT NULL CONSTRAINT [DF_EmailOutbox_FailedAttempts] DEFAULT (0),
+    [LastError]      NVARCHAR(1000) NULL,
+    CONSTRAINT [PK_EmailOutbox] PRIMARY KEY CLUSTERED ([EmailOutboxId]),
+    CONSTRAINT [CK_EmailOutbox_Status] CHECK ([Status] IN ('P', 'C', 'S', 'F'))
+);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_EmailOutbox_Status_NextAttemptUtc]
+    ON [ops].[EmailOutbox] ([Status], [NextAttemptUtc]);

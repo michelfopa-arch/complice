@@ -1,0 +1,24 @@
+@page
+@model Complice.Web.Pages.Account.ConfirmModel
+@{
+    ViewData["Title"] = T["ConfirmTitle"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h3 mb-2">@T["ConfirmTitle"]</h1>
+        @if (Model.Expired)
+        {
+            <div class="alert alert-warning">@T["LinkExpired"]</div>
+            <a asp-page="/Account/SignIn">@T["NavSignIn"]</a>
+        }
+        else
+        {
+            <p class="text-muted">@T["ConfirmIntro"]</p>
+            <form method="post">
+                <input type="hidden" asp-for="Token" />
+                <button type="submit" class="btn btn-lg w-100 text-white" style="background:#0f6e6a">@T["ConfirmButton"]</button>
+            </form>
+        }
+    </div>
+</div>

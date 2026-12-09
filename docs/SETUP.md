@@ -65,6 +65,16 @@ dotnet run --project src/Complice.Web        # start the app on https://localhos
 - **Database:** `db-publish.ps1` builds `src/Complice.Database` and publishes it to `.\SQLEXPRESS`, database `Complice`. Run it again after each `git pull` that changes the database: it upgrades in place and keeps your local data. To start from zero, drop the `Complice` database and run it again.
 - **Settings:** `src/Complice.Web/appsettings.Development.json` is committed and works on every computer whose instance is `SQLEXPRESS`. A different computer overrides only what differs, once, with `dotnet user-secrets` in `src/Complice.Web`.
 - **Files and emails:** files go to `%LOCALAPPDATA%\Complice\files`, and emails are written as `.eml` files to `%LOCALAPPDATA%\Complice\mail` instead of being sent.
+- **Signing in locally:** enter any email (Gmail or other) on the sign-in page. The 6-digit code appears in the app's console and in the newest `.eml` file in `%LOCALAPPDATA%\Complice\mail` (double-click it to open it in Outlook or Mail).
+- **Optional: receive codes in your real Gmail inbox.** Gmail requires 2-Step Verification on the account, then an **app password** (Google Account → Security → App passwords). Set it once on each laptop:
+  ```powershell
+  cd src/Complice.Web
+  dotnet user-secrets set "Email:Provider" "Smtp"
+  dotnet user-secrets set "Email:FromAddress" "you@gmail.com"
+  dotnet user-secrets set "Email:Smtp:Username" "you@gmail.com"
+  dotnet user-secrets set "Email:Smtp:Password" "the 16-letter app password"
+  ```
+  The secrets stay on that laptop, never in git. To go back to `.eml` files: `dotnet user-secrets remove "Email:Provider"`. On Azure, emails go through Azure Communication Services only.
 - **Province:** `https://localhost:7180/?jurisdiction=QC` shows the app as Québec would see it (development only).
 - **Seeing tenant rows in SSMS:** Row-Level Security hides them until you run `EXEC sp_set_session_context N'TenantId', 1;` in the same query window.
 

@@ -1,4 +1,5 @@
 using Complice.Core.Rules;
+using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Complice.Web.Pages;
@@ -12,6 +13,7 @@ public class IndexModel(JurisdictionData jurisdictions) : PageModel
     {
         JurisdictionCode = RequestJurisdiction.Get(HttpContext);
         var all = await jurisdictions.ListAsync(activeOnly: false, cancellationToken);
-        JurisdictionName = all.FirstOrDefault(j => j.JurisdictionCode == JurisdictionCode)?.Name("en") ?? JurisdictionCode;
+        JurisdictionName = all.FirstOrDefault(j => j.JurisdictionCode == JurisdictionCode)?.Name(Cultures.Current(HttpContext))
+            ?? JurisdictionCode;
     }
 }

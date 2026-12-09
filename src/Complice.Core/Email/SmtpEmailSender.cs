@@ -1,0 +1,33 @@
+using System.Net;
+using System.Net.Mail;
+using System.Net.Mime;
+
+namespace Complice.Core.Email;
+
+/// <summary>
+/// Development only: sends real emails through an SMTP server, for example Gmail with an app password,
+/// to receive sign-in codes in a real inbox. Production uses Azure Communication Services.
+/// </summary>
+public sealed class SmtpEmailSender(SmtpOptions options, string from) : IEmailSender
+{
+    public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
+    {
+        using var mail = new MailMessage(from, message.To) { Subject = message.Subject, Body = message.TextBody };
+        mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, null, MediaTypeNames.Text.Html));
+
+        using var client = new SmtpClient(options.Host, options.Port)
+        {
+            EnableSsl = true,
+            Credentials = new NetworkCredential(options.Username, options.Password),
+        };
+        await client.SendMailAsync(mail, cancellationToken);
+    }
+}
+
+public sealed class SmtpOptions
+{
+    public string Host { get; set; } = "smtp.gmail.com";
+    public int Port { get; set; } = 587;
+    public string? Username { get; set; }
+    public string? Password { get; set; }
+}

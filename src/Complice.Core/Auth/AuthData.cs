@@ -1,0 +1,72 @@
+using System.Data;
+using Complice.Core.Data;
+using Complice.Core.Email;
+using Dapper;
+using Microsoft.Data.SqlClient;
+
+namespace Complice.Core.Auth;
+
+public sealed record SignedInUser(int UserId, Guid PublicId, string Email, string? DisplayName, int? TenantId, string PreferredCulture);
+
+public enum CreateCodeResult { Created, RateLimited }
+
+public enum VerifyStatus { Success, Invalid, Expired }
+
+public sealed record VerifyResult(VerifyStatus Status, SignedInUser? User = null);
+
+/// <summary>Calls the [auth] sign-in procedures and maps their business errors (AD-3, AD-11).</summary>
+public sealed class AuthData(SqlConnectionFactory connections)
+{
+    private const int RateLimitError = 50010;
+    private const int ExpiredError = 50011;
+    private const int InvalidError = 50012;
+
+    public async Task<CreateCodeResult> CreateLoginCodeAsync(
+        string email, string code, string linkToken, string culture, EmailMessage message, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition("auth.LoginCode_Create", new
+            {
+                Email = email,
+                CodeHash = LoginCodes.HashCode(email, code),
+                LinkTokenHash = LoginCodes.HashLinkToken(linkToken),
+                Culture = culture,
+                message.Subject,
+                message.HtmlBody,
+                message.TextBody,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return CreateCodeResult.Created;
+        }
+        catch (SqlException ex) when (ex.Number == RateLimitError)
+        {
+            return CreateCodeResult.RateLimited;
+        }
+    }
+
+    public Task<VerifyResult> VerifyCodeAsync(string email, string code, CancellationToken cancellationToken = default) =>
+        VerifyAsync("auth.LoginCode_Verify", new { Email = email, CodeHash = LoginCodes.HashCode(email, code) }, cancellationToken);
+
+    public Task<VerifyResult> VerifyLinkAsync(string linkToken, CancellationToken cancellationToken = default) =>
+        VerifyAsync("auth.LoginCode_VerifyLink", new { LinkTokenHash = LoginCodes.HashLinkToken(linkToken) }, cancellationToken);
+
+    private async Task<VerifyResult> VerifyAsync(string procedure, object parameters, CancellationToken cancellationToken)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        try
+        {
+            var user = await connection.QuerySingleAsync<SignedInUser>(new CommandDefinition(
+                procedure, parameters, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return new VerifyResult(VerifyStatus.Success, user);
+        }
+        catch (SqlException ex) when (ex.Number == InvalidError)
+        {
+            return new VerifyResult(VerifyStatus.Invalid);
+        }
+        catch (SqlException ex) when (ex.Number == ExpiredError)
+        {
+            return new VerifyResult(VerifyStatus.Expired);
+        }
+    }
+}
