@@ -11,6 +11,11 @@ This guide covers Windows. Each step lists the command to run in PowerShell.
 | Claude Code | AI assistant, used with BMAD | Install the **Claude Code** extension in VS Code and sign in |
 | uv | Runs the BMAD helper scripts (it downloads its own Python) | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
 | Node.js (LTS) | Needed only to update BMAD (`npx skills update`) | `winget install OpenJS.NodeJS.LTS` |
+| .NET SDK (current LTS) | Builds and runs the web app | `winget install Microsoft.DotNet.SDK.10` |
+| SQL Server Developer edition | Local database (free for development) | Download from microsoft.com/sql-server, choose **Developer** |
+| SQL Server Management Studio | Browse the database, run scripts | `winget install Microsoft.SQLServerManagementStudio` |
+| SqlPackage | Publishes the SQL Database Project to the local server | `dotnet tool install -g microsoft.sqlpackage` |
+| Visual Studio (Community or higher) | Optional: IDE for C# and SQL Database Projects | `winget install Microsoft.VisualStudio.Community` |
 
 After installing, close and reopen PowerShell so the new tools are on the `PATH`.
 
@@ -42,7 +47,18 @@ BMAD (the AI method we use to analyse, plan and build) is already in the reposit
 1. Open `c:\git\Complice` in VS Code.
 2. In Claude Code, type **`bmad setup`**. It recreates `_bmad/custom/config.user.toml` (personal settings) and checks that everything is current.
 
-## 5. Daily routine between the two computers
+## 5. Local development (once the code exists)
+
+Each computer has its own SQL Server and its own files. Nothing runs on Azure until deployment. Git holds everything needed to rebuild the same state on any computer:
+
+1. **Database:** publish the SQL Database Project to the local SQL Server. It creates the schema and stored procedures, then loads the reference data (obligations, templates, test businesses). Run it again after each `git pull` that changes the database.
+2. **Settings for this computer:** set the connection string and the local file folder in .NET user secrets. They are never committed.
+3. **Files:** the app writes to a local folder (outside the repository) while `Storage:Provider` is `Local`. On Azure the setting becomes `AzureBlob`.
+4. **Emails:** while `Email:Provider` is `File`, emails are written to a local folder instead of being sent.
+
+The exact commands go here when the project is created.
+
+## 6. Daily routine between the two computers
 
 - **Before starting:** `git pull`
 - **When stopping:** commit and push (or ask Claude: "commit and push")
@@ -61,4 +77,4 @@ Claude Code's conversation history and memory stay on each computer: they are no
 
 ---
 
-**Résumé en français :** installez Git, VS Code (avec Claude Code), uv et Node.js ; clonez le dépôt dans `c:\git\Complice` ; définissez l'identité git du projet (étape 3) ; ouvrez le projet et tapez `bmad setup`. Ensuite : `git pull` avant de travailler, commit et push en fin de séance.
+**Résumé en français :** installez Git, VS Code (avec Claude Code), uv, Node.js, le SDK .NET, SQL Server Developer, SSMS et SqlPackage ; clonez le dépôt dans `c:\git\Complice` ; définissez l'identité git du projet (étape 3) ; ouvrez le projet et tapez `bmad setup`. Ensuite : `git pull` avant de travailler, commit et push en fin de séance.

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complice Ontario — Screen mockups</title>
+<style>
+  :root{
+    --ink:#1d2a33; --muted:#5d6b75; --line:#e3e7ea; --bg:#f6f4f0; --card:#fff;
+    --brand:#0f6e6a; --brand-2:#e8f3f2; --warm:#d9643a; --warm-2:#fbece5;
+    --ok:#2e7d4f; --ok-2:#e6f3eb; --warn:#a86a00; --warn-2:#fdf3df; --bad:#b3261e; --bad-2:#fbe7e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  header.top{padding:20px 28px;background:var(--ink);color:#fff}
+  header.top h1{margin:0;font-size:20px}
+  header.top p{margin:4px 0 0;color:#c9d3d9;font-size:13px}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+  nav.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  main{padding:24px 28px 60px;max-width:1180px;margin:0 auto}
+  .screen{display:none}
+  .screen.active{display:block}
+  .caption{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .frame{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.06);overflow:hidden}
+  .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eef0f2;border-bottom:1px solid var(--line)}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#c7ccd0;display:inline-block}
+  .bar span{margin-left:10px;font-size:12px;color:var(--muted);background:#fff;border-radius:6px;padding:2px 10px;flex:1}
+  .app{display:grid;grid-template-columns:210px 1fr;min-height:520px}
+  .side{background:#fbfaf8;border-right:1px solid var(--line);padding:18px 14px}
+  .logo{font-weight:700;font-size:18px;color:var(--brand);margin-bottom:18px}
+  .logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+  .side a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+  .side a.on{background:var(--brand-2);color:var(--brand);font-weight:600}
+  .content{padding:22px 26px}
+  h2{margin:0 0 4px;font-size:22px}
+  h3{margin:0 0 10px;font-size:16px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1.4fr 1fr}
+  .card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+  .kpi b{display:block;font-size:28px}
+  .kpi span{color:var(--muted);font-size:13px}
+  .meter{height:10px;background:#eceff1;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .meter div{height:100%;background:var(--brand)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--ok-2);color:var(--ok)} .warn{background:var(--warn-2);color:var(--warn)} .bad{background:var(--bad-2);color:var(--bad)} .info{background:var(--brand-2);color:var(--brand)}
+  .src{font-size:12px;color:var(--brand);text-decoration:underline}
+  .btn{display:inline-block;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;background:var(--brand);color:#fff}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.warm{background:var(--warm)}
+  .note{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);margin-top:16px;padding-top:10px}
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+  /* public site */
+  .public{padding:0}
+  .hero{background:linear-gradient(135deg,var(--brand),#13534f);color:#fff;padding:30px 34px}
+  .hero h2{font-size:26px}
+  .hero p{color:#d5ecea;margin:6px 0 0}
+  .pub-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 34px}
+  textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 Consolas,monospace;resize:vertical;color:var(--ink)}
+  .check{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .check .ic{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .cta{background:var(--warm-2);border:1px solid #f2cdbd;border-radius:10px;padding:14px;margin-top:14px}
+  /* onboarding */
+  .wizard{max-width:620px;margin:26px auto;padding:0 20px}
+  .steps{display:flex;gap:6px;margin-bottom:20px}
+  .steps div{flex:1;height:6px;border-radius:99px;background:#e3e7ea}
+  .steps div.done{background:var(--brand)}
+  .q{font-size:20px;font-weight:600;margin:0 0 6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .opt{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+  .opt.sel{border:2px solid var(--brand);background:var(--brand-2)}
+  .why{background:#fbfaf8;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted)}
+  /* editor */
+  .doc{border:1px solid var(--line);border-radius:10px;padding:22px 26px;background:#fff;font-family:Georgia,serif}
+  .doc h4{font-family:"Segoe UI",sans-serif;margin:0 0 8px}
+  .fill{background:#fff6cc;border-bottom:2px solid #e6c84a;padding:0 4px;font-family:"Segoe UI",sans-serif;font-size:14px}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+  /* phone */
+  .phones{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;padding:10px 0}
+  .phone{width:300px;border:10px solid #1d2a33;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .phone .notch{height:22px;background:#1d2a33;width:120px;margin:0 auto;border-radius:0 0 14px 14px}
+  .phone .in{padding:16px 18px 22px;min-height:520px}
+  .phone .read{height:220px;overflow:hidden;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 Georgia,serif;color:#333;position:relative}
+  .phone .read:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
+  .tick{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:14px 0}
+  .tick b{width:18px;height:18px;border:2px solid var(--brand);border-radius:4px;flex:none;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:11px}
+  .full{width:100%;text-align:center;display:block}
+  .done-big{text-align:center;padding-top:60px}
+  .done-big .circle{width:84px;height:84px;border-radius:50%;background:var(--ok-2);color:var(--ok);font-size:42px;display:grid;place-items:center;margin:0 auto 16px}
+  /* binder */
+  .toc li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+  .pdf{border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:26px;font-family:Georgia,serif;min-height:360px}
+  .pdf .t{font-family:"Segoe UI",sans-serif;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .legend div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  @media (max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.g3,.g2,.pub-body,.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Complice Ontario — screen mockups (v0)</h1>
+  <p>Low-fidelity mockups for the product brief. Sample business and sample data only; legal thresholds and dates are placeholders to verify on e-Laws.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Screens">
+  <button role="tab" aria-selected="true" data-s="s1">1 · Free job-posting checker</button>
+  <button role="tab" aria-selected="false" data-s="s2">2 · Onboarding questions</button>
+  <button role="tab" aria-selected="false" data-s="s3">3 · Dashboard</button>
+  <button role="tab" aria-selected="false" data-s="s4">4 · Policy template</button>
+  <button role="tab" aria-selected="false" data-s="s5">5 · Employee signs on phone</button>
+  <button role="tab" aria-selected="false" data-s="s6">6 · Inspection binder</button>
+</nav>
+
+<main>
+
+<!-- 1 PUBLIC CHECKER -->
+<section class="screen active" id="s1" role="tabpanel">
+  <p class="caption">Public page, no account needed. It answers a search like "Ontario job posting requirements 2026" and is the main way new customers arrive.</p>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>complice.ca/en/tools/job-posting-checker</span></div>
+    <div class="public">
+      <div class="hero">
+        <h2>Does your job posting meet Ontario's rules?</h2>
+        <p>Paste your posting. In 10 seconds, see what is missing. Free, no account.</p>
+      </div>
+      <div class="pub-body">
+        <div>
+          <label class="f" for="jp">Your job posting</label>
+          <textarea id="jp" readonly>Line Cook – Bistro Lumière (Ottawa)
+
+We are looking for an experienced line cook to join our busy kitchen. Must have 2+ years of Canadian experience.
+
+Competitive pay. Full time, evenings and weekends.
+
+Apply at jobs@example.com</textarea>
+          <p style="margin:12px 0 0"><span class="btn">Check my posting</span> &nbsp;<span style="font-size:13px;color:var(--muted)">Employees in Ontario: <b>18</b></span></p>
+        </div>
+        <div>
+          <h3>Result: 3 items to fix</h3>
+          <div class="check"><span class="ic bad">!</span><div><b>Pay range missing</b><br><span style="font-size:13px;color:var(--muted)">"Competitive pay" is not a range. Rule applies at 25+ employees, recommended for you.</span> <a class="src" href="#">Source</a></div></div>
+          <div class="check"><span class="ic bad">!</span><div><b>"Canadian experience" requirement</b><br><span style="font-size:13px;color:var(--muted)">Ontario rules restrict this wording in postings.</span> <a class="src" href="#">Source</a></div></div>
+          <div class="check"><span class="ic warn">?</span><div><b>Vacancy status not stated</b><br><span style="font-size:13px;color:var(--muted)">Say whether the job is open now.</span> <a class="src" href="#">Source</a></div></div>
+          <div class="check"><span class="ic ok">✓</span><div><b>Job title and location present</b></div></div>
+          <div class="cta"><b>Hiring soon?</b> Complice tracks the deadline to answer interviewed candidates and gives you the reply template.<br><span class="btn warm" style="margin-top:10px">Create a free account</span></div>
+        </div>
+      </div>
+      <p class="note" style="margin:0 34px 20px">General information, not legal advice. Last updated: [date] · Sources: e-Laws, Government of Ontario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ONBOARDING -->
+<section class="screen" id="s2" role="tabpanel">
+  <p class="caption">After sign-up: about five questions build the business profile. Each answer switches obligations on or off in the rules tables.</p>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>app.complice.ca/setup/2</span></div>
+    <div class="wizard">
+      <div class="steps"><div class="done"></div><div class="done"></div><div></div><div></div><div></div></div>
+      <p style="color:var(--muted);font-size:13px;margin:0">Question 2 of 5</p>
+      <p class="q">How many people work for your business in Ontario?</p>
+      <p style="color:var(--muted);margin:0">Count full-time, part-time and seasonal employees.</p>
+      <div class="opts">
+        <div class="opt">1 – 5</div>
+        <div class="opt sel"><b>6 – 19</b></div>
+        <div class="opt">20 – 24</div>
+        <div class="opt">25 – 49</div>
+        <div class="opt">50 – 99</div>
+        <div class="opt">100 or more</div>
+      </div>
+      <div class="why"><b>Why we ask:</b> several Ontario obligations start at a given headcount (for example, some written policies). We only show what applies to businesses like yours.</div>
+      <p style="display:flex;justify-content:space-between;margin-top:20px"><span class="btn ghost">Back</span><span class="btn">Next</span></p>
+      <p style="font-size:13px;color:var(--muted)">Next questions: sector · unionized or not · do you use AI to screen applicants · do workers use company vehicles or equipment</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 DASHBOARD -->
+<section class="screen" id="s3" role="tabpanel">
+  <p class="caption">Home screen. The owner sees in 10 seconds what is done, what is missing and what is coming.</p>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>app.complice.ca/dashboard</span></div>
+    <div class="app">
+      <aside class="side">
+        <div class="logo">Complice<small>Bistro Lumière · 18 employees</small></div>
+        <a class="on" href="#">Dashboard</a><a href="#">Obligations</a><a href="#">Policies</a><a href="#">Employees</a><a href="#">Calendar</a><a href="#">Inspection binder</a><a href="#">Settings</a>
+      </aside>
+      <div class="content">
+        <h2>Good morning, Sophie 👋</h2>
+        <p class="sub">2 things need you this month. Everything else is on track.</p>
+        <div class="grid g3">
+          <div class="card kpi"><span>Steps completed</span><b>9 / 12</b><div class="meter"><div style="width:75%"></div></div><span>Listed obligations only</span></div>
+          <div class="card kpi"><span>Employee signatures</span><b>15 / 18</b><div class="meter"><div style="width:83%"></div></div><span>3 pending reminders sent</span></div>
+          <div class="card kpi"><span>Next deadline</span><b>Jan 15</b><span>Annual review: harassment policy</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <h3>Your obligations</h3>
+            <table>
+              <thead><tr><th>Obligation</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Workplace harassment policy &amp; program<br><a class="src" href="#">Source</a></td><td><span class="pill warn">Review due</span></td><td><span class="btn ghost" style="padding:4px 10px">Open</span></td></tr>
+                <tr><td>Workplace violence policy<br><a class="src" href="#">Source</a></td><td><span class="pill ok">Done</span></td><td></td></tr>
+                <tr><td>Health &amp; safety policy<br><a class="src" href="#">Source</a></td><td><span class="pill ok">Done</span></td><td></td></tr>
+                <tr><td>Required workplace posters<br><a class="src" href="#">Source</a></td><td><span class="pill bad">Missing</span></td><td><span class="btn ghost" style="padding:4px 10px">Fix</span></td></tr>
+                <tr><td>Worker awareness training records<br><a class="src" href="#">Source</a></td><td><span class="pill warn">3 missing</span></td><td><span class="btn ghost" style="padding:4px 10px">Open</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>What changed in the law</h3>
+            <ul class="clean">
+              <li><span><span class="pill info">New</span> Job posting rules updated</span><a class="src" href="#">See impact</a></li>
+              <li><span>Template "Harassment policy" v2026.1 available</span><a class="src" href="#">Update</a></li>
+            </ul>
+            <h3 style="margin-top:18px">Coming up</h3>
+            <ul class="clean">
+              <li><span>Jan 15 · Harassment policy review</span><span class="pill warn">36 days</span></li>
+              <li><span>Mar 1 · First aid certificate (Marc)</span><span class="pill info">81 days</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Complice lists obligations that apply to businesses like yours. General information, not legal advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 POLICY TEMPLATE -->
+<section class="screen" id="s4" role="tabpanel">
+  <p class="caption">The owner fills in a few fields; the template does the rest. "Adopt" stores a dated version and starts the signature round.</p>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>app.complice.ca/policies/harassment</span></div>
+    <div class="app">
+      <aside class="side">
+        <div class="logo">Complice<small>Bistro Lumière · 18 employees</small></div>
+        <a href="#">Dashboard</a><a href="#">Obligations</a><a class="on" href="#">Policies</a><a href="#">Employees</a><a href="#">Calendar</a><a href="#">Inspection binder</a><a href="#">Settings</a>
+      </aside>
+      <div class="content">
+        <h2>Workplace harassment policy</h2>
+        <p class="sub">Template v2026.1 · <span class="pill info">EN</span> <span class="pill" style="background:#eee">FR</span> · <a class="src" href="#">Source</a></p>
+        <div class="grid g2">
+          <div class="doc">
+            <h4>Bistro Lumière — Workplace Harassment Policy</h4>
+            <p><span class="fill">Bistro Lumière</span> is committed to a workplace free of harassment, including sexual harassment…</p>
+            <p><b>How to report.</b> Workers report incidents to <span class="fill">Sophie Tremblay, Owner</span>. If that person is involved, report to <span class="fill">Marc Dubois, Kitchen Manager</span>.</p>
+            <p><b>Investigation.</b> Complaints are investigated promptly and kept confidential except as needed to investigate…</p>
+            <p style="color:#999">… 2 more pages</p>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Fill in</h3>
+              <label class="f">Business legal name</label><div class="input">Bistro Lumière</div>
+              <label class="f">Person to report to</label><div class="input">Sophie Tremblay, Owner</div>
+              <label class="f">Alternate contact</label><div class="input">Marc Dubois, Kitchen Manager</div>
+              <label class="f">Effective date</label><div class="input">2026-12-15</div>
+              <p style="margin:16px 0 0"><span class="btn">Adopt and send for signature</span></p>
+            </div>
+            <div class="card" style="margin-top:12px;font-size:13px;color:var(--muted)">After adoption: version stored with date · employees notified · annual review set for Dec 15, 2027.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 EMPLOYEE PHONE -->
+<section class="screen" id="s5" role="tabpanel">
+  <p class="caption">The employee gets a text or email link. No app, no account: read, tick, sign. Name, date, time and policy version go into the record.</p>
+  <div class="phones">
+    <div class="phone"><div class="notch"></div><div class="in">
+      <p style="font-size:12px;color:var(--muted);margin:0">Bistro Lumière via Complice</p>
+      <h3 style="margin:6px 0 10px">Please read: Workplace harassment policy</h3>
+      <div class="read">Bistro Lumière is committed to a workplace free of harassment, including sexual harassment. This policy applies to all workers, managers, customers and suppliers. How to report: workers report incidents to Sophie Tremblay, Owner. If that person is involved…</div>
+      <div class="tick"><b>✓</b><span>I have read and understood this policy.</span></div>
+      <label class="f">Type your full name</label><div class="input">Julie Martin</div>
+      <p style="margin-top:16px"><span class="btn full">Sign</span></p>
+      <p style="text-align:center;font-size:12px;color:var(--muted)">Lire en français</p>
+    </div></div>
+    <div class="phone"><div class="notch"></div><div class="in done-big">
+      <div class="circle">✓</div>
+      <h3>Thank you, Julie!</h3>
+      <p style="color:var(--muted);font-size:14px">Your signature was recorded on Dec 9, 2026 at 14:32.<br>Policy version 2026.1.</p>
+      <p><span class="btn ghost">Download a copy (PDF)</span></p>
+    </div></div>
+  </div>
+</section>
+
+<!-- 6 BINDER -->
+<section class="screen" id="s6" role="tabpanel">
+  <p class="caption">One click builds the PDF an inspector or a client asks for: policies, signature log, training records, posters.</p>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>app.complice.ca/binder</span></div>
+    <div class="app">
+      <aside class="side">
+        <div class="logo">Complice<small>Bistro Lumière · 18 employees</small></div>
+        <a href="#">Dashboard</a><a href="#">Obligations</a><a href="#">Policies</a><a href="#">Employees</a><a href="#">Calendar</a><a class="on" href="#">Inspection binder</a><a href="#">Settings</a>
+      </aside>
+      <div class="content">
+        <h2>Inspection binder</h2>
+        <p class="sub">Everything in one PDF, ready to print or email.</p>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Contents</h3>
+            <ul class="clean toc">
+              <li><span>1. Business profile</span><span class="pill ok">Ready</span></li>
+              <li><span>2. Workplace harassment policy (v2026.1)</span><span class="pill ok">Ready</span></li>
+              <li><span>3. Workplace violence policy</span><span class="pill ok">Ready</span></li>
+              <li><span>4. Health &amp; safety policy</span><span class="pill ok">Ready</span></li>
+              <li><span>5. Signature log (15 of 18)</span><span class="pill warn">3 pending</span></li>
+              <li><span>6. Training records</span><span class="pill warn">3 missing</span></li>
+              <li><span>7. Posters displayed</span><span class="pill bad">Missing</span></li>
+            </ul>
+            <p style="margin:16px 0 0"><span class="btn">Generate PDF</span> <span class="btn ghost">Share a link</span></p>
+          </div>
+          <div class="pdf">
+            <p class="t">Inspection binder · generated Dec 9, 2026</p>
+            <h3 style="font-family:Georgia,serif;font-size:20px">Bistro Lumière</h3>
+            <p style="font-size:13px">123 Example Street, Ottawa ON · 18 employees</p>
+            <p style="font-size:13px"><b>Section 5 — Signature log</b></p>
+            <table style="font-size:12px">
+              <tr><th>Employee</th><th>Policy</th><th>Signed</th></tr>
+              <tr><td>Julie Martin</td><td>Harassment v2026.1</td><td>2026-12-09 14:32</td></tr>
+              <tr><td>Marc Dubois</td><td>Harassment v2026.1</td><td>2026-12-09 15:10</td></tr>
+              <tr><td>Ahmed Karim</td><td>Harassment v2026.1</td><td>— pending</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="legend">
+  <div><b>Free tools (public)</b><br>Screen 1. Found through search; brings sign-ups.</div>
+  <div><b>Owner app</b><br>Screens 2, 3, 4, 6. Self-serve, desktop or tablet.</div>
+  <div><b>Employee</b><br>Screen 5. Phone link, no account, bilingual.</div>
+</div>
+</main>
+
+<script>
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('nav.tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});
+      document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+      b.setAttribute('aria-selected','true');
+      document.getElementById(b.dataset.s).classList.add('active');
+      window.scrollTo(0,0);
+    });
+  });
+</script>
+</body>
+</html>
