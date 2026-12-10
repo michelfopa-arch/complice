@@ -126,8 +126,50 @@
   <data name="OneProvinceOnly" xml:space="preserve">
     <value>For now, Complice covers businesses whose employees all work in one province ({0}). We will let you know when businesses with employees in several provinces are covered.</value>
   </data>
-  <data name="ObligationsComingSoon" xml:space="preserve">
-    <value>Your business profile is complete. Your list of obligations is coming soon.</value>
+  <data name="NoObligations" xml:space="preserve">
+    <value>No listed obligation matches your answers.</value>
+  </data>
+  <data name="ObligationsTitle" xml:space="preserve">
+    <value>{0} obligations apply to businesses like yours</value>
+  </data>
+  <data name="ObligationsIntro" xml:space="preserve">
+    <value>Based on your answers. Each obligation links to its official source: check it before you act. Information, not legal advice.</value>
+  </data>
+  <data name="SourcesLabel" xml:space="preserve">
+    <value>Official sources:</value>
+  </data>
+  <data name="SourceInEnglish" xml:space="preserve">
+    <value>(in English)</value>
+  </data>
+  <data name="ReviewEvery" xml:space="preserve">
+    <value>review every {0} months</value>
+  </data>
+  <data name="Category_policy" xml:space="preserve">
+    <value>Policy</value>
+  </data>
+  <data name="Category_posting" xml:space="preserve">
+    <value>Posting</value>
+  </data>
+  <data name="Category_training" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="Category_committee" xml:space="preserve">
+    <value>Committee</value>
+  </data>
+  <data name="Category_safety" xml:space="preserve">
+    <value>Safety</value>
+  </data>
+  <data name="Category_registration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="Category_pay" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="Category_accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="Category_hiring" xml:space="preserve">
+    <value>Hiring</value>
   </data>
   <data name="JurisdictionNotOpen" xml:space="preserve">
     <value>Complice is not open in this province yet.</value>

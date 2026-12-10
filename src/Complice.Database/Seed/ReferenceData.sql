@@ -68,7 +68,8 @@ USING (VALUES
     ('ON', 'all_in_province',    'yes',          10, N'Yes', N'Oui'),
     ('ON', 'all_in_province',    'no',           20, N'No, some work in another province', N'Non, certains travaillent dans une autre province'),
     ('ON', 'headcount',          'n1_5',         10, N'1 to 5',       N'1 à 5'),
-    ('ON', 'headcount',          'n6_19',        20, N'6 to 19',      N'6 à 19'),
+    ('ON', 'headcount',          'n6_9',         20, N'6 to 9',       N'6 à 9'),
+    ('ON', 'headcount',          'n10_19',       25, N'10 to 19',     N'10 à 19'),
     ('ON', 'headcount',          'n20_24',       30, N'20 to 24',     N'20 à 24'),
     ('ON', 'headcount',          'n25_49',       40, N'25 to 49',     N'25 à 49'),
     ('ON', 'headcount',          'n50_99',       50, N'50 to 99',     N'50 à 99'),
@@ -94,3 +95,6 @@ WHEN MATCHED THEN
 WHEN NOT MATCHED BY TARGET THEN
     INSERT ([JurisdictionCode], [QuestionCode], [OptionCode], [SortOrder], [LabelEn], [LabelFr])
     VALUES ([source].[JurisdictionCode], [source].[QuestionCode], [source].[OptionCode], [source].[SortOrder], [source].[LabelEn], [source].[LabelFr]);
+
+-- Retired options. "6 to 19" was split at 10 employees, where the Pay Equity Act starts.
+DELETE FROM [rules].[ProfileOption] WHERE [JurisdictionCode] = 'ON' AND [QuestionCode] = 'headcount' AND [OptionCode] = 'n6_19';

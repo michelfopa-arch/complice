@@ -4,6 +4,7 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 - Test data: only when the SQLCMD variable SeedTestData is 1 (laptops). Production uses 0.
 */
 :r .\ReferenceData.sql
+:r .\ObligationsOntario.sql
 
 IF '$(SeedTestData)' = '1'
 BEGIN

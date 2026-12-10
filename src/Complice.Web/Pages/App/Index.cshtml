@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = T["DashboardTitle"];
     var business = Model.Business!;
+    var culture = Model.Culture;
 }
 
 @if (Model.JustSaved)
@@ -12,15 +13,48 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
     <h1 class="h3 mb-0">@business.LegalName</h1>
-    <a asp-page="/App/Business" asp-route-culture="@Model.Culture">@T["EditBusinessLink"]</a>
+    <a asp-page="/App/Business" asp-route-culture="@culture">@T["EditBusinessLink"]</a>
 </div>
 <p class="text-muted">@T["DashboardWelcome", Model.Email]</p>
 
 @if (!business.AllEmployeesInJurisdiction)
 {
-    <div class="alert alert-warning">@T["OneProvinceOnly", business.JurisdictionName(Model.Culture)]</div>
+    <div class="alert alert-warning">@T["OneProvinceOnly", business.JurisdictionName(culture)]</div>
+}
+else if (Model.Obligations.Count == 0)
+{
+    <div class="alert alert-info">@T["NoObligations"]</div>
 }
 else
 {
-    <div class="alert alert-info">@T["ObligationsComingSoon"]</div>
+    <h2 class="h5 mt-4">@T["ObligationsTitle", Model.Obligations.Count]</h2>
+    <p class="text-muted small">@T["ObligationsIntro"]</p>
+
+    <div class="list-group mb-4">
+        @foreach (var obligation in Model.Obligations)
+        {
+            <div class="list-group-item py-3">
+                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                    <span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
+                    <h3 class="h6 mb-0">@obligation.Title(culture)</h3>
+                    @if (obligation.ReviewMonths is { } months)
+                    {
+                        <span class="small text-muted">· @T["ReviewEvery", months]</span>
+                    }
+                </div>
+                <p class="mb-1">@obligation.Summary(culture)</p>
+                <p class="small mb-0">
+                    <span class="text-muted">@T["SourcesLabel"]</span>
+                    @foreach (var source in obligation.Sources)
+                    {
+                        <a href="@source.Url(culture)" target="_blank" rel="noopener" class="me-2">@source.Title(culture)</a>
+                        @if (culture == "fr" && source.UrlFr is null)
+                        {
+                            <span class="text-muted me-2">@T["SourceInEnglish"]</span>
+                        }
+                    }
+                </p>
+            </div>
+        }
+    </div>
 }

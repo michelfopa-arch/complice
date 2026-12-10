@@ -21,6 +21,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
         services.AddSingleton<BusinessData>();
+        services.AddSingleton<ObligationData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

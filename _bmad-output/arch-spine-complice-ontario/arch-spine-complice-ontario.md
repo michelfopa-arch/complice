@@ -127,7 +127,7 @@ flowchart LR
 ### AD-6 — Rules are versioned data, never edited in place
 - **Binds:** all
 - **Prevents:** a law change silently rewriting what a business adopted last year; losing proof of which rule applied when.
-- **Rule:** Obligations, conditions and template versions carry `EffectiveFromUtc` and `EffectiveToUtc`. A law change adds new rows and closes the old ones. A published template version is immutable. An adopted policy points to the exact template version it came from.
+- **Rule:** Obligations and template versions carry an effective period: `EffectiveFrom` and `EffectiveTo`, calendar dates of the law (`DATE`, not UTC). Conditions belong to an obligation row. A law change adds new rows and closes the old ones. A published template version is immutable. An adopted policy points to the exact template version it came from.
 - **Why:** the "kept up to date" promise needs a diff between the version a business adopted and the current one.
 
 ### AD-7 — Evidence is insert-only
@@ -268,7 +268,6 @@ erDiagram
   Obligation ||--o{ ObligationCondition : "applies when"
   ProfileQuestion ||--o{ ObligationCondition : "tested by"
   Obligation ||--o{ ObligationSource : "cites"
-  Obligation ||--o{ ObligationText : "localized as"
   Obligation ||--o{ Template : "met by"
   Template ||--o{ TemplateVersion : "published as"
   Jurisdiction ||--o{ Tenant : "hosts"
@@ -290,7 +289,7 @@ erDiagram
   Tenant ||--o{ EmailOutbox : queues
 ```
 
-**How the rules engine works:** a business answers the profile questions (headcount band, sector, uses AI in hiring…). `rules.Obligation_EvaluateForTenant` returns each obligation whose conditions all match the answers and whose effective dates cover today. It joins the business's adopted policies and evidence to give a status: done, missing, or review due. The free quiz runs the same procedure on answers that are not saved.
+**How the rules engine works:** a business answers the profile questions (headcount band, sector, uses AI in hiring…). Each condition row allows one answer to one question; an obligation applies when every question it names has an allowed answer. Texts sit in `En`/`Fr` columns on each row. `rules.fn_ObligationsForAnswers` holds the logic; `rules.Obligation_EvaluateForTenant` returns each obligation whose conditions all match the answers and whose effective dates cover today. It joins the business's adopted policies and evidence to give a status: done, missing, or review due. The free quiz runs the same procedure on answers that are not saved.
 
 ### Local development (each laptop)
 

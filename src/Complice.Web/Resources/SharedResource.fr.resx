@@ -126,8 +126,50 @@
   <data name="OneProvinceOnly" xml:space="preserve">
     <value>Pour l'instant, Complice s'adresse aux entreprises dont tous les employés travaillent dans une seule province ({0}). Nous vous préviendrons quand les entreprises ayant des employés dans plusieurs provinces seront couvertes.</value>
   </data>
-  <data name="ObligationsComingSoon" xml:space="preserve">
-    <value>Le profil de votre entreprise est complet. Votre liste d'obligations arrive bientôt.</value>
+  <data name="NoObligations" xml:space="preserve">
+    <value>Aucune obligation de la liste ne correspond à vos réponses.</value>
+  </data>
+  <data name="ObligationsTitle" xml:space="preserve">
+    <value>{0} obligations s'appliquent aux entreprises comme la vôtre</value>
+  </data>
+  <data name="ObligationsIntro" xml:space="preserve">
+    <value>Selon vos réponses. Chaque obligation renvoie à sa source officielle : vérifiez-la avant d'agir. Information, et non avis juridique.</value>
+  </data>
+  <data name="SourcesLabel" xml:space="preserve">
+    <value>Sources officielles :</value>
+  </data>
+  <data name="SourceInEnglish" xml:space="preserve">
+    <value>(en anglais)</value>
+  </data>
+  <data name="ReviewEvery" xml:space="preserve">
+    <value>à réviser tous les {0} mois</value>
+  </data>
+  <data name="Category_policy" xml:space="preserve">
+    <value>Politique</value>
+  </data>
+  <data name="Category_posting" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="Category_training" xml:space="preserve">
+    <value>Formation</value>
+  </data>
+  <data name="Category_committee" xml:space="preserve">
+    <value>Comité</value>
+  </data>
+  <data name="Category_safety" xml:space="preserve">
+    <value>Sécurité</value>
+  </data>
+  <data name="Category_registration" xml:space="preserve">
+    <value>Inscription</value>
+  </data>
+  <data name="Category_pay" xml:space="preserve">
+    <value>Rémunération</value>
+  </data>
+  <data name="Category_accessibility" xml:space="preserve">
+    <value>Accessibilité</value>
+  </data>
+  <data name="Category_hiring" xml:space="preserve">
+    <value>Embauche</value>
   </data>
   <data name="JurisdictionNotOpen" xml:space="preserve">
     <value>Complice n'est pas encore offert dans cette province.</value>

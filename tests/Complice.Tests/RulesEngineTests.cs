@@ -1,0 +1,120 @@
+using System.Xml.Linq;
+using Complice.Core.Data;
+using Complice.Core.Rules;
+using Dapper;
+
+namespace Complice.Tests;
+
+/// <summary>The Ontario rules engine against the local database: which obligations apply to which answers.</summary>
+public class RulesEngineTests
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private readonly ObligationData _obligations = new(Connections);
+
+    private static Dictionary<string, string> Answers(
+        string headcount = "n6_9", string sector = "retail", string ai = "no", string allInProvince = "yes") => new()
+    {
+        ["all_in_province"] = allInProvince,
+        ["headcount"] = headcount,
+        ["sector"] = sector,
+        ["unionized"] = "no",
+        ["ai_hiring"] = ai,
+        ["vehicles_equipment"] = "no",
+    };
+
+    private async Task<HashSet<string>> CodesAsync(Dictionary<string, string> answers, DateOnly? asOf = null) =>
+        (await _obligations.ForAnswersAsync("ON", answers, asOf)).Select(o => o.ObligationCode).ToHashSet();
+
+    [Fact]
+    public async Task Every_business_gets_the_basic_obligations()
+    {
+        var codes = await CodesAsync(Answers(headcount: "n1_5"));
+
+        Assert.Superset(new HashSet<string> { "violence_policy", "harassment_policy", "ohs_poster", "awareness_training", "esa_poster" }, codes);
+        Assert.DoesNotContain("ohs_policy", codes);
+        Assert.DoesNotContain("pay_equity", codes);
+    }
+
+    [Theory]
+    [InlineData("n6_9", "hs_representative", "pay_equity")]
+    [InlineData("n10_19", "pay_equity", "jhsc")]
+    [InlineData("n20_24", "jhsc", "hs_representative")]
+    [InlineData("n25_49", "disconnect_policy", "hs_representative")]
+    public async Task Headcount_thresholds_switch_obligations(string headcount, string included, string excluded)
+    {
+        var codes = await CodesAsync(Answers(headcount: headcount));
+
+        Assert.Contains(included, codes);
+        Assert.DoesNotContain(excluded, codes);
+    }
+
+    [Fact]
+    public async Task AI_disclosure_needs_25_employees_and_AI_in_hiring()
+    {
+        Assert.Contains("ai_disclosure", await CodesAsync(Answers(headcount: "n25_49", ai: "yes")));
+        Assert.DoesNotContain("ai_disclosure", await CodesAsync(Answers(headcount: "n25_49", ai: "no")));
+        Assert.DoesNotContain("ai_disclosure", await CodesAsync(Answers(headcount: "n20_24", ai: "yes")));
+    }
+
+    [Fact]
+    public async Task Working_at_heights_is_for_construction()
+    {
+        Assert.Contains("working_at_heights", await CodesAsync(Answers(sector: "construction")));
+        Assert.DoesNotContain("working_at_heights", await CodesAsync(Answers(sector: "food")));
+    }
+
+    [Fact]
+    public async Task Rules_apply_from_their_effective_date()
+    {
+        var answers = Answers(headcount: "n25_49");
+        Assert.DoesNotContain("job_postings", await CodesAsync(answers, new DateOnly(2025, 12, 31)));
+        Assert.Contains("job_postings", await CodesAsync(answers, new DateOnly(2026, 1, 1)));
+    }
+
+    [Fact]
+    public async Task A_changed_rule_shows_one_version_at_a_time()
+    {
+        var before = await _obligations.ForAnswersAsync("ON", Answers(headcount: "n20_24"), new DateOnly(2026, 12, 31));
+        var after = await _obligations.ForAnswersAsync("ON", Answers(headcount: "n20_24"), new DateOnly(2027, 1, 1));
+
+        Assert.Contains("December 31, 2026", Assert.Single(before, o => o.ObligationCode == "aoda_report").SummaryEn);
+        Assert.DoesNotContain("2026", Assert.Single(after, o => o.ObligationCode == "aoda_report").SummaryEn);
+    }
+
+    [Fact]
+    public async Task Nothing_applies_when_employees_work_in_several_provinces() =>
+        Assert.Empty(await CodesAsync(Answers(headcount: "n50_99", allInProvince: "no")));
+
+    [Fact]
+    public async Task Every_obligation_has_french_text_and_an_official_source()
+    {
+        var all = await _obligations.ForAnswersAsync("ON", Answers(headcount: "n25_49", sector: "construction", ai: "yes"));
+
+        Assert.All(all, o =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(o.TitleFr));
+            Assert.False(string.IsNullOrWhiteSpace(o.SummaryFr));
+            Assert.NotEmpty(o.Sources);
+            Assert.All(o.Sources, s => Assert.Matches(@"^https://(www\.ontario\.ca|www\.wsib\.ca|payequity\.gov\.on\.ca)/", s.UrlEn));
+        });
+    }
+
+    [Fact]
+    public async Task Every_category_has_a_label_in_both_languages()
+    {
+        await using var connection = await Connections.OpenAsync();
+        var categories = await connection.QueryAsync<string>("SELECT DISTINCT Category FROM rules.Obligation");
+
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(dir!.FullName, "Complice.slnx"))) dir = dir.Parent;
+        foreach (var file in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
+        {
+            var keys = XDocument.Load(Path.Combine(dir.FullName, "src", "Complice.Web", "Resources", file)).Root!
+                .Elements("data").Select(d => (string)d.Attribute("name")!).ToHashSet();
+            Assert.All(categories, c => Assert.Contains($"Category_{c}", keys));
+        }
+    }
+}
