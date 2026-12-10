@@ -1,0 +1,143 @@
+<#
+.SYNOPSIS
+  Sets up Stripe for Complice: products, monthly prices, Customer Portal and webhook. Safe to run again.
+
+.DESCRIPTION
+  Everything goes through the Stripe API with your secret key; nothing is clicked in the dashboard.
+  - Products and prices (CAD, monthly), found again by lookup key: complice_on_essentials_monthly, complice_on_plus_monthly.
+  - Customer Portal settings (change card, invoices, cancel at period end), tagged metadata app=complice.
+  - Target Local: stores the key and the "stripe listen" webhook secret in this laptop's user secrets.
+    scripts/start-dev.ps1 then forwards Stripe events to https://localhost:7180/stripe/webhook.
+  - Target Azure: creates the webhook endpoint for the Azure site and stores both secrets in Key Vault.
+
+  The secret key is read from -SecretKey, else the STRIPE_SECRET_KEY environment variable, else this laptop's
+  user secrets, else asked for (hidden typing). Use a test key (sk_test_...) until launch.
+
+.EXAMPLE
+  ./scripts/stripe-setup.ps1                  # this laptop, test mode
+  ./scripts/stripe-setup.ps1 -Target Azure    # the Azure site (after scripts/azure-provision.ps1)
+#>
+param(
+    [ValidateSet("Local", "Azure")]
+    [string]$Target = "Local",
+    [string]$SecretKey,
+    [string]$Prefix = "complice-on"
+)
+
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$webProject = Join-Path $root "src/Complice.Web"
+
+# Plans sold in Ontario (decided 2026-12-10). Amounts in cents, CAD, no tax collected yet.
+$plans = @(
+    @{ Code = "essentials"; Name = "Complice Essentials (Ontario)"; Amount = 2900; Description = "Fewer than 25 employees" },
+    @{ Code = "plus";       Name = "Complice Plus (Ontario)";       Amount = 5900; Description = "25 to 99 employees" }
+)
+$events = @("customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted",
+            "customer.subscription.paused", "customer.subscription.resumed")
+
+if (-not (Get-Command stripe -ErrorAction SilentlyContinue)) { throw "The Stripe CLI is missing. Run ./scripts/install-tools.ps1 first." }
+
+function Get-UserSecret([string]$name) {
+    $line = dotnet user-secrets list --project $webProject 2>$null | Where-Object { $_ -like "$name = *" } | Select-Object -First 1
+    if ($line) { return $line.Substring($name.Length + 3) }
+    return $null
+}
+
+function Set-UserSecret([string]$name, [string]$value) {
+    dotnet user-secrets set $name $value --project $webProject | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Could not save $name in user secrets." }
+}
+
+# 1. The secret key.
+if (-not $SecretKey) { $SecretKey = $env:STRIPE_SECRET_KEY }
+if (-not $SecretKey -and $Target -eq "Local") { $SecretKey = Get-UserSecret "Stripe:SecretKey" }
+if (-not $SecretKey) {
+    $secure = Read-Host "Stripe secret key (Dashboard > Developers > API keys; starts with sk_test_)" -AsSecureString
+    $SecretKey = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+}
+if ($SecretKey -notmatch '^(sk|rk)_(test|live)_') { throw "That does not look like a Stripe secret key (sk_test_... or sk_live_...)." }
+$live = $SecretKey -match '^(sk|rk)_live_'
+$modeArgs = @("--api-key", $SecretKey) + $(if ($live) { @("--live") } else { @() })
+Write-Host ("Stripe mode: " + $(if ($live) { "LIVE (real payments)" } else { "test" })) -ForegroundColor $(if ($live) { "Yellow" } else { "Cyan" })
+
+function Invoke-Stripe([string]$method, [string]$path, [string[]]$data = @()) {
+    $cliArgs = @($method, $path) + ($data | ForEach-Object { @("-d", $_) }) + $modeArgs
+    $output = & stripe @cliArgs 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "stripe $method $path failed: $output" }
+    $json = ($output | Out-String) | ConvertFrom-Json
+    if ($json.error) { throw "Stripe refused $method $path : $($json.error.message)" }
+    return $json
+}
+
+# 2. Products and prices, found again by lookup key.
+foreach ($plan in $plans) {
+    $lookupKey = "complice_on_$($plan.Code)_monthly"
+    $existing = (Invoke-Stripe "get" "/v1/prices" @("lookup_keys[]=$lookupKey", "active=true")).data | Select-Object -First 1
+    if ($existing -and $existing.unit_amount -eq $plan.Amount -and $existing.currency -eq "cad") {
+        Write-Host "Price $lookupKey is ready ($($existing.id))." -ForegroundColor DarkGray
+        continue
+    }
+
+    $product = (Invoke-Stripe "get" "/v1/products" @("active=true", "limit=100")).data |
+        Where-Object { $_.metadata.plan -eq "on_$($plan.Code)" } | Select-Object -First 1
+    if (-not $product) {
+        $product = Invoke-Stripe "post" "/v1/products" @("name=$($plan.Name)", "description=$($plan.Description)",
+            "metadata[app]=complice", "metadata[plan]=on_$($plan.Code)")
+        Write-Host "Created product $($plan.Name) ($($product.id))." -ForegroundColor Green
+    }
+
+    # A new amount means a new price; the lookup key moves to it and older subscriptions keep their price.
+    $price = Invoke-Stripe "post" "/v1/prices" @("product=$($product.id)", "unit_amount=$($plan.Amount)", "currency=cad",
+        "recurring[interval]=month", "lookup_key=$lookupKey", "transfer_lookup_key=true", "metadata[app]=complice")
+    Write-Host "Created price $lookupKey ($($price.id))." -ForegroundColor Green
+}
+
+# 3. Customer Portal settings.
+$portal = @("business_profile[headline]=Complice", "metadata[app]=complice",
+    "features[invoice_history][enabled]=true",
+    "features[payment_method_update][enabled]=true",
+    "features[subscription_cancel][enabled]=true", "features[subscription_cancel][mode]=at_period_end",
+    "features[customer_update][enabled]=true",
+    "features[customer_update][allowed_updates][]=email", "features[customer_update][allowed_updates][]=name",
+    "features[customer_update][allowed_updates][]=address")
+$config = (Invoke-Stripe "get" "/v1/billing_portal/configurations" @("active=true", "limit=100")).data |
+    Where-Object { $_.metadata.app -eq "complice" } | Select-Object -First 1
+if ($config) {
+    Invoke-Stripe "post" "/v1/billing_portal/configurations/$($config.id)" $portal | Out-Null
+    Write-Host "Customer Portal settings updated ($($config.id))." -ForegroundColor DarkGray
+} else {
+    $config = Invoke-Stripe "post" "/v1/billing_portal/configurations" $portal
+    Write-Host "Customer Portal settings created ($($config.id))." -ForegroundColor Green
+}
+
+# 4. Where the secrets go.
+if ($Target -eq "Local") {
+    Set-UserSecret "Stripe:SecretKey" $SecretKey
+    $webhookSecret = (& stripe listen --print-secret @modeArgs 2>$null | Select-Object -Last 1).Trim()
+    if ($webhookSecret -notmatch '^whsec_') { throw "stripe listen did not return a webhook secret." }
+    Set-UserSecret "Stripe:WebhookSecret" $webhookSecret
+    Write-Host "`nSaved in this laptop's user secrets. start-dev.ps1 now forwards Stripe events to the app." -ForegroundColor Green
+    return
+}
+
+. (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
+$names = Get-CompliceAzureNames -Prefix $Prefix
+$url = "https://$($names.WebApp).azurewebsites.net/stripe/webhook"
+
+$hasSecret = [bool](az keyvault secret list --vault-name $names.KeyVault --query "[?name=='StripeWebhookSecret'].name" -o tsv)
+$endpoint = (Invoke-Stripe "get" "/v1/webhook_endpoints" @("limit=100")).data | Where-Object url -eq $url | Select-Object -First 1
+$eventData = $events | ForEach-Object { "enabled_events[]=$_" }
+if ($endpoint -and $hasSecret) {
+    Invoke-Stripe "post" "/v1/webhook_endpoints/$($endpoint.id)" $eventData | Out-Null
+    Write-Host "Webhook endpoint updated: $url" -ForegroundColor DarkGray
+} else {
+    # Stripe shows an endpoint's secret only when it is created: recreate it if the secret was lost.
+    if ($endpoint) { Invoke-Stripe "delete" "/v1/webhook_endpoints/$($endpoint.id)" | Out-Null }
+    $endpoint = Invoke-Stripe "post" "/v1/webhook_endpoints" (@("url=$url", "description=Complice $($names.WebApp)", "metadata[app]=complice") + $eventData)
+    az keyvault secret set --vault-name $names.KeyVault --name StripeWebhookSecret --value $endpoint.secret --only-show-errors | Out-Null
+    Write-Host "Webhook endpoint created: $url" -ForegroundColor Green
+}
+az keyvault secret set --vault-name $names.KeyVault --name StripeSecretKey --value $SecretKey --only-show-errors | Out-Null
+az webapp restart --name $names.WebApp --resource-group $names.ResourceGroup --only-show-errors
+Write-Host "`nStripe secrets are in Key Vault $($names.KeyVault); the site was restarted to read them." -ForegroundColor Green

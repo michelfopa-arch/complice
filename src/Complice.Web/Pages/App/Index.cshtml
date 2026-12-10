@@ -21,6 +21,26 @@
     <a asp-page="/App/Business" asp-route-culture="@culture">@T["EditBusinessLink"]</a>
 </div>
 <p class="text-muted">@T["DashboardWelcome", Model.Email]</p>
+@if (Model.Plan is { } plan)
+{
+    <p class="small">
+        @if (plan.Access == Complice.Core.Billing.Access.Paid)
+        {
+            <span class="badge text-bg-light border">@T["PlanName_" + (plan.PlanCode ?? plan.RecommendedPlan)]</span>
+            <a asp-page="/App/Billing" asp-route-culture="@culture">@T["NavBilling"]</a>
+        }
+        else if (plan.Access == Complice.Core.Billing.Access.Trial)
+        {
+            <span class="badge text-bg-warning">@T["BillingTrial", plan.TrialDaysLeft(DateTime.UtcNow)]</span>
+            <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a>
+        }
+        else
+        {
+            <span class="badge text-bg-secondary">@T["BillingFree"]</span>
+            <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a>
+        }
+    </p>
+}
 
 @if (!business.AllEmployeesInJurisdiction)
 {

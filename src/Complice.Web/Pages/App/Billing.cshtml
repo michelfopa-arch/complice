@@ -1,0 +1,91 @@
+@page
+@model Complice.Web.Pages.App.BillingModel
+@using Complice.Core.Billing
+@{
+    ViewData["Title"] = T["BillingTitle"];
+    var plan = Model.Plan;
+    var culture = Model.Culture;
+    var offer = Model.PlanToOffer;
+}
+
+<p><a asp-page="/App/Index" asp-route-culture="@culture">← @T["BackToDashboard"]</a></p>
+<h1 class="h3">@T["BillingTitle"]</h1>
+
+@if (Model.JustPaid)
+{
+    <div class="alert alert-success">@(plan.Access == Access.Paid ? T["BillingThanks"] : T["BillingThanksPending"])</div>
+}
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-warning">@message</div>
+}
+
+<div class="border rounded p-4 bg-white mb-4">
+    @if (plan.Access == Access.Paid)
+    {
+        <div class="fs-5 fw-semibold">@T["PlanName_" + (plan.PlanCode ?? offer)] · @Model.Price(plan.PlanCode ?? offer)</div>
+        <p class="text-muted mb-3">
+            @if (plan.CancelAtPeriodEnd && plan.CurrentPeriodEndUtc is { } ends)
+            {
+                @T["BillingEndsOn", OntarioClock.FromUtc(ends).ToLongText()]
+            }
+            else if (plan.CurrentPeriodEndUtc is { } renews)
+            {
+                @T["BillingRenewsOn", OntarioClock.FromUtc(renews).ToLongText()]
+            }
+            @if (plan.Status == "past_due")
+            {
+                <span class="text-danger d-block">@T["BillingPastDue"]</span>
+            }
+        </p>
+        @if (Model.PaymentsReady)
+        {
+            <form method="post" asp-page-handler="Portal" asp-route-culture="@culture">
+                <button type="submit" class="btn btn-outline-secondary">@T["BillingManage"]</button>
+            </form>
+            <p class="small text-muted mt-2 mb-0">@T["BillingManageHint"]</p>
+        }
+    }
+    else
+    {
+        @if (plan.Access == Access.Trial)
+        {
+            <div class="fs-5 fw-semibold">@T["BillingTrial", plan.TrialDaysLeft(DateTime.UtcNow)]</div>
+            <p class="text-muted">@T["BillingTrialHint", OntarioClock.FromUtc(plan.TrialEndsUtc).ToLongText()]</p>
+        }
+        else
+        {
+            <div class="fs-5 fw-semibold">@T["BillingFree"]</div>
+            <p class="text-muted">@T["BillingFreeHint"]</p>
+        }
+
+        <div class="border rounded p-3 mb-3" style="border-color:#0f6e6a !important">
+            <div class="fw-semibold">@T["PlanName_" + offer] · @Model.Price(offer)</div>
+            <div class="small text-muted mb-2">@T["PlanFor_" + offer]</div>
+            <ul class="small mb-3">
+                <li>@T["PlanFeaturePolicies"]</li>
+                <li>@T["PlanFeatureSignatures"]</li>
+                <li>@T["PlanFeatureBinder"]</li>
+                <li>@T["PlanFeatureReminders"]</li>
+            </ul>
+            @if (Model.PaymentsReady)
+            {
+                <form method="post" asp-page-handler="Checkout" asp-route-culture="@culture">
+                    <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["BillingSubscribe", T["PlanName_" + offer]]</button>
+                </form>
+                <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>
+            }
+            else
+            {
+                <p class="small text-danger mb-0">@T["BillingNotSetUp"]</p>
+            }
+        </div>
+        @if (plan.StripeCustomerId is not null && Model.PaymentsReady)
+        {
+            <form method="post" asp-page-handler="Portal" asp-route-culture="@culture">
+                <button type="submit" class="btn btn-link px-0">@T["BillingInvoices"]</button>
+            </form>
+        }
+    }
+</div>
+<p class="small text-muted">@T["BillingTaxNote"]</p>

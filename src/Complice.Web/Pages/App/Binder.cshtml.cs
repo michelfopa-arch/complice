@@ -1,3 +1,4 @@
+using Complice.Core.Billing;
 using Complice.Core.Binder;
 using Complice.Core.Employees;
 using Complice.Core.Policies;
@@ -14,7 +15,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>The inspection binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
-    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
+    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
@@ -25,6 +26,11 @@ public class BinderModel(
         var profile = await business.GetAsync(tenantId, cancellationToken);
         if (profile is null) return NotFound();
         if (!profile.AllEmployeesInJurisdiction) return RedirectToPage("/App/Index", new { culture = Culture });
+        if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true)
+        {
+            TempData[BillingModel.MessageKey] = t["PlanRequiredBinder"].Value;
+            return RedirectToPage("/App/Billing", new { culture = Culture });
+        }
 
         var culture = Culture;
         var today = OntarioClock.Today;

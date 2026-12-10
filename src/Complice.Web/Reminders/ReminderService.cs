@@ -1,3 +1,4 @@
+using Complice.Core.Billing;
 using Complice.Core.Email;
 using Complice.Core.Employees;
 using Complice.Core.Jurisdictions;
@@ -10,14 +11,14 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Reminders;
 
-public enum ReminderOutcome { Queued, NothingToSay, Disabled, NotFound, AlreadyHandled }
+public enum ReminderOutcome { Queued, NothingToSay, Disabled, NotFound, AlreadyHandled, FreePlan }
 
 public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 
 /// <summary>Decides what one business's reminder says, then records the check and queues the emails.</summary>
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
-    ReminderData reminders, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    ReminderData reminders, BillingData billing, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -26,6 +27,10 @@ public sealed class ReminderService(
         if (profile is null) return await NothingAsync(tenantId, isTest, ReminderOutcome.NotFound, cancellationToken);
         if (!profile.RemindersEnabled && !isTest) return await NothingAsync(tenantId, isTest, ReminderOutcome.Disabled, cancellationToken);
         if (!profile.AllEmployeesInJurisdiction) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
+        if (!isTest && (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true)
+        {
+            return await NothingAsync(tenantId, isTest, ReminderOutcome.FreePlan, cancellationToken);  // reminders are a paid feature
+        }
 
         var digest = await DigestAsync(tenantId, cancellationToken);
         if (digest.IsEmpty) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);

@@ -657,4 +657,100 @@
   <data name="ReminderFooter" xml:space="preserve">
     <value>Vous recevez ce courriel au plus une fois par semaine. Vous pouvez le désactiver dans votre tableau de bord. Information générale, pas un avis juridique.</value>
   </data>
+  <data name="NavBilling" xml:space="preserve">
+    <value>Abonnement</value>
+  </data>
+  <data name="BillingTitle" xml:space="preserve">
+    <value>Votre abonnement</value>
+  </data>
+  <data name="SeePlans" xml:space="preserve">
+    <value>Voir l&apos;abonnement</value>
+  </data>
+  <data name="PlanName_essentials" xml:space="preserve">
+    <value>Essentiel</value>
+  </data>
+  <data name="PlanName_plus" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="PriceEssentials" xml:space="preserve">
+    <value>29 $/mois</value>
+  </data>
+  <data name="PricePlus" xml:space="preserve">
+    <value>59 $/mois</value>
+  </data>
+  <data name="PlanFor_essentials" xml:space="preserve">
+    <value>Pour les entreprises de moins de 25 employés.</value>
+  </data>
+  <data name="PlanFor_plus" xml:space="preserve">
+    <value>Pour les entreprises de 25 à 99 employés.</value>
+  </data>
+  <data name="PlanFeaturePolicies" xml:space="preserve">
+    <value>Tous les modèles de politiques, mis à jour quand la loi change</value>
+  </data>
+  <data name="PlanFeatureSignatures" xml:space="preserve">
+    <value>Signatures des employés par lien courriel</value>
+  </data>
+  <data name="PlanFeatureBinder" xml:space="preserve">
+    <value>Le cahier d&apos;inspection (PDF)</value>
+  </data>
+  <data name="PlanFeatureReminders" xml:space="preserve">
+    <value>Rappels hebdomadaires avant les révisions</value>
+  </data>
+  <data name="BillingTrial" xml:space="preserve">
+    <value>Essai gratuit : {0} jour(s) restant(s)</value>
+  </data>
+  <data name="BillingTrialHint" xml:space="preserve">
+    <value>Toutes les fonctions sont ouvertes jusqu&apos;au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
+  </data>
+  <data name="BillingFree" xml:space="preserve">
+    <value>Forfait gratuit</value>
+  </data>
+  <data name="BillingFreeHint" xml:space="preserve">
+    <value>Vous gardez votre liste d&apos;obligations et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels.</value>
+  </data>
+  <data name="BillingSubscribe" xml:space="preserve">
+    <value>M&apos;abonner à {0}</value>
+  </data>
+  <data name="BillingSecure" xml:space="preserve">
+    <value>Paiement sécurisé par Stripe. Annulable en tout temps.</value>
+  </data>
+  <data name="BillingNotSetUp" xml:space="preserve">
+    <value>Les paiements ne sont pas encore configurés sur cet ordinateur (scripts/stripe-setup.ps1).</value>
+  </data>
+  <data name="BillingThanks" xml:space="preserve">
+    <value>Merci! Votre abonnement est actif.</value>
+  </data>
+  <data name="BillingThanksPending" xml:space="preserve">
+    <value>Merci! Votre paiement est en cours de confirmation; actualisez cette page dans une minute.</value>
+  </data>
+  <data name="BillingRenewsOn" xml:space="preserve">
+    <value>Renouvellement le {0}.</value>
+  </data>
+  <data name="BillingEndsOn" xml:space="preserve">
+    <value>Annulé : votre abonnement se termine le {0}.</value>
+  </data>
+  <data name="BillingPastDue" xml:space="preserve">
+    <value>Votre dernier paiement n&apos;a pas fonctionné. Mettez votre carte à jour pour garder votre abonnement.</value>
+  </data>
+  <data name="BillingManage" xml:space="preserve">
+    <value>Gérer la facturation</value>
+  </data>
+  <data name="BillingManageHint" xml:space="preserve">
+    <value>Changez votre carte, téléchargez vos factures ou annulez, sur la page sécurisée de Stripe.</value>
+  </data>
+  <data name="BillingInvoices" xml:space="preserve">
+    <value>Factures précédentes</value>
+  </data>
+  <data name="BillingTaxNote" xml:space="preserve">
+    <value>Prix en dollars canadiens. Aucune taxe de vente n&apos;est facturée pour le moment.</value>
+  </data>
+  <data name="PlanRequiredPolicy" xml:space="preserve">
+    <value>Le forfait gratuit comprend une politique. Abonnez-vous pour en adopter d&apos;autres.</value>
+  </data>
+  <data name="PlanRequiredSignatures" xml:space="preserve">
+    <value>La collecte de signatures fait partie de l&apos;abonnement payant.</value>
+  </data>
+  <data name="PlanRequiredBinder" xml:space="preserve">
+    <value>Le cahier d&apos;inspection fait partie de l&apos;abonnement payant.</value>
+  </data>
 </root>

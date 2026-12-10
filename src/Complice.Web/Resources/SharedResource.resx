@@ -657,4 +657,100 @@
   <data name="ReminderFooter" xml:space="preserve">
     <value>You get this email at most once a week. You can turn it off on your dashboard. General information, not legal advice.</value>
   </data>
+  <data name="NavBilling" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="BillingTitle" xml:space="preserve">
+    <value>Your plan</value>
+  </data>
+  <data name="SeePlans" xml:space="preserve">
+    <value>See the plan</value>
+  </data>
+  <data name="PlanName_essentials" xml:space="preserve">
+    <value>Essentials</value>
+  </data>
+  <data name="PlanName_plus" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="PriceEssentials" xml:space="preserve">
+    <value>$29/month</value>
+  </data>
+  <data name="PricePlus" xml:space="preserve">
+    <value>$59/month</value>
+  </data>
+  <data name="PlanFor_essentials" xml:space="preserve">
+    <value>For businesses with fewer than 25 employees.</value>
+  </data>
+  <data name="PlanFor_plus" xml:space="preserve">
+    <value>For businesses with 25 to 99 employees.</value>
+  </data>
+  <data name="PlanFeaturePolicies" xml:space="preserve">
+    <value>Every policy template, kept up to date when the law changes</value>
+  </data>
+  <data name="PlanFeatureSignatures" xml:space="preserve">
+    <value>Employee signatures by email link</value>
+  </data>
+  <data name="PlanFeatureBinder" xml:space="preserve">
+    <value>The inspection binder (PDF)</value>
+  </data>
+  <data name="PlanFeatureReminders" xml:space="preserve">
+    <value>Weekly reminders before reviews are due</value>
+  </data>
+  <data name="BillingTrial" xml:space="preserve">
+    <value>Free trial: {0} day(s) left</value>
+  </data>
+  <data name="BillingTrialHint" xml:space="preserve">
+    <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your obligations list and one policy.</value>
+  </data>
+  <data name="BillingFree" xml:space="preserve">
+    <value>Free plan</value>
+  </data>
+  <data name="BillingFreeHint" xml:space="preserve">
+    <value>You keep your obligations list and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders.</value>
+  </data>
+  <data name="BillingSubscribe" xml:space="preserve">
+    <value>Subscribe to {0}</value>
+  </data>
+  <data name="BillingSecure" xml:space="preserve">
+    <value>Secure payment by Stripe. Cancel any time.</value>
+  </data>
+  <data name="BillingNotSetUp" xml:space="preserve">
+    <value>Payments are not set up on this computer yet (scripts/stripe-setup.ps1).</value>
+  </data>
+  <data name="BillingThanks" xml:space="preserve">
+    <value>Thank you! Your subscription is active.</value>
+  </data>
+  <data name="BillingThanksPending" xml:space="preserve">
+    <value>Thank you! Your payment is being confirmed; refresh this page in a minute.</value>
+  </data>
+  <data name="BillingRenewsOn" xml:space="preserve">
+    <value>Renews on {0}.</value>
+  </data>
+  <data name="BillingEndsOn" xml:space="preserve">
+    <value>Cancelled: your plan ends on {0}.</value>
+  </data>
+  <data name="BillingPastDue" xml:space="preserve">
+    <value>Your last payment did not go through. Update your card to keep your plan.</value>
+  </data>
+  <data name="BillingManage" xml:space="preserve">
+    <value>Manage billing</value>
+  </data>
+  <data name="BillingManageHint" xml:space="preserve">
+    <value>Change your card, download invoices or cancel, on Stripe&apos;s secure page.</value>
+  </data>
+  <data name="BillingInvoices" xml:space="preserve">
+    <value>Past invoices</value>
+  </data>
+  <data name="BillingTaxNote" xml:space="preserve">
+    <value>Prices in Canadian dollars. No sales tax is charged at this time.</value>
+  </data>
+  <data name="PlanRequiredPolicy" xml:space="preserve">
+    <value>The free plan includes one policy. Subscribe to adopt more.</value>
+  </data>
+  <data name="PlanRequiredSignatures" xml:space="preserve">
+    <value>Collecting signatures is part of the paid plan.</value>
+  </data>
+  <data name="PlanRequiredBinder" xml:space="preserve">
+    <value>The inspection binder is part of the paid plan.</value>
+  </data>
 </root>

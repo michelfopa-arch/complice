@@ -5,17 +5,38 @@ using Complice.Core;
 using Complice.Core.Jurisdictions;
 using Complice.Web;
 using Complice.Web.Background;
+using Complice.Web.Billing;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.WebEncoders;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCompliceCore(builder.Configuration);
+
+// On Azure: sign-in keys kept in Blob storage so sessions survive restarts and deployments,
+// and Application Insights when its connection string is set (scripts/azure-provision.ps1).
+if (builder.Configuration["DataProtection:BlobUri"] is { Length: > 0 } keysBlob)
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("Complice")
+        .PersistKeysToAzureBlobStorage(new Uri(keysBlob), new Azure.Identity.DefaultAzureCredential());
+}
+if (builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"] is { Length: > 0 })
+{
+    builder.Services.AddOpenTelemetry().UseAzureMonitor();
+}
 builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
 builder.Services.AddHostedService<ReminderWorker>();
+
+// Payments (AD-10). Without a secret key the billing page says payments are not set up, and the trial and free plan still work.
+var stripe = builder.Configuration.GetSection(StripeOptions.SectionName).Get<StripeOptions>() ?? new();
+builder.Services.AddSingleton(stripe);
+builder.Services.AddSingleton<StripeBilling>();
 
 // French and English (AD-15). Accented letters are written as-is in the HTML, not as &#xE9; codes.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
@@ -106,6 +127,29 @@ app.UseAuthorization();
 app.MapGet("/", (HttpContext context) =>
     Results.Redirect($"/{Cultures.ForVisitor(context, RequestJurisdiction.Get(context))}"));
 app.MapHealthChecks("/health");
+
+// Stripe calls this after each subscription change. Anonymous: the Stripe signature is the proof.
+app.MapPost("/stripe/webhook", async (HttpContext context, StripeBilling billing, ILogger<StripeBilling> logger) =>
+{
+    using var reader = new StreamReader(context.Request.Body);
+    var json = await reader.ReadToEndAsync(context.RequestAborted);
+    try
+    {
+        var applied = await billing.HandleWebhookAsync(json, context.Request.Headers["Stripe-Signature"].ToString(), context.RequestAborted);
+        logger.LogInformation("Stripe webhook handled, applied: {Applied}.", applied);
+        return Results.Ok();
+    }
+    catch (Stripe.StripeException ex)
+    {
+        logger.LogWarning(ex, "Stripe webhook refused: bad signature.");
+        return Results.BadRequest();
+    }
+    catch (InvalidOperationException ex)
+    {
+        logger.LogError(ex, "Stripe webhook received but Stripe is not configured here; Stripe will retry.");
+        return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+    }
+}).DisableAntiforgery();
 app.MapStaticAssets();
 app.MapRazorPages().WithStaticAssets();
 

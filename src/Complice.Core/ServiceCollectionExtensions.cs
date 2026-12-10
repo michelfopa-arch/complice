@@ -1,4 +1,5 @@
 using Complice.Core.Auth;
+using Complice.Core.Billing;
 using Complice.Core.Data;
 using Complice.Core.Email;
 using Complice.Core.Employees;
@@ -28,6 +29,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<PolicyData>();
         services.AddSingleton<EmployeeData>();
         services.AddSingleton<ReminderData>();
+        services.AddSingleton<BillingData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

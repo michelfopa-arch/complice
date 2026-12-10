@@ -77,6 +77,9 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
                 return Page();
             case AdoptStatus.NotCurrent:
                 return RedirectToPage(new { culture = Culture, code = Code });
+            case AdoptStatus.PlanRequired:
+                TempData[BillingModel.MessageKey] = t["PlanRequiredPolicy"].Value;
+                return RedirectToPage("/App/Billing", new { culture = Culture });
             default:
                 ModelState.AddModelError("", t["FieldRequired"]);
                 return Page();

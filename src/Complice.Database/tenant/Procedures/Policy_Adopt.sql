@@ -1,7 +1,8 @@
 -- Adopts the current version of a template with the business's answers (@ValuesJson: {"field_code":"value"}).
 -- Always inserts (AD-7). When the template's obligation applies to the business, also records it as done
 -- on @AdoptedOn. Returns the new AdoptedPolicyId.
--- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT.
+-- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT,
+-- 50060 PLAN_REQUIRED (the free plan keeps one policy: it can update that one, not adopt a second).
 CREATE PROCEDURE [tenant].[Policy_Adopt]
     @TenantId          INT,
     @ActorUserId       INT,
@@ -35,6 +36,11 @@ BEGIN
          WHERE f.[TemplateVersionId] = @TemplateVersionId AND f.[IsRequired] = 1
            AND NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N'"'))), N'') IS NULL)
         THROW 50040, N'FIELDS_MISSING', 1;
+
+    IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
+       AND EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) p
+                   WHERE p.[TemplateId] <> (SELECT [TemplateId] FROM [rules].[TemplateVersion] WHERE [TemplateVersionId] = @TemplateVersionId))
+        THROW 50060, N'PLAN_REQUIRED', 1;
 
     DECLARE @AnswersJson NVARCHAR(MAX) =
         (SELECT [QuestionCode] AS [q], [OptionCode] AS [o] FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId FOR JSON PATH);

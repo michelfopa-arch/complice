@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Complice.Core.Billing;
 using Complice.Core.Employees;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
@@ -13,7 +14,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
-    BusinessData business, ObligationData obligations, EmployeeData employees, ReminderService reminders,
+    BusinessData business, ObligationData obligations, EmployeeData employees, ReminderService reminders, BillingData billing,
     IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
@@ -21,6 +22,7 @@ public class IndexModel(
     public IReadOnlyList<Obligation> Obligations { get; private set; } = [];
     public bool JustSaved { get; private set; }
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
+    public PlanInfo? Plan { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     public const string ReminderMessageKey = "ReminderMessage";
@@ -46,6 +48,7 @@ public class IndexModel(
 
         Business = await business.GetAsync(tenantId, cancellationToken);
         if (Business is null) return NotFound();
+        Plan = await billing.GetPlanAsync(tenantId, cancellationToken);
 
         if (Business.AllEmployeesInJurisdiction)
         {

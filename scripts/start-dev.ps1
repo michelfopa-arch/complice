@@ -61,8 +61,22 @@ Start-Job -ArgumentList $url -ScriptBlock {
     Start-Process $url
 } | Out-Null
 
-# 5. Run the app in this window. Its log (including sign-in codes) appears below.
+# 5. Stripe test events to this laptop, once scripts/stripe-setup.ps1 saved a key in user secrets.
+$stripeLine = dotnet user-secrets list --project (Join-Path $root "src/Complice.Web") 2>$null | Where-Object { $_ -like "Stripe:SecretKey = *" } | Select-Object -First 1
+$listener = $null
+if ($stripeLine -and (Get-Command stripe -ErrorAction SilentlyContinue)) {
+    $stripeKey = $stripeLine.Substring("Stripe:SecretKey = ".Length)
+    $listener = Start-Process stripe -PassThru -WindowStyle Hidden -ArgumentList @(
+        "listen", "--forward-to", "$url/stripe/webhook", "--skip-verify", "--api-key", $stripeKey)
+    Write-Step "Stripe test events are forwarded to $url/stripe/webhook"
+}
+
+# 6. Run the app in this window. Its log (including sign-in codes) appears below.
 Write-Step "Starting Complice on $url (your browser opens when it is ready)"
 Write-Host "Sign-in codes appear in this log and in $env:LOCALAPPDATA\Complice\mail" -ForegroundColor DarkGray
 Write-Host "Close this window or press Ctrl+C to stop the app.`n" -ForegroundColor DarkGray
-dotnet run --project (Join-Path $root "src/Complice.Web") --no-build --launch-profile https
+try {
+    dotnet run --project (Join-Path $root "src/Complice.Web") --no-build --launch-profile https
+} finally {
+    if ($listener) { Stop-Process -Id $listener.Id -Force -ErrorAction SilentlyContinue }
+}

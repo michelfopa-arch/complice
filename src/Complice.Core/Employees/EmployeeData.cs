@@ -136,7 +136,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             "tenant.Signature_Summary", new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
-    /// <summary>Creates signing links and queues their emails. Returns how many were queued.</summary>
+    /// <summary>Creates signing links and queues their emails. Returns how many were queued.
+    /// Throws <see cref="Billing.PlanRequiredException"/> on the free plan.</summary>
     public async Task<int> RequestSignaturesAsync(
         int tenantId, int actorUserId, int adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default)
     {
@@ -149,10 +150,17 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             text = r.TextBody,
         }));
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
-        return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SignatureRequest_Create", new
+        try
         {
-            TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json,
-        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SignatureRequest_Create", new
+            {
+                TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        }
+        catch (SqlException ex) when (Billing.BillingData.IsPlanRequired(ex))
+        {
+            throw new Billing.PlanRequiredException();
+        }
     }
 
     /// <summary>

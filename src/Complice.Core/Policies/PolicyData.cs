@@ -64,7 +64,7 @@ public sealed record AdoptedPolicy
         JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
 }
 
-public enum AdoptStatus { Adopted, FieldsMissing, InvalidDate, NotCurrent }
+public enum AdoptStatus { Adopted, FieldsMissing, InvalidDate, NotCurrent, PlanRequired }
 
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);
 
@@ -123,12 +123,13 @@ public sealed class PolicyData(SqlConnectionFactory connections)
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new AdoptResult(AdoptStatus.Adopted, id);
         }
-        catch (SqlException ex) when (ex.Number is InvalidDateError or FieldsMissingError or NotCurrentError)
+        catch (SqlException ex) when (ex.Number is InvalidDateError or FieldsMissingError or NotCurrentError or Billing.BillingData.PlanRequiredError)
         {
             return new AdoptResult(ex.Number switch
             {
                 InvalidDateError => AdoptStatus.InvalidDate,
                 FieldsMissingError => AdoptStatus.FieldsMissing,
+                Billing.BillingData.PlanRequiredError => AdoptStatus.PlanRequired,
                 _ => AdoptStatus.NotCurrent,
             });
         }

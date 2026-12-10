@@ -1,3 +1,4 @@
+using Complice.Core.Billing;
 using Complice.Core.Email;
 using Complice.Core.Employees;
 using Complice.Core.Policies;
@@ -14,7 +15,8 @@ namespace Complice.Web.Pages.App;
 /// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
 /// Also shows who signed it and sends signing links to the others.</summary>
 public class PolicyDocumentModel(
-    PolicyData policies, BusinessData business, EmployeeData employees, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+    PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, OutboxSignal outbox,
+    IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
 
@@ -27,6 +29,7 @@ public class PolicyDocumentModel(
     public int? JustRequested { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
     public IReadOnlyList<PolicySignature> Signatures { get; private set; } = [];
+    public bool HasPaidFeatures { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     /// <summary>Employees a link can be sent to: not signed yet, and with an email address.</summary>
@@ -53,8 +56,17 @@ public class PolicyDocumentModel(
             return new SignatureRequest(employee.EmployeeId, token, subject, html, text);
         }).ToList();
 
-        var queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
-            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Adopted!.AdoptedPolicyId, requests, cancellationToken);
+        int queued;
+        try
+        {
+            queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
+                UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Adopted!.AdoptedPolicyId, requests, cancellationToken);
+        }
+        catch (PlanRequiredException)
+        {
+            TempData[BillingModel.MessageKey] = t["PlanRequiredSignatures"].Value;
+            return RedirectToPage("/App/Billing", new { culture = Culture });
+        }
         if (queued > 0) outbox.Notify();
 
         TempData[RequestedKey] = queued;
@@ -77,6 +89,7 @@ public class PolicyDocumentModel(
 
         Document = PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, Culture);
         Signatures = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees;
+        HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         return null;
     }
 }

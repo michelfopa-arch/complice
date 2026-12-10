@@ -74,7 +74,11 @@
                 </li>
             }
         </ul>
-        @if (Model.ToAsk.Any())
+        @if (Model.ToAsk.Any() && !Model.HasPaidFeatures)
+        {
+            <p class="small">@T["PlanRequiredSignatures"] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a></p>
+        }
+        else if (Model.ToAsk.Any())
         {
             <form method="post" asp-page-handler="RequestSignatures">
                 <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>

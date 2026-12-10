@@ -2,7 +2,7 @@
 -- @RequestsJson: [{"employeeId":1,"tokenHash":"<64 hex>","subject":"...","html":"...","text":"..."}].
 -- Skips employees who are archived, have no email or already signed. Earlier unused links for the
 -- same employee and policy stop working. Returns the number of emails queued.
--- Errors: 50052 POLICY_NOT_IN_FORCE.
+-- Errors: 50052 POLICY_NOT_IN_FORCE, 50060 PLAN_REQUIRED (signing links are a paid feature).
 CREATE PROCEDURE [tenant].[SignatureRequest_Create]
     @TenantId        INT,
     @ActorUserId     INT,
@@ -16,6 +16,9 @@ BEGIN
 
     IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) WHERE [AdoptedPolicyId] = @AdoptedPolicyId)
         THROW 50052, N'POLICY_NOT_IN_FORCE', 1;
+
+    IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
+        THROW 50060, N'PLAN_REQUIRED', 1;
 
     DECLARE @Request TABLE
     (
