@@ -4,13 +4,17 @@ using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Reminders;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
-public class IndexModel(BusinessData business, ObligationData obligations, EmployeeData employees) : PageModel
+public class IndexModel(
+    BusinessData business, ObligationData obligations, EmployeeData employees, ReminderService reminders,
+    IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -18,6 +22,12 @@ public class IndexModel(BusinessData business, ObligationData obligations, Emplo
     public bool JustSaved { get; private set; }
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
     public string Culture => Cultures.Current(HttpContext);
+
+    public const string ReminderMessageKey = "ReminderMessage";
+    public string? ReminderMessage { get; private set; }
+
+    /// <summary>The test button only exists on a developer laptop.</summary>
+    public bool CanTestReminders => environment.IsDevelopment();
 
     public int DoneCount => Obligations.Count(o => o.IsDone);
     public int PercentDone => Obligations.Count == 0 ? 0 : DoneCount * 100 / Obligations.Count;
@@ -45,6 +55,28 @@ public class IndexModel(BusinessData business, ObligationData obligations, Emplo
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
         JustSaved = TempData[BusinessModel.SavedKey] is true;
+        ReminderMessage = TempData[ReminderMessageKey] as string;
         return Page();
+    }
+
+    public async Task<IActionResult> OnPostRemindersAsync(bool enabled, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await business.SetRemindersAsync(tenantId, enabled, cancellationToken)) return NotFound();
+        TempData[ReminderMessageKey] = t[enabled ? "RemindersTurnedOn" : "RemindersTurnedOff"].Value;
+        return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>Development only: builds and queues this business's reminder now, ignoring the weekly limit.</summary>
+    public async Task<IActionResult> OnPostTestReminderAsync(CancellationToken cancellationToken)
+    {
+        if (!CanTestReminders) return NotFound();
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+
+        var run = await reminders.RunAsync(tenantId, isTest: true, cancellationToken);
+        TempData[ReminderMessageKey] = run.Outcome == ReminderOutcome.Queued
+            ? t["ReminderTestQueued", run.Queued].Value
+            : t["ReminderTestNothing"].Value;
+        return RedirectToPage(new { culture = Culture });
     }
 }

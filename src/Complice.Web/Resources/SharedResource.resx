@@ -582,4 +582,79 @@
   <data name="DevCodeNotice" xml:space="preserve">
     <value>Test mode on this computer: your code is</value>
   </data>
+  <data name="RemindersTitle" xml:space="preserve">
+    <value>Weekly reminder email</value>
+  </data>
+  <data name="RemindersOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="RemindersOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="RemindersHint" xml:space="preserve">
+    <value>At most once a week: reviews coming up, rules that changed and policies not signed by everyone.</value>
+  </data>
+  <data name="RemindersTurnOff" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="RemindersTurnOn" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="RemindersTurnedOn" xml:space="preserve">
+    <value>Weekly reminder emails are on.</value>
+  </data>
+  <data name="RemindersTurnedOff" xml:space="preserve">
+    <value>Weekly reminder emails are off.</value>
+  </data>
+  <data name="ReminderTestButton" xml:space="preserve">
+    <value>Send a test reminder now</value>
+  </data>
+  <data name="ReminderTestHint" xml:space="preserve">
+    <value>Test mode on this computer only.</value>
+  </data>
+  <data name="ReminderTestQueued" xml:space="preserve">
+    <value>Test reminder queued for {0} person(s). Find it in the mail folder.</value>
+  </data>
+  <data name="ReminderTestNothing" xml:space="preserve">
+    <value>Nothing to remind you about right now, so no email was made.</value>
+  </data>
+  <data name="ReminderSubject" xml:space="preserve">
+    <value>{0}: what needs your attention</value>
+  </data>
+  <data name="ReminderIntro" xml:space="preserve">
+    <value>Here is what needs your attention for {0}'s workplace obligations.</value>
+  </data>
+  <data name="ReminderOverdue" xml:space="preserve">
+    <value>Reviews past due</value>
+  </data>
+  <data name="ReminderOverdueItem" xml:space="preserve">
+    <value>{0} (review was due on {1})</value>
+  </data>
+  <data name="ReminderUpcoming" xml:space="preserve">
+    <value>Reviews in the next 30 days</value>
+  </data>
+  <data name="ReminderUpcomingItem" xml:space="preserve">
+    <value>{0} (review by {1})</value>
+  </data>
+  <data name="ReminderChanged" xml:space="preserve">
+    <value>Rules that changed</value>
+  </data>
+  <data name="ReminderChangedItem" xml:space="preserve">
+    <value>{0}: check that what you have still meets the new rule</value>
+  </data>
+  <data name="ReminderUnsigned" xml:space="preserve">
+    <value>Policies not signed by everyone</value>
+  </data>
+  <data name="ReminderUnsignedItem" xml:space="preserve">
+    <value>{0}: {1} of {2} employees have not signed</value>
+  </data>
+  <data name="ReminderMissing" xml:space="preserve">
+    <value>{0} obligation(s) are still to do.</value>
+  </data>
+  <data name="ReminderButton" xml:space="preserve">
+    <value>Open my dashboard</value>
+  </data>
+  <data name="ReminderFooter" xml:space="preserve">
+    <value>You get this email at most once a week. You can turn it off on your dashboard. General information, not legal advice.</value>
+  </data>
 </root>

@@ -5,6 +5,7 @@ using Complice.Core.Employees;
 using Complice.Core.Health;
 using Complice.Core.Jurisdictions;
 using Complice.Core.Policies;
+using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Storage;
 using Complice.Core.Tenants;
@@ -26,6 +27,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
         services.AddSingleton<EmployeeData>();
+        services.AddSingleton<ReminderData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

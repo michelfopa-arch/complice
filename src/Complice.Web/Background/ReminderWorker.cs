@@ -1,0 +1,63 @@
+using Complice.Core.Reminders;
+using Complice.Web.Localization;
+using Complice.Web.Reminders;
+
+namespace Complice.Web.Background;
+
+/// <summary>
+/// Sends the weekly reminder emails. Every half hour during the day in Toronto (8 am to 6 pm), looks at the
+/// businesses due for a check (at most daily, emails at most weekly; see ops.fn_ReminderIsDue) and queues their
+/// emails in the outbox. Safe with several app instances: ops.Reminder_Record lets only one handle a business.
+/// </summary>
+public sealed class ReminderWorker(ReminderData reminders, ReminderService service, ILogger<ReminderWorker> logger) : BackgroundService
+{
+    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
+    private const int FirstHour = 8;
+    private const int LastHour = 17;
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);  // let the app finish starting
+            while (!stoppingToken.IsCancellationRequested)
+            {
+                if (OntarioClock.Now.Hour is >= FirstHour and <= LastHour)
+                {
+                    await RunOnceAsync(stoppingToken);
+                }
+                await Task.Delay(Interval, stoppingToken);
+            }
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+        }
+    }
+
+    private async Task RunOnceAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<int> due;
+        try
+        {
+            due = await reminders.ListDueAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the businesses due for a reminder; trying again at the next run.");
+            return;
+        }
+
+        foreach (var tenantId in due)
+        {
+            try
+            {
+                var run = await service.RunAsync(tenantId, isTest: false, cancellationToken);
+                logger.LogInformation("Reminder for business {TenantId}: {Outcome}, {Queued} email(s).", tenantId, run.Outcome, run.Queued);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Reminder for business {TenantId} failed; it will be tried again at the next run.", tenantId);
+            }
+        }
+    }
+}

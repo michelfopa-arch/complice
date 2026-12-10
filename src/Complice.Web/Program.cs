@@ -14,6 +14,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCompliceCore(builder.Configuration);
 builder.Services.AddHostedService<EmailOutboxWorker>();
+builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
+builder.Services.AddHostedService<ReminderWorker>();
 
 // French and English (AD-15). Accented letters are written as-is in the HTML, not as &#xE9; codes.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));

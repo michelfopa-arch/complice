@@ -1,0 +1,82 @@
+using System.Globalization;
+using System.Net;
+using System.Text;
+using Complice.Core.Reminders;
+using Complice.Web.Localization;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Reminders;
+
+/// <summary>Builds the weekly reminder email in the recipient's language, with links back to the app.</summary>
+public static class ReminderEmailText
+{
+    public static (string Subject, string Html, string Text) Build(
+        IStringLocalizer<SharedResource> t, string language, string businessName, ReminderDigest digest, string baseUrl)
+    {
+        var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
+        try
+        {
+            var app = $"{baseUrl.TrimEnd('/')}/{language}/app";
+            var sections = new List<(string Title, List<(string Text, string Link)> Items)>();
+
+            void Add(string titleKey, IEnumerable<(string Text, string Link)> items)
+            {
+                var list = items.ToList();
+                if (list.Count > 0) sections.Add((t[titleKey], list));
+            }
+
+            Add("ReminderOverdue", digest.Overdue.Select(o =>
+                (t["ReminderOverdueItem", o.Title(language), o.NextReviewOn?.ToLongText() ?? ""].Value, $"{app}/obligation/{o.ObligationCode}")));
+            Add("ReminderUpcoming", digest.Upcoming.Select(o =>
+                (t["ReminderUpcomingItem", o.Title(language), o.NextReviewOn!.Value.ToLongText()].Value, $"{app}/obligation/{o.ObligationCode}")));
+            Add("ReminderChanged", digest.Changed.Select(o =>
+                (t["ReminderChangedItem", o.Title(language)].Value, $"{app}/obligation/{o.ObligationCode}")));
+            Add("ReminderUnsigned", digest.Unsigned.Select(p =>
+                (t["ReminderUnsignedItem", p.Title(language), p.Unsigned, p.Employees].Value, $"{app}/policydocument/{p.TemplateCode}")));
+
+            var subject = t["ReminderSubject", businessName].Value;
+            var intro = t["ReminderIntro", businessName].Value;
+            var missing = digest.MissingCount > 0 ? t["ReminderMissing", digest.MissingCount].Value : null;
+            var button = t["ReminderButton"].Value;
+            var footer = t["ReminderFooter"].Value;
+
+            var text = new StringBuilder().Append(intro).Append("\n\n");
+            foreach (var (title, items) in sections)
+            {
+                text.Append(title).Append('\n');
+                foreach (var (item, link) in items) text.Append("- ").Append(item).Append("\n  ").Append(link).Append('\n');
+                text.Append('\n');
+            }
+            if (missing is not null) text.Append(missing).Append("\n\n");
+            text.Append(button).Append(": ").Append(app).Append("\n\n").Append(footer).Append('\n');
+
+            var html = new StringBuilder()
+                .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
+                .Append("<p>").Append(Encode(intro)).Append("</p>");
+            foreach (var (title, items) in sections)
+            {
+                html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>").Append(Encode(title)).Append("</h3><ul style='padding-left:18px;margin:0'>");
+                foreach (var (item, link) in items)
+                {
+                    html.Append("<li style='margin-bottom:4px'><a style='color:#0f6e6a' href='").Append(Encode(link)).Append("'>")
+                        .Append(Encode(item)).Append("</a></li>");
+                }
+                html.Append("</ul>");
+            }
+            if (missing is not null) html.Append("<p style='margin-top:18px'>").Append(Encode(missing)).Append("</p>");
+            html.Append("<p style='margin-top:18px'><a href='").Append(Encode(app))
+                .Append("' style='display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
+                .Append(Encode(button)).Append("</a></p>")
+                .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("</p></div>");
+
+            return (subject, html.ToString(), text.ToString());
+        }
+        finally
+        {
+            (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, uiCulture);
+        }
+    }
+
+    private static string Encode(string value) => WebUtility.HtmlEncode(value);
+}

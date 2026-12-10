@@ -26,7 +26,7 @@ public sealed record ProfileQuestion(
 /// <summary>A business and its setup answers (question code → option code).</summary>
 public sealed record BusinessProfile(
     int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
-    string LegalName, string PreferredCulture)
+    string LegalName, string PreferredCulture, bool RemindersEnabled = true)
 {
     public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
 
@@ -140,6 +140,23 @@ public sealed class BusinessData(SqlConnectionFactory connections)
                 NameRequiredError => SaveBusinessStatus.NameRequired,
                 _ => SaveBusinessStatus.NotFound,
             };
+        }
+    }
+
+    /// <summary>Turns the weekly reminder email on or off. False when the business is not found.</summary>
+    public async Task<bool> SetRemindersAsync(int tenantId, bool enabled, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition(
+                "tenant.Tenant_SetReminders", new { TenantId = tenantId, Enabled = enabled },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return true;
+        }
+        catch (SqlException ex) when (ex.Number == NotFoundError)
+        {
+            return false;
         }
     }
 

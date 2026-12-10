@@ -10,6 +10,10 @@ public sealed class JurisdictionOptions
     /// <summary>Host name to jurisdiction code, for example "compliceontario.ca" → "ON".</summary>
     public Dictionary<string, string> Hosts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Jurisdiction code to the site address, for example "ON" → "https://compliceontario.ca".
+    /// Used to build links in emails sent without a web request (reminders).</summary>
+    public Dictionary<string, string> BaseUrls { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Development only: lets "?jurisdiction=QC" override the host for testing.</summary>
     public bool AllowQueryOverride { get; set; }
 }

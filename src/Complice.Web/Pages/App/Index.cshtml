@@ -11,6 +11,10 @@
 {
     <div class="alert alert-success">@T["BusinessSaved"]</div>
 }
+@if (Model.ReminderMessage is { } reminderMessage)
+{
+    <div class="alert alert-info">@reminderMessage</div>
+}
 
 <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
     <h1 class="h3 mb-0">@business.LegalName</h1>
@@ -76,6 +80,23 @@ else
             <div class="small text-muted">@T["BinderHint"]</div>
         </div>
         <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white" style="background:#0f6e6a">@T["BinderOpen"]</a>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+        <div class="flex-grow-1">
+            <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>
+            <div class="small text-muted">@T["RemindersHint"]</div>
+        </div>
+        <form method="post" asp-page-handler="Reminders" asp-route-culture="@culture">
+            <input type="hidden" name="enabled" value="@(business.RemindersEnabled ? "false" : "true")" />
+            <button type="submit" class="btn btn-sm btn-outline-secondary">@(business.RemindersEnabled ? T["RemindersTurnOff"] : T["RemindersTurnOn"])</button>
+        </form>
+        @if (Model.CanTestReminders)
+        {
+            <form method="post" asp-page-handler="TestReminder" asp-route-culture="@culture">
+                <button type="submit" class="btn btn-sm btn-outline-warning" title="@T["ReminderTestHint"]">@T["ReminderTestButton"]</button>
+            </form>
+        }
     </div>
 
     <h2 class="h5">@T["ObligationsTitle", Model.Obligations.Count]</h2>

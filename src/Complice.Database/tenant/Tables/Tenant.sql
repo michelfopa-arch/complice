@@ -8,6 +8,8 @@ CREATE TABLE [tenant].[Tenant]
     [PreferredCulture] CHAR(2)          NOT NULL CONSTRAINT [DF_Tenant_PreferredCulture] DEFAULT ('en'),
     [CreatedUtc]       DATETIME2(0)     NOT NULL CONSTRAINT [DF_Tenant_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
     [IsArchived]       BIT              NOT NULL CONSTRAINT [DF_Tenant_IsArchived] DEFAULT (0),
+    -- Weekly reminder email to the business's users (ops.Reminder_ListDue). On unless the owner turns it off.
+    [RemindersEnabled] BIT              NOT NULL CONSTRAINT [DF_Tenant_RemindersEnabled] DEFAULT (1),
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
     CONSTRAINT [UQ_Tenant_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [FK_Tenant_Jurisdiction] FOREIGN KEY ([JurisdictionCode]) REFERENCES [rules].[Jurisdiction] ([JurisdictionCode]),

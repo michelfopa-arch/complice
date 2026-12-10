@@ -582,4 +582,79 @@
   <data name="DevCodeNotice" xml:space="preserve">
     <value>Mode test sur cet ordinateur : votre code est</value>
   </data>
+  <data name="RemindersTitle" xml:space="preserve">
+    <value>Courriel de rappel hebdomadaire</value>
+  </data>
+  <data name="RemindersOn" xml:space="preserve">
+    <value>activé</value>
+  </data>
+  <data name="RemindersOff" xml:space="preserve">
+    <value>désactivé</value>
+  </data>
+  <data name="RemindersHint" xml:space="preserve">
+    <value>Au plus une fois par semaine : révisions à venir, règles qui ont changé et politiques que tous n&apos;ont pas signées.</value>
+  </data>
+  <data name="RemindersTurnOff" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="RemindersTurnOn" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="RemindersTurnedOn" xml:space="preserve">
+    <value>Les courriels de rappel hebdomadaires sont activés.</value>
+  </data>
+  <data name="RemindersTurnedOff" xml:space="preserve">
+    <value>Les courriels de rappel hebdomadaires sont désactivés.</value>
+  </data>
+  <data name="ReminderTestButton" xml:space="preserve">
+    <value>Envoyer un rappel test maintenant</value>
+  </data>
+  <data name="ReminderTestHint" xml:space="preserve">
+    <value>Mode test sur cet ordinateur seulement.</value>
+  </data>
+  <data name="ReminderTestQueued" xml:space="preserve">
+    <value>Rappel test mis en file pour {0} personne(s). Vous le trouverez dans le dossier des courriels.</value>
+  </data>
+  <data name="ReminderTestNothing" xml:space="preserve">
+    <value>Rien à vous rappeler pour l&apos;instant : aucun courriel n&apos;a été créé.</value>
+  </data>
+  <data name="ReminderSubject" xml:space="preserve">
+    <value>{0} : ce qui demande votre attention</value>
+  </data>
+  <data name="ReminderIntro" xml:space="preserve">
+    <value>Voici ce qui demande votre attention pour les obligations en milieu de travail de {0}.</value>
+  </data>
+  <data name="ReminderOverdue" xml:space="preserve">
+    <value>Révisions en retard</value>
+  </data>
+  <data name="ReminderOverdueItem" xml:space="preserve">
+    <value>{0} (révision prévue le {1})</value>
+  </data>
+  <data name="ReminderUpcoming" xml:space="preserve">
+    <value>Révisions dans les 30 prochains jours</value>
+  </data>
+  <data name="ReminderUpcomingItem" xml:space="preserve">
+    <value>{0} (à réviser d&apos;ici le {1})</value>
+  </data>
+  <data name="ReminderChanged" xml:space="preserve">
+    <value>Règles qui ont changé</value>
+  </data>
+  <data name="ReminderChangedItem" xml:space="preserve">
+    <value>{0} : vérifiez que ce que vous avez respecte toujours la nouvelle règle</value>
+  </data>
+  <data name="ReminderUnsigned" xml:space="preserve">
+    <value>Politiques que tous n&apos;ont pas signées</value>
+  </data>
+  <data name="ReminderUnsignedItem" xml:space="preserve">
+    <value>{0} : {1} employés sur {2} n&apos;ont pas signé</value>
+  </data>
+  <data name="ReminderMissing" xml:space="preserve">
+    <value>{0} obligation(s) encore à faire.</value>
+  </data>
+  <data name="ReminderButton" xml:space="preserve">
+    <value>Ouvrir mon tableau de bord</value>
+  </data>
+  <data name="ReminderFooter" xml:space="preserve">
+    <value>Vous recevez ce courriel au plus une fois par semaine. Vous pouvez le désactiver dans votre tableau de bord. Information générale, pas un avis juridique.</value>
+  </data>
 </root>

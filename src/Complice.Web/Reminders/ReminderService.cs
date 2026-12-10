@@ -1,0 +1,72 @@
+using Complice.Core.Email;
+using Complice.Core.Employees;
+using Complice.Core.Jurisdictions;
+using Complice.Core.Policies;
+using Complice.Core.Reminders;
+using Complice.Core.Rules;
+using Complice.Core.Tenants;
+using Complice.Web.Localization;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Reminders;
+
+public enum ReminderOutcome { Queued, NothingToSay, Disabled, NotFound, AlreadyHandled }
+
+public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
+
+/// <summary>Decides what one business's reminder says, then records the check and queues the emails.</summary>
+public sealed class ReminderService(
+    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
+    ReminderData reminders, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+{
+    /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
+    public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
+    {
+        var profile = await business.GetAsync(tenantId, cancellationToken);
+        if (profile is null) return await NothingAsync(tenantId, isTest, ReminderOutcome.NotFound, cancellationToken);
+        if (!profile.RemindersEnabled && !isTest) return await NothingAsync(tenantId, isTest, ReminderOutcome.Disabled, cancellationToken);
+        if (!profile.AllEmployeesInJurisdiction) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
+
+        var digest = await DigestAsync(tenantId, cancellationToken);
+        if (digest.IsEmpty) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
+
+        if (!jurisdictions.BaseUrls.TryGetValue(profile.JurisdictionCode, out var baseUrl))
+        {
+            throw new InvalidOperationException($"Jurisdictions:BaseUrls:{profile.JurisdictionCode} is missing: reminder links need the site address.");
+        }
+
+        var emails = (await reminders.RecipientsAsync(tenantId, cancellationToken))
+            .Select(r =>
+            {
+                var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : profile.PreferredCulture;
+                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, digest, baseUrl);
+                return new ReminderEmail(r.Email, subject, html, text);
+            })
+            .ToList();
+
+        var result = await reminders.RecordAsync(tenantId, emails, isTest, cancellationToken: cancellationToken);
+        if (!result.Recorded) return new ReminderRun(ReminderOutcome.AlreadyHandled);
+        if (result.Queued > 0) outbox.Notify();
+        return new ReminderRun(ReminderOutcome.Queued, result.Queued);
+    }
+
+    private async Task<ReminderDigest> DigestAsync(int tenantId, CancellationToken cancellationToken)
+    {
+        var list = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
+        var unsigned = new List<UnsignedPolicy>();
+        foreach (var policy in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        {
+            var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
+            unsigned.Add(new UnsignedPolicy(policy.TemplateCode, policy.TitleEn, policy.TitleFr,
+                signatures.Count(s => s.SignedUtc is null), signatures.Count));
+        }
+        return ReminderDigest.Build(list, unsigned, OntarioClock.Today);
+    }
+
+    /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>
+    private async Task<ReminderRun> NothingAsync(int tenantId, bool isTest, ReminderOutcome outcome, CancellationToken cancellationToken)
+    {
+        var result = await reminders.RecordAsync(tenantId, [], isTest, cancellationToken: cancellationToken);
+        return new ReminderRun(result.Recorded ? outcome : ReminderOutcome.AlreadyHandled);
+    }
+}
