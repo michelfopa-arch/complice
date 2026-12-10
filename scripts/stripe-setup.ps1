@@ -61,10 +61,20 @@ $live = $SecretKey -match '^(sk|rk)_live_'
 $modeArgs = @("--api-key", $SecretKey) + $(if ($live) { @("--live") } else { @() })
 Write-Host ("Stripe mode: " + $(if ($live) { "LIVE (real payments)" } else { "test" })) -ForegroundColor $(if ($live) { "Yellow" } else { "Cyan" })
 
+# The CLI writes notes on stderr; Windows PowerShell 5.1 turns those into errors when
+# $ErrorActionPreference is Stop, so read stdout only and judge by the exit code.
+function Invoke-StripeCli([string[]]$cliArgs) {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try { $output = & stripe @cliArgs 2>$null }
+    finally { $ErrorActionPreference = $previous }
+    return , @($output)
+}
+
 function Invoke-Stripe([string]$method, [string]$path, [string[]]$data = @()) {
     $cliArgs = @($method, $path) + ($data | ForEach-Object { @("-d", $_) }) + $modeArgs
-    $output = & stripe @cliArgs 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "stripe $method $path failed: $output" }
+    $output = Invoke-StripeCli $cliArgs
+    if ($LASTEXITCODE -ne 0) { throw "stripe $method $path failed (exit $LASTEXITCODE)." }
     $json = ($output | Out-String) | ConvertFrom-Json
     if ($json.error) { throw "Stripe refused $method $path : $($json.error.message)" }
     return $json
@@ -114,7 +124,7 @@ if ($config) {
 # 4. Where the secrets go.
 if ($Target -eq "Local") {
     Set-UserSecret "Stripe:SecretKey" $SecretKey
-    $webhookSecret = (& stripe listen --print-secret @modeArgs 2>$null | Select-Object -Last 1).Trim()
+    $webhookSecret = ((Invoke-StripeCli (@("listen", "--print-secret") + $modeArgs)) | Select-Object -Last 1).Trim()
     if ($webhookSecret -notmatch '^whsec_') { throw "stripe listen did not return a webhook secret." }
     Set-UserSecret "Stripe:WebhookSecret" $webhookSecret
     Write-Host "`nSaved in this laptop's user secrets. start-dev.ps1 now forwards Stripe events to the app." -ForegroundColor Green
