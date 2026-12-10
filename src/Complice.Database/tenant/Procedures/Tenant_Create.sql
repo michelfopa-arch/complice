@@ -1,0 +1,61 @@
+-- Creates the signed-in user's business with its setup answers, and links the user to it.
+-- @AnswersJson: [{"q":"headcount","o":"n6_19"}, ...]. Every active question needs a valid option.
+-- Returns the user, now with a TenantId.
+-- Errors: 50020 USER_HAS_BUSINESS, 50021 JURISDICTION_NOT_OPEN, 50022 PROFILE_INCOMPLETE, 50023 NAME_REQUIRED.
+-- Runs before the tenant exists, so the connection has no tenant session context.
+CREATE PROCEDURE [tenant].[Tenant_Create]
+    @UserId           INT,
+    @JurisdictionCode CHAR(2),
+    @LegalName        NVARCHAR(200),
+    @PreferredCulture CHAR(2),
+    @AnswersJson      NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    SET @LegalName = LTRIM(RTRIM(@LegalName));
+    IF @LegalName IS NULL OR @LegalName = N''
+        THROW 50023, N'NAME_REQUIRED', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM [rules].[Jurisdiction] WHERE [JurisdictionCode] = @JurisdictionCode AND [IsActive] = 1)
+        THROW 50021, N'JURISDICTION_NOT_OPEN', 1;
+
+    -- Keep only answers that pick a valid option of an active question.
+    DECLARE @Answers TABLE ([QuestionCode] VARCHAR(40) PRIMARY KEY, [OptionCode] VARCHAR(40) NOT NULL);
+    INSERT INTO @Answers ([QuestionCode], [OptionCode])
+    SELECT a.[q], MIN(a.[o])
+    FROM OPENJSON(@AnswersJson) WITH ([q] VARCHAR(40) '$.q', [o] VARCHAR(40) '$.o') a
+    JOIN [rules].[ProfileOption] o ON o.[JurisdictionCode] = @JurisdictionCode AND o.[QuestionCode] = a.[q] AND o.[OptionCode] = a.[o]
+    JOIN [rules].[ProfileQuestion] q ON q.[JurisdictionCode] = o.[JurisdictionCode] AND q.[QuestionCode] = o.[QuestionCode] AND q.[IsActive] = 1
+    GROUP BY a.[q];
+
+    IF EXISTS (SELECT 1 FROM [rules].[ProfileQuestion] q
+               WHERE q.[JurisdictionCode] = @JurisdictionCode AND q.[IsActive] = 1
+                 AND NOT EXISTS (SELECT 1 FROM @Answers a WHERE a.[QuestionCode] = q.[QuestionCode]))
+        THROW 50022, N'PROFILE_INCOMPLETE', 1;
+
+    BEGIN TRANSACTION;
+
+    IF NOT EXISTS (SELECT 1 FROM [auth].[AppUser] WITH (UPDLOCK, ROWLOCK) WHERE [UserId] = @UserId AND [TenantId] IS NULL)
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50020, N'USER_HAS_BUSINESS', 1;
+    END;
+
+    INSERT INTO [tenant].[Tenant] ([JurisdictionCode], [LegalName], [PreferredCulture])
+    VALUES (@JurisdictionCode, @LegalName, @PreferredCulture);
+    DECLARE @TenantId INT = SCOPE_IDENTITY();
+
+    INSERT INTO [tenant].[TenantProfileAnswer] ([TenantId], [JurisdictionCode], [QuestionCode], [OptionCode], [AnsweredByUserId])
+    SELECT @TenantId, @JurisdictionCode, [QuestionCode], [OptionCode], @UserId
+    FROM @Answers;
+
+    UPDATE [auth].[AppUser] SET [TenantId] = @TenantId WHERE [UserId] = @UserId;
+
+    COMMIT TRANSACTION;
+
+    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture]
+    FROM [auth].[AppUser]
+    WHERE [UserId] = @UserId;
+END;

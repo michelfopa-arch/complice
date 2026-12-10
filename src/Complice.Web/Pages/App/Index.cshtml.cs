@@ -1,18 +1,32 @@
 using System.Security.Claims;
+using Complice.Core.Tenants;
 using Complice.Web.Auth;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>Owner dashboard. Placeholder until onboarding and obligations are built.</summary>
-public class IndexModel : PageModel
+/// <summary>Owner dashboard. Sends a user without a business to the setup first.</summary>
+public class IndexModel(BusinessData business) : PageModel
 {
     public string Email { get; private set; } = "";
-    public bool HasBusiness { get; private set; }
+    public BusinessProfile? Business { get; private set; }
+    public bool JustSaved { get; private set; }
+    public string Culture => Cultures.Current(HttpContext);
 
-    public void OnGet()
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
+        if (UserClaims.TenantId(User) is not { } tenantId)
+        {
+            return RedirectToPage("/App/Business", new { culture = Culture });
+        }
+
+        Business = await business.GetAsync(tenantId, cancellationToken);
+        if (Business is null) return NotFound();
+
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
-        HasBusiness = UserClaims.TenantId(User) is not null;
+        JustSaved = TempData[BusinessModel.SavedKey] is true;
+        return Page();
     }
 }

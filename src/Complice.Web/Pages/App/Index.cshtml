@@ -2,11 +2,25 @@
 @model Complice.Web.Pages.App.IndexModel
 @{
     ViewData["Title"] = T["DashboardTitle"];
+    var business = Model.Business!;
 }
 
-<h1 class="h3">@T["DashboardTitle"]</h1>
-<p>@T["DashboardWelcome", Model.Email]</p>
-@if (!Model.HasBusiness)
+@if (Model.JustSaved)
 {
-    <div class="alert alert-info">@T["NoBusinessYet"]</div>
+    <div class="alert alert-success">@T["BusinessSaved"]</div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+    <h1 class="h3 mb-0">@business.LegalName</h1>
+    <a asp-page="/App/Business" asp-route-culture="@Model.Culture">@T["EditBusinessLink"]</a>
+</div>
+<p class="text-muted">@T["DashboardWelcome", Model.Email]</p>
+
+@if (!business.AllEmployeesInJurisdiction)
+{
+    <div class="alert alert-warning">@T["OneProvinceOnly", business.JurisdictionName(Model.Culture)]</div>
+}
+else
+{
+    <div class="alert alert-info">@T["ObligationsComingSoon"]</div>
 }

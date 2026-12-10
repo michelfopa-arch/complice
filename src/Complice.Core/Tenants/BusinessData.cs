@@ -1,0 +1,148 @@
+using System.Data;
+using System.Text.Json;
+using Complice.Core.Auth;
+using Complice.Core.Data;
+using Dapper;
+using Microsoft.Data.SqlClient;
+
+namespace Complice.Core.Tenants;
+
+public sealed record ProfileOption(string QuestionCode, string OptionCode, int SortOrder, string LabelEn, string LabelFr)
+{
+    public string Label(string culture) => culture == "fr" ? LabelFr : LabelEn;
+}
+
+/// <summary>A setup question, with its texts in both languages (AD-15) and its options.</summary>
+public sealed record ProfileQuestion(
+    string QuestionCode, int SortOrder, string TextEn, string TextFr, string? HintEn, string? HintFr, string WhyEn, string WhyFr)
+{
+    public IReadOnlyList<ProfileOption> Options { get; init; } = [];
+
+    public string Text(string culture) => culture == "fr" ? TextFr : TextEn;
+    public string? Hint(string culture) => culture == "fr" ? HintFr : HintEn;
+    public string Why(string culture) => culture == "fr" ? WhyFr : WhyEn;
+}
+
+/// <summary>A business and its setup answers (question code → option code).</summary>
+public sealed record BusinessProfile(
+    int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
+    string LegalName, string PreferredCulture)
+{
+    public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
+
+    public string JurisdictionName(string culture) => culture == "fr" ? JurisdictionNameFr : JurisdictionNameEn;
+
+    /// <summary>AD-16: v1 covers only businesses whose employees all work in the one province.</summary>
+    public bool AllEmployeesInJurisdiction =>
+        Answers.TryGetValue(ProfileQuestionCodes.AllInProvince, out var answer) && answer == "yes";
+}
+
+public static class ProfileQuestionCodes
+{
+    public const string AllInProvince = "all_in_province";
+}
+
+public enum CreateBusinessStatus { Created, UserHasBusiness, JurisdictionNotOpen, Incomplete, NameRequired }
+
+public sealed record CreateBusinessResult(CreateBusinessStatus Status, SignedInUser? User = null);
+
+public enum SaveBusinessStatus { Saved, Incomplete, NameRequired, NotFound }
+
+/// <summary>Calls the setup procedures in [rules] and [tenant] (AD-3, AD-16).</summary>
+public sealed class BusinessData(SqlConnectionFactory connections)
+{
+    private const int UserHasBusinessError = 50020;
+    private const int JurisdictionNotOpenError = 50021;
+    private const int IncompleteError = 50022;
+    private const int NameRequiredError = 50023;
+    private const int NotFoundError = 50024;
+
+    /// <summary>The setup questions of a jurisdiction. None when the jurisdiction is not open.</summary>
+    public async Task<IReadOnlyList<ProfileQuestion>> ListQuestionsAsync(string jurisdictionCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        using var results = await connection.QueryMultipleAsync(new CommandDefinition(
+            "rules.ProfileQuestion_List", new { JurisdictionCode = jurisdictionCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+
+        var questions = (await results.ReadAsync<ProfileQuestion>()).AsList();
+        var options = (await results.ReadAsync<ProfileOption>()).ToLookup(o => o.QuestionCode);
+        return questions.Select(q => q with { Options = options[q.QuestionCode].ToList() }).ToList();
+    }
+
+    /// <summary>Creates the user's business. On success the returned user carries the new TenantId.</summary>
+    public async Task<CreateBusinessResult> CreateAsync(
+        int userId, string jurisdictionCode, string legalName, string culture,
+        IReadOnlyDictionary<string, string> answers, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        try
+        {
+            var user = await connection.QuerySingleAsync<SignedInUser>(new CommandDefinition(
+                "tenant.Tenant_Create", new
+                {
+                    UserId = userId,
+                    JurisdictionCode = jurisdictionCode,
+                    LegalName = legalName,
+                    PreferredCulture = culture,
+                    AnswersJson = ToJson(answers),
+                }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return new CreateBusinessResult(CreateBusinessStatus.Created, user);
+        }
+        catch (SqlException ex) when (ex.Number is >= UserHasBusinessError and <= NameRequiredError)
+        {
+            return new CreateBusinessResult(ex.Number switch
+            {
+                UserHasBusinessError => CreateBusinessStatus.UserHasBusiness,
+                JurisdictionNotOpenError => CreateBusinessStatus.JurisdictionNotOpen,
+                IncompleteError => CreateBusinessStatus.Incomplete,
+                _ => CreateBusinessStatus.NameRequired,
+            });
+        }
+    }
+
+    /// <summary>The business and its answers, or null when it is not found for this tenant.</summary>
+    public async Task<BusinessProfile?> GetAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        using var results = await connection.QueryMultipleAsync(new CommandDefinition(
+            "tenant.TenantProfile_Get", new { TenantId = tenantId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+
+        var profile = await results.ReadSingleOrDefaultAsync<BusinessProfile>();
+        var answers = (await results.ReadAsync<(string QuestionCode, string OptionCode)>())
+            .ToDictionary(a => a.QuestionCode, a => a.OptionCode);
+        return profile is null ? null : profile with { Answers = answers };
+    }
+
+    public async Task<SaveBusinessStatus> SaveAsync(
+        int tenantId, int actorUserId, string legalName, IReadOnlyDictionary<string, string> answers,
+        CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition(
+                "tenant.TenantProfile_Save", new
+                {
+                    TenantId = tenantId,
+                    ActorUserId = actorUserId,
+                    LegalName = legalName,
+                    AnswersJson = ToJson(answers),
+                }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return SaveBusinessStatus.Saved;
+        }
+        catch (SqlException ex) when (ex.Number is IncompleteError or NameRequiredError or NotFoundError)
+        {
+            return ex.Number switch
+            {
+                IncompleteError => SaveBusinessStatus.Incomplete,
+                NameRequiredError => SaveBusinessStatus.NameRequired,
+                _ => SaveBusinessStatus.NotFound,
+            };
+        }
+    }
+
+    private static string ToJson(IReadOnlyDictionary<string, string> answers) =>
+        JsonSerializer.Serialize(answers.Select(a => new { q = a.Key, o = a.Value }));
+}

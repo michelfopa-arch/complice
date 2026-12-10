@@ -1,0 +1,65 @@
+@page
+@model Complice.Web.Pages.App.BusinessModel
+@{
+    ViewData["Title"] = Model.IsNew ? T["BusinessSetupTitle"] : T["BusinessEditTitle"];
+    var culture = Model.Culture;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-2">@ViewData["Title"]</h1>
+        <p class="text-muted">@T["BusinessIntro"]</p>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+        @if (Model.Questions.Count == 0)
+        {
+            <div class="alert alert-warning">@T["JurisdictionNotOpen"]</div>
+        }
+        else
+        {
+            <form method="post">
+                <div class="mb-4">
+                    <label asp-for="LegalName" class="form-label fw-semibold">@T["BusinessNameLabel"]</label>
+                    <input asp-for="LegalName" class="form-control form-control-lg" maxlength="200" autocomplete="organization" required autofocus="@Model.IsNew" />
+                    <span asp-validation-for="LegalName" class="text-danger small"></span>
+                </div>
+
+                @foreach (var question in Model.Questions)
+                {
+                    var picked = Model.Answers.GetValueOrDefault(question.QuestionCode);
+                    var field = $"Answers[{question.QuestionCode}]";
+                    <fieldset class="mb-4 p-3 border rounded">
+                        <legend class="fs-6 fw-semibold float-none w-auto mb-1">@question.Text(culture)</legend>
+                        @if (question.Hint(culture) is { } hint)
+                        {
+                            <p class="text-muted small mb-2">@hint</p>
+                        }
+                        @foreach (var option in question.Options)
+                        {
+                            var id = $"q-{question.QuestionCode}-{option.OptionCode}";
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="@field" id="@id" value="@option.OptionCode"
+                                       checked="@(picked == option.OptionCode)" required />
+                                <label class="form-check-label" for="@id">@option.Label(culture)</label>
+                            </div>
+                        }
+                        @if (ViewData.ModelState[field]?.Errors.FirstOrDefault() is { } error)
+                        {
+                            <span class="text-danger small">@error.ErrorMessage</span>
+                        }
+                        <p class="small mt-2 mb-0" style="color:#0f6e6a"><b>@T["WhyWeAsk"]</b> @question.Why(culture)</p>
+                    </fieldset>
+                }
+
+                <button type="submit" class="btn btn-lg text-white" style="background:#0f6e6a">
+                    @(Model.IsNew ? T["BusinessCreateButton"] : T["BusinessSaveButton"])
+                </button>
+                @if (!Model.IsNew)
+                {
+                    <a asp-page="/App/Index" asp-route-culture="@culture" class="btn btn-lg btn-link">@T["Cancel"]</a>
+                }
+            </form>
+        }
+    </div>
+</div>

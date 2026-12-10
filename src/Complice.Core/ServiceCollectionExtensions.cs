@@ -5,6 +5,7 @@ using Complice.Core.Health;
 using Complice.Core.Jurisdictions;
 using Complice.Core.Rules;
 using Complice.Core.Storage;
+using Complice.Core.Tenants;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -19,6 +20,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<SqlConnectionFactory>();
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
+        services.AddSingleton<BusinessData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

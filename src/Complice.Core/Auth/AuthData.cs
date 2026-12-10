@@ -51,6 +51,14 @@ public sealed class AuthData(SqlConnectionFactory connections)
     public Task<VerifyResult> VerifyLinkAsync(string linkToken, CancellationToken cancellationToken = default) =>
         VerifyAsync("auth.LoginCode_VerifyLink", new { LinkTokenHash = LoginCodes.HashLinkToken(linkToken) }, cancellationToken);
 
+    /// <summary>Reads a user again, for example to refresh the sign-in cookie after their business changed.</summary>
+    public async Task<SignedInUser?> GetUserAsync(int userId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await connection.QuerySingleOrDefaultAsync<SignedInUser>(new CommandDefinition(
+            "auth.AppUser_Get", new { UserId = userId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
     private async Task<VerifyResult> VerifyAsync(string procedure, object parameters, CancellationToken cancellationToken)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);

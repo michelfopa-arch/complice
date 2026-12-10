@@ -1,6 +1,7 @@
 -- Row-Level Security safety net (AD-4).
 -- The app sets SESSION_CONTEXT(N'TenantId') when it opens a connection for a signed-in user.
 -- Tenant tables only show rows of that tenant, even if a procedure forgets its @TenantId filter.
+-- Add every new tenant table to the policy below.
 --
 -- In SSMS, to see a tenant's rows:  EXEC sp_set_session_context N'TenantId', 1;
 CREATE FUNCTION [security].[fn_TenantFilter] (@TenantId INT)
@@ -13,5 +14,6 @@ RETURN
 GO
 
 CREATE SECURITY POLICY [security].[TenantIsolation]
-    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Tenant]
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Tenant],
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[TenantProfileAnswer]
 WITH (STATE = ON);

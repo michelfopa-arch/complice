@@ -27,6 +27,8 @@ public static class UserClaims
             new AuthenticationProperties { IsPersistent = true });
     }
 
+    public static int UserId(ClaimsPrincipal user) => int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
     public static int? TenantId(ClaimsPrincipal user) =>
         int.TryParse(user.FindFirstValue(TenantIdType), out var id) ? id : null;
 }

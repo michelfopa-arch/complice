@@ -87,8 +87,50 @@
   <data name="DashboardWelcome" xml:space="preserve">
     <value>Connecté en tant que {0}.</value>
   </data>
-  <data name="NoBusinessYet" xml:space="preserve">
-    <value>Prochaine étape : configurer votre entreprise. Bientôt disponible.</value>
+  <data name="BusinessSetupTitle" xml:space="preserve">
+    <value>Configurer votre entreprise</value>
+  </data>
+  <data name="BusinessEditTitle" xml:space="preserve">
+    <value>Votre entreprise</value>
+  </data>
+  <data name="BusinessIntro" xml:space="preserve">
+    <value>Quelques questions sur votre entreprise. Vos réponses déterminent les obligations que nous vous montrons. Vous pourrez les modifier plus tard.</value>
+  </data>
+  <data name="BusinessNameLabel" xml:space="preserve">
+    <value>Nom de l'entreprise</value>
+  </data>
+  <data name="BusinessNameRequired" xml:space="preserve">
+    <value>Entrez le nom de votre entreprise.</value>
+  </data>
+  <data name="AnswerRequired" xml:space="preserve">
+    <value>Choisissez une réponse.</value>
+  </data>
+  <data name="WhyWeAsk" xml:space="preserve">
+    <value>Pourquoi cette question :</value>
+  </data>
+  <data name="BusinessCreateButton" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="BusinessSaveButton" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="BusinessSaved" xml:space="preserve">
+    <value>Le profil de votre entreprise est enregistré.</value>
+  </data>
+  <data name="EditBusinessLink" xml:space="preserve">
+    <value>Modifier le profil de l'entreprise</value>
+  </data>
+  <data name="OneProvinceOnly" xml:space="preserve">
+    <value>Pour l'instant, Complice s'adresse aux entreprises dont tous les employés travaillent dans une seule province ({0}). Nous vous préviendrons quand les entreprises ayant des employés dans plusieurs provinces seront couvertes.</value>
+  </data>
+  <data name="ObligationsComingSoon" xml:space="preserve">
+    <value>Le profil de votre entreprise est complet. Votre liste d'obligations arrive bientôt.</value>
+  </data>
+  <data name="JurisdictionNotOpen" xml:space="preserve">
+    <value>Complice n'est pas encore offert dans cette province.</value>
   </data>
   <data name="EmailSubject" xml:space="preserve">
     <value>Votre code de connexion Complice : {0}</value>

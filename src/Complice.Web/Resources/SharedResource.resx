@@ -87,8 +87,50 @@
   <data name="DashboardWelcome" xml:space="preserve">
     <value>Signed in as {0}.</value>
   </data>
-  <data name="NoBusinessYet" xml:space="preserve">
-    <value>Next step: set up your business. Coming soon.</value>
+  <data name="BusinessSetupTitle" xml:space="preserve">
+    <value>Set up your business</value>
+  </data>
+  <data name="BusinessEditTitle" xml:space="preserve">
+    <value>Your business</value>
+  </data>
+  <data name="BusinessIntro" xml:space="preserve">
+    <value>A few questions about your business. Your answers decide which obligations we show you. You can change them later.</value>
+  </data>
+  <data name="BusinessNameLabel" xml:space="preserve">
+    <value>Business name</value>
+  </data>
+  <data name="BusinessNameRequired" xml:space="preserve">
+    <value>Enter your business name.</value>
+  </data>
+  <data name="AnswerRequired" xml:space="preserve">
+    <value>Choose an answer.</value>
+  </data>
+  <data name="WhyWeAsk" xml:space="preserve">
+    <value>Why we ask:</value>
+  </data>
+  <data name="BusinessCreateButton" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="BusinessSaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BusinessSaved" xml:space="preserve">
+    <value>Your business profile is saved.</value>
+  </data>
+  <data name="EditBusinessLink" xml:space="preserve">
+    <value>Edit business profile</value>
+  </data>
+  <data name="OneProvinceOnly" xml:space="preserve">
+    <value>For now, Complice covers businesses whose employees all work in one province ({0}). We will let you know when businesses with employees in several provinces are covered.</value>
+  </data>
+  <data name="ObligationsComingSoon" xml:space="preserve">
+    <value>Your business profile is complete. Your list of obligations is coming soon.</value>
+  </data>
+  <data name="JurisdictionNotOpen" xml:space="preserve">
+    <value>Complice is not open in this province yet.</value>
   </data>
   <data name="EmailSubject" xml:space="preserve">
     <value>Your Complice sign-in code: {0}</value>

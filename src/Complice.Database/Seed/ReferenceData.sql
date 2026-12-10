@@ -10,3 +10,87 @@ WHEN MATCHED THEN
 WHEN NOT MATCHED BY TARGET THEN
     INSERT ([JurisdictionCode], [NameEn], [NameFr], [IsActive])
     VALUES ([source].[JurisdictionCode], [source].[NameEn], [source].[NameFr], [source].[IsActive]);
+
+-- Setup questions for Ontario (AD-16: the first one checks that all employees work in the province).
+-- Codes are stable: the rules engine and saved answers refer to them. Change texts freely.
+MERGE [rules].[ProfileQuestion] AS [target]
+USING (VALUES
+    ('ON', 'all_in_province', 10,
+        N'Do all your employees work in Ontario?',
+        N'Tous vos employés travaillent-ils en Ontario?',
+        NULL, NULL,
+        N'Complice covers businesses whose employees all work in one province. Employees in other provinces follow different rules.',
+        N'Complice s''adresse aux entreprises dont tous les employés travaillent dans une seule province. Les employés des autres provinces suivent d''autres règles.'),
+    ('ON', 'headcount', 20,
+        N'How many people work for your business in Ontario?',
+        N'Combien de personnes travaillent pour votre entreprise en Ontario?',
+        N'Count full-time, part-time and seasonal employees.',
+        N'Comptez les employés à temps plein, à temps partiel et saisonniers.',
+        N'Several Ontario obligations start at a given number of employees. We only show what applies to businesses like yours.',
+        N'Plusieurs obligations en Ontario commencent à partir d''un certain nombre d''employés. Nous n''affichons que ce qui s''applique aux entreprises comme la vôtre.'),
+    ('ON', 'sector', 30,
+        N'What does your business mainly do?',
+        N'Quelle est l''activité principale de votre entreprise?',
+        NULL, NULL,
+        N'Some sectors, such as construction, have their own health and safety rules.',
+        N'Certains secteurs, comme la construction, ont leurs propres règles de santé et de sécurité.'),
+    ('ON', 'unionized', 40,
+        N'Are any of your employees unionized?',
+        N'Certains de vos employés sont-ils syndiqués?',
+        NULL, NULL,
+        N'A collective agreement can add to or change some obligations.',
+        N'Une convention collective peut ajouter ou modifier certaines obligations.'),
+    ('ON', 'ai_hiring', 50,
+        N'Do you use artificial intelligence (AI) to screen, assess or select job applicants?',
+        N'Utilisez-vous l''intelligence artificielle (IA) pour trier, évaluer ou choisir des candidats?',
+        NULL, NULL,
+        N'Ontario job postings may have to say when AI is used in hiring.',
+        N'En Ontario, une offre d''emploi peut devoir mentionner l''utilisation de l''IA dans l''embauche.'),
+    ('ON', 'vehicles_equipment', 60,
+        N'Do your workers drive company vehicles or operate machinery or equipment?',
+        N'Vos travailleurs conduisent-ils des véhicules de l''entreprise ou utilisent-ils des machines ou de l''équipement?',
+        NULL, NULL,
+        N'This can require extra training and safety records.',
+        N'Cela peut exiger de la formation et des registres de sécurité supplémentaires.')
+) AS [source] ([JurisdictionCode], [QuestionCode], [SortOrder], [TextEn], [TextFr], [HintEn], [HintFr], [WhyEn], [WhyFr])
+ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
+WHEN MATCHED THEN
+    UPDATE SET [SortOrder] = [source].[SortOrder], [TextEn] = [source].[TextEn], [TextFr] = [source].[TextFr],
+               [HintEn] = [source].[HintEn], [HintFr] = [source].[HintFr], [WhyEn] = [source].[WhyEn], [WhyFr] = [source].[WhyFr],
+               [IsActive] = 1
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT ([JurisdictionCode], [QuestionCode], [SortOrder], [TextEn], [TextFr], [HintEn], [HintFr], [WhyEn], [WhyFr])
+    VALUES ([source].[JurisdictionCode], [source].[QuestionCode], [source].[SortOrder], [source].[TextEn], [source].[TextFr],
+            [source].[HintEn], [source].[HintFr], [source].[WhyEn], [source].[WhyFr]);
+
+MERGE [rules].[ProfileOption] AS [target]
+USING (VALUES
+    ('ON', 'all_in_province',    'yes',          10, N'Yes', N'Oui'),
+    ('ON', 'all_in_province',    'no',           20, N'No, some work in another province', N'Non, certains travaillent dans une autre province'),
+    ('ON', 'headcount',          'n1_5',         10, N'1 to 5',       N'1 à 5'),
+    ('ON', 'headcount',          'n6_19',        20, N'6 to 19',      N'6 à 19'),
+    ('ON', 'headcount',          'n20_24',       30, N'20 to 24',     N'20 à 24'),
+    ('ON', 'headcount',          'n25_49',       40, N'25 to 49',     N'25 à 49'),
+    ('ON', 'headcount',          'n50_99',       50, N'50 to 99',     N'50 à 99'),
+    ('ON', 'headcount',          'n100_plus',    60, N'100 or more',  N'100 ou plus'),
+    ('ON', 'sector',             'food',         10, N'Restaurant, café or catering', N'Restaurant, café ou traiteur'),
+    ('ON', 'sector',             'retail',       20, N'Retail store', N'Commerce de détail'),
+    ('ON', 'sector',             'health',       30, N'Health care or clinic', N'Soins de santé ou clinique'),
+    ('ON', 'sector',             'construction', 40, N'Construction or renovation', N'Construction ou rénovation'),
+    ('ON', 'sector',             'industrial',   50, N'Manufacturing, warehouse or other industrial work', N'Fabrication, entrepôt ou autre travail industriel'),
+    ('ON', 'sector',             'office',       60, N'Office or professional services', N'Bureau ou services professionnels'),
+    ('ON', 'sector',             'other',        70, N'Other', N'Autre'),
+    ('ON', 'unionized',          'yes',          10, N'Yes', N'Oui'),
+    ('ON', 'unionized',          'no',           20, N'No',  N'Non'),
+    ('ON', 'ai_hiring',          'yes',          10, N'Yes', N'Oui'),
+    ('ON', 'ai_hiring',          'no',           20, N'No',  N'Non'),
+    ('ON', 'vehicles_equipment', 'yes',          10, N'Yes', N'Oui'),
+    ('ON', 'vehicles_equipment', 'no',           20, N'No',  N'Non')
+) AS [source] ([JurisdictionCode], [QuestionCode], [OptionCode], [SortOrder], [LabelEn], [LabelFr])
+ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
+   AND [target].[OptionCode] = [source].[OptionCode]
+WHEN MATCHED THEN
+    UPDATE SET [SortOrder] = [source].[SortOrder], [LabelEn] = [source].[LabelEn], [LabelFr] = [source].[LabelFr]
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT ([JurisdictionCode], [QuestionCode], [OptionCode], [SortOrder], [LabelEn], [LabelFr])
+    VALUES ([source].[JurisdictionCode], [source].[QuestionCode], [source].[OptionCode], [source].[SortOrder], [source].[LabelEn], [source].[LabelFr]);
