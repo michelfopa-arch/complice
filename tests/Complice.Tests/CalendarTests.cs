@@ -22,6 +22,21 @@ public class CalendarBuildTests
         new() { ObligationCode = code, EffectiveFrom = from, NextVersionFrom = next };
 
     [Fact]
+    public void Shows_deadlines_of_obligations_not_done_and_lists_passed_ones_as_overdue()
+    {
+        var today = new[]
+        {
+            Applying("report") with { DueOn = new DateTime(2026, 12, 31) },
+            Applying("late") with { DueOn = new DateTime(2026, 12, 1) },
+        };
+
+        var calendar = ComplianceCalendar.Build(Today, today, [], new Dictionary<DateOnly, IReadOnlyList<Obligation>>());
+
+        Assert.Equal(["DeadlinePassed late 2026-12-01"], calendar.Overdue.Select(i => $"{i.Kind} {i.ObligationCode} {i.Date:yyyy-MM-dd}").ToArray());
+        Assert.Equal(["Deadline report 2026-12-31"], calendar.Upcoming.Select(i => $"{i.Kind} {i.ObligationCode} {i.Date:yyyy-MM-dd}").ToArray());
+    }
+
+    [Fact]
     public void Sorts_reviews_new_rules_and_changes_by_date()
     {
         var today = new[]

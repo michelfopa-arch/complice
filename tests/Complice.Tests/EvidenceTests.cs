@@ -54,6 +54,47 @@ public class EvidenceTests : IAsyncLifetime
     private Task<RecordEvidenceStatus> RecordAsync(string code, bool isDone, DateOnly? on, string? note = null) =>
         GetAsync(code).ContinueWith(o => _obligations.RecordAsync(_tenantId, _userId, o.Result.ObligationId, isDone, on, note)).Unwrap();
 
+    // The accessibility report: due December 31, 2026 under the rule version in force until 2027 (rules.Obligation.DueOn).
+    private static readonly DateOnly BeforeDeadline = new(2026, 12, 10);
+    private static readonly DateTime Deadline = new(2026, 12, 31);
+
+    private async Task RecordOnAsync(string code, DateOnly completedOn)
+    {
+        var obligation = await GetAsync(code, BeforeDeadline);
+        await using var connection = await Connections.OpenForTenantAsync(_tenantId);
+        await connection.ExecuteAsync("""
+            INSERT INTO tenant.ObligationEvidence (TenantId, ObligationId, IsDone, CompletedOn, RecordedByUserId)
+            VALUES (@TenantId, @ObligationId, 1, @CompletedOn, @UserId)
+            """, new { TenantId = _tenantId, obligation.ObligationId, CompletedOn = completedOn.ToDateTime(TimeOnly.MinValue), UserId = _userId });
+    }
+
+    [Fact]
+    public async Task A_report_not_filed_shows_its_deadline()
+    {
+        var report = await GetAsync("aoda_report", BeforeDeadline);
+        Assert.Equal((ObligationStatus.Missing, Deadline), (report.Status, report.DueOn));
+        Assert.Null((await GetAsync("ohs_policy", BeforeDeadline)).DueOn);  // no deadline for this rule
+    }
+
+    [Fact]
+    public async Task A_report_filed_for_an_earlier_deadline_is_due_again_by_the_new_one()
+    {
+        await RecordOnAsync("aoda_report", new DateOnly(2024, 3, 1));  // three years later would be March 2027
+
+        var report = await GetAsync("aoda_report", BeforeDeadline);
+        Assert.Equal((ObligationStatus.Done, Deadline, (DateTime?)null), (report.Status, report.NextReviewOn!.Value, report.DueOn));
+        Assert.Equal(ObligationStatus.ReviewDue, (await GetAsync("aoda_report", new DateOnly(2026, 12, 31))).Status);
+    }
+
+    [Fact]
+    public async Task A_report_filed_in_the_year_before_the_deadline_counts_toward_it()
+    {
+        await RecordOnAsync("aoda_report", new DateOnly(2026, 6, 1));
+
+        var report = await GetAsync("aoda_report", BeforeDeadline);
+        Assert.Equal((ObligationStatus.Done, new DateTime(2029, 6, 1)), (report.Status, report.NextReviewOn!.Value));
+    }
+
     [Fact]
     public async Task A_new_business_has_everything_to_do()
     {

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Complice.Core.Billing;
 using Complice.Core.Employees;
 using Complice.Core.Policies;
+using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
@@ -36,6 +37,11 @@ public class IndexModel(
 
     public int DoneCount => Obligations.Count(o => o.IsDone);
     public int PercentDone => Obligations.Count == 0 ? 0 : DoneCount * 100 / Obligations.Count;
+
+    /// <summary>Obligations not done whose deadline has passed or comes within <see cref="ReminderDigest.DeadlineDays"/> days.</summary>
+    public IEnumerable<Obligation> Deadlines => Obligations
+        .Where(o => o.DueOn is { } due && DateOnly.FromDateTime(due) <= OntarioClock.Today.AddDays(ReminderDigest.DeadlineDays))
+        .OrderBy(o => o.DueOn);
 
     /// <summary>The soonest review among obligations that are done and reviewed regularly.</summary>
     public Obligation? NextReview => Obligations

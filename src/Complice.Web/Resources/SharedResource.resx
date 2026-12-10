@@ -1470,4 +1470,43 @@
   <data name="SignLinkReplaced" xml:space="preserve">
     <value>This policy has been replaced by a newer version. {0} will send you a new link to sign it.</value>
   </data>
+  <data name="DueBy" xml:space="preserve">
+    <value>Due by {0}</value>
+  </data>
+  <data name="DeadlineComing" xml:space="preserve">
+    <value>{0}: due by {1}.</value>
+  </data>
+  <data name="DeadlinePassed" xml:space="preserve">
+    <value>{0}: the deadline was {1}.</value>
+  </data>
+  <data name="DeadlineDaysLeft" xml:space="preserve">
+    <value>{0} day(s) left.</value>
+  </data>
+  <data name="DeadlineToday" xml:space="preserve">
+    <value>Due today.</value>
+  </data>
+  <data name="DeadlineOpen" xml:space="preserve">
+    <value>See what to do</value>
+  </data>
+  <data name="CalKind_Deadline" xml:space="preserve">
+    <value>Deadline</value>
+  </data>
+  <data name="CalKind_DeadlinePassed" xml:space="preserve">
+    <value>Deadline passed</value>
+  </data>
+  <data name="CalEvent_Deadline" xml:space="preserve">
+    <value>Deadline: {0}</value>
+  </data>
+  <data name="CalEvent_DeadlinePassed" xml:space="preserve">
+    <value>Deadline passed: {0}</value>
+  </data>
+  <data name="ReminderDeadlines" xml:space="preserve">
+    <value>Deadlines coming up</value>
+  </data>
+  <data name="ReminderDeadlineItem" xml:space="preserve">
+    <value>{0} (due by {1})</value>
+  </data>
+  <data name="ReminderDeadlinePassedItem" xml:space="preserve">
+    <value>{0} (the deadline was {1})</value>
+  </data>
 </root>

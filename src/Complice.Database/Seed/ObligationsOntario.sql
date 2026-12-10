@@ -10,9 +10,10 @@ DECLARE @Obligation TABLE
     [Code] VARCHAR(60), [Category] VARCHAR(20), [SortOrder] INT,
     [EffectiveFrom] DATE, [EffectiveTo] DATE, [ReviewMonths] INT,
     [TitleEn] NVARCHAR(200), [TitleFr] NVARCHAR(200), [SummaryEn] NVARCHAR(1000), [SummaryFr] NVARCHAR(1000),
+    [DueOn] DATE NULL,
     PRIMARY KEY ([Code], [EffectiveFrom])
 );
-INSERT INTO @Obligation VALUES
+INSERT INTO @Obligation ([Code], [Category], [SortOrder], [EffectiveFrom], [EffectiveTo], [ReviewMonths], [TitleEn], [TitleFr], [SummaryEn], [SummaryFr]) VALUES
 ('ohs_policy', 'policy', 10, '2000-01-01', NULL, 12,
     N'Written health and safety policy',
     N'Politique écrite de santé et de sécurité au travail',
@@ -114,18 +115,21 @@ INSERT INTO @Obligation VALUES
     N'If you use artificial intelligence to screen, assess or select applicants, say so in each public job posting.',
     N'Si vous utilisez l''intelligence artificielle pour trier, évaluer ou choisir des candidats, indiquez-le dans chaque offre d''emploi publique.');
 
+-- Known deadlines (rules.Obligation.DueOn). The version from 2027 has none: the next date is not announced yet.
+UPDATE @Obligation SET [DueOn] = '2026-12-31' WHERE [Code] = 'aoda_report' AND [EffectiveFrom] = '2012-01-01';
+
 MERGE [rules].[Obligation] AS [target]
 USING @Obligation AS [source]
 ON [target].[JurisdictionCode] = 'ON' AND [target].[ObligationCode] = [source].[Code] AND [target].[EffectiveFrom] = [source].[EffectiveFrom]
 WHEN MATCHED THEN
     UPDATE SET [Category] = [source].[Category], [SortOrder] = [source].[SortOrder], [EffectiveTo] = [source].[EffectiveTo],
-               [ReviewMonths] = [source].[ReviewMonths], [TitleEn] = [source].[TitleEn], [TitleFr] = [source].[TitleFr],
+               [ReviewMonths] = [source].[ReviewMonths], [DueOn] = [source].[DueOn], [TitleEn] = [source].[TitleEn], [TitleFr] = [source].[TitleFr],
                [SummaryEn] = [source].[SummaryEn], [SummaryFr] = [source].[SummaryFr]
 WHEN NOT MATCHED BY TARGET THEN
-    INSERT ([JurisdictionCode], [ObligationCode], [Category], [SortOrder], [EffectiveFrom], [EffectiveTo], [ReviewMonths],
+    INSERT ([JurisdictionCode], [ObligationCode], [Category], [SortOrder], [EffectiveFrom], [EffectiveTo], [ReviewMonths], [DueOn],
             [TitleEn], [TitleFr], [SummaryEn], [SummaryFr])
     VALUES ('ON', [source].[Code], [source].[Category], [source].[SortOrder], [source].[EffectiveFrom], [source].[EffectiveTo],
-            [source].[ReviewMonths], [source].[TitleEn], [source].[TitleFr], [source].[SummaryEn], [source].[SummaryFr]);
+            [source].[ReviewMonths], [source].[DueOn], [source].[TitleEn], [source].[TitleFr], [source].[SummaryEn], [source].[SummaryFr]);
 
 -- Conditions, for every version of each code. Headcount thresholds use the bands below.
 DECLARE @Band TABLE ([Band] VARCHAR(10), [OptionCode] VARCHAR(40));

@@ -2,8 +2,10 @@
 -- with the status of each from the latest evidence:
 --   missing     nothing recorded, or last marked not done
 --   done        marked done, and not yet due for review
---   review_due  marked done, but ReviewMonths have passed since the date it was done
+--   review_due  marked done, but its next date has come: ReviewMonths after the date it was done, or the
+--               rule's DueOn when the work was done more than a year before that deadline
 --   changed     marked done under an older version of the rule (AD-6): check it again
+-- DueOn: for an obligation not done yet, the rule's deadline, if it has one.
 -- Result 1: obligations. Result 2: their sources. Reads tenant rows, so Row-Level Security applies.
 CREATE PROCEDURE [rules].[Obligation_EvaluateForTenant]
     @TenantId INT,
@@ -32,12 +34,12 @@ BEGIN
            CASE
                WHEN e.[IsDone] IS NULL OR e.[IsDone] = 0 THEN 'missing'
                WHEN e.[ObligationId] <> ob.[ObligationId] THEN 'changed'
-               WHEN ob.[ReviewMonths] IS NOT NULL AND DATEADD(MONTH, ob.[ReviewMonths], e.[CompletedOn]) <= @AsOf THEN 'review_due'
+               WHEN n.[NextReviewOn] <= @AsOf THEN 'review_due'
                ELSE 'done'
            END AS [Status],
            CASE WHEN e.[IsDone] = 1 THEN e.[CompletedOn] END AS [CompletedOn],
-           CASE WHEN e.[IsDone] = 1 AND ob.[ReviewMonths] IS NOT NULL
-                THEN DATEADD(MONTH, ob.[ReviewMonths], e.[CompletedOn]) END AS [NextReviewOn]
+           n.[NextReviewOn],
+           CASE WHEN e.[IsDone] IS NULL OR e.[IsDone] = 0 THEN ob.[DueOn] END AS [DueOn]
     FROM @Applicable a
     JOIN [rules].[Obligation] ob ON ob.[ObligationId] = a.[ObligationId]
     OUTER APPLY
@@ -50,6 +52,17 @@ BEGIN
           AND version.[ObligationCode] = ob.[ObligationCode]
         ORDER BY ev.[EvidenceId] DESC
     ) e
+    CROSS APPLY
+    (
+        SELECT CASE WHEN e.[IsDone] = 1 THEN DATEADD(MONTH, ob.[ReviewMonths], e.[CompletedOn]) END AS [ByReview],
+               -- Done more than a year before the deadline: that work was for an earlier one.
+               CASE WHEN e.[IsDone] = 1 AND e.[CompletedOn] <= DATEADD(YEAR, -1, ob.[DueOn]) THEN ob.[DueOn] END AS [ByDeadline]
+    ) d
+    CROSS APPLY
+    (
+        SELECT CASE WHEN d.[ByDeadline] IS NOT NULL AND (d.[ByReview] IS NULL OR d.[ByDeadline] < d.[ByReview])
+                    THEN d.[ByDeadline] ELSE d.[ByReview] END AS [NextReviewOn]
+    ) n
     ORDER BY ob.[SortOrder];
 
     SELECT s.[ObligationId], s.[SortOrder], s.[TitleEn], s.[TitleFr], s.[UrlEn], s.[UrlFr]

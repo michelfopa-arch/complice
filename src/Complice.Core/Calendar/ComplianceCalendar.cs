@@ -12,6 +12,10 @@ public enum CalendarItemKind
     NewRule,
     /// <summary>A rule that applies to the business and changes on that day.</summary>
     RuleChange,
+    /// <summary>The deadline of an obligation not done yet.</summary>
+    Deadline,
+    /// <summary>A deadline that has passed with the obligation still not done.</summary>
+    DeadlinePassed,
 }
 
 public sealed record CalendarItem(DateOnly Date, CalendarItemKind Kind, string ObligationCode, string TitleEn, string TitleFr)
@@ -31,8 +35,10 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
     /// <summary>How far ahead new and changing rules are looked for.</summary>
     public const int RuleMonthsAhead = 24;
 
-    public IEnumerable<CalendarItem> Overdue => Items.Where(i => i.Kind == CalendarItemKind.Overdue);
-    public IEnumerable<CalendarItem> Upcoming => Items.Where(i => i.Kind != CalendarItemKind.Overdue);
+    public IEnumerable<CalendarItem> Overdue => Items.Where(IsPast);
+    public IEnumerable<CalendarItem> Upcoming => Items.Where(i => !IsPast(i));
+
+    private static bool IsPast(CalendarItem item) => item.Kind is CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed;
 
     /// <summary>
     /// Builds the calendar from what applies today, the public list (start and next-version dates of every rule),
@@ -49,6 +55,11 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
 
         foreach (var obligation in applyToday)
         {
+            if (obligation.DueOn is { } due)
+            {
+                var dueOn = DateOnly.FromDateTime(due);
+                items.Add(Item(dueOn, dueOn < today ? CalendarItemKind.DeadlinePassed : CalendarItemKind.Deadline, obligation));
+            }
             if (obligation.NextReviewOn is not { } next) continue;
             var date = DateOnly.FromDateTime(next);
             if (obligation.Status == ObligationStatus.ReviewDue || date < today)

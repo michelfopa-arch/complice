@@ -52,6 +52,21 @@ else if (Model.Obligations.Count == 0)
 }
 else
 {
+    @foreach (var obligation in Model.Deadlines)
+    {
+        var dueOn = DateOnly.FromDateTime(obligation.DueOn!.Value);
+        var days = dueOn.DayNumber - OntarioClock.Today.DayNumber;
+        <div class="alert @(days < 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>
+                <span class="fw-semibold">@(days < 0 ? T["DeadlinePassed", obligation.Title(culture), dueOn.ToLongText()] : T["DeadlineComing", obligation.Title(culture), dueOn.ToLongText()])</span>
+                @if (days >= 0)
+                {
+                    <span class="ms-1">@(days == 0 ? T["DeadlineToday"] : T["DeadlineDaysLeft", days])</span>
+                }
+            </span>
+            <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@obligation.ObligationCode" class="btn btn-sm btn-outline-dark">@T["DeadlineOpen"]</a>
+        </div>
+    }
     @if (Model.OutdatedPolicies.Count > 0)
     {
         <div class="alert alert-warning">
@@ -159,6 +174,10 @@ else
                     }
                     else
                     {
+                        @if (obligation.DueOn is { } due)
+                        {
+                            <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" Â· ")
+                        }
                         @obligation.Summary(culture)
                     }
                 </div>

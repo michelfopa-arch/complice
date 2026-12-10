@@ -19,6 +19,7 @@ public sealed record OutdatedPolicy(string TemplateCode, string TitleEn, string 
 /// policies with a newer version, policies not signed by everyone, and how many obligations are still to do.
 /// </summary>
 public sealed record ReminderDigest(
+    IReadOnlyList<Obligation> Deadlines,
     IReadOnlyList<Obligation> Overdue,
     IReadOnlyList<Obligation> Upcoming,
     IReadOnlyList<Obligation> Changed,
@@ -29,10 +30,13 @@ public sealed record ReminderDigest(
     /// <summary>Days ahead that a review counts as coming up.</summary>
     public const int UpcomingDays = 30;
 
+    /// <summary>Days ahead that a deadline is listed: a report or a filing takes longer to prepare than a review.</summary>
+    public const int DeadlineDays = 60;
+
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(
@@ -43,13 +47,15 @@ public sealed record ReminderDigest(
         var replaced = outdated.Select(p => p.TemplateCode).ToHashSet(StringComparer.Ordinal);
         var horizon = today.AddDays(UpcomingDays).ToDateTime(TimeOnly.MinValue);
         var start = today.ToDateTime(TimeOnly.MinValue);
+        var deadlineHorizon = today.AddDays(DeadlineDays).ToDateTime(TimeOnly.MinValue);
         return new ReminderDigest(
+            obligations.Where(o => o.DueOn is { } due && due <= deadlineHorizon).OrderBy(o => o.DueOn).ToList(),
             obligations.Where(o => o.Status == ObligationStatus.ReviewDue).OrderBy(o => o.NextReviewOn).ToList(),
             obligations.Where(o => o.IsDone && o.NextReviewOn is { } next && next >= start && next <= horizon)
                 .OrderBy(o => o.NextReviewOn).ToList(),
             obligations.Where(o => o.Status == ObligationStatus.Changed).ToList(),
             outdated,
             policies.Where(p => p.Unsigned > 0 && !replaced.Contains(p.TemplateCode)).ToList(),
-            obligations.Count(o => o.Status == ObligationStatus.Missing));
+            obligations.Count(o => o.Status == ObligationStatus.Missing && !(o.DueOn is { } due && due <= deadlineHorizon)));
     }
 }

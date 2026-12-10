@@ -26,6 +26,9 @@ public static class ReminderEmailText
                 if (list.Count > 0) sections.Add((t[titleKey], list));
             }
 
+            Add("ReminderDeadlines", digest.Deadlines.Select(o =>
+                (t[DateOnly.FromDateTime(o.DueOn!.Value) < OntarioClock.Today ? "ReminderDeadlinePassedItem" : "ReminderDeadlineItem",
+                    o.Title(language), o.DueOn.Value.ToLongText()].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderOverdue", digest.Overdue.Select(o =>
                 (t["ReminderOverdueItem", o.Title(language), o.NextReviewOn?.ToLongText() ?? ""].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderUpcoming", digest.Upcoming.Select(o =>

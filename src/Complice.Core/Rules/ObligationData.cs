@@ -38,6 +38,8 @@ public sealed record Obligation
     public string Status { get; init; } = ObligationStatus.Missing;
     public DateTime? CompletedOn { get; init; }
     public DateTime? NextReviewOn { get; init; }
+    /// <summary>For an obligation not done yet: the rule's deadline, if it has one.</summary>
+    public DateTime? DueOn { get; init; }
     public IReadOnlyList<ObligationSource> Sources { get; init; } = [];
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;

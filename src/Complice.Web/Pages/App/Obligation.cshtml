@@ -24,6 +24,10 @@
     }
 </p>
 <p class="lead fs-6">@obligation.Summary(culture)</p>
+@if (obligation.DueOn is { } dueOn)
+{
+    <p class="fw-semibold text-danger-emphasis">@T["DueBy", dueOn.ToLongText()]</p>
+}
 
 @if (Model.Template is { } template)
 {

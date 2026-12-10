@@ -7,7 +7,8 @@
     var calendar = Model.Calendar;
     string Badge(CalendarItemKind kind) => kind switch
     {
-        CalendarItemKind.Overdue => "text-bg-danger",
+        CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed => "text-bg-danger",
+        CalendarItemKind.Deadline => "text-bg-dark",
         CalendarItemKind.Review => "text-bg-light border",
         CalendarItemKind.NewRule => "text-bg-warning",
         _ => "text-bg-info",
@@ -34,7 +35,7 @@ else
                         @foreach (var item in calendar.Overdue)
                         {
                             <li class="py-1">
-                                <span class="badge text-bg-danger me-1">@T["CalKind_Overdue"]</span>
+                                <span class="badge text-bg-danger me-1">@T["CalKind_" + item.Kind]</span>
                                 <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@item.ObligationCode">@item.Title(culture)</a>
                                 <span class="small text-muted">· @T["CalWasDue", item.Date.ToLongText()]</span>
                             </li>

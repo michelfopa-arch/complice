@@ -9,7 +9,7 @@ BEGIN
     SET NOCOUNT ON;
     SET @AsOf = COALESCE(@AsOf, [rules].[fn_Today]());
 
-    SELECT ob.[ObligationId], ob.[ObligationCode], ob.[Category], ob.[ReviewMonths],
+    SELECT ob.[ObligationId], ob.[ObligationCode], ob.[Category], ob.[ReviewMonths], ob.[DueOn],
            ob.[TitleEn], ob.[TitleFr], ob.[SummaryEn], ob.[SummaryFr]
     FROM [rules].[fn_ObligationsForAnswers](@JurisdictionCode, @AsOf, @AnswersJson) f
     JOIN [rules].[Obligation] ob ON ob.[ObligationId] = f.[ObligationId]

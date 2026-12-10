@@ -52,6 +52,22 @@ public class ReminderDigestTests
     }
 
     [Fact]
+    public void Lists_deadlines_within_60_days_apart_from_the_other_things_to_do()
+    {
+        var digest = ReminderDigest.Build(
+        [
+            Item("report", ObligationStatus.Missing) with { DueOn = new DateTime(2026, 12, 31) },
+            Item("missed", ObligationStatus.Missing) with { DueOn = new DateTime(2026, 11, 30) },
+            Item("far", ObligationStatus.Missing) with { DueOn = new DateTime(2027, 6, 30) },
+            Item("todo", ObligationStatus.Missing),
+        ], [], Today);
+
+        Assert.Equal(["missed", "report"], digest.Deadlines.Select(o => o.ObligationCode));
+        Assert.Equal(2, digest.MissingCount);  // "far" and "todo"
+        Assert.Equal(3, digest.ItemCount);
+    }
+
+    [Fact]
     public void Says_nothing_when_everything_is_done_and_signed()
     {
         var digest = ReminderDigest.Build(

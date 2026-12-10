@@ -1470,4 +1470,43 @@
   <data name="SignLinkReplaced" xml:space="preserve">
     <value>Cette politique a été remplacée par une version plus récente. {0} vous enverra un nouveau lien pour la signer.</value>
   </data>
+  <data name="DueBy" xml:space="preserve">
+    <value>À faire au plus tard le {0}</value>
+  </data>
+  <data name="DeadlineComing" xml:space="preserve">
+    <value>{0} : à faire au plus tard le {1}.</value>
+  </data>
+  <data name="DeadlinePassed" xml:space="preserve">
+    <value>{0} : l&apos;échéance était le {1}.</value>
+  </data>
+  <data name="DeadlineDaysLeft" xml:space="preserve">
+    <value>Il reste {0} jour(s).</value>
+  </data>
+  <data name="DeadlineToday" xml:space="preserve">
+    <value>C&apos;est aujourd&apos;hui.</value>
+  </data>
+  <data name="DeadlineOpen" xml:space="preserve">
+    <value>Voir quoi faire</value>
+  </data>
+  <data name="CalKind_Deadline" xml:space="preserve">
+    <value>Échéance</value>
+  </data>
+  <data name="CalKind_DeadlinePassed" xml:space="preserve">
+    <value>Échéance passée</value>
+  </data>
+  <data name="CalEvent_Deadline" xml:space="preserve">
+    <value>Échéance : {0}</value>
+  </data>
+  <data name="CalEvent_DeadlinePassed" xml:space="preserve">
+    <value>Échéance passée : {0}</value>
+  </data>
+  <data name="ReminderDeadlines" xml:space="preserve">
+    <value>Échéances à venir</value>
+  </data>
+  <data name="ReminderDeadlineItem" xml:space="preserve">
+    <value>{0} (au plus tard le {1})</value>
+  </data>
+  <data name="ReminderDeadlinePassedItem" xml:space="preserve">
+    <value>{0} (l&apos;échéance était le {1})</value>
+  </data>
 </root>
