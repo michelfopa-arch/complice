@@ -1,0 +1,52 @@
+using Complice.Core.Rules;
+using Complice.Core.Tenants;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.Tools;
+
+/// <summary>
+/// Free public quiz: the business setup questions, answered without an account, then the rules that apply.
+/// A GET form, so a result can be bookmarked or shared; nothing is stored. "Start my trial" carries the answers
+/// through sign-in to the business setup page, which arrives filled in.
+/// </summary>
+[EnableRateLimiting("tools")]
+public class WhichRulesModel(BusinessData business, ObligationData obligations, IStringLocalizer<SharedResource> t) : PageModel
+{
+    [BindProperty(SupportsGet = true)] public Dictionary<string, string?> Answers { get; set; } = new();
+
+    public IReadOnlyList<ProfileQuestion> Questions { get; private set; } = [];
+    public IReadOnlyList<Obligation>? Results { get; private set; }
+    public bool OutsideProvince { get; private set; }
+    public string Culture => Cultures.Current(HttpContext);
+
+    /// <summary>Where "start my trial" goes after sign-in: business setup with these answers.</summary>
+    public string SetupUrl => $"/{Culture}/app/business?" + string.Join("&",
+        Answers.Where(a => a.Value is not null).Select(a => $"{Uri.EscapeDataString($"Answers[{a.Key}]")}={Uri.EscapeDataString(a.Value!)}"));
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        var jurisdiction = RequestJurisdiction.Get(HttpContext);
+        Questions = await business.ListQuestionsAsync(jurisdiction, cancellationToken);
+        if (Questions.Count == 0) return NotFound();
+        if (Answers.Count == 0) return Page();   // first visit: the questions only
+
+        var answers = new Dictionary<string, string>();
+        foreach (var question in Questions)
+        {
+            var picked = Answers.GetValueOrDefault(question.QuestionCode);
+            if (question.Options.Any(o => o.OptionCode == picked)) answers[question.QuestionCode] = picked!;
+            else ModelState.AddModelError($"Answers[{question.QuestionCode}]", t["AnswerRequired"]);
+        }
+        if (!ModelState.IsValid) return Page();
+
+        // Keep only real answers, so the setup link never carries anything else.
+        Answers = answers.ToDictionary(a => a.Key, a => (string?)a.Value);
+        OutsideProvince = answers.GetValueOrDefault("all_in_province") == "no";
+        Results = await obligations.ForAnswersAsync(jurisdiction, answers, cancellationToken: cancellationToken);
+        return Page();
+    }
+}

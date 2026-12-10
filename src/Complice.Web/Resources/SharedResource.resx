@@ -982,7 +982,7 @@
     <value>The employment standards and workplace safety rules that can apply to a business with employees in {0}, in plain language, with the official source for each. Which ones apply to you depends on your size and your work.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>See which ones apply to you in 5 questions</value>
+    <value>Find out which rules apply to you</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>All workplace rules for {0} employers</value>
@@ -1024,7 +1024,7 @@
     <value>Know exactly what applies to your business</value>
   </data>
   <data name="PublicCtaText" xml:space="preserve">
-    <value>Answer 5 questions and Complice lists the rules that apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
+    <value>Answer a few questions and Complice lists the rules that apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
   </data>
   <data name="PublicRelatedTitle" xml:space="preserve">
     <value>Related rules</value>
@@ -1061,5 +1061,41 @@
   </data>
   <data name="CategoryHeading_hiring" xml:space="preserve">
     <value>Hiring</value>
+  </data>
+  <data name="QuizTitle" xml:space="preserve">
+    <value>Which workplace rules apply to my business?</value>
+  </data>
+  <data name="QuizDescription" xml:space="preserve">
+    <value>Answer a few questions about your Ontario business and get the list of employment standards and workplace safety rules that apply to you, with official sources. Free, no account needed.</value>
+  </data>
+  <data name="QuizIntro" xml:space="preserve">
+    <value>Answer a few questions about your business. You get the list of workplace rules that apply to you, each with its official source. No account needed.</value>
+  </data>
+  <data name="QuizPrivacy" xml:space="preserve">
+    <value>Your answers are not saved.</value>
+  </data>
+  <data name="QuizButton" xml:space="preserve">
+    <value>See the rules that apply to me</value>
+  </data>
+  <data name="QuizUpdateButton" xml:space="preserve">
+    <value>Update my list</value>
+  </data>
+  <data name="QuizResultCount" xml:space="preserve">
+    <value>Based on your answers, {0} workplace rules apply to your business:</value>
+  </data>
+  <data name="QuizOutsideProvince" xml:space="preserve">
+    <value>Complice covers businesses whose employees all work in Ontario. With employees in another province, the rules of that province also apply to them, and Complice can&apos;t list them yet.</value>
+  </data>
+  <data name="QuizCtaTitle" xml:space="preserve">
+    <value>Turn this list into a plan</value>
+  </data>
+  <data name="QuizCtaText" xml:space="preserve">
+    <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and an inspection binder ready in one click.</value>
+  </data>
+  <data name="QuizCtaHint" xml:space="preserve">
+    <value>Your answers come with you: no need to answer again.</value>
+  </data>
+  <data name="QuizYourAnswers" xml:space="preserve">
+    <value>Your answers</value>
   </data>
 </root>

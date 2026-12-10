@@ -28,7 +28,7 @@ public static class SeoEndpoints
             var jurisdiction = RequestJurisdiction.Get(context);
             var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
 
-            var paths = new List<string> { "", "/obligations" };
+            var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply" };
             if (jurisdiction == "ON") paths.Add("/tools/job-posting-checker");
             paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
 

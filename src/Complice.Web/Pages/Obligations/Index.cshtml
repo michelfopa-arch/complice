@@ -10,7 +10,7 @@
     <div class="col-lg-9">
         <h1 class="h3 mb-2">@T["PublicRulesTitle", Model.JurisdictionName]</h1>
         <p class="lead fs-6">@T["PublicRulesIntro", Model.JurisdictionName]</p>
-        <p><a class="btn text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["PublicRulesCta"]</a></p>
+        <p><a class="btn text-white" style="background:#0f6e6a" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a></p>
 
         @foreach (var group in Model.Groups)
         {

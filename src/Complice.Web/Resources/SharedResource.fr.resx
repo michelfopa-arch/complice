@@ -982,7 +982,7 @@
     <value>Les règles de normes d&apos;emploi et de santé-sécurité au travail qui peuvent s&apos;appliquer à une entreprise ayant des employés en {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>Voyez lesquelles s&apos;appliquent à vous en 5 questions</value>
+    <value>Découvrez quelles règles s&apos;appliquent à vous</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>Toutes les règles du travail pour les employeurs de l&apos;{0}</value>
@@ -1024,7 +1024,7 @@
     <value>Sachez exactement ce qui s&apos;applique à votre entreprise</value>
   </data>
   <data name="PublicCtaText" xml:space="preserve">
-    <value>Répondez à 5 questions et Complice dresse la liste des règles qui s&apos;appliquent à vous, avec des modèles, la signature des employés, des rappels et un cahier d&apos;inspection.</value>
+    <value>Répondez à quelques questions et Complice dresse la liste des règles qui s&apos;appliquent à vous, avec des modèles, la signature des employés, des rappels et un cahier d&apos;inspection.</value>
   </data>
   <data name="PublicRelatedTitle" xml:space="preserve">
     <value>Règles connexes</value>
@@ -1061,5 +1061,41 @@
   </data>
   <data name="CategoryHeading_hiring" xml:space="preserve">
     <value>Embauche</value>
+  </data>
+  <data name="QuizTitle" xml:space="preserve">
+    <value>Quelles règles du travail s&apos;appliquent à mon entreprise?</value>
+  </data>
+  <data name="QuizDescription" xml:space="preserve">
+    <value>Répondez à quelques questions sur votre entreprise en Ontario et obtenez la liste des règles de normes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à vous, avec les sources officielles. Gratuit, sans compte.</value>
+  </data>
+  <data name="QuizIntro" xml:space="preserve">
+    <value>Répondez à quelques questions sur votre entreprise. Vous obtenez la liste des règles du travail qui s&apos;appliquent à vous, chacune avec sa source officielle. Aucun compte requis.</value>
+  </data>
+  <data name="QuizPrivacy" xml:space="preserve">
+    <value>Vos réponses ne sont pas enregistrées.</value>
+  </data>
+  <data name="QuizButton" xml:space="preserve">
+    <value>Voir les règles qui s&apos;appliquent à moi</value>
+  </data>
+  <data name="QuizUpdateButton" xml:space="preserve">
+    <value>Mettre à jour ma liste</value>
+  </data>
+  <data name="QuizResultCount" xml:space="preserve">
+    <value>Selon vos réponses, {0} règles du travail s&apos;appliquent à votre entreprise :</value>
+  </data>
+  <data name="QuizOutsideProvince" xml:space="preserve">
+    <value>Complice vise les entreprises dont tous les employés travaillent en Ontario. Si certains employés travaillent dans une autre province, les règles de cette province s&apos;appliquent aussi à eux, et Complice ne peut pas encore les présenter.</value>
+  </data>
+  <data name="QuizCtaTitle" xml:space="preserve">
+    <value>Transformez cette liste en plan</value>
+  </data>
+  <data name="QuizCtaText" xml:space="preserve">
+    <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature des employés, rappels avant chaque révision et un cahier d&apos;inspection prêt en un clic.</value>
+  </data>
+  <data name="QuizCtaHint" xml:space="preserve">
+    <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
+  </data>
+  <data name="QuizYourAnswers" xml:space="preserve">
+    <value>Vos réponses</value>
   </data>
 </root>

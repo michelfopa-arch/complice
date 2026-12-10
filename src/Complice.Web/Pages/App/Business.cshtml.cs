@@ -37,6 +37,13 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
         {
             IsNew = true;
             Questions = await business.ListQuestionsAsync(RequestJurisdiction.Get(HttpContext), cancellationToken);
+
+            // Answers carried from the public quiz (?Answers[headcount]=n25_49...): pre-checked, still editable.
+            foreach (var question in Questions)
+            {
+                var carried = Request.Query[$"Answers[{question.QuestionCode}]"].ToString();
+                if (question.Options.Any(o => o.OptionCode == carried)) Answers[question.QuestionCode] = carried;
+            }
         }
         return Page();
     }
