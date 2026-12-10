@@ -1,0 +1,75 @@
+@page "/tools/vacation-pay-calculator"
+@model Complice.Web.Pages.Tools.VacationPayModel
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["VacTitle"];
+    ViewData["Description"] = T["VacDescription"];
+    if (Model.Service is not null || Model.Wages is not null) ViewData["NoIndex"] = true;
+    var result = Model.Result;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["VacTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["VacIntro"]</p>
+        <p class="small text-muted">@T["CalcPrivacy"]</p>
+
+        @if (result is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <p class="fs-5 fw-semibold mb-1">@T["VacResult", result.Weeks, (result.Rate * 100).ToString("0")]</p>
+                @if (result.Pay is { } pay)
+                {
+                    <p class="mb-1">@T["VacPayAmount", pay.ToString("C2"), (result.Rate * 100).ToString("0"), Model.GrossWages!.Value.ToString("C2")]</p>
+                }
+                <p class="small mb-0">@T["VacHowToPay"]</p>
+            </section>
+        }
+
+        <form method="get" action="#result" class="my-4">
+            <fieldset class="mb-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["VacServiceQuestion"]</legend>
+                @foreach (var (value, label) in new[] { ("under5", T["VacUnder5"].Value), ("5plus", T["Vac5Plus"].Value) })
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="Service" id="service-@value" value="@value" checked="@(Model.Service == value)" required />
+                        <label class="form-check-label" for="service-@value">@label</label>
+                    </div>
+                }
+                <span asp-validation-for="Service" class="text-danger small"></span>
+            </fieldset>
+            <div class="mb-3 col-sm-6 px-0">
+                <label for="wages" class="form-label fw-semibold">@T["VacWagesLabel"]</label>
+                <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" aria-describedby="wages-hint" />
+                <div id="wages-hint" class="form-text">@T["VacWagesHint"]</div>
+                <span asp-validation-for="Wages" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-lg text-white" style="background:#0f6e6a">@T["CalcButton"]</button>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["VacRulesTitle"]</h2>
+            <ul>
+                <li>@T["VacRuleUnder5"]</li>
+                <li>@T["VacRule5Plus"]</li>
+                <li>@T["VacRuleWages"]</li>
+                <li>@T["VacRuleChange"]</li>
+            </ul>
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" target="_blank" rel="noopener">@T["VacSource"]</a>
+                @if (culture == "fr")
+                {
+                    <span class="text-muted ms-1">@T["SourceInEnglish"]</span>
+                }
+            </p>
+            <p class="small text-muted">@T["CalcDisclaimer"]</p>
+        </section>
+
+        <aside class="mt-4 p-4 rounded" style="background:#e6f2f1">
+            <h2 class="h5">@T["PublicCtaTitle"]</h2>
+            <p>@T["PublicCtaText"]</p>
+            <a class="btn text-white" style="background:#0f6e6a" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+        </aside>
+    </div>
+</div>

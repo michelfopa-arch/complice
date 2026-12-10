@@ -29,7 +29,8 @@ public static class SeoEndpoints
             var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
 
             var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply" };
-            if (jurisdiction == "ON") paths.Add("/tools/job-posting-checker");
+            if (jurisdiction == "ON")
+                paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator"]);
             paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
 
             var origin = Origin(context);

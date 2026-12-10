@@ -1,0 +1,143 @@
+@page "/tools/termination-pay-calculator"
+@model Complice.Web.Pages.Tools.TerminationPayModel
+@using Complice.Core.Tools
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["TermTitle"];
+    ViewData["Description"] = T["TermDescription"];
+    if (Model.Submitted) ViewData["NoIndex"] = true;
+    var result = Model.Result;
+    string Weeks(decimal weeks) => weeks.ToString(weeks % 1 == 0 ? "0" : "0.##");
+    var answers = new[] { Answer.Yes, Answer.No, Answer.NotSure };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["TermTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["TermIntro"]</p>
+        <p class="small text-muted">@T["CalcPrivacy"]</p>
+
+        @if (result is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <p class="mb-3">@T["TermService", result.Service.Years, result.Service.Months]</p>
+
+                <h2 class="h6">@T["TermNoticeTitle"]</h2>
+                @if (result.NoticeWeeks == 0)
+                {
+                    <p>@T["TermNoNotice"]</p>
+                }
+                else
+                {
+                    <p class="fs-5 fw-semibold mb-1">@T["TermNoticeWeeks", result.NoticeWeeks]</p>
+                    <p>@T["TermNoticeHow"]</p>
+                    @if (result.TerminationPay is { } pay)
+                    {
+                        <p class="mb-3">@T["TermPayAmount", pay.ToString("C2"), result.NoticeWeeks, Model.WeeklyWages!.Value.ToString("C2")]</p>
+                    }
+                }
+
+                <h2 class="h6 mt-3">@T["TermSeveranceTitle"]</h2>
+                @switch (result.Severance)
+                {
+                    case SeveranceStatus.UnderFiveYears:
+                        <p>@T["TermSeveranceUnderFive"]</p>
+                        break;
+                    case SeveranceStatus.PayrollUnder:
+                        <p>@T["TermSeverancePayrollUnder"]</p>
+                        break;
+                    default:
+                        @if (result.Severance == SeveranceStatus.OwedIfPayroll)
+                        {
+                            <p class="small text-muted mb-1">@T["TermSeverancePayrollUnknown"]</p>
+                        }
+                        <p class="fs-5 fw-semibold mb-1">@T["TermSeveranceWeeks", Weeks(result.SeveranceWeeks)]</p>
+                        @if (result.SeverancePay is { } severance)
+                        {
+                            <p class="mb-1">@T["TermPayAmount", severance.ToString("C2"), Weeks(result.SeveranceWeeks), Model.WeeklyWages!.Value.ToString("C2")]</p>
+                        }
+                        <p class="small">@T["TermSeveranceHow"]</p>
+                        break;
+                }
+
+                <h2 class="h6 mt-3">@T["TermAlsoTitle"]</h2>
+                <ul class="small mb-0">
+                    <li>@T["TermAlsoBenefits"]</li>
+                    <li>@T["TermAlsoVacation"]</li>
+                    <li>@T["TermAlsoContract"]</li>
+                </ul>
+            </section>
+        }
+
+        <form method="get" action="#result" class="my-4">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label for="start" class="form-label fw-semibold">@T["TermStartLabel"]</label>
+                    <input type="date" id="start" name="Start" value="@Model.Start" class="form-control" required />
+                    <span asp-validation-for="Start" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label for="end" class="form-label fw-semibold">@T["TermEndLabel"]</label>
+                    <input type="date" id="end" name="End" value="@Model.End" class="form-control" required aria-describedby="end-hint" />
+                    <div id="end-hint" class="form-text">@T["TermEndHint"]</div>
+                    <span asp-validation-for="End" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label for="wages" class="form-label fw-semibold">@T["TermWagesLabel"]</label>
+                    <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" aria-describedby="wages-hint" />
+                    <div id="wages-hint" class="form-text">@T["TermWagesHint"]</div>
+                    <span asp-validation-for="Wages" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <fieldset class="my-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["TermPayrollQuestion"]</legend>
+                <p class="text-muted small mb-2">@T["TermPayrollHint"]</p>
+                @foreach (var answer in answers)
+                {
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Payroll" id="payroll-@answer" value="@answer" checked="@(Model.Payroll == answer)" />
+                        <label class="form-check-label" for="payroll-@answer">@(answer switch { Answer.Yes => T["JobCheckYes"], Answer.No => T["JobCheckNo"], _ => T["JobCheckNotSure"] })</label>
+                    </div>
+                }
+            </fieldset>
+
+            <button type="submit" class="btn btn-lg text-white" style="background:#0f6e6a">@T["CalcButton"]</button>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["TermRulesTitle"]</h2>
+            <table class="table table-sm w-auto">
+                <thead><tr><th>@T["TermColService"]</th><th>@T["TermColNotice"]</th></tr></thead>
+                <tbody>
+                    <tr><td>@T["TermRowUnder3Months"]</td><td>@T["TermRowNone"]</td></tr>
+                    <tr><td>@T["TermRowUnder1Year"]</td><td>@T["TermWeeksShort", 1]</td></tr>
+                    <tr><td>@T["TermRow1To3"]</td><td>@T["TermWeeksShort", 2]</td></tr>
+                    @for (var years = 3; years < 8; years++)
+                    {
+                        <tr><td>@T["TermRowYears", years, years + 1]</td><td>@T["TermWeeksShort", years]</td></tr>
+                    }
+                    <tr><td>@T["TermRow8Plus"]</td><td>@T["TermWeeksShort", 8]</td></tr>
+                </tbody>
+            </table>
+            <p>@T["TermSeveranceRule"]</p>
+            <p class="small">@T["TermExceptions"]</p>
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" target="_blank" rel="noopener" class="me-2">@T["TermSourceTermination"]</a>
+                <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/severance-pay" target="_blank" rel="noopener">@T["TermSourceSeverance"]</a>
+                @if (culture == "fr")
+                {
+                    <span class="text-muted ms-1">@T["SourceInEnglish"]</span>
+                }
+            </p>
+            <p class="small text-muted">@T["CalcDisclaimer"]</p>
+        </section>
+
+        <aside class="mt-4 p-4 rounded" style="background:#e6f2f1">
+            <h2 class="h5">@T["PublicCtaTitle"]</h2>
+            <p>@T["PublicCtaText"]</p>
+            <a class="btn text-white" style="background:#0f6e6a" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+        </aside>
+    </div>
+</div>

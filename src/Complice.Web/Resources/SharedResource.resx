@@ -1098,4 +1098,205 @@
   <data name="QuizYourAnswers" xml:space="preserve">
     <value>Your answers</value>
   </data>
+  <data name="CalcPrivacy" xml:space="preserve">
+    <value>Nothing you enter is saved.</value>
+  </data>
+  <data name="CalcButton" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="CalcDateInvalid" xml:space="preserve">
+    <value>Enter a valid date.</value>
+  </data>
+  <data name="CalcEndBeforeStart" xml:space="preserve">
+    <value>The last day must come after the first day.</value>
+  </data>
+  <data name="CalcAmountInvalid" xml:space="preserve">
+    <value>Enter an amount in dollars, for example 1,250.00.</value>
+  </data>
+  <data name="CalcDisclaimer" xml:space="preserve">
+    <value>These are the minimums of Ontario&apos;s Employment Standards Act. An employment contract, a collective agreement or the courts can require more. Information, not legal advice.</value>
+  </data>
+  <data name="TermTitle" xml:space="preserve">
+    <value>Ontario termination and severance pay calculator</value>
+  </data>
+  <data name="TermDescription" xml:space="preserve">
+    <value>Calculate the minimum notice, termination pay and severance pay an Ontario employer owes when ending employment, under the Employment Standards Act. Free.</value>
+  </data>
+  <data name="TermIntro" xml:space="preserve">
+    <value>Ending someone&apos;s employment? See the minimum notice, termination pay and severance pay Ontario requires.</value>
+  </data>
+  <data name="TermStartLabel" xml:space="preserve">
+    <value>First day of employment</value>
+  </data>
+  <data name="TermEndLabel" xml:space="preserve">
+    <value>Day employment ends</value>
+  </data>
+  <data name="TermEndHint" xml:space="preserve">
+    <value>If you give working notice, the last day of the notice period.</value>
+  </data>
+  <data name="TermWagesLabel" xml:space="preserve">
+    <value>Regular wages for a regular work week (optional)</value>
+  </data>
+  <data name="TermWagesHint" xml:space="preserve">
+    <value>To see the amounts in dollars. For example: 40 hours × $20 = 800.</value>
+  </data>
+  <data name="TermPayrollQuestion" xml:space="preserve">
+    <value>Is your total payroll $2.5 million or more a year?</value>
+  </data>
+  <data name="TermPayrollHint" xml:space="preserve">
+    <value>Severance pay depends on it, for employees with 5 years or more.</value>
+  </data>
+  <data name="TermService" xml:space="preserve">
+    <value>Employment: {0} year(s) and {1} month(s).</value>
+  </data>
+  <data name="TermNoticeTitle" xml:space="preserve">
+    <value>Notice of termination</value>
+  </data>
+  <data name="TermNoNotice" xml:space="preserve">
+    <value>No notice is required for an employee employed for less than 3 months.</value>
+  </data>
+  <data name="TermNoticeWeeks" xml:space="preserve">
+    <value>{0} week(s) of written notice</value>
+  </data>
+  <data name="TermNoticeHow" xml:space="preserve">
+    <value>Give this notice in writing, or pay the same number of weeks of regular wages instead (termination pay), or combine both.</value>
+  </data>
+  <data name="TermPayAmount" xml:space="preserve">
+    <value>{0} ({1} weeks × {2})</value>
+  </data>
+  <data name="TermSeveranceTitle" xml:space="preserve">
+    <value>Severance pay</value>
+  </data>
+  <data name="TermSeveranceUnderFive" xml:space="preserve">
+    <value>No severance pay: it applies only after 5 years of employment.</value>
+  </data>
+  <data name="TermSeverancePayrollUnder" xml:space="preserve">
+    <value>No severance pay: with 5 years or more, it applies when the payroll is $2.5 million or more (or when 50 or more employees lose their jobs in 6 months because all or part of the business closes for good).</value>
+  </data>
+  <data name="TermSeverancePayrollUnknown" xml:space="preserve">
+    <value>Owed only if your payroll is $2.5 million or more:</value>
+  </data>
+  <data name="TermSeveranceWeeks" xml:space="preserve">
+    <value>{0} week(s) of regular wages</value>
+  </data>
+  <data name="TermSeveranceHow" xml:space="preserve">
+    <value>One week of regular wages per completed year of employment, plus completed months as a fraction of a year, up to 26 weeks. It is paid in addition to notice or termination pay.</value>
+  </data>
+  <data name="TermAlsoTitle" xml:space="preserve">
+    <value>Also remember</value>
+  </data>
+  <data name="TermAlsoBenefits" xml:space="preserve">
+    <value>Keep the employee&apos;s benefit plans going during the notice period.</value>
+  </data>
+  <data name="TermAlsoVacation" xml:space="preserve">
+    <value>Pay any vacation pay still owed.</value>
+  </data>
+  <data name="TermAlsoContract" xml:space="preserve">
+    <value>Check the employment contract: it may promise more than these minimums.</value>
+  </data>
+  <data name="TermRulesTitle" xml:space="preserve">
+    <value>Ontario&apos;s minimum notice of termination</value>
+  </data>
+  <data name="TermColService" xml:space="preserve">
+    <value>Length of employment</value>
+  </data>
+  <data name="TermColNotice" xml:space="preserve">
+    <value>Notice or termination pay</value>
+  </data>
+  <data name="TermRowUnder3Months" xml:space="preserve">
+    <value>Less than 3 months</value>
+  </data>
+  <data name="TermRowNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="TermRowUnder1Year" xml:space="preserve">
+    <value>3 months to less than 1 year</value>
+  </data>
+  <data name="TermRow1To3" xml:space="preserve">
+    <value>1 year to less than 3 years</value>
+  </data>
+  <data name="TermRowYears" xml:space="preserve">
+    <value>{0} years to less than {1} years</value>
+  </data>
+  <data name="TermRow8Plus" xml:space="preserve">
+    <value>8 years or more</value>
+  </data>
+  <data name="TermWeeksShort" xml:space="preserve">
+    <value>{0} week(s)</value>
+  </data>
+  <data name="TermSeveranceRule" xml:space="preserve">
+    <value>Severance pay is owed, on top of notice, to an employee with 5 or more years of employment when the employer&apos;s payroll is $2.5 million or more, or when 50 or more employees lose their jobs within 6 months because all or part of the business closes for good. It is one week of regular wages per year of employment, up to 26 weeks.</value>
+  </data>
+  <data name="TermExceptions" xml:space="preserve">
+    <value>Different rules apply when 50 or more employees are terminated within 4 weeks (mass termination), and some situations are exempt, such as wilful misconduct or a fixed-term contract that ends as agreed. The calculator does not cover these cases.</value>
+  </data>
+  <data name="TermSourceTermination" xml:space="preserve">
+    <value>Your guide to the Employment Standards Act: Termination of employment</value>
+  </data>
+  <data name="TermSourceSeverance" xml:space="preserve">
+    <value>Your guide to the Employment Standards Act: Severance pay</value>
+  </data>
+  <data name="VacTitle" xml:space="preserve">
+    <value>Ontario vacation pay calculator</value>
+  </data>
+  <data name="VacDescription" xml:space="preserve">
+    <value>Calculate the minimum vacation time and vacation pay (4% or 6%) an Ontario employee is entitled to under the Employment Standards Act. Free.</value>
+  </data>
+  <data name="VacIntro" xml:space="preserve">
+    <value>See the minimum vacation time and vacation pay an Ontario employee is entitled to.</value>
+  </data>
+  <data name="VacServiceQuestion" xml:space="preserve">
+    <value>How long has the employee worked for you?</value>
+  </data>
+  <data name="VacUnder5" xml:space="preserve">
+    <value>Less than 5 years</value>
+  </data>
+  <data name="Vac5Plus" xml:space="preserve">
+    <value>5 years or more</value>
+  </data>
+  <data name="VacWagesLabel" xml:space="preserve">
+    <value>Gross wages earned in the period (optional)</value>
+  </data>
+  <data name="VacWagesHint" xml:space="preserve">
+    <value>Usually the vacation entitlement year. Do not include vacation pay already paid.</value>
+  </data>
+  <data name="VacResult" xml:space="preserve">
+    <value>{0} weeks of vacation and vacation pay of {1}% of gross wages</value>
+  </data>
+  <data name="VacPayAmount" xml:space="preserve">
+    <value>Vacation pay: {0} ({1}% of {2})</value>
+  </data>
+  <data name="VacHowToPay" xml:space="preserve">
+    <value>Pay it before the employee&apos;s vacation, or on each pay as it is earned if the employee agrees in writing.</value>
+  </data>
+  <data name="VacRulesTitle" xml:space="preserve">
+    <value>Ontario&apos;s minimum vacation</value>
+  </data>
+  <data name="VacRuleUnder5" xml:space="preserve">
+    <value>Less than 5 years of employment: 2 weeks of vacation and at least 4% of gross wages as vacation pay, for each vacation entitlement year.</value>
+  </data>
+  <data name="VacRule5Plus" xml:space="preserve">
+    <value>5 years or more: 3 weeks of vacation and at least 6% of gross wages.</value>
+  </data>
+  <data name="VacRuleWages" xml:space="preserve">
+    <value>Gross wages include regular pay, overtime, public holiday pay and non-discretionary bonuses and commissions. They do not include tips, discretionary bonuses, expenses or the vacation pay itself.</value>
+  </data>
+  <data name="VacRuleChange" xml:space="preserve">
+    <value>In the year an employee reaches 5 years, check the official guide for when the higher rate starts.</value>
+  </data>
+  <data name="VacSource" xml:space="preserve">
+    <value>Your guide to the Employment Standards Act: Vacation</value>
+  </data>
+  <data name="NavTools" xml:space="preserve">
+    <value>Free tools</value>
+  </data>
+  <data name="ToolsTitle" xml:space="preserve">
+    <value>Free tools for Ontario employers</value>
+  </data>
+  <data name="ToolsDescription" xml:space="preserve">
+    <value>Free tools for Ontario employers: find which workplace rules apply to you, check a job posting, and calculate termination, severance and vacation pay.</value>
+  </data>
+  <data name="ToolsIntro" xml:space="preserve">
+    <value>No account needed, nothing saved. Each tool links to the official sources.</value>
+  </data>
 </root>

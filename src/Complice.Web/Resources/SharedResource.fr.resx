@@ -1098,4 +1098,205 @@
   <data name="QuizYourAnswers" xml:space="preserve">
     <value>Vos réponses</value>
   </data>
+  <data name="CalcPrivacy" xml:space="preserve">
+    <value>Rien de ce que vous entrez n&apos;est enregistré.</value>
+  </data>
+  <data name="CalcButton" xml:space="preserve">
+    <value>Calculer</value>
+  </data>
+  <data name="CalcDateInvalid" xml:space="preserve">
+    <value>Entrez une date valide.</value>
+  </data>
+  <data name="CalcEndBeforeStart" xml:space="preserve">
+    <value>Le dernier jour doit suivre le premier jour.</value>
+  </data>
+  <data name="CalcAmountInvalid" xml:space="preserve">
+    <value>Entrez un montant en dollars, par exemple 1 250,00.</value>
+  </data>
+  <data name="CalcDisclaimer" xml:space="preserve">
+    <value>Ce sont les minimums de la Loi sur les normes d&apos;emploi de l&apos;Ontario. Un contrat de travail, une convention collective ou les tribunaux peuvent exiger davantage. Information, et non un avis juridique.</value>
+  </data>
+  <data name="TermTitle" xml:space="preserve">
+    <value>Calculateur du préavis et des indemnités de licenciement en Ontario</value>
+  </data>
+  <data name="TermDescription" xml:space="preserve">
+    <value>Calculez le préavis minimal, l&apos;indemnité de licenciement et l&apos;indemnité de cessation d&apos;emploi qu&apos;un employeur ontarien doit verser à la fin d&apos;un emploi, selon la Loi sur les normes d&apos;emploi. Gratuit.</value>
+  </data>
+  <data name="TermIntro" xml:space="preserve">
+    <value>Vous mettez fin à un emploi? Voyez le préavis minimal, l&apos;indemnité de licenciement et l&apos;indemnité de cessation d&apos;emploi exigés en Ontario.</value>
+  </data>
+  <data name="TermStartLabel" xml:space="preserve">
+    <value>Premier jour d&apos;emploi</value>
+  </data>
+  <data name="TermEndLabel" xml:space="preserve">
+    <value>Jour où l&apos;emploi prend fin</value>
+  </data>
+  <data name="TermEndHint" xml:space="preserve">
+    <value>Si vous donnez un préavis travaillé, le dernier jour du préavis.</value>
+  </data>
+  <data name="TermWagesLabel" xml:space="preserve">
+    <value>Salaire normal pour une semaine normale de travail (facultatif)</value>
+  </data>
+  <data name="TermWagesHint" xml:space="preserve">
+    <value>Pour voir les montants en dollars. Par exemple : 40 heures × 20 $ = 800.</value>
+  </data>
+  <data name="TermPayrollQuestion" xml:space="preserve">
+    <value>Votre masse salariale totale atteint-elle 2,5 millions de dollars ou plus par année?</value>
+  </data>
+  <data name="TermPayrollHint" xml:space="preserve">
+    <value>L&apos;indemnité de cessation d&apos;emploi en dépend, pour les employés qui comptent 5 ans ou plus.</value>
+  </data>
+  <data name="TermService" xml:space="preserve">
+    <value>Emploi : {0} an(s) et {1} mois.</value>
+  </data>
+  <data name="TermNoticeTitle" xml:space="preserve">
+    <value>Préavis de licenciement</value>
+  </data>
+  <data name="TermNoNotice" xml:space="preserve">
+    <value>Aucun préavis n&apos;est requis pour un employé qui travaille depuis moins de 3 mois.</value>
+  </data>
+  <data name="TermNoticeWeeks" xml:space="preserve">
+    <value>{0} semaine(s) de préavis écrit</value>
+  </data>
+  <data name="TermNoticeHow" xml:space="preserve">
+    <value>Donnez ce préavis par écrit, ou versez le même nombre de semaines de salaire normal à la place (indemnité de licenciement), ou combinez les deux.</value>
+  </data>
+  <data name="TermPayAmount" xml:space="preserve">
+    <value>{0} ({1} semaines × {2})</value>
+  </data>
+  <data name="TermSeveranceTitle" xml:space="preserve">
+    <value>Indemnité de cessation d&apos;emploi</value>
+  </data>
+  <data name="TermSeveranceUnderFive" xml:space="preserve">
+    <value>Aucune indemnité de cessation d&apos;emploi : elle s&apos;applique seulement après 5 ans d&apos;emploi.</value>
+  </data>
+  <data name="TermSeverancePayrollUnder" xml:space="preserve">
+    <value>Aucune indemnité de cessation d&apos;emploi : après 5 ans, elle s&apos;applique lorsque la masse salariale atteint 2,5 millions de dollars ou plus (ou lorsque 50 employés ou plus perdent leur emploi en 6 mois parce que l&apos;entreprise ferme définitivement, en tout ou en partie).</value>
+  </data>
+  <data name="TermSeverancePayrollUnknown" xml:space="preserve">
+    <value>Due seulement si votre masse salariale atteint 2,5 millions de dollars ou plus :</value>
+  </data>
+  <data name="TermSeveranceWeeks" xml:space="preserve">
+    <value>{0} semaine(s) de salaire normal</value>
+  </data>
+  <data name="TermSeveranceHow" xml:space="preserve">
+    <value>Une semaine de salaire normal par année d&apos;emploi complète, plus les mois complets en fraction d&apos;année, jusqu&apos;à 26 semaines. Elle s&apos;ajoute au préavis ou à l&apos;indemnité de licenciement.</value>
+  </data>
+  <data name="TermAlsoTitle" xml:space="preserve">
+    <value>N&apos;oubliez pas</value>
+  </data>
+  <data name="TermAlsoBenefits" xml:space="preserve">
+    <value>Maintenez les régimes d&apos;avantages sociaux de l&apos;employé pendant la période de préavis.</value>
+  </data>
+  <data name="TermAlsoVacation" xml:space="preserve">
+    <value>Versez toute indemnité de vacances encore due.</value>
+  </data>
+  <data name="TermAlsoContract" xml:space="preserve">
+    <value>Vérifiez le contrat de travail : il peut prévoir plus que ces minimums.</value>
+  </data>
+  <data name="TermRulesTitle" xml:space="preserve">
+    <value>Préavis de licenciement minimal en Ontario</value>
+  </data>
+  <data name="TermColService" xml:space="preserve">
+    <value>Durée de l&apos;emploi</value>
+  </data>
+  <data name="TermColNotice" xml:space="preserve">
+    <value>Préavis ou indemnité de licenciement</value>
+  </data>
+  <data name="TermRowUnder3Months" xml:space="preserve">
+    <value>Moins de 3 mois</value>
+  </data>
+  <data name="TermRowNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="TermRowUnder1Year" xml:space="preserve">
+    <value>3 mois à moins de 1 an</value>
+  </data>
+  <data name="TermRow1To3" xml:space="preserve">
+    <value>1 an à moins de 3 ans</value>
+  </data>
+  <data name="TermRowYears" xml:space="preserve">
+    <value>{0} ans à moins de {1} ans</value>
+  </data>
+  <data name="TermRow8Plus" xml:space="preserve">
+    <value>8 ans ou plus</value>
+  </data>
+  <data name="TermWeeksShort" xml:space="preserve">
+    <value>{0} semaine(s)</value>
+  </data>
+  <data name="TermSeveranceRule" xml:space="preserve">
+    <value>L&apos;indemnité de cessation d&apos;emploi est due, en plus du préavis, à un employé qui compte 5 ans d&apos;emploi ou plus lorsque la masse salariale de l&apos;employeur atteint 2,5 millions de dollars ou plus, ou lorsque 50 employés ou plus perdent leur emploi en 6 mois parce que l&apos;entreprise ferme définitivement, en tout ou en partie. Elle équivaut à une semaine de salaire normal par année d&apos;emploi, jusqu&apos;à 26 semaines.</value>
+  </data>
+  <data name="TermExceptions" xml:space="preserve">
+    <value>D&apos;autres règles s&apos;appliquent lorsque 50 employés ou plus sont licenciés en 4 semaines (licenciement collectif), et certaines situations sont exemptées, comme l&apos;inconduite délibérée ou un contrat à durée déterminée qui prend fin comme prévu. Le calculateur ne couvre pas ces cas.</value>
+  </data>
+  <data name="TermSourceTermination" xml:space="preserve">
+    <value>Guide de la Loi sur les normes d&apos;emploi : licenciement</value>
+  </data>
+  <data name="TermSourceSeverance" xml:space="preserve">
+    <value>Guide de la Loi sur les normes d&apos;emploi : indemnité de cessation d&apos;emploi</value>
+  </data>
+  <data name="VacTitle" xml:space="preserve">
+    <value>Calculateur de l&apos;indemnité de vacances en Ontario</value>
+  </data>
+  <data name="VacDescription" xml:space="preserve">
+    <value>Calculez les vacances et l&apos;indemnité de vacances minimales (4 % ou 6 %) auxquelles un employé ontarien a droit selon la Loi sur les normes d&apos;emploi. Gratuit.</value>
+  </data>
+  <data name="VacIntro" xml:space="preserve">
+    <value>Voyez les vacances et l&apos;indemnité de vacances minimales auxquelles un employé ontarien a droit.</value>
+  </data>
+  <data name="VacServiceQuestion" xml:space="preserve">
+    <value>Depuis combien de temps l&apos;employé travaille-t-il pour vous?</value>
+  </data>
+  <data name="VacUnder5" xml:space="preserve">
+    <value>Moins de 5 ans</value>
+  </data>
+  <data name="Vac5Plus" xml:space="preserve">
+    <value>5 ans ou plus</value>
+  </data>
+  <data name="VacWagesLabel" xml:space="preserve">
+    <value>Salaire brut gagné pendant la période (facultatif)</value>
+  </data>
+  <data name="VacWagesHint" xml:space="preserve">
+    <value>Habituellement l&apos;année de référence pour les vacances. N&apos;incluez pas l&apos;indemnité de vacances déjà versée.</value>
+  </data>
+  <data name="VacResult" xml:space="preserve">
+    <value>{0} semaines de vacances et une indemnité de vacances de {1} % du salaire brut</value>
+  </data>
+  <data name="VacPayAmount" xml:space="preserve">
+    <value>Indemnité de vacances : {0} ({1} % de {2})</value>
+  </data>
+  <data name="VacHowToPay" xml:space="preserve">
+    <value>Versez-la avant les vacances de l&apos;employé, ou à chaque paie au fur et à mesure si l&apos;employé y consent par écrit.</value>
+  </data>
+  <data name="VacRulesTitle" xml:space="preserve">
+    <value>Vacances minimales en Ontario</value>
+  </data>
+  <data name="VacRuleUnder5" xml:space="preserve">
+    <value>Moins de 5 ans d&apos;emploi : 2 semaines de vacances et au moins 4 % du salaire brut en indemnité de vacances, pour chaque année de référence.</value>
+  </data>
+  <data name="VacRule5Plus" xml:space="preserve">
+    <value>5 ans ou plus : 3 semaines de vacances et au moins 6 % du salaire brut.</value>
+  </data>
+  <data name="VacRuleWages" xml:space="preserve">
+    <value>Le salaire brut comprend le salaire normal, les heures supplémentaires, l&apos;indemnité de jour férié ainsi que les primes et commissions non discrétionnaires. Il exclut les pourboires, les primes discrétionnaires, les remboursements de dépenses et l&apos;indemnité de vacances elle-même.</value>
+  </data>
+  <data name="VacRuleChange" xml:space="preserve">
+    <value>L&apos;année où un employé atteint 5 ans, consultez le guide officiel pour savoir quand le taux plus élevé commence.</value>
+  </data>
+  <data name="VacSource" xml:space="preserve">
+    <value>Guide de la Loi sur les normes d&apos;emploi : vacances</value>
+  </data>
+  <data name="NavTools" xml:space="preserve">
+    <value>Outils gratuits</value>
+  </data>
+  <data name="ToolsTitle" xml:space="preserve">
+    <value>Outils gratuits pour les employeurs de l&apos;Ontario</value>
+  </data>
+  <data name="ToolsDescription" xml:space="preserve">
+    <value>Outils gratuits pour les employeurs de l&apos;Ontario : trouvez les règles du travail qui s&apos;appliquent à vous, vérifiez une offre d&apos;emploi et calculez le préavis, les indemnités de licenciement et de cessation d&apos;emploi et l&apos;indemnité de vacances.</value>
+  </data>
+  <data name="ToolsIntro" xml:space="preserve">
+    <value>Aucun compte requis, rien n&apos;est enregistré. Chaque outil renvoie aux sources officielles.</value>
+  </data>
 </root>
