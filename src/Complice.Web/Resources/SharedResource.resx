@@ -579,4 +579,7 @@
   <data name="BinderOpen" xml:space="preserve">
     <value>Open the PDF</value>
   </data>
+  <data name="DevCodeNotice" xml:space="preserve">
+    <value>Test mode on this computer: your code is</value>
+  </data>
 </root>

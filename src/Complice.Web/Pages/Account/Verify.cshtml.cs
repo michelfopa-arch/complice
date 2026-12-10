@@ -9,17 +9,21 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.Account;
 
 [EnableRateLimiting("signin")]
-public class VerifyModel(AuthData auth, IStringLocalizer<SharedResource> t) : PageModel
+public class VerifyModel(AuthData auth, IStringLocalizer<SharedResource> t, IWebHostEnvironment environment) : PageModel
 {
     [BindProperty] public string? Code { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
 
     public string Email { get; private set; } = "";
 
+    /// <summary>The code, shown on the page when the app runs on a developer laptop. Never set in production.</summary>
+    public string? DevCode { get; private set; }
+
     public IActionResult OnGet()
     {
         if (TempData.Peek(SignInModel.EmailKey) is not string email) return RedirectToSignIn();
         Email = email;
+        if (environment.IsDevelopment()) DevCode = TempData.Peek(SignInModel.DevCodeKey) as string;
         return Page();
     }
 
@@ -40,6 +44,7 @@ public class VerifyModel(AuthData auth, IStringLocalizer<SharedResource> t) : Pa
         {
             case VerifyStatus.Success:
                 TempData.Remove(SignInModel.EmailKey);
+                TempData.Remove(SignInModel.DevCodeKey);
                 await UserClaims.SignInAsync(HttpContext, result.User!);
                 return Url.IsLocalUrl(ReturnUrl)
                     ? LocalRedirect(ReturnUrl)

@@ -16,6 +16,9 @@ public class SignInModel(
 {
     public const string EmailKey = "SignInEmail";
 
+    /// <summary>Development only: the code, so the next page can show it (emails stay on disk locally).</summary>
+    public const string DevCodeKey = "SignInDevCode";
+
     [BindProperty] public string? Email { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
 
@@ -45,6 +48,7 @@ public class SignInModel(
         if (environment.IsDevelopment())
         {
             logger.LogWarning("DEVELOPMENT sign-in code for {Email}: {Code}", email, code);
+            TempData[DevCodeKey] = code;
         }
 
         TempData[EmailKey] = email;
