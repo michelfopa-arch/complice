@@ -1,0 +1,51 @@
+using System.Text;
+using System.Xml.Linq;
+using Complice.Core.Rules;
+using Complice.Web.Localization;
+
+namespace Complice.Web.Seo;
+
+/// <summary>robots.txt and sitemap.xml for the province the request's domain names (customers come from search).</summary>
+public static class SeoEndpoints
+{
+    private static readonly XNamespace Sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
+    private static readonly XNamespace Xhtml = "http://www.w3.org/1999/xhtml";
+
+    public static void MapSeo(this WebApplication app)
+    {
+        app.MapGet("/robots.txt", (HttpContext context) =>
+        {
+            var text = new StringBuilder("User-agent: *\n");
+            foreach (var language in Cultures.Supported)
+                foreach (var area in new[] { "app", "account", "sign" })
+                    text.Append($"Disallow: /{language}/{area}\n");
+            text.Append($"Sitemap: {Origin(context)}/sitemap.xml\n");
+            return Results.Text(text.ToString(), "text/plain");
+        });
+
+        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations) =>
+        {
+            var jurisdiction = RequestJurisdiction.Get(context);
+            var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
+
+            var paths = new List<string> { "", "/obligations" };
+            if (jurisdiction == "ON") paths.Add("/tools/job-posting-checker");
+            paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
+
+            var origin = Origin(context);
+            var urls = paths.SelectMany(path => Cultures.Supported.Select(language =>
+                new XElement(Sitemap + "url",
+                    new XElement(Sitemap + "loc", $"{origin}/{language}{path}"),
+                    Cultures.Supported.Select(other => new XElement(Xhtml + "link",
+                        new XAttribute("rel", "alternate"),
+                        new XAttribute("hreflang", $"{other}-CA"),
+                        new XAttribute("href", $"{origin}/{other}{path}"))))));
+
+            var document = new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement(Sitemap + "urlset",
+                new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml), urls));
+            return Results.Text(document.Declaration + document.ToString(SaveOptions.DisableFormatting), "application/xml", Encoding.UTF8);
+        });
+    }
+
+    private static string Origin(HttpContext context) => $"{context.Request.Scheme}://{context.Request.Host}";
+}

@@ -45,6 +45,49 @@ public sealed record Obligation
     public bool IsDone => Status == ObligationStatus.Done;
 }
 
+/// <summary>One allowed answer that makes an obligation apply, with the question it answers.</summary>
+public sealed record ObligationConditionText(
+    int ObligationId, string QuestionCode, int QuestionOrder, string QuestionEn, string QuestionFr,
+    string OptionCode, int OptionOrder, string OptionEn, string OptionFr)
+{
+    public string Question(string culture) => culture == "fr" ? QuestionFr : QuestionEn;
+    public string Option(string culture) => culture == "fr" ? OptionFr : OptionEn;
+}
+
+/// <summary>A policy template that helps meet an obligation.</summary>
+public sealed record ObligationTemplate(string ObligationCode, string TemplateCode, string TitleEn, string TitleFr)
+{
+    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+}
+
+/// <summary>An obligation as the public pages show it: who it applies to, since when, and how Complice helps.</summary>
+public sealed record PublicObligation
+{
+    public int ObligationId { get; init; }
+    public string ObligationCode { get; init; } = "";
+    public string Category { get; init; } = "";
+    public int SortOrder { get; init; }
+    public int? ReviewMonths { get; init; }
+    public DateTime EffectiveFrom { get; init; }
+    public DateTime? NextVersionFrom { get; init; }
+    public string TitleEn { get; init; } = "";
+    public string TitleFr { get; init; } = "";
+    public string SummaryEn { get; init; } = "";
+    public string SummaryFr { get; init; } = "";
+    public IReadOnlyList<ObligationSource> Sources { get; init; } = [];
+    public IReadOnlyList<ObligationConditionText> Conditions { get; init; } = [];
+    public IReadOnlyList<ObligationTemplate> Templates { get; init; } = [];
+
+    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+    public string Summary(string culture) => culture == "fr" ? SummaryFr : SummaryEn;
+
+    /// <summary>Address segment: "job_postings" → "job-postings".</summary>
+    public string Slug => ToSlug(ObligationCode);
+
+    public static string ToSlug(string obligationCode) => obligationCode.Replace('_', '-');
+    public static string FromSlug(string slug) => slug.ToLowerInvariant().Replace('-', '_');
+}
+
 /// <summary>One recorded change of an obligation's status (insert-only, AD-7).</summary>
 public sealed record EvidenceEntry(
     int EvidenceId, bool IsDone, DateTime? CompletedOn, string? Note, DateTime RecordedUtc, string RecordedBy, DateTime RuleVersionFrom);
@@ -76,6 +119,26 @@ public sealed class ObligationData(SqlConnectionFactory connections)
             AnswersJson = JsonSerializer.Serialize(answers.Select(a => new { q = a.Key, o = a.Value })),
             AsOf = ToDate(asOf),
         }, cancellationToken);
+    }
+
+    /// <summary>Every obligation of a jurisdiction for the public pages, in display order.</summary>
+    public async Task<IReadOnlyList<PublicObligation>> PublicListAsync(
+        string jurisdictionCode, DateOnly? asOf = null, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        using var results = await connection.QueryMultipleAsync(new CommandDefinition(
+            "rules.Obligation_ListPublic", new { JurisdictionCode = jurisdictionCode, AsOf = ToDate(asOf) },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        var obligations = (await results.ReadAsync<PublicObligation>()).AsList();
+        var sources = (await results.ReadAsync<ObligationSource>()).ToLookup(s => s.ObligationId);
+        var conditions = (await results.ReadAsync<ObligationConditionText>()).ToLookup(c => c.ObligationId);
+        var templates = (await results.ReadAsync<ObligationTemplate>()).ToLookup(t => t.ObligationCode);
+        return obligations.Select(o => o with
+        {
+            Sources = sources[o.ObligationId].ToList(),
+            Conditions = conditions[o.ObligationId].ToList(),
+            Templates = templates[o.ObligationCode].ToList(),
+        }).ToList();
     }
 
     /// <summary>Records that an obligation is done on <paramref name="completedOn"/>, or not done (null date).</summary>

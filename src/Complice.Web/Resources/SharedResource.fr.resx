@@ -969,4 +969,97 @@
   <data name="JobCheckSourceRegulation" xml:space="preserve">
     <value>Règl. de l&apos;Ont. 476/24 : règles et exemptions concernant les offres d&apos;emploi</value>
   </data>
+  <data name="NavRules" xml:space="preserve">
+    <value>Règles du travail</value>
+  </data>
+  <data name="PublicRulesTitle" xml:space="preserve">
+    <value>Règles du travail pour les employeurs de l&apos;{0}</value>
+  </data>
+  <data name="PublicRulesDescription" xml:space="preserve">
+    <value>Les règles de normes d&apos;emploi et de santé-sécurité au travail pour les employeurs de l&apos;{0}, en langage clair, avec à qui chacune s&apos;applique et sa source officielle.</value>
+  </data>
+  <data name="PublicRulesIntro" xml:space="preserve">
+    <value>Les règles de normes d&apos;emploi et de santé-sécurité au travail qui peuvent s&apos;appliquer à une entreprise ayant des employés en {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
+  </data>
+  <data name="PublicRulesCta" xml:space="preserve">
+    <value>Voyez lesquelles s&apos;appliquent à vous en 5 questions</value>
+  </data>
+  <data name="PublicRulesBack" xml:space="preserve">
+    <value>Toutes les règles du travail pour les employeurs de l&apos;{0}</value>
+  </data>
+  <data name="PublicObligationTitle" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="PublicSince" xml:space="preserve">
+    <value>En vigueur depuis le {0}</value>
+  </data>
+  <data name="PublicFrom" xml:space="preserve">
+    <value>S&apos;applique à partir du {0}</value>
+  </data>
+  <data name="PublicChangesOn" xml:space="preserve">
+    <value>Cette règle change le {0}. Complice indique à ses clients quoi mettre à jour.</value>
+  </data>
+  <data name="PublicAppliesTitle" xml:space="preserve">
+    <value>À qui elle s&apos;applique</value>
+  </data>
+  <data name="PublicAppliesAll" xml:space="preserve">
+    <value>Tout employeur dont les employés travaillent en {0}.</value>
+  </data>
+  <data name="PublicAppliesWhen" xml:space="preserve">
+    <value>Elle s&apos;applique à une entreprise qui répond :</value>
+  </data>
+  <data name="PublicReview" xml:space="preserve">
+    <value>Complice vous rappelle de la revoir tous les {0} mois.</value>
+  </data>
+  <data name="PublicTemplateTitle" xml:space="preserve">
+    <value>Modèle inclus dans Complice</value>
+  </data>
+  <data name="PublicTemplateHint" xml:space="preserve">
+    <value>Prêt à remplir, en français et en anglais. Vos employés peuvent le lire et le signer sur leur téléphone.</value>
+  </data>
+  <data name="PublicSourcesTitle" xml:space="preserve">
+    <value>Sources officielles</value>
+  </data>
+  <data name="PublicCtaTitle" xml:space="preserve">
+    <value>Sachez exactement ce qui s&apos;applique à votre entreprise</value>
+  </data>
+  <data name="PublicCtaText" xml:space="preserve">
+    <value>Répondez à 5 questions et Complice dresse la liste des règles qui s&apos;appliquent à vous, avec des modèles, la signature des employés, des rappels et un cahier d&apos;inspection.</value>
+  </data>
+  <data name="PublicRelatedTitle" xml:space="preserve">
+    <value>Règles connexes</value>
+  </data>
+  <data name="PublicDisclaimer" xml:space="preserve">
+    <value>Ces pages résument les règles à titre informatif. Elles ne constituent pas un avis juridique : consultez les sources officielles pour le libellé exact.</value>
+  </data>
+  <data name="HomeRules" xml:space="preserve">
+    <value>Voir les règles du travail pour les employeurs de l&apos;{0}</value>
+  </data>
+  <data name="CategoryHeading_policy" xml:space="preserve">
+    <value>Politiques écrites</value>
+  </data>
+  <data name="CategoryHeading_posting" xml:space="preserve">
+    <value>Affiches et renseignements à afficher</value>
+  </data>
+  <data name="CategoryHeading_training" xml:space="preserve">
+    <value>Formation</value>
+  </data>
+  <data name="CategoryHeading_committee" xml:space="preserve">
+    <value>Délégués et comités de santé et de sécurité</value>
+  </data>
+  <data name="CategoryHeading_safety" xml:space="preserve">
+    <value>Sécurité au travail</value>
+  </data>
+  <data name="CategoryHeading_registration" xml:space="preserve">
+    <value>Inscription</value>
+  </data>
+  <data name="CategoryHeading_pay" xml:space="preserve">
+    <value>Rémunération</value>
+  </data>
+  <data name="CategoryHeading_accessibility" xml:space="preserve">
+    <value>Accessibilité</value>
+  </data>
+  <data name="CategoryHeading_hiring" xml:space="preserve">
+    <value>Embauche</value>
+  </data>
 </root>

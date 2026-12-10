@@ -115,6 +115,42 @@ public class RulesEngineTests
             var keys = XDocument.Load(Path.Combine(dir.FullName, "src", "Complice.Web", "Resources", file)).Root!
                 .Elements("data").Select(d => (string)d.Attribute("name")!).ToHashSet();
             Assert.All(categories, c => Assert.Contains($"Category_{c}", keys));
+            Assert.All(categories, c => Assert.Contains($"CategoryHeading_{c}", keys));
         }
     }
+
+    [Fact]
+    public async Task Public_pages_list_each_obligation_once_with_conditions_and_templates()
+    {
+        var all = await _obligations.PublicListAsync("ON", new DateOnly(2026, 12, 10));
+
+        Assert.Equal(all.Count, all.Select(o => o.ObligationCode).Distinct().Count());
+        Assert.Contains(all, o => o.ObligationCode == "job_postings");
+
+        // Two versions: the one in force is shown, with the day the next one starts.
+        var aoda = all.Single(o => o.ObligationCode == "aoda_report");
+        Assert.Equal(new DateTime(2012, 1, 1), aoda.EffectiveFrom);
+        Assert.Equal(new DateTime(2027, 1, 1), aoda.NextVersionFrom);
+
+        var postings = all.Single(o => o.ObligationCode == "job_postings");
+        Assert.Equal("job-postings", postings.Slug);
+        Assert.Equal(["n25_49", "n50_99", "n100_plus"],
+            postings.Conditions.Where(c => c.QuestionCode == "headcount").OrderBy(c => c.OptionOrder).Select(c => c.OptionCode).ToArray());
+        Assert.All(postings.Conditions, c => Assert.False(string.IsNullOrWhiteSpace(c.QuestionFr)));
+
+        Assert.Contains(all.Single(o => o.ObligationCode == "harassment_policy").Templates, t => t.TemplateCode == "harassment_policy");
+        Assert.Empty(all.Single(o => o.ObligationCode == "violence_policy").Conditions);
+    }
+
+    [Fact]
+    public async Task Public_pages_show_a_law_before_it_starts()
+    {
+        // Before January 1, 2026 the job posting rules are not in force yet but already have a page.
+        var postings = (await _obligations.PublicListAsync("ON", new DateOnly(2025, 6, 1))).Single(o => o.ObligationCode == "job_postings");
+        Assert.Equal(new DateTime(2026, 1, 1), postings.EffectiveFrom);
+    }
+
+    [Fact]
+    public async Task Slugs_turn_back_into_codes() =>
+        Assert.Equal("job_postings", PublicObligation.FromSlug("Job-Postings"));
 }

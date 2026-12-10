@@ -10,6 +10,7 @@
     <p class="mt-4"><a class="btn btn-lg text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["NavSignIn"]</a></p>
     @if (Model.JurisdictionCode == "ON")
     {
-        <p class="mt-4"><a asp-page="/Tools/JobPostingChecker" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["HomeJobCheck"]</a></p>
+        <p class="mt-4 mb-1"><a asp-page="/Obligations/Index" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["HomeRules", Model.JurisdictionName]</a></p>
+        <p><a asp-page="/Tools/JobPostingChecker" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["HomeJobCheck"]</a></p>
     }
 </div>

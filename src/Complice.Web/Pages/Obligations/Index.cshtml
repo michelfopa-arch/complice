@@ -1,0 +1,33 @@
+@page "/obligations"
+@model Complice.Web.Pages.Obligations.IndexModel
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["PublicRulesTitle", Model.JurisdictionName];
+    ViewData["Description"] = T["PublicRulesDescription", Model.JurisdictionName];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["PublicRulesTitle", Model.JurisdictionName]</h1>
+        <p class="lead fs-6">@T["PublicRulesIntro", Model.JurisdictionName]</p>
+        <p><a class="btn text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["PublicRulesCta"]</a></p>
+
+        @foreach (var group in Model.Groups)
+        {
+            <section class="mt-4">
+                <h2 class="h5">@T["CategoryHeading_" + group.Key]</h2>
+                <ul class="list-unstyled">
+                    @foreach (var obligation in group)
+                    {
+                        <li class="border-top py-2">
+                            <a class="fw-semibold" asp-page="/Obligations/Detail" asp-route-culture="@culture" asp-route-slug="@obligation.Slug">@obligation.Title(culture)</a>
+                            <div class="small text-muted">@obligation.Summary(culture)</div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+
+        <p class="small text-muted mt-4">@T["PublicDisclaimer"]</p>
+    </div>
+</div>

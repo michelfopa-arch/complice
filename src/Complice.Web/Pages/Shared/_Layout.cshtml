@@ -12,6 +12,7 @@
     {
         <meta name="description" content="@description" />
     }
+    <link rel="alternate" hreflang="@(language)-CA" href="@(Context.Request.Path)@(Context.Request.QueryString)" />
     <link rel="alternate" hreflang="@(language == "fr" ? "en-CA" : "fr-CA")" href="@Cultures.AlternatePath(Context)" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -36,8 +37,9 @@
                     }
                     else
                     {
+                        <li class="nav-item"><a class="nav-link" asp-page="/Obligations/Index" asp-route-culture="@language">@T["NavRules"]</a></li>
                         <li class="nav-item"><a class="nav-link" asp-page="/Tools/JobPostingChecker" asp-route-culture="@language">@T["NavJobCheck"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn"asp-route-culture="@language">@T["NavSignIn"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
                     }
                     <li class="nav-item">
                         <a class="nav-link fw-semibold" href="@Cultures.AlternatePath(Context)" lang="@(language == "fr" ? "en" : "fr")">@T["LanguageSwitch"]</a>

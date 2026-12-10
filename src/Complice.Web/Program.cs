@@ -7,6 +7,7 @@ using Complice.Web;
 using Complice.Web.Background;
 using Complice.Web.Billing;
 using Complice.Web.Localization;
+using Complice.Web.Seo;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Azure.Monitor.OpenTelemetry.AspNetCore;
@@ -131,6 +132,7 @@ app.UseAuthorization();
 app.MapGet("/", (HttpContext context) =>
     Results.Redirect($"/{Cultures.ForVisitor(context, RequestJurisdiction.Get(context))}"));
 app.MapHealthChecks("/health");
+app.MapSeo();
 
 // Stripe calls this after each subscription change. Anonymous: the Stripe signature is the proof.
 app.MapPost("/stripe/webhook", async (HttpContext context, StripeBilling billing, ILogger<StripeBilling> logger) =>

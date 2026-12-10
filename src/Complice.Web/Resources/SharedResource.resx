@@ -969,4 +969,97 @@
   <data name="JobCheckSourceRegulation" xml:space="preserve">
     <value>O. Reg. 476/24: Rules and exemptions re job postings</value>
   </data>
+  <data name="NavRules" xml:space="preserve">
+    <value>Workplace rules</value>
+  </data>
+  <data name="PublicRulesTitle" xml:space="preserve">
+    <value>Workplace rules for {0} employers</value>
+  </data>
+  <data name="PublicRulesDescription" xml:space="preserve">
+    <value>The employment standards and workplace safety rules for {0} employers, in plain language, with who each one applies to and its official source.</value>
+  </data>
+  <data name="PublicRulesIntro" xml:space="preserve">
+    <value>The employment standards and workplace safety rules that can apply to a business with employees in {0}, in plain language, with the official source for each. Which ones apply to you depends on your size and your work.</value>
+  </data>
+  <data name="PublicRulesCta" xml:space="preserve">
+    <value>See which ones apply to you in 5 questions</value>
+  </data>
+  <data name="PublicRulesBack" xml:space="preserve">
+    <value>All workplace rules for {0} employers</value>
+  </data>
+  <data name="PublicObligationTitle" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="PublicSince" xml:space="preserve">
+    <value>In force since {0}</value>
+  </data>
+  <data name="PublicFrom" xml:space="preserve">
+    <value>Applies from {0}</value>
+  </data>
+  <data name="PublicChangesOn" xml:space="preserve">
+    <value>This rule changes on {0}. Complice tells its customers what to update.</value>
+  </data>
+  <data name="PublicAppliesTitle" xml:space="preserve">
+    <value>Who it applies to</value>
+  </data>
+  <data name="PublicAppliesAll" xml:space="preserve">
+    <value>Every employer whose employees work in {0}.</value>
+  </data>
+  <data name="PublicAppliesWhen" xml:space="preserve">
+    <value>It applies to a business that answers:</value>
+  </data>
+  <data name="PublicReview" xml:space="preserve">
+    <value>Complice reminds you to review it every {0} months.</value>
+  </data>
+  <data name="PublicTemplateTitle" xml:space="preserve">
+    <value>Template included in Complice</value>
+  </data>
+  <data name="PublicTemplateHint" xml:space="preserve">
+    <value>Ready to fill in, in English and French. Your employees can read and sign it on their phone.</value>
+  </data>
+  <data name="PublicSourcesTitle" xml:space="preserve">
+    <value>Official sources</value>
+  </data>
+  <data name="PublicCtaTitle" xml:space="preserve">
+    <value>Know exactly what applies to your business</value>
+  </data>
+  <data name="PublicCtaText" xml:space="preserve">
+    <value>Answer 5 questions and Complice lists the rules that apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
+  </data>
+  <data name="PublicRelatedTitle" xml:space="preserve">
+    <value>Related rules</value>
+  </data>
+  <data name="PublicDisclaimer" xml:space="preserve">
+    <value>These pages summarize the rules for information. They are not legal advice: read the official sources for the exact wording.</value>
+  </data>
+  <data name="HomeRules" xml:space="preserve">
+    <value>See the workplace rules for {0} employers</value>
+  </data>
+  <data name="CategoryHeading_policy" xml:space="preserve">
+    <value>Written policies</value>
+  </data>
+  <data name="CategoryHeading_posting" xml:space="preserve">
+    <value>Posters and information to display</value>
+  </data>
+  <data name="CategoryHeading_training" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="CategoryHeading_committee" xml:space="preserve">
+    <value>Health and safety representatives and committees</value>
+  </data>
+  <data name="CategoryHeading_safety" xml:space="preserve">
+    <value>Workplace safety</value>
+  </data>
+  <data name="CategoryHeading_registration" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="CategoryHeading_pay" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="CategoryHeading_accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="CategoryHeading_hiring" xml:space="preserve">
+    <value>Hiring</value>
+  </data>
 </root>
