@@ -1,0 +1,33 @@
+@* Fields shared by the add and edit forms. The model is the page model, which has the same properties. *@
+@model dynamic
+@{
+    var language = (string?)Model.Language ?? "en";
+}
+<div class="col-md-4">
+    <label for="FullName" class="form-label small fw-semibold">@T["FullNameLabel"]</label>
+    <input id="FullName" name="FullName" value="@Model.FullName" class="form-control" maxlength="200" required />
+    @if (ViewContext.ModelState["FullName"]?.Errors.FirstOrDefault() is { } nameError)
+    {
+        <div class="text-danger small">@nameError.ErrorMessage</div>
+    }
+</div>
+<div class="col-md-4">
+    <label for="Email" class="form-label small fw-semibold">@T["EmployeeEmailLabel"]</label>
+    <input id="Email" name="Email" type="email" value="@Model.Email" class="form-control" maxlength="256" />
+    <div class="form-text">@T["EmployeeEmailHint"]</div>
+    @if (ViewContext.ModelState["Email"]?.Errors.FirstOrDefault() is { } emailError)
+    {
+        <div class="text-danger small">@emailError.ErrorMessage</div>
+    }
+</div>
+<div class="col-md-2">
+    <label for="JobTitle" class="form-label small fw-semibold">@T["JobTitleLabel"]</label>
+    <input id="JobTitle" name="JobTitle" value="@Model.JobTitle" class="form-control" maxlength="100" />
+</div>
+<div class="col-md-2">
+    <label for="Language" class="form-label small fw-semibold">@T["LanguageLabel"]</label>
+    <select id="Language" name="Language" class="form-select">
+        <option value="en" selected="@(language == "en")">@T["LanguageEnglish"]</option>
+        <option value="fr" selected="@(language == "fr")">@T["LanguageFrench"]</option>
+    </select>
+</div>

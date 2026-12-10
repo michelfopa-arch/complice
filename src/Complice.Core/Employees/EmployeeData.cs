@@ -1,0 +1,211 @@
+using System.Data;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Complice.Core.Auth;
+using Complice.Core.Data;
+using Dapper;
+using Microsoft.Data.SqlClient;
+
+namespace Complice.Core.Employees;
+
+public sealed record Employee
+{
+    public int EmployeeId { get; init; }
+    public string FullName { get; init; } = "";
+    public string? Email { get; init; }
+    public string? JobTitle { get; init; }
+    public string PreferredCulture { get; init; } = "en";
+    public bool IsArchived { get; init; }
+    public int SignedCount { get; init; }
+    public int PolicyCount { get; init; }
+}
+
+/// <summary>An active employee and where they stand on one policy in force.</summary>
+public sealed record PolicySignature(
+    int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc);
+
+public sealed record SignatureSummary(int Expected, int Signed);
+
+/// <summary>One email to send with a signing link. The token itself never reaches the database.</summary>
+public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody);
+
+public enum SaveEmployeeStatus { Saved, NameRequired, EmailTaken, NotFound }
+
+public sealed record SaveEmployeeResult(SaveEmployeeStatus Status, int? EmployeeId = null);
+
+/// <summary>What an employee sees on the signing page.</summary>
+public sealed record SigningPage
+{
+    public int TenantId { get; init; }
+    public int EmployeeId { get; init; }
+    public int AdoptedPolicyId { get; init; }
+    public string FullName { get; init; } = "";
+    public string PreferredCulture { get; init; } = "en";
+    public string LegalName { get; init; } = "";
+    public string JurisdictionCode { get; init; } = "";
+    public string TemplateCode { get; init; } = "";
+    public int TemplateVersionId { get; init; }
+    public string ValuesJson { get; init; } = "{}";
+    public DateTime AdoptedOn { get; init; }
+    public DateTime? SignedUtc { get; init; }
+    public string LinkStatus { get; init; } = "ok";
+
+    public Dictionary<string, string?> Values =>
+        JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
+}
+
+public enum SignStatus { Signed, LinkInvalid, NameRequired }
+
+internal sealed record SigningLink(int TenantId, int EmployeeId, int AdoptedPolicyId, DateTime? UsedUtc, string Status);
+
+/// <summary>Employees, signature requests and signatures (AD-7, AD-9).</summary>
+public sealed class EmployeeData(SqlConnectionFactory connections)
+{
+    private const int NameRequiredError = 50023;
+    private const int EmailTakenError = 50050;
+    private const int NotFoundError = 50051;
+    private const int LinkInvalidError = 50053;
+
+    public async Task<IReadOnlyList<Employee>> ListAsync(int tenantId, bool includeArchived = false, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        var rows = await connection.QueryAsync<Employee>(new CommandDefinition(
+            "tenant.Employee_List", new { TenantId = tenantId, IncludeArchived = includeArchived },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        return rows.AsList();
+    }
+
+    /// <summary>Adds an employee (<paramref name="employeeId"/> null) or changes one.</summary>
+    public async Task<SaveEmployeeResult> SaveAsync(
+        int tenantId, int? employeeId, string fullName, string? email, string? jobTitle, string culture, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var id = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.Employee_Save", new
+            {
+                TenantId = tenantId, EmployeeId = employeeId, FullName = fullName, Email = email, JobTitle = jobTitle, PreferredCulture = culture,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return new SaveEmployeeResult(SaveEmployeeStatus.Saved, id);
+        }
+        catch (SqlException ex) when (ex.Number is NameRequiredError or EmailTakenError or NotFoundError)
+        {
+            return new SaveEmployeeResult(ex.Number switch
+            {
+                NameRequiredError => SaveEmployeeStatus.NameRequired,
+                EmailTakenError => SaveEmployeeStatus.EmailTaken,
+                _ => SaveEmployeeStatus.NotFound,
+            });
+        }
+    }
+
+    public async Task<bool> SetArchivedAsync(int tenantId, int employeeId, bool isArchived, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition("tenant.Employee_SetArchived",
+                new { TenantId = tenantId, EmployeeId = employeeId, IsArchived = isArchived },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return true;
+        }
+        catch (SqlException ex) when (ex.Number == NotFoundError)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>The policy in force for a template (null if never adopted) and each active employee's signature.</summary>
+    public async Task<(int? AdoptedPolicyId, IReadOnlyList<PolicySignature> Employees)> SignaturesForPolicyAsync(
+        int tenantId, string templateCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        using var results = await connection.QueryMultipleAsync(new CommandDefinition(
+            "tenant.Signature_ListForPolicy", new { TenantId = tenantId, TemplateCode = templateCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        var policyId = await results.ReadSingleOrDefaultAsync<int?>();
+        var employees = (await results.ReadAsync<PolicySignature>()).AsList();
+        return (policyId, employees);
+    }
+
+    public async Task<SignatureSummary> SummaryAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<SignatureSummary>(new CommandDefinition(
+            "tenant.Signature_Summary", new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>Creates signing links and queues their emails. Returns how many were queued.</summary>
+    public async Task<int> RequestSignaturesAsync(
+        int tenantId, int actorUserId, int adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default)
+    {
+        var json = JsonSerializer.Serialize(requests.Select(r => new
+        {
+            employeeId = r.EmployeeId,
+            tokenHash = Convert.ToHexString(LoginCodes.HashLinkToken(r.Token)),
+            subject = r.Subject,
+            html = r.HtmlBody,
+            text = r.TextBody,
+        }));
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SignatureRequest_Create", new
+        {
+            TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json,
+        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>
+    /// Finds a signing link. Two steps: the token (no business yet), then the page on a connection
+    /// for the token's business only (AD-4). Null when the token does not exist.
+    /// </summary>
+    public async Task<SigningPage?> GetSigningPageAsync(string token, CancellationToken cancellationToken = default)
+    {
+        SigningLink? link;
+        await using (var connection = await connections.OpenAsync(cancellationToken))
+        {
+            link = await connection.QuerySingleOrDefaultAsync<SigningLink>(new CommandDefinition(
+                "auth.SigningToken_Find", new { TokenHash = LoginCodes.HashLinkToken(token) },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        }
+        if (link is null) return null;
+
+        await using var tenantConnection = await connections.OpenForTenantAsync(link.TenantId, cancellationToken);
+        var page = await tenantConnection.QuerySingleOrDefaultAsync<SigningPage>(new CommandDefinition(
+            "tenant.SigningPage_Get", new { link.TenantId, link.EmployeeId, link.AdoptedPolicyId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        return page is null ? null : page with
+        {
+            TenantId = link.TenantId, EmployeeId = link.EmployeeId, AdoptedPolicyId = link.AdoptedPolicyId, LinkStatus = link.Status,
+        };
+    }
+
+    /// <summary>Records the signature for the exact text shown (<paramref name="documentText"/>, hashed here).</summary>
+    public async Task<SignStatus> SignAsync(
+        int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
+        CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition("tenant.Acknowledgment_Sign", new
+            {
+                TenantId = tenantId,
+                TokenHash = LoginCodes.HashLinkToken(token),
+                TypedName = typedName,
+                Culture = culture,
+                DocumentHash = HashDocument(documentText),
+                IpAddress = ipAddress,
+                UserAgent = userAgent,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return SignStatus.Signed;
+        }
+        catch (SqlException ex) when (ex.Number is LinkInvalidError or NameRequiredError)
+        {
+            return ex.Number == LinkInvalidError ? SignStatus.LinkInvalid : SignStatus.NameRequired;
+        }
+    }
+
+    /// <summary>SHA-256 of the document text as UTF-8: the fingerprint kept with each signature.</summary>
+    public static byte[] HashDocument(string documentText) => SHA256.HashData(Encoding.UTF8.GetBytes(documentText));
+}

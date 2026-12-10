@@ -1,0 +1,21 @@
+-- A person who works for the business and signs its policies. No account: they sign through emailed links.
+CREATE TABLE [tenant].[Employee]
+(
+    [EmployeeId]       INT            IDENTITY (1, 1) NOT NULL,
+    [TenantId]         INT            NOT NULL,
+    [PublicId]         UNIQUEIDENTIFIER NOT NULL CONSTRAINT [DF_Employee_PublicId] DEFAULT (NEWID()),
+    [FullName]         NVARCHAR(200)  NOT NULL,
+    [Email]            NVARCHAR(256)  NULL,
+    [JobTitle]         NVARCHAR(100)  NULL,
+    [PreferredCulture] CHAR(2)        NOT NULL CONSTRAINT [DF_Employee_PreferredCulture] DEFAULT ('en'),
+    [IsArchived]       BIT            NOT NULL CONSTRAINT [DF_Employee_IsArchived] DEFAULT (0),
+    [CreatedUtc]       DATETIME2(0)   NOT NULL CONSTRAINT [DF_Employee_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
+    CONSTRAINT [PK_Employee] PRIMARY KEY CLUSTERED ([EmployeeId]),
+    CONSTRAINT [UQ_Employee_PublicId] UNIQUE ([PublicId]),
+    CONSTRAINT [FK_Employee_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
+    CONSTRAINT [CK_Employee_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr'))
+);
+GO
+
+-- Two employees of one business cannot share an email address.
+CREATE UNIQUE NONCLUSTERED INDEX [UX_Employee_TenantEmail] ON [tenant].[Employee] ([TenantId], [Email]) WHERE [Email] IS NOT NULL;

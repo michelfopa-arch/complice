@@ -1,25 +1,67 @@
+using Complice.Core.Email;
+using Complice.Core.Employees;
 using Complice.Core.Policies;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Signing;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.</summary>
-public class PolicyDocumentModel(PolicyData policies, BusinessData business) : PageModel
+/// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
+/// Also shows who signed it and sends signing links to the others.</summary>
+public class PolicyDocumentModel(
+    PolicyData policies, BusinessData business, EmployeeData employees, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
+    public const string RequestedKey = "SignaturesRequested";
+
     [BindProperty(SupportsGet = true)] public string Code { get; set; } = "";
 
     public AdoptedPolicy? Adopted { get; private set; }
     public TemplateVersion? Version { get; private set; }
     public bool IsOutdated { get; private set; }
     public bool JustAdopted { get; private set; }
+    public int? JustRequested { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
+    public IReadOnlyList<PolicySignature> Signatures { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
+    /// <summary>Employees a link can be sent to: not signed yet, and with an email address.</summary>
+    public IEnumerable<PolicySignature> ToAsk => Signatures.Where(s => s.SignedUtc is null && s.Email is not null);
+
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        JustAdopted = TempData[PolicyModel.AdoptedKey] is true;
+        JustRequested = TempData[RequestedKey] as int?;
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostRequestSignaturesAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+
+        var profile = await business.GetAsync(UserClaims.TenantId(User)!.Value, cancellationToken);
+        var requests = ToAsk.Select(employee =>
+        {
+            var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
+            var link = $"{Request.Scheme}://{Request.Host}/{employee.PreferredCulture}/sign/{token}";
+            var (subject, html, text) = SignatureEmail.Build(t, employee.PreferredCulture, profile!.LegalName, Version!.Title(employee.PreferredCulture), link);
+            return new SignatureRequest(employee.EmployeeId, token, subject, html, text);
+        }).ToList();
+
+        var queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
+            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Adopted!.AdoptedPolicyId, requests, cancellationToken);
+        if (queued > 0) outbox.Notify();
+
+        TempData[RequestedKey] = queued;
+        return RedirectToPage(new { culture = Culture, code = Code });
+    }
+
+    private async Task<IActionResult?> LoadAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         var profile = await business.GetAsync(tenantId, cancellationToken);
@@ -33,12 +75,8 @@ public class PolicyDocumentModel(PolicyData policies, BusinessData business) : P
         if (Version is null) return NotFound();
         IsOutdated = current is not null && current.TemplateVersionId != Version.TemplateVersionId;
 
-        var values = Adopted.Values;
-        values.TryAdd(TemplateRenderer.BusinessNameField, Adopted.LegalName);
-        values[TemplateRenderer.AdoptedOnField] = Adopted.AdoptedOn.ToLongText();
-        Document = TemplateRenderer.Render(Version.Body(Culture), values, field => $"[{field}]");
-
-        JustAdopted = TempData[PolicyModel.AdoptedKey] is true;
-        return Page();
+        Document = PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, Culture);
+        Signatures = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees;
+        return null;
     }
 }

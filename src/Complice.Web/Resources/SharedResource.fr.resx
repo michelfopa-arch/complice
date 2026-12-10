@@ -357,4 +357,166 @@
   <data name="PolicyNewerAvailable" xml:space="preserve">
     <value>Une version plus récente de ce modèle est offerte. Relisez-la et adoptez-la de nouveau.</value>
   </data>
+  <data name="NavEmployees" xml:space="preserve">
+    <value>Employés</value>
+  </data>
+  <data name="EmployeesTitle" xml:space="preserve">
+    <value>Employés</value>
+  </data>
+  <data name="EmployeesIntro" xml:space="preserve">
+    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent vos politiques au moyen d'un lien envoyé par courriel, sans compte à créer.</value>
+  </data>
+  <data name="AddEmployeeTitle" xml:space="preserve">
+    <value>Ajouter un employé</value>
+  </data>
+  <data name="EditEmployeeTitle" xml:space="preserve">
+    <value>Modifier l'employé</value>
+  </data>
+  <data name="FullNameLabel" xml:space="preserve">
+    <value>Nom complet</value>
+  </data>
+  <data name="EmployeeEmailLabel" xml:space="preserve">
+    <value>Courriel (facultatif)</value>
+  </data>
+  <data name="EmployeeEmailHint" xml:space="preserve">
+    <value>Nécessaire pour envoyer les liens de signature.</value>
+  </data>
+  <data name="JobTitleLabel" xml:space="preserve">
+    <value>Poste (facultatif)</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="LanguageFrench" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="EmailTaken" xml:space="preserve">
+    <value>Un autre employé utilise déjà ce courriel.</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Entrez le nom.</value>
+  </data>
+  <data name="EmployeesEmpty" xml:space="preserve">
+    <value>Aucun employé pour l'instant.</value>
+  </data>
+  <data name="SignedCountLabel" xml:space="preserve">
+    <value>{0} politique(s) signée(s) sur {1}</value>
+  </data>
+  <data name="NoEmail" xml:space="preserve">
+    <value>aucun courriel</value>
+  </data>
+  <data name="ArchiveButton" xml:space="preserve">
+    <value>Archiver (a quitté l'entreprise)</value>
+  </data>
+  <data name="RestoreButton" xml:space="preserve">
+    <value>Rétablir</value>
+  </data>
+  <data name="ArchivedLabel" xml:space="preserve">
+    <value>Archivé</value>
+  </data>
+  <data name="ShowArchived" xml:space="preserve">
+    <value>Afficher les employés archivés</value>
+  </data>
+  <data name="HideArchived" xml:space="preserve">
+    <value>Masquer les employés archivés</value>
+  </data>
+  <data name="EditLink" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="SignaturesTitle" xml:space="preserve">
+    <value>Signatures des employés</value>
+  </data>
+  <data name="SignaturesCount" xml:space="preserve">
+    <value>{0} sur {1} ont signé</value>
+  </data>
+  <data name="SignedOn" xml:space="preserve">
+    <value>Signé le {0}</value>
+  </data>
+  <data name="NotSigned" xml:space="preserve">
+    <value>Non signé</value>
+  </data>
+  <data name="RequestedOn" xml:space="preserve">
+    <value>demandé le {0}</value>
+  </data>
+  <data name="RequestSignaturesButton" xml:space="preserve">
+    <value>Envoyer un lien de signature à {0} employé(s)</value>
+  </data>
+  <data name="SignaturesRequested" xml:space="preserve">
+    <value>{0} lien(s) de signature envoyé(s).</value>
+  </data>
+  <data name="NoEmployeesYet" xml:space="preserve">
+    <value>Ajoutez vos employés pour recueillir leurs signatures.</value>
+  </data>
+  <data name="AddEmployeesLink" xml:space="preserve">
+    <value>Ajouter des employés</value>
+  </data>
+  <data name="SignaturesNoEmailNote" xml:space="preserve">
+    <value>Les employés sans adresse courriel ne peuvent pas recevoir de lien.</value>
+  </data>
+  <data name="SignaturesKpi" xml:space="preserve">
+    <value>Signatures des employés</value>
+  </data>
+  <data name="SignaturesKpiNone" xml:space="preserve">
+    <value>Aucune politique adoptée pour l'instant</value>
+  </data>
+  <data name="SignEmailSubject" xml:space="preserve">
+    <value>À lire et signer : {0}</value>
+  </data>
+  <data name="SignEmailIntro" xml:space="preserve">
+    <value>{0} vous demande de lire et de signer le document suivant : {1}. Cela prend environ deux minutes, sur votre téléphone ou votre ordinateur.</value>
+  </data>
+  <data name="SignEmailButton" xml:space="preserve">
+    <value>Lire et signer</value>
+  </data>
+  <data name="SignEmailExpires" xml:space="preserve">
+    <value>Le lien est valide 30 jours et vous est personnel. Ne transférez pas ce courriel.</value>
+  </data>
+  <data name="SignEmailFooter" xml:space="preserve">
+    <value>Envoyé par Complice pour {0}.</value>
+  </data>
+  <data name="SignTitle" xml:space="preserve">
+    <value>Lire et signer</value>
+  </data>
+  <data name="SignHello" xml:space="preserve">
+    <value>Bonjour {0},</value>
+  </data>
+  <data name="SignIntro" xml:space="preserve">
+    <value>{0} vous demande de lire cette politique et de confirmer que vous l'avez lue.</value>
+  </data>
+  <data name="SignConfirmLabel" xml:space="preserve">
+    <value>J'ai lu et compris cette politique.</value>
+  </data>
+  <data name="SignNameLabel" xml:space="preserve">
+    <value>Tapez votre nom complet pour signer</value>
+  </data>
+  <data name="SignButton" xml:space="preserve">
+    <value>Signer</value>
+  </data>
+  <data name="SignConfirmRequired" xml:space="preserve">
+    <value>Cochez la case pour confirmer que vous avez lu la politique.</value>
+  </data>
+  <data name="SignNameRequired" xml:space="preserve">
+    <value>Tapez votre nom.</value>
+  </data>
+  <data name="SignDone" xml:space="preserve">
+    <value>Merci, {0}. Votre signature a été enregistrée le {1}.</value>
+  </data>
+  <data name="SignDoneNote" xml:space="preserve">
+    <value>Vous pouvez fermer cette page. Demandez une copie à {0} si vous le souhaitez.</value>
+  </data>
+  <data name="SignLinkExpired" xml:space="preserve">
+    <value>Ce lien a expiré ou a été remplacé par un plus récent. Demandez à votre employeur de vous en envoyer un nouveau.</value>
+  </data>
+  <data name="SignLinkUnknown" xml:space="preserve">
+    <value>Ce lien ne fonctionne pas. Vérifiez que vous l'avez copié au complet.</value>
+  </data>
+  <data name="SignRecordNote" xml:space="preserve">
+    <value>Votre nom, la date et l'heure, ainsi qu'une empreinte du texte que vous avez lu, sont conservés comme preuve.</value>
+  </data>
 </root>

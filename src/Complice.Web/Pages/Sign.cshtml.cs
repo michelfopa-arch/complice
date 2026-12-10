@@ -1,0 +1,70 @@
+using Complice.Core.Employees;
+using Complice.Core.Policies;
+using Complice.Web.Localization;
+using Complice.Web.Signing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages;
+
+/// <summary>
+/// Public page an employee opens from their email: read the policy, confirm, type their name (AD-7).
+/// No account: the link's token is the only key, and it works once.
+/// </summary>
+[EnableRateLimiting("signin")]
+public class SignModel(EmployeeData employees, PolicyData policies, IStringLocalizer<SharedResource> t) : PageModel
+{
+    [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
+    [BindProperty] public bool Confirmed { get; set; }
+    [BindProperty] public string? TypedName { get; set; }
+
+    public SigningPage? Link { get; private set; }
+    public TemplateVersion? Version { get; private set; }
+    public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
+    public DateTime? SignedUtc { get; private set; }
+    public string Culture => Cultures.Current(HttpContext);
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        await LoadAsync(cancellationToken);
+        TypedName ??= Link?.FullName;
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
+    {
+        await LoadAsync(cancellationToken);
+        if (Link is not { LinkStatus: "ok" } link || Version is null) return Page();
+
+        if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
+        var name = TypedName?.Trim() ?? "";
+        if (name.Length == 0) ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+        if (!ModelState.IsValid) return Page();
+
+        // The hash covers exactly the text this page showed, in this language.
+        var text = TemplateRenderer.ToPlainText(Document);
+        var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
+            HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(), cancellationToken);
+        if (result == SignStatus.NameRequired)
+        {
+            ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+            return Page();
+        }
+        return RedirectToPage(new { culture = Culture, token = Token });
+    }
+
+    private async Task LoadAsync(CancellationToken cancellationToken)
+    {
+        Link = await employees.GetSigningPageAsync(Token, cancellationToken);
+        if (Link is null) return;
+
+        SignedUtc = Link.SignedUtc;
+        Version = await policies.GetVersionAsync(Link.JurisdictionCode, Link.TemplateCode, Link.TemplateVersionId, cancellationToken);
+        if (Version is not null && SignedUtc is null)
+        {
+            Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);
+        }
+    }
+}

@@ -1,0 +1,24 @@
+-- An employee read and signed an adopted policy (AD-7). Insert-only: never updated or deleted.
+-- DocumentHash is the SHA-256 of the exact text shown, in the language read (Culture),
+-- so the binder can prove what was signed.
+CREATE TABLE [tenant].[Acknowledgment]
+(
+    [AcknowledgmentId] INT            IDENTITY (1, 1) NOT NULL,
+    [TenantId]         INT            NOT NULL,
+    [EmployeeId]       INT            NOT NULL,
+    [AdoptedPolicyId]  INT            NOT NULL,
+    [SignedUtc]        DATETIME2(0)   NOT NULL CONSTRAINT [DF_Acknowledgment_SignedUtc] DEFAULT (SYSUTCDATETIME()),
+    [TypedName]        NVARCHAR(200)  NOT NULL,
+    [Culture]          CHAR(2)        NOT NULL,
+    [DocumentHash]     BINARY(32)     NOT NULL,
+    [IpAddress]        VARCHAR(45)    NULL,
+    [UserAgent]        NVARCHAR(500)  NULL,
+    CONSTRAINT [PK_Acknowledgment] PRIMARY KEY CLUSTERED ([AcknowledgmentId]),
+    CONSTRAINT [FK_Acknowledgment_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
+    CONSTRAINT [FK_Acknowledgment_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
+    CONSTRAINT [FK_Acknowledgment_AdoptedPolicy] FOREIGN KEY ([AdoptedPolicyId]) REFERENCES [tenant].[AdoptedPolicy] ([AdoptedPolicyId]),
+    CONSTRAINT [CK_Acknowledgment_Culture] CHECK ([Culture] IN ('en', 'fr'))
+);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_Acknowledgment_Policy] ON [tenant].[Acknowledgment] ([TenantId], [AdoptedPolicyId], [EmployeeId]);

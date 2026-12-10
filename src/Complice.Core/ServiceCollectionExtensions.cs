@@ -1,6 +1,7 @@
 using Complice.Core.Auth;
 using Complice.Core.Data;
 using Complice.Core.Email;
+using Complice.Core.Employees;
 using Complice.Core.Health;
 using Complice.Core.Jurisdictions;
 using Complice.Core.Policies;
@@ -24,6 +25,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
+        services.AddSingleton<EmployeeData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

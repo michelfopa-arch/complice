@@ -33,3 +33,56 @@
     <partial name="_PolicyDocument" model="Model.Document" />
 </div>
 <p class="small text-muted mt-2">@T["TemplateVersionLabel", version.VersionLabel] · @T["PolicyDisclaimer"]</p>
+
+<section class="d-print-none mt-4">
+    <h2 class="h5">@T["SignaturesTitle"]</h2>
+    @if (Model.JustRequested is { } sent)
+    {
+        <div class="alert alert-success">@T["SignaturesRequested", sent]</div>
+    }
+    @if (Model.Signatures.Count == 0)
+    {
+        <p>@T["NoEmployeesYet"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["AddEmployeesLink"]</a></p>
+    }
+    else
+    {
+        <p class="text-muted small">@T["SignaturesCount", Model.Signatures.Count(s => s.SignedUtc is not null), Model.Signatures.Count]</p>
+        <ul class="list-group mb-3">
+            @foreach (var signature in Model.Signatures)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+                    <span>@signature.FullName
+                        @if (signature.Email is null)
+                        {
+                            <span class="small text-muted">(@T["NoEmail"])</span>
+                        }
+                    </span>
+                    <span class="small">
+                        @if (signature.SignedUtc is { } signed)
+                        {
+                            <span class="badge text-bg-success">@T["SignedOn", OntarioClock.FromUtc(signed).ToLongText()]</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">@T["NotSigned"]</span>
+                            @if (signature.LastRequestedUtc is { } asked)
+                            {
+                                <span class="text-muted ms-1">@T["RequestedOn", OntarioClock.FromUtc(asked).ToLongText()]</span>
+                            }
+                        }
+                    </span>
+                </li>
+            }
+        </ul>
+        @if (Model.ToAsk.Any())
+        {
+            <form method="post" asp-page-handler="RequestSignatures">
+                <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>
+            </form>
+        }
+        @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null))
+        {
+            <p class="small text-muted mt-2">@T["SignaturesNoEmailNote"]</p>
+        }
+    }
+</section>

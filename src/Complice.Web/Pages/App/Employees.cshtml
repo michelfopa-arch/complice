@@ -1,0 +1,60 @@
+@page
+@model Complice.Web.Pages.App.EmployeesModel
+@{
+    ViewData["Title"] = T["EmployeesTitle"];
+    var culture = Model.Culture;
+}
+
+<h1 class="h3">@T["EmployeesTitle"]</h1>
+<p class="text-muted">@T["EmployeesIntro"]</p>
+
+<form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4">
+    <h2 class="h6">@T["AddEmployeeTitle"]</h2>
+    <div class="row g-2 align-items-start">
+        <partial name="_EmployeeFields" model="Model" />
+    </div>
+    <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["AddButton"]</button>
+</form>
+
+@if (Model.Employees.Count == 0)
+{
+    <p>@T["EmployeesEmpty"]</p>
+}
+else
+{
+    <div class="list-group mb-3">
+        @foreach (var employee in Model.Employees)
+        {
+            <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 @(employee.IsArchived ? "bg-light text-muted" : "")">
+                <div>
+                    <div class="fw-semibold">@employee.FullName
+                        @if (employee.IsArchived)
+                        {
+                            <span class="badge text-bg-secondary ms-1">@T["ArchivedLabel"]</span>
+                        }
+                    </div>
+                    <div class="small text-muted">
+                        @(employee.JobTitle ?? "")@(employee.JobTitle is null ? "" : " · ")@(employee.Email ?? T["NoEmail"])
+                        · @(employee.PreferredCulture == "fr" ? T["LanguageFrench"] : T["LanguageEnglish"])
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    @if (!employee.IsArchived && employee.PolicyCount > 0)
+                    {
+                        <span class="small @(employee.SignedCount == employee.PolicyCount ? "text-success" : "")">@T["SignedCountLabel", employee.SignedCount, employee.PolicyCount]</span>
+                    }
+                    <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@employee.EmployeeId" class="small">@T["EditLink"]</a>
+                    <form method="post" asp-page-handler="Archive" class="d-inline">
+                        <input type="hidden" name="employeeId" value="@employee.EmployeeId" />
+                        <input type="hidden" name="archive" value="@(employee.IsArchived ? "false" : "true")" />
+                        <input type="hidden" name="ShowArchived" value="@(Model.ShowArchived ? "true" : "false")" />
+                        <button type="submit" class="btn btn-link btn-sm p-0">@(employee.IsArchived ? T["RestoreButton"] : T["ArchiveButton"])</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+<a asp-page="/App/Employees" asp-route-culture="@culture" asp-route-showArchived="@(!Model.ShowArchived)" class="small">
+    @(Model.ShowArchived ? T["HideArchived"] : T["ShowArchived"])
+</a>

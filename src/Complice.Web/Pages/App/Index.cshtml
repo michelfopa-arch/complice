@@ -29,7 +29,7 @@ else if (Model.Obligations.Count == 0)
 else
 {
     <div class="row g-3 mb-4">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="border rounded p-3 h-100">
                 <div class="text-muted small">@T["ProgressLabel"]</div>
                 <div class="fs-3 fw-bold">@Model.DoneCount / @Model.Obligations.Count</div>
@@ -39,7 +39,7 @@ else
                 <div class="small text-muted mt-1">@(toDo == 0 ? T["AllDone"] : T["StillToDo", toDo])</div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="border rounded p-3 h-100">
                 <div class="text-muted small">@T["NextReviewLabel"]</div>
                 @if (Model.NextReview is { } next)
@@ -50,6 +50,21 @@ else
                 else
                 {
                     <div class="fs-5">@T["NoReviewYet"]</div>
+                }
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-3 h-100">
+                <div class="text-muted small">@T["SignaturesKpi"]</div>
+                @if (Model.Signatures.Expected > 0)
+                {
+                    <div class="fs-3 fw-bold">@Model.Signatures.Signed / @Model.Signatures.Expected</div>
+                    <a asp-page="/App/Policies" asp-route-culture="@culture" class="small">@T["PoliciesTitle"]</a>
+                }
+                else
+                {
+                    <div class="fs-5">@T["SignaturesKpiNone"]</div>
+                    <a asp-page="/App/Policies" asp-route-culture="@culture" class="small">@T["PoliciesTitle"]</a>
                 }
             </div>
         </div>

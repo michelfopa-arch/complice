@@ -53,3 +53,37 @@ BEGIN
 END;
 
 EXEC sp_set_session_context @key = N'TenantId', @value = NULL;
+
+-- Bistro Lumière's employees, an adopted harassment policy, and two of four signatures.
+-- The document hashes are placeholders (zeros): real ones are computed by the app when someone signs.
+EXEC sp_set_session_context @key = N'TenantId', @value = 1;
+
+INSERT INTO [tenant].[Employee] ([TenantId], [FullName], [Email], [JobTitle], [PreferredCulture])
+SELECT 1, v.[FullName], v.[Email], v.[JobTitle], v.[Culture]
+FROM (VALUES
+    (N'Marc Dubois',  N'marc@example.com',  N'Kitchen manager', 'fr'),
+    (N'Julie Roy',    N'julie@example.com', N'Server',          'fr'),
+    (N'Amir Haddad',  N'amir@example.com',  N'Cook',            'en'),
+    (N'Grace Okafor', NULL,                 N'Dishwasher',      'en')
+) AS v ([FullName], [Email], [JobTitle], [Culture])
+WHERE NOT EXISTS (SELECT 1 FROM [tenant].[Employee] x WHERE x.[TenantId] = 1 AND x.[FullName] = v.[FullName]);
+
+IF NOT EXISTS (SELECT 1 FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = 1)
+BEGIN
+    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId])
+    SELECT 1, v.[TemplateVersionId],
+           N'{"report_to_name":"Sophie Tremblay","report_to_title":"Owner","alternate_name":"Marc Dubois","alternate_title":"Kitchen manager","signed_by_name":"Sophie Tremblay","signed_by_title":"Owner","business_name":"Bistro Lumière"}',
+           '2026-12-01', u.[UserId]
+    FROM [rules].[TemplateVersion] v
+    JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId] AND t.[JurisdictionCode] = 'ON' AND t.[TemplateCode] = 'harassment_policy'
+    JOIN [auth].[AppUser] u ON u.[Email] = N'sophie@example.com'
+    WHERE v.[VersionLabel] = '2026.1';
+
+    INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash])
+    SELECT 1, e.[EmployeeId], a.[AdoptedPolicyId], '2026-12-02 14:30', e.[FullName], e.[PreferredCulture], 0x00
+    FROM [tenant].[Employee] e
+    CROSS JOIN (SELECT MAX([AdoptedPolicyId]) AS [AdoptedPolicyId] FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = 1) a
+    WHERE e.[TenantId] = 1 AND e.[FullName] IN (N'Marc Dubois', N'Amir Haddad');
+END;
+
+EXEC sp_set_session_context @key = N'TenantId', @value = NULL;

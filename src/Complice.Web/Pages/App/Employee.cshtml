@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model Complice.Web.Pages.App.EmployeeModel
+@{
+    ViewData["Title"] = T["EditEmployeeTitle"];
+}
+
+<p><a asp-page="/App/Employees" asp-route-culture="@Model.Culture">← @T["EmployeesTitle"]</a></p>
+<h1 class="h3">@T["EditEmployeeTitle"]</h1>
+
+<form method="post" class="border rounded p-3">
+    <div class="row g-2 align-items-start">
+        <partial name="_EmployeeFields" model="Model" />
+    </div>
+    <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["BusinessSaveButton"]</button>
+</form>

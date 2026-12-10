@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Complice.Core.Employees;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
@@ -9,12 +10,13 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace Complice.Web.Pages.App;
 
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
-public class IndexModel(BusinessData business, ObligationData obligations) : PageModel
+public class IndexModel(BusinessData business, ObligationData obligations, EmployeeData employees) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
     public IReadOnlyList<Obligation> Obligations { get; private set; } = [];
     public bool JustSaved { get; private set; }
+    public SignatureSummary Signatures { get; private set; } = new(0, 0);
     public string Culture => Cultures.Current(HttpContext);
 
     public int DoneCount => Obligations.Count(o => o.IsDone);
@@ -38,6 +40,7 @@ public class IndexModel(BusinessData business, ObligationData obligations) : Pag
         if (Business.AllEmployeesInJurisdiction)
         {
             Obligations = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
+            Signatures = await employees.SummaryAsync(tenantId, cancellationToken);
         }
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
