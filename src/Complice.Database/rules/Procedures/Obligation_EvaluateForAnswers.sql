@@ -7,7 +7,7 @@ CREATE PROCEDURE [rules].[Obligation_EvaluateForAnswers]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SET @AsOf = COALESCE(@AsOf, CAST(SYSUTCDATETIME() AS DATE));
+    SET @AsOf = COALESCE(@AsOf, [rules].[fn_Today]());
 
     SELECT ob.[ObligationId], ob.[ObligationCode], ob.[Category], ob.[ReviewMonths],
            ob.[TitleEn], ob.[TitleFr], ob.[SummaryEn], ob.[SummaryFr]

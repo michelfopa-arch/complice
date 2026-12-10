@@ -4,6 +4,7 @@
     ViewData["Title"] = T["DashboardTitle"];
     var business = Model.Business!;
     var culture = Model.Culture;
+    var toDo = Model.Obligations.Count - Model.DoneCount;
 }
 
 @if (Model.JustSaved)
@@ -27,34 +28,61 @@ else if (Model.Obligations.Count == 0)
 }
 else
 {
-    <h2 class="h5 mt-4">@T["ObligationsTitle", Model.Obligations.Count]</h2>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+                <div class="text-muted small">@T["ProgressLabel"]</div>
+                <div class="fs-3 fw-bold">@Model.DoneCount / @Model.Obligations.Count</div>
+                <div class="progress" role="progressbar" aria-valuenow="@Model.PercentDone" aria-valuemin="0" aria-valuemax="100" style="height:8px">
+                    <div class="progress-bar" style="width:@(Model.PercentDone)%;background:#0f6e6a"></div>
+                </div>
+                <div class="small text-muted mt-1">@(toDo == 0 ? T["AllDone"] : T["StillToDo", toDo])</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+                <div class="text-muted small">@T["NextReviewLabel"]</div>
+                @if (Model.NextReview is { } next)
+                {
+                    <div class="fs-3 fw-bold">@next.NextReviewOn!.Value.ToString("D")</div>
+                    <div class="small text-muted">@next.Title(culture)</div>
+                }
+                else
+                {
+                    <div class="fs-5">@T["NoReviewYet"]</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h5">@T["ObligationsTitle", Model.Obligations.Count]</h2>
     <p class="text-muted small">@T["ObligationsIntro"]</p>
 
     <div class="list-group mb-4">
         @foreach (var obligation in Model.Obligations)
         {
-            <div class="list-group-item py-3">
+            <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@obligation.ObligationCode"
+               class="list-group-item list-group-item-action py-3">
                 <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                    <partial name="_ObligationStatus" model="obligation.Status" />
                     <span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
-                    <h3 class="h6 mb-0">@obligation.Title(culture)</h3>
-                    @if (obligation.ReviewMonths is { } months)
-                    {
-                        <span class="small text-muted">· @T["ReviewEvery", months]</span>
-                    }
+                    <span class="fw-semibold">@obligation.Title(culture)</span>
                 </div>
-                <p class="mb-1">@obligation.Summary(culture)</p>
-                <p class="small mb-0">
-                    <span class="text-muted">@T["SourcesLabel"]</span>
-                    @foreach (var source in obligation.Sources)
+                <div class="small text-muted">
+                    @if (obligation.CompletedOn is { } done)
                     {
-                        <a href="@source.Url(culture)" target="_blank" rel="noopener" class="me-2">@source.Title(culture)</a>
-                        @if (culture == "fr" && source.UrlFr is null)
+                        @T["DoneOn", done.ToString("D")]
+                        @if (obligation.NextReviewOn is { } review)
                         {
-                            <span class="text-muted me-2">@T["SourceInEnglish"]</span>
+                            @(" · ")@T["NextReviewOn", review.ToString("D")]
                         }
                     }
-                </p>
-            </div>
+                    else
+                    {
+                        @obligation.Summary(culture)
+                    }
+                </div>
+            </a>
         }
     </div>
 }

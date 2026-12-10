@@ -2,6 +2,7 @@ using System.Data;
 using System.Text.Json;
 using Complice.Core.Data;
 using Dapper;
+using Microsoft.Data.SqlClient;
 
 namespace Complice.Core.Rules;
 
@@ -13,21 +14,50 @@ public sealed record ObligationSource(int ObligationId, int SortOrder, string Ti
     public string Url(string culture) => culture == "fr" && UrlFr is not null ? UrlFr : UrlEn;
 }
 
-/// <summary>An obligation that applies, in both languages (AD-15), with its official sources.</summary>
-public sealed record Obligation(
-    int ObligationId, string ObligationCode, string Category, int? ReviewMonths,
-    string TitleEn, string TitleFr, string SummaryEn, string SummaryFr)
+/// <summary>Where a business stands on an obligation (see rules.Obligation_EvaluateForTenant).</summary>
+public static class ObligationStatus
 {
+    public const string Missing = "missing";
+    public const string Done = "done";
+    public const string ReviewDue = "review_due";
+    public const string Changed = "changed";
+}
+
+/// <summary>An obligation that applies, in both languages (AD-15), with its official sources.
+/// For a business, also its status; for unsaved answers the status stays "missing".</summary>
+public sealed record Obligation
+{
+    public int ObligationId { get; init; }
+    public string ObligationCode { get; init; } = "";
+    public string Category { get; init; } = "";
+    public int? ReviewMonths { get; init; }
+    public string TitleEn { get; init; } = "";
+    public string TitleFr { get; init; } = "";
+    public string SummaryEn { get; init; } = "";
+    public string SummaryFr { get; init; } = "";
+    public string Status { get; init; } = ObligationStatus.Missing;
+    public DateTime? CompletedOn { get; init; }
+    public DateTime? NextReviewOn { get; init; }
     public IReadOnlyList<ObligationSource> Sources { get; init; } = [];
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string Summary(string culture) => culture == "fr" ? SummaryFr : SummaryEn;
+    public bool IsDone => Status == ObligationStatus.Done;
 }
 
-/// <summary>Calls the rules engine procedures (AD-3, AD-6).</summary>
+/// <summary>One recorded change of an obligation's status (insert-only, AD-7).</summary>
+public sealed record EvidenceEntry(
+    int EvidenceId, bool IsDone, DateTime? CompletedOn, string? Note, DateTime RecordedUtc, string RecordedBy, DateTime RuleVersionFrom);
+
+public enum RecordEvidenceStatus { Recorded, NotApplicable, InvalidDate }
+
+/// <summary>Calls the rules engine and evidence procedures (AD-3, AD-6, AD-7).</summary>
 public sealed class ObligationData(SqlConnectionFactory connections)
 {
-    /// <summary>The obligations that apply today to a business, from its saved setup answers.</summary>
+    private const int NotApplicableError = 50030;
+    private const int InvalidDateError = 50031;
+
+    /// <summary>The obligations that apply to a business, with their status.</summary>
     public async Task<IReadOnlyList<Obligation>> ForTenantAsync(int tenantId, DateOnly? asOf = null, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
@@ -46,6 +76,41 @@ public sealed class ObligationData(SqlConnectionFactory connections)
             AnswersJson = JsonSerializer.Serialize(answers.Select(a => new { q = a.Key, o = a.Value })),
             AsOf = ToDate(asOf),
         }, cancellationToken);
+    }
+
+    /// <summary>Records that an obligation is done on <paramref name="completedOn"/>, or not done (null date).</summary>
+    public async Task<RecordEvidenceStatus> RecordAsync(
+        int tenantId, int actorUserId, int obligationId, bool isDone, DateOnly? completedOn, string? note,
+        CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition("tenant.ObligationEvidence_Record", new
+            {
+                TenantId = tenantId,
+                ActorUserId = actorUserId,
+                ObligationId = obligationId,
+                IsDone = isDone,
+                CompletedOn = ToDate(completedOn),
+                Note = note,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return RecordEvidenceStatus.Recorded;
+        }
+        catch (SqlException ex) when (ex.Number is NotApplicableError or InvalidDateError)
+        {
+            return ex.Number == NotApplicableError ? RecordEvidenceStatus.NotApplicable : RecordEvidenceStatus.InvalidDate;
+        }
+    }
+
+    /// <summary>Everything recorded for one obligation of a business, newest first.</summary>
+    public async Task<IReadOnlyList<EvidenceEntry>> HistoryAsync(int tenantId, string obligationCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        var rows = await connection.QueryAsync<EvidenceEntry>(new CommandDefinition(
+            "tenant.ObligationEvidence_List", new { TenantId = tenantId, ObligationCode = obligationCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        return rows.AsList();
     }
 
     private static DateTime? ToDate(DateOnly? date) => date?.ToDateTime(TimeOnly.MinValue);

@@ -1,0 +1,11 @@
+@model string
+@{
+    var css = Model switch
+    {
+        "done" => "text-bg-success",
+        "review_due" => "text-bg-warning",
+        "changed" => "text-bg-info",
+        _ => "text-bg-danger",
+    };
+}
+<span class="badge @css">@T["Status_" + Model]</span>

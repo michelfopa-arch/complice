@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>Owner dashboard: the business and the obligations that apply to it. Sends a user without a business to the setup first.</summary>
+/// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(BusinessData business, ObligationData obligations) : PageModel
 {
     public string Email { get; private set; } = "";
@@ -16,6 +16,14 @@ public class IndexModel(BusinessData business, ObligationData obligations) : Pag
     public IReadOnlyList<Obligation> Obligations { get; private set; } = [];
     public bool JustSaved { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
+
+    public int DoneCount => Obligations.Count(o => o.IsDone);
+    public int PercentDone => Obligations.Count == 0 ? 0 : DoneCount * 100 / Obligations.Count;
+
+    /// <summary>The soonest review among obligations that are done and reviewed regularly.</summary>
+    public Obligation? NextReview => Obligations
+        .Where(o => o.IsDone && o.NextReviewOn is not null)
+        .MinBy(o => o.NextReviewOn);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {

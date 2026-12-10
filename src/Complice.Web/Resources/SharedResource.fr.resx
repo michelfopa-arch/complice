@@ -189,4 +189,94 @@
   <data name="EmailIgnore" xml:space="preserve">
     <value>Si vous n'avez pas demandé ce code, vous pouvez ignorer ce courriel.</value>
   </data>
+  <data name="Status_missing" xml:space="preserve">
+    <value>À faire</value>
+  </data>
+  <data name="Status_done" xml:space="preserve">
+    <value>Fait</value>
+  </data>
+  <data name="Status_review_due" xml:space="preserve">
+    <value>Révision due</value>
+  </data>
+  <data name="Status_changed" xml:space="preserve">
+    <value>Règle modifiée</value>
+  </data>
+  <data name="ProgressLabel" xml:space="preserve">
+    <value>Obligations faites</value>
+  </data>
+  <data name="AllDone" xml:space="preserve">
+    <value>Tout ce qui est listé est fait.</value>
+  </data>
+  <data name="StillToDo" xml:space="preserve">
+    <value>{0} encore à faire ou à réviser.</value>
+  </data>
+  <data name="NextReviewLabel" xml:space="preserve">
+    <value>Prochaine révision</value>
+  </data>
+  <data name="NoReviewYet" xml:space="preserve">
+    <value>Aucune prévue pour l'instant</value>
+  </data>
+  <data name="DoneOn" xml:space="preserve">
+    <value>Fait le {0}</value>
+  </data>
+  <data name="NextReviewOn" xml:space="preserve">
+    <value>prochaine révision d'ici le {0}</value>
+  </data>
+  <data name="BackToDashboard" xml:space="preserve">
+    <value>Retour au tableau de bord</value>
+  </data>
+  <data name="EvidenceRecorded" xml:space="preserve">
+    <value>Enregistré dans l'historique.</value>
+  </data>
+  <data name="ChangedHint" xml:space="preserve">
+    <value>La règle a changé depuis que vous l'avez marquée comme faite. Vérifiez que ce que vous avez fait y répond toujours, puis marquez-la de nouveau comme faite.</value>
+  </data>
+  <data name="ReviewDueHint" xml:space="preserve">
+    <value>La révision annuelle est due. Révisez-la, puis marquez-la comme faite à la date de la révision.</value>
+  </data>
+  <data name="MarkDoneTitle" xml:space="preserve">
+    <value>Indiquer que c'est fait</value>
+  </data>
+  <data name="MarkDoneAgainTitle" xml:space="preserve">
+    <value>Indiquer une nouvelle réalisation ou révision</value>
+  </data>
+  <data name="CompletedOnLabel" xml:space="preserve">
+    <value>Date de réalisation</value>
+  </data>
+  <data name="NoteLabel" xml:space="preserve">
+    <value>Note (facultatif)</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>Par exemple, où le document est conservé ou qui a été formé.</value>
+  </data>
+  <data name="MarkDoneButton" xml:space="preserve">
+    <value>Marquer comme fait</value>
+  </data>
+  <data name="MarkNotDoneButton" xml:space="preserve">
+    <value>Marquer comme non fait</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="EvidenceKeptNote" xml:space="preserve">
+    <value>Chaque changement est conservé ici et n'est jamais effacé.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Rien d'enregistré pour l'instant.</value>
+  </data>
+  <data name="HistoryDone" xml:space="preserve">
+    <value>Marqué comme fait, fait le {0}</value>
+  </data>
+  <data name="HistoryUndone" xml:space="preserve">
+    <value>Marqué comme non fait</value>
+  </data>
+  <data name="HistoryBy" xml:space="preserve">
+    <value>Par {0} le {1}</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>Entrez la date de réalisation.</value>
+  </data>
+  <data name="DateInFuture" xml:space="preserve">
+    <value>La date ne peut pas être dans le futur.</value>
+  </data>
 </root>

@@ -189,4 +189,94 @@
   <data name="EmailIgnore" xml:space="preserve">
     <value>If you did not ask for this code, you can ignore this email.</value>
   </data>
+  <data name="Status_missing" xml:space="preserve">
+    <value>To do</value>
+  </data>
+  <data name="Status_done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Status_review_due" xml:space="preserve">
+    <value>Review due</value>
+  </data>
+  <data name="Status_changed" xml:space="preserve">
+    <value>Rule changed</value>
+  </data>
+  <data name="ProgressLabel" xml:space="preserve">
+    <value>Obligations done</value>
+  </data>
+  <data name="AllDone" xml:space="preserve">
+    <value>Everything listed is done.</value>
+  </data>
+  <data name="StillToDo" xml:space="preserve">
+    <value>{0} still to do or to review.</value>
+  </data>
+  <data name="NextReviewLabel" xml:space="preserve">
+    <value>Next review</value>
+  </data>
+  <data name="NoReviewYet" xml:space="preserve">
+    <value>None scheduled yet</value>
+  </data>
+  <data name="DoneOn" xml:space="preserve">
+    <value>Done on {0}</value>
+  </data>
+  <data name="NextReviewOn" xml:space="preserve">
+    <value>next review by {0}</value>
+  </data>
+  <data name="BackToDashboard" xml:space="preserve">
+    <value>Back to dashboard</value>
+  </data>
+  <data name="EvidenceRecorded" xml:space="preserve">
+    <value>Saved in the history.</value>
+  </data>
+  <data name="ChangedHint" xml:space="preserve">
+    <value>The rule changed after you marked it done. Check that what you did still meets it, then mark it done again.</value>
+  </data>
+  <data name="ReviewDueHint" xml:space="preserve">
+    <value>The yearly review is due. Review it, then mark it done with the review date.</value>
+  </data>
+  <data name="MarkDoneTitle" xml:space="preserve">
+    <value>Record that it is done</value>
+  </data>
+  <data name="MarkDoneAgainTitle" xml:space="preserve">
+    <value>Record a new completion or review</value>
+  </data>
+  <data name="CompletedOnLabel" xml:space="preserve">
+    <value>Date done</value>
+  </data>
+  <data name="NoteLabel" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>For example, where the document is kept or who was trained.</value>
+  </data>
+  <data name="MarkDoneButton" xml:space="preserve">
+    <value>Mark as done</value>
+  </data>
+  <data name="MarkNotDoneButton" xml:space="preserve">
+    <value>Mark as not done</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="EvidenceKeptNote" xml:space="preserve">
+    <value>Every change is kept here and never erased.</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nothing recorded yet.</value>
+  </data>
+  <data name="HistoryDone" xml:space="preserve">
+    <value>Marked done, done on {0}</value>
+  </data>
+  <data name="HistoryUndone" xml:space="preserve">
+    <value>Marked not done</value>
+  </data>
+  <data name="HistoryBy" xml:space="preserve">
+    <value>By {0} on {1}</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>Enter the date it was done.</value>
+  </data>
+  <data name="DateInFuture" xml:space="preserve">
+    <value>The date cannot be in the future.</value>
+  </data>
 </root>

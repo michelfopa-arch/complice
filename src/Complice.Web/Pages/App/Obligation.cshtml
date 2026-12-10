@@ -1,0 +1,111 @@
+@page "{code}"
+@model Complice.Web.Pages.App.ObligationModel
+@{
+    var obligation = Model.Obligation!;
+    var culture = Model.Culture;
+    ViewData["Title"] = obligation.Title(culture);
+}
+
+<p><a asp-page="/App/Index" asp-route-culture="@culture">← @T["BackToDashboard"]</a></p>
+
+@if (Model.JustRecorded)
+{
+    <div class="alert alert-success">@T["EvidenceRecorded"]</div>
+}
+
+<div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+    <h1 class="h3 mb-0">@obligation.Title(culture)</h1>
+    <partial name="_ObligationStatus" model="obligation.Status" />
+</div>
+<p class="mb-1"><span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
+    @if (obligation.ReviewMonths is { } months)
+    {
+        <span class="small text-muted">· @T["ReviewEvery", months]</span>
+    }
+</p>
+<p class="lead fs-6">@obligation.Summary(culture)</p>
+
+<p class="small">
+    <span class="text-muted">@T["SourcesLabel"]</span>
+    @foreach (var source in obligation.Sources)
+    {
+        <a href="@source.Url(culture)" target="_blank" rel="noopener" class="me-2">@source.Title(culture)</a>
+        @if (culture == "fr" && source.UrlFr is null)
+        {
+            <span class="text-muted me-2">@T["SourceInEnglish"]</span>
+        }
+    }
+</p>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <div class="border rounded p-3">
+            @if (obligation.CompletedOn is { } done)
+            {
+                <p class="mb-1 fw-semibold">@T["DoneOn", done.ToString("D")]</p>
+                @if (obligation.NextReviewOn is { } review)
+                {
+                    <p class="mb-1">@T["NextReviewOn", review.ToString("D")]</p>
+                }
+                @if (obligation.Status == "changed")
+                {
+                    <div class="alert alert-info small my-2">@T["ChangedHint"]</div>
+                }
+                @if (obligation.Status == "review_due")
+                {
+                    <div class="alert alert-warning small my-2">@T["ReviewDueHint"]</div>
+                }
+                <hr />
+            }
+
+            <h2 class="h6">@(obligation.CompletedOn is null ? T["MarkDoneTitle"] : T["MarkDoneAgainTitle"])</h2>
+            <form method="post" asp-page-handler="Done">
+                <div class="mb-2">
+                    <label asp-for="CompletedOn" class="form-label small">@T["CompletedOnLabel"]</label>
+                    <input asp-for="CompletedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+                    <span asp-validation-for="CompletedOn" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Note" class="form-label small">@T["NoteLabel"]</label>
+                    <textarea asp-for="Note" class="form-control" rows="2" maxlength="500"></textarea>
+                    <div class="form-text">@T["NoteHint"]</div>
+                </div>
+                <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["MarkDoneButton"]</button>
+            </form>
+
+            @if (obligation.CompletedOn is not null)
+            {
+                <form method="post" asp-page-handler="Undo" class="mt-2">
+                    <button type="submit" class="btn btn-link btn-sm px-0">@T["MarkNotDoneButton"]</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h6">@T["HistoryTitle"]</h2>
+        <p class="small text-muted">@T["EvidenceKeptNote"]</p>
+        @if (Model.History.Count == 0)
+        {
+            <p class="small">@T["HistoryEmpty"]</p>
+        }
+        else
+        {
+            <ul class="list-unstyled small">
+                @foreach (var entry in Model.History)
+                {
+                    <li class="border-start border-3 ps-2 mb-2">
+                        <div class="fw-semibold">
+                            @(entry.IsDone ? T["HistoryDone", entry.CompletedOn!.Value.ToString("D")] : T["HistoryUndone"])
+                        </div>
+                        <div class="text-muted">@T["HistoryBy", entry.RecordedBy, Complice.Web.Localization.OntarioClock.FromUtc(entry.RecordedUtc).ToString("g")]</div>
+                        @if (entry.Note is { } note)
+                        {
+                            <div>@note</div>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
