@@ -1,0 +1,172 @@
+@page "/tools/job-posting-checker"
+@model Complice.Web.Pages.Tools.JobPostingCheckerModel
+@using Complice.Core.Tools
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["JobCheckTitle"];
+    ViewData["Description"] = T["JobCheckMetaDescription"];
+    var report = Model.Report;
+    var answers = new[] { Answer.Yes, Answer.No, Answer.NotSure };
+
+    string Money(decimal amount) => amount.ToString(amount % 1 == 0 ? "C0" : "C2");
+    string Badge(CheckStatus status) => status switch
+    {
+        CheckStatus.Ok => "text-bg-success",
+        CheckStatus.NotRequired => "text-bg-secondary",
+        CheckStatus.Review => "text-bg-warning",
+        _ => "text-bg-danger",
+    };
+    string AnswerText(Answer answer) => answer switch
+    {
+        Answer.Yes => T["JobCheckYes"],
+        Answer.No => T["JobCheckNo"],
+        _ => T["JobCheckNotSure"],
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["JobCheckTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["JobCheckIntro"]</p>
+        <p class="small text-muted">@T["JobCheckPrivacy"]</p>
+
+        @if (report is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <h2 class="h5">@T["JobCheckResultTitle"]</h2>
+
+                @if (report.TwentyFiveOrMore == Answer.No)
+                {
+                    <div class="alert alert-info small">@T["JobCheckUnder25"]</div>
+                }
+                else if (report.TwentyFiveOrMore == Answer.NotSure)
+                {
+                    <div class="alert alert-light border small">@T["JobCheckNotSure25"]</div>
+                }
+
+                <p class="fw-semibold mb-3">
+                    @if (report.ToFix == 0 && report.ToReview == 0)
+                    {
+                        @T["JobCheckSummaryNone"]
+                    }
+                    else
+                    {
+                        @if (report.ToFix > 0) { <span class="badge text-bg-danger me-2">@T["JobCheckSummaryFix", report.ToFix]</span> }
+                        @if (report.ToReview > 0) { <span class="badge text-bg-warning">@T["JobCheckSummaryReview", report.ToReview]</span> }
+                    }
+                </p>
+
+                <ul class="list-unstyled mb-0">
+                    @foreach (var check in report.Checks)
+                    {
+                        <li class="border-top pt-3 pb-2">
+                            <div class="d-flex flex-wrap align-items-baseline gap-2">
+                                <span class="badge @Badge(check.Status)">@T["JobCheckStatus_" + check.Status]</span>
+                                <span class="fw-semibold">@T["JobCheckItem_" + check.Code]</span>
+                            </div>
+
+                            @if (check.Code == "pay" && report.Pay is { } pay)
+                            {
+                                var amount = pay.IsRange ? T["JobCheckPayRange", Money(pay.Low), Money(pay.High)].Value : Money(pay.Low);
+                                var per = T["JobCheckPer_" + pay.Period].Value;
+                                <p class="mb-1 mt-2">@T["JobCheckPayRead", $"{amount} {per}"]
+                                    @if (pay.Period != PayPeriod.Year)
+                                    {
+                                        var annual = pay.IsRange ? T["JobCheckPayRange", Money(Math.Round(pay.AnnualLow)), Money(Math.Round(pay.AnnualHigh))].Value : Money(Math.Round(pay.AnnualLow));
+                                        <span>@T["JobCheckPayAnnual", annual]</span>
+                                    }
+                                </p>
+                                @if (pay.PeriodGuessed)
+                                {
+                                    <p class="small text-muted mb-1">@T["JobCheckPayGuessed", per]</p>
+                                }
+                            }
+
+                            <p class="mb-1 mt-2">@T[$"JobCheck_{check.Code}_{check.Status}", report.Pay is { } p ? Money(Math.Round(p.AnnualWidth)) : ""]</p>
+
+                            @if (check.Quote is { } quote && check.Code != "pay")
+                            {
+                                <figure class="small mb-1">
+                                    <figcaption class="text-muted">@T["JobCheckQuote"]</figcaption>
+                                    <blockquote class="border-start border-3 ps-2 mb-0 fst-italic">@quote</blockquote>
+                                </figure>
+                            }
+                        </li>
+                    }
+                </ul>
+                <p class="mt-2 mb-0 small"><a href="#check">@T["JobCheckCheckAnother"]</a></p>
+            </section>
+        }
+
+        <form method="post" action="#result" asp-antiforgery="true" id="check" class="my-4">
+            <div class="mb-3">
+                <label asp-for="Posting" class="form-label fw-semibold">@T["JobCheckTextLabel"]</label>
+                <textarea asp-for="Posting" class="form-control" rows="12" maxlength="@JobPostingChecker.MaxLength" required
+                          aria-describedby="posting-hint" autofocus="@(report is null)"></textarea>
+                <div id="posting-hint" class="form-text">@T["JobCheckTextHint"]</div>
+                <span asp-validation-for="Posting" class="text-danger small"></span>
+            </div>
+
+            <fieldset class="mb-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["JobCheckTwentyFiveQuestion"]</legend>
+                <p class="text-muted small mb-2">@T["JobCheckTwentyFiveHint"]</p>
+                @foreach (var answer in answers)
+                {
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="TwentyFiveOrMore" id="tf-@answer" value="@answer" checked="@(Model.TwentyFiveOrMore == answer)" />
+                        <label class="form-check-label" for="tf-@answer">@AnswerText(answer)</label>
+                    </div>
+                }
+            </fieldset>
+
+            <fieldset class="mb-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["JobCheckAiQuestion"]</legend>
+                <p class="text-muted small mb-2">@T["JobCheckAiHint"]</p>
+                @foreach (var answer in answers)
+                {
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="UsesAi" id="ai-@answer" value="@answer" checked="@(Model.UsesAi == answer)" />
+                        <label class="form-check-label" for="ai-@answer">@AnswerText(answer)</label>
+                    </div>
+                }
+            </fieldset>
+
+            <button type="submit" class="btn btn-lg text-white" style="background:#0f6e6a">@T["JobCheckButton"]</button>
+            <p class="small text-muted mt-2 mb-0">@T["JobCheckHowItWorks"]</p>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["JobCheckRulesTitle"]</h2>
+            <p class="mb-1">@T["JobCheckRulesIntro"]</p>
+            <ul>
+                <li>@T["JobCheckRulePay"]</li>
+                <li>@T["JobCheckRuleVacancy"]</li>
+                <li>@T["JobCheckRuleAi"]</li>
+                <li>@T["JobCheckRuleCanadian"]</li>
+            </ul>
+            <p class="small">@T["JobCheckExcluded"]</p>
+
+            <h3 class="h6 mt-4">@T["JobCheckAlsoTitle"]</h3>
+            <ul>
+                <li>@T["JobCheckAlso45"]</li>
+                <li>@T["JobCheckAlsoKeep"]</li>
+            </ul>
+
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" target="_blank" rel="noopener" class="me-1">@T["JobCheckSourceGuide"]</a>
+                @if (culture == "fr")
+                {
+                    <span class="text-muted me-2">@T["SourceInEnglish"]</span>
+                }
+                <a href="@(culture == "fr" ? "https://www.ontario.ca/fr/lois/reglement/r24476" : "https://www.ontario.ca/laws/regulation/r24476")" target="_blank" rel="noopener">@T["JobCheckSourceRegulation"]</a>
+            </p>
+        </section>
+
+        <aside class="mt-5 p-4 rounded" style="background:#e6f2f1">
+            <h2 class="h5">@T["JobCheckCtaTitle"]</h2>
+            <p>@T["JobCheckCtaText"]</p>
+            <a class="btn text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["JobCheckCtaButton"]</a>
+        </aside>
+    </div>
+</div>

@@ -65,7 +65,8 @@ public sealed class CulturePrefixConvention : IPageRouteModelConvention
     {
         foreach (var selector in model.Selectors)
         {
-            var template = selector.AttributeRouteModel?.Template ?? "";
+            // A page with its own address (@page "/tools/job-posting-checker") gets the prefix too.
+            var template = (selector.AttributeRouteModel?.Template ?? "").TrimStart('~', '/');
             selector.AttributeRouteModel!.Template = string.IsNullOrEmpty(template)
                 ? "{culture:regex(^(en|fr)$)}"
                 : $"{{culture:regex(^(en|fr)$)}}/{template}";

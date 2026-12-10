@@ -753,4 +753,220 @@
   <data name="PlanRequiredBinder" xml:space="preserve">
     <value>Le cahier d&apos;inspection fait partie de l&apos;abonnement payant.</value>
   </data>
+  <data name="NavJobCheck" xml:space="preserve">
+    <value>Vérifier une offre d&apos;emploi</value>
+  </data>
+  <data name="JobCheckTitle" xml:space="preserve">
+    <value>Vérificateur gratuit d&apos;offres d&apos;emploi pour l&apos;Ontario</value>
+  </data>
+  <data name="JobCheckMetaDescription" xml:space="preserve">
+    <value>Collez votre offre d&apos;emploi et voyez en quelques secondes si elle contient ce que l&apos;Ontario exige depuis le 1er janvier 2026 : fourchette salariale, poste vacant existant, mention de l&apos;IA et aucune exigence d&apos;expérience canadienne. Gratuit.</value>
+  </data>
+  <data name="JobCheckIntro" xml:space="preserve">
+    <value>Collez votre offre d&apos;emploi. En quelques secondes, voyez si elle contient ce que l&apos;Ontario exige dans les offres d&apos;emploi publiques depuis le 1er janvier 2026.</value>
+  </data>
+  <data name="JobCheckPrivacy" xml:space="preserve">
+    <value>Nous ne conservons pas votre texte. Il est lu une seule fois pour produire le rapport, puis supprimé.</value>
+  </data>
+  <data name="JobCheckTextLabel" xml:space="preserve">
+    <value>Votre offre d&apos;emploi</value>
+  </data>
+  <data name="JobCheckTextHint" xml:space="preserve">
+    <value>Collez l&apos;offre au complet, en français ou en anglais, y compris les questions du formulaire de candidature s&apos;il y en a un.</value>
+  </data>
+  <data name="JobCheckTooShort" xml:space="preserve">
+    <value>Collez l&apos;offre au complet : ce texte est trop court pour être vérifié.</value>
+  </data>
+  <data name="JobCheckTwentyFiveQuestion" xml:space="preserve">
+    <value>Aurez-vous 25 employés ou plus le jour où l&apos;offre sera publiée?</value>
+  </data>
+  <data name="JobCheckTwentyFiveHint" xml:space="preserve">
+    <value>Les règles s&apos;appliquent seulement à partir de 25 employés. Comptez vos employés le jour où l&apos;offre est publiée.</value>
+  </data>
+  <data name="JobCheckAiQuestion" xml:space="preserve">
+    <value>Utilisez-vous l&apos;intelligence artificielle pour trier, évaluer ou choisir les candidats?</value>
+  </data>
+  <data name="JobCheckAiHint" xml:space="preserve">
+    <value>Certains sites d&apos;emploi et logiciels de recrutement classent ou filtrent les candidats automatiquement. Si c&apos;est le cas du vôtre, cela peut compter.</value>
+  </data>
+  <data name="JobCheckYes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="JobCheckNo" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="JobCheckNotSure" xml:space="preserve">
+    <value>Je ne sais pas</value>
+  </data>
+  <data name="JobCheckButton" xml:space="preserve">
+    <value>Vérifier mon offre</value>
+  </data>
+  <data name="JobCheckResultTitle" xml:space="preserve">
+    <value>Ce que nous avons trouvé</value>
+  </data>
+  <data name="JobCheckSummaryFix" xml:space="preserve">
+    <value>{0} élément(s) à corriger</value>
+  </data>
+  <data name="JobCheckSummaryReview" xml:space="preserve">
+    <value>{0} élément(s) à vérifier</value>
+  </data>
+  <data name="JobCheckSummaryNone" xml:space="preserve">
+    <value>Nous avons trouvé les mentions que l&apos;Ontario demande. Lisez le détail ci-dessous et assurez-vous que chaque mention est exacte.</value>
+  </data>
+  <data name="JobCheckUnder25" xml:space="preserve">
+    <value>Avec moins de 25 employés le jour de la publication, ces règles ne s&apos;appliquent pas encore à vous. Le rapport montre où en est votre offre, en prévision de votre croissance.</value>
+  </data>
+  <data name="JobCheckNotSure25" xml:space="preserve">
+    <value>Ces règles s&apos;appliquent seulement si vous avez 25 employés ou plus le jour de la publication. Le rapport suppose qu&apos;elles s&apos;appliquent.</value>
+  </data>
+  <data name="JobCheckStatus_Ok" xml:space="preserve">
+    <value>Trouvé</value>
+  </data>
+  <data name="JobCheckStatus_NotRequired" xml:space="preserve">
+    <value>Non requis</value>
+  </data>
+  <data name="JobCheckStatus_Review" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="JobCheckStatus_Missing" xml:space="preserve">
+    <value>Manquant</value>
+  </data>
+  <data name="JobCheckStatus_Problem" xml:space="preserve">
+    <value>À corriger</value>
+  </data>
+  <data name="JobCheckItem_pay" xml:space="preserve">
+    <value>Salaire prévu ou fourchette salariale</value>
+  </data>
+  <data name="JobCheckItem_vacancy" xml:space="preserve">
+    <value>Poste vacant existant ou non</value>
+  </data>
+  <data name="JobCheckItem_ai" xml:space="preserve">
+    <value>Utilisation de l&apos;intelligence artificielle</value>
+  </data>
+  <data name="JobCheckItem_canadian_experience" xml:space="preserve">
+    <value>Aucune exigence d&apos;expérience canadienne</value>
+  </data>
+  <data name="JobCheckQuote" xml:space="preserve">
+    <value>Dans votre offre :</value>
+  </data>
+  <data name="JobCheckPayRead" xml:space="preserve">
+    <value>Nous avons lu le salaire comme suit : {0}.</value>
+  </data>
+  <data name="JobCheckPayRange" xml:space="preserve">
+    <value>{0} à {1}</value>
+  </data>
+  <data name="JobCheckPer_Hour" xml:space="preserve">
+    <value>de l&apos;heure</value>
+  </data>
+  <data name="JobCheckPer_Month" xml:space="preserve">
+    <value>par mois</value>
+  </data>
+  <data name="JobCheckPer_Year" xml:space="preserve">
+    <value>par année</value>
+  </data>
+  <data name="JobCheckPayGuessed" xml:space="preserve">
+    <value>Aucune période n&apos;est écrite à côté du salaire; nous avons supposé « {0} ». Écrire « de l&apos;heure » ou « par année » le rend clair.</value>
+  </data>
+  <data name="JobCheckPayAnnual" xml:space="preserve">
+    <value>Cela donne environ {0} par année à 40 heures par semaine.</value>
+  </data>
+  <data name="JobCheck_pay_Ok" xml:space="preserve">
+    <value>L&apos;offre indique le salaire. Une fourchette ne doit pas dépasser 50 000 $ d&apos;écart.</value>
+  </data>
+  <data name="JobCheck_pay_Missing" xml:space="preserve">
+    <value>Nous n&apos;avons trouvé aucun salaire. Indiquez le salaire prévu ou une fourchette, par exemple « 20 $ à 24 $ de l&apos;heure » ou « 55 000 $ à 65 000 $ par année ». Ce n&apos;est pas requis lorsque le salaire dépasse 200 000 $ par année.</value>
+  </data>
+  <data name="JobCheck_pay_Problem" xml:space="preserve">
+    <value>La fourchette a un écart de {0}. L&apos;Ontario permet un écart d&apos;au plus 50 000 $.</value>
+  </data>
+  <data name="JobCheck_pay_Review" xml:space="preserve">
+    <value>Sur une année à 40 heures par semaine, l&apos;écart est d&apos;environ {0}, plus que la limite de 50 000 $. Vérifiez l&apos;écart annuel ou resserrez la fourchette.</value>
+  </data>
+  <data name="JobCheck_pay_NotRequired" xml:space="preserve">
+    <value>Le haut de la fourchette dépasse 200 000 $ par année; indiquer le salaire n&apos;est donc pas requis pour ce poste.</value>
+  </data>
+  <data name="JobCheck_vacancy_Ok" xml:space="preserve">
+    <value>L&apos;offre précise s&apos;il s&apos;agit d&apos;un poste vacant existant.</value>
+  </data>
+  <data name="JobCheck_vacancy_Missing" xml:space="preserve">
+    <value>Ajoutez une phrase qui précise s&apos;il s&apos;agit d&apos;un poste vacant existant, par exemple « Cette offre vise un poste vacant existant. » Pour une banque de candidatures : « Cette offre ne vise pas un poste vacant existant. »</value>
+  </data>
+  <data name="JobCheck_ai_Ok" xml:space="preserve">
+    <value>L&apos;offre mentionne l&apos;intelligence artificielle. Si vous l&apos;utilisez pour trier, évaluer ou choisir les candidats, assurez-vous que l&apos;offre le dit clairement.</value>
+  </data>
+  <data name="JobCheck_ai_Missing" xml:space="preserve">
+    <value>Vous utilisez l&apos;IA pour trier, évaluer ou choisir les candidats : dites-le dans l&apos;offre, par exemple « Nous utilisons l&apos;intelligence artificielle pour trier les candidatures. »</value>
+  </data>
+  <data name="JobCheck_ai_NotRequired" xml:space="preserve">
+    <value>Vous n&apos;utilisez pas l&apos;IA pour trier, évaluer ou choisir les candidats; aucune mention n&apos;est donc requise.</value>
+  </data>
+  <data name="JobCheck_ai_Review" xml:space="preserve">
+    <value>Si un outil que vous utilisez pour trier, évaluer ou choisir les candidats repose sur l&apos;intelligence artificielle, l&apos;offre doit le mentionner.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Ok" xml:space="preserve">
+    <value>Nous n&apos;avons trouvé aucune exigence d&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Problem" xml:space="preserve">
+    <value>Retirez cette exigence : une offre d&apos;emploi et son formulaire de candidature ne peuvent pas exiger d&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Review" xml:space="preserve">
+    <value>Vérifiez cette formulation : elle mentionne une expérience canadienne ou locale. Une offre d&apos;emploi et son formulaire de candidature ne peuvent pas exiger d&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobCheckAlsoTitle" xml:space="preserve">
+    <value>Deux autres règles une fois l&apos;offre publiée</value>
+  </data>
+  <data name="JobCheckAlso45" xml:space="preserve">
+    <value>Dites à chaque candidat reçu en entrevue si une décision d&apos;embauche a été prise, dans les 45 jours suivant sa dernière entrevue : en personne, par écrit ou par courriel ou autre moyen technologique.</value>
+  </data>
+  <data name="JobCheckAlsoKeep" xml:space="preserve">
+    <value>Conservez une copie de chaque offre et de son formulaire de candidature pendant 3 ans après son retrait, ainsi qu&apos;une trace de ce que vous avez dit aux candidats reçus en entrevue.</value>
+  </data>
+  <data name="JobCheckHowItWorks" xml:space="preserve">
+    <value>Le vérificateur cherche des formulations. Il peut manquer une mention rédigée autrement ou signaler une mention correcte. Il fournit de l&apos;information, et non un avis juridique.</value>
+  </data>
+  <data name="JobCheckRulesTitle" xml:space="preserve">
+    <value>Ce que l&apos;Ontario exige dans les offres d&apos;emploi publiques</value>
+  </data>
+  <data name="JobCheckRulesIntro" xml:space="preserve">
+    <value>Depuis le 1er janvier 2026, un employeur qui compte 25 employés ou plus le jour de la publication doit, dans chaque offre d&apos;emploi annoncée publiquement :</value>
+  </data>
+  <data name="JobCheckRulePay" xml:space="preserve">
+    <value>indiquer le salaire prévu ou une fourchette d&apos;au plus 50 000 $ d&apos;écart (non requis lorsque le salaire dépasse 200 000 $ par année);</value>
+  </data>
+  <data name="JobCheckRuleVacancy" xml:space="preserve">
+    <value>préciser s&apos;il s&apos;agit d&apos;un poste vacant existant;</value>
+  </data>
+  <data name="JobCheckRuleAi" xml:space="preserve">
+    <value>mentionner l&apos;utilisation de l&apos;intelligence artificielle pour trier, évaluer ou choisir les candidats, le cas échéant;</value>
+  </data>
+  <data name="JobCheckRuleCanadian" xml:space="preserve">
+    <value>ne pas exiger d&apos;expérience canadienne, ni dans l&apos;offre ni dans son formulaire de candidature.</value>
+  </data>
+  <data name="JobCheckExcluded" xml:space="preserve">
+    <value>Ces règles ne visent pas le recrutement général qui ne nomme aucun poste (comme une affiche « On embauche »), les offres réservées à vos employés actuels ni les emplois exercés hors de l&apos;Ontario.</value>
+  </data>
+  <data name="JobCheckCtaTitle" xml:space="preserve">
+    <value>L&apos;embauche n&apos;est qu&apos;une règle parmi d&apos;autres</value>
+  </data>
+  <data name="JobCheckCtaText" xml:space="preserve">
+    <value>Complice dresse la liste des règles ontariennes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à votre entreprise, vous fournit les politiques à adopter et garde votre cahier d&apos;inspection à jour.</value>
+  </data>
+  <data name="JobCheckCtaButton" xml:space="preserve">
+    <value>Essayez Complice gratuitement pendant 14 jours</value>
+  </data>
+  <data name="JobCheckCheckAnother" xml:space="preserve">
+    <value>Vérifier une autre offre</value>
+  </data>
+  <data name="HomeJobCheck" xml:space="preserve">
+    <value>Nouveau : vérifiez gratuitement votre offre d&apos;emploi selon les règles ontariennes de 2026.</value>
+  </data>
+  <data name="JobCheckFromObligation" xml:space="preserve">
+    <value>Vérifier une offre d&apos;emploi</value>
+  </data>
+  <data name="JobCheckSourceGuide" xml:space="preserve">
+    <value>Guide de la Loi sur les normes d&apos;emploi : offres d&apos;emploi annoncées publiquement</value>
+  </data>
+  <data name="JobCheckSourceRegulation" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24 : règles et exemptions concernant les offres d&apos;emploi</value>
+  </data>
 </root>

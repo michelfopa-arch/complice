@@ -39,8 +39,14 @@ public sealed record PlanInfo
     /// <summary>Paid features: unlimited policies, signatures, the binder, reminders.</summary>
     public bool HasPaidFeatures => Access != Billing.Access.Free;
 
-    /// <summary>Whole days left in the trial, counting today (0 when it has ended).</summary>
-    public int TrialDaysLeft(DateTime nowUtc) => Math.Max(0, (int)Math.Ceiling((TrialEndsUtc - nowUtc).TotalDays));
+    /// <summary>Length of the free trial, as billing.fn_Access counts it.</summary>
+    public const int TrialDays = 14;
+
+    /// <summary>
+    /// Whole days left in the trial, counting today (0 when it has ended). Never more than 14: the database
+    /// rounds CreatedUtc to the second, so right after sign-up it can be a fraction of a second in the future.
+    /// </summary>
+    public int TrialDaysLeft(DateTime nowUtc) => Math.Clamp((int)Math.Ceiling((TrialEndsUtc - nowUtc).TotalDays), 0, TrialDays);
 }
 
 /// <summary>A verified Stripe subscription event, reduced to what billing.Subscription mirrors.</summary>

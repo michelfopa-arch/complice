@@ -753,4 +753,220 @@
   <data name="PlanRequiredBinder" xml:space="preserve">
     <value>The inspection binder is part of the paid plan.</value>
   </data>
+  <data name="NavJobCheck" xml:space="preserve">
+    <value>Job posting checker</value>
+  </data>
+  <data name="JobCheckTitle" xml:space="preserve">
+    <value>Free Ontario job posting checker</value>
+  </data>
+  <data name="JobCheckMetaDescription" xml:space="preserve">
+    <value>Paste your job ad and see in seconds if it has what Ontario requires since January 1, 2026: pay range, existing vacancy, AI disclosure and no Canadian experience requirement. Free.</value>
+  </data>
+  <data name="JobCheckIntro" xml:space="preserve">
+    <value>Paste your job ad. In a few seconds, see if it has what Ontario requires in public job postings since January 1, 2026.</value>
+  </data>
+  <data name="JobCheckPrivacy" xml:space="preserve">
+    <value>We don&apos;t save your text. It is read once to make the report, then discarded.</value>
+  </data>
+  <data name="JobCheckTextLabel" xml:space="preserve">
+    <value>Your job posting</value>
+  </data>
+  <data name="JobCheckTextHint" xml:space="preserve">
+    <value>Paste the whole posting, in English or French, including the questions of the application form if there is one.</value>
+  </data>
+  <data name="JobCheckTooShort" xml:space="preserve">
+    <value>Paste the full posting: this text is too short to check.</value>
+  </data>
+  <data name="JobCheckTwentyFiveQuestion" xml:space="preserve">
+    <value>Will you have 25 or more employees on the day the job is posted?</value>
+  </data>
+  <data name="JobCheckTwentyFiveHint" xml:space="preserve">
+    <value>The rules apply only from 25 employees. Count your employees on the day the posting goes up.</value>
+  </data>
+  <data name="JobCheckAiQuestion" xml:space="preserve">
+    <value>Do you use artificial intelligence to screen, assess or select applicants?</value>
+  </data>
+  <data name="JobCheckAiHint" xml:space="preserve">
+    <value>Some job boards and hiring software rank or filter applicants automatically. If yours does, it may count.</value>
+  </data>
+  <data name="JobCheckYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="JobCheckNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="JobCheckNotSure" xml:space="preserve">
+    <value>Not sure</value>
+  </data>
+  <data name="JobCheckButton" xml:space="preserve">
+    <value>Check my posting</value>
+  </data>
+  <data name="JobCheckResultTitle" xml:space="preserve">
+    <value>What we found</value>
+  </data>
+  <data name="JobCheckSummaryFix" xml:space="preserve">
+    <value>{0} item(s) to fix</value>
+  </data>
+  <data name="JobCheckSummaryReview" xml:space="preserve">
+    <value>{0} item(s) to check</value>
+  </data>
+  <data name="JobCheckSummaryNone" xml:space="preserve">
+    <value>We found the wording Ontario asks for. Read the details below and make sure each statement is true.</value>
+  </data>
+  <data name="JobCheckUnder25" xml:space="preserve">
+    <value>With fewer than 25 employees on the day you post, these rules don&apos;t apply to you yet. The report shows how your posting compares, in case you grow.</value>
+  </data>
+  <data name="JobCheckNotSure25" xml:space="preserve">
+    <value>These rules apply only if you have 25 or more employees on the day you post. The report assumes they apply.</value>
+  </data>
+  <data name="JobCheckStatus_Ok" xml:space="preserve">
+    <value>Found</value>
+  </data>
+  <data name="JobCheckStatus_NotRequired" xml:space="preserve">
+    <value>Not required</value>
+  </data>
+  <data name="JobCheckStatus_Review" xml:space="preserve">
+    <value>To check</value>
+  </data>
+  <data name="JobCheckStatus_Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="JobCheckStatus_Problem" xml:space="preserve">
+    <value>To fix</value>
+  </data>
+  <data name="JobCheckItem_pay" xml:space="preserve">
+    <value>Expected pay or pay range</value>
+  </data>
+  <data name="JobCheckItem_vacancy" xml:space="preserve">
+    <value>Whether the job is an existing vacancy</value>
+  </data>
+  <data name="JobCheckItem_ai" xml:space="preserve">
+    <value>Use of artificial intelligence</value>
+  </data>
+  <data name="JobCheckItem_canadian_experience" xml:space="preserve">
+    <value>No Canadian experience requirement</value>
+  </data>
+  <data name="JobCheckQuote" xml:space="preserve">
+    <value>In your posting:</value>
+  </data>
+  <data name="JobCheckPayRead" xml:space="preserve">
+    <value>We read the pay as {0}.</value>
+  </data>
+  <data name="JobCheckPayRange" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+  <data name="JobCheckPer_Hour" xml:space="preserve">
+    <value>an hour</value>
+  </data>
+  <data name="JobCheckPer_Month" xml:space="preserve">
+    <value>a month</value>
+  </data>
+  <data name="JobCheckPer_Year" xml:space="preserve">
+    <value>a year</value>
+  </data>
+  <data name="JobCheckPayGuessed" xml:space="preserve">
+    <value>No period is written next to the pay, so we assumed {0}. Writing &quot;an hour&quot; or &quot;a year&quot; makes it clear.</value>
+  </data>
+  <data name="JobCheckPayAnnual" xml:space="preserve">
+    <value>That is about {0} a year at 40 hours a week.</value>
+  </data>
+  <data name="JobCheck_pay_Ok" xml:space="preserve">
+    <value>The posting states the pay. A range must not be wider than $50,000.</value>
+  </data>
+  <data name="JobCheck_pay_Missing" xml:space="preserve">
+    <value>We found no pay. Give the expected pay or a pay range, for example &quot;$20 to $24 an hour&quot; or &quot;$55,000 to $65,000 a year&quot;. This is not required when the pay is above $200,000 a year.</value>
+  </data>
+  <data name="JobCheck_pay_Problem" xml:space="preserve">
+    <value>The range is {0} wide. Ontario allows a range of at most $50,000.</value>
+  </data>
+  <data name="JobCheck_pay_Review" xml:space="preserve">
+    <value>Over a year at 40 hours a week, the range is about {0} wide, more than the $50,000 limit. Check the yearly range or narrow it.</value>
+  </data>
+  <data name="JobCheck_pay_NotRequired" xml:space="preserve">
+    <value>The top of the pay is above $200,000 a year, so stating the pay is not required for this job.</value>
+  </data>
+  <data name="JobCheck_vacancy_Ok" xml:space="preserve">
+    <value>The posting says whether the job is an existing vacancy.</value>
+  </data>
+  <data name="JobCheck_vacancy_Missing" xml:space="preserve">
+    <value>Add a sentence saying whether the job is an existing vacancy, for example &quot;This posting is for an existing vacancy.&quot; For a talent pool: &quot;This posting is not for an existing vacancy.&quot;</value>
+  </data>
+  <data name="JobCheck_ai_Ok" xml:space="preserve">
+    <value>The posting mentions artificial intelligence. If you use it to screen, assess or select applicants, make sure the posting says so plainly.</value>
+  </data>
+  <data name="JobCheck_ai_Missing" xml:space="preserve">
+    <value>You use AI to screen, assess or select applicants: say so in the posting, for example &quot;We use artificial intelligence to screen applications.&quot;</value>
+  </data>
+  <data name="JobCheck_ai_NotRequired" xml:space="preserve">
+    <value>You don&apos;t use AI to screen, assess or select applicants, so no statement is needed.</value>
+  </data>
+  <data name="JobCheck_ai_Review" xml:space="preserve">
+    <value>If a tool you use to screen, assess or select applicants relies on artificial intelligence, the posting must say so.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Ok" xml:space="preserve">
+    <value>We found no Canadian experience requirement.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Problem" xml:space="preserve">
+    <value>Remove this requirement: a job posting and its application form can&apos;t require Canadian experience.</value>
+  </data>
+  <data name="JobCheck_canadian_experience_Review" xml:space="preserve">
+    <value>Check this wording: it mentions Canadian or local experience. A job posting and its application form can&apos;t require Canadian experience.</value>
+  </data>
+  <data name="JobCheckAlsoTitle" xml:space="preserve">
+    <value>Two more rules once the job is posted</value>
+  </data>
+  <data name="JobCheckAlso45" xml:space="preserve">
+    <value>Tell each applicant you interviewed whether a hiring decision has been made, within 45 days of their last interview: in person, in writing or by email or other technology.</value>
+  </data>
+  <data name="JobCheckAlsoKeep" xml:space="preserve">
+    <value>Keep a copy of each posting and its application form for 3 years after you take it down, and a record of what you told interviewed applicants.</value>
+  </data>
+  <data name="JobCheckHowItWorks" xml:space="preserve">
+    <value>The checker looks for wording. It can miss a statement phrased differently, or flag one that is fine. It gives information, not legal advice.</value>
+  </data>
+  <data name="JobCheckRulesTitle" xml:space="preserve">
+    <value>What Ontario requires in public job postings</value>
+  </data>
+  <data name="JobCheckRulesIntro" xml:space="preserve">
+    <value>Since January 1, 2026, an employer with 25 or more employees on the day a job is posted must, in each publicly advertised job posting:</value>
+  </data>
+  <data name="JobCheckRulePay" xml:space="preserve">
+    <value>give the expected pay or a pay range no wider than $50,000 (not required when the pay is above $200,000 a year);</value>
+  </data>
+  <data name="JobCheckRuleVacancy" xml:space="preserve">
+    <value>say whether the job is an existing vacancy;</value>
+  </data>
+  <data name="JobCheckRuleAi" xml:space="preserve">
+    <value>say so if artificial intelligence is used to screen, assess or select applicants;</value>
+  </data>
+  <data name="JobCheckRuleCanadian" xml:space="preserve">
+    <value>not require Canadian experience, in the posting or its application form.</value>
+  </data>
+  <data name="JobCheckExcluded" xml:space="preserve">
+    <value>These rules don&apos;t cover general recruiting that doesn&apos;t name a job (such as a &quot;Help wanted&quot; sign), postings open only to your current employees, or jobs done outside Ontario.</value>
+  </data>
+  <data name="JobCheckCtaTitle" xml:space="preserve">
+    <value>Hiring is one rule among many</value>
+  </data>
+  <data name="JobCheckCtaText" xml:space="preserve">
+    <value>Complice lists every Ontario employment and workplace safety rule that applies to your business, gives you the policies to adopt and keeps your inspection binder ready.</value>
+  </data>
+  <data name="JobCheckCtaButton" xml:space="preserve">
+    <value>Try Complice free for 14 days</value>
+  </data>
+  <data name="JobCheckCheckAnother" xml:space="preserve">
+    <value>Check another posting</value>
+  </data>
+  <data name="HomeJobCheck" xml:space="preserve">
+    <value>New: check your job posting against Ontario&apos;s 2026 rules, free.</value>
+  </data>
+  <data name="JobCheckFromObligation" xml:space="preserve">
+    <value>Check a job posting</value>
+  </data>
+  <data name="JobCheckSourceGuide" xml:space="preserve">
+    <value>Your guide to the Employment Standards Act: Publicly advertised job postings</value>
+  </data>
+  <data name="JobCheckSourceRegulation" xml:space="preserve">
+    <value>O. Reg. 476/24: Rules and exemptions re job postings</value>
+  </data>
 </root>
