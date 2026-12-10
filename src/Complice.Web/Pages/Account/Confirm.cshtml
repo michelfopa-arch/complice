@@ -10,7 +10,7 @@
         @if (Model.Expired)
         {
             <div class="alert alert-warning">@T["LinkExpired"]</div>
-            <a asp-page="/Account/SignIn">@T["NavSignIn"]</a>
+            <a asp-page="/Account/SignIn" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["NavSignIn"]</a>
         }
         else
         {

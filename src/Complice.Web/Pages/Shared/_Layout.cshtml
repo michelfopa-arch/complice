@@ -16,22 +16,22 @@
     <header class="d-print-none">
         <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-4">
             <div class="container">
-                <a class="navbar-brand fw-bold" style="color:#0f6e6a" asp-page="/Index">Complice</a>
+                <a class="navbar-brand fw-bold" style="color:#0f6e6a" asp-page="/Index" asp-route-culture="@language">Complice</a>
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
                     @if (signedIn)
                     {
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Index">@T["NavDashboard"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Policies">@T["NavPolicies"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Employees">@T["NavEmployees"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/App/Index" asp-route-culture="@language">@T["NavDashboard"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/App/Policies" asp-route-culture="@language">@T["NavPolicies"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/App/Employees" asp-route-culture="@language">@T["NavEmployees"]</a></li>
                         <li class="nav-item">
-                            <form method="post" asp-page="/Account/SignOut" class="d-inline">
+                            <form method="post" asp-page="/Account/SignOut" asp-route-culture="@language" class="d-inline">
                                 <button type="submit" class="btn btn-link nav-link">@T["NavSignOut"]</button>
                             </form>
                         </li>
                     }
                     else
                     {
-                        <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn">@T["NavSignIn"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
                     }
                     <li class="nav-item">
                         <a class="nav-link fw-semibold" href="@Cultures.AlternatePath(Context)" lang="@(language == "fr" ? "en" : "fr")">@T["LanguageSwitch"]</a>

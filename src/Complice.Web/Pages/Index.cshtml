@@ -7,5 +7,5 @@
 <div class="text-center py-5">
     <h1 class="display-5 fw-bold">Complice @Model.JurisdictionName</h1>
     <p class="lead">@T["Tagline", Model.JurisdictionName]</p>
-    <p class="mt-4"><a class="btn btn-lg text-white" style="background:#0f6e6a" asp-page="/Account/SignIn">@T["NavSignIn"]</a></p>
+    <p class="mt-4"><a class="btn btn-lg text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["NavSignIn"]</a></p>
 </div>
