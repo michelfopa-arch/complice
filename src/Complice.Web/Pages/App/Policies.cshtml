@@ -1,0 +1,48 @@
+@page
+@model Complice.Web.Pages.App.PoliciesModel
+@{
+    ViewData["Title"] = T["PoliciesTitle"];
+    var culture = Model.Culture;
+}
+
+<h1 class="h3">@T["PoliciesTitle"]</h1>
+<p class="text-muted">@T["PoliciesIntro"]</p>
+
+<div class="list-group">
+    @foreach (var policy in Model.Policies)
+    {
+        <div class="list-group-item py-3">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+                <div>
+                    <div class="fw-semibold">@policy.Title(culture)</div>
+                    <div class="small @(policy.IsRequired ? "text-danger-emphasis" : "text-muted")">
+                        @(policy.IsRequired ? T["PolicyRequired"] : T["PolicyNotRequired"])
+                    </div>
+                    <div class="small mt-1">
+                        @if (policy.AdoptedOn is { } adoptedOn)
+                        {
+                            <span class="badge text-bg-success">@T["PolicyAdoptedOn", adoptedOn.ToLongText(), policy.AdoptedVersionLabel!]</span>
+                            @if (policy.IsOutdated)
+                            {
+                                <span class="badge text-bg-warning ms-1">@T["PolicyOutdated", policy.CurrentVersionLabel]</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">@T["PolicyNotAdopted"]</span>
+                        }
+                    </div>
+                </div>
+                <div class="d-flex flex-column align-items-end gap-1">
+                    <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm text-white" style="background:#0f6e6a">
+                        @(policy.AdoptedPolicyId is null ? T["PolicyFillIn"] : T["PolicyUpdate"])
+                    </a>
+                    @if (policy.AdoptedPolicyId is not null)
+                    {
+                        <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="small">@T["PolicyView"]</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

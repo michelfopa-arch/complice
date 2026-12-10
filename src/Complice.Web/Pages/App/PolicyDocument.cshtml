@@ -1,0 +1,35 @@
+@page "{code}"
+@model Complice.Web.Pages.App.PolicyDocumentModel
+@{
+    var version = Model.Version!;
+    var adopted = Model.Adopted!;
+    var culture = Model.Culture;
+    ViewData["Title"] = version.Title(culture);
+}
+
+<div class="d-print-none">
+    <p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+    @if (Model.JustAdopted)
+    {
+        <div class="alert alert-success">@T["PolicyAdoptedMessage"] @T["PostReminder"]</div>
+    }
+    @if (Model.IsOutdated)
+    {
+        <div class="alert alert-warning">
+            @T["PolicyNewerAvailable"]
+            <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code">@T["PolicyUpdate"]</a>
+        </div>
+    }
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <span class="small text-muted">@T["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]</span>
+        <span class="d-flex gap-2">
+            <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
+            <button type="button" class="btn btn-sm text-white" style="background:#0f6e6a" onclick="window.print()">@T["PrintButton"]</button>
+        </span>
+    </div>
+</div>
+
+<div class="border rounded p-4 bg-white">
+    <partial name="_PolicyDocument" model="Model.Document" />
+</div>
+<p class="small text-muted mt-2">@T["TemplateVersionLabel", version.VersionLabel] · @T["PolicyDisclaimer"]</p>

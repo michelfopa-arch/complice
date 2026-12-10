@@ -1,3 +1,4 @@
+using Complice.Core.Policies;
 using Complice.Core.Rules;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
@@ -8,7 +9,7 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.App;
 
 /// <summary>One obligation of the business: what it asks, its sources, its status, and the record of what was done (AD-7).</summary>
-public class ObligationModel(ObligationData obligations, IStringLocalizer<SharedResource> t) : PageModel
+public class ObligationModel(ObligationData obligations, PolicyData policies, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RecordedKey = "EvidenceRecorded";
 
@@ -18,6 +19,7 @@ public class ObligationModel(ObligationData obligations, IStringLocalizer<Shared
 
     public Obligation? Obligation { get; private set; }
     public IReadOnlyList<EvidenceEntry> History { get; private set; } = [];
+    public PolicySummary? Template { get; private set; }
     public bool JustRecorded { get; private set; }
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
@@ -73,6 +75,7 @@ public class ObligationModel(ObligationData obligations, IStringLocalizer<Shared
         if (Obligation is null) return false;
 
         History = await obligations.HistoryAsync(tenantId, Code, cancellationToken);
+        Template = (await policies.ListAsync(tenantId, cancellationToken)).FirstOrDefault(p => p.ObligationCode == Code);
         return true;
     }
 

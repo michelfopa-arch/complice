@@ -1,0 +1,60 @@
+-- Adopts the current version of a template with the business's answers (@ValuesJson: {"field_code":"value"}).
+-- Always inserts (AD-7). When the template's obligation applies to the business, also records it as done
+-- on @AdoptedOn. Returns the new AdoptedPolicyId.
+-- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT.
+CREATE PROCEDURE [tenant].[Policy_Adopt]
+    @TenantId          INT,
+    @ActorUserId       INT,
+    @TemplateVersionId INT,
+    @ValuesJson        NVARCHAR(MAX),
+    @AdoptedOn         DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @Today DATE = [rules].[fn_Today]();
+    IF @AdoptedOn IS NULL OR @AdoptedOn > @Today OR @AdoptedOn < '2000-01-01'
+        THROW 50031, N'COMPLETED_DATE_INVALID', 1;
+
+    DECLARE @JurisdictionCode CHAR(2) =
+        (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0);
+
+    DECLARE @ObligationCode VARCHAR(60), @VersionLabel VARCHAR(20);
+    SELECT @ObligationCode = t.[ObligationCode], @VersionLabel = v.[VersionLabel]
+    FROM [rules].[TemplateVersion] v
+    JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+    JOIN [rules].[fn_CurrentTemplateVersion](@Today) cv ON cv.[TemplateVersionId] = v.[TemplateVersionId]
+    WHERE v.[TemplateVersionId] = @TemplateVersionId AND t.[JurisdictionCode] = @JurisdictionCode;
+
+    IF @ObligationCode IS NULL
+        THROW 50041, N'TEMPLATE_VERSION_NOT_CURRENT', 1;
+
+    IF ISJSON(@ValuesJson) <> 1 OR EXISTS
+        (SELECT 1 FROM [rules].[TemplateField] f
+         WHERE f.[TemplateVersionId] = @TemplateVersionId AND f.[IsRequired] = 1
+           AND NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N'"'))), N'') IS NULL)
+        THROW 50040, N'FIELDS_MISSING', 1;
+
+    DECLARE @AnswersJson NVARCHAR(MAX) =
+        (SELECT [QuestionCode] AS [q], [OptionCode] AS [o] FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId FOR JSON PATH);
+    DECLARE @ObligationId INT =
+        (SELECT TOP (1) o.[ObligationId]
+         FROM [rules].[fn_ObligationsForAnswers](@JurisdictionCode, @Today, @AnswersJson) f
+         JOIN [rules].[Obligation] o ON o.[ObligationId] = f.[ObligationId]
+         WHERE o.[ObligationCode] = @ObligationCode);
+
+    BEGIN TRANSACTION;
+
+    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId])
+    VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId);
+    DECLARE @AdoptedPolicyId INT = SCOPE_IDENTITY();
+
+    IF @ObligationId IS NOT NULL
+        INSERT INTO [tenant].[ObligationEvidence] ([TenantId], [ObligationId], [IsDone], [CompletedOn], [Note], [RecordedByUserId])
+        VALUES (@TenantId, @ObligationId, 1, @AdoptedOn, N'Complice template v' + @VersionLabel, @ActorUserId);
+
+    COMMIT TRANSACTION;
+
+    SELECT @AdoptedPolicyId AS [AdoptedPolicyId];
+END;

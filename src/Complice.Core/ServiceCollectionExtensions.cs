@@ -3,6 +3,7 @@ using Complice.Core.Data;
 using Complice.Core.Email;
 using Complice.Core.Health;
 using Complice.Core.Jurisdictions;
+using Complice.Core.Policies;
 using Complice.Core.Rules;
 using Complice.Core.Storage;
 using Complice.Core.Tenants;
@@ -22,6 +23,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<AuthData>();
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
+        services.AddSingleton<PolicyData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
 

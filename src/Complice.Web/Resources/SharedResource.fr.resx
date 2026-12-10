@@ -279,4 +279,82 @@
   <data name="DateInFuture" xml:space="preserve">
     <value>La date ne peut pas être dans le futur.</value>
   </data>
+  <data name="NavPolicies" xml:space="preserve">
+    <value>Politiques</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Politiques</value>
+  </data>
+  <data name="PoliciesIntro" xml:space="preserve">
+    <value>Remplissez un modèle, relisez-le et adoptez-le. L'adoption d'une politique indique que son obligation est faite.</value>
+  </data>
+  <data name="PolicyRequired" xml:space="preserve">
+    <value>Obligatoire pour votre entreprise</value>
+  </data>
+  <data name="PolicyNotRequired" xml:space="preserve">
+    <value>Non exigée selon vos réponses, mais recommandée</value>
+  </data>
+  <data name="PolicyNotAdopted" xml:space="preserve">
+    <value>Non adoptée</value>
+  </data>
+  <data name="PolicyAdoptedOn" xml:space="preserve">
+    <value>Adoptée le {0} (version {1})</value>
+  </data>
+  <data name="LastAdoptedOn" xml:space="preserve">
+    <value>dernière adoption le {0}</value>
+  </data>
+  <data name="PolicyOutdated" xml:space="preserve">
+    <value>Nouvelle version {0} du modèle offerte</value>
+  </data>
+  <data name="PolicyFillIn" xml:space="preserve">
+    <value>Remplir et adopter</value>
+  </data>
+  <data name="PolicyUpdate" xml:space="preserve">
+    <value>Modifier ou adopter de nouveau</value>
+  </data>
+  <data name="PolicyView" xml:space="preserve">
+    <value>Voir la politique adoptée</value>
+  </data>
+  <data name="TemplateVersionLabel" xml:space="preserve">
+    <value>Version {0} du modèle</value>
+  </data>
+  <data name="PolicyFormIntro" xml:space="preserve">
+    <value>Remplissez les espaces, puis cliquez sur Aperçu pour voir la politique avec vos réponses.</value>
+  </data>
+  <data name="AdoptedOnLabel" xml:space="preserve">
+    <value>Date d'adoption</value>
+  </data>
+  <data name="PreviewButton" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="AdoptButton" xml:space="preserve">
+    <value>Adopter cette politique</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>Remplissez ce champ.</value>
+  </data>
+  <data name="PolicyAdoptedMessage" xml:space="preserve">
+    <value>Politique adoptée. Son obligation est indiquée comme faite.</value>
+  </data>
+  <data name="PostReminder" xml:space="preserve">
+    <value>Affichez-la au travail et assurez-vous que vos travailleurs savent où la trouver.</value>
+  </data>
+  <data name="PolicyAdoptedBy" xml:space="preserve">
+    <value>Version {0} · adoptée le {1} par {2}</value>
+  </data>
+  <data name="PrintButton" xml:space="preserve">
+    <value>Imprimer ou enregistrer en PDF</value>
+  </data>
+  <data name="PolicyDisclaimer" xml:space="preserve">
+    <value>Modèle fourni par Complice à titre informatif. Adaptez-le à votre milieu de travail. Il ne constitue pas un avis juridique.</value>
+  </data>
+  <data name="UseTemplate" xml:space="preserve">
+    <value>Utiliser le modèle : {0}</value>
+  </data>
+  <data name="PolicyNewerAvailable" xml:space="preserve">
+    <value>Une version plus récente de ce modèle est offerte. Relisez-la et adoptez-la de nouveau.</value>
+  </data>
 </root>

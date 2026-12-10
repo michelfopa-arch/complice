@@ -1,0 +1,58 @@
+@using System.Text
+@using System.Text.Encodings.Web
+@using Microsoft.AspNetCore.Html
+@using Complice.Core.Policies
+@model IReadOnlyList<DocumentBlock>
+@inject HtmlEncoder Encoder
+@*
+    Draws a rendered template. Each line is built as one string, so no whitespace slips in
+    between a filled blank and the punctuation after it. Every text is HTML-encoded:
+    a filled blank cannot inject markup.
+*@
+@functions {
+    private IHtmlContent Line(DocumentBlock block)
+    {
+        var html = new StringBuilder();
+        foreach (var segment in block.Segments)
+        {
+            var text = Encoder.Encode(segment.Text);
+            html.Append(segment switch
+            {
+                { IsMissing: true } => $"<mark class=\"policy-blank\">{text}</mark>",
+                { IsField: true } => $"<span class=\"policy-field\">{text}</span>",
+                _ => text,
+            });
+        }
+        return new HtmlString(html.ToString());
+    }
+}
+<article class="policy-document">
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        var block = Model[i];
+        if (block.Kind == BlockKind.ListItem)
+        {
+            if (i == 0 || Model[i - 1].Kind != BlockKind.ListItem)
+            {
+                @Html.Raw("<ul>")
+            }
+            <li>@Line(block)</li>
+            if (i == Model.Count - 1 || Model[i + 1].Kind != BlockKind.ListItem)
+            {
+                @Html.Raw("</ul>")
+            }
+        }
+        else if (block.Kind == BlockKind.Heading && i == 0)
+        {
+            <h2 class="h4">@Line(block)</h2>
+        }
+        else if (block.Kind == BlockKind.Heading)
+        {
+            <h3 class="h6 mt-3">@Line(block)</h3>
+        }
+        else
+        {
+            <p>@Line(block)</p>
+        }
+    }
+</article>

@@ -16,5 +16,6 @@ GO
 CREATE SECURITY POLICY [security].[TenantIsolation]
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Tenant],
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[TenantProfileAnswer],
-    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[ObligationEvidence]
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[ObligationEvidence],
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[AdoptedPolicy]
 WITH (STATE = ON);

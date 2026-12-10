@@ -29,3 +29,30 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Policy documents (templates and adopted policies). */
+.policy-document {
+  max-width: 46rem;
+  line-height: 1.55;
+}
+
+.policy-document .policy-field {
+  background: #e6f2f1;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.policy-document mark.policy-blank {
+  background: #fff3cd;
+  color: #7a5a00;
+}
+
+@media print {
+  .policy-document .policy-field {
+    background: none;
+    padding: 0;
+  }
+
+  body {
+    margin-bottom: 0;
+  }
+}

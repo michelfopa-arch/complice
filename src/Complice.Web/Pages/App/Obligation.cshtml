@@ -25,6 +25,11 @@
 </p>
 <p class="lead fs-6">@obligation.Summary(culture)</p>
 
+@if (Model.Template is { } template)
+{
+    <p><a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@template.TemplateCode" class="btn btn-sm btn-outline-secondary">@T["UseTemplate", template.Title(culture)]</a></p>
+}
+
 <p class="small">
     <span class="text-muted">@T["SourcesLabel"]</span>
     @foreach (var source in obligation.Sources)
@@ -42,10 +47,10 @@
         <div class="border rounded p-3">
             @if (obligation.CompletedOn is { } done)
             {
-                <p class="mb-1 fw-semibold">@T["DoneOn", done.ToString("D")]</p>
+                <p class="mb-1 fw-semibold">@T["DoneOn", done.ToLongText()]</p>
                 @if (obligation.NextReviewOn is { } review)
                 {
-                    <p class="mb-1">@T["NextReviewOn", review.ToString("D")]</p>
+                    <p class="mb-1">@T["NextReviewOn", review.ToLongText()]</p>
                 }
                 @if (obligation.Status == "changed")
                 {
@@ -96,7 +101,7 @@
                 {
                     <li class="border-start border-3 ps-2 mb-2">
                         <div class="fw-semibold">
-                            @(entry.IsDone ? T["HistoryDone", entry.CompletedOn!.Value.ToString("D")] : T["HistoryUndone"])
+                            @(entry.IsDone ? T["HistoryDone", entry.CompletedOn!.Value.ToLongText()] : T["HistoryUndone"])
                         </div>
                         <div class="text-muted">@T["HistoryBy", entry.RecordedBy, Complice.Web.Localization.OntarioClock.FromUtc(entry.RecordedUtc).ToString("g")]</div>
                         @if (entry.Note is { } note)

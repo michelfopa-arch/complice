@@ -1,0 +1,60 @@
+@page "{code}"
+@model Complice.Web.Pages.App.PolicyModel
+@{
+    var template = Model.Template!;
+    var culture = Model.Culture;
+    ViewData["Title"] = template.Title(culture);
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+
+<h1 class="h3 mb-1">@template.Title(culture)</h1>
+<p class="text-muted small">@T["TemplateVersionLabel", template.VersionLabel]
+    @if (Model.Latest is { } latest)
+    {
+        <span>· @T["LastAdoptedOn", latest.AdoptedOn.ToLongText()]</span>
+    }
+</p>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            <p class="small text-muted">@T["PolicyFormIntro"]</p>
+            @foreach (var field in template.Fields)
+            {
+                var name = $"Values[{field.FieldCode}]";
+                var id = $"field-{field.FieldCode}";
+                <div class="mb-3">
+                    <label for="@id" class="form-label small fw-semibold">@field.Label(culture)</label>
+                    <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
+                           maxlength="@field.MaxLength" required="@field.IsRequired" />
+                    @if (field.Hint(culture) is { } hint)
+                    {
+                        <div class="form-text">@hint</div>
+                    }
+                    @if (ViewData.ModelState[name]?.Errors.FirstOrDefault() is { } error)
+                    {
+                        <div class="text-danger small">@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+            <div class="mb-3">
+                <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>
+                <input asp-for="AdoptedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" asp-page-handler="Preview" formnovalidate class="btn btn-outline-secondary">@T["PreviewButton"]</button>
+                <button type="submit" asp-page-handler="Adopt" class="btn text-white" style="background:#0f6e6a">@T["AdoptButton"]</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-8">
+        <div class="border rounded p-4 bg-white">
+            <div class="small text-muted text-uppercase mb-2">@T["PreviewTitle"]</div>
+            <partial name="_PolicyDocument" model="Model.Preview" />
+        </div>
+        <p class="small text-muted mt-2">@T["PolicyDisclaimer"]</p>
+    </div>
+</div>

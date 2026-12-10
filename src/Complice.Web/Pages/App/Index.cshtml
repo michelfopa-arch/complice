@@ -44,7 +44,7 @@ else
                 <div class="text-muted small">@T["NextReviewLabel"]</div>
                 @if (Model.NextReview is { } next)
                 {
-                    <div class="fs-3 fw-bold">@next.NextReviewOn!.Value.ToString("D")</div>
+                    <div class="fs-3 fw-bold">@next.NextReviewOn!.Value.ToLongText()</div>
                     <div class="small text-muted">@next.Title(culture)</div>
                 }
                 else
@@ -71,10 +71,10 @@ else
                 <div class="small text-muted">
                     @if (obligation.CompletedOn is { } done)
                     {
-                        @T["DoneOn", done.ToString("D")]
+                        @T["DoneOn", done.ToLongText()]
                         @if (obligation.NextReviewOn is { } review)
                         {
-                            @(" · ")@T["NextReviewOn", review.ToString("D")]
+                            @(" · ")@T["NextReviewOn", review.ToLongText()]
                         }
                     }
                     else

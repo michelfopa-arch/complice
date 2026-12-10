@@ -279,4 +279,82 @@
   <data name="DateInFuture" xml:space="preserve">
     <value>The date cannot be in the future.</value>
   </data>
+  <data name="NavPolicies" xml:space="preserve">
+    <value>Policies</value>
+  </data>
+  <data name="PoliciesTitle" xml:space="preserve">
+    <value>Policies</value>
+  </data>
+  <data name="PoliciesIntro" xml:space="preserve">
+    <value>Fill in a template, review it and adopt it. Adopting a policy records its obligation as done.</value>
+  </data>
+  <data name="PolicyRequired" xml:space="preserve">
+    <value>Required for your business</value>
+  </data>
+  <data name="PolicyNotRequired" xml:space="preserve">
+    <value>Not required by your answers, but recommended</value>
+  </data>
+  <data name="PolicyNotAdopted" xml:space="preserve">
+    <value>Not adopted</value>
+  </data>
+  <data name="PolicyAdoptedOn" xml:space="preserve">
+    <value>Adopted on {0} (version {1})</value>
+  </data>
+  <data name="LastAdoptedOn" xml:space="preserve">
+    <value>last adopted on {0}</value>
+  </data>
+  <data name="PolicyOutdated" xml:space="preserve">
+    <value>New template version {0} available</value>
+  </data>
+  <data name="PolicyFillIn" xml:space="preserve">
+    <value>Fill in and adopt</value>
+  </data>
+  <data name="PolicyUpdate" xml:space="preserve">
+    <value>Update or adopt again</value>
+  </data>
+  <data name="PolicyView" xml:space="preserve">
+    <value>View the adopted policy</value>
+  </data>
+  <data name="TemplateVersionLabel" xml:space="preserve">
+    <value>Template version {0}</value>
+  </data>
+  <data name="PolicyFormIntro" xml:space="preserve">
+    <value>Fill in the blanks, then click Preview to see the policy with your answers.</value>
+  </data>
+  <data name="AdoptedOnLabel" xml:space="preserve">
+    <value>Date adopted</value>
+  </data>
+  <data name="PreviewButton" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="AdoptButton" xml:space="preserve">
+    <value>Adopt this policy</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>Fill in this field.</value>
+  </data>
+  <data name="PolicyAdoptedMessage" xml:space="preserve">
+    <value>Policy adopted. Its obligation is recorded as done.</value>
+  </data>
+  <data name="PostReminder" xml:space="preserve">
+    <value>Post it in the workplace and make sure your workers know where to find it.</value>
+  </data>
+  <data name="PolicyAdoptedBy" xml:space="preserve">
+    <value>Version {0} · adopted on {1} by {2}</value>
+  </data>
+  <data name="PrintButton" xml:space="preserve">
+    <value>Print or save as PDF</value>
+  </data>
+  <data name="PolicyDisclaimer" xml:space="preserve">
+    <value>Template provided by Complice for information. Adapt it to your workplace. It is not legal advice.</value>
+  </data>
+  <data name="UseTemplate" xml:space="preserve">
+    <value>Use the template: {0}</value>
+  </data>
+  <data name="PolicyNewerAvailable" xml:space="preserve">
+    <value>A newer version of this template is available. Review it and adopt it again.</value>
+  </data>
 </root>
