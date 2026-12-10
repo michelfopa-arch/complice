@@ -1,0 +1,108 @@
+using Complice.Core.Binder;
+using Complice.Core.Employees;
+using Complice.Core.Policies;
+using Complice.Core.Rules;
+using Complice.Core.Tenants;
+using Complice.Web.Auth;
+using Complice.Web.Localization;
+using Complice.Web.Signing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.App;
+
+/// <summary>The inspection binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
+public class BinderModel(
+    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
+    IStringLocalizer<SharedResource> t) : PageModel
+{
+    public string Culture => Cultures.Current(HttpContext);
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        var profile = await business.GetAsync(tenantId, cancellationToken);
+        if (profile is null) return NotFound();
+        if (!profile.AllEmployeesInJurisdiction) return RedirectToPage("/App/Index", new { culture = Culture });
+
+        var culture = Culture;
+        var today = OntarioClock.Today;
+
+        var rows = new List<BinderObligationRow>();
+        foreach (var obligation in await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken))
+        {
+            string? note = null;
+            if (obligation.Status != ObligationStatus.Missing)
+            {
+                var latest = (await obligations.HistoryAsync(tenantId, obligation.ObligationCode, cancellationToken)).FirstOrDefault();
+                note = latest is { IsDone: true } ? latest.Note : null;
+            }
+            rows.Add(new BinderObligationRow(
+                obligation.Title(culture),
+                t["Category_" + obligation.Category],
+                obligation.Status,
+                t["Status_" + obligation.Status],
+                obligation.CompletedOn?.ToLongText(),
+                obligation.NextReviewOn?.ToLongText(),
+                note));
+        }
+
+        var inForce = new List<BinderPolicy>();
+        foreach (var summary in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        {
+            var adopted = await policies.GetLatestAdoptionAsync(tenantId, summary.TemplateCode, cancellationToken);
+            if (adopted is null) continue;
+            var version = await policies.GetVersionAsync(profile.JurisdictionCode, summary.TemplateCode, adopted.TemplateVersionId, cancellationToken);
+            if (version is null) continue;
+
+            var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
+                .Select(s => s.SignedUtc is { } signed
+                    ? new BinderSignatureRow(s.FullName, true, SignedText(signed))
+                    : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
+                .ToList();
+
+            inForce.Add(new BinderPolicy(
+                version.Title(culture),
+                t["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy],
+                PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture),
+                signatures));
+        }
+
+        var labels = new BinderLabels
+        {
+            Title = t["BinderTitle"],
+            PreparedOn = t["BinderPreparedOn", today.ToLongText()],
+            Intro = t["BinderIntro", profile.LegalName],
+            Disclaimer = t["BinderDisclaimer"],
+            Obligations = t["BinderObligations"],
+            ColObligation = t["BinderColObligation"],
+            ColStatus = t["BinderColStatus"],
+            ColCompleted = t["BinderColCompleted"],
+            ColNextReview = t["BinderColNextReview"],
+            ColNote = t["BinderColNote"],
+            Policies = t["BinderPolicies"],
+            NoPolicies = t["BinderNoPolicies"],
+            Signatures = t["SignaturesTitle"],
+            ColEmployee = t["BinderColEmployee"],
+            ColSigned = t["BinderColSigned"],
+            NoEmployees = t["BinderNoEmployees"],
+            Page = t["BinderPage"],
+            Of = t["BinderOf"],
+        };
+
+        var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce));
+
+        // Opens in the browser's PDF viewer; saving keeps a dated file name.
+        Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
+        Response.Headers.CacheControl = "no-store";
+        return File(pdf, "application/pdf");
+    }
+
+    /// <summary>The date and Toronto time of a signature: "December 10, 2026, 14:32".</summary>
+    private static string SignedText(DateTime utc)
+    {
+        var local = OntarioClock.FromUtc(utc);
+        return $"{local.ToLongText()}, {local:HH:mm}";
+    }
+}

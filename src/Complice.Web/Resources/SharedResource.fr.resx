@@ -519,4 +519,64 @@
   <data name="SignRecordNote" xml:space="preserve">
     <value>Votre nom, la date et l'heure, ainsi qu'une empreinte du texte que vous avez lu, sont conservés comme preuve.</value>
   </data>
+  <data name="BinderTitle" xml:space="preserve">
+    <value>Cahier de conformité en milieu de travail</value>
+  </data>
+  <data name="BinderPreparedOn" xml:space="preserve">
+    <value>Préparé le {0}</value>
+  </data>
+  <data name="BinderIntro" xml:space="preserve">
+    <value>Ce cahier rassemble ce que {0} a mis en place pour ses obligations en milieu de travail : où en est chacune, les politiques en vigueur et les employés qui les ont signées. Gardez-le à portée de main en cas d&apos;inspection et imprimez-en une nouvelle copie après chaque changement.</value>
+  </data>
+  <data name="BinderDisclaimer" xml:space="preserve">
+    <value>Préparé avec Complice à partir de ce que l&apos;entreprise a inscrit. Information générale, pas un avis juridique.</value>
+  </data>
+  <data name="BinderObligations" xml:space="preserve">
+    <value>Obligations et leur statut</value>
+  </data>
+  <data name="BinderColObligation" xml:space="preserve">
+    <value>Obligation</value>
+  </data>
+  <data name="BinderColStatus" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="BinderColCompleted" xml:space="preserve">
+    <value>Fait le</value>
+  </data>
+  <data name="BinderColNextReview" xml:space="preserve">
+    <value>Prochaine révision</value>
+  </data>
+  <data name="BinderColNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="BinderPolicies" xml:space="preserve">
+    <value>Politiques en vigueur</value>
+  </data>
+  <data name="BinderNoPolicies" xml:space="preserve">
+    <value>Aucune politique adoptée pour l&apos;instant.</value>
+  </data>
+  <data name="BinderColEmployee" xml:space="preserve">
+    <value>Employé</value>
+  </data>
+  <data name="BinderColSigned" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="BinderNoEmployees" xml:space="preserve">
+    <value>Aucun employé actif.</value>
+  </data>
+  <data name="BinderPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="BinderOf" xml:space="preserve">
+    <value>de</value>
+  </data>
+  <data name="BinderDownload" xml:space="preserve">
+    <value>Cahier d&apos;inspection (PDF)</value>
+  </data>
+  <data name="BinderHint" xml:space="preserve">
+    <value>Obligations, politiques et signatures dans un seul fichier, prêt à imprimer.</value>
+  </data>
+  <data name="BinderOpen" xml:space="preserve">
+    <value>Ouvrir le PDF</value>
+  </data>
 </root>

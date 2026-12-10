@@ -1,0 +1,251 @@
+using Complice.Core.Policies;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
+namespace Complice.Core.Binder;
+
+/// <summary>Every word the binder prints around the business's own data, already in the reader's language.</summary>
+public sealed record BinderLabels
+{
+    public string Title { get; init; } = "";
+    public string PreparedOn { get; init; } = "";
+    public string Intro { get; init; } = "";
+    public string Disclaimer { get; init; } = "";
+    public string Obligations { get; init; } = "";
+    public string ColObligation { get; init; } = "";
+    public string ColStatus { get; init; } = "";
+    public string ColCompleted { get; init; } = "";
+    public string ColNextReview { get; init; } = "";
+    public string ColNote { get; init; } = "";
+    public string Policies { get; init; } = "";
+    public string NoPolicies { get; init; } = "";
+    public string Signatures { get; init; } = "";
+    public string ColEmployee { get; init; } = "";
+    public string ColSigned { get; init; } = "";
+    public string NoEmployees { get; init; } = "";
+    public string Page { get; init; } = "";
+    public string Of { get; init; } = "";
+}
+
+/// <param name="Status">The raw status (missing, done, review_due, changed), which sets the colour.</param>
+/// <param name="StatusText">The status in the reader's language.</param>
+public sealed record BinderObligationRow(
+    string Title, string Category, string Status, string StatusText, string? Completed, string? NextReview, string? Note);
+
+/// <param name="Signed">When the employee signed, or the "not signed" text.</param>
+public sealed record BinderSignatureRow(string Employee, bool IsSigned, string Signed);
+
+public sealed record BinderPolicy(
+    string Title, string AdoptedLine, IReadOnlyList<DocumentBlock> Blocks, IReadOnlyList<BinderSignatureRow> Signatures);
+
+/// <summary>What goes in the binder, with dates and statuses already written out.</summary>
+public sealed record BinderContent(
+    string BusinessName,
+    string Jurisdiction,
+    BinderLabels Labels,
+    IReadOnlyList<BinderObligationRow> Obligations,
+    IReadOnlyList<BinderPolicy> Policies);
+
+/// <summary>
+/// The inspection binder: one PDF with the business's obligations and their status,
+/// then each policy in force followed by who signed it. Letter size, as printed in Canada.
+/// </summary>
+public static class BinderDocument
+{
+    private static readonly string Ink = Colors.Grey.Darken4;
+    private static readonly string Muted = Colors.Grey.Darken1;
+    private static readonly string Rule = Colors.Grey.Lighten2;
+
+    static BinderDocument()
+    {
+        // Free for businesses under USD 1M in annual revenue: see questpdf.com/license.
+        QuestPDF.Settings.License = LicenseType.Community;
+    }
+
+    public static byte[] Generate(BinderContent content) =>
+        Document.Create(document => document.Page(page => Page(page, content)))
+            .WithMetadata(new DocumentMetadata
+            {
+                Title = $"{content.Labels.Title} · {content.BusinessName}",
+                Author = content.BusinessName,
+                Creator = "Complice",
+            })
+            .GeneratePdf();
+
+    private static void Page(PageDescriptor page, BinderContent content)
+    {
+        var labels = content.Labels;
+        page.Size(PageSizes.Letter);
+        page.Margin(54);
+        page.DefaultTextStyle(style => style.FontSize(10).FontColor(Ink).LineHeight(1.3f));
+
+        page.Header().PaddingBottom(12).Row(row =>
+        {
+            row.RelativeItem().Text(content.BusinessName).FontSize(8).FontColor(Muted);
+            row.RelativeItem().AlignRight().Text(labels.Title).FontSize(8).FontColor(Muted);
+        });
+
+        page.Footer().PaddingTop(8).Row(row =>
+        {
+            row.RelativeItem().Text(labels.Disclaimer).FontSize(7).FontColor(Muted);
+            row.ConstantItem(80).AlignRight().Text(text =>
+            {
+                text.DefaultTextStyle(style => style.FontSize(8).FontColor(Muted));
+                text.Span($"{labels.Page} ");
+                text.CurrentPageNumber();
+                text.Span($" {labels.Of} ");
+                text.TotalPages();
+            });
+        });
+
+        page.Content().Column(column =>
+        {
+            Cover(column, content);
+            column.Item().PageBreak();
+            Obligations(column, content);
+
+            if (content.Policies.Count == 0)
+            {
+                column.Item().PaddingTop(24).Text(labels.Policies).FontSize(16).Bold();
+                column.Item().PaddingTop(6).Text(labels.NoPolicies).FontColor(Muted);
+            }
+            foreach (var policy in content.Policies)
+            {
+                column.Item().PageBreak();
+                Policy(column, policy, labels);
+            }
+        });
+    }
+
+    private static void Cover(ColumnDescriptor column, BinderContent content)
+    {
+        var labels = content.Labels;
+        column.Item().PaddingTop(140).Text(labels.Title).FontSize(26).Bold();
+        column.Item().PaddingTop(8).Text(content.BusinessName).FontSize(16);
+        column.Item().Text(content.Jurisdiction).FontSize(12).FontColor(Muted);
+        column.Item().PaddingTop(4).Text(labels.PreparedOn).FontSize(12).FontColor(Muted);
+        column.Item().PaddingTop(36).Width(380).Text(labels.Intro).FontSize(11);
+    }
+
+    private static void Obligations(ColumnDescriptor column, BinderContent content)
+    {
+        var labels = content.Labels;
+        column.Item().Text(labels.Obligations).FontSize(16).Bold();
+        column.Item().PaddingTop(8).Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(5);
+                columns.RelativeColumn(2);
+                columns.RelativeColumn(2.6f);
+                columns.RelativeColumn(2.6f);
+                columns.RelativeColumn(2.8f);
+            });
+            table.Header(header =>
+            {
+                foreach (var title in new[] { labels.ColObligation, labels.ColStatus, labels.ColCompleted, labels.ColNextReview, labels.ColNote })
+                {
+                    header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
+                }
+            });
+            foreach (var row in content.Obligations)
+            {
+                table.Cell().Element(Cell).Column(cell =>
+                {
+                    cell.Item().Text(row.Title).SemiBold();
+                    cell.Item().Text(row.Category).FontSize(8).FontColor(Muted);
+                });
+                table.Cell().Element(Cell).Text(row.StatusText).FontSize(9).SemiBold().FontColor(StatusColour(row.Status));
+                table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
+                table.Cell().Element(Cell).Text(row.NextReview ?? "—").FontSize(9);
+                table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(8).FontColor(Muted);
+            }
+        });
+    }
+
+    private static void Policy(ColumnDescriptor column, BinderPolicy policy, BinderLabels labels)
+    {
+        column.Item().Text(policy.Title).FontSize(16).Bold();
+        column.Item().PaddingBottom(10).Text(policy.AdoptedLine).FontSize(9).FontColor(Muted);
+
+        foreach (var block in policy.Blocks)
+        {
+            switch (block.Kind)
+            {
+                case BlockKind.Heading:
+                    column.Item().PaddingTop(10).PaddingBottom(2).Text(text =>
+                    {
+                        text.DefaultTextStyle(style => style.FontSize(12).Bold());
+                        Segments(text, block);
+                    });
+                    break;
+                case BlockKind.ListItem:
+                    column.Item().PaddingBottom(2).PaddingLeft(10).Row(row =>
+                    {
+                        row.ConstantItem(12).Text("•");
+                        row.RelativeItem().Text(text => Segments(text, block));
+                    });
+                    break;
+                default:
+                    column.Item().PaddingBottom(5).Text(text => Segments(text, block));
+                    break;
+            }
+        }
+
+        // Keeps the heading with at least the first rows instead of leaving it alone at the bottom of a page.
+        column.Item().PaddingTop(20).EnsureSpace(90).Column(section => Signatures(section, policy, labels));
+    }
+
+    private static void Signatures(ColumnDescriptor column, BinderPolicy policy, BinderLabels labels)
+    {
+        column.Item().Text(labels.Signatures).FontSize(12).Bold();
+        if (policy.Signatures.Count == 0)
+        {
+            column.Item().PaddingTop(4).Text(labels.NoEmployees).FontColor(Muted);
+            return;
+        }
+        column.Item().PaddingTop(6).Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(3);
+                columns.RelativeColumn(2);
+            });
+            table.Header(header =>
+            {
+                header.Cell().Element(HeaderCell).Text(labels.ColEmployee).FontSize(8).Bold().FontColor(Muted);
+                header.Cell().Element(HeaderCell).Text(labels.ColSigned).FontSize(8).Bold().FontColor(Muted);
+            });
+            foreach (var signature in policy.Signatures)
+            {
+                table.Cell().Element(Cell).Text(signature.Employee);
+                table.Cell().Element(Cell).Text(signature.Signed)
+                    .FontColor(signature.IsSigned ? Ink : Colors.Red.Darken2);
+            }
+        });
+    }
+
+    /// <summary>Filled blanks print like the rest of the text; empty blanks stand out so nobody mistakes them for content.</summary>
+    private static void Segments(TextDescriptor text, DocumentBlock block)
+    {
+        foreach (var segment in block.Segments)
+        {
+            var span = text.Span(segment.Text);
+            if (segment.IsMissing) span.FontColor(Colors.Red.Darken2).Italic();
+        }
+    }
+
+    private static string StatusColour(string status) => status switch
+    {
+        "done" => Colors.Green.Darken3,
+        "missing" => Colors.Red.Darken2,
+        _ => Colors.Orange.Darken3,
+    };
+
+    private static IContainer HeaderCell(IContainer container) =>
+        container.BorderBottom(1).BorderColor(Muted).PaddingVertical(4).PaddingRight(6);
+
+    private static IContainer Cell(IContainer container) =>
+        container.BorderBottom(0.5f).BorderColor(Rule).PaddingVertical(5).PaddingRight(6);
+}

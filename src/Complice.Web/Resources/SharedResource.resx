@@ -519,4 +519,64 @@
   <data name="SignRecordNote" xml:space="preserve">
     <value>Your name, the date and time, and a fingerprint of the text you read are kept as proof.</value>
   </data>
+  <data name="BinderTitle" xml:space="preserve">
+    <value>Workplace compliance binder</value>
+  </data>
+  <data name="BinderPreparedOn" xml:space="preserve">
+    <value>Prepared on {0}</value>
+  </data>
+  <data name="BinderIntro" xml:space="preserve">
+    <value>This binder gathers what {0} has in place for its workplace obligations: where each one stands, the policies in force, and which employees have signed them. Keep it at hand for an inspection, and print a fresh copy after each change.</value>
+  </data>
+  <data name="BinderDisclaimer" xml:space="preserve">
+    <value>Prepared with Complice from what the business recorded. General information, not legal advice.</value>
+  </data>
+  <data name="BinderObligations" xml:space="preserve">
+    <value>Obligations and their status</value>
+  </data>
+  <data name="BinderColObligation" xml:space="preserve">
+    <value>Obligation</value>
+  </data>
+  <data name="BinderColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="BinderColCompleted" xml:space="preserve">
+    <value>Done on</value>
+  </data>
+  <data name="BinderColNextReview" xml:space="preserve">
+    <value>Next review</value>
+  </data>
+  <data name="BinderColNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="BinderPolicies" xml:space="preserve">
+    <value>Policies in force</value>
+  </data>
+  <data name="BinderNoPolicies" xml:space="preserve">
+    <value>No policy adopted yet.</value>
+  </data>
+  <data name="BinderColEmployee" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="BinderColSigned" xml:space="preserve">
+    <value>Signed</value>
+  </data>
+  <data name="BinderNoEmployees" xml:space="preserve">
+    <value>No active employees.</value>
+  </data>
+  <data name="BinderPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="BinderOf" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="BinderDownload" xml:space="preserve">
+    <value>Inspection binder (PDF)</value>
+  </data>
+  <data name="BinderHint" xml:space="preserve">
+    <value>Obligations, policies and signatures in one file, ready to print.</value>
+  </data>
+  <data name="BinderOpen" xml:space="preserve">
+    <value>Open the PDF</value>
+  </data>
 </root>
