@@ -1,0 +1,130 @@
+@page
+@model Complice.Web.Pages.App.CalendarModel
+@using Complice.Core.Calendar
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["CalTitle"];
+    var calendar = Model.Calendar;
+    string Badge(CalendarItemKind kind) => kind switch
+    {
+        CalendarItemKind.Overdue => "text-bg-danger",
+        CalendarItemKind.Review => "text-bg-light border",
+        CalendarItemKind.NewRule => "text-bg-warning",
+        _ => "text-bg-info",
+    };
+}
+
+<p><a asp-page="/App/Index" asp-route-culture="@culture">← @T["BackToDashboard"]</a></p>
+<h1 class="h3 mb-1">@T["CalTitle"]</h1>
+<p class="text-muted">@T["CalIntro"]</p>
+
+@if (calendar is null)
+{
+    <div class="alert alert-warning">@T["OneProvinceOnly"]</div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @if (calendar.Overdue.Any() || calendar.Changed.Count > 0 || calendar.Missing.Count > 0)
+            {
+                <section class="border border-danger-subtle rounded p-3 mb-4">
+                    <h2 class="h5">@T["CalNowTitle"]</h2>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var item in calendar.Overdue)
+                        {
+                            <li class="py-1">
+                                <span class="badge text-bg-danger me-1">@T["CalKind_Overdue"]</span>
+                                <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@item.ObligationCode">@item.Title(culture)</a>
+                                <span class="small text-muted">· @T["CalWasDue", item.Date.ToLongText()]</span>
+                            </li>
+                        }
+                        @foreach (var obligation in calendar.Changed)
+                        {
+                            <li class="py-1">
+                                <span class="badge text-bg-info me-1">@T["CalKind_Changed"]</span>
+                                <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a>
+                            </li>
+                        }
+                        @if (calendar.Missing.Count > 0)
+                        {
+                            <li class="py-1">
+                                <span class="badge text-bg-secondary me-1">@T["Status_missing"]</span>
+                                <a asp-page="/App/Index" asp-route-culture="@culture">@T["CalMissing", calendar.Missing.Count]</a>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <h2 class="h5">@T["CalUpcomingTitle"]</h2>
+            @if (!calendar.Upcoming.Any())
+            {
+                <p class="text-muted">@T["CalEmpty"]</p>
+            }
+            @foreach (var month in calendar.Upcoming.GroupBy(i => new DateOnly(i.Date.Year, i.Date.Month, 1)))
+            {
+                <h3 class="h6 mt-3 text-capitalize">@month.Key.ToDateTime(TimeOnly.MinValue).ToString("MMMM yyyy")</h3>
+                <ul class="list-unstyled">
+                    @foreach (var item in month)
+                    {
+                        <li class="d-flex gap-3 border-top py-2">
+                            <span class="text-nowrap fw-semibold" style="min-width:7.5rem">@item.Date.ToLongText()</span>
+                            <span>
+                                <span class="badge @Badge(item.Kind) me-1">@T["CalKind_" + item.Kind]</span>
+                                <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@item.ObligationCode">@item.Title(culture)</a>
+                            </span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <section class="border rounded p-3">
+                <h2 class="h5">@T["CalExportTitle"]</h2>
+                @if (!Model.CanExport)
+                {
+                    <p>@T["CalExportPaid"]</p>
+                    <a class="btn btn-sm btn-outline-secondary" asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a>
+                }
+                else
+                {
+                    <p class="small">@T["CalSubscribeIntro"]</p>
+                    @if (Model.NewFeedUrl is { } url)
+                    {
+                        var webcal = "webcal://" + url[(url.IndexOf("://", StringComparison.Ordinal) + 3)..];
+                        <div class="alert alert-success small">
+                            <p class="mb-2">@T["CalFeedCreated"]</p>
+                            <input class="form-control form-control-sm font-monospace mb-2" readonly value="@url" aria-label="@T["CalFeedAddressLabel"]" onclick="this.select()" />
+                            <a class="btn btn-sm btn-outline-secondary me-1 mb-1" href="@webcal">@T["CalOpenApp"]</a>
+                            <a class="btn btn-sm btn-outline-secondary mb-1" href="https://calendar.google.com/calendar/render?cid=@Uri.EscapeDataString(webcal)" target="_blank" rel="noopener">@T["CalOpenGoogle"]</a>
+                            <p class="mt-2 mb-0">@T["CalFeedKeepPrivate"]</p>
+                        </div>
+                    }
+                    else if (Model.Feed is { } feed)
+                    {
+                        <p class="small mb-2">@T["CalFeedActive", OntarioClock.FromUtc(feed.CreatedUtc).ToLongText()]
+                            @if (feed.LastReadUtc is { } read)
+                            {
+                                <span>@T["CalFeedLastRead", OntarioClock.FromUtc(read).ToLongText()]</span>
+                            }
+                        </p>
+                    }
+                    <form method="post" asp-page-handler="Feed" asp-route-culture="@culture" class="mb-3">
+                        <button type="submit" class="btn btn-sm text-white" style="background:#0f6e6a">
+                            @(Model.Feed is null ? T["CalFeedCreate"] : T["CalFeedReset"])
+                        </button>
+                        @if (Model.Feed is not null)
+                        {
+                            <div class="form-text">@T["CalFeedResetHint"]</div>
+                        }
+                    </form>
+
+                    <p class="small mb-1">@T["CalDownloadIntro"]</p>
+                    <a class="btn btn-sm btn-outline-secondary" asp-page-handler="Download" asp-route-culture="@culture">@T["CalDownload"]</a>
+                }
+            </section>
+        </div>
+    </div>
+}

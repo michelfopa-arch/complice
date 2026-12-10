@@ -1299,4 +1299,109 @@
   <data name="ToolsIntro" xml:space="preserve">
     <value>Aucun compte requis, rien n&apos;est enregistré. Chaque outil renvoie aux sources officielles.</value>
   </data>
+  <data name="NavCalendar" xml:space="preserve">
+    <value>Calendrier</value>
+  </data>
+  <data name="CalTitle" xml:space="preserve">
+    <value>Calendrier</value>
+  </data>
+  <data name="CalIntro" xml:space="preserve">
+    <value>Vos dates de révision et les nouvelles règles à venir, au même endroit.</value>
+  </data>
+  <data name="CalSeeAll" xml:space="preserve">
+    <value>Voir le calendrier</value>
+  </data>
+  <data name="CalNowTitle" xml:space="preserve">
+    <value>À faire maintenant</value>
+  </data>
+  <data name="CalWasDue" xml:space="preserve">
+    <value>prévue le {0}</value>
+  </data>
+  <data name="CalMissing" xml:space="preserve">
+    <value>{0} obligation(s) pas encore faite(s)</value>
+  </data>
+  <data name="CalUpcomingTitle" xml:space="preserve">
+    <value>À venir</value>
+  </data>
+  <data name="CalEmpty" xml:space="preserve">
+    <value>Rien de prévu pour l&apos;instant. Les dates de révision apparaissent ici une fois les obligations marquées comme faites.</value>
+  </data>
+  <data name="CalKind_Overdue" xml:space="preserve">
+    <value>Révision en retard</value>
+  </data>
+  <data name="CalKind_Review" xml:space="preserve">
+    <value>Révision</value>
+  </data>
+  <data name="CalKind_NewRule" xml:space="preserve">
+    <value>Nouvelle règle</value>
+  </data>
+  <data name="CalKind_RuleChange" xml:space="preserve">
+    <value>La règle change</value>
+  </data>
+  <data name="CalKind_Changed" xml:space="preserve">
+    <value>Règle mise à jour</value>
+  </data>
+  <data name="CalEvent_Overdue" xml:space="preserve">
+    <value>Révision en retard : {0}</value>
+  </data>
+  <data name="CalEvent_Review" xml:space="preserve">
+    <value>Révision : {0}</value>
+  </data>
+  <data name="CalEvent_NewRule" xml:space="preserve">
+    <value>Nouvelle règle en vigueur : {0}</value>
+  </data>
+  <data name="CalEvent_RuleChange" xml:space="preserve">
+    <value>La règle change : {0}</value>
+  </data>
+  <data name="CalFeedName" xml:space="preserve">
+    <value>Complice : {0}</value>
+  </data>
+  <data name="CalFeedDescription" xml:space="preserve">
+    <value>De Complice. Ouvrez l&apos;obligation pour voir quoi faire :</value>
+  </data>
+  <data name="CalExportTitle" xml:space="preserve">
+    <value>Ajouter à mon calendrier</value>
+  </data>
+  <data name="CalExportPaid" xml:space="preserve">
+    <value>L&apos;ajout de ces dates à Outlook, Google Agenda ou Calendrier d&apos;Apple fait partie de l&apos;abonnement payant.</value>
+  </data>
+  <data name="CalSubscribeIntro" xml:space="preserve">
+    <value>Abonnez-vous une fois : votre application de calendrier tient ensuite ces dates à jour d&apos;elle-même, y compris les nouvelles règles.</value>
+  </data>
+  <data name="CalFeedCreate" xml:space="preserve">
+    <value>Obtenir mon lien de calendrier</value>
+  </data>
+  <data name="CalFeedReset" xml:space="preserve">
+    <value>Obtenir un nouveau lien</value>
+  </data>
+  <data name="CalFeedResetHint" xml:space="preserve">
+    <value>L&apos;ancien lien cesse de fonctionner immédiatement. Faites-le si le lien a été partagé par erreur.</value>
+  </data>
+  <data name="CalFeedCreated" xml:space="preserve">
+    <value>Votre lien de calendrier privé. Copiez-le maintenant : pour votre sécurité, Complice ne l&apos;affiche qu&apos;une seule fois.</value>
+  </data>
+  <data name="CalFeedAddressLabel" xml:space="preserve">
+    <value>Lien de calendrier</value>
+  </data>
+  <data name="CalOpenApp" xml:space="preserve">
+    <value>Ouvrir dans Outlook ou Calendrier d&apos;Apple</value>
+  </data>
+  <data name="CalOpenGoogle" xml:space="preserve">
+    <value>Ajouter à Google Agenda</value>
+  </data>
+  <data name="CalFeedKeepPrivate" xml:space="preserve">
+    <value>Toute personne qui a ce lien peut voir vos dates. Gardez-le privé.</value>
+  </data>
+  <data name="CalFeedActive" xml:space="preserve">
+    <value>Lien de calendrier actif depuis le {0}.</value>
+  </data>
+  <data name="CalFeedLastRead" xml:space="preserve">
+    <value>Dernière lecture par votre application de calendrier le {0}.</value>
+  </data>
+  <data name="CalDownloadIntro" xml:space="preserve">
+    <value>Ou téléchargez les dates une seule fois (elles ne seront pas mises à jour) :</value>
+  </data>
+  <data name="CalDownload" xml:space="preserve">
+    <value>Télécharger le fichier .ics</value>
+  </data>
 </root>

@@ -1299,4 +1299,109 @@
   <data name="ToolsIntro" xml:space="preserve">
     <value>No account needed, nothing saved. Each tool links to the official sources.</value>
   </data>
+  <data name="NavCalendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="CalTitle" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="CalIntro" xml:space="preserve">
+    <value>Your review dates and the new rules coming, in one place.</value>
+  </data>
+  <data name="CalSeeAll" xml:space="preserve">
+    <value>See the calendar</value>
+  </data>
+  <data name="CalNowTitle" xml:space="preserve">
+    <value>To do now</value>
+  </data>
+  <data name="CalWasDue" xml:space="preserve">
+    <value>was due {0}</value>
+  </data>
+  <data name="CalMissing" xml:space="preserve">
+    <value>{0} obligation(s) not done yet</value>
+  </data>
+  <data name="CalUpcomingTitle" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="CalEmpty" xml:space="preserve">
+    <value>Nothing scheduled yet. Review dates appear here once you mark obligations as done.</value>
+  </data>
+  <data name="CalKind_Overdue" xml:space="preserve">
+    <value>Review past due</value>
+  </data>
+  <data name="CalKind_Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="CalKind_NewRule" xml:space="preserve">
+    <value>New rule</value>
+  </data>
+  <data name="CalKind_RuleChange" xml:space="preserve">
+    <value>Rule changes</value>
+  </data>
+  <data name="CalKind_Changed" xml:space="preserve">
+    <value>Updated rule</value>
+  </data>
+  <data name="CalEvent_Overdue" xml:space="preserve">
+    <value>Review past due: {0}</value>
+  </data>
+  <data name="CalEvent_Review" xml:space="preserve">
+    <value>Review: {0}</value>
+  </data>
+  <data name="CalEvent_NewRule" xml:space="preserve">
+    <value>New rule applies: {0}</value>
+  </data>
+  <data name="CalEvent_RuleChange" xml:space="preserve">
+    <value>Rule changes: {0}</value>
+  </data>
+  <data name="CalFeedName" xml:space="preserve">
+    <value>Complice: {0}</value>
+  </data>
+  <data name="CalFeedDescription" xml:space="preserve">
+    <value>From Complice. Open the obligation to see what to do:</value>
+  </data>
+  <data name="CalExportTitle" xml:space="preserve">
+    <value>Add to my calendar</value>
+  </data>
+  <data name="CalExportPaid" xml:space="preserve">
+    <value>Adding these dates to Outlook, Google Calendar or Apple Calendar is part of the paid plan.</value>
+  </data>
+  <data name="CalSubscribeIntro" xml:space="preserve">
+    <value>Subscribe once: your calendar app then keeps these dates up to date on its own, including new rules.</value>
+  </data>
+  <data name="CalFeedCreate" xml:space="preserve">
+    <value>Get my calendar link</value>
+  </data>
+  <data name="CalFeedReset" xml:space="preserve">
+    <value>Get a new link</value>
+  </data>
+  <data name="CalFeedResetHint" xml:space="preserve">
+    <value>The old link stops working at once. Do this if the link was shared by mistake.</value>
+  </data>
+  <data name="CalFeedCreated" xml:space="preserve">
+    <value>Your private calendar link. Copy it now: for your security, Complice shows it only once.</value>
+  </data>
+  <data name="CalFeedAddressLabel" xml:space="preserve">
+    <value>Calendar link</value>
+  </data>
+  <data name="CalOpenApp" xml:space="preserve">
+    <value>Open in Outlook or Apple Calendar</value>
+  </data>
+  <data name="CalOpenGoogle" xml:space="preserve">
+    <value>Add to Google Calendar</value>
+  </data>
+  <data name="CalFeedKeepPrivate" xml:space="preserve">
+    <value>Anyone with this link can see your dates. Keep it private.</value>
+  </data>
+  <data name="CalFeedActive" xml:space="preserve">
+    <value>Calendar link active since {0}.</value>
+  </data>
+  <data name="CalFeedLastRead" xml:space="preserve">
+    <value>Last read by your calendar app on {0}.</value>
+  </data>
+  <data name="CalDownloadIntro" xml:space="preserve">
+    <value>Or download the dates once (they won&apos;t update):</value>
+  </data>
+  <data name="CalDownload" xml:space="preserve">
+    <value>Download .ics file</value>
+  </data>
 </root>

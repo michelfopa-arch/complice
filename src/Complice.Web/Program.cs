@@ -38,6 +38,7 @@ builder.Services.AddHostedService<ReminderWorker>();
 var stripe = builder.Configuration.GetSection(StripeOptions.SectionName).Get<StripeOptions>() ?? new();
 builder.Services.AddSingleton(stripe);
 builder.Services.AddSingleton<StripeBilling>();
+builder.Services.AddSingleton<Complice.Web.Calendar.CalendarFile>();
 
 // French and English (AD-15). Accented letters are written as-is in the HTML, not as &#xE9; codes.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
@@ -133,6 +134,7 @@ app.MapGet("/", (HttpContext context) =>
     Results.Redirect($"/{Cultures.ForVisitor(context, RequestJurisdiction.Get(context))}"));
 app.MapHealthChecks("/health");
 app.MapSeo();
+Complice.Web.Calendar.CalendarFile.Map(app);
 
 // Stripe calls this after each subscription change. Anonymous: the Stripe signature is the proof.
 app.MapPost("/stripe/webhook", async (HttpContext context, StripeBilling billing, ILogger<StripeBilling> logger) =>

@@ -19,6 +19,7 @@ public static class SeoEndpoints
             foreach (var language in Cultures.Supported)
                 foreach (var area in new[] { "app", "account", "sign" })
                     text.Append($"Disallow: /{language}/{area}\n");
+            text.Append("Disallow: /calendar/\n");
             text.Append($"Sitemap: {Origin(context)}/sitemap.xml\n");
             return Results.Text(text.ToString(), "text/plain");
         });
