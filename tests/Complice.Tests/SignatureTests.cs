@@ -137,6 +137,21 @@ public class SignatureTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_link_for_a_policy_adopted_again_since_cannot_be_used()
+    {
+        var id = await AddAsync("Faye");
+        var token = (await RequestAsync(id))[id];
+        Assert.True((await _employees.GetSigningPageAsync(token))!.IsInForce);
+
+        var template = (await _policies.GetVersionAsync("ON", "harassment_policy"))!;
+        await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, template.Fields.ToDictionary(f => f.FieldCode, f => "y"), Today);
+
+        var page = (await _employees.GetSigningPageAsync(token))!;
+        Assert.False(page.IsInForce);
+        Assert.Equal(SignStatus.LinkInvalid, await _employees.SignAsync(page.TenantId, token, "Faye", "en", "old text", null, null));
+    }
+
+    [Fact]
     public async Task Archived_employees_and_other_businesses_cannot_sign()
     {
         var id = await AddAsync("Fay");

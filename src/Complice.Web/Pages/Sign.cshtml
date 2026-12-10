@@ -18,6 +18,10 @@
                 <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
             </div>
         }
+        else if (!link.IsInForce)
+        {
+            <div class="alert alert-warning">@T["SignLinkReplaced", link.LegalName]</div>
+        }
         else if (link.LinkStatus != "ok" || Model.Version is null)
         {
             <div class="alert alert-warning">@T["SignLinkExpired"]</div>

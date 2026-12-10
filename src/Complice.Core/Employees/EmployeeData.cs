@@ -50,6 +50,8 @@ public sealed record SigningPage
     public DateTime AdoptedOn { get; init; }
     public DateTime? SignedUtc { get; init; }
     public string LinkStatus { get; init; } = "ok";
+    /// <summary>False when the business has adopted the policy again since the link was sent.</summary>
+    public bool IsInForce { get; init; } = true;
 
     public Dictionary<string, string?> Values =>
         JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];

@@ -14,6 +14,10 @@ public sealed record PolicySummary
     public string TitleEn { get; init; } = "";
     public string TitleFr { get; init; } = "";
     public string CurrentVersionLabel { get; init; } = "";
+    public DateTime CurrentPublishedOn { get; init; }
+    /// <summary>A version announced for a later date, if any.</summary>
+    public string? NextVersionLabel { get; init; }
+    public DateTime? NextPublishedOn { get; init; }
     public bool IsRequired { get; init; }
     public int? AdoptedPolicyId { get; init; }
     public DateTime? AdoptedOn { get; init; }
@@ -43,10 +47,25 @@ public sealed record TemplateVersion
     public DateTime PublishedOn { get; init; }
     public string BodyEn { get; init; } = "";
     public string BodyFr { get; init; } = "";
+    public string? ChangeSummaryEn { get; init; }
+    public string? ChangeSummaryFr { get; init; }
     public IReadOnlyList<TemplateField> Fields { get; init; } = [];
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string Body(string culture) => culture == "fr" ? BodyFr : BodyEn;
+    public string? ChangeSummary(string culture) => culture == "fr" ? ChangeSummaryFr : ChangeSummaryEn;
+}
+
+/// <summary>A template version without its text: when it was published and why.</summary>
+public sealed record TemplateVersionInfo
+{
+    public int TemplateVersionId { get; init; }
+    public string VersionLabel { get; init; } = "";
+    public DateTime PublishedOn { get; init; }
+    public string? ChangeSummaryEn { get; init; }
+    public string? ChangeSummaryFr { get; init; }
+
+    public string? ChangeSummary(string culture) => culture == "fr" ? ChangeSummaryFr : ChangeSummaryEn;
 }
 
 /// <summary>The policy in force: a business's latest adoption of a template.</summary>
@@ -95,6 +114,29 @@ public sealed class PolicyData(SqlConnectionFactory connections)
         var version = await results.ReadSingleOrDefaultAsync<TemplateVersion>();
         var fields = (await results.ReadAsync<TemplateField>()).AsList();
         return version is null ? null : version with { Fields = fields };
+    }
+
+    /// <summary>Every version of a template, oldest first, including any announced for a later date.</summary>
+    public async Task<IReadOnlyList<TemplateVersionInfo>> HistoryAsync(
+        string jurisdictionCode, string templateCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        var rows = await connection.QueryAsync<TemplateVersionInfo>(new CommandDefinition(
+            "rules.TemplateVersion_History", new { JurisdictionCode = jurisdictionCode, TemplateCode = templateCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        return rows.AsList();
+    }
+
+    /// <summary>
+    /// The versions a business skips by moving from <paramref name="adoptedVersionId"/> to <paramref name="currentVersionId"/>,
+    /// oldest first, so each reason for the change can be shown.
+    /// </summary>
+    public static IReadOnlyList<TemplateVersionInfo> Between(
+        IReadOnlyList<TemplateVersionInfo> history, int adoptedVersionId, int currentVersionId)
+    {
+        var start = history.ToList().FindIndex(v => v.TemplateVersionId == adoptedVersionId);
+        var end = history.ToList().FindIndex(v => v.TemplateVersionId == currentVersionId);
+        return start < 0 || end <= start ? [] : history.Skip(start + 1).Take(end - start).ToList();
     }
 
     public async Task<AdoptedPolicy?> GetLatestAdoptionAsync(int tenantId, string templateCode, CancellationToken cancellationToken = default)

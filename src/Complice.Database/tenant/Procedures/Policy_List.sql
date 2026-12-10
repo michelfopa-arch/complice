@@ -1,5 +1,6 @@
 -- The templates of the business's jurisdiction, whether each is required by an obligation that
 -- applies to the business, and the latest adoption (if any) compared with the current version.
+-- NextVersionLabel/NextPublishedOn: the next version, when one is announced for a later date.
 CREATE PROCEDURE [tenant].[Policy_List]
     @TenantId INT
 AS
@@ -17,6 +18,8 @@ BEGIN
 
     SELECT t.[TemplateCode], t.[ObligationCode], t.[TitleEn], t.[TitleFr],
            cv.[TemplateVersionId] AS [CurrentVersionId], current_version.[VersionLabel] AS [CurrentVersionLabel],
+           current_version.[PublishedOn] AS [CurrentPublishedOn],
+           next_version.[VersionLabel] AS [NextVersionLabel], next_version.[PublishedOn] AS [NextPublishedOn],
            CAST(CASE WHEN EXISTS (SELECT 1
                                   FROM [rules].[fn_ObligationsForAnswers](@JurisdictionCode, @Today, @AnswersJson) f
                                   JOIN [rules].[Obligation] o ON o.[ObligationId] = f.[ObligationId]
@@ -34,6 +37,13 @@ BEGIN
         WHERE a.[TenantId] = @TenantId AND v.[TemplateId] = t.[TemplateId]
         ORDER BY a.[AdoptedPolicyId] DESC
     ) latest
+    OUTER APPLY
+    (
+        SELECT TOP (1) n.[VersionLabel], n.[PublishedOn]
+        FROM [rules].[TemplateVersion] n
+        WHERE n.[TemplateId] = t.[TemplateId] AND n.[PublishedOn] > @Today
+        ORDER BY n.[PublishedOn], n.[TemplateVersionId]
+    ) next_version
     LEFT JOIN [rules].[TemplateVersion] adopted_version ON adopted_version.[TemplateVersionId] = latest.[TemplateVersionId]
     WHERE t.[JurisdictionCode] = @JurisdictionCode
     ORDER BY t.[SortOrder];

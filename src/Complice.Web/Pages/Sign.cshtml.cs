@@ -36,7 +36,7 @@ public class SignModel(EmployeeData employees, PolicyData policies, IStringLocal
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
         await LoadAsync(cancellationToken);
-        if (Link is not { LinkStatus: "ok" } link || Version is null) return Page();
+        if (Link is not { LinkStatus: "ok", IsInForce: true } link || Version is null) return Page();
 
         if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
         var name = TypedName?.Trim() ?? "";
@@ -62,7 +62,7 @@ public class SignModel(EmployeeData employees, PolicyData policies, IStringLocal
 
         SignedUtc = Link.SignedUtc;
         Version = await policies.GetVersionAsync(Link.JurisdictionCode, Link.TemplateCode, Link.TemplateVersionId, cancellationToken);
-        if (Version is not null && SignedUtc is null)
+        if (Version is not null && SignedUtc is null && Link.IsInForce)
         {
             Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);
         }

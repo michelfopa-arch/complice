@@ -15,7 +15,8 @@ BEGIN
         WHERE t.[JurisdictionCode] = @JurisdictionCode AND t.[TemplateCode] = @TemplateCode;
 
     SELECT v.[TemplateVersionId], t.[TemplateCode], t.[ObligationCode], t.[TitleEn], t.[TitleFr],
-           v.[VersionLabel], v.[PublishedOn], v.[BodyEn], v.[BodyFr]
+           v.[VersionLabel], v.[PublishedOn], v.[BodyEn], v.[BodyFr],
+           v.[ChangeSummaryEn], v.[ChangeSummaryFr]
     FROM [rules].[TemplateVersion] v
     JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
     WHERE v.[TemplateVersionId] = @TemplateVersionId

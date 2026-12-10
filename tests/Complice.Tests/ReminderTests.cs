@@ -40,6 +40,18 @@ public class ReminderDigestTests
     }
 
     [Fact]
+    public void A_policy_with_a_newer_version_is_listed_and_its_signatures_are_not_chased()
+    {
+        var digest = ReminderDigest.Build([],
+            [new UnsignedPolicy("a", "A", "A", 2, 3), new UnsignedPolicy("b", "B", "B", 1, 3)], Today,
+            [new OutdatedPolicy("a", "A", "A", "2027.1")]);
+
+        Assert.Equal(["a"], digest.Outdated.Select(p => p.TemplateCode));
+        Assert.Equal(["b"], digest.Unsigned.Select(p => p.TemplateCode));
+        Assert.Equal(2, digest.ItemCount);
+    }
+
+    [Fact]
     public void Says_nothing_when_everything_is_done_and_signed()
     {
         var digest = ReminderDigest.Build(

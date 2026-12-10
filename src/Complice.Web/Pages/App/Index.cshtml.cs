@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Complice.Core.Billing;
 using Complice.Core.Employees;
+using Complice.Core.Policies;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
@@ -14,7 +15,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
-    BusinessData business, ObligationData obligations, EmployeeData employees, ReminderService reminders, BillingData billing,
+    BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing,
     IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
@@ -23,6 +24,8 @@ public class IndexModel(
     public bool JustSaved { get; private set; }
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
     public PlanInfo? Plan { get; private set; }
+    /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
+    public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     public const string ReminderMessageKey = "ReminderMessage";
@@ -54,6 +57,7 @@ public class IndexModel(
         {
             Obligations = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
             Signatures = await employees.SummaryAsync(tenantId, cancellationToken);
+            OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
         }
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";

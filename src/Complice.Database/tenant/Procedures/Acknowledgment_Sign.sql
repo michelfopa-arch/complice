@@ -1,6 +1,6 @@
 -- An employee signs through their link. Inserts the acknowledgment (AD-7) and uses up the link.
 -- Runs on a connection for the token's business. Errors: 50053 SIGNING_LINK_INVALID (unknown, used,
--- expired or for another business), 50023 NAME_REQUIRED.
+-- expired, for another business, or for a policy replaced by a newer adoption), 50023 NAME_REQUIRED.
 CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
     @TenantId     INT,
     @TokenHash    BINARY(32),
@@ -29,6 +29,7 @@ BEGIN
 
     IF @SigningTokenId IS NULL OR NOT EXISTS
         (SELECT 1 FROM [tenant].[Employee] WHERE [TenantId] = @TenantId AND [EmployeeId] = @EmployeeId AND [IsArchived] = 0)
+       OR NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) WHERE [AdoptedPolicyId] = @AdoptedPolicyId)
     BEGIN
         ROLLBACK TRANSACTION;
         THROW 50053, N'SIGNING_LINK_INVALID', 1;

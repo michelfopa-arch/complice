@@ -52,6 +52,21 @@ else if (Model.Obligations.Count == 0)
 }
 else
 {
+    @if (Model.OutdatedPolicies.Count > 0)
+    {
+        <div class="alert alert-warning">
+            <div class="fw-semibold mb-1">@T["DashNewVersionsTitle"]</div>
+            <ul class="mb-0">
+                @foreach (var policy in Model.OutdatedPolicies)
+                {
+                    <li>
+                        @T["DashNewVersionItem", policy.Title(culture), policy.CurrentVersionLabel]
+                        <a asp-page="/App/PolicyUpdate" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode">@T["UpdSeeChanges"]</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
     <div class="row g-3 mb-4">
         <div class="col-md-4">
             <div class="border rounded p-3 h-100">

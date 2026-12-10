@@ -1,5 +1,6 @@
 -- What an employee sees on their signing page: who they are, the business, and the adopted policy.
 -- Runs on a connection for the token's business (Row-Level Security).
+-- IsInForce is 0 when the business has adopted the template again since: this text was replaced.
 CREATE PROCEDURE [tenant].[SigningPage_Get]
     @TenantId        INT,
     @EmployeeId      INT,
@@ -10,6 +11,8 @@ BEGIN
 
     SELECT e.[FullName], e.[PreferredCulture], tn.[LegalName], tn.[JurisdictionCode], t.[TemplateCode],
            a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn],
+           CAST(CASE WHEN EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) f
+                                  WHERE f.[AdoptedPolicyId] = a.[AdoptedPolicyId]) THEN 1 ELSE 0 END AS BIT) AS [IsInForce],
            (SELECT MIN(k.[SignedUtc]) FROM [tenant].[Acknowledgment] k
             WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = @EmployeeId AND k.[AdoptedPolicyId] = @AdoptedPolicyId) AS [SignedUtc]
     FROM [tenant].[Employee] e

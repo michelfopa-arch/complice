@@ -3,7 +3,9 @@
 -- No GO statements: this file is included by :r. Safe to run again.
 --
 -- A published version never changes: its row is inserted once and later runs leave it alone.
--- To change a text, add a new version (new VersionLabel and PublishedOn) with its fields.
+-- To change a text, add a new version (new VersionLabel and PublishedOn) with its fields, and say why in
+-- ChangeSummaryEn/Fr: businesses on an earlier version read it before adopting the new one.
+-- PublishedOn may be a later date: businesses see the version announced, and it becomes current that day.
 
 DECLARE @Template TABLE ([Code] VARCHAR(60), [ObligationCode] VARCHAR(60), [SortOrder] INT, [TitleEn] NVARCHAR(200), [TitleFr] NVARCHAR(200));
 INSERT INTO @Template VALUES
@@ -21,8 +23,12 @@ WHEN NOT MATCHED BY TARGET THEN
     INSERT ([JurisdictionCode], [TemplateCode], [ObligationCode], [SortOrder], [TitleEn], [TitleFr])
     VALUES ('ON', [source].[Code], [source].[ObligationCode], [source].[SortOrder], [source].[TitleEn], [source].[TitleFr]);
 
-DECLARE @TemplateVersion TABLE ([Code] VARCHAR(60), [VersionLabel] VARCHAR(20), [PublishedOn] DATE, [BodyEn] NVARCHAR(MAX), [BodyFr] NVARCHAR(MAX));
-INSERT INTO @TemplateVersion VALUES
+DECLARE @TemplateVersion TABLE
+(
+    [Code] VARCHAR(60), [VersionLabel] VARCHAR(20), [PublishedOn] DATE, [BodyEn] NVARCHAR(MAX), [BodyFr] NVARCHAR(MAX),
+    [ChangeSummaryEn] NVARCHAR(1000) NULL, [ChangeSummaryFr] NVARCHAR(1000) NULL
+);
+INSERT INTO @TemplateVersion ([Code], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr]) VALUES
 ('ohs_policy', '2026.1', '2026-12-01',
 N'## Health and Safety Policy
 {{business_name}} is committed to the health and safety of its workers. Protecting workers from injury and occupational illness is a priority and a responsibility we all share.
@@ -128,8 +134,8 @@ Cette politique et le programme qui l''applique seront révisés au moins une fo
 Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.');
 
 -- Insert-only: a version that exists is never changed.
-INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr])
-SELECT t.[TemplateId], v.[VersionLabel], v.[PublishedOn], v.[BodyEn], v.[BodyFr]
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], v.[VersionLabel], v.[PublishedOn], v.[BodyEn], v.[BodyFr], v.[ChangeSummaryEn], v.[ChangeSummaryFr]
 FROM @TemplateVersion v
 JOIN [rules].[Template] t ON t.[JurisdictionCode] = 'ON' AND t.[TemplateCode] = v.[Code]
 WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] x WHERE x.[TemplateId] = t.[TemplateId] AND x.[VersionLabel] = v.[VersionLabel]);

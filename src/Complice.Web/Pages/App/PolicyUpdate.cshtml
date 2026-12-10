@@ -1,0 +1,109 @@
+@page "{code}"
+@model Complice.Web.Pages.App.PolicyUpdateModel
+@using Complice.Core.Policies
+@{
+    var from = Model.From!;
+    var to = Model.To!;
+    var plan = Model.Plan!;
+    var culture = Model.Culture;
+    ViewData["Title"] = T["UpdTitle", to.Title(culture)];
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+
+<h1 class="h3 mb-1">@T["UpdTitle", to.Title(culture)]</h1>
+<p class="text-muted">@T["UpdIntro", from.VersionLabel, Model.Adopted!.AdoptedOn.ToLongText(), to.VersionLabel, to.PublishedOn.ToLongText()]</p>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="mb-4">
+            <h2 class="h5">@T["UpdWhyTitle"]</h2>
+            <ul class="mb-0">
+                @foreach (var reason in Model.Reasons)
+                {
+                    <li>
+                        @if (Model.Reasons.Count > 1)
+                        {
+                            <span class="fw-semibold">@T["TemplateVersionLabel", reason.VersionLabel]:</span>
+                        }
+                        @(reason.ChangeSummary(culture) ?? T["UpdNoSummary"])
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="h5">@T["UpdChangesTitle"]</h2>
+            @if (Model.Changes.Count == 0)
+            {
+                <p class="text-muted">@T["UpdNoTextChange"]</p>
+            }
+            else
+            {
+                <p class="small text-muted">@T["UpdChangesIntro"]</p>
+                @foreach (var group in Model.Changes)
+                {
+                    <div class="border rounded p-3 mb-2 bg-white">
+                        @if (group.Heading is { } heading)
+                        {
+                            <div class="small text-muted text-uppercase mb-1">@heading.PlainText</div>
+                        }
+                        @foreach (var change in group.Changes)
+                        {
+                            var removed = change.Kind == ChangeKind.Removed;
+                            <div class="d-flex gap-2 py-1 @(change.Block.Kind == BlockKind.Heading ? "fw-semibold" : "")">
+                                <span class="badge align-self-start mt-1 @(removed ? "text-bg-danger" : "text-bg-success")">@(removed ? T["UpdRemoved"] : T["UpdAdded"])</span>
+                                @if (removed)
+                                {
+                                    <del class="text-muted">@(change.Block.Kind == BlockKind.ListItem ? "• " : "")@change.Block.PlainText</del>
+                                }
+                                else
+                                {
+                                    <span>@(change.Block.Kind == BlockKind.ListItem ? "• " : "")@change.Block.PlainText</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <form method="post" class="border rounded p-3 bg-light">
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            @if (plan.MissingFields.Count > 0)
+            {
+                <p class="fw-semibold mb-2">@T["UpdNewFields"]</p>
+                @foreach (var field in plan.MissingFields)
+                {
+                    var name = $"Values[{field.FieldCode}]";
+                    var id = $"field-{field.FieldCode}";
+                    <div class="mb-3">
+                        <label for="@id" class="form-label small fw-semibold">@field.Label(culture)</label>
+                        <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
+                               maxlength="@field.MaxLength" required="@field.IsRequired" />
+                        @if (field.Hint(culture) is { } hint)
+                        {
+                            <div class="form-text">@hint</div>
+                        }
+                        @if (ViewData.ModelState[name]?.Errors.FirstOrDefault() is { } error)
+                        {
+                            <div class="text-danger small">@error.ErrorMessage</div>
+                        }
+                    </div>
+                }
+            }
+            <p class="small mb-2">@T["UpdKeepsAnswers"]</p>
+            @if (Model.SignedCount > 0)
+            {
+                <p class="small mb-2">@T["UpdResign", Model.SignedCount]</p>
+            }
+            <button type="submit" class="btn w-100 text-white mb-2" style="background:#0f6e6a">@T["UpdAdoptButton", to.VersionLabel]</button>
+            <div class="text-center small">
+                <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code">@T["UpdReviewAll"]</a>
+            </div>
+        </form>
+        <p class="small text-muted mt-2">@T["PolicyDisclaimer"]</p>
+    </div>
+</div>

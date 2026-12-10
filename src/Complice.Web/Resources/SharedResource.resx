@@ -1404,4 +1404,70 @@
   <data name="CalDownload" xml:space="preserve">
     <value>Download .ics file</value>
   </data>
+  <data name="PolicyComing" xml:space="preserve">
+    <value>Version {0} coming {1}</value>
+  </data>
+  <data name="UpdTitle" xml:space="preserve">
+    <value>New version: {0}</value>
+  </data>
+  <data name="UpdIntro" xml:space="preserve">
+    <value>You adopted version {0} on {1}. Version {2} was published on {3}.</value>
+  </data>
+  <data name="UpdWhyTitle" xml:space="preserve">
+    <value>Why it changed</value>
+  </data>
+  <data name="UpdNoSummary" xml:space="preserve">
+    <value>Corrections and clarifications to the wording.</value>
+  </data>
+  <data name="UpdChangesTitle" xml:space="preserve">
+    <value>What changes in your policy</value>
+  </data>
+  <data name="UpdChangesIntro" xml:space="preserve">
+    <value>Only the parts that change are shown, with your own answers filled in.</value>
+  </data>
+  <data name="UpdNoTextChange" xml:space="preserve">
+    <value>The wording of your policy stays the same.</value>
+  </data>
+  <data name="UpdAdded" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="UpdRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="UpdNewFields" xml:space="preserve">
+    <value>The new version needs a few more details:</value>
+  </data>
+  <data name="UpdKeepsAnswers" xml:space="preserve">
+    <value>Your other answers are kept, and the new version is adopted today.</value>
+  </data>
+  <data name="UpdResign" xml:space="preserve">
+    <value>{0} employee(s) signed the current version. They will need to sign the new one: you can send them the link right after.</value>
+  </data>
+  <data name="UpdAdoptButton" xml:space="preserve">
+    <value>Adopt version {0}</value>
+  </data>
+  <data name="UpdReviewAll" xml:space="preserve">
+    <value>Change other answers first</value>
+  </data>
+  <data name="UpdSeeChanges" xml:space="preserve">
+    <value>See what changed</value>
+  </data>
+  <data name="UpdSignAfter" xml:space="preserve">
+    <value>Adopt the new version first, then ask your employees to sign it.</value>
+  </data>
+  <data name="DashNewVersionsTitle" xml:space="preserve">
+    <value>New versions of your policies are available, usually because the law changed.</value>
+  </data>
+  <data name="DashNewVersionItem" xml:space="preserve">
+    <value>{0}: version {1}</value>
+  </data>
+  <data name="ReminderNewVersions" xml:space="preserve">
+    <value>New versions of your policies</value>
+  </data>
+  <data name="ReminderNewVersionItem" xml:space="preserve">
+    <value>{0}: version {1} is available</value>
+  </data>
+  <data name="SignLinkReplaced" xml:space="preserve">
+    <value>This policy has been replaced by a newer version. {0} will send you a new link to sign it.</value>
+  </data>
 </root>

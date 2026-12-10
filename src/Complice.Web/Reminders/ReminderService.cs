@@ -59,13 +59,16 @@ public sealed class ReminderService(
     {
         var list = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
         var unsigned = new List<UnsignedPolicy>();
-        foreach (var policy in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        var adopted = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null).ToList();
+        foreach (var policy in adopted.Where(p => !p.IsOutdated))
         {
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
             unsigned.Add(new UnsignedPolicy(policy.TemplateCode, policy.TitleEn, policy.TitleFr,
                 signatures.Count(s => s.SignedUtc is null), signatures.Count));
         }
-        return ReminderDigest.Build(list, unsigned, OntarioClock.Today);
+        var outdated = adopted.Where(p => p.IsOutdated)
+            .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel)).ToList();
+        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated);
     }
 
     /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>

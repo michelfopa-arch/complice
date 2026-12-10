@@ -32,6 +32,8 @@ public static class ReminderEmailText
                 (t["ReminderUpcomingItem", o.Title(language), o.NextReviewOn!.Value.ToLongText()].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderChanged", digest.Changed.Select(o =>
                 (t["ReminderChangedItem", o.Title(language)].Value, $"{app}/obligation/{o.ObligationCode}")));
+            Add("ReminderNewVersions", digest.Outdated.Select(p =>
+                (t["ReminderNewVersionItem", p.Title(language), p.VersionLabel].Value, $"{app}/policyupdate/{p.TemplateCode}")));
             Add("ReminderUnsigned", digest.Unsigned.Select(p =>
                 (t["ReminderUnsignedItem", p.Title(language), p.Unsigned, p.Employees].Value, $"{app}/policydocument/{p.TemplateCode}")));
 
