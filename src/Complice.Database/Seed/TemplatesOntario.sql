@@ -1,5 +1,7 @@
 -- Ontario policy templates (AD-6). Written from the Occupational Health and Safety Act and the
--- ministry's code of practice, December 2026. Information and tools, not legal advice.
+-- ministry's code of practice, and from the Employment Standards Act, 2000 (sections 21.1.2 and 41.1.1)
+-- and the ministry's guide, December 2026. Information and tools, not legal advice.
+-- {{prepared_on}} is filled by the app: the date of the business's first adoption of the template.
 -- No GO statements: this file is included by :r. Safe to run again.
 --
 -- A published version never changes: its row is inserted once and later runs leave it alone.
@@ -11,7 +13,9 @@ DECLARE @Template TABLE ([Code] VARCHAR(60), [ObligationCode] VARCHAR(60), [Sort
 INSERT INTO @Template VALUES
     ('ohs_policy',        'ohs_policy',        10, N'Health and safety policy',     N'Politique de santé et de sécurité au travail'),
     ('violence_policy',   'violence_policy',   20, N'Workplace violence policy',    N'Politique sur la violence au travail'),
-    ('harassment_policy', 'harassment_policy', 30, N'Workplace harassment policy',  N'Politique sur le harcèlement au travail');
+    ('harassment_policy', 'harassment_policy', 30, N'Workplace harassment policy',  N'Politique sur le harcèlement au travail'),
+    ('disconnect_policy', 'disconnect_policy', 40, N'Policy on disconnecting from work', N'Politique sur la déconnexion du travail'),
+    ('monitoring_policy', 'monitoring_policy', 50, N'Electronic monitoring policy', N'Politique sur la surveillance électronique');
 
 MERGE [rules].[Template] AS [target]
 USING @Template AS [source]
@@ -131,7 +135,75 @@ Le travailleur qui a porté plainte et l''auteur présumé du harcèlement, s''i
 Personne ne sera puni ni menacé pour avoir signalé du harcèlement de bonne foi ou pour avoir participé à une enquête.
 ## Révision
 Cette politique et le programme qui l''applique seront révisés au moins une fois par année.
-Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.');
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.'),
+
+('disconnect_policy', '2026.1', '2026-12-10',
+N'## Policy on Disconnecting from Work
+{{business_name}} values the time its employees spend away from work. This policy explains what we expect about work emails, calls and messages outside working hours.
+## Who this policy covers
+This policy applies to every employee of {{business_name}} in Ontario, including managers and executives.
+## What disconnecting from work means
+Disconnecting from work means not taking part in work-related communications, such as emails, phone calls, video calls or sending or reading other messages, so as to be free from performing work.
+## Outside working hours
+Employees are not expected to read or answer work emails, calls or messages outside their working hours, or during vacation, public holidays, leaves and other time off.
+We contact employees outside their working hours only in an emergency, or when they are scheduled to be on call.
+Managers avoid sending work messages outside working hours. A message sent outside working hours does not need an answer before the person''s next working day, unless it is an emergency.
+## Your other rights
+This policy does not reduce any right under the Employment Standards Act, 2000, such as the rules on hours of work, overtime, eating periods, vacation and public holidays, or under your employment contract.
+## Questions
+Questions about this policy can be sent to {{contact_name}}, {{contact_title}}.
+## Copies and records
+Each employee receives a copy of this policy within 30 days of it being prepared or changed. New employees receive a copy within 30 days of starting. We keep a copy of every version for three years after it is no longer in effect.
+Policy prepared on {{prepared_on}}. This version is dated {{adopted_on}}. Approved by {{signed_by_name}}, {{signed_by_title}}.',
+N'## Politique sur la déconnexion du travail
+{{business_name}} accorde de l''importance au temps que ses employés passent hors du travail. Cette politique explique ce que nous attendons au sujet des courriels, des appels et des messages de travail en dehors des heures de travail.
+## Personnes visées
+Cette politique s''applique à tous les employés de {{business_name}} en Ontario, y compris les gestionnaires et les cadres.
+## Ce que veut dire se déconnecter du travail
+Se déconnecter du travail, c''est ne pas participer à des communications liées au travail, comme des courriels, des appels téléphoniques, des appels vidéo ou l''envoi ou la lecture d''autres messages, afin d''être libéré de l''exécution du travail.
+## En dehors des heures de travail
+Les employés n''ont pas à lire les courriels, les appels ou les messages de travail ni à y répondre en dehors de leurs heures de travail, ni pendant leurs vacances, les jours fériés, leurs congés et leurs autres temps libres.
+Nous communiquons avec les employés en dehors de leurs heures de travail seulement en cas d''urgence ou lorsqu''ils sont de garde selon l''horaire.
+Les gestionnaires évitent d''envoyer des messages de travail en dehors des heures de travail. Un message envoyé en dehors des heures de travail n''a pas à recevoir de réponse avant le jour de travail suivant de la personne, sauf en cas d''urgence.
+## Vos autres droits
+Cette politique ne réduit aucun droit prévu par la Loi de 2000 sur les normes d''emploi, comme les règles sur les heures de travail, les heures supplémentaires, les pauses-repas, les vacances et les jours fériés, ni par votre contrat de travail.
+## Questions
+Les questions sur cette politique peuvent être adressées à {{contact_name}}, {{contact_title}}.
+## Copies et registres
+Chaque employé reçoit une copie de cette politique dans les 30 jours suivant sa préparation ou sa modification. Les nouveaux employés en reçoivent une copie dans les 30 jours suivant leur entrée en fonction. Nous conservons une copie de chaque version pendant trois ans après qu''elle a cessé d''être en vigueur.
+Politique préparée le {{prepared_on}}. Cette version est datée du {{adopted_on}}. Approuvée par {{signed_by_name}}, {{signed_by_title}}.'),
+
+('monitoring_policy', '2026.1', '2026-12-10',
+N'## Electronic Monitoring Policy
+This policy explains whether and how {{business_name}} electronically monitors its employees, and how it may use the information collected.
+## Who this policy covers
+This policy applies to every employee of {{business_name}} in Ontario, including managers and executives, whether they work at the workplace, from home or both.
+## How we monitor
+{{methods}}
+## When we monitor
+{{circumstances}}
+## How we may use the information
+{{purposes}}
+## Questions
+Questions about this policy can be sent to {{contact_name}}, {{contact_title}}.
+## Copies and records
+Each employee receives a copy of this policy within 30 days of it being prepared or changed. New employees receive a copy within 30 days of starting. We keep a copy of every version for three years after it is no longer in effect.
+Policy prepared on {{prepared_on}}. This version is dated {{adopted_on}}. Approved by {{signed_by_name}}, {{signed_by_title}}.',
+N'## Politique sur la surveillance électronique
+Cette politique explique si et comment {{business_name}} surveille électroniquement ses employés, et comment elle peut utiliser les renseignements recueillis.
+## Personnes visées
+Cette politique s''applique à tous les employés de {{business_name}} en Ontario, y compris les gestionnaires et les cadres, qu''ils travaillent au lieu de travail, à domicile ou les deux.
+## Comment nous surveillons
+{{methods}}
+## Quand nous surveillons
+{{circumstances}}
+## Comment nous pouvons utiliser les renseignements
+{{purposes}}
+## Questions
+Les questions sur cette politique peuvent être adressées à {{contact_name}}, {{contact_title}}.
+## Copies et registres
+Chaque employé reçoit une copie de cette politique dans les 30 jours suivant sa préparation ou sa modification. Les nouveaux employés en reçoivent une copie dans les 30 jours suivant leur entrée en fonction. Nous conservons une copie de chaque version pendant trois ans après qu''elle a cessé d''être en vigueur.
+Politique préparée le {{prepared_on}}. Cette version est datée du {{adopted_on}}. Approuvée par {{signed_by_name}}, {{signed_by_title}}.');
 
 -- Insert-only: a version that exists is never changed.
 INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
@@ -165,7 +237,26 @@ INSERT INTO @TemplateField VALUES
     ('harassment_policy', '2026.1', 'alternate_name',  30, N'Second person, if the first is the alleged harasser (name)', N'Deuxième personne, si la première est l''auteur présumé (nom)', N'Someone not under the first person''s authority, or an outside person such as your accountant.', N'Une personne qui ne relève pas de la première, ou une personne externe comme votre comptable.', 1, 100, NULL),
     ('harassment_policy', '2026.1', 'alternate_title', 40, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
     ('harassment_policy', '2026.1', 'signed_by_name',  50, N'Signed by (name)', N'Signé par (nom)', @SignedByHintEn, @SignedByHintFr, 1, 100, NULL),
-    ('harassment_policy', '2026.1', 'signed_by_title', 60, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL);
+    ('harassment_policy', '2026.1', 'signed_by_title', 60, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+
+    ('disconnect_policy', '2026.1', 'contact_name',    10, N'Who answers questions about the policy (name)', N'Personne qui répond aux questions sur la politique (nom)', @ReportToHintEn, @ReportToHintFr, 1, 100, NULL),
+    ('disconnect_policy', '2026.1', 'contact_title',   20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+    ('disconnect_policy', '2026.1', 'signed_by_name',  30, N'Approved by (name)', N'Approuvée par (nom)', @SignedByHintEn, @SignedByHintFr, 1, 100, NULL),
+    ('disconnect_policy', '2026.1', 'signed_by_title', 40, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+
+    ('monitoring_policy', '2026.1', 'methods',         10, N'How you monitor employees electronically', N'Comment vous surveillez électroniquement les employés',
+        N'For example: security cameras at the entrance and cash; door access cards; GPS in company vehicles; software logging use of company computers and email. If none, write: We do not electronically monitor our employees.',
+        N'Par exemple : caméras à l''entrée et à la caisse; cartes d''accès; GPS dans les véhicules; logiciel qui enregistre l''utilisation des ordinateurs et des courriels. Sinon, écrivez : Nous ne surveillons pas électroniquement nos employés.', 1, 800, NULL),
+    ('monitoring_policy', '2026.1', 'circumstances',   20, N'When you monitor', N'Quand vous surveillez',
+        N'For example: cameras record at all times; GPS is on during shifts; email is reviewed only to investigate a complaint. If you do not monitor, write: Not applicable.',
+        N'Par exemple : les caméras enregistrent en tout temps; le GPS est actif pendant les quarts; les courriels ne sont consultés que pour enquêter sur une plainte. Sinon, écrivez : Sans objet.', 1, 800, NULL),
+    ('monitoring_policy', '2026.1', 'purposes',        30, N'Why you monitor and how you may use the information', N'Pourquoi vous surveillez et comment vous pouvez utiliser les renseignements',
+        N'For example: safety of staff and customers, preventing theft, investigating incidents or complaints, and discipline if misconduct is found. If you do not monitor, write: Not applicable.',
+        N'Par exemple : sécurité du personnel et des clients, prévention du vol, enquêtes sur des incidents ou des plaintes, et mesures disciplinaires en cas d''inconduite. Sinon, écrivez : Sans objet.', 1, 800, NULL),
+    ('monitoring_policy', '2026.1', 'contact_name',    40, N'Who answers questions about the policy (name)', N'Personne qui répond aux questions sur la politique (nom)', @ReportToHintEn, @ReportToHintFr, 1, 100, NULL),
+    ('monitoring_policy', '2026.1', 'contact_title',   50, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+    ('monitoring_policy', '2026.1', 'signed_by_name',  60, N'Approved by (name)', N'Approuvée par (nom)', @SignedByHintEn, @SignedByHintFr, 1, 100, NULL),
+    ('monitoring_policy', '2026.1', 'signed_by_title', 70, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL);
 
 INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue])
 SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue]

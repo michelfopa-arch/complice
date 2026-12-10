@@ -51,13 +51,13 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
         var values = new Dictionary<string, string>();
         foreach (var field in Template!.Fields)
         {
-            var value = Values.GetValueOrDefault(field.FieldCode)?.Trim() ?? "";
-            if (value.Length > field.MaxLength) value = value[..field.MaxLength];
+            var value = PolicyValues.Clean(Values.GetValueOrDefault(field.FieldCode), field.MaxLength);
             if (field.IsRequired && value.Length == 0) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
             values[field.FieldCode] = value;
         }
         if (AdoptedOn is null) ModelState.AddModelError(nameof(AdoptedOn), t["DateRequired"]);
         else if (AdoptedOn > Today) ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
+        else values[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Latest, AdoptedOn.Value);
 
         BuildPreview();
         if (!ModelState.IsValid) return Page();
@@ -93,6 +93,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
             [TemplateRenderer.BusinessNameField] = _business!.LegalName,
             [TemplateRenderer.AdoptedOnField] = AdoptedOn?.ToLongText(),
         };
+        if (AdoptedOn is { } on && DateOnly.TryParseExact(PolicyValues.PreparedOn(Latest, on), "yyyy-MM-dd", out var preparedOn))
+            values[TemplateRenderer.PreparedOnField] = preparedOn.ToLongText();
         var labels = Template!.Fields.ToDictionary(f => f.FieldCode, f => f.Label(Culture));
         Preview = TemplateRenderer.Render(Template.Body(Culture), values,
             field => $"[{labels.GetValueOrDefault(field) ?? t["AdoptedOnLabel"]}]");

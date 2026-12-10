@@ -83,13 +83,15 @@ public class PolicyDatabaseTests : IAsyncLifetime
     [InlineData("ohs_policy")]
     [InlineData("violence_policy")]
     [InlineData("harassment_policy")]
+    [InlineData("disconnect_policy")]
+    [InlineData("monitoring_policy")]
     public async Task Every_blank_of_both_languages_is_a_field_or_filled_by_the_app(string code)
     {
         var template = await _policies.GetVersionAsync("ON", code);
         Assert.NotNull(template);
 
         var known = template!.Fields.Select(f => f.FieldCode)
-            .Append(TemplateRenderer.BusinessNameField).Append(TemplateRenderer.AdoptedOnField).ToHashSet();
+            .Append(TemplateRenderer.BusinessNameField).Append(TemplateRenderer.AdoptedOnField).Append(TemplateRenderer.PreparedOnField).ToHashSet();
         var english = TemplateRenderer.FieldsUsed(template.BodyEn);
         var french = TemplateRenderer.FieldsUsed(template.BodyFr);
 
@@ -163,6 +165,34 @@ public class PolicyDatabaseTests : IAsyncLifetime
             await connection.ExecuteAsync("DELETE FROM rules.TemplateVersion WHERE TemplateVersionId = @Id", new { Id = futureId });
         }
     }
+
+    [Fact]
+    public async Task Every_template_belongs_to_an_obligation()
+    {
+        await using var connection = await Connections.OpenAsync();
+        var orphans = await connection.QueryAsync<string>("""
+            SELECT t.TemplateCode FROM rules.Template t
+            WHERE NOT EXISTS (SELECT 1 FROM rules.Obligation o WHERE o.JurisdictionCode = t.JurisdictionCode AND o.ObligationCode = t.ObligationCode)
+            """);
+        Assert.Empty(orphans);
+    }
+
+    [Fact]
+    public void The_prepared_date_is_kept_from_the_first_adoption()
+    {
+        var first = new DateOnly(2026, 3, 1);
+        Assert.Equal("2026-03-01", PolicyValues.PreparedOn(null, first));
+
+        var earlier = new AdoptedPolicy { AdoptedOn = new DateTime(2026, 3, 1), ValuesJson = """{"prepared_on":"2025-02-15"}""" };
+        Assert.Equal("2025-02-15", PolicyValues.PreparedOn(earlier, new DateOnly(2026, 12, 10)));
+
+        var withoutDate = new AdoptedPolicy { AdoptedOn = new DateTime(2026, 3, 1), ValuesJson = "{}" };
+        Assert.Equal("2026-03-01", PolicyValues.PreparedOn(withoutDate, new DateOnly(2026, 12, 10)));
+    }
+
+    [Fact]
+    public void Long_answers_become_one_line_cut_to_the_field_length() =>
+        Assert.Equal("Cameras at the door. GPS", PolicyValues.Clean("  Cameras at the door.\r\n\r\nGPS in vans ", 24));
 
     [Fact]
     public async Task Another_business_cannot_see_the_adopted_policy()

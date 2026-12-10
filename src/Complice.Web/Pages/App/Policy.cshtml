@@ -27,8 +27,15 @@
                 var id = $"field-{field.FieldCode}";
                 <div class="mb-3">
                     <label for="@id" class="form-label small fw-semibold">@field.Label(culture)</label>
-                    <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
-                           maxlength="@field.MaxLength" required="@field.IsRequired" />
+                    @if (field.MaxLength > 200)
+                    {
+                        <textarea id="@id" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@field.IsRequired">@Model.Values.GetValueOrDefault(field.FieldCode)</textarea>
+                    }
+                    else
+                    {
+                        <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
+                               maxlength="@field.MaxLength" required="@field.IsRequired" />
+                    }
                     @if (field.Hint(culture) is { } hint)
                     {
                         <div class="form-text">@hint</div>

@@ -15,6 +15,9 @@ public static class PolicyText
         var all = new Dictionary<string, string?>(values);
         all.TryAdd(TemplateRenderer.BusinessNameField, legalName);
         all[TemplateRenderer.AdoptedOnField] = adoptedOn.ToLongText();
+        if (all.GetValueOrDefault(TemplateRenderer.PreparedOnField) is { } prepared
+            && DateOnly.TryParseExact(prepared, "yyyy-MM-dd", out var preparedOn))
+            all[TemplateRenderer.PreparedOnField] = preparedOn.ToLongText();
         return TemplateRenderer.Render(version.Body(culture), all, missing ?? (field => $"[{field}]"));
     }
 }

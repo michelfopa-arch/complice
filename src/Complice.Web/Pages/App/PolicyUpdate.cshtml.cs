@@ -47,8 +47,7 @@ public class PolicyUpdateModel(
         var values = new Dictionary<string, string>();
         foreach (var field in To!.Fields)
         {
-            var value = (Plan!.MissingFields.Contains(field) ? Values.GetValueOrDefault(field.FieldCode) : Plan.Values[field.FieldCode])?.Trim() ?? "";
-            if (value.Length > field.MaxLength) value = value[..field.MaxLength];
+            var value = PolicyValues.Clean(Plan!.MissingFields.Contains(field) ? Values.GetValueOrDefault(field.FieldCode) : Plan.Values[field.FieldCode], field.MaxLength);
             if (field.IsRequired && value.Length == 0) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
             values[field.FieldCode] = value;
         }
@@ -56,6 +55,7 @@ public class PolicyUpdateModel(
 
         // The business name at adoption time is part of the adopted text.
         values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
+        values[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Adopted, OntarioClock.Today);
 
         var result = await policies.AdoptAsync(
             UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), To.TemplateVersionId, values, OntarioClock.Today, cancellationToken);
@@ -98,7 +98,9 @@ public class PolicyUpdateModel(
         // Both texts with the same date and name, so only what the law change touches shows as changed.
         var on = OntarioClock.Today.ToDateTime(TimeOnly.MinValue);
         var before = PolicyText.Render(From, Adopted.Values, _business.LegalName, on, Culture, Label);
-        var after = PolicyText.Render(To, Plan.Values.ToDictionary(), _business.LegalName, on, Culture, Label);
+        var afterValues = Plan.Values.ToDictionary();
+        afterValues[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Adopted, OntarioClock.Today);
+        var after = PolicyText.Render(To, afterValues, _business.LegalName, on, Culture, Label);
         Changes = PolicyUpdate.Group(PolicyUpdate.Compare(before, after));
 
         SignedCount = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees.Count(s => s.SignedUtc is not null);

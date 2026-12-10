@@ -22,6 +22,9 @@ public static partial class TemplateRenderer
 {
     public const string BusinessNameField = "business_name";
     public const string AdoptedOnField = "adopted_on";
+    /// <summary>The date the business first adopted the template, kept in the answers as yyyy-MM-dd.
+    /// Some laws ask a policy to show when it was prepared as well as when it last changed.</summary>
+    public const string PreparedOnField = "prepared_on";
 
     [GeneratedRegex(@"\{\{([a-z0-9_]+)\}\}")]
     private static partial Regex Placeholder();

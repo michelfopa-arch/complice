@@ -85,6 +85,29 @@ public sealed record AdoptedPolicy
 
 public enum AdoptStatus { Adopted, FieldsMissing, InvalidDate, NotCurrent, PlanRequired }
 
+/// <summary>Dates and text kept with a business's answers.</summary>
+public static class PolicyValues
+{
+    /// <summary>
+    /// The date the policy was first prepared (yyyy-MM-dd): kept from the earlier adoption, else the earlier
+    /// adoption's date, else this adoption's date.
+    /// </summary>
+    public static string PreparedOn(AdoptedPolicy? previous, DateOnly adoptedOn)
+    {
+        if (previous?.Values.GetValueOrDefault(TemplateRenderer.PreparedOnField) is { } kept
+            && DateOnly.TryParseExact(kept, "yyyy-MM-dd", out _))
+            return kept;
+        return (previous is null ? adoptedOn : DateOnly.FromDateTime(previous.AdoptedOn)).ToString("yyyy-MM-dd");
+    }
+
+    /// <summary>An answer as one line of text, cut to the field's length: line breaks typed in a box become spaces.</summary>
+    public static string Clean(string? value, int maxLength)
+    {
+        var text = System.Text.RegularExpressions.Regex.Replace(value ?? "", @"\s+", " ").Trim();
+        return text.Length > maxLength ? text[..maxLength] : text;
+    }
+}
+
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);
 
 /// <summary>Calls the template and adoption procedures (AD-3, AD-6, AD-7).</summary>
