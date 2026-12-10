@@ -77,6 +77,11 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("signin", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+    // Employee signing links: a whole team may sign from one workplace network at a staff meeting.
+    // The token is 256 random bits, so this is only a brake, not a guard against guessing.
+    options.AddPolicy("signing", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1) }));
     // Free public tools: generous for people, a brake for scrapers.
     options.AddPolicy("tools", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",

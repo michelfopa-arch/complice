@@ -13,7 +13,7 @@ namespace Complice.Web.Pages;
 /// Public page an employee opens from their email: read the policy, confirm, type their name (AD-7).
 /// No account: the link's token is the only key, and it works once.
 /// </summary>
-[EnableRateLimiting("signin")]
+[EnableRateLimiting("signing")]
 public class SignModel(EmployeeData employees, PolicyData policies, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
@@ -52,7 +52,8 @@ public class SignModel(EmployeeData employees, PolicyData policies, IStringLocal
             ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
             return Page();
         }
-        return RedirectToPage(new { culture = Culture, token = Token });
+        // Not RedirectToPage: lowercase URLs would lowercase the token, and tokens are case-sensitive.
+        return LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(Token)}");
     }
 
     private async Task LoadAsync(CancellationToken cancellationToken)
