@@ -1,0 +1,108 @@
+@page "/guides/{slug}"
+@model Complice.Web.Pages.Guides.DetailModel
+@{
+    var culture = Model.Culture;
+    var guide = Model.Guide!;
+    var text = guide.Text(culture);
+    ViewData["Title"] = text.Title;
+    ViewData["Description"] = text.Description;
+    ViewData["AlternatePath"] = $"/{(culture == "fr" ? "en" : "fr")}/guides/{guide.SlugFor(culture == "fr" ? "en" : "fr")}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <p class="small"><a asp-page="/Guides/Index" asp-route-culture="@culture">← @T["GuidesBack"]</a></p>
+
+        <article>
+            <h1 class="h3 mb-2">@text.Title</h1>
+            <p class="small text-muted mb-3">@T["GuideUpdated", guide.Updated.ToLongText()]</p>
+
+            <div class="p-3 rounded mb-4 fs-6" style="background:#e6f2f1">
+                <p class="fw-semibold mb-0">@text.Answer</p>
+            </div>
+
+            <section class="mb-4">
+                <h2 class="h5">@T["GuideWhoTitle"]</h2>
+                <ul>
+                    @foreach (var line in text.Who)
+                    {
+                        <li>@line</li>
+                    }
+                </ul>
+            </section>
+
+            <section class="mb-4">
+                <h2 class="h5">@T["GuideStepsTitle"]</h2>
+                <ol>
+                    @foreach (var step in text.Steps)
+                    {
+                        <li class="mb-1">@step</li>
+                    }
+                </ol>
+            </section>
+
+            @if (text.Notes is { Count: > 0 } notes)
+            {
+                <section class="mb-4">
+                    <h2 class="h5">@T["GuideNotesTitle"]</h2>
+                    <ul>
+                        @foreach (var note in notes)
+                        {
+                            <li>@note</li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <aside class="my-4 p-4 rounded border">
+                <h2 class="h5">@T["GuideNextTitle"]</h2>
+                <p>@text.NextText</p>
+                <a class="btn text-white" style="background:#0f6e6a" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
+            </aside>
+
+            @if (Model.Rules.Count > 0)
+            {
+                <section class="mb-4">
+                    <h2 class="h6">@T["GuideRulesTitle"]</h2>
+                    <ul class="small">
+                        @foreach (var rule in Model.Rules)
+                        {
+                            <li><a asp-page="/Obligations/Detail" asp-route-culture="@culture" asp-route-slug="@rule.Slug">@rule.Title(culture)</a></li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <section class="mb-4">
+                <h2 class="h6">@T["PublicSourcesTitle"]</h2>
+                <ul class="small">
+                    @foreach (var source in guide.Sources)
+                    {
+                        <li>
+                            <a href="@source.Link(culture)" target="_blank" rel="noopener">@source.Title(culture)</a>
+                            @if (culture == "fr" && source.UrlFr is null)
+                            {
+                                <span class="text-muted">@T["SourceInEnglish"]</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </section>
+        </article>
+
+        @if (Model.Related.Count > 0)
+        {
+            <section class="mt-4">
+                <h2 class="h6">@T["GuideRelatedTitle"]</h2>
+                <ul class="small">
+                    @foreach (var other in Model.Related)
+                    {
+                        <li><a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@other.SlugFor(culture)">@other.Text(culture).Title</a></li>
+                    }
+                </ul>
+            </section>
+        }
+
+        <p class="small text-muted mt-4">@T["PublicDisclaimer"]</p>
+    </div>
+</div>

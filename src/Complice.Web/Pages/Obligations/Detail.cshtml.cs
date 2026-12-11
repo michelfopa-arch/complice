@@ -10,6 +10,7 @@ public class DetailModel(ObligationData obligations, JurisdictionData jurisdicti
 {
     public string Culture => Cultures.Current(HttpContext);
     public string JurisdictionName { get; private set; } = "";
+    public string JurisdictionCode { get; private set; } = "";
     public PublicObligation? Obligation { get; private set; }
     public IReadOnlyList<PublicObligation> Related { get; private set; } = [];
 
@@ -19,6 +20,7 @@ public class DetailModel(ObligationData obligations, JurisdictionData jurisdicti
     public async Task<IActionResult> OnGetAsync(string slug, CancellationToken cancellationToken)
     {
         var code = RequestJurisdiction.Get(HttpContext);
+        JurisdictionCode = code;
         var all = await obligations.PublicListAsync(code, cancellationToken: cancellationToken);
         var wanted = PublicObligation.FromSlug(slug);
         Obligation = all.FirstOrDefault(o => o.ObligationCode == wanted);

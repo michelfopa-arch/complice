@@ -1,0 +1,49 @@
+{
+  "slug": "health-and-safety-policy",
+  "slugFr": "politique-sante-securite",
+  "group": "policies",
+  "order": 7,
+  "updated": "2026-12-11",
+  "next": { "page": "/Obligations/Detail", "slug": "ohs-policy" },
+  "obligations": ["ohs_policy"],
+  "sources": [
+    { "en": "Occupational Health and Safety Act, clause 25(2)(j)", "fr": "Loi sur la santé et la sécurité au travail, alinéa 25(2)j)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" }
+  ],
+  "en": {
+    "title": "Written health and safety policy in Ontario: who needs one",
+    "description": "Ontario employers with more than 5 workers regularly employed must write a health and safety policy, post it, review it every year and keep a program to carry it out.",
+    "answer": "If you regularly employ more than 5 workers in Ontario, you must write a health and safety policy, post it at work, review it at least once a year and keep a program to carry it out.",
+    "who": [
+      "Employers with 6 or more workers regularly employed at a workplace.",
+      "With 5 or fewer, a written policy is not required, but every other health and safety duty still applies."
+    ],
+    "steps": [
+      "Write a short statement of your commitment to health and safety, signed by the most senior person in the business.",
+      "Say who is responsible for what: owner, supervisors, workers.",
+      "Set up the program: inspections, training, reporting hazards and injuries.",
+      "Post the policy where workers can see it.",
+      "Review it at least once a year and record the date."
+    ],
+    "nextText": "Complice has a bilingual health and safety policy template, and reminds you when the yearly review is due. One adopted policy is free.",
+    "nextButton": "See the rule and its template"
+  },
+  "fr": {
+    "title": "Politique écrite de santé et sécurité en Ontario : qui en a besoin",
+    "description": "Les employeurs de l'Ontario qui emploient régulièrement plus de 5 travailleurs doivent rédiger une politique de santé et sécurité, l'afficher, la réviser chaque année et maintenir un programme pour l'appliquer.",
+    "answer": "Si vous employez régulièrement plus de 5 travailleurs en Ontario, vous devez rédiger une politique de santé et sécurité, l'afficher au travail, la réviser au moins une fois par année et maintenir un programme pour l'appliquer.",
+    "who": [
+      "Les employeurs qui emploient régulièrement 6 travailleurs ou plus dans un lieu de travail.",
+      "Avec 5 ou moins, une politique écrite n'est pas obligatoire, mais toutes les autres obligations de santé et sécurité s'appliquent."
+    ],
+    "steps": [
+      "Rédigez un court énoncé de votre engagement envers la santé et la sécurité, signé par la personne la plus haut placée de l'entreprise.",
+      "Précisez qui est responsable de quoi : propriétaire, superviseurs, personnel.",
+      "Mettez en place le programme : inspections, formation, signalement des dangers et des blessures.",
+      "Affichez la politique à la vue du personnel.",
+      "Révisez-la au moins une fois par année et notez la date."
+    ],
+    "nextText": "Complice offre un modèle bilingue de politique de santé et sécurité et vous rappelle la révision annuelle. Une politique adoptée est gratuite.",
+    "nextButton": "Voir la règle et son modèle"
+  }
+}

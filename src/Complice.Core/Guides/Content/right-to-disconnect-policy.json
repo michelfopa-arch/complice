@@ -1,0 +1,55 @@
+{
+  "slug": "right-to-disconnect-policy",
+  "slugFr": "politique-deconnexion",
+  "group": "policies",
+  "order": 8,
+  "updated": "2026-12-11",
+  "next": { "page": "/Obligations/Detail", "slug": "disconnect-policy" },
+  "obligations": ["disconnect_policy"],
+  "sources": [
+    { "en": "Employment Standards Act, section 21.1.2", "fr": "Loi sur les normes d'emploi, article 21.1.2", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "Your guide to the Employment Standards Act: Written policy on disconnecting from work", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la déconnexion du travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work" }
+  ],
+  "en": {
+    "title": "Right to disconnect policy in Ontario: who needs one and what to include",
+    "description": "Ontario employers with 25 or more employees on January 1 must have a written policy on disconnecting from work before March 1 of that year.",
+    "answer": "If you have 25 or more employees in Ontario on January 1, you must have a written policy on disconnecting from work for all employees before March 1 of that year. The law does not say what the policy must allow: you decide, but you must write it down.",
+    "who": [
+      "Employers with 25 or more employees in Ontario on January 1 of the year. Hiring or losing staff later in the year does not change it for that year.",
+      "The policy covers all employees, including managers."
+    ],
+    "steps": [
+      "Count your employees on January 1, including part-time employees.",
+      "Write the policy: when employees are expected to answer emails, calls and messages outside working hours, and when they are not.",
+      "Add the date it was prepared and the date of any change.",
+      "Give each employee a copy, and give new employees a copy within 30 days of hiring them.",
+      "Keep a copy of every version for 3 years after it stops applying."
+    ],
+    "notes": [
+      "The policy does not create a new right to refuse work outside hours: it records your rules."
+    ],
+    "nextText": "Complice has a bilingual disconnecting-from-work template and tracks who received and signed it. One adopted policy is free.",
+    "nextButton": "See the rule and its template"
+  },
+  "fr": {
+    "title": "Politique de déconnexion en Ontario : qui doit l'avoir et quoi y inclure",
+    "description": "Les employeurs de l'Ontario qui ont 25 employés ou plus le 1er janvier doivent avoir une politique écrite sur la déconnexion du travail avant le 1er mars de cette année.",
+    "answer": "Si vous avez 25 employés ou plus en Ontario le 1er janvier, vous devez avoir une politique écrite sur la déconnexion du travail pour tout votre personnel avant le 1er mars de cette année. La loi ne dit pas ce que la politique doit permettre : vous décidez, mais vous devez l'écrire.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus en Ontario le 1er janvier de l'année. Embaucher ou perdre du personnel plus tard dans l'année ne change rien pour cette année.",
+      "La politique vise tout le personnel, y compris les gestionnaires."
+    ],
+    "steps": [
+      "Comptez vos employés au 1er janvier, y compris le temps partiel.",
+      "Rédigez la politique : quand le personnel doit répondre aux courriels, appels et messages en dehors des heures de travail, et quand il n'a pas à le faire.",
+      "Indiquez la date de rédaction et la date de chaque modification.",
+      "Remettez-en un exemplaire à chaque employé, et aux nouveaux employés dans les 30 jours suivant leur embauche.",
+      "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
+    ],
+    "notes": [
+      "La politique ne crée pas de nouveau droit de refuser le travail hors des heures : elle consigne vos règles."
+    ],
+    "nextText": "Complice offre un modèle bilingue de politique de déconnexion et suit qui l'a reçue et signée. Une politique adoptée est gratuite.",
+    "nextButton": "Voir la règle et son modèle"
+  }
+}

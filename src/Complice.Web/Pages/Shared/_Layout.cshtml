@@ -17,7 +17,7 @@
         <meta name="robots" content="noindex" />
     }
     <link rel="alternate" hreflang="@(language)-CA" href="@(Context.Request.Path)@(Context.Request.QueryString)" />
-    <link rel="alternate" hreflang="@(language == "fr" ? "en-CA" : "fr-CA")" href="@Cultures.AlternatePath(Context)" />
+    <link rel="alternate" hreflang="@(language == "fr" ? "en-CA" : "fr-CA")" href="@(ViewData["AlternatePath"] as string ?? Cultures.AlternatePath(Context))" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -50,10 +50,14 @@
                     {
                         <li class="nav-item"><a class="nav-link" asp-page="/Obligations/Index" asp-route-culture="@language">@T["NavRules"]</a></li>
                         <li class="nav-item"><a class="nav-link" asp-page="/Tools/Index" asp-route-culture="@language">@T["NavTools"]</a></li>
+                        @if (RequestJurisdiction.Get(Context) == "ON")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-page="/Guides/Index" asp-route-culture="@language">@T["NavGuides"]</a></li>
+                        }
                         <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
                     }
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" href="@Cultures.AlternatePath(Context)" lang="@(language == "fr" ? "en" : "fr")">@T["LanguageSwitch"]</a>
+                        <a class="nav-link fw-semibold" href="@(ViewData["AlternatePath"] as string ?? Cultures.AlternatePath(Context))" lang="@(language == "fr" ? "en" : "fr")">@T["LanguageSwitch"]</a>
                     </li>
                 </ul>
             </div>

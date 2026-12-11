@@ -1,0 +1,47 @@
+{
+  "slug": "ai-in-hiring-disclosure",
+  "slugFr": "ia-tri-candidatures",
+  "group": "hiring",
+  "order": 4,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/JobPostingChecker" },
+  "obligations": ["ai_disclosure"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
+  ],
+  "en": {
+    "title": "Using AI to screen applicants in Ontario: what to disclose",
+    "description": "Ontario employers with 25 or more employees who use artificial intelligence to screen, assess or select applicants must say so in each public job posting since January 1, 2026.",
+    "answer": "If you have 25 or more employees and use artificial intelligence to screen, assess or select applicants, each public job posting must say so. A short sentence in the posting is enough.",
+    "who": [
+      "Employers with 25 or more employees on the day the job is posted, since January 1, 2026.",
+      "Any AI that screens, assesses or selects applicants: ranking or filtering in a job board or hiring software counts, even if a person makes the final choice."
+    ],
+    "steps": [
+      "Ask your job board or hiring software provider whether it ranks, scores or filters applicants automatically.",
+      "If it does, add a sentence such as: \"We use artificial intelligence to help screen applications for this position.\"",
+      "Put it in every public posting where that tool is used.",
+      "Review the wording when you change tools."
+    ],
+    "nextText": "The free checker asks whether you use AI and checks that your posting says so.",
+    "nextButton": "Check a job posting"
+  },
+  "fr": {
+    "title": "Utiliser l'IA pour trier les candidatures en Ontario : quoi divulguer",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus qui utilisent l'intelligence artificielle pour trier, évaluer ou choisir des candidatures doivent l'indiquer dans chaque offre d'emploi publique.",
+    "answer": "Si vous avez 25 employés ou plus et utilisez l'intelligence artificielle pour trier, évaluer ou choisir des candidatures, chaque offre d'emploi publique doit l'indiquer. Une courte phrase dans l'offre suffit.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus le jour de la publication, depuis le 1er janvier 2026.",
+      "Toute IA qui trie, évalue ou choisit des candidatures : le classement ou le filtrage automatique d'un site d'emploi ou d'un logiciel d'embauche compte, même si une personne fait le choix final."
+    ],
+    "steps": [
+      "Demandez à votre site d'emploi ou au fournisseur de votre logiciel d'embauche s'il classe, note ou filtre les candidatures automatiquement.",
+      "Si c'est le cas, ajoutez une phrase comme : « Nous utilisons l'intelligence artificielle pour aider à trier les candidatures à ce poste. »",
+      "Mettez-la dans chaque offre publique où cet outil est utilisé.",
+      "Revoyez le texte quand vous changez d'outil."
+    ],
+    "nextText": "Le vérificateur gratuit vous demande si vous utilisez l'IA et vérifie que votre offre l'indique.",
+    "nextButton": "Vérifier une offre d'emploi"
+  }
+}

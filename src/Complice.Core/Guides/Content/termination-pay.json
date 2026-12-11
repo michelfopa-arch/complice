@@ -1,0 +1,55 @@
+{
+  "slug": "termination-pay",
+  "slugFr": "indemnite-licenciement",
+  "group": "pay",
+  "order": 13,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/TerminationPay" },
+  "obligations": [],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Termination of employment", "fr": "Guide de la Loi sur les normes d'emploi : licenciement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" },
+    { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Termination pay in Ontario: how much notice you owe",
+    "description": "Ontario's minimum notice of termination: 1 week under a year, 2 weeks from 1 to 3 years, then a week per year up to 8 weeks. Or termination pay instead.",
+    "answer": "After 3 months of employment, an Ontario employee who is let go is owed written notice or termination pay instead: 1 week under 1 year, 2 weeks from 1 to under 3 years, then 1 week per completed year, up to 8 weeks.",
+    "who": [
+      "Employees with 3 months or more of continuous employment.",
+      "Not owed in some cases, such as wilful misconduct or a fixed-term contract that ends as agreed. Mass terminations of 50 or more employees have longer notice."
+    ],
+    "steps": [
+      "Count the completed years and months from the first day of work to the last.",
+      "Find the notice weeks: 1 week under 1 year, 2 weeks from 1 to under 3 years, 3 weeks at 3 years, up to 8 weeks at 8 years or more.",
+      "Give written notice that long in advance, or pay the regular wages for those weeks instead, or a mix of both.",
+      "Keep paying benefit plan contributions during the notice period, even when you pay instead of notice.",
+      "Pay termination pay by the later of 7 days after the job ends or the next regular pay day."
+    ],
+    "notes": [
+      "These are minimums. An employment contract or the courts can require more."
+    ],
+    "nextText": "Enter the start and end dates in the free calculator to get the notice weeks and termination pay.",
+    "nextButton": "Calculate termination pay"
+  },
+  "fr": {
+    "title": "Indemnité de licenciement en Ontario : combien de préavis vous devez",
+    "description": "Le préavis minimal de licenciement en Ontario : 1 semaine sous un an, 2 semaines de 1 à 3 ans, puis une semaine par année jusqu'à 8 semaines. Ou une indemnité à la place.",
+    "answer": "Après 3 mois d'emploi, une personne licenciée en Ontario a droit à un préavis écrit ou à une indemnité de licenciement à la place : 1 semaine sous 1 an, 2 semaines de 1 an à moins de 3 ans, puis 1 semaine par année complète, jusqu'à 8 semaines.",
+    "who": [
+      "Les personnes employées depuis 3 mois ou plus sans interruption.",
+      "Non dû dans certains cas, comme une inconduite délibérée ou un contrat à durée déterminée qui se termine comme prévu. Les licenciements collectifs de 50 employés ou plus ont des préavis plus longs."
+    ],
+    "steps": [
+      "Comptez les années et mois complets entre le premier et le dernier jour de travail.",
+      "Trouvez les semaines de préavis : 1 semaine sous 1 an, 2 semaines de 1 an à moins de 3 ans, 3 semaines à 3 ans, jusqu'à 8 semaines à 8 ans ou plus.",
+      "Donnez un préavis écrit de cette durée, ou payez le salaire normal de ces semaines à la place, ou une combinaison des deux.",
+      "Continuez de verser les cotisations aux régimes d'avantages sociaux pendant la période de préavis, même si vous payez à la place du préavis.",
+      "Versez l'indemnité au plus tard 7 jours après la fin de l'emploi ou le jour de paie normal suivant, selon la date la plus tardive."
+    ],
+    "notes": [
+      "Ce sont des minimums. Un contrat de travail ou les tribunaux peuvent exiger plus."
+    ],
+    "nextText": "Entrez les dates de début et de fin dans le calculateur gratuit pour obtenir les semaines de préavis et l'indemnité.",
+    "nextButton": "Calculer l'indemnité de licenciement"
+  }
+}

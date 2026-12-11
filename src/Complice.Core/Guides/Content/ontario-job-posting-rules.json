@@ -1,0 +1,57 @@
+{
+  "slug": "ontario-job-posting-rules",
+  "slugFr": "regles-offres-emploi-ontario",
+  "group": "hiring",
+  "order": 1,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/JobPostingChecker" },
+  "obligations": ["job_postings", "ai_disclosure"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
+  ],
+  "en": {
+    "title": "Ontario job posting rules for 2026: what must be included",
+    "description": "Since January 1, 2026, Ontario employers with 25 or more employees must show pay, say if the job is vacant, disclose AI screening and drop Canadian experience in public job postings.",
+    "answer": "Since January 1, 2026, if you have 25 or more employees on the day you post a public job ad, the ad must give the expected pay or a pay range, say whether the job is an existing vacancy and say if you use AI to screen applicants. It cannot require Canadian experience.",
+    "who": [
+      "Employers with 25 or more employees on the day the job is posted. Under 25, these rules do not apply.",
+      "Publicly advertised postings: job boards, your website, social media. Internal-only postings and general \"we are hiring\" ads are not covered.",
+      "Jobs done in Ontario, or partly in Ontario."
+    ],
+    "steps": [
+      "Add the expected pay or a pay range. The range can be at most $50,000 wide. Jobs paying over $200,000 a year do not need it.",
+      "Say whether the posting is for an existing vacancy, or for a role you are not yet filling.",
+      "If AI screens, assesses or selects applicants, say so in the posting.",
+      "Remove any Canadian experience requirement from the posting and its application form.",
+      "Tell each applicant you interviewed whether a hiring decision was made, within 45 days of their last interview."
+    ],
+    "notes": [
+      "The rules count employees, not only full-time staff: part-time employees count too."
+    ],
+    "nextText": "Paste your job ad into the free checker: it flags missing pay, AI and vacancy statements, and Canadian experience requirements.",
+    "nextButton": "Check a job posting"
+  },
+  "fr": {
+    "title": "Règles des offres d'emploi en Ontario en 2026 : ce qui doit y figurer",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus doivent indiquer le salaire, préciser si le poste est vacant, mentionner l'IA et ne plus exiger d'expérience canadienne.",
+    "answer": "Depuis le 1er janvier 2026, si vous avez 25 employés ou plus le jour où vous publiez une offre d'emploi, elle doit indiquer le salaire prévu ou une fourchette, préciser s'il s'agit d'un poste vacant existant et mentionner l'utilisation de l'IA pour trier les candidatures. Elle ne peut pas exiger d'expérience canadienne.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus le jour de la publication. Sous 25, ces règles ne s'appliquent pas.",
+      "Les offres annoncées publiquement : sites d'emploi, votre site Web, réseaux sociaux. Les offres seulement internes et les annonces générales « Nous embauchons » ne sont pas visées.",
+      "Les emplois exercés en Ontario, ou en partie en Ontario."
+    ],
+    "steps": [
+      "Indiquez le salaire prévu ou une fourchette. L'écart peut être d'au plus 50 000 $. Ce n'est pas requis pour un emploi payé plus de 200 000 $ par année.",
+      "Précisez si l'offre vise un poste vacant existant ou un poste que vous ne pourvoyez pas encore.",
+      "Si l'IA trie, évalue ou choisit les candidatures, indiquez-le dans l'offre.",
+      "Retirez toute exigence d'expérience canadienne de l'offre et du formulaire de candidature.",
+      "Dites à chaque personne reçue en entrevue si une décision d'embauche a été prise, dans les 45 jours suivant sa dernière entrevue."
+    ],
+    "notes": [
+      "Les règles comptent tous les employés, pas seulement le temps plein : le temps partiel compte aussi."
+    ],
+    "nextText": "Collez votre offre dans le vérificateur gratuit : il signale le salaire, la mention de l'IA ou du poste vacant qui manquent, et les exigences d'expérience canadienne.",
+    "nextButton": "Vérifier une offre d'emploi"
+  }
+}

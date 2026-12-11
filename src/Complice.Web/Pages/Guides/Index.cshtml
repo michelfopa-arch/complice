@@ -1,0 +1,30 @@
+@page "/guides"
+@model Complice.Web.Pages.Guides.IndexModel
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["GuidesTitle"];
+    ViewData["Description"] = T["GuidesDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["GuidesTitle"]</h1>
+        <p class="lead fs-6">@T["GuidesIntro"]</p>
+        @foreach (var group in Model.Groups)
+        {
+            <section class="mt-4">
+                <h2 class="h5">@T["GuideGroup_" + group.Key]</h2>
+                <ul class="list-unstyled">
+                    @foreach (var guide in group)
+                    {
+                        var text = guide.Text(culture);
+                        <li class="mb-3">
+                            <a class="fw-semibold" style="color:#0f6e6a" asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@text.Title</a>
+                            <div class="small text-muted">@text.Description</div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+</div>

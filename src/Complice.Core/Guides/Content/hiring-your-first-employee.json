@@ -1,0 +1,50 @@
+{
+  "slug": "hiring-your-first-employee",
+  "slugFr": "embaucher-premier-employe",
+  "group": "situations",
+  "order": 18,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": ["wsib_registration", "esa_poster", "ohs_poster", "awareness_training", "violence_policy", "harassment_policy"],
+  "sources": [
+    { "en": "WSIB: Registration questions and answers", "fr": "CSPAAT : questions et réponses sur l'inscription", "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs" },
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },
+    { "en": "Your guide to the Employment Standards Act", "fr": "Guide de la Loi sur les normes d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0" }
+  ],
+  "en": {
+    "title": "Hiring your first employee in Ontario: the checklist",
+    "description": "What an Ontario business must do when hiring its first employee: WSIB, payroll account, posters, training, violence and harassment policies, and records.",
+    "answer": "Before or right after your first hire in Ontario, register with WSIB if your industry requires it, open a payroll account with the Canada Revenue Agency, put up the health and safety poster, give the employment standards poster, have the employee take awareness training, and have violence and harassment policies.",
+    "who": [
+      "Any Ontario business hiring its first employee, full-time or part-time.",
+      "Contractors are not employees, but calling someone a contractor does not make them one: what matters is how the work is done."
+    ],
+    "steps": [
+      "Register with WSIB within 10 days of hiring, if your industry is covered.",
+      "Open a payroll program account with the Canada Revenue Agency to withhold income tax, CPP and EI.",
+      "Post the health and safety poster and a copy of the Occupational Health and Safety Act, and give the employee the employment standards poster within 30 days.",
+      "Have the employee complete basic health and safety awareness training, and keep the record.",
+      "Write your workplace violence and harassment policies and programs, and keep pay and hours records."
+    ],
+    "nextText": "Answer a few questions in the free quiz to get the full list of rules for your business, then track them in a free account.",
+    "nextButton": "Which rules apply to me?"
+  },
+  "fr": {
+    "title": "Embaucher votre premier employé en Ontario : la liste de vérification",
+    "description": "Ce qu'une entreprise de l'Ontario doit faire en embauchant son premier employé : CSPAAT, compte de paie, affiches, formation, politiques sur la violence et le harcèlement, et registres.",
+    "answer": "Avant ou juste après votre première embauche en Ontario, inscrivez-vous à la CSPAAT si votre secteur l'exige, ouvrez un compte de paie auprès de l'Agence du revenu du Canada, affichez l'affiche de santé et sécurité, remettez l'affiche sur les normes d'emploi, faites suivre la formation de sensibilisation et ayez des politiques sur la violence et le harcèlement.",
+    "who": [
+      "Toute entreprise de l'Ontario qui embauche son premier employé, à temps plein ou partiel.",
+      "Une personne entrepreneure n'est pas une personne employée, mais l'appeler ainsi ne suffit pas : c'est la façon dont le travail se fait qui compte."
+    ],
+    "steps": [
+      "Inscrivez-vous à la CSPAAT dans les 10 jours suivant l'embauche, si votre secteur est couvert.",
+      "Ouvrez un compte de programme de retenues sur la paie auprès de l'Agence du revenu du Canada pour retenir l'impôt, le RPC et l'AE.",
+      "Affichez l'affiche de santé et sécurité et un exemplaire de la Loi sur la santé et la sécurité au travail, et remettez l'affiche sur les normes d'emploi dans les 30 jours.",
+      "Faites suivre la formation de base de sensibilisation à la santé et à la sécurité, et conservez le registre.",
+      "Rédigez vos politiques et programmes sur la violence et le harcèlement au travail, et tenez des registres de salaire et d'heures."
+    ],
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour obtenir la liste complète des règles pour votre entreprise, puis suivez-les dans un compte gratuit.",
+    "nextButton": "Quelles règles s'appliquent à moi?"
+  }
+}

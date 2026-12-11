@@ -1,0 +1,51 @@
+{
+  "slug": "public-holiday-pay",
+  "slugFr": "paie-jours-feries",
+  "group": "pay",
+  "order": 16,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/HolidayPay" },
+  "obligations": [],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Public holidays", "fr": "Guide de la Loi sur les normes d'emploi : jours fériés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays" },
+    { "en": "Employment Standards Act, Part X", "fr": "Loi sur les normes d'emploi, partie X", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Public holiday pay in Ontario: how to calculate it",
+    "description": "Ontario public holiday pay is the regular wages and vacation pay of the 4 work weeks before the holiday's week, divided by 20. Who qualifies and what is owed for working that day.",
+    "answer": "Add the regular wages earned and the vacation pay payable in the 4 work weeks before the work week of the holiday, and divide by 20. That is the public holiday pay.",
+    "who": [
+      "Employees full-time or part-time, however long they have worked for you.",
+      "They must work their last scheduled day before the holiday and their first scheduled day after it, unless they had reasonable cause not to.",
+      "Ontario has 9 public holidays: New Year's Day, Family Day, Good Friday, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day."
+    ],
+    "steps": [
+      "Find the 4 complete work weeks before the week of the holiday.",
+      "Add the regular wages earned in those weeks, without overtime or premium pay, and any vacation pay payable for them.",
+      "Divide by 20.",
+      "If the employee works on the holiday, pay regular wages plus another day off with holiday pay, or, with their written agreement, holiday pay plus 1½ times the regular rate for the hours worked.",
+      "If the holiday falls on a day off or during vacation, give another day off with holiday pay, or holiday pay alone if the employee agrees in writing."
+    ],
+    "nextText": "Pick the holiday in the free calculator, enter the wages and see the pay and the 4 weeks to count.",
+    "nextButton": "Calculate public holiday pay"
+  },
+  "fr": {
+    "title": "Paie des jours fériés en Ontario : comment la calculer",
+    "description": "En Ontario, la paie de jour férié est le salaire normal et la paie de vacances des 4 semaines de travail avant la semaine du jour férié, divisés par 20. Qui y a droit et ce qui est dû pour travailler ce jour-là.",
+    "answer": "Additionnez le salaire normal gagné et la paie de vacances payable pendant les 4 semaines de travail avant la semaine du jour férié, et divisez par 20. C'est la paie de jour férié.",
+    "who": [
+      "Les personnes employées à temps plein ou partiel, peu importe depuis quand elles travaillent pour vous.",
+      "Elles doivent travailler leur dernier jour prévu avant le jour férié et leur premier jour prévu après, sauf motif raisonnable.",
+      "L'Ontario compte 9 jours fériés : le jour de l'An, le jour de la Famille, le Vendredi saint, la fête de Victoria, la fête du Canada, la fête du Travail, l'Action de grâce, Noël et le lendemain de Noël."
+    ],
+    "steps": [
+      "Trouvez les 4 semaines de travail complètes avant la semaine du jour férié.",
+      "Additionnez le salaire normal gagné pendant ces semaines, sans heures supplémentaires ni salaire majoré, et la paie de vacances payable pour ces semaines.",
+      "Divisez par 20.",
+      "Si la personne travaille pendant le jour férié, versez son salaire normal et accordez un autre jour de congé payé, ou, avec son accord écrit, la paie de jour férié plus 1½ fois le taux normal pour les heures travaillées.",
+      "Si le jour férié tombe un jour de congé ou pendant les vacances, accordez un autre jour de congé payé, ou seulement la paie si la personne l'accepte par écrit."
+    ],
+    "nextText": "Choisissez le jour férié dans le calculateur gratuit, entrez le salaire et obtenez la paie et les 4 semaines à compter.",
+    "nextButton": "Calculer la paie de jour férié"
+  }
+}

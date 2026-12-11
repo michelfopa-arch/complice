@@ -1,0 +1,48 @@
+{
+  "slug": "vacation-pay",
+  "slugFr": "paie-de-vacances",
+  "group": "pay",
+  "order": 15,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/VacationPay" },
+  "obligations": [],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Vacation", "fr": "Guide de la Loi sur les normes d'emploi : vacances", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" }
+  ],
+  "en": {
+    "title": "Vacation pay in Ontario: 4% or 6%?",
+    "description": "Ontario vacation pay is 4% of gross wages and 2 weeks of vacation under 5 years of employment, and 6% and 3 weeks from 5 years.",
+    "answer": "Under 5 years of employment, an Ontario employee earns at least 2 weeks of vacation and 4% of gross wages as vacation pay. From 5 years, it is at least 3 weeks and 6%.",
+    "who": [
+      "Most employees, full-time, part-time, temporary and students. Some jobs have special rules.",
+      "The 5 years count from the start of employment, not from a calendar date."
+    ],
+    "steps": [
+      "Find how long the employee has worked for you: under 5 years or 5 years and more.",
+      "Apply 4% or 6% to the gross wages earned in the vacation entitlement year, not counting vacation pay itself.",
+      "Pay it before the vacation, or on each pay if the employee agrees in writing, with the amount shown on the pay stub.",
+      "Schedule the vacation within 10 months after the end of the year it was earned.",
+      "Pay any vacation pay still owed when employment ends."
+    ],
+    "nextText": "The free calculator gives the vacation weeks and the vacation pay from the gross wages.",
+    "nextButton": "Calculate vacation pay"
+  },
+  "fr": {
+    "title": "Paie de vacances en Ontario : 4 % ou 6 %?",
+    "description": "En Ontario, la paie de vacances est de 4 % du salaire brut et de 2 semaines de vacances sous 5 ans d'emploi, et de 6 % et 3 semaines à partir de 5 ans.",
+    "answer": "Sous 5 ans d'emploi, une personne employée en Ontario a droit à au moins 2 semaines de vacances et à 4 % du salaire brut en paie de vacances. À partir de 5 ans, c'est au moins 3 semaines et 6 %.",
+    "who": [
+      "La plupart des personnes employées : temps plein, temps partiel, temporaires et étudiantes. Certains emplois ont des règles particulières.",
+      "Les 5 ans se comptent depuis le début de l'emploi, pas depuis une date du calendrier."
+    ],
+    "steps": [
+      "Vérifiez depuis combien de temps la personne travaille pour vous : moins de 5 ans, ou 5 ans et plus.",
+      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence, sans compter la paie de vacances elle-même.",
+      "Versez-la avant les vacances, ou à chaque paie si la personne l'accepte par écrit, avec le montant indiqué sur le relevé de paie.",
+      "Placez les vacances dans les 10 mois suivant la fin de l'année où elles ont été acquises.",
+      "Versez toute paie de vacances encore due à la fin de l'emploi."
+    ],
+    "nextText": "Le calculateur gratuit donne les semaines de vacances et la paie de vacances à partir du salaire brut.",
+    "nextButton": "Calculer la paie de vacances"
+  }
+}

@@ -2157,4 +2157,55 @@
   <data name="Holiday_boxing_day" xml:space="preserve">
     <value>Boxing Day</value>
   </data>
+  <data name="NavGuides" xml:space="preserve">
+    <value>Guides</value>
+  </data>
+  <data name="GuidesTitle" xml:space="preserve">
+    <value>Ontario employer guides</value>
+  </data>
+  <data name="GuidesDescription" xml:space="preserve">
+    <value>Plain answers to common Ontario employer questions: job postings, required policies, pay and termination, and hiring. Free, in English and French.</value>
+  </data>
+  <data name="GuidesIntro" xml:space="preserve">
+    <value>Short answers to the questions Ontario employers ask most, each with the official source and a free tool or template to act on it.</value>
+  </data>
+  <data name="GuideGroup_hiring" xml:space="preserve">
+    <value>Hiring and job postings</value>
+  </data>
+  <data name="GuideGroup_policies" xml:space="preserve">
+    <value>Required policies, posters and training</value>
+  </data>
+  <data name="GuideGroup_pay" xml:space="preserve">
+    <value>Pay, termination and new employees</value>
+  </data>
+  <data name="GuideGroup_situations" xml:space="preserve">
+    <value>Situations</value>
+  </data>
+  <data name="GuidesBack" xml:space="preserve">
+    <value>All guides</value>
+  </data>
+  <data name="GuideUpdated" xml:space="preserve">
+    <value>Updated {0}</value>
+  </data>
+  <data name="GuideWhoTitle" xml:space="preserve">
+    <value>Who it applies to</value>
+  </data>
+  <data name="GuideStepsTitle" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="GuideNotesTitle" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="GuideNextTitle" xml:space="preserve">
+    <value>Next step</value>
+  </data>
+  <data name="GuideRulesTitle" xml:space="preserve">
+    <value>The rules in detail</value>
+  </data>
+  <data name="GuideRelatedTitle" xml:space="preserve">
+    <value>Related guides</value>
+  </data>
+  <data name="PublicGuidesTitle" xml:space="preserve">
+    <value>Guides on this rule</value>
+  </data>
 </root>

@@ -20,3 +20,9 @@ CREATE TABLE [auth].[AppUser]
     CONSTRAINT [CK_AppUser_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr')),
     CONSTRAINT [CK_AppUser_Role] CHECK ([Role] IN ('owner', 'manager'))
 );
+
+
+GO
+
+-- The people of a business: team page, manager count, reminder recipients.
+CREATE INDEX [IX_AppUser_Tenant] ON [auth].[AppUser] ([TenantId]) INCLUDE ([Role]);

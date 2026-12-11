@@ -2157,4 +2157,55 @@
   <data name="Holiday_boxing_day" xml:space="preserve">
     <value>Lendemain de Noël</value>
   </data>
+  <data name="NavGuides" xml:space="preserve">
+    <value>Guides</value>
+  </data>
+  <data name="GuidesTitle" xml:space="preserve">
+    <value>Guides pour les employeurs de l&apos;Ontario</value>
+  </data>
+  <data name="GuidesDescription" xml:space="preserve">
+    <value>Des réponses claires aux questions fréquentes des employeurs de l&apos;Ontario : offres d&apos;emploi, politiques obligatoires, paie et licenciement, embauche. Gratuit, en français et en anglais.</value>
+  </data>
+  <data name="GuidesIntro" xml:space="preserve">
+    <value>Des réponses courtes aux questions que les employeurs de l&apos;Ontario posent le plus, chacune avec la source officielle et un outil ou modèle gratuit pour passer à l&apos;action.</value>
+  </data>
+  <data name="GuideGroup_hiring" xml:space="preserve">
+    <value>Embauche et offres d&apos;emploi</value>
+  </data>
+  <data name="GuideGroup_policies" xml:space="preserve">
+    <value>Politiques, affiches et formation obligatoires</value>
+  </data>
+  <data name="GuideGroup_pay" xml:space="preserve">
+    <value>Paie, licenciement et nouveaux employés</value>
+  </data>
+  <data name="GuideGroup_situations" xml:space="preserve">
+    <value>Situations</value>
+  </data>
+  <data name="GuidesBack" xml:space="preserve">
+    <value>Tous les guides</value>
+  </data>
+  <data name="GuideUpdated" xml:space="preserve">
+    <value>Mis à jour le {0}</value>
+  </data>
+  <data name="GuideWhoTitle" xml:space="preserve">
+    <value>À qui cela s&apos;applique</value>
+  </data>
+  <data name="GuideStepsTitle" xml:space="preserve">
+    <value>Quoi faire</value>
+  </data>
+  <data name="GuideNotesTitle" xml:space="preserve">
+    <value>Bon à savoir</value>
+  </data>
+  <data name="GuideNextTitle" xml:space="preserve">
+    <value>Prochaine étape</value>
+  </data>
+  <data name="GuideRulesTitle" xml:space="preserve">
+    <value>Les règles en détail</value>
+  </data>
+  <data name="GuideRelatedTitle" xml:space="preserve">
+    <value>Guides connexes</value>
+  </data>
+  <data name="PublicGuidesTitle" xml:space="preserve">
+    <value>Guides sur cette règle</value>
+  </data>
 </root>

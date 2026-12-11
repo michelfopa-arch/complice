@@ -1,0 +1,58 @@
+{
+  "slug": "harassment-complaint-next-steps",
+  "slugFr": "plainte-harcelement-etapes",
+  "group": "situations",
+  "order": 20,
+  "updated": "2026-12-11",
+  "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
+  "obligations": ["harassment_policy"],
+  "sources": [
+    { "en": "Ontario: Workplace harassment investigations", "fr": "Ontario : enquêtes sur le harcèlement au travail", "url": "https://www.ontario.ca/page/workplace-harassment-investigations" },
+    { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" },
+    { "en": "Occupational Health and Safety Act, section 32.0.7", "fr": "Loi sur la santé et la sécurité au travail, article 32.0.7", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" }
+  ],
+  "en": {
+    "title": "An employee filed a harassment complaint: what an employer does next",
+    "description": "What an Ontario employer must do after a workplace harassment complaint: an investigation appropriate in the circumstances, confidentiality, and the results in writing to both people.",
+    "answer": "You must make sure an investigation appropriate in the circumstances is carried out, keep the information confidential except as needed, and tell both the person who complained and the alleged harasser the results and any corrective action, in writing.",
+    "who": [
+      "Every Ontario employer, whatever its size, once a worker reports harassment or you learn of it.",
+      "The complaint may be about a co-worker, a supervisor, a customer or the owner."
+    ],
+    "steps": [
+      "Follow your harassment program: it should already say who investigates and how.",
+      "Choose an impartial investigator. If the alleged harasser is the owner or someone the investigator reports to, use someone outside the business.",
+      "Investigate promptly: interview the people involved and the witnesses, and keep notes and documents.",
+      "Decide the findings and any corrective action, and protect the person who complained from reprisal.",
+      "Give the person who complained and the alleged harasser the results and any corrective action, in writing, and keep the file."
+    ],
+    "notes": [
+      "A ministry inspector can order an investigation by an outside person at the employer's expense.",
+      "This is a sensitive situation: get legal advice if anyone may be in danger or the complaint involves the owner."
+    ],
+    "nextText": "Start with a harassment program that tells everyone how complaints are handled. Complice has a bilingual template.",
+    "nextButton": "See the rule and its template"
+  },
+  "fr": {
+    "title": "Un employé a déposé une plainte de harcèlement : les étapes pour l'employeur",
+    "description": "Ce qu'un employeur de l'Ontario doit faire après une plainte de harcèlement au travail : une enquête appropriée aux circonstances, la confidentialité et les résultats par écrit aux deux personnes.",
+    "answer": "Vous devez veiller à ce qu'une enquête appropriée aux circonstances soit menée, garder les renseignements confidentiels sauf au besoin, et informer par écrit la personne qui a porté plainte et la personne visée des résultats et de toute mesure corrective.",
+    "who": [
+      "Tout employeur de l'Ontario, peu importe sa taille, dès qu'un travailleur signale du harcèlement ou que vous l'apprenez.",
+      "La plainte peut viser un collègue, un superviseur, un client ou le propriétaire."
+    ],
+    "steps": [
+      "Suivez votre programme sur le harcèlement : il devrait déjà dire qui enquête et comment.",
+      "Choisissez une personne enquêtrice impartiale. Si la personne visée est le propriétaire ou un supérieur de la personne enquêtrice, faites appel à quelqu'un de l'extérieur.",
+      "Enquêtez rapidement : rencontrez les personnes concernées et les témoins, et conservez notes et documents.",
+      "Décidez des conclusions et de toute mesure corrective, et protégez la personne qui a porté plainte contre les représailles.",
+      "Remettez par écrit à la personne qui a porté plainte et à la personne visée les résultats et toute mesure corrective, et conservez le dossier."
+    ],
+    "notes": [
+      "Un inspecteur du ministère peut ordonner une enquête par une personne externe, aux frais de l'employeur.",
+      "C'est une situation délicate : obtenez un avis juridique si une personne peut être en danger ou si la plainte vise le propriétaire."
+    ],
+    "nextText": "Commencez par un programme sur le harcèlement qui explique à tous comment les plaintes sont traitées. Complice offre un modèle bilingue.",
+    "nextButton": "Voir la règle et son modèle"
+  }
+}

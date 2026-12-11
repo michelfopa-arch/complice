@@ -1,5 +1,6 @@
 using System.Text;
 using System.Xml.Linq;
+using Complice.Core.Guides;
 using Complice.Core.Rules;
 using Complice.Web.Localization;
 
@@ -24,24 +25,29 @@ public static class SeoEndpoints
             return Results.Text(text.ToString(), "text/plain");
         });
 
-        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations) =>
+        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations, GuideLibrary guides) =>
         {
             var jurisdiction = RequestJurisdiction.Get(context);
             var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
 
             var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply" };
             if (jurisdiction == "ON")
-                paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator", "/tools/public-holiday-pay-calculator"]);
+                paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator", "/tools/public-holiday-pay-calculator", "/guides"]);
             paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
 
+            // Each page as its path per language: the same for most pages, a slug per language for guides (AD-15).
+            var pages = paths.Select(p => (Func<string, string>)(_ => p)).ToList();
+            if (jurisdiction == "ON")
+                pages.AddRange(guides.All.Select(g => (Func<string, string>)(language => "/guides/" + g.SlugFor(language))));
+
             var origin = Origin(context);
-            var urls = paths.SelectMany(path => Cultures.Supported.Select(language =>
+            var urls = pages.SelectMany(path => Cultures.Supported.Select(language =>
                 new XElement(Sitemap + "url",
-                    new XElement(Sitemap + "loc", $"{origin}/{language}{path}"),
+                    new XElement(Sitemap + "loc", $"{origin}/{language}{path(language)}"),
                     Cultures.Supported.Select(other => new XElement(Xhtml + "link",
                         new XAttribute("rel", "alternate"),
                         new XAttribute("hreflang", $"{other}-CA"),
-                        new XAttribute("href", $"{origin}/{other}{path}"))))));
+                        new XAttribute("href", $"{origin}/{other}{path(other)}"))))));
 
             var document = new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement(Sitemap + "urlset",
                 new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml), urls));

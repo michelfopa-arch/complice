@@ -1,0 +1,49 @@
+{
+  "slug": "reaching-25-employees",
+  "slugFr": "atteindre-25-employes",
+  "group": "situations",
+  "order": 19,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": ["disconnect_policy", "monitoring_policy", "new_hire_info", "job_postings", "ai_disclosure", "jhsc", "aoda_report"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act", "fr": "Guide de la Loi sur les normes d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0" },
+    { "en": "Ontario: Guide for health and safety committees and representatives", "fr": "Ontario : guide sur les comités et délégués à la santé et à la sécurité", "url": "https://www.ontario.ca/page/guide-health-and-safety-committees-and-representatives" }
+  ],
+  "en": {
+    "title": "You just reached 25 employees in Ontario: what changes",
+    "description": "At 25 employees in Ontario: disconnecting from work and electronic monitoring policies, written information for new hires, and the 2026 job posting rules.",
+    "answer": "At 25 employees, Ontario adds new duties: a written policy on disconnecting from work, a written policy on electronic monitoring, written job information for new hires, and the job posting rules on pay, vacancies, AI and Canadian experience.",
+    "who": [
+      "Employers with 25 or more employees in Ontario, counting full-time and part-time employees.",
+      "Each rule counts on its own date: January 1 for the two policies, the posting day for job ads, the new hire's first day for job information."
+    ],
+    "steps": [
+      "If you had 25 or more employees on January 1, have the disconnecting from work policy in place before March 1.",
+      "Same date for the electronic monitoring policy, even if you do not monitor anyone.",
+      "Give each new hire written job information before their first day.",
+      "Update your job posting template: pay or pay range, vacancy statement, AI statement, no Canadian experience requirement, and answer interviewed applicants within 45 days.",
+      "Check what you already needed at 20: a joint health and safety committee and an accessibility compliance report every 3 years."
+    ],
+    "nextText": "Answer a few questions in the free quiz to see every rule for your headcount and sector.",
+    "nextButton": "Which rules apply to me?"
+  },
+  "fr": {
+    "title": "Vous venez d'atteindre 25 employés en Ontario : ce qui change",
+    "description": "À 25 employés en Ontario : politiques sur la déconnexion et la surveillance électronique, renseignements écrits aux nouveaux employés et règles de 2026 sur les offres d'emploi.",
+    "answer": "À 25 employés, l'Ontario ajoute de nouvelles obligations : une politique écrite sur la déconnexion du travail, une politique écrite sur la surveillance électronique, des renseignements écrits pour les nouveaux employés, et les règles sur les offres d'emploi touchant le salaire, les postes vacants, l'IA et l'expérience canadienne.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus en Ontario, en comptant le temps plein et le temps partiel.",
+      "Chaque règle se compte à sa propre date : le 1er janvier pour les deux politiques, le jour de publication pour les offres, le premier jour de la nouvelle personne pour les renseignements."
+    ],
+    "steps": [
+      "Si vous aviez 25 employés ou plus le 1er janvier, ayez la politique de déconnexion avant le 1er mars.",
+      "Même date pour la politique de surveillance électronique, même si vous ne surveillez personne.",
+      "Remettez à chaque nouvelle personne les renseignements écrits sur l'emploi avant son premier jour.",
+      "Mettez à jour votre modèle d'offre d'emploi : salaire ou fourchette, mention du poste vacant, mention de l'IA, aucune exigence d'expérience canadienne, et réponse aux personnes reçues en entrevue dans les 45 jours.",
+      "Vérifiez ce qui s'appliquait déjà à 20 : un comité mixte sur la santé et la sécurité et un rapport de conformité en matière d'accessibilité tous les 3 ans."
+    ],
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir toutes les règles selon votre nombre d'employés et votre secteur.",
+    "nextButton": "Quelles règles s'appliquent à moi?"
+  }
+}

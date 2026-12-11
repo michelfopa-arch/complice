@@ -1,0 +1,55 @@
+{
+  "slug": "electronic-monitoring-policy",
+  "slugFr": "politique-surveillance-electronique",
+  "group": "policies",
+  "order": 9,
+  "updated": "2026-12-11",
+  "next": { "page": "/Obligations/Detail", "slug": "monitoring-policy" },
+  "obligations": ["monitoring_policy"],
+  "sources": [
+    { "en": "Employment Standards Act, section 41.1.1", "fr": "Loi sur les normes d'emploi, article 41.1.1", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
+  ],
+  "en": {
+    "title": "Electronic monitoring policy in Ontario: requirements and template",
+    "description": "Ontario employers with 25 or more employees on January 1 must have a written policy, before March 1, saying whether and how they monitor employees electronically and why.",
+    "answer": "If you have 25 or more employees in Ontario on January 1, you need a written policy before March 1 that says whether you monitor employees electronically, how, in what circumstances and for what purposes. A policy is needed even if you do not monitor anyone.",
+    "who": [
+      "Employers with 25 or more employees in Ontario on January 1 of the year.",
+      "Electronic monitoring includes GPS in vehicles, cameras, badge readers, website and email logs, and software on computers and phones."
+    ],
+    "steps": [
+      "List every way you monitor employees electronically, in the office, on the road and for remote work.",
+      "For each, say how and when it monitors, and what you use the information for.",
+      "If you do not monitor, say so in the policy.",
+      "Give each employee a copy, and new employees a copy within 30 days of hiring them.",
+      "Keep a copy of every version for 3 years after it stops applying."
+    ],
+    "notes": [
+      "The policy is about transparency: it does not by itself make a type of monitoring allowed or forbidden."
+    ],
+    "nextText": "Complice has a bilingual electronic monitoring template that asks you about each tool you use. One adopted policy is free.",
+    "nextButton": "See the rule and its template"
+  },
+  "fr": {
+    "title": "Politique de surveillance électronique en Ontario : exigences et modèle",
+    "description": "Les employeurs de l'Ontario qui ont 25 employés ou plus le 1er janvier doivent avoir, avant le 1er mars, une politique écrite qui dit s'ils surveillent électroniquement le personnel, comment et pourquoi.",
+    "answer": "Si vous avez 25 employés ou plus en Ontario le 1er janvier, il vous faut avant le 1er mars une politique écrite qui dit si vous surveillez électroniquement le personnel, comment, dans quelles circonstances et à quelles fins. La politique est requise même si vous ne surveillez personne.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus en Ontario le 1er janvier de l'année.",
+      "La surveillance électronique comprend le GPS dans les véhicules, les caméras, les lecteurs de cartes, les journaux de sites Web et de courriels, et les logiciels sur les ordinateurs et téléphones."
+    ],
+    "steps": [
+      "Dressez la liste de chaque moyen de surveillance électronique, au bureau, sur la route et en télétravail.",
+      "Pour chacun, indiquez comment et quand il surveille, et à quoi servent les renseignements.",
+      "Si vous ne surveillez pas, dites-le dans la politique.",
+      "Remettez-en un exemplaire à chaque employé, et aux nouveaux employés dans les 30 jours suivant leur embauche.",
+      "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
+    ],
+    "notes": [
+      "La politique vise la transparence : elle ne rend pas, à elle seule, une forme de surveillance permise ou interdite."
+    ],
+    "nextText": "Complice offre un modèle bilingue de politique de surveillance électronique qui vous questionne sur chaque outil utilisé. Une politique adoptée est gratuite.",
+    "nextButton": "Voir la règle et son modèle"
+  }
+}

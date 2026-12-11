@@ -1,0 +1,56 @@
+{
+  "slug": "required-workplace-posters",
+  "slugFr": "affiches-obligatoires",
+  "group": "policies",
+  "order": 10,
+  "updated": "2026-12-11",
+  "next": { "page": "/Account/SignIn" },
+  "obligations": ["ohs_poster", "esa_poster", "first_aid", "jhsc"],
+  "sources": [
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },
+    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets" },
+    { "en": "WSIB: First aid program", "fr": "CSPAAT : programme de premiers soins", "url": "https://www.wsib.ca/en/firstaid" }
+  ],
+  "en": {
+    "title": "Required workplace posters in Ontario: the complete list",
+    "description": "The posters and documents Ontario employers must post at work: health and safety poster, the Act, policies, committee members and WSIB's Form 82, plus the employment standards poster for each employee.",
+    "answer": "Every Ontario workplace must post the health and safety poster and a copy of the Occupational Health and Safety Act. Depending on your size and coverage, you also post your health and safety, violence and harassment policies, your committee members' names and WSIB's \"In Case of Injury\" poster.",
+    "who": [
+      "Every employer: the \"Health & Safety at Work: Prevention Starts Here\" poster and the Occupational Health and Safety Act.",
+      "More than 5 workers: the written health and safety, workplace violence and workplace harassment policies.",
+      "20 or more workers: the names and work locations of the joint health and safety committee members.",
+      "Businesses covered by WSIB: the \"In Case of Injury at Work\" poster (Form 82).",
+      "Every employer, for each employee: a copy of the latest \"Employment Standards in Ontario\" poster within 30 days of hiring."
+    ],
+    "steps": [
+      "Download the current posters from ontario.ca and wsib.ca: older versions do not count.",
+      "Post them where workers will see them, such as near the time clock or break room. Readily accessible electronic copies are allowed for some items.",
+      "Post the English version, plus the version in the majority language of the workplace if it is available.",
+      "Give each new employee the employment standards poster within 30 days.",
+      "Check the posters each year and replace them when a new version comes out."
+    ],
+    "nextText": "Complice gives you a poster checklist for your business, with an optional photo as proof for an inspection.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Affiches obligatoires en milieu de travail en Ontario : la liste complète",
+    "description": "Les affiches et documents que les employeurs de l'Ontario doivent afficher au travail : affiche de santé et sécurité, la Loi, les politiques, les membres du comité et le formulaire 82 de la CSPAAT, plus l'affiche sur les normes d'emploi pour chaque employé.",
+    "answer": "Tout lieu de travail en Ontario doit afficher l'affiche sur la santé et la sécurité et un exemplaire de la Loi sur la santé et la sécurité au travail. Selon votre taille et votre couverture, vous affichez aussi vos politiques de santé et sécurité, de violence et de harcèlement, le nom des membres de votre comité et l'affiche « En cas de blessure » de la CSPAAT.",
+    "who": [
+      "Tout employeur : l'affiche officielle sur la santé et la sécurité au travail et la Loi sur la santé et la sécurité au travail.",
+      "Plus de 5 travailleurs : les politiques écrites de santé et sécurité, sur la violence et sur le harcèlement au travail.",
+      "20 travailleurs ou plus : le nom et le lieu de travail des membres du comité mixte sur la santé et la sécurité.",
+      "Entreprises couvertes par la CSPAAT : l'affiche « En cas de blessure au travail » (formulaire 82).",
+      "Tout employeur, pour chaque employé : un exemplaire de la plus récente affiche « Les normes d'emploi en Ontario » dans les 30 jours suivant l'embauche."
+    ],
+    "steps": [
+      "Téléchargez les affiches à jour sur ontario.ca et wsib.ca : les anciennes versions ne comptent pas.",
+      "Affichez-les à la vue du personnel, par exemple près de l'horodateur ou de la salle de pause. Une copie électronique facilement accessible est permise pour certains documents.",
+      "Affichez la version anglaise, et la version dans la langue majoritaire du lieu de travail si elle existe.",
+      "Remettez l'affiche sur les normes d'emploi à chaque nouvel employé dans les 30 jours.",
+      "Vérifiez les affiches chaque année et remplacez-les quand une nouvelle version paraît."
+    ],
+    "nextText": "Complice vous donne la liste des affiches pour votre entreprise, avec une photo facultative comme preuve en cas d'inspection.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}

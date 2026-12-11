@@ -1,0 +1,55 @@
+{
+  "slug": "workplace-harassment-policy",
+  "slugFr": "politique-harcelement-travail",
+  "group": "policies",
+  "order": 5,
+  "updated": "2026-12-11",
+  "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
+  "obligations": ["harassment_policy"],
+  "sources": [
+    { "en": "Occupational Health and Safety Act, sections 32.0.1, 32.0.6 and 32.0.7", "fr": "Loi sur la santé et la sécurité au travail, articles 32.0.1, 32.0.6 et 32.0.7", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" }
+  ],
+  "en": {
+    "title": "Do I need a workplace harassment policy in Ontario?",
+    "description": "Yes: every Ontario employer needs a workplace harassment policy and a written program, reviewed every year. With more than 5 workers, the policy must be written and posted.",
+    "answer": "Yes. Every Ontario employer, whatever its size, must have a workplace harassment policy and a written program for reporting and investigating harassment. With more than 5 workers, the policy must also be written and posted at work.",
+    "who": [
+      "Every employer in Ontario covered by the Occupational Health and Safety Act, from the first worker.",
+      "Workplace harassment includes sexual harassment, and harassment by customers, suppliers or co-workers."
+    ],
+    "steps": [
+      "Write a policy that says harassment is not tolerated and who it applies to.",
+      "Write the program: how workers report harassment, including to someone other than the employer or supervisor if that person is the harasser, how complaints are investigated, and how information is kept confidential.",
+      "With more than 5 workers, post the policy where workers can see it.",
+      "Tell workers about the policy and program and train them on it.",
+      "Review the policy and program at least once a year."
+    ],
+    "notes": [
+      "After an investigation, the worker who complained and the alleged harasser must each be told the results, and any corrective action, in writing."
+    ],
+    "nextText": "Complice has a bilingual harassment policy and program template you fill in with a few answers. One adopted policy is free.",
+    "nextButton": "See the rule and its template"
+  },
+  "fr": {
+    "title": "Ai-je besoin d'une politique contre le harcèlement au travail en Ontario?",
+    "description": "Oui : tout employeur de l'Ontario doit avoir une politique sur le harcèlement au travail et un programme écrit, révisés chaque année. Avec plus de 5 travailleurs, la politique doit être écrite et affichée.",
+    "answer": "Oui. Tout employeur de l'Ontario, peu importe sa taille, doit avoir une politique sur le harcèlement au travail et un programme écrit pour signaler le harcèlement et enquêter. Avec plus de 5 travailleurs, la politique doit aussi être écrite et affichée au travail.",
+    "who": [
+      "Tout employeur de l'Ontario visé par la Loi sur la santé et la sécurité au travail, dès le premier travailleur.",
+      "Le harcèlement au travail comprend le harcèlement sexuel et le harcèlement par des clients, des fournisseurs ou des collègues."
+    ],
+    "steps": [
+      "Rédigez une politique qui dit que le harcèlement n'est pas toléré et à qui elle s'applique.",
+      "Rédigez le programme : comment signaler le harcèlement, y compris à une autre personne que l'employeur ou le superviseur si c'est cette personne qui harcèle, comment les plaintes font l'objet d'une enquête et comment les renseignements restent confidentiels.",
+      "Avec plus de 5 travailleurs, affichez la politique à un endroit où le personnel peut la voir.",
+      "Informez le personnel de la politique et du programme, et formez-le.",
+      "Révisez la politique et le programme au moins une fois par année."
+    ],
+    "notes": [
+      "Après une enquête, la personne qui a porté plainte et la personne visée doivent chacune être informées par écrit des résultats et de toute mesure corrective."
+    ],
+    "nextText": "Complice offre un modèle bilingue de politique et de programme contre le harcèlement, à remplir en quelques réponses. Une politique adoptée est gratuite.",
+    "nextButton": "Voir la règle et son modèle"
+  }
+}

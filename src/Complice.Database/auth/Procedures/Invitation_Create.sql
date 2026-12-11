@@ -33,6 +33,11 @@ BEGIN
 
     BEGIN TRANSACTION;
 
+    -- One invitation at a time per business, so two at once cannot both take the last seat. A lock on the business,
+    -- not range locks on AppUser: those cover the whole table and deadlocked with sign-ups.
+    DECLARE @Resource NVARCHAR(255) = CONCAT(N'invitation:', @TenantId);
+    EXEC sp_getapplock @Resource = @Resource, @LockMode = 'Exclusive', @LockOwner = 'Transaction';
+
     DECLARE @ExistingTenant INT = (SELECT [TenantId] FROM [auth].[AppUser] WITH (UPDLOCK, HOLDLOCK) WHERE [Email] = @Email);
     IF @ExistingTenant = @TenantId
     BEGIN
@@ -46,12 +51,12 @@ BEGIN
     END;
 
     -- A new invitation to the same person replaces the pending one.
-    UPDATE [auth].[Invitation] WITH (UPDLOCK, HOLDLOCK)
+    UPDATE [auth].[Invitation]
     SET [RevokedUtc] = @Now
     WHERE [TenantId] = @TenantId AND [Email] = @Email
       AND [AcceptedUtc] IS NULL AND [RevokedUtc] IS NULL AND [ExpiresUtc] > @Now;
 
-    IF (SELECT COUNT(*) FROM [auth].[AppUser] WITH (UPDLOCK, HOLDLOCK) WHERE [TenantId] = @TenantId AND [Role] = 'manager')
+    IF (SELECT COUNT(*) FROM [auth].[AppUser] WHERE [TenantId] = @TenantId AND [Role] = 'manager')
        + (SELECT COUNT(*) FROM [auth].[Invitation]
           WHERE [TenantId] = @TenantId AND [AcceptedUtc] IS NULL AND [RevokedUtc] IS NULL AND [ExpiresUtc] > @Now) >= @MaxManagers
     BEGIN

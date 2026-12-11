@@ -1,0 +1,55 @@
+{
+  "slug": "pay-ranges-in-job-postings",
+  "slugFr": "echelle-salariale-offres-emploi",
+  "group": "hiring",
+  "order": 2,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/JobPostingChecker" },
+  "obligations": ["job_postings"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
+  ],
+  "en": {
+    "title": "Pay ranges in Ontario job postings: who must include them",
+    "description": "Ontario employers with 25 or more employees must put the expected pay or a pay range of $50,000 or less in public job postings since January 1, 2026.",
+    "answer": "If you have 25 or more employees on the day you post, each public job posting must give the expected pay or a pay range. The range can be no wider than $50,000, and jobs paying more than $200,000 a year are exempt.",
+    "who": [
+      "Employers with 25 or more employees on the posting day.",
+      "Public job postings for work in Ontario, since January 1, 2026."
+    ],
+    "steps": [
+      "Write one amount (\"$22 an hour\") or a range (\"$55,000 to $65,000 a year\").",
+      "Keep the gap between the bottom and the top of the range at $50,000 or less.",
+      "For jobs paying more than $200,000 a year, you may leave the pay out.",
+      "Use the same pay information wherever the same posting appears."
+    ],
+    "notes": [
+      "A range of $40,000 to $95,000 is too wide: the gap is $55,000. Stay at $50,000 or less.",
+      "Under 25 employees, showing pay is not required, but many applicants skip ads without it."
+    ],
+    "nextText": "The free checker reads your posting and tells you if the pay is missing or the range is too wide.",
+    "nextButton": "Check a job posting"
+  },
+  "fr": {
+    "title": "Échelle salariale dans les offres d'emploi en Ontario : qui doit l'indiquer",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus doivent indiquer le salaire prévu ou une fourchette d'au plus 50 000 $ dans leurs offres d'emploi publiques.",
+    "answer": "Si vous avez 25 employés ou plus le jour de la publication, chaque offre d'emploi publique doit indiquer le salaire prévu ou une fourchette. L'écart ne peut pas dépasser 50 000 $, et les emplois payés plus de 200 000 $ par année sont exemptés.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus le jour de la publication.",
+      "Les offres d'emploi publiques pour du travail en Ontario, depuis le 1er janvier 2026."
+    ],
+    "steps": [
+      "Indiquez un montant (« 22 $ de l'heure ») ou une fourchette (« de 55 000 $ à 65 000 $ par année »).",
+      "Gardez l'écart entre le bas et le haut de la fourchette à 50 000 $ ou moins.",
+      "Pour un emploi payé plus de 200 000 $ par année, vous pouvez omettre le salaire.",
+      "Donnez la même information salariale partout où la même offre paraît."
+    ],
+    "notes": [
+      "Une fourchette de 40 000 $ à 95 000 $ est trop large : l'écart est de 55 000 $. Restez à 50 000 $ ou moins.",
+      "Sous 25 employés, indiquer le salaire n'est pas obligatoire, mais bien des personnes ignorent les offres qui ne le donnent pas."
+    ],
+    "nextText": "Le vérificateur gratuit lit votre offre et vous dit si le salaire manque ou si la fourchette est trop large.",
+    "nextButton": "Vérifier une offre d'emploi"
+  }
+}

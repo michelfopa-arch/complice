@@ -1,0 +1,49 @@
+{
+  "slug": "new-employee-written-information",
+  "slugFr": "renseignements-nouveaux-employes",
+  "group": "pay",
+  "order": 17,
+  "updated": "2026-12-11",
+  "next": { "page": "/Account/SignIn" },
+  "obligations": ["new_hire_info", "esa_poster"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" },
+    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets" }
+  ],
+  "en": {
+    "title": "Written information to give new employees in Ontario",
+    "description": "Ontario employers with 25 or more employees must give new hires written job information before their first day. Every employer gives the employment standards poster within 30 days.",
+    "answer": "Every Ontario employer must give each new employee the employment standards poster within 30 days. With 25 or more employees, you must also give written job information, such as pay, pay day and expected hours, before their first day of work.",
+    "who": [
+      "Every employer: the \"Employment Standards in Ontario\" poster for each new employee, within 30 days of hiring.",
+      "Employers with 25 or more employees on the new hire's first day, since July 1, 2025: the written job information, before that first day when practicable."
+    ],
+    "steps": [
+      "Give the legal name of the business and its operating name if different.",
+      "Give contact details: address, phone number and the name of a contact person.",
+      "Give the starting pay, the pay period and the pay day.",
+      "Give a general description of where the employee will work and the expected hours of work.",
+      "Send the latest employment standards poster within 30 days, by email or on paper, and keep a record of when you gave it."
+    ],
+    "nextText": "Complice's new-hire pack sends the information, the poster link and your policies to sign, and tracks the 30-day deadline.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Renseignements écrits à remettre aux nouveaux employés en Ontario",
+    "description": "Les employeurs de l'Ontario de 25 employés ou plus doivent remettre des renseignements écrits sur l'emploi avant le premier jour. Tout employeur remet l'affiche sur les normes d'emploi dans les 30 jours.",
+    "answer": "Tout employeur de l'Ontario doit remettre l'affiche sur les normes d'emploi à chaque nouvel employé dans les 30 jours. Avec 25 employés ou plus, vous devez aussi remettre des renseignements écrits sur l'emploi, comme le salaire, le jour de paie et les heures prévues, avant le premier jour de travail.",
+    "who": [
+      "Tout employeur : l'affiche « Les normes d'emploi en Ontario » pour chaque nouvel employé, dans les 30 jours suivant l'embauche.",
+      "Les employeurs qui ont 25 employés ou plus le premier jour de la nouvelle personne, depuis le 1er juillet 2025 : les renseignements écrits sur l'emploi, avant ce premier jour si c'est possible."
+    ],
+    "steps": [
+      "Donnez le nom légal de l'entreprise et son nom commercial s'il est différent.",
+      "Donnez les coordonnées : adresse, numéro de téléphone et nom d'une personne-ressource.",
+      "Donnez le salaire de départ, la période de paie et le jour de paie.",
+      "Donnez une description générale du lieu de travail et des heures de travail prévues.",
+      "Remettez la plus récente affiche sur les normes d'emploi dans les 30 jours, par courriel ou sur papier, et notez la date."
+    ],
+    "nextText": "La trousse d'accueil de Complice envoie les renseignements, le lien vers l'affiche et vos politiques à signer, et suit le délai de 30 jours.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}

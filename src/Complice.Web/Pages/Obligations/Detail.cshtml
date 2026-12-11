@@ -1,5 +1,6 @@
 @page "/obligations/{slug}"
 @model Complice.Web.Pages.Obligations.DetailModel
+@inject Complice.Core.Guides.GuideLibrary Guides
 @{
     var culture = Model.Culture;
     var obligation = Model.Obligation!;
@@ -67,6 +68,20 @@
                     }
                 </ul>
                 <p class="small text-muted">@T["PublicTemplateHint"]</p>
+            </section>
+        }
+
+        @{ var guides = Model.JurisdictionCode == "ON" ? Guides.ForObligation(obligation.ObligationCode) : []; }
+        @if (guides.Count > 0)
+        {
+            <section class="mt-4">
+                <h2 class="h5">@T["PublicGuidesTitle"]</h2>
+                <ul>
+                    @foreach (var guide in guides)
+                    {
+                        <li><a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@guide.Text(culture).Title</a></li>
+                    }
+                </ul>
             </section>
         }
 

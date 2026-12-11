@@ -1,0 +1,53 @@
+{
+  "slug": "canadian-experience-in-job-postings",
+  "slugFr": "experience-canadienne-offres-emploi",
+  "group": "hiring",
+  "order": 3,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/JobPostingChecker" },
+  "obligations": ["job_postings"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
+  ],
+  "en": {
+    "title": "\"Canadian experience\" in job postings: what Ontario allows",
+    "description": "Since January 1, 2026, Ontario employers with 25 or more employees cannot require Canadian experience in a public job posting or its application form.",
+    "answer": "If you have 25 or more employees, a public job posting and its application form cannot require Canadian work experience. You can still ask for the skills and experience the job needs, wherever they were gained.",
+    "who": [
+      "Employers with 25 or more employees on the day the job is posted, since January 1, 2026.",
+      "Public job postings for work in Ontario, and the application forms that go with them."
+    ],
+    "steps": [
+      "Search your postings and forms for \"Canadian experience\", \"experience in Canada\" or \"Ontario experience\" used as a requirement.",
+      "Replace it with what you actually need: \"3 years of bookkeeping experience\", \"knowledge of Ontario building codes\", \"a valid Ontario electrician licence\".",
+      "Keep licences and certifications the law requires for the job: those are not Canadian experience requirements.",
+      "Check application forms and screening questions too, including those in hiring software."
+    ],
+    "notes": [
+      "Under 25 employees, the job posting rule does not apply, but Ontario's Human Rights Code still applies to every employer. Requiring Canadian experience can be discrimination."
+    ],
+    "nextText": "The free checker flags Canadian experience requirements and the other 2026 rules in your posting.",
+    "nextButton": "Check a job posting"
+  },
+  "fr": {
+    "title": "« Expérience canadienne » dans les offres d'emploi : ce que permet l'Ontario",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus ne peuvent plus exiger d'expérience canadienne dans une offre d'emploi publique ni dans son formulaire de candidature.",
+    "answer": "Si vous avez 25 employés ou plus, une offre d'emploi publique et son formulaire de candidature ne peuvent pas exiger d'expérience de travail canadienne. Vous pouvez toujours demander les compétences et l'expérience dont le poste a besoin, peu importe où elles ont été acquises.",
+    "who": [
+      "Les employeurs qui ont 25 employés ou plus le jour de la publication, depuis le 1er janvier 2026.",
+      "Les offres d'emploi publiques pour du travail en Ontario, et leurs formulaires de candidature."
+    ],
+    "steps": [
+      "Cherchez dans vos offres et formulaires « expérience canadienne », « expérience au Canada » ou « expérience en Ontario » utilisés comme exigence.",
+      "Remplacez-les par ce dont vous avez vraiment besoin : « 3 ans d'expérience en tenue de livres », « connaissance du code du bâtiment de l'Ontario », « permis d'électricien de l'Ontario valide ».",
+      "Gardez les permis et certificats que la loi exige pour le poste : ce ne sont pas des exigences d'expérience canadienne.",
+      "Vérifiez aussi les formulaires et les questions de présélection, y compris dans votre logiciel d'embauche."
+    ],
+    "notes": [
+      "Sous 25 employés, la règle sur les offres d'emploi ne s'applique pas, mais le Code des droits de la personne de l'Ontario s'applique à tous les employeurs. Exiger une expérience canadienne peut être discriminatoire."
+    ],
+    "nextText": "Le vérificateur gratuit signale les exigences d'expérience canadienne et les autres règles de 2026 dans votre offre.",
+    "nextButton": "Vérifier une offre d'emploi"
+  }
+}

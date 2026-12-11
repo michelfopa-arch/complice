@@ -1,0 +1,49 @@
+{
+  "slug": "severance-pay",
+  "slugFr": "indemnite-cessation-emploi",
+  "group": "pay",
+  "order": 14,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/TerminationPay" },
+  "obligations": [],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Severance pay", "fr": "Guide de la Loi sur les normes d'emploi : indemnité de cessation d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/severance-pay" },
+    { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Severance pay in Ontario: who qualifies and how much",
+    "description": "Ontario severance pay is owed after 5 years of employment when the employer's payroll is $2.5 million or more: one week per year, up to 26 weeks.",
+    "answer": "Severance pay is owed in Ontario when an employee with 5 or more years of employment is let go and the employer's global payroll is $2.5 million or more. It is one week of regular wages per year of employment, counting partial years, up to 26 weeks.",
+    "who": [
+      "Employees with 5 years or more of employment, counting all time with the employer, including some leaves.",
+      "Employers with a payroll of $2.5 million or more, or that end the employment of 50 or more employees in 6 months because all or part of the business closes.",
+      "It is separate from termination pay: an employee can be owed both."
+    ],
+    "steps": [
+      "Check the 5-year mark and your payroll.",
+      "Count the years of employment, with completed months as a fraction: 7 years and 6 months is 7.5.",
+      "Multiply by one week of regular wages, up to 26 weeks.",
+      "Pay it by the later of 7 days after the job ends or the next regular pay day; payment by instalments needs the employee's agreement or the ministry's approval."
+    ],
+    "nextText": "The free calculator works out termination pay and severance pay together from the dates and weekly wages.",
+    "nextButton": "Calculate severance pay"
+  },
+  "fr": {
+    "title": "Indemnité de cessation d'emploi en Ontario : qui y a droit et combien",
+    "description": "L'indemnité de cessation d'emploi en Ontario est due après 5 ans d'emploi quand la masse salariale de l'employeur atteint 2,5 millions $ : une semaine par année, jusqu'à 26 semaines.",
+    "answer": "L'indemnité de cessation d'emploi est due en Ontario quand une personne qui compte 5 ans d'emploi ou plus est licenciée et que la masse salariale mondiale de l'employeur est de 2,5 millions $ ou plus. Elle équivaut à une semaine de salaire normal par année d'emploi, en comptant les années partielles, jusqu'à 26 semaines.",
+    "who": [
+      "Les personnes qui comptent 5 ans d'emploi ou plus, en comptant tout le temps passé chez l'employeur, y compris certains congés.",
+      "Les employeurs dont la masse salariale atteint 2,5 millions $ ou plus, ou qui mettent fin à l'emploi de 50 personnes ou plus en 6 mois parce que l'entreprise ferme en tout ou en partie.",
+      "Elle s'ajoute à l'indemnité de licenciement : une personne peut avoir droit aux deux."
+    ],
+    "steps": [
+      "Vérifiez le seuil de 5 ans et votre masse salariale.",
+      "Comptez les années d'emploi, avec les mois complets en fraction : 7 ans et 6 mois font 7,5.",
+      "Multipliez par une semaine de salaire normal, jusqu'à 26 semaines.",
+      "Versez-la au plus tard 7 jours après la fin de l'emploi ou le jour de paie normal suivant, selon la date la plus tardive; un paiement en versements demande l'accord de la personne ou l'approbation du ministère."
+    ],
+    "nextText": "Le calculateur gratuit calcule ensemble l'indemnité de licenciement et l'indemnité de cessation d'emploi à partir des dates et du salaire hebdomadaire.",
+    "nextButton": "Calculer l'indemnité de cessation d'emploi"
+  }
+}

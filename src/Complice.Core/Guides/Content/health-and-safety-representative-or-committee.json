@@ -1,0 +1,57 @@
+{
+  "slug": "health-and-safety-representative-or-committee",
+  "slugFr": "delegue-ou-comite-mixte",
+  "group": "policies",
+  "order": 12,
+  "updated": "2026-12-11",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": ["hs_representative", "jhsc"],
+  "sources": [
+    { "en": "Occupational Health and Safety Act, sections 8 and 9", "fr": "Loi sur la santé et la sécurité au travail, articles 8 et 9", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Ontario: Guide for health and safety committees and representatives", "fr": "Ontario : guide sur les comités et délégués à la santé et à la sécurité", "url": "https://www.ontario.ca/page/guide-health-and-safety-committees-and-representatives" }
+  ],
+  "en": {
+    "title": "Health and safety representative or joint committee: which one you need",
+    "description": "In Ontario, 6 to 19 workers need a health and safety representative; 20 or more need a joint health and safety committee. What each involves.",
+    "answer": "With 6 to 19 workers regularly employed, your workers choose a health and safety representative. With 20 or more, you need a joint health and safety committee of workers and management.",
+    "who": [
+      "5 or fewer workers: neither is required, unless your workplace uses designated substances.",
+      "6 to 19 workers regularly employed: one health and safety representative, chosen by the workers from among those who do not manage.",
+      "20 or more workers regularly employed: a joint health and safety committee."
+    ],
+    "steps": [
+      "Count the workers regularly employed at the workplace, including part-time workers.",
+      "For a representative: let the workers choose one, and give them time to inspect the workplace.",
+      "For a committee: at least 2 members under 50 workers, at least 4 from 50 workers, and at least half of them workers who do not manage, chosen by the workers.",
+      "On a committee, at least one worker member and one management member must be certified through approved training.",
+      "Post the committee members' names and work locations where workers can see them."
+    ],
+    "notes": [
+      "A worker member of the committee inspects the workplace at least once a month; if inspecting all of it monthly is not practical, part of it each month and all of it at least once a year."
+    ],
+    "nextText": "Answer a few questions in the free quiz to see which health and safety rules apply to your business.",
+    "nextButton": "Which rules apply to me?"
+  },
+  "fr": {
+    "title": "Représentant en santé et sécurité ou comité mixte : lequel vous faut-il",
+    "description": "En Ontario, de 6 à 19 travailleurs, il faut un délégué à la santé et à la sécurité; à 20 ou plus, un comité mixte sur la santé et la sécurité. Ce que chacun implique.",
+    "answer": "Avec 6 à 19 travailleurs employés régulièrement, votre personnel choisit un délégué à la santé et à la sécurité. Avec 20 ou plus, il vous faut un comité mixte sur la santé et la sécurité formé de membres du personnel et de la direction.",
+    "who": [
+      "5 travailleurs ou moins : ni l'un ni l'autre n'est requis, sauf si votre lieu de travail utilise des substances désignées.",
+      "De 6 à 19 travailleurs employés régulièrement : un délégué, choisi par le personnel parmi les personnes qui n'exercent pas de fonctions de direction.",
+      "20 travailleurs ou plus employés régulièrement : un comité mixte sur la santé et la sécurité."
+    ],
+    "steps": [
+      "Comptez les travailleurs employés régulièrement au lieu de travail, y compris le temps partiel.",
+      "Pour un délégué : laissez le personnel le choisir et donnez-lui le temps d'inspecter le lieu de travail.",
+      "Pour un comité : au moins 2 membres sous 50 travailleurs, au moins 4 à partir de 50, dont au moins la moitié sont des travailleurs qui n'exercent pas de fonctions de direction, choisis par le personnel.",
+      "Au comité, au moins un membre du personnel et un membre de la direction doivent être agréés après une formation approuvée.",
+      "Affichez le nom et le lieu de travail des membres du comité à la vue du personnel."
+    ],
+    "notes": [
+      "Un membre du comité qui représente le personnel inspecte le lieu de travail au moins une fois par mois; si c'est impossible en entier, une partie chaque mois et le tout au moins une fois par année."
+    ],
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir quelles règles de santé et sécurité s'appliquent à votre entreprise.",
+    "nextButton": "Quelles règles s'appliquent à moi?"
+  }
+}

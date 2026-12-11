@@ -1,0 +1,49 @@
+{
+  "slug": "health-and-safety-awareness-training",
+  "slugFr": "formation-sensibilisation-sante-securite",
+  "group": "policies",
+  "order": 11,
+  "updated": "2026-12-11",
+  "next": { "page": "/Account/SignIn" },
+  "obligations": ["awareness_training"],
+  "sources": [
+    { "en": "O. Reg. 297/13: Occupational Health and Safety Awareness and Training", "fr": "Règl. de l'Ont. 297/13 : sensibilisation et formation en matière de santé et de sécurité au travail", "url": "https://www.ontario.ca/laws/regulation/130297", "urlFr": "https://www.ontario.ca/fr/lois/reglement/130297" },
+    { "en": "Ontario: Guide to basic awareness training requirements", "fr": "Ontario : guide sur la formation de base de sensibilisation", "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training" }
+  ],
+  "en": {
+    "title": "Health and safety awareness training in Ontario: who must take it",
+    "description": "Every Ontario worker and supervisor must complete basic health and safety awareness training. Supervisors complete it within one week. Employers keep a record.",
+    "answer": "Every worker and every supervisor in Ontario must complete basic health and safety awareness training. Workers take it as soon as practicable, supervisors within one week of starting to supervise, and the employer keeps a record of who completed it.",
+    "who": [
+      "Every employer covered by the Occupational Health and Safety Act, for each worker and supervisor, full-time or part-time.",
+      "It applies since July 1, 2014. Someone who already took it for another employer does not need to retake it if you can confirm it."
+    ],
+    "steps": [
+      "Use the ministry's free online modules: \"Worker Health and Safety Awareness in 4 Steps\" and \"Supervisor Health and Safety Awareness in 5 Steps\", or an equivalent program.",
+      "Have workers complete it as soon as practicable after starting.",
+      "Have supervisors complete theirs within one week of starting to supervise.",
+      "Keep the certificate or a record with the person's name and the completion date.",
+      "For a new hire who already completed it, keep their proof of completion."
+    ],
+    "nextText": "Complice keeps each employee's training records and certificates in one place, ready for an inspection.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Formation de sensibilisation à la santé et sécurité en Ontario : qui doit la suivre",
+    "description": "Chaque travailleur et superviseur de l'Ontario doit suivre la formation de base de sensibilisation à la santé et à la sécurité. Les superviseurs la suivent dans la semaine. L'employeur conserve un registre.",
+    "answer": "Chaque travailleur et chaque superviseur en Ontario doit suivre la formation de base de sensibilisation à la santé et à la sécurité. Le personnel la suit dès que possible, les superviseurs dans la semaine où ils commencent à superviser, et l'employeur conserve un registre de qui l'a suivie.",
+    "who": [
+      "Tout employeur visé par la Loi sur la santé et la sécurité au travail, pour chaque travailleur et superviseur, à temps plein ou partiel.",
+      "Obligatoire depuis le 1er juillet 2014. Une personne qui l'a déjà suivie chez un autre employeur n'a pas à la reprendre si vous pouvez le confirmer."
+    ],
+    "steps": [
+      "Utilisez les modules en ligne gratuits du ministère pour les travailleurs (4 étapes) et pour les superviseurs (5 étapes), ou un programme équivalent.",
+      "Faites suivre la formation au personnel dès que possible après l'arrivée.",
+      "Faites suivre la leur aux superviseurs dans la semaine où ils commencent à superviser.",
+      "Conservez le certificat ou un registre avec le nom de la personne et la date.",
+      "Pour une nouvelle personne qui l'a déjà suivie, conservez sa preuve."
+    ],
+    "nextText": "Complice garde les registres et certificats de formation de chaque employé au même endroit, prêts pour une inspection.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}
