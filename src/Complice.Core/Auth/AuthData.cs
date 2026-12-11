@@ -6,7 +6,16 @@ using Microsoft.Data.SqlClient;
 
 namespace Complice.Core.Auth;
 
-public sealed record SignedInUser(int UserId, Guid PublicId, string Email, string? DisplayName, int? TenantId, string PreferredCulture);
+public sealed record SignedInUser(int UserId, Guid PublicId, string Email, string? DisplayName, int? TenantId, string PreferredCulture, string Role)
+{
+    public bool IsOwner => Role == UserRoles.Owner;
+}
+
+public static class UserRoles
+{
+    public const string Owner = "owner";
+    public const string Manager = "manager";
+}
 
 public enum CreateCodeResult { Created, RateLimited }
 

@@ -35,7 +35,11 @@
                         <li class="nav-item"><a class="nav-link" asp-page="/App/Training" asp-route-culture="@language">@T["NavTraining"]</a></li>
                         <li class="nav-item"><a class="nav-link" asp-page="/App/Posters" asp-route-culture="@language">@T["NavPosters"]</a></li>
                         <li class="nav-item"><a class="nav-link" asp-page="/App/Calendar" asp-route-culture="@language">@T["NavCalendar"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Billing" asp-route-culture="@language">@T["NavBilling"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/App/Team" asp-route-culture="@language">@T["NavTeam"]</a></li>
+                        @if (Complice.Web.Auth.UserClaims.IsOwner(User))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-page="/App/Billing" asp-route-culture="@language">@T["NavBilling"]</a></li>
+                        }
                         <li class="nav-item">
                             <form method="post" asp-page="/Account/SignOut" asp-route-culture="@language" class="d-inline">
                                 <button type="submit" class="btn btn-link nav-link">@T["NavSignOut"]</button>

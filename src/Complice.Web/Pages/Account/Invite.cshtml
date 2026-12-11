@@ -1,0 +1,29 @@
+@page
+@model Complice.Web.Pages.Account.InviteModel
+@{
+    ViewData["Title"] = T["InviteTitle"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h3 mb-2">@T["InviteTitle"]</h1>
+        @if (Model.HasOtherBusiness)
+        {
+            <div class="alert alert-warning">@T["InviteOtherBusiness"]</div>
+        }
+        else if (Model.Invitation is not { } invitation)
+        {
+            <div class="alert alert-warning">@T["InviteExpired"]</div>
+            <a asp-page="/Account/SignIn" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)">@T["NavSignIn"]</a>
+        }
+        else
+        {
+            <p>@T["InviteIntro", invitation.LegalName]</p>
+            <p class="text-muted small">@T["InviteAs", invitation.Email]</p>
+            <form method="post">
+                <input type="hidden" asp-for="Token" />
+                <button type="submit" class="btn btn-lg w-100 text-white" style="background:#0f6e6a">@T["InviteButton"]</button>
+            </form>
+        }
+    </div>
+</div>

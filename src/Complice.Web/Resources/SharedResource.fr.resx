@@ -1929,4 +1929,112 @@
   <data name="DashNewHiresTitle" xml:space="preserve">
     <value>Nouveaux employés : étapes à terminer</value>
   </data>
+  <data name="NavTeam" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="TeamTitle" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="TeamIntro" xml:space="preserve">
+    <value>Les personnes qui se connectent pour cette entreprise. Le propriétaire peut inviter jusqu’à {0} gestionnaires, qui peuvent tout faire sauf la facturation et la gestion de l’équipe.</value>
+  </data>
+  <data name="TeamRoleOwner" xml:space="preserve">
+    <value>Propriétaire</value>
+  </data>
+  <data name="TeamRoleManager" xml:space="preserve">
+    <value>Gestionnaire</value>
+  </data>
+  <data name="TeamYou" xml:space="preserve">
+    <value>vous</value>
+  </data>
+  <data name="TeamPending" xml:space="preserve">
+    <value>Invitation envoyée, valide jusqu’au {0}</value>
+  </data>
+  <data name="TeamCancelInvite" xml:space="preserve">
+    <value>Annuler l’invitation</value>
+  </data>
+  <data name="TeamRemove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="TeamManagerNote" xml:space="preserve">
+    <value>Seul le propriétaire peut inviter ou retirer des personnes.</value>
+  </data>
+  <data name="TeamInviteTitle" xml:space="preserve">
+    <value>Inviter un gestionnaire</value>
+  </data>
+  <data name="TeamInviteHint" xml:space="preserve">
+    <value>La personne reçoit un courriel avec un lien pour se joindre. Le lien est valide 7 jours.</value>
+  </data>
+  <data name="TeamInviteEmail" xml:space="preserve">
+    <value>Adresse courriel</value>
+  </data>
+  <data name="TeamInviteLanguage" xml:space="preserve">
+    <value>Langue du courriel</value>
+  </data>
+  <data name="TeamInviteButton" xml:space="preserve">
+    <value>Envoyer l’invitation</value>
+  </data>
+  <data name="TeamInviteSent" xml:space="preserve">
+    <value>Invitation envoyée à {0}.</value>
+  </data>
+  <data name="TeamInviteCancelled" xml:space="preserve">
+    <value>Invitation annulée.</value>
+  </data>
+  <data name="TeamRemoved" xml:space="preserve">
+    <value>Cette personne n’a plus accès à l’entreprise.</value>
+  </data>
+  <data name="TeamNothingChanged" xml:space="preserve">
+    <value>Rien à changer : la liste était déjà à jour.</value>
+  </data>
+  <data name="TeamUserHasBusiness" xml:space="preserve">
+    <value>Cette adresse se connecte déjà pour une autre entreprise. Pour l’instant, une personne ne peut appartenir qu’à une seule entreprise.</value>
+  </data>
+  <data name="TeamAlreadyMember" xml:space="preserve">
+    <value>Cette personne a déjà accès à l’entreprise.</value>
+  </data>
+  <data name="TeamUserLimit" xml:space="preserve">
+    <value>L’entreprise a atteint son nombre de gestionnaires. Retirez-en un ou annulez une invitation pour inviter quelqu’un d’autre.</value>
+  </data>
+  <data name="OwnerOnlyTeam" xml:space="preserve">
+    <value>Seul le propriétaire peut inviter ou retirer des personnes.</value>
+  </data>
+  <data name="OwnerOnlyBilling" xml:space="preserve">
+    <value>Seul le propriétaire de l’entreprise gère le forfait et le paiement.</value>
+  </data>
+  <data name="PlanRequiredTeam" xml:space="preserve">
+    <value>L’invitation d’un gestionnaire fait partie du forfait payant.</value>
+  </data>
+  <data name="InviteEmailSubject" xml:space="preserve">
+    <value>Joignez-vous à {0} sur Complice</value>
+  </data>
+  <data name="InviteEmailIntro" xml:space="preserve">
+    <value>{0} vous invite à aider {1} à respecter les règles de travail de l’Ontario sur Complice.</value>
+  </data>
+  <data name="InviteEmailButton" xml:space="preserve">
+    <value>Rejoindre l’entreprise</value>
+  </data>
+  <data name="InviteEmailExpires" xml:space="preserve">
+    <value>Le lien est valide 7 jours et une seule fois. Ne transférez pas ce courriel : le lien vous connecte.</value>
+  </data>
+  <data name="InviteEmailIgnore" xml:space="preserve">
+    <value>Vous ne vous y attendiez pas? Vous pouvez ignorer ce courriel.</value>
+  </data>
+  <data name="InviteTitle" xml:space="preserve">
+    <value>Rejoindre une entreprise</value>
+  </data>
+  <data name="InviteIntro" xml:space="preserve">
+    <value>Vous avez reçu une invitation à rejoindre {0} sur Complice comme gestionnaire.</value>
+  </data>
+  <data name="InviteAs" xml:space="preserve">
+    <value>Vous vous connecterez avec {0}.</value>
+  </data>
+  <data name="InviteButton" xml:space="preserve">
+    <value>Rejoindre et me connecter</value>
+  </data>
+  <data name="InviteExpired" xml:space="preserve">
+    <value>Cette invitation n’est plus valide. Elle a peut-être expiré, déjà servi ou été annulée. Demandez au propriétaire de vous inviter de nouveau.</value>
+  </data>
+  <data name="InviteOtherBusiness" xml:space="preserve">
+    <value>Cette adresse se connecte déjà pour une autre entreprise. Pour l’instant, une personne ne peut appartenir qu’à une seule entreprise.</value>
+  </data>
 </root>

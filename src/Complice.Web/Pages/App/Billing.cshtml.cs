@@ -72,6 +72,13 @@ public class BillingModel(
     private async Task<IActionResult?> LoadAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!UserClaims.IsOwner(User))
+        {
+            // Plan messages from other pages are kept: the manager then knows to ask the owner.
+            var planMessage = TempData[MessageKey] as string;
+            TempData[TeamModel.MessageKey] = (planMessage is null ? "" : planMessage + " ") + t["OwnerOnlyBilling"].Value;
+            return RedirectToPage("/App/Team", new { culture = Culture });
+        }
         Business = await business.GetAsync(tenantId, cancellationToken);
         Plan = await billing.GetPlanAsync(tenantId, cancellationToken) ?? new();
         return Business is null ? NotFound() : null;

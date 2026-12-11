@@ -35,7 +35,7 @@ BEGIN
 
     COMMIT TRANSACTION;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture]
+    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
     FROM [auth].[AppUser]
     WHERE [Email] = @Email;
 END;

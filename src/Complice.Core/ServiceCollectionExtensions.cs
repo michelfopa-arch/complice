@@ -26,6 +26,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<SqlConnectionFactory>();
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
+        services.AddSingleton<TeamData>();
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();

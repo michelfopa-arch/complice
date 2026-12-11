@@ -1,4 +1,4 @@
--- A person who signs in (owner or accountant) with an email code (AD-11).
+-- A person who signs in (owner or manager) with an email code (AD-11).
 -- Not under Row-Level Security: sign-in looks the user up by email before the tenant is known.
 -- Procedures in [auth] filter explicitly.
 CREATE TABLE [auth].[AppUser]
@@ -11,9 +11,12 @@ CREATE TABLE [auth].[AppUser]
     [PreferredCulture] CHAR(2)          NOT NULL CONSTRAINT [DF_AppUser_PreferredCulture] DEFAULT ('en'),
     [CreatedUtc]       DATETIME2(0)     NOT NULL CONSTRAINT [DF_AppUser_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
     [LastSignInUtc]    DATETIME2(0)     NULL,
+    -- owner: set up the business, manages billing and users. manager: invited by the owner, does the rest.
+    [Role]             VARCHAR(10)      NOT NULL CONSTRAINT [DF_AppUser_Role] DEFAULT ('owner'),
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),
     CONSTRAINT [FK_AppUser_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
-    CONSTRAINT [CK_AppUser_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr'))
+    CONSTRAINT [CK_AppUser_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr')),
+    CONSTRAINT [CK_AppUser_Role] CHECK ([Role] IN ('owner', 'manager'))
 );

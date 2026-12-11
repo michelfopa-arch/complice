@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Claims;
 using Complice.Core.Auth;
 using Microsoft.AspNetCore.Authentication;
@@ -10,25 +11,68 @@ public static class UserClaims
 {
     public const string TenantIdType = "complice:tenant";
     public const string PublicIdType = "complice:user";
+    public const string RoleType = "complice:role";
+
+    /// <summary>How long the cookie is trusted before the user's business and role are read again.</summary>
+    public static readonly TimeSpan RecheckAfter = TimeSpan.FromMinutes(1);
+
+    private const string CheckedKey = "complice:checked";
 
     public static Task SignInAsync(HttpContext context, SignedInUser user)
     {
+        var properties = new AuthenticationProperties { IsPersistent = true };
+        properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+        return context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, Principal(user), properties);
+    }
+
+    public static ClaimsPrincipal Principal(SignedInUser user)
+    {
         var claims = new List<Claim>
         {
-            new(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+            new(ClaimTypes.NameIdentifier, user.UserId.ToString(CultureInfo.InvariantCulture)),
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Name, user.DisplayName ?? user.Email),
             new(PublicIdType, user.PublicId.ToString()),
+            new(RoleType, user.Role),
         };
-        if (user.TenantId is { } tenantId) claims.Add(new(TenantIdType, tenantId.ToString()));
-
-        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
-        return context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal,
-            new AuthenticationProperties { IsPersistent = true });
+        if (user.TenantId is { } tenantId) claims.Add(new(TenantIdType, tenantId.ToString(CultureInfo.InvariantCulture)));
+        return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
     }
 
-    public static int UserId(ClaimsPrincipal user) => int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    /// <summary>
+    /// Reads the user again at most every <see cref="RecheckAfter"/>: a manager the owner removed loses the business
+    /// within a minute, and a role change shows without signing out.
+    /// </summary>
+    public static async Task ValidateAsync(CookieValidatePrincipalContext context)
+    {
+        if (context.Principal is not { } principal || !int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)) return;
+        if (principal.HasClaim(c => c.Type == RoleType)
+            && context.Properties.Items.TryGetValue(CheckedKey, out var value)
+            && DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var checkedAt)
+            && DateTimeOffset.UtcNow - checkedAt < RecheckAfter)
+        {
+            return;
+        }
+
+        var user = await context.HttpContext.RequestServices.GetRequiredService<AuthData>()
+            .GetUserAsync(userId, context.HttpContext.RequestAborted);
+        if (user is null)
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return;
+        }
+        if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role)
+            context.ReplacePrincipal(Principal(user));
+        context.Properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+        context.ShouldRenew = true;
+    }
+
+    public static int UserId(ClaimsPrincipal user) => int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!, CultureInfo.InvariantCulture);
 
     public static int? TenantId(ClaimsPrincipal user) =>
         int.TryParse(user.FindFirstValue(TenantIdType), out var id) ? id : null;
+
+    /// <summary>The owner manages billing and the team; managers do everything else.</summary>
+    public static bool IsOwner(ClaimsPrincipal user) => user.FindFirstValue(RoleType) == UserRoles.Owner;
 }

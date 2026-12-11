@@ -60,6 +60,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.ExpireTimeSpan = TimeSpan.FromDays(30);
         options.SlidingExpiration = true;
+        options.Events.OnValidatePrincipal = Complice.Web.Auth.UserClaims.ValidateAsync;
         options.Events.OnRedirectToLogin = context =>
         {
             var language = Cultures.Current(context.HttpContext);

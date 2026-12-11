@@ -5,7 +5,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture]
+    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
     FROM [auth].[AppUser]
     WHERE [UserId] = @UserId;
 END;

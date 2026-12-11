@@ -1,0 +1,85 @@
+@page
+@model Complice.Web.Pages.App.TeamModel
+@{
+    ViewData["Title"] = T["TeamTitle"];
+}
+
+<h1 class="h3">@T["TeamTitle"]</h1>
+<p class="text-muted">@T["TeamIntro", Complice.Core.Auth.TeamData.MaxManagers]</p>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+
+<ul class="list-group mb-4">
+    @foreach (var member in Model.Members)
+    {
+        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <div class="fw-semibold">@member.Email</div>
+                <div class="small text-muted">
+                    @if (member.IsPending)
+                    {
+                        @T["TeamPending", member.ExpiresUtc!.Value.ToLongText()]
+                    }
+                    else
+                    {
+                        @T[member.IsOwner ? "TeamRoleOwner" : "TeamRoleManager"]
+                        @if (member.UserId == Model.CurrentUserId)
+                        {
+                            <span> · @T["TeamYou"]</span>
+                        }
+                    }
+                </div>
+            </div>
+            @if (Model.IsOwner && member.IsPending)
+            {
+                <form method="post" asp-page-handler="Revoke" asp-route-culture="@Model.Culture">
+                    <input type="hidden" name="invitationId" value="@member.InvitationId" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">@T["TeamCancelInvite"]</button>
+                </form>
+            }
+            else if (Model.IsOwner && !member.IsOwner)
+            {
+                <form method="post" asp-page-handler="Remove" asp-route-culture="@Model.Culture">
+                    <input type="hidden" name="userId" value="@member.UserId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">@T["TeamRemove"]</button>
+                </form>
+            }
+        </li>
+    }
+</ul>
+
+@if (!Model.IsOwner)
+{
+    <p class="small text-muted">@T["TeamManagerNote"]</p>
+}
+else if (!Model.CanInvite)
+{
+    <p class="small text-muted">@T["TeamUserLimit"]</p>
+}
+else
+{
+    <section class="border rounded p-3">
+        <h2 class="h5">@T["TeamInviteTitle"]</h2>
+        <p class="small text-muted">@T["TeamInviteHint"]</p>
+        <form method="post" asp-page-handler="Invite" asp-route-culture="@Model.Culture" class="row g-2 align-items-end">
+            <div class="col-sm-6">
+                <label asp-for="Email" class="form-label small">@T["TeamInviteEmail"]</label>
+                <input asp-for="Email" type="email" class="form-control" autocomplete="off" required />
+                <span asp-validation-for="Email" class="small text-danger"></span>
+            </div>
+            <div class="col-sm-3">
+                <label asp-for="Language" class="form-label small">@T["TeamInviteLanguage"]</label>
+                <select asp-for="Language" class="form-select">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <button type="submit" class="btn text-white w-100" style="background:#0f6e6a">@T["TeamInviteButton"]</button>
+            </div>
+        </form>
+    </section>
+}

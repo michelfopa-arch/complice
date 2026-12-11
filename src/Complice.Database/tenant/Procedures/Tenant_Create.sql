@@ -51,11 +51,11 @@ BEGIN
     SELECT @TenantId, @JurisdictionCode, [QuestionCode], [OptionCode], @UserId
     FROM @Answers;
 
-    UPDATE [auth].[AppUser] SET [TenantId] = @TenantId WHERE [UserId] = @UserId;
+    UPDATE [auth].[AppUser] SET [TenantId] = @TenantId, [Role] = 'owner' WHERE [UserId] = @UserId;
 
     COMMIT TRANSACTION;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture]
+    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
     FROM [auth].[AppUser]
     WHERE [UserId] = @UserId;
 END;

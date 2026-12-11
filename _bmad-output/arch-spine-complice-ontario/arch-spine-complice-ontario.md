@@ -163,6 +163,8 @@ flowchart LR
 - **Rule:** `auth.LoginCode_Create` refuses more than 5 codes per email per hour. `auth.LoginCode_Verify` invalidates a code after 5 wrong attempts.
 - **Rule:** In Development, the email goes to the `File` provider and the code is also written to the console log.
 - **Rule:** Employees never get an account: they sign through a link holding a random token. The database stores only the token's hash, with an expiry date and single use.
+- **Rule:** A business has one owner (`auth.AppUser.Role = 'owner'`, who set it up) and up to 2 managers, counting pending invitations. Only the owner manages billing and the team; procedures check it (`50080 OWNER_REQUIRED`), and pages hide or redirect. The owner invites by email (`auth.Invitation`, token hashed, 7 days, single use, paid plan). The invitation page needs a button press; accepting proves the email, so it signs the invitee in. Invitation links are read in two steps: `auth.Invitation_TenantGet` finds the business, then a connection for that business reads or accepts it (Row-Level Security). A person belongs to one business at a time; a removed manager keeps their account with no business.
+- **Rule:** The cookie is re-checked against `auth.AppUser_Get` at most every minute (`UserClaims.ValidateAsync`): a removed manager loses the business within a minute, and a role change applies without signing out.
 - **Why:** no password code to write or secure, no Google or Microsoft keys to manage, and every login step stays in stored procedures. "Sign in with Google" can be added later as an option.
 
 ### AD-12 — The database project targets Azure SQL Database `[ADOPTED]`
