@@ -2037,4 +2037,124 @@
   <data name="InviteOtherBusiness" xml:space="preserve">
     <value>This email already signs in for another business. For now, a person can belong to one business only.</value>
   </data>
+  <data name="HolTitle" xml:space="preserve">
+    <value>Ontario public holiday pay calculator</value>
+  </data>
+  <data name="HolDescription" xml:space="preserve">
+    <value>Calculate public holiday pay in Ontario: regular wages plus vacation pay from the 4 work weeks before the holiday, divided by 20. Free, in English and French.</value>
+  </data>
+  <data name="HolIntro" xml:space="preserve">
+    <value>Find the minimum an employee must be paid for an Ontario public holiday, and what is owed when they work that day.</value>
+  </data>
+  <data name="HolPickHoliday" xml:space="preserve">
+    <value>Choose an Ontario public holiday from the list.</value>
+  </data>
+  <data name="HolHoursInvalid" xml:space="preserve">
+    <value>Enter the hours worked on the holiday, between 0 and 24.</value>
+  </data>
+  <data name="HolResult" xml:space="preserve">
+    <value>Public holiday pay, {1} ({2}): {0}</value>
+  </data>
+  <data name="HolResultPeriod" xml:space="preserve">
+    <value>Based on the 4 work weeks from {0} to {1}.</value>
+  </data>
+  <data name="HolWorkedTitle" xml:space="preserve">
+    <value>The employee works {0} hours on the holiday. Two choices:</value>
+  </data>
+  <data name="HolOptionSubstitute" xml:space="preserve">
+    <value>Regular pay for those hours ({0}), plus another day off with public holiday pay ({1}).</value>
+  </data>
+  <data name="HolOptionPremium" xml:space="preserve">
+    <value>Or public holiday pay ({0}) plus premium pay of 1½ times the regular rate for those hours ({1}): {2} in all. This choice needs the employee&apos;s written agreement unless the business is allowed to require work on holidays.</value>
+  </data>
+  <data name="HolResultEligibility" xml:space="preserve">
+    <value>The employee must work their last scheduled day before the holiday and their first scheduled day after it, unless they had reasonable cause not to (for example, being sick). Otherwise there is no public holiday pay, only premium pay for any hours worked on the holiday.</value>
+  </data>
+  <data name="HolHolidayLabel" xml:space="preserve">
+    <value>Public holiday</value>
+  </data>
+  <data name="HolWagesLabel" xml:space="preserve">
+    <value>Regular wages earned in the 4 work weeks before the week of the holiday</value>
+  </data>
+  <data name="HolWagesHint" xml:space="preserve">
+    <value>Do not count overtime, premium pay, vacation pay or earlier public holiday pay.</value>
+  </data>
+  <data name="HolVacationLabel" xml:space="preserve">
+    <value>Vacation pay for vacation taken in those 4 weeks (optional)</value>
+  </data>
+  <data name="HolVacationHint" xml:space="preserve">
+    <value>Leave empty if the employee took no vacation in those weeks.</value>
+  </data>
+  <data name="HolWeekStartLabel" xml:space="preserve">
+    <value>Your work week starts on</value>
+  </data>
+  <data name="HolWorkedQuestion" xml:space="preserve">
+    <value>Does the employee work on the holiday?</value>
+  </data>
+  <data name="HolYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="HolNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="HolHoursLabel" xml:space="preserve">
+    <value>Hours worked that day</value>
+  </data>
+  <data name="HolRateLabel" xml:space="preserve">
+    <value>Regular hourly rate</value>
+  </data>
+  <data name="HolWorkedHint" xml:space="preserve">
+    <value>Only needed if the employee works on the holiday.</value>
+  </data>
+  <data name="HolRulesTitle" xml:space="preserve">
+    <value>The rules in Ontario</value>
+  </data>
+  <data name="HolRuleList" xml:space="preserve">
+    <value>There are 9 public holidays: New Year&apos;s Day, Family Day, Good Friday, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day. The Civic Holiday in August and Easter Monday are not public holidays under the law.</value>
+  </data>
+  <data name="HolRuleFormula" xml:space="preserve">
+    <value>Public holiday pay is the regular wages earned plus the vacation pay payable in the 4 work weeks before the work week of the holiday, divided by 20. It applies to full-time and part-time employees, however long they have worked there.</value>
+  </data>
+  <data name="HolRuleEligibility" xml:space="preserve">
+    <value>To qualify, the employee works the last scheduled day before and the first scheduled day after the holiday, unless they had reasonable cause not to.</value>
+  </data>
+  <data name="HolRuleWorked" xml:space="preserve">
+    <value>An employee who works on the holiday gets either regular pay plus another day off with holiday pay, or holiday pay plus 1½ times the regular rate for the hours worked. Before the holiday, the employer tells them in writing which holiday they work and the date of the day off.</value>
+  </data>
+  <data name="HolRuleDayOff" xml:space="preserve">
+    <value>When the holiday falls on a day the employee does not normally work, or during their vacation, they get another day off with holiday pay. With written agreement, they can get the holiday pay without another day off.</value>
+  </data>
+  <data name="HolRuleSubstitute" xml:space="preserve">
+    <value>The other day off is taken within 3 months of the holiday, or within 12 months with written agreement.</value>
+  </data>
+  <data name="HolSource" xml:space="preserve">
+    <value>Your guide to the Employment Standards Act: Public holidays</value>
+  </data>
+  <data name="Holiday_new_year" xml:space="preserve">
+    <value>New Year&apos;s Day</value>
+  </data>
+  <data name="Holiday_family_day" xml:space="preserve">
+    <value>Family Day</value>
+  </data>
+  <data name="Holiday_good_friday" xml:space="preserve">
+    <value>Good Friday</value>
+  </data>
+  <data name="Holiday_victoria_day" xml:space="preserve">
+    <value>Victoria Day</value>
+  </data>
+  <data name="Holiday_canada_day" xml:space="preserve">
+    <value>Canada Day</value>
+  </data>
+  <data name="Holiday_labour_day" xml:space="preserve">
+    <value>Labour Day</value>
+  </data>
+  <data name="Holiday_thanksgiving" xml:space="preserve">
+    <value>Thanksgiving</value>
+  </data>
+  <data name="Holiday_christmas" xml:space="preserve">
+    <value>Christmas Day</value>
+  </data>
+  <data name="Holiday_boxing_day" xml:space="preserve">
+    <value>Boxing Day</value>
+  </data>
 </root>
