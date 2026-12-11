@@ -23,7 +23,7 @@
     @foreach (var gap in Model.Untranslated)
     {
         <div class="alert alert-info">
-            @T[$"Untranslated_{gap.Culture}", gap.Employees, string.Join(" · ", gap.Fields.Select(f => f.Label(culture)))]
+            @T[$"Untranslated_{gap.Culture}", gap.Employees, string.Join(" · ", gap.Fields.Select(f => f.Label(culture)).Distinct())]
             <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code">@T[$"AddTranslation_{gap.Culture}"]</a>
         </div>
     }

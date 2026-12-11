@@ -2,6 +2,7 @@ using Complice.Core.Policies;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Signing;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
@@ -72,8 +73,9 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
         // The business name at adoption time is part of the adopted text.
         values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
 
+        var hashes = PolicyText.ContentHashes(Template, values.ToDictionary(v => v.Key, v => (string?)v.Value), _business.LegalName);
         var result = await policies.AdoptAsync(
-            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, cancellationToken);
+            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, hashes, cancellationToken);
         switch (result.Status)
         {
             case AdoptStatus.Adopted:

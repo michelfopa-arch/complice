@@ -10,6 +10,11 @@ CREATE TABLE [tenant].[AdoptedPolicy]
     [AdoptedOn]         DATE           NOT NULL,
     [AdoptedUtc]        DATETIME2(0)   NOT NULL CONSTRAINT [DF_AdoptedPolicy_AdoptedUtc] DEFAULT (SYSUTCDATETIME()),
     [AdoptedByUserId]   INT            NOT NULL,
+    -- SHA-256 of the policy text in each language without its adoption date (the "dated" line is the
+    -- only part a new adoption always changes). Equal hashes mean the same wording: a signature of an
+    -- earlier adoption in that language still counts (tenant.fn_SignaturesInForce). NULL before 2026-12-11.
+    [ContentHashEn]     BINARY(32)     NULL,
+    [ContentHashFr]     BINARY(32)     NULL,
     CONSTRAINT [PK_AdoptedPolicy] PRIMARY KEY CLUSTERED ([AdoptedPolicyId]),
     CONSTRAINT [FK_AdoptedPolicy_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_AdoptedPolicy_TemplateVersion] FOREIGN KEY ([TemplateVersionId]) REFERENCES [rules].[TemplateVersion] ([TemplateVersionId]),

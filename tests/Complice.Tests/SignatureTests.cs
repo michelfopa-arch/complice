@@ -152,6 +152,45 @@ public class SignatureTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Adopting_again_keeps_the_signatures_of_employees_whose_wording_did_not_change()
+    {
+        static byte[] Hash(string text) => EmployeeData.HashDocument(text);
+        var template = (await _policies.GetVersionAsync("ON", "harassment_policy"))!;
+        var answers = template.Fields.ToDictionary(f => f.FieldCode, f => "x");
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v1"), Hash("french v1")))).AdoptedPolicyId!.Value;
+
+        var anna = (await _employees.SaveAsync(_tenantId, null, "Anna", Email("anna"), "Clerk", "en")).EmployeeId!.Value;
+        var bo = await AddAsync("Bo");  // reads French
+        var tokens = await RequestAsync(anna, bo);
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[anna], "Anna", "en", "english v1", null, null));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[bo], "Bo", "fr", "french v1", null, null));
+
+        // Same wording in both languages (only the date changes): nobody signs again.
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v1"), Hash("french v1")))).AdoptedPolicyId!.Value;
+        Assert.Equal(new SignatureSummary(2, 2), await _employees.SummaryAsync(_tenantId));
+
+        // Only the English text changes: Anna signs again, Bo keeps his signature.
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v2"), Hash("french v1")))).AdoptedPolicyId!.Value;
+        var signatures = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.ToDictionary(s => s.EmployeeId);
+        Assert.Null(signatures[anna].SignedUtc);
+        Assert.NotNull(signatures[bo].SignedUtc);
+        Assert.Equal(new SignatureSummary(2, 1), await _employees.SummaryAsync(_tenantId));
+        Assert.Equal([0, 1], (await _employees.ListAsync(_tenantId)).OrderBy(e => e.FullName).Select(e => e.SignedCount));
+
+        var asked = await _employees.RequestSignaturesAsync(_tenantId, _userId, _adoptedPolicyId,
+            [new SignatureRequest(anna, LoginCodes.GenerateLinkToken(), "Sign", "<p>link</p>", "link"),
+             new SignatureRequest(bo, LoginCodes.GenerateLinkToken(), "Sign", "<p>link</p>", "link")]);
+        Assert.Equal(1, asked);  // only Anna
+
+        // Adoptions saved before the wording was recorded never carry a signature over.
+        await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today);
+        Assert.Equal(new SignatureSummary(2, 0), await _employees.SummaryAsync(_tenantId));
+    }
+
+    [Fact]
     public async Task Archived_employees_and_other_businesses_cannot_sign()
     {
         var id = await AddAsync("Fay");

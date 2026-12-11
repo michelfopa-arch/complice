@@ -61,8 +61,9 @@ public class PolicyUpdateModel(
         values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
         values[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Adopted, OntarioClock.Today);
 
+        var hashes = PolicyText.ContentHashes(To, values.ToDictionary(v => v.Key, v => (string?)v.Value), _business.LegalName);
         var result = await policies.AdoptAsync(
-            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), To.TemplateVersionId, values, OntarioClock.Today, cancellationToken);
+            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), To.TemplateVersionId, values, OntarioClock.Today, hashes, cancellationToken);
         switch (result.Status)
         {
             case AdoptStatus.Adopted:

@@ -13,8 +13,12 @@ BEGIN
            a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn],
            CAST(CASE WHEN EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) f
                                   WHERE f.[AdoptedPolicyId] = a.[AdoptedPolicyId]) THEN 1 ELSE 0 END AS BIT) AS [IsInForce],
-           (SELECT MIN(k.[SignedUtc]) FROM [tenant].[Acknowledgment] k
-            WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = @EmployeeId AND k.[AdoptedPolicyId] = @AdoptedPolicyId) AS [SignedUtc]
+           COALESCE(
+               (SELECT MIN(k.[SignedUtc]) FROM [tenant].[Acknowledgment] k
+                WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = @EmployeeId AND k.[AdoptedPolicyId] = @AdoptedPolicyId),
+               -- or an earlier signature of the same wording, which still counts
+               (SELECT s.[SignedUtc] FROM [tenant].[fn_SignaturesInForce](@TenantId) s
+                WHERE s.[EmployeeId] = @EmployeeId AND s.[AdoptedPolicyId] = @AdoptedPolicyId)) AS [SignedUtc]
     FROM [tenant].[Employee] e
     JOIN [tenant].[Tenant] tn ON tn.[TenantId] = e.[TenantId]
     JOIN [tenant].[AdoptedPolicy] a ON a.[TenantId] = e.[TenantId] AND a.[AdoptedPolicyId] = @AdoptedPolicyId

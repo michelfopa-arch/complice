@@ -134,6 +134,7 @@ flowchart LR
 - **Binds:** all
 - **Prevents:** altered or deleted signatures, which would make the inspection binder worthless.
 - **Rule:** Acknowledgment and adopted-policy records are inserted, never updated or deleted, by any procedure. Each acknowledgment stores the employee, the adopted policy, the UTC time, the typed name, the IP address, the user agent and a SHA-256 hash of the exact document text signed. A correction is a new record.
+- **Rule:** Each adopted policy also stores a content hash per language: the text without its adoption date. A signature of an earlier adoption still counts for the policy in force when the content hash in the language signed is the same (`tenant.fn_SignaturesInForce`, used by every signature count and request). So adopting again only asks the employees whose own text changed to sign again.
 
 ### AD-8 — Files and email go through switchable providers `[ADOPTED]`
 - **Binds:** all

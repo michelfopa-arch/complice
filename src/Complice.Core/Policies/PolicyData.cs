@@ -189,6 +189,9 @@ public static class PolicyValues
 
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);
 
+/// <summary>SHA-256 of the policy text in each language, without its adoption date (see tenant.AdoptedPolicy).</summary>
+public sealed record ContentHashes(byte[] En, byte[] Fr);
+
 /// <summary>Calls the template and adoption procedures (AD-3, AD-6, AD-7).</summary>
 public sealed class PolicyData(SqlConnectionFactory connections)
 {
@@ -250,9 +253,10 @@ public sealed class PolicyData(SqlConnectionFactory connections)
     }
 
     /// <summary>Adopts a template version. Also marks its obligation done on <paramref name="adoptedOn"/> when it applies.</summary>
+    /// <param name="hashes">The wording in each language: employees who signed the same wording before keep their signature.</param>
     public async Task<AdoptResult> AdoptAsync(
         int tenantId, int actorUserId, int templateVersionId, IReadOnlyDictionary<string, string> values, DateOnly adoptedOn,
-        CancellationToken cancellationToken = default)
+        ContentHashes? hashes = null, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -264,6 +268,8 @@ public sealed class PolicyData(SqlConnectionFactory connections)
                 TemplateVersionId = templateVersionId,
                 ValuesJson = JsonSerializer.Serialize(values),
                 AdoptedOn = adoptedOn.ToDateTime(TimeOnly.MinValue),
+                ContentHashEn = hashes?.En,
+                ContentHashFr = hashes?.Fr,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new AdoptResult(AdoptStatus.Adopted, id);
         }

@@ -31,8 +31,8 @@ BEGIN
         ([employeeId] INT, [tokenHash] CHAR(64), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX)) r
     JOIN [tenant].[Employee] e ON e.[EmployeeId] = r.[employeeId] AND e.[TenantId] = @TenantId
     WHERE e.[IsArchived] = 0 AND e.[Email] IS NOT NULL
-      AND NOT EXISTS (SELECT 1 FROM [tenant].[Acknowledgment] k
-                      WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = e.[EmployeeId] AND k.[AdoptedPolicyId] = @AdoptedPolicyId);
+      AND NOT EXISTS (SELECT 1 FROM [tenant].[fn_SignaturesInForce](@TenantId) k
+                      WHERE k.[EmployeeId] = e.[EmployeeId] AND k.[AdoptedPolicyId] = @AdoptedPolicyId);
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
 

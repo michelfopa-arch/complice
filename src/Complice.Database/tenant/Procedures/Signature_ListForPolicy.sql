@@ -17,8 +17,8 @@ BEGIN
     SELECT @AdoptedPolicyId AS [AdoptedPolicyId] WHERE @AdoptedPolicyId IS NOT NULL;
 
     SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[PreferredCulture],
-           (SELECT MIN(k.[SignedUtc]) FROM [tenant].[Acknowledgment] k
-            WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = e.[EmployeeId] AND k.[AdoptedPolicyId] = @AdoptedPolicyId) AS [SignedUtc],
+           (SELECT k.[SignedUtc] FROM [tenant].[fn_SignaturesInForce](@TenantId) k
+            WHERE k.[EmployeeId] = e.[EmployeeId] AND k.[AdoptedPolicyId] = @AdoptedPolicyId) AS [SignedUtc],
            (SELECT MAX(s.[CreatedUtc]) FROM [auth].[SigningToken] s
             WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[AdoptedPolicyId] = @AdoptedPolicyId) AS [LastRequestedUtc]
     FROM [tenant].[Employee] e

@@ -35,6 +35,10 @@ powershell -ExecutionPolicy Bypass -File scripts\install-desktop-shortcut.ps1
 
 Then double-click **Complice → Build and run** on the desktop: it builds, updates the local database when needed, starts the app and opens https://localhost:7180 in the default browser.
 
+## Roadmap
+
+[docs/roadmap.html](docs/roadmap.html) shows every feature until launch and after, with its status. **Keeping it up to date is a project requirement:** the commit that finishes a feature also marks it done on the roadmap (with the date) and marks the next one as being built, and the published copy of the page is updated at the same time. A feature added to the plan goes on the roadmap in its phase.
+
 ## Planning documents
 
 - [Product brief](_bmad-output/brief-complice-ontario/brief-complice-ontario.md) and [screen mockups](_bmad-output/brief-complice-ontario/brief-complice-ontario-mockups.html)

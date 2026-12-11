@@ -9,7 +9,6 @@ BEGIN
            COUNT(k.[EmployeeId]) AS [Signed]
     FROM [tenant].[fn_PoliciesInForce](@TenantId) f
     CROSS JOIN [tenant].[Employee] e
-    OUTER APPLY (SELECT TOP (1) a.[EmployeeId] FROM [tenant].[Acknowledgment] a
-                 WHERE a.[TenantId] = @TenantId AND a.[EmployeeId] = e.[EmployeeId] AND a.[AdoptedPolicyId] = f.[AdoptedPolicyId]) k
+    LEFT JOIN [tenant].[fn_SignaturesInForce](@TenantId) k ON k.[EmployeeId] = e.[EmployeeId] AND k.[AdoptedPolicyId] = f.[AdoptedPolicyId]
     WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0;
 END;

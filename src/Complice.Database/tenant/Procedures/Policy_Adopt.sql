@@ -9,7 +9,9 @@ CREATE PROCEDURE [tenant].[Policy_Adopt]
     @ActorUserId       INT,
     @TemplateVersionId INT,
     @ValuesJson        NVARCHAR(MAX),
-    @AdoptedOn         DATE
+    @AdoptedOn         DATE,
+    @ContentHashEn     BINARY(32) = NULL,  -- the text without its date, per language (see tenant.AdoptedPolicy)
+    @ContentHashFr     BINARY(32) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -56,8 +58,8 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId])
-    VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId);
+    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr])
+    VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr);
     DECLARE @AdoptedPolicyId INT = SCOPE_IDENTITY();
 
     IF @ObligationId IS NOT NULL
