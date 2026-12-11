@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complice Ontario roadmap</title>
+<meta name="claude:search" content="Progress tracker for building the Complice Ontario web app: what is already built, what is being built now, and every feature left before launch and after. A teal band shows overall progress to launch as a track of phases, followed by a numbered list of features per phase with size and status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1716);--ink:light-dark(#16232b,#e6eeec);--soft:light-dark(#55646c,#9fb0ad);--line:light-dark(#e2e8e6,#22322f);--band:light-dark(#0f6e6a,#0b4f4c);--accent:#f2c14e;--done:light-dark(#0f6e6a,#5cc3b8);--card:light-dark(#f5f8f7,#13211f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:36px 0 40px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.sub{margin:0;color:#d4ebe8;max-width:68ch}
+.kpis{display:flex;flex-wrap:wrap;gap:28px;margin:28px 0}
+.kpi b{display:block;font-size:clamp(40px,7vw,64px);line-height:1;font-weight:800}
+.kpi span{color:#d4ebe8;font-size:14px}
+.kpi.hot b{color:var(--accent)}
+.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.step{background:rgba(255,255,255,.12);border-radius:8px;padding:10px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.step.here{outline:3px solid var(--accent)}
+.step small{color:#d4ebe8;font-size:13px}
+.step strong{font-size:15px;line-height:1.2;margin:4px 0}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.now{margin-top:22px;background:#fff;color:#16232b;border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.now b{color:#0f6e6a}
+main{padding:24px 0 48px}
+.links{display:flex;gap:16px;overflow-x:auto;padding:10px 0 14px;border-bottom:1px solid var(--line);font-size:15px}
+.links a{color:var(--done);font-weight:600;text-decoration:none;white-space:nowrap}
+section{padding-top:30px}
+h2{font-size:24px;margin:0 0 4px}
+.goal{color:var(--soft);margin:0 0 14px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px;max-width:420px}
+.meter i{display:block;height:100%;background:var(--done)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+li .n{font-weight:800;font-size:20px;color:var(--soft)}
+li .t{font-weight:600}
+li .w{color:var(--soft);font-size:15px}
+li .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.size{border:1px solid var(--line);color:var(--soft)}
+.s-done{background:var(--done);color:var(--bg)}
+.s-now{background:var(--accent);color:#16232b}
+.s-todo{background:var(--card);color:var(--soft)}
+li.done .t{color:var(--soft)}
+li.now{background:light-dark(#fff8e1,#2a2410);margin:0 -10px;padding:12px 10px;border-radius:8px}
+.launch{background:var(--card);border-radius:12px;padding:18px 20px}
+.launch ul{margin:8px 0 0;padding-left:20px}
+.built{columns:2 300px;column-gap:28px;padding:0;list-style:none;margin:0}
+.built li{display:block;break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.built time{color:var(--soft);font-size:14px;margin-right:8px}
+footer{color:var(--soft);font-size:14px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:760px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:36px minmax(0,1fr)}li .tags{grid-column:2;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Complice Ontario: road to launch</h1>
+    <p class="sub">Every feature left before the app goes online, built and tested locally first. Azure, the domain and live payments come at launch.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="track" id="track"></div>
+    <div class="now" id="now"></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="links" id="links"></nav>
+  <div id="phases"></div>
+  <section id="built">
+    <h2>Already built</h2>
+    <p class="goal">Working and tested on this computer before the plan started.</p>
+    <ul class="built" id="builtList"></ul>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<script>
+{
+// ---- Data: update statuses here when a feature is finished (status: done | now | todo, done: "YYYY-MM-DD").
+const updated = "2026-12-11";
+const sizes = { S: 1, M: 2.5, L: 5 };
+const phases = [
+  { id: "A", name: "Finish the paid product", goal: "What paying businesses get: proof for every obligation." },
+  { id: "B", name: "Free tools and search pages", goal: "Where customers come from: Google, with no ads." },
+  { id: "C", name: "Must-haves before real customers", goal: "Legal pages, privacy rights and support." },
+  { id: "D", name: "Running it alone", goal: "Tools so one person can operate it safely." },
+  { id: "E", name: "After launch", goal: "Built when customers ask, not before.", afterLaunch: true },
+];
+const items = [
+  { n: 1, p: "A", t: "Ask only employees whose own text changed to sign again", w: "Adding a French answer should not make English readers sign again.", s: "S", status: "now" },
+  { n: 2, p: "A", t: "Training records with certificate upload", w: "Awareness training, first aid and working at heights, with proof in the binder.", s: "M", status: "todo" },
+  { n: 3, p: "A", t: "Short quiz on the signing page", w: "Two or three questions from the policy: proof the employee understood.", s: "M", status: "todo" },
+  { n: 4, p: "A", t: "Poster checklist", w: "Record that the employment standards and health and safety posters are up, with an optional photo.", s: "S", status: "todo" },
+  { n: 5, p: "A", t: "New-hire pack", w: "Adding an employee sends the required information, the poster and the policies to sign; tracks the 30-day deadline.", s: "M", status: "todo" },
+  { n: 6, p: "A", t: "A second user per business", w: "Invite a manager by email. Also the base of the accountant plan.", s: "M", status: "todo" },
+  { n: 7, p: "B", t: "Public holiday pay calculator", w: "Termination, severance and vacation pay are already built.", s: "S", status: "todo" },
+  { n: 8, p: "B", t: "The 20 answer pages, English and French", w: "The content plan's pages, each leading to a tool or a template. Mostly writing.", s: "L", status: "todo" },
+  { n: 9, p: "B", t: "\"What changed in Ontario law\" news page and newsletter", w: "Sign-up confirmed by email, one-click unsubscribe, anti-spam law compliant.", s: "M", status: "todo" },
+  { n: 10, p: "B", t: "\"Suggest a question\" form", w: "Frequent questions become new public pages.", s: "S", status: "todo" },
+  { n: 11, p: "B", t: "\"Email me this result\" on every free tool", w: "Collects addresses from people who used a tool.", s: "S", status: "todo" },
+  { n: 12, p: "C", t: "Terms of use, privacy policy and disclaimer", w: "English and French, drafted for a lawyer's one-time review.", s: "S", status: "todo" },
+  { n: 13, p: "C", t: "Account controls: change email, export everything, delete", w: "Required by Canada's privacy law.", s: "M", status: "todo" },
+  { n: 14, p: "C", t: "Email preferences and unsubscribe in every email", w: "One page to choose which emails to receive.", s: "S", status: "todo" },
+  { n: 15, p: "C", t: "Help page and contact form", w: "Keeps support under 3 hours a week.", s: "S", status: "todo" },
+  { n: 16, p: "C", t: "First-run checklist on the dashboard", w: "Answer the questions, adopt a policy, add employees, request signatures.", s: "S", status: "todo" },
+  { n: 17, p: "D", t: "Admin page for the owner of Complice", w: "Businesses, plans, failed emails and suggested questions in one place.", s: "M", status: "todo" },
+  { n: 18, p: "D", t: "Law-change script", w: "Add a new template or rule version and test it before publishing.", s: "S", status: "todo" },
+  { n: 19, p: "D", t: "Usage tracking and error alerts", w: "Tool used, account created, policy adopted, subscription started.", s: "S", status: "todo" },
+  { n: 20, p: "D", t: "Accessibility, phone and print pass", w: "The site sells accessibility compliance, so it must meet WCAG AA itself.", s: "M", status: "todo" },
+  { n: 21, p: "D", t: "Security review", w: "Security headers, rate limits, and checks that no business sees another's data.", s: "M", status: "todo" },
+  { n: 22, p: "D", t: "End-to-end test script before each release", w: "Runs every main path in the real app.", s: "S", status: "todo" },
+  { n: 23, p: "E", t: "One-time document purchase ($29–99)", w: "Without a subscription.", s: "M", status: "todo" },
+  { n: 24, p: "E", t: "Accountant plan ($149)", w: "One sign-in, many client businesses.", s: "L", status: "todo" },
+  { n: 25, p: "E", t: "Harassment complaint kit (paid)", w: "Steps, forms and timelines: information only.", s: "M", status: "todo" },
+  { n: 26, p: "E", t: "Yearly billing and sales tax", w: "Stripe Tax once registered for GST/HST.", s: "S", status: "todo" },
+  { n: 27, p: "E", t: "Businesses with employees in several provinces", w: "Needed with a second province.", s: "L", status: "todo" },
+  { n: 28, p: "E", t: "Complice Québec", w: "Québec rules, French first, Law 25 on privacy.", s: "L", status: "todo" },
+];
+const launch = { done: false, steps: [
+  "Buy compliceontario.ca and reserve complicequebec.ca",
+  "Azure setup and first deployment (scripts ready)",
+  "Domain, certificates and email records (script ready)",
+  "Stripe live payments",
+  "Google Search Console",
+  "Expert review of the 5 policy templates",
+  "Errors and omissions insurance",
+]};
+const built = [
+  ["2026-12-09", "Sign in with an emailed code, no passwords"],
+  ["2026-12-10", "Business setup questions"],
+  ["2026-12-10", "Rules engine: the obligations that apply, with official sources"],
+  ["2026-12-10", "Status of each obligation, with its history"],
+  ["2026-12-10", "Policy templates: fill in, preview, adopt, print"],
+  ["2026-12-10", "Employees and signatures by email link"],
+  ["2026-12-10", "Inspection binder PDF"],
+  ["2026-12-10", "Weekly reminder emails"],
+  ["2026-12-10", "Stripe plans, 14-day trial and plan limits"],
+  ["2026-12-10", "Free job posting checker"],
+  ["2026-12-10", "A public page for each workplace rule, plus sitemap"],
+  ["2026-12-10", "Free \"Which rules apply to my business?\" quiz"],
+  ["2026-12-10", "Free termination, severance and vacation pay calculators"],
+  ["2026-12-10", "Compliance calendar with a feed for calendar apps"],
+  ["2026-12-10", "Law-change updates: see what changed, update in one click"],
+  ["2026-12-10", "A whole team can sign from one network"],
+  ["2026-12-10", "Fixed deadlines, starting with the accessibility report"],
+  ["2026-12-10", "Disconnecting-from-work and electronic monitoring templates"],
+  ["2026-12-11", "Scripts for Azure, Stripe and the domain"],
+  ["2026-12-11", "Answers in both languages"],
+];
+
+// ---- Rendering
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
+const pts = list => list.reduce((a, i) => a + sizes[i.s], 0);
+const toLaunch = items.filter(i => phases.find(p => p.id === i.p && !p.afterLaunch));
+const doneLaunch = toLaunch.filter(i => i.status === "done");
+const pct = Math.round(100 * pts(doneLaunch) / pts(toLaunch));
+const current = items.find(i => i.status === "now");
+const lastDone = [...items.filter(i => i.done)].sort((a, b) => a.done < b.done ? 1 : -1)[0];
+const lastLabel = lastDone ? `${lastDone.t} (${fmt(lastDone.done)})` : `${built.at(-1)[1]} (${fmt(built.at(-1)[0])})`;
+
+document.getElementById("kpis").innerHTML = [
+  [pct + "%", "of the work to launch done (weighted by size)", "hot"],
+  [`${doneLaunch.length} / ${toLaunch.length}`, "features to launch finished"],
+  [built.length, "features already built before the plan"],
+].map(([b, s, c]) => `<div class="kpi ${c || ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+const steps = [{ id: "built", name: "Already built", fill: 100, label: `${built.length} features` }]
+  .concat(phases.filter(p => !p.afterLaunch).map(p => {
+    const list = items.filter(i => i.p === p.id);
+    const d = list.filter(i => i.status === "done");
+    return { id: "phase-" + p.id, name: `${p.id}. ${p.name}`, fill: Math.round(100 * pts(d) / pts(list)), label: `${d.length} of ${list.length}`, here: list.some(i => i.status === "now") };
+  }))
+  .concat([{ id: "launch", name: "Launch", fill: launch.done ? 100 : 0, label: launch.done ? "online" : "scripts ready" },
+           { id: "phase-E", name: "E. After launch", fill: 0, label: "when customers ask" }]);
+document.getElementById("track").innerHTML = steps.map(s =>
+  `<a class="step ${s.here ? "here" : ""}" href="#${s.id}" style="color:inherit;text-decoration:none"><small>${esc(s.label)}</small><strong>${esc(s.name)}</strong><div class="bar"><i style="width:${s.fill}%"></i></div></a>`).join("");
+
+document.getElementById("now").innerHTML = current
+  ? `<span>Building now: <b>#${current.n} ${esc(current.t)}</b></span><span>Last finished: ${esc(lastLabel)}</span>`
+  : `<span>Last finished: ${esc(lastLabel)}</span>`;
+
+document.getElementById("links").innerHTML = phases.map(p => `<a href="#phase-${p.id}">${p.id}. ${esc(p.name)}</a>`)
+  .concat(['<a href="#launch">Launch</a>', '<a href="#built">Already built</a>']).join("");
+
+const row = i => `<li class="${i.status}"><span class="n">${i.n}</span><div><div class="t">${esc(i.t)}</div><div class="w">${esc(i.w)}</div></div>
+  <div class="tags"><span class="pill size">${i.s}</span><span class="pill s-${i.status}">${i.status === "done" ? "Done " + esc(fmt(i.done)) : i.status === "now" ? "Building now" : "To do"}</span></div></li>`;
+const section = p => {
+  const list = items.filter(i => i.p === p.id);
+  const fill = Math.round(100 * pts(list.filter(i => i.status === "done")) / pts(list));
+  return `<section id="phase-${p.id}"><h2>${p.id}. ${esc(p.name)}</h2><p class="goal">${esc(p.goal)} ${list.filter(i => i.status === "done").length} of ${list.length} done.</p>
+    <div class="meter"><i style="width:${fill}%"></i></div><ol>${list.map(row).join("")}</ol></section>`;
+};
+document.getElementById("phases").innerHTML =
+  phases.filter(p => !p.afterLaunch).map(section).join("") +
+  `<section id="launch"><h2>Launch</h2><p class="goal">The end of local development: the app goes online.</p>
+    <div class="launch"><b>${launch.done ? "Online" : "When phases A to D are done"}</b><ul>${launch.steps.map(s => `<li style="display:list-item;border:0;padding:2px 0">${esc(s)}</li>`).join("")}</ul></div></section>` +
+  phases.filter(p => p.afterLaunch).map(section).join("");
+
+document.getElementById("builtList").innerHTML = built.map(([d, t]) => `<li><time>${esc(fmt(d))}</time>${esc(t)}</li>`).join("");
+document.getElementById("foot").textContent = `Updated ${fmt(updated)}. Sizes: S about one working session, M two or three, L a week or more. Kept in the repo as docs/roadmap.html and updated with each finished feature.`;
+}
+</script>
+</body>
+</html>
