@@ -13,3 +13,32 @@
     </div>
     <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["BusinessSaveButton"]</button>
 </form>
+
+<section class="mt-4">
+    <h2 class="h5">@T["TrainingTitle"]</h2>
+    @if (Model.Training.Count == 0)
+    {
+        <p class="small text-muted">@T["EmployeeNoTraining"]</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush small mb-2">
+            @foreach (var record in Model.Training)
+            {
+                <li class="list-group-item px-0">
+                    <span class="fw-semibold">@(Model.CourseTitles.GetValueOrDefault(record.TrainingCode) ?? record.TrainingCode)</span>
+                    · @T["TrainingCompletedOn", record.CompletedOn.ToLongText()]
+                    @if (record.ExpiresOn is { } expires)
+                    {
+                        <span>· @T["TrainingExpiresOn", expires.ToLongText()]</span>
+                    }
+                    @if (record.HasCertificate)
+                    {
+                        <a asp-page="/App/Training" asp-page-handler="Certificate" asp-route-culture="@Model.Culture" asp-route-id="@record.TrainingRecordId" class="ms-1">@T["CertificateLink"]</a>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    <a asp-page="/App/Training" asp-route-culture="@Model.Culture" class="small">@T["EmployeeRecordTraining"]</a>
+</section>

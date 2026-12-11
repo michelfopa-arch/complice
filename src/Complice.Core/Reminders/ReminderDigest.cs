@@ -1,4 +1,5 @@
 using Complice.Core.Rules;
+using Complice.Core.Training;
 
 namespace Complice.Core.Reminders;
 
@@ -14,9 +15,15 @@ public sealed record OutdatedPolicy(string TemplateCode, string TitleEn, string 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
 
+/// <summary>A training with employees whose certificate expired, ends soon, or who never took it.</summary>
+public sealed record TrainingAlert(string TrainingCode, string TitleEn, string TitleFr, int Expired, int Missing, int ExpiringSoon)
+{
+    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+}
+
 /// <summary>
 /// What a business's weekly reminder says: reviews past due or coming up, rules that changed,
-/// policies with a newer version, policies not signed by everyone, and how many obligations are still to do.
+/// policies with a newer version, policies not signed by everyone, trainings to renew or take, and how many obligations are still to do.
 /// </summary>
 public sealed record ReminderDigest(
     IReadOnlyList<Obligation> Deadlines,
@@ -33,15 +40,18 @@ public sealed record ReminderDigest(
     /// <summary>Days ahead that a deadline is listed: a report or a filing takes longer to prepare than a review.</summary>
     public const int DeadlineDays = 60;
 
+    /// <summary>Trainings that need attention (expired, missing, or ending within <see cref="TrainingStatus.SoonDays"/> days).</summary>
+    public IReadOnlyList<TrainingAlert> Training { get; init; } = [];
+
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(
         IReadOnlyList<Obligation> obligations, IEnumerable<UnsignedPolicy> policies, DateOnly today,
-        IReadOnlyList<OutdatedPolicy>? outdated = null)
+        IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null)
     {
         outdated ??= [];
         var replaced = outdated.Select(p => p.TemplateCode).ToHashSet(StringComparer.Ordinal);
@@ -56,6 +66,12 @@ public sealed record ReminderDigest(
             obligations.Where(o => o.Status == ObligationStatus.Changed).ToList(),
             outdated,
             policies.Where(p => p.Unsigned > 0 && !replaced.Contains(p.TemplateCode)).ToList(),
-            obligations.Count(o => o.Status == ObligationStatus.Missing && !(o.DueOn is { } due && due <= deadlineHorizon)));
+            obligations.Count(o => o.Status == ObligationStatus.Missing && !(o.DueOn is { } due && due <= deadlineHorizon)))
+        {
+            Training = (training ?? [])
+                .Where(c => c.Expired + c.Missing + c.ExpiringSoon > 0)
+                .Select(c => new TrainingAlert(c.Course.TrainingCode, c.Course.TitleEn, c.Course.TitleFr, c.Expired, c.Missing, c.ExpiringSoon))
+                .ToList(),
+        };
     }
 }

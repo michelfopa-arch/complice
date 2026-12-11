@@ -39,6 +39,8 @@ public static class ReminderEmailText
                 (t["ReminderNewVersionItem", p.Title(language), p.VersionLabel].Value, $"{app}/policyupdate/{p.TemplateCode}")));
             Add("ReminderUnsigned", digest.Unsigned.Select(p =>
                 (t["ReminderUnsignedItem", p.Title(language), p.Unsigned, p.Employees].Value, $"{app}/policydocument/{p.TemplateCode}")));
+            Add("ReminderTraining", digest.Training.Select(c =>
+                (t["ReminderTrainingItem", c.Title(language), TrainingCounts(t, c.Expired, c.Missing, c.ExpiringSoon)].Value, $"{app}/training")));
 
             var subject = t["ReminderSubject", businessName].Value;
             var intro = t["ReminderIntro", businessName].Value;
@@ -82,6 +84,15 @@ public static class ReminderEmailText
             (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, uiCulture);
         }
     }
+
+    /// <summary>"1 expired, 2 missing": only the counts that are not zero, as on the training page.</summary>
+    public static string TrainingCounts(IStringLocalizer<SharedResource> t, int expired, int missing, int expiringSoon) =>
+        string.Join(", ", new[]
+        {
+            expired > 0 ? t["TrainingExpiredCount", expired].Value : null,
+            missing > 0 ? t["TrainingMissingCount", missing].Value : null,
+            expiringSoon > 0 ? t["TrainingExpiringCount", expiringSoon].Value : null,
+        }.OfType<string>());
 
     private static string Encode(string value) => WebUtility.HtmlEncode(value);
 }

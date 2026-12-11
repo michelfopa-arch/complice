@@ -24,6 +24,10 @@ public sealed record BinderLabels
     public string ColEmployee { get; init; } = "";
     public string ColSigned { get; init; } = "";
     public string NoEmployees { get; init; } = "";
+    public string Training { get; init; } = "";
+    public string ColExpires { get; init; } = "";
+    public string ColProvider { get; init; } = "";
+    public string NoTrainingRows { get; init; } = "";
     public string Page { get; init; } = "";
     public string Of { get; init; } = "";
 }
@@ -39,13 +43,19 @@ public sealed record BinderSignatureRow(string Employee, bool IsSigned, string S
 public sealed record BinderPolicy(
     string Title, string AdoptedLine, IReadOnlyList<DocumentBlock> Blocks, IReadOnlyList<BinderSignatureRow> Signatures);
 
+/// <param name="IsOk">False when the training is missing or expired, which prints in red.</param>
+public sealed record BinderTrainingRow(string Employee, bool IsOk, string StateText, string? Completed, string? Expires, string? Provider);
+
+public sealed record BinderTraining(string Title, IReadOnlyList<BinderTrainingRow> Rows);
+
 /// <summary>What goes in the binder, with dates and statuses already written out.</summary>
 public sealed record BinderContent(
     string BusinessName,
     string Jurisdiction,
     BinderLabels Labels,
     IReadOnlyList<BinderObligationRow> Obligations,
-    IReadOnlyList<BinderPolicy> Policies);
+    IReadOnlyList<BinderPolicy> Policies,
+    IReadOnlyList<BinderTraining>? Training = null);
 
 /// <summary>
 /// The inspection binder: one PDF with the business's obligations and their status,
@@ -105,6 +115,12 @@ public static class BinderDocument
             column.Item().PageBreak();
             Obligations(column, content);
 
+            if (content.Training is { Count: > 0 } training)
+            {
+                column.Item().PageBreak();
+                Training(column, training, labels);
+            }
+
             if (content.Policies.Count == 0)
             {
                 column.Item().PaddingTop(24).Text(labels.Policies).FontSize(16).Bold();
@@ -162,6 +178,47 @@ public static class BinderDocument
                 table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(8).FontColor(Muted);
             }
         });
+    }
+
+    private static void Training(ColumnDescriptor column, IReadOnlyList<BinderTraining> courses, BinderLabels labels)
+    {
+        column.Item().Text(labels.Training).FontSize(16).Bold();
+        foreach (var course in courses)
+        {
+            column.Item().PaddingTop(14).EnsureSpace(70).Column(section =>
+            {
+                section.Item().Text(course.Title).FontSize(12).Bold();
+                if (course.Rows.Count == 0)
+                {
+                    section.Item().PaddingTop(4).Text(labels.NoTrainingRows).FontColor(Muted);
+                    return;
+                }
+                section.Item().PaddingTop(6).Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(3.2f);
+                        columns.RelativeColumn(2);
+                        columns.RelativeColumn(2.4f);
+                        columns.RelativeColumn(2.4f);
+                        columns.RelativeColumn(2.6f);
+                    });
+                    table.Header(header =>
+                    {
+                        foreach (var title in new[] { labels.ColEmployee, labels.ColStatus, labels.ColCompleted, labels.ColExpires, labels.ColProvider })
+                            header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
+                    });
+                    foreach (var row in course.Rows)
+                    {
+                        table.Cell().Element(Cell).Text(row.Employee);
+                        table.Cell().Element(Cell).Text(row.StateText).FontSize(9).SemiBold().FontColor(row.IsOk ? Colors.Green.Darken2 : Colors.Red.Darken2);
+                        table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
+                        table.Cell().Element(Cell).Text(row.Expires ?? "—").FontSize(9);
+                        table.Cell().Element(Cell).Text(row.Provider ?? "").FontSize(8).FontColor(Muted);
+                    }
+                });
+            });
+        }
     }
 
     private static void Policy(ColumnDescriptor column, BinderPolicy policy, BinderLabels labels)

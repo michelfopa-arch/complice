@@ -10,6 +10,7 @@ using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Storage;
 using Complice.Core.Tenants;
+using Complice.Core.Training;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -27,6 +28,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
+        services.AddSingleton<TrainingData>();
+        services.AddSingleton<TrainingOverview>();
         services.AddSingleton<EmployeeData>();
         services.AddSingleton<ReminderData>();
         services.AddSingleton<BillingData>();

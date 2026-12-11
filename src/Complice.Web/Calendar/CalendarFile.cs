@@ -2,6 +2,7 @@ using System.Globalization;
 using Complice.Core.Billing;
 using Complice.Core.Calendar;
 using Complice.Core.Tenants;
+using Complice.Core.Training;
 using Complice.Web.Localization;
 using Microsoft.Extensions.Localization;
 
@@ -11,7 +12,7 @@ namespace Complice.Web.Calendar;
 /// The business's calendar as an .ics file, for a one-time download from the Calendar page or for the private
 /// feed address that Outlook, Google Calendar and Apple Calendar read on their own.
 /// </summary>
-public sealed class CalendarFile(CalendarData calendars, BusinessData business, BillingData billing, IStringLocalizer<SharedResource> t)
+public sealed class CalendarFile(CalendarData calendars, TrainingOverview training, BusinessData business, BillingData billing, IStringLocalizer<SharedResource> t)
 {
     public const string ContentType = "text/calendar; charset=utf-8";
 
@@ -28,7 +29,8 @@ public sealed class CalendarFile(CalendarData calendars, BusinessData business, 
         IReadOnlyList<CalendarItem> items = [];
         var plan = await billing.GetPlanAsync(tenantId, cancellationToken);
         if (plan?.HasPaidFeatures == true && profile.AllEmployeesInJurisdiction)
-            items = (await calendars.BuildAsync(tenantId, profile.JurisdictionCode, OntarioClock.Today, cancellationToken)).Items;
+            items = (await calendars.BuildAsync(tenantId, profile.JurisdictionCode, OntarioClock.Today, cancellationToken))
+                .WithTraining(OntarioClock.Today, (await training.ForTenantAsync(tenantId, profile.JurisdictionCode, OntarioClock.Today, cancellationToken)).Courses).Items;
 
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         try
@@ -39,7 +41,7 @@ public sealed class CalendarFile(CalendarData calendars, BusinessData business, 
                 item => t["CalEvent_" + item.Kind, item.Title(language)],
                 t["CalFeedDescription"]);
             return IcsWriter.Write(items, labels,
-                item => $"{origin}/{language}/app/obligation/{item.ObligationCode}", DateTime.UtcNow);
+                item => item.IsTraining ? $"{origin}/{language}/app/training" : $"{origin}/{language}/app/obligation/{item.ObligationCode}", DateTime.UtcNow);
         }
         finally
         {

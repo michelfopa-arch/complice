@@ -6,6 +6,7 @@ using Complice.Core.Policies;
 using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
+using Complice.Core.Training;
 using Complice.Web.Localization;
 using Microsoft.Extensions.Localization;
 
@@ -18,7 +19,7 @@ public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 /// <summary>Decides what one business's reminder says, then records the check and queues the emails.</summary>
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
-    ReminderData reminders, BillingData billing, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    ReminderData reminders, BillingData billing, TrainingOverview training, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -32,7 +33,7 @@ public sealed class ReminderService(
             return await NothingAsync(tenantId, isTest, ReminderOutcome.FreePlan, cancellationToken);  // reminders are a paid feature
         }
 
-        var digest = await DigestAsync(tenantId, cancellationToken);
+        var digest = await DigestAsync(tenantId, profile.JurisdictionCode, cancellationToken);
         if (digest.IsEmpty) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
 
         if (!jurisdictions.BaseUrls.TryGetValue(profile.JurisdictionCode, out var baseUrl))
@@ -55,7 +56,7 @@ public sealed class ReminderService(
         return new ReminderRun(ReminderOutcome.Queued, result.Queued);
     }
 
-    private async Task<ReminderDigest> DigestAsync(int tenantId, CancellationToken cancellationToken)
+    private async Task<ReminderDigest> DigestAsync(int tenantId, string jurisdictionCode, CancellationToken cancellationToken)
     {
         var list = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
         var unsigned = new List<UnsignedPolicy>();
@@ -68,7 +69,8 @@ public sealed class ReminderService(
         }
         var outdated = adopted.Where(p => p.IsOutdated)
             .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel)).ToList();
-        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated);
+        var courses = await training.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
+        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses);
     }
 
     /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>

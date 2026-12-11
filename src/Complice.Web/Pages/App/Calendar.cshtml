@@ -7,7 +7,8 @@
     var calendar = Model.Calendar;
     string Badge(CalendarItemKind kind) => kind switch
     {
-        CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed => "text-bg-danger",
+        CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed or CalendarItemKind.TrainingExpired => "text-bg-danger",
+        CalendarItemKind.TrainingExpires => "text-bg-warning",
         CalendarItemKind.Deadline => "text-bg-dark",
         CalendarItemKind.Review => "text-bg-light border",
         CalendarItemKind.NewRule => "text-bg-warning",
@@ -36,8 +37,8 @@ else
                         {
                             <li class="py-1">
                                 <span class="badge text-bg-danger me-1">@T["CalKind_" + item.Kind]</span>
-                                <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@item.ObligationCode">@item.Title(culture)</a>
-                                <span class="small text-muted">· @T["CalWasDue", item.Date.ToLongText()]</span>
+                                <a asp-page="@(item.IsTraining ? "/App/Training" : "/App/Obligation")" asp-route-culture="@culture" asp-route-code="@(item.IsTraining ? null : item.ObligationCode)">@item.Title(culture)</a>
+                                <span class="small text-muted">· @(item.IsTraining ? T["CalEnded", item.Date.ToLongText()] : T["CalWasDue", item.Date.ToLongText()])</span>
                             </li>
                         }
                         @foreach (var obligation in calendar.Changed)
@@ -73,7 +74,7 @@ else
                             <span class="text-nowrap fw-semibold" style="min-width:7.5rem">@item.Date.ToLongText()</span>
                             <span>
                                 <span class="badge @Badge(item.Kind) me-1">@T["CalKind_" + item.Kind]</span>
-                                <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@item.ObligationCode">@item.Title(culture)</a>
+                                <a asp-page="@(item.IsTraining ? "/App/Training" : "/App/Obligation")" asp-route-culture="@culture" asp-route-code="@(item.IsTraining ? null : item.ObligationCode)">@item.Title(culture)</a>
                             </span>
                         </li>
                     }

@@ -1533,4 +1533,160 @@
   <data name="AddTranslation_en" xml:space="preserve">
     <value>Ajouter les réponses en anglais</value>
   </data>
+  <data name="NavTraining" xml:space="preserve">
+    <value>Formation</value>
+  </data>
+  <data name="TrainingTitle" xml:space="preserve">
+    <value>Formation</value>
+  </data>
+  <data name="TrainingIntro" xml:space="preserve">
+    <value>Qui a suivi quelle formation et quand, avec le certificat. Tenez-le à jour : un inspecteur peut demander une preuve.</value>
+  </data>
+  <data name="TrainingNoneApplies" xml:space="preserve">
+    <value>Aucune formation ne s&apos;applique à votre entreprise selon vos réponses. Si cela change, mettez à jour le profil de l&apos;entreprise.</value>
+  </data>
+  <data name="TrainingExpiredCount" xml:space="preserve">
+    <value>{0} expirée(s)</value>
+  </data>
+  <data name="TrainingMissingCount" xml:space="preserve">
+    <value>{0} manquante(s)</value>
+  </data>
+  <data name="TrainingExpiringCount" xml:space="preserve">
+    <value>{0} expire(nt) bientôt</value>
+  </data>
+  <data name="TrainingValidFor" xml:space="preserve">
+    <value>Valide {0} mois.</value>
+  </data>
+  <data name="TrainingNoExpiry" xml:space="preserve">
+    <value>N&apos;expire pas.</value>
+  </data>
+  <data name="TrainingNobodyYet" xml:space="preserve">
+    <value>Personne d&apos;inscrit pour l&apos;instant.</value>
+  </data>
+  <data name="TrainingEmployeeLabel" xml:space="preserve">
+    <value>Employé</value>
+  </data>
+  <data name="TrainingStateLabel" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="TrainingExpiresLabel" xml:space="preserve">
+    <value>Expire le</value>
+  </data>
+  <data name="TrainingState_Valid" xml:space="preserve">
+    <value>Valide</value>
+  </data>
+  <data name="TrainingState_ExpiringSoon" xml:space="preserve">
+    <value>Expire bientôt</value>
+  </data>
+  <data name="TrainingState_Expired" xml:space="preserve">
+    <value>Expirée</value>
+  </data>
+  <data name="TrainingState_Missing" xml:space="preserve">
+    <value>Manquante</value>
+  </data>
+  <data name="CertificateLink" xml:space="preserve">
+    <value>Certificat</value>
+  </data>
+  <data name="TrainingAddTitle" xml:space="preserve">
+    <value>Inscrire une formation</value>
+  </data>
+  <data name="TrainingChoose" xml:space="preserve">
+    <value>Choisir…</value>
+  </data>
+  <data name="TrainingCourseLabel" xml:space="preserve">
+    <value>Formation</value>
+  </data>
+  <data name="TrainingExpiresHint" xml:space="preserve">
+    <value>Laissez vide pour la validité habituelle.</value>
+  </data>
+  <data name="TrainingProviderLabel" xml:space="preserve">
+    <value>Fournisseur (facultatif)</value>
+  </data>
+  <data name="CertificateLabel" xml:space="preserve">
+    <value>Certificat (facultatif)</value>
+  </data>
+  <data name="CertificateHint" xml:space="preserve">
+    <value>PDF, PNG ou JPEG, 5 Mo au plus. Seule votre entreprise peut l&apos;ouvrir.</value>
+  </data>
+  <data name="TrainingAddButton" xml:space="preserve">
+    <value>Inscrire</value>
+  </data>
+  <data name="TrainingAllRecords" xml:space="preserve">
+    <value>Toutes les inscriptions</value>
+  </data>
+  <data name="TrainingRemoveHint" xml:space="preserve">
+    <value>Les inscriptions ne se modifient pas. Si l&apos;une est erronée, retirez-la et inscrivez-la de nouveau.</value>
+  </data>
+  <data name="RemoveButton" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="PlanRequiredTraining" xml:space="preserve">
+    <value>L&apos;inscription des formations fait partie du forfait payant.</value>
+  </data>
+  <data name="TrainingEmployeeRequired" xml:space="preserve">
+    <value>Choisissez un employé actif.</value>
+  </data>
+  <data name="TrainingCourseRequired" xml:space="preserve">
+    <value>Choisissez une formation.</value>
+  </data>
+  <data name="TrainingExpiryBeforeCompletion" xml:space="preserve">
+    <value>La date d&apos;expiration doit suivre la date de la formation.</value>
+  </data>
+  <data name="CertificateTooLarge" xml:space="preserve">
+    <value>Le fichier dépasse 5 Mo.</value>
+  </data>
+  <data name="CertificateWrongType" xml:space="preserve">
+    <value>Téléversez un fichier PDF, PNG ou JPEG.</value>
+  </data>
+  <data name="TrainingSaved" xml:space="preserve">
+    <value>La formation a été inscrite.</value>
+  </data>
+  <data name="TrainingRemoved" xml:space="preserve">
+    <value>L&apos;inscription a été retirée.</value>
+  </data>
+  <data name="DashTrainingTitle" xml:space="preserve">
+    <value>Des formations demandent votre attention</value>
+  </data>
+  <data name="DashTrainingOpen" xml:space="preserve">
+    <value>Voir les formations</value>
+  </data>
+  <data name="ReminderTraining" xml:space="preserve">
+    <value>Formations</value>
+  </data>
+  <data name="ReminderTrainingItem" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="CalKind_TrainingExpires" xml:space="preserve">
+    <value>Fin de certificat</value>
+  </data>
+  <data name="CalKind_TrainingExpired" xml:space="preserve">
+    <value>Certificat expiré</value>
+  </data>
+  <data name="CalEvent_TrainingExpires" xml:space="preserve">
+    <value>Fin de certificat : {0}</value>
+  </data>
+  <data name="CalEvent_TrainingExpired" xml:space="preserve">
+    <value>Certificat expiré : {0}</value>
+  </data>
+  <data name="CalEnded" xml:space="preserve">
+    <value>expiré le {0}</value>
+  </data>
+  <data name="BinderTraining" xml:space="preserve">
+    <value>Formations</value>
+  </data>
+  <data name="EmployeeNoTraining" xml:space="preserve">
+    <value>Aucune formation inscrite pour cet employé.</value>
+  </data>
+  <data name="TrainingCompletedOn" xml:space="preserve">
+    <value>suivie le {0}</value>
+  </data>
+  <data name="TrainingExpiresOn" xml:space="preserve">
+    <value>expire le {0}</value>
+  </data>
+  <data name="EmployeeRecordTraining" xml:space="preserve">
+    <value>Inscrire une formation</value>
+  </data>
+  <data name="TrainingFromObligation" xml:space="preserve">
+    <value>Inscrire les formations de vos employés</value>
+  </data>
 </root>

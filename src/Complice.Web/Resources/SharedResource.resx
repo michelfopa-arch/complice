@@ -1533,4 +1533,160 @@
   <data name="AddTranslation_en" xml:space="preserve">
     <value>Add the English answers</value>
   </data>
+  <data name="NavTraining" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="TrainingTitle" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="TrainingIntro" xml:space="preserve">
+    <value>Who completed which training and when, with the certificate. Keep it up to date: an inspector can ask for proof.</value>
+  </data>
+  <data name="TrainingNoneApplies" xml:space="preserve">
+    <value>No training applies to your business from your answers. If that changes, update your business profile.</value>
+  </data>
+  <data name="TrainingExpiredCount" xml:space="preserve">
+    <value>{0} expired</value>
+  </data>
+  <data name="TrainingMissingCount" xml:space="preserve">
+    <value>{0} missing</value>
+  </data>
+  <data name="TrainingExpiringCount" xml:space="preserve">
+    <value>{0} expiring soon</value>
+  </data>
+  <data name="TrainingValidFor" xml:space="preserve">
+    <value>Valid for {0} months.</value>
+  </data>
+  <data name="TrainingNoExpiry" xml:space="preserve">
+    <value>Does not expire.</value>
+  </data>
+  <data name="TrainingNobodyYet" xml:space="preserve">
+    <value>No one recorded yet.</value>
+  </data>
+  <data name="TrainingEmployeeLabel" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="TrainingStateLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TrainingExpiresLabel" xml:space="preserve">
+    <value>Expires on</value>
+  </data>
+  <data name="TrainingState_Valid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="TrainingState_ExpiringSoon" xml:space="preserve">
+    <value>Expiring soon</value>
+  </data>
+  <data name="TrainingState_Expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="TrainingState_Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="CertificateLink" xml:space="preserve">
+    <value>Certificate</value>
+  </data>
+  <data name="TrainingAddTitle" xml:space="preserve">
+    <value>Record a training</value>
+  </data>
+  <data name="TrainingChoose" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="TrainingCourseLabel" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="TrainingExpiresHint" xml:space="preserve">
+    <value>Leave empty to use the usual validity.</value>
+  </data>
+  <data name="TrainingProviderLabel" xml:space="preserve">
+    <value>Provider (optional)</value>
+  </data>
+  <data name="CertificateLabel" xml:space="preserve">
+    <value>Certificate (optional)</value>
+  </data>
+  <data name="CertificateHint" xml:space="preserve">
+    <value>PDF, PNG or JPEG, 5 MB at most. Only your business can open it.</value>
+  </data>
+  <data name="TrainingAddButton" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="TrainingAllRecords" xml:space="preserve">
+    <value>All records</value>
+  </data>
+  <data name="TrainingRemoveHint" xml:space="preserve">
+    <value>Records are not edited. If one is wrong, remove it and record it again.</value>
+  </data>
+  <data name="RemoveButton" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PlanRequiredTraining" xml:space="preserve">
+    <value>Recording training is part of the paid plan.</value>
+  </data>
+  <data name="TrainingEmployeeRequired" xml:space="preserve">
+    <value>Choose an active employee.</value>
+  </data>
+  <data name="TrainingCourseRequired" xml:space="preserve">
+    <value>Choose a training.</value>
+  </data>
+  <data name="TrainingExpiryBeforeCompletion" xml:space="preserve">
+    <value>The expiry date must come after the date the training was done.</value>
+  </data>
+  <data name="CertificateTooLarge" xml:space="preserve">
+    <value>The file is larger than 5 MB.</value>
+  </data>
+  <data name="CertificateWrongType" xml:space="preserve">
+    <value>Upload a PDF, PNG or JPEG file.</value>
+  </data>
+  <data name="TrainingSaved" xml:space="preserve">
+    <value>The training was recorded.</value>
+  </data>
+  <data name="TrainingRemoved" xml:space="preserve">
+    <value>The record was removed.</value>
+  </data>
+  <data name="DashTrainingTitle" xml:space="preserve">
+    <value>Training needs attention</value>
+  </data>
+  <data name="DashTrainingOpen" xml:space="preserve">
+    <value>See training</value>
+  </data>
+  <data name="ReminderTraining" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="ReminderTrainingItem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CalKind_TrainingExpires" xml:space="preserve">
+    <value>Certificate ends</value>
+  </data>
+  <data name="CalKind_TrainingExpired" xml:space="preserve">
+    <value>Certificate ended</value>
+  </data>
+  <data name="CalEvent_TrainingExpires" xml:space="preserve">
+    <value>Certificate ends: {0}</value>
+  </data>
+  <data name="CalEvent_TrainingExpired" xml:space="preserve">
+    <value>Certificate ended: {0}</value>
+  </data>
+  <data name="CalEnded" xml:space="preserve">
+    <value>ended {0}</value>
+  </data>
+  <data name="BinderTraining" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="EmployeeNoTraining" xml:space="preserve">
+    <value>No training recorded for this employee.</value>
+  </data>
+  <data name="TrainingCompletedOn" xml:space="preserve">
+    <value>done {0}</value>
+  </data>
+  <data name="TrainingExpiresOn" xml:space="preserve">
+    <value>expires {0}</value>
+  </data>
+  <data name="EmployeeRecordTraining" xml:space="preserve">
+    <value>Record a training</value>
+  </data>
+  <data name="TrainingFromObligation" xml:space="preserve">
+    <value>Record your employees&apos; training</value>
+  </data>
 </root>

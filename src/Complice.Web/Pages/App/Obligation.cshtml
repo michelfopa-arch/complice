@@ -33,6 +33,10 @@
 {
     <p><a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@template.TemplateCode" class="btn btn-sm btn-outline-secondary">@T["UseTemplate", template.Title(culture)]</a></p>
 }
+@if (Model.HasTraining)
+{
+    <p><a asp-page="/App/Training" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["TrainingFromObligation"]</a></p>
+}
 @if (obligation.ObligationCode is "job_postings" or "ai_disclosure")
 {
     <p><a asp-page="/Tools/JobPostingChecker" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["JobCheckFromObligation"]</a></p>

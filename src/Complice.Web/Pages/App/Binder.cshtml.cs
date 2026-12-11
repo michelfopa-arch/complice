@@ -4,6 +4,7 @@ using Complice.Core.Employees;
 using Complice.Core.Policies;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
+using Complice.Core.Training;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
 using Complice.Web.Signing;
@@ -15,7 +16,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>The inspection binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
-    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing,
+    BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing, TrainingOverview training,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
@@ -75,6 +76,18 @@ public class BinderModel(
                 signatures));
         }
 
+        var trainingSections = (await training.ForTenantAsync(tenantId, profile.JurisdictionCode, today, cancellationToken)).Courses
+            .Select(c => new BinderTraining(c.Course.Title(culture), c.Rows
+                .Select(r => new BinderTrainingRow(
+                    r.FullName,
+                    r.State is TrainingState.Valid or TrainingState.ExpiringSoon,
+                    t["TrainingState_" + r.State],
+                    r.Latest?.CompletedOn.ToLongText(),
+                    r.Latest?.ExpiresOn?.ToLongText(),
+                    r.Latest?.Provider))
+                .ToList()))
+            .ToList();
+
         var labels = new BinderLabels
         {
             Title = t["BinderTitle"],
@@ -95,9 +108,13 @@ public class BinderModel(
             NoEmployees = t["BinderNoEmployees"],
             Page = t["BinderPage"],
             Of = t["BinderOf"],
+            Training = t["BinderTraining"],
+            ColExpires = t["TrainingExpiresLabel"],
+            ColProvider = t["TrainingProviderLabel"],
+            NoTrainingRows = t["TrainingNobodyYet"],
         };
 
-        var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce));
+        var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce, trainingSections));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";

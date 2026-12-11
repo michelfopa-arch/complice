@@ -1,0 +1,141 @@
+using Complice.Core.Billing;
+using Complice.Core.Employees;
+using Complice.Core.Storage;
+using Complice.Core.Tenants;
+using Complice.Core.Training;
+using Complice.Web.Auth;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.App;
+
+/// <summary>
+/// Who completed which training and when, with the certificate. Seeing the status is free; recording needs a paid plan.
+/// Records are never edited: a mistake is removed and entered again.
+/// </summary>
+public class TrainingModel(
+    BusinessData business, TrainingData training, TrainingOverview overview, EmployeeData employees, BillingData billing,
+    IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+{
+    public const string SavedKey = "TrainingSaved";
+
+    [BindProperty] public int? EmployeeId { get; set; }
+    [BindProperty(SupportsGet = true)] public string? TrainingCode { get; set; }
+    [BindProperty] public DateOnly? CompletedOn { get; set; }
+    [BindProperty] public DateOnly? ExpiresOn { get; set; }
+    [BindProperty] public string? Provider { get; set; }
+    [BindProperty] public IFormFile? Certificate { get; set; }
+
+    public TrainingSnapshot Snapshot { get; private set; } = new([]);
+    public IReadOnlyList<TrainingRecord> Records { get; private set; } = [];
+    public IReadOnlyList<Employee> ActiveEmployees { get; private set; } = [];
+    public string? SavedMessage { get; private set; }
+    public DateOnly Today => OntarioClock.Today;
+    public string Culture => Cultures.Current(HttpContext);
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await LoadAsync(tenantId, cancellationToken)) return NotFound();
+        CompletedOn = Today;
+        if (TrainingCode is not null && Snapshot.Courses.All(c => c.Course.TrainingCode != TrainingCode)) TrainingCode = null;
+        SavedMessage = TempData[SavedKey] as string;
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAddAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await LoadAsync(tenantId, cancellationToken)) return NotFound();
+
+        // Checked here first so that a free plan never leaves a certificate in storage.
+        if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true)
+        {
+            TempData[BillingModel.MessageKey] = t["PlanRequiredTraining"].Value;
+            return RedirectToPage("/App/Billing", new { culture = Culture });
+        }
+
+        if (EmployeeId is null || ActiveEmployees.All(e => e.EmployeeId != EmployeeId))
+            ModelState.AddModelError(nameof(EmployeeId), t["TrainingEmployeeRequired"]);
+        if (TrainingCode is null || Snapshot.Courses.All(c => c.Course.TrainingCode != TrainingCode))
+            ModelState.AddModelError(nameof(TrainingCode), t["TrainingCourseRequired"]);
+        if (CompletedOn is null) ModelState.AddModelError(nameof(CompletedOn), t["DateRequired"]);
+        else if (CompletedOn > Today) ModelState.AddModelError(nameof(CompletedOn), t["DateInFuture"]);
+        if (ExpiresOn is { } expires && CompletedOn is { } completed && expires <= completed)
+            ModelState.AddModelError(nameof(ExpiresOn), t["TrainingExpiryBeforeCompletion"]);
+        var provider = Provider?.Trim() is { Length: > 0 } p ? p[..Math.Min(p.Length, 200)] : null;
+
+        TrainingFile? certificate = null;
+        (CertificateCheck Check, string? Extension, string? ContentType) inspected = default;
+        if (Certificate is { Length: > 0 })
+        {
+            var header = new byte[8];
+            await using (var peek = Certificate.OpenReadStream())
+                await peek.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false, cancellationToken);
+            inspected = CertificateFile.Inspect(Certificate.Length, header);
+            if (inspected.Check == CertificateCheck.TooLarge) ModelState.AddModelError(nameof(Certificate), t["CertificateTooLarge"]);
+            else if (inspected.Check != CertificateCheck.Ok) ModelState.AddModelError(nameof(Certificate), t["CertificateWrongType"]);
+        }
+        if (!ModelState.IsValid) return Page();
+
+        if (Certificate is { Length: > 0 } && inspected.Check == CertificateCheck.Ok)
+        {
+            var profile = await business.GetAsync(tenantId, cancellationToken);
+            var key = CertificateFile.NewKey(profile!.PublicId, inspected.Extension!);
+            await using (var content = Certificate.OpenReadStream())
+                await files.SaveAsync(key, content, inspected.ContentType!, cancellationToken);
+            certificate = new TrainingFile(key, CertificateFile.DisplayName(Certificate.FileName, inspected.Extension!), inspected.ContentType!);
+        }
+
+        var result = await training.AddAsync(tenantId, UserClaims.UserId(User),
+            new NewTrainingRecord(EmployeeId!.Value, TrainingCode!, CompletedOn!.Value, ExpiresOn, provider, certificate), cancellationToken);
+        switch (result.Status)
+        {
+            case AddTrainingStatus.Added:
+                TempData[SavedKey] = t["TrainingSaved"].Value;
+                return RedirectToPage(new { culture = Culture });
+            case AddTrainingStatus.PlanRequired:
+                TempData[BillingModel.MessageKey] = t["PlanRequiredTraining"].Value;
+                return RedirectToPage("/App/Billing", new { culture = Culture });
+            case AddTrainingStatus.InvalidDate:
+                ModelState.AddModelError(nameof(CompletedOn), t["DateInFuture"]);
+                return Page();
+            case AddTrainingStatus.InvalidExpiry:
+                ModelState.AddModelError(nameof(ExpiresOn), t["TrainingExpiryBeforeCompletion"]);
+                return Page();
+            default:
+                ModelState.AddModelError(nameof(EmployeeId), t["TrainingEmployeeRequired"]);
+                return Page();
+        }
+    }
+
+    public async Task<IActionResult> OnPostRemoveAsync(int trainingRecordId, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (await training.RemoveAsync(tenantId, UserClaims.UserId(User), trainingRecordId, cancellationToken))
+            TempData[SavedKey] = t["TrainingRemoved"].Value;
+        return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>Sends a certificate back, only to the business that uploaded it (the procedure reads through RLS).</summary>
+    public async Task<IActionResult> OnGetCertificateAsync(int id, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (await training.GetFileAsync(tenantId, id, cancellationToken) is not { } file) return NotFound();
+        var stream = await files.OpenReadAsync(file.FileKey, cancellationToken);
+        if (stream is null) return NotFound();
+        return File(stream, file.ContentType, file.FileName);
+    }
+
+    private async Task<bool> LoadAsync(int tenantId, CancellationToken cancellationToken)
+    {
+        var profile = await business.GetAsync(tenantId, cancellationToken);
+        if (profile is null) return false;
+        Snapshot = await overview.ForTenantAsync(tenantId, profile.JurisdictionCode, Today, cancellationToken);
+        Records = await training.RecordsAsync(tenantId, null, cancellationToken);
+        ActiveEmployees = await employees.ListAsync(tenantId, false, cancellationToken);
+        return true;
+    }
+}

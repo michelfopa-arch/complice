@@ -1,6 +1,7 @@
 using Complice.Core.Billing;
 using Complice.Core.Calendar;
 using Complice.Core.Tenants;
+using Complice.Core.Training;
 using Complice.Web.Auth;
 using Complice.Web.Calendar;
 using Complice.Web.Localization;
@@ -13,7 +14,7 @@ namespace Complice.Web.Pages.App;
 /// The business's dates in one place: reviews past due and coming up, rules that start or change, and what is
 /// still to do. Paid plans can add the dates to Outlook, Google Calendar or Apple Calendar.
 /// </summary>
-public class CalendarModel(BusinessData business, CalendarData calendars, CalendarFile file, BillingData billing) : PageModel
+public class CalendarModel(BusinessData business, CalendarData calendars, TrainingOverview training, CalendarFile file, BillingData billing) : PageModel
 {
     private const string FeedTokenKey = "CalendarFeedToken";
 
@@ -71,7 +72,8 @@ public class CalendarModel(BusinessData business, CalendarData calendars, Calend
         Plan = await billing.GetPlanAsync(tenantId, cancellationToken);
         Feed = await calendars.GetFeedAsync(tenantId, cancellationToken);
         if (Business.AllEmployeesInJurisdiction)
-            Calendar = await calendars.BuildAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
+            Calendar = (await calendars.BuildAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken))
+                .WithTraining(OntarioClock.Today, (await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken)).Courses);
         return null;
     }
 }

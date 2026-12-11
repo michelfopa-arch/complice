@@ -51,6 +51,22 @@ public class BinderTests
         Assert.Equal(2, PageCount(pdf));
     }
 
+    [Fact]
+    public void Prints_the_training_records_on_their_own_page()
+    {
+        var pdf = BinderDocument.Generate(new BinderContent("Bistro Lumière inc.", "Ontario", Labels, Rows, [],
+        [
+            new BinderTraining("Certificat de secourisme",
+            [
+                new BinderTrainingRow("Marc Dubois", true, "Valide", "15 janvier 2024", "15 janvier 2027", "Ambulance Saint-Jean"),
+                new BinderTrainingRow("Julie Roy", false, "Manquante", null, null, null),
+            ]),
+            new BinderTraining("Travail en hauteur", []),
+        ]));
+
+        Assert.Equal(3, PageCount(pdf));
+    }
+
     /// <summary>Counts the page objects (not the /Pages tree) in the PDF.</summary>
     private static int PageCount(byte[] pdf) =>
         Regex.Matches(Encoding.Latin1.GetString(pdf), @"/Type\s*/Page(?![s\w])").Count;

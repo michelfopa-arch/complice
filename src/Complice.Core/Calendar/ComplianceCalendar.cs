@@ -1,4 +1,5 @@
 using Complice.Core.Rules;
+using Complice.Core.Training;
 
 namespace Complice.Core.Calendar;
 
@@ -16,14 +17,21 @@ public enum CalendarItemKind
     Deadline,
     /// <summary>A deadline that has passed with the obligation still not done.</summary>
     DeadlinePassed,
+    /// <summary>An employee's training certificate ends on that day.</summary>
+    TrainingExpires,
+    /// <summary>An employee's training certificate has ended and was not renewed.</summary>
+    TrainingExpired,
 }
 
-public sealed record CalendarItem(DateOnly Date, CalendarItemKind Kind, string ObligationCode, string TitleEn, string TitleFr)
+/// <param name="Key">Makes the event unique when one obligation has several on a day (one per employee for a training).</param>
+public sealed record CalendarItem(DateOnly Date, CalendarItemKind Kind, string ObligationCode, string TitleEn, string TitleFr, string? Key = null)
 {
+    public bool IsTraining => Kind is CalendarItemKind.TrainingExpires or CalendarItemKind.TrainingExpired;
+
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 
     /// <summary>Stays the same between two reads of the feed, so calendar apps update the event instead of adding one.</summary>
-    public string Uid => $"{ObligationCode}-{Kind.ToString().ToLowerInvariant()}-{Date:yyyyMMdd}@complice";
+    public string Uid => $"{Key ?? ObligationCode}-{Kind.ToString().ToLowerInvariant()}-{Date:yyyyMMdd}@complice";
 }
 
 /// <summary>A business's dates: past-due reviews, reviews coming up, and rules that start or change.</summary>
@@ -38,7 +46,7 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
     public IEnumerable<CalendarItem> Overdue => Items.Where(IsPast);
     public IEnumerable<CalendarItem> Upcoming => Items.Where(i => !IsPast(i));
 
-    private static bool IsPast(CalendarItem item) => item.Kind is CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed;
+    private static bool IsPast(CalendarItem item) => item.Kind is CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed or CalendarItemKind.TrainingExpired;
 
     /// <summary>
     /// Builds the calendar from what applies today, the public list (start and next-version dates of every rule),
@@ -86,6 +94,27 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
             items.OrderBy(i => i.Date).ThenBy(i => i.Kind).ToList(),
             applyToday.Where(o => o.Status == ObligationStatus.Missing).ToList(),
             applyToday.Where(o => o.Status == ObligationStatus.Changed).ToList());
+    }
+
+    /// <summary>
+    /// Adds the end of each employee's latest training certificate: those already ended (not renewed) and those ending
+    /// within <see cref="ReviewMonthsAhead"/> months.
+    /// </summary>
+    public ComplianceCalendar WithTraining(DateOnly today, IEnumerable<CourseStatus> courses)
+    {
+        var horizon = today.AddMonths(ReviewMonthsAhead);
+        var added = courses
+            .SelectMany(c => c.Rows)
+            .Where(r => r.Latest?.ExpiresOn is not null)
+            .Select(r => (Row: r, Date: DateOnly.FromDateTime(r.Latest!.ExpiresOn!.Value)))
+            .Where(x => x.Date <= horizon)
+            .Select(x => new CalendarItem(x.Date,
+                x.Row.State == TrainingState.Expired ? CalendarItemKind.TrainingExpired : CalendarItemKind.TrainingExpires,
+                x.Row.Course.ObligationCode,
+                $"{x.Row.Course.TitleEn} — {x.Row.FullName}",
+                $"{x.Row.Course.TitleFr} — {x.Row.FullName}",
+                $"{x.Row.Course.TrainingCode}-{x.Row.EmployeeId}"));
+        return this with { Items = Items.Concat(added).OrderBy(i => i.Date).ThenBy(i => i.Kind).ToList() };
     }
 
     /// <summary>The future days on which a rule starts or changes, within <see cref="RuleMonthsAhead"/> months.</summary>

@@ -7,7 +7,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT t.[TenantId], t.[JurisdictionCode], j.[NameEn] AS [JurisdictionNameEn], j.[NameFr] AS [JurisdictionNameFr],
-           t.[LegalName], t.[PreferredCulture], t.[RemindersEnabled]
+           t.[LegalName], t.[PreferredCulture], t.[RemindersEnabled], t.[PublicId]
     FROM [tenant].[Tenant] t
     JOIN [rules].[Jurisdiction] j ON j.[JurisdictionCode] = t.[JurisdictionCode]
     WHERE t.[TenantId] = @TenantId AND t.[IsArchived] = 0;

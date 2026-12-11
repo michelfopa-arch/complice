@@ -1,0 +1,156 @@
+@page
+@model Complice.Web.Pages.App.TrainingModel
+@using Complice.Core.Training
+@{
+    ViewData["Title"] = T["TrainingTitle"];
+    var culture = Model.Culture;
+    var courseTitles = Model.Snapshot.Courses.ToDictionary(c => c.Course.TrainingCode, c => c.Course.Title(culture));
+}
+
+<h1 class="h3">@T["TrainingTitle"]</h1>
+<p class="text-muted">@T["TrainingIntro"]</p>
+
+@if (Model.SavedMessage is { } saved)
+{
+    <div class="alert alert-success">@saved</div>
+}
+
+@if (Model.Snapshot.Courses.Count == 0)
+{
+    <p>@T["TrainingNoneApplies"]</p>
+}
+else
+{
+    @foreach (var course in Model.Snapshot.Courses)
+    {
+        <section class="border rounded p-3 mb-3" id="course-@course.Course.TrainingCode">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                <h2 class="h5 mb-1">@course.Course.Title(culture)</h2>
+                <div class="small">
+                    @if (course.Expired > 0) { <span class="badge text-bg-danger me-1">@T["TrainingExpiredCount", course.Expired]</span> }
+                    @if (course.Missing > 0) { <span class="badge text-bg-danger me-1">@T["TrainingMissingCount", course.Missing]</span> }
+                    @if (course.ExpiringSoon > 0) { <span class="badge text-bg-warning me-1">@T["TrainingExpiringCount", course.ExpiringSoon]</span> }
+                </div>
+            </div>
+            <p class="small text-muted mb-2">
+                @course.Course.Hint(culture)
+                @(course.Course.ValidMonths is { } months ? T["TrainingValidFor", months] : T["TrainingNoExpiry"])
+            </p>
+            @if (course.Rows.Count == 0)
+            {
+                <p class="small mb-0">@T["TrainingNobodyYet"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="small text-muted">
+                            <tr><th>@T["TrainingEmployeeLabel"]</th><th>@T["TrainingStateLabel"]</th><th>@T["CompletedOnLabel"]</th><th>@T["TrainingExpiresLabel"]</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in course.Rows)
+                            {
+                                var css = row.State switch
+                                {
+                                    TrainingState.Valid => "text-bg-success",
+                                    TrainingState.ExpiringSoon => "text-bg-warning",
+                                    _ => "text-bg-danger",
+                                };
+                                <tr>
+                                    <td>@row.FullName</td>
+                                    <td><span class="badge @css">@T["TrainingState_" + row.State]</span></td>
+                                    <td>@(row.Latest is { } r ? r.CompletedOn.ToLongText() : "")</td>
+                                    <td>@(row.Latest?.ExpiresOn is { } e ? e.ToLongText() : "")</td>
+                                    <td class="text-end">
+                                        @if (row.Latest is { HasCertificate: true } withFile)
+                                        {
+                                            <a asp-page-handler="Certificate" asp-route-culture="@culture" asp-route-id="@withFile.TrainingRecordId" class="small">@T["CertificateLink"]</a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    }
+
+    <form method="post" asp-page-handler="Add" enctype="multipart/form-data" class="border rounded p-3 my-4" id="add-training">
+        <h2 class="h6">@T["TrainingAddTitle"]</h2>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <label asp-for="EmployeeId" class="form-label small">@T["TrainingEmployeeLabel"]</label>
+                <select asp-for="EmployeeId" class="form-select" required>
+                    <option value="">@T["TrainingChoose"]</option>
+                    @foreach (var employee in Model.ActiveEmployees)
+                    {
+                        <option value="@employee.EmployeeId">@employee.FullName</option>
+                    }
+                </select>
+                <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TrainingCode" class="form-label small">@T["TrainingCourseLabel"]</label>
+                <select asp-for="TrainingCode" class="form-select" required>
+                    <option value="">@T["TrainingChoose"]</option>
+                    @foreach (var course in Model.Snapshot.Courses)
+                    {
+                        <option value="@course.Course.TrainingCode">@course.Course.Title(culture)</option>
+                    }
+                </select>
+                <span asp-validation-for="TrainingCode" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="CompletedOn" class="form-label small">@T["CompletedOnLabel"]</label>
+                <input asp-for="CompletedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+                <span asp-validation-for="CompletedOn" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ExpiresOn" class="form-label small">@T["TrainingExpiresLabel"]</label>
+                <input asp-for="ExpiresOn" type="date" class="form-control" />
+                <div class="form-text">@T["TrainingExpiresHint"]</div>
+                <span asp-validation-for="ExpiresOn" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Provider" class="form-label small">@T["TrainingProviderLabel"]</label>
+                <input asp-for="Provider" class="form-control" maxlength="200" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Certificate" class="form-label small">@T["CertificateLabel"]</label>
+                <input asp-for="Certificate" type="file" class="form-control" accept="@CertificateFile.Accept" />
+                <div class="form-text">@T["CertificateHint"]</div>
+                <span asp-validation-for="Certificate" class="text-danger small"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["TrainingAddButton"]</button>
+    </form>
+
+    @if (Model.Records.Count > 0)
+    {
+        <h2 class="h6">@T["TrainingAllRecords"]</h2>
+        <p class="small text-muted">@T["TrainingRemoveHint"]</p>
+        <ul class="list-group list-group-flush small mb-4">
+            @foreach (var record in Model.Records)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
+                    <div>
+                        <span class="fw-semibold">@record.FullName</span>
+                        @if (record.IsArchived) { <span class="badge text-bg-secondary ms-1">@T["ArchivedLabel"]</span> }
+                        · @(courseTitles.GetValueOrDefault(record.TrainingCode) ?? record.TrainingCode)
+                        · @record.CompletedOn.ToLongText()
+                        @if (record.Provider is { } provider) { <span class="text-muted">· @provider</span> }
+                        @if (record.HasCertificate)
+                        {
+                            <a asp-page-handler="Certificate" asp-route-culture="@culture" asp-route-id="@record.TrainingRecordId" class="ms-1">@record.FileName</a>
+                        }
+                    </div>
+                    <form method="post" asp-page-handler="Remove" class="d-inline">
+                        <input type="hidden" name="trainingRecordId" value="@record.TrainingRecordId" />
+                        <button type="submit" class="btn btn-link btn-sm p-0 text-danger">@T["RemoveButton"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+}

@@ -26,7 +26,7 @@ public sealed record ProfileQuestion(
 /// <summary>A business and its setup answers (question code → option code).</summary>
 public sealed record BusinessProfile(
     int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
-    string LegalName, string PreferredCulture, bool RemindersEnabled = true)
+    string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default)
 {
     public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
 
