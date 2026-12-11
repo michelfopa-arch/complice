@@ -1,0 +1,210 @@
+using Complice.Core.Auth;
+using Complice.Core.Data;
+using Complice.Core.Employees;
+using Complice.Core.Policies;
+using Complice.Core.Reminders;
+using Complice.Core.Tenants;
+using Dapper;
+
+namespace Complice.Tests;
+
+/// <summary>What a new employee must be given and by when. No database.</summary>
+public class NewHireTaskTests
+{
+    private static readonly DateOnly Today = new(2026, 12, 11);
+
+    private static NewHire Hire(int id, DateOnly started, DateOnly? poster = null, DateOnly? jobInfo = null) => new()
+    {
+        EmployeeId = id, FullName = $"E{id}", StartedOn = started.ToDateTime(TimeOnly.MinValue),
+        EsaPosterOn = poster?.ToDateTime(TimeOnly.MinValue), JobInfoOn = jobInfo?.ToDateTime(TimeOnly.MinValue),
+    };
+
+    [Fact]
+    public void The_poster_is_due_30_days_after_the_first_day_and_the_job_information_on_the_first_day_when_it_applies()
+    {
+        var started = Today.AddDays(-10);
+        var small = NewHireData.Tasks(Hire(1, started), jobInfoApplies: false);
+        var poster = Assert.Single(small.Tasks);
+        Assert.Equal((NewHireSteps.EsaPoster, started.AddDays(30), false), (poster.StepCode, poster.DueOn, poster.IsOverdue(Today)));
+
+        var large = NewHireData.Tasks(Hire(1, started), jobInfoApplies: true);
+        Assert.Equal([NewHireSteps.JobInfo, NewHireSteps.EsaPoster], large.Tasks.Select(t => t.StepCode));
+        Assert.True(large.Tasks[0].IsOverdue(Today));
+        Assert.False(large.IsComplete);
+    }
+
+    [Fact]
+    public void A_step_done_is_never_late_and_all_steps_done_completes_the_hire()
+    {
+        var started = Today.AddDays(-60);
+        var status = NewHireData.Tasks(Hire(1, started, poster: started.AddDays(3), jobInfo: started.AddDays(-2)), jobInfoApplies: true);
+        Assert.All(status.Tasks, t => Assert.False(t.IsOverdue(Today)));
+        Assert.True(status.IsComplete);
+        Assert.Empty(status.Open);
+    }
+
+    [Fact]
+    public void The_reminder_lists_each_open_step_soonest_first()
+    {
+        var late = NewHireData.Tasks(Hire(1, Today.AddDays(-40)), jobInfoApplies: false);
+        var soon = NewHireData.Tasks(Hire(2, Today.AddDays(-5)), jobInfoApplies: true);
+
+        var digest = ReminderDigest.Build([], [], Today, newHires: [soon, late]);
+
+        Assert.Equal<(int, string)>([(1, NewHireSteps.EsaPoster), (2, NewHireSteps.JobInfo), (2, NewHireSteps.EsaPoster)],
+            digest.NewHires.Select(a => (a.EmployeeId, a.StepCode)).ToList());
+        Assert.Equal(3, digest.ItemCount);
+    }
+}
+
+/// <summary>Start dates, new-hire steps and the pack in the database, for a new test business each time.</summary>
+public class NewHireDataTests : IAsyncLifetime
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private static readonly DateOnly Today = DateOnly.FromDateTime(
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("America/Toronto")));
+
+    private static readonly Dictionary<string, string> Passed = new() { ["alternate"] = "b", ["online"] = "a", ["reprisal"] = "c" };
+
+    private readonly EmployeeData _employees = new(Connections);
+    private readonly NewHireData _newHires = new(Connections);
+    private readonly PolicyData _policies = new(Connections);
+    private readonly string _suffix = Guid.NewGuid().ToString("N");
+    private int _userId;
+    private int _tenantId;
+    private int _adoptedPolicyId;
+
+    private string Email(string name) => $"{name}-{_suffix}@test.complice.local";
+
+    public async Task InitializeAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        _userId = await connection.QuerySingleAsync<int>(
+            "INSERT INTO auth.AppUser (Email) OUTPUT inserted.UserId VALUES (@Email)", new { Email = Email("owner") });
+        _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, "ON", "New Hire Test", "en", new Dictionary<string, string>
+        {
+            ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+        })).User!.TenantId!.Value;
+
+        var template = (await _policies.GetVersionAsync("ON", "harassment_policy"))!;
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId,
+            template.Fields.ToDictionary(f => f.FieldCode, f => "x"), Today)).AdoptedPolicyId!.Value;
+    }
+
+    public async Task DisposeAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        await connection.ExecuteAsync("""
+            UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
+            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
+            EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.NewHireStep WHERE TenantId = @TenantId;
+            DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
+            DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
+            DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
+            DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
+            DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
+            DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
+            DELETE FROM auth.AppUser WHERE UserId = @UserId;
+            """, new { UserId = _userId, TenantId = _tenantId, Pattern = $"%-{_suffix}@test.complice.local" });
+    }
+
+    private async Task<int> HireAsync(string name, bool withEmail = true, DateOnly? started = null) =>
+        (await _employees.SaveAsync(_tenantId, null, name, withEmail ? Email(name.ToLowerInvariant()) : null, null, "en",
+            started ?? Today.AddDays(-3))).EmployeeId!.Value;
+
+    private Task<(SendPackStatus Status, int Links)> SendAsync(int employeeId, string token) =>
+        _newHires.SendPackAsync(_tenantId, _userId, employeeId, "Welcome", "<p>Welcome</p>", "Welcome",
+            [new PackLink(_adoptedPolicyId, token)]);
+
+    [Fact]
+    public async Task The_start_date_is_saved_and_only_employees_with_one_are_new_hires()
+    {
+        var ann = await HireAsync("Ann", started: Today.AddDays(-3));
+        await _employees.SaveAsync(_tenantId, null, "Ben", null, null, "en");
+
+        Assert.Equal(Today.AddDays(-3), DateOnly.FromDateTime((await _employees.ListAsync(_tenantId)).Single(e => e.EmployeeId == ann).StartedOn!.Value));
+        var hire = Assert.Single(await _newHires.ListAsync(_tenantId));
+        Assert.Equal((ann, null, null), (hire.EmployeeId, hire.PackSentOn, hire.EsaPosterOn));
+
+        Assert.Equal(SaveEmployeeStatus.InvalidDate,
+            (await _employees.SaveAsync(_tenantId, ann, "Ann", null, null, "en", Today.AddYears(2))).Status);
+        Assert.Equal(SaveEmployeeStatus.InvalidDate,
+            (await _employees.SaveAsync(_tenantId, ann, "Ann", null, null, "en", new DateOnly(1900, 1, 1))).Status);
+    }
+
+    [Fact]
+    public async Task The_pack_queues_one_sensitive_email_gives_the_poster_and_makes_working_signing_links()
+    {
+        var ann = await HireAsync("Ann");
+        var first = LoginCodes.GenerateLinkToken();
+        Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, first));
+
+        await using (var connection = await Connections.OpenAsync())
+        {
+            var queued = await connection.QueryAsync<bool>("SELECT IsSensitive FROM ops.EmailOutbox WHERE ToAddress = @To", new { To = Email("ann") });
+            Assert.True(Assert.Single(queued));
+        }
+        var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
+        Assert.Equal((Today, Today), (DateOnly.FromDateTime(hire.PackSentOn!.Value), DateOnly.FromDateTime(hire.EsaPosterOn!.Value)));
+        Assert.Equal("ok", (await _employees.GetSigningPageAsync(first))!.LinkStatus);
+
+        // Sending again replaces the unused link.
+        var second = LoginCodes.GenerateLinkToken();
+        Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, second));
+        Assert.NotEqual("ok", (await _employees.GetSigningPageAsync(first))?.LinkStatus);
+
+        // Once signed, the policy is no longer in the pack.
+        var page = (await _employees.GetSigningPageAsync(second))!;
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Ann", "en", "text", null, null, Passed));
+        Assert.Equal((SendPackStatus.Sent, 0), await SendAsync(ann, LoginCodes.GenerateLinkToken()));
+    }
+
+    [Fact]
+    public async Task No_pack_without_an_email_or_for_an_archived_employee_or_another_business()
+    {
+        var ben = await HireAsync("Ben", withEmail: false);
+        Assert.Equal(SendPackStatus.Invalid, (await SendAsync(ben, LoginCodes.GenerateLinkToken())).Status);
+
+        var cleo = await HireAsync("Cleo");
+        await _employees.SetArchivedAsync(_tenantId, cleo, true);
+        Assert.Equal(SendPackStatus.Invalid, (await SendAsync(cleo, LoginCodes.GenerateLinkToken())).Status);
+        Assert.Empty(await _newHires.ListAsync(_tenantId, cleo));
+
+        var dana = await HireAsync("Dana");
+        var other = await _newHires.SendPackAsync(_tenantId + 1_000_000, _userId, dana, "x", "x", "x", []);
+        Assert.Equal(SendPackStatus.Invalid, other.Status);
+    }
+
+    [Fact]
+    public async Task Steps_done_by_hand_are_recorded_with_their_date_and_bad_ones_refused()
+    {
+        var ann = await HireAsync("Ann");
+        Assert.True(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.JobInfo, Today.AddDays(-4)));
+        Assert.True(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.EsaPoster, Today));
+
+        Assert.False(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.EsaPoster, Today.AddDays(1)));
+        Assert.False(await _newHires.RecordStepAsync(_tenantId, _userId, ann, "pack_sent", Today));
+        Assert.False(await _newHires.RecordStepAsync(_tenantId + 1_000_000, _userId, ann, NewHireSteps.JobInfo, Today));
+
+        var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
+        Assert.Equal((Today.AddDays(-4), Today), (DateOnly.FromDateTime(hire.JobInfoOn!.Value), DateOnly.FromDateTime(hire.EsaPosterOn!.Value)));
+        Assert.Empty(await _newHires.OpenAsync(_tenantId, jobInfoApplies: true));
+    }
+
+    [Fact]
+    public async Task After_the_trial_the_pack_needs_a_paid_plan()
+    {
+        var ann = await HireAsync("Ann");
+        await using (var connection = await Connections.OpenForTenantAsync(_tenantId))
+            await connection.ExecuteAsync("UPDATE tenant.Tenant SET CreatedUtc = DATEADD(DAY, -15, SYSUTCDATETIME()) WHERE TenantId = @TenantId",
+                new { TenantId = _tenantId });
+
+        Assert.Equal(SendPackStatus.PlanRequired, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+    }
+}

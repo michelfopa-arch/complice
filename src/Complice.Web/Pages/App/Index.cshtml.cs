@@ -18,7 +18,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
-    BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters,
+    BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
     IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
@@ -29,6 +29,7 @@ public class IndexModel(
     public PlanInfo? Plan { get; private set; }
     public TrainingSnapshot Training { get; private set; } = new([]);
     public PosterSnapshot Posters { get; private set; } = new([]);
+    public IReadOnlyList<NewHireStatus> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
@@ -70,6 +71,7 @@ public class IndexModel(
             OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
+            NewHires = await newHires.OpenAsync(tenantId, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         }
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";

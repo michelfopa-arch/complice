@@ -12,7 +12,7 @@ BEGIN
     DECLARE @Signed TABLE ([AdoptedPolicyId] INT, [EmployeeId] INT, PRIMARY KEY ([EmployeeId], [AdoptedPolicyId]));
     INSERT INTO @Signed SELECT [AdoptedPolicyId], [EmployeeId] FROM [tenant].[fn_SignaturesInForce](@TenantId);
 
-    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[JobTitle], e.[PreferredCulture], e.[IsArchived],
+    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[JobTitle], e.[PreferredCulture], e.[IsArchived], e.[StartedOn],
            (SELECT COUNT(*) FROM @Signed s WHERE s.[EmployeeId] = e.[EmployeeId]) AS [SignedCount],
            @PolicyCount AS [PolicyCount]
     FROM [tenant].[Employee] e

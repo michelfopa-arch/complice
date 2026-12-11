@@ -31,3 +31,12 @@
         <option value="fr" selected="@(language == "fr")">@T["LanguageFrench"]</option>
     </select>
 </div>
+<div class="col-md-3">
+    <label for="StartedOn" class="form-label small fw-semibold">@T["StartedOnLabel"]</label>
+    <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control" />
+    <div class="form-text">@T["StartedOnHint"]</div>
+    @if (ViewContext.ModelState["StartedOn"]?.Errors.FirstOrDefault() is { } startError)
+    {
+        <div class="text-danger small">@startError.ErrorMessage</div>
+    }
+</div>

@@ -99,9 +99,9 @@ public class PosterDataTests : IAsyncLifetime
     {
         var codes = (await _posters.ForTenantAsync(_tenantId, "ON", Today)).Rows.Select(r => r.Poster.PosterCode).ToList();
         Assert.Contains("violence_policy_posted", codes);
-        Assert.Contains("esa_poster", codes);
+        Assert.DoesNotContain("esa_poster", codes);   // since 2019 it is given to each employee, not posted
         Assert.DoesNotContain("jhsc_members", codes);
-        Assert.Equal(8, (await _posters.PostersAsync("ON")).Count);
+        Assert.Equal(7, (await _posters.PostersAsync("ON")).Count);
     }
 
     [Fact]

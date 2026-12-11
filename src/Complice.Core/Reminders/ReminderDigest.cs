@@ -1,3 +1,4 @@
+using Complice.Core.Employees;
 using Complice.Core.Rules;
 using Complice.Core.Training;
 
@@ -20,6 +21,9 @@ public sealed record TrainingAlert(string TrainingCode, string TitleEn, string T
 {
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
+
+/// <summary>A step still to do for a new employee: the poster to give, or the written job information.</summary>
+public sealed record NewHireAlert(int EmployeeId, string FullName, string StepCode, DateOnly DueOn);
 
 /// <summary>
 /// What a business's weekly reminder says: reviews past due or coming up, rules that changed,
@@ -46,15 +50,19 @@ public sealed record ReminderDigest(
     /// <summary>How many posters that apply are not recorded as up.</summary>
     public int PostersMissing { get; init; }
 
+    /// <summary>New employees with something still to give them, soonest deadline first.</summary>
+    public IReadOnlyList<NewHireAlert> NewHires { get; init; } = [];
+
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + (PostersMissing > 0 ? 1 : 0) + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(
         IReadOnlyList<Obligation> obligations, IEnumerable<UnsignedPolicy> policies, DateOnly today,
-        IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null, int postersMissing = 0)
+        IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null, int postersMissing = 0,
+        IEnumerable<NewHireStatus>? newHires = null)
     {
         outdated ??= [];
         var replaced = outdated.Select(p => p.TemplateCode).ToHashSet(StringComparer.Ordinal);
@@ -76,6 +84,10 @@ public sealed record ReminderDigest(
                 .Select(c => new TrainingAlert(c.Course.TrainingCode, c.Course.TitleEn, c.Course.TitleFr, c.Expired, c.Missing, c.ExpiringSoon))
                 .ToList(),
             PostersMissing = postersMissing,
+            NewHires = (newHires ?? [])
+                .SelectMany(h => h.Open.Select(task => new NewHireAlert(h.Employee.EmployeeId, h.Employee.FullName, task.StepCode, task.DueOn)))
+                .OrderBy(a => a.DueOn)
+                .ToList(),
         };
     }
 }

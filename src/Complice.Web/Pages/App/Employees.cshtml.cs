@@ -15,6 +15,7 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     [BindProperty] public string? Email { get; set; }
     [BindProperty] public string? JobTitle { get; set; }
     [BindProperty] public string? Language { get; set; } = "en";
+    [BindProperty] public DateOnly? StartedOn { get; set; }
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
@@ -24,6 +25,7 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         Language = Culture;
+        StartedOn = OntarioClock.Today;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
         return Page();
     }
@@ -32,13 +34,14 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
 
-        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, cancellationToken);
+        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken);
         if (result is null)
         {
             Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
             return Page();
         }
-        return RedirectToPage(new { culture = Culture });
+        // Straight to their page, where the new-hire pack is sent.
+        return RedirectToPage("/App/Employee", new { culture = Culture, id = result, added = true });
     }
 
     public async Task<IActionResult> OnPostArchiveAsync(int employeeId, bool archive, CancellationToken cancellationToken)
@@ -54,7 +57,7 @@ public static class EmployeeForm
 {
     public static async Task<int?> SaveAsync(
         PageModel page, EmployeeData employees, IStringLocalizer<SharedResource> t, int tenantId, int? employeeId,
-        string? fullName, string? email, string? jobTitle, string? language, CancellationToken cancellationToken)
+        string? fullName, string? email, string? jobTitle, string? language, DateOnly? startedOn, CancellationToken cancellationToken)
     {
         var name = fullName?.Trim() ?? "";
         if (name.Length == 0) page.ModelState.AddModelError("FullName", t["NameRequired"]);
@@ -69,13 +72,16 @@ public static class EmployeeForm
 
         var result = await employees.SaveAsync(tenantId, employeeId, name, normalized,
             jobTitle?.Trim() is { Length: > 0 } title ? title[..Math.Min(title.Length, 100)] : null,
-            language is "en" or "fr" ? language : "en", cancellationToken);
+            language is "en" or "fr" ? language : "en", startedOn, cancellationToken);
         switch (result.Status)
         {
             case SaveEmployeeStatus.Saved:
                 return result.EmployeeId;
             case SaveEmployeeStatus.EmailTaken:
                 page.ModelState.AddModelError("Email", t["EmailTaken"]);
+                return null;
+            case SaveEmployeeStatus.InvalidDate:
+                page.ModelState.AddModelError("StartedOn", t["StartedOnInvalid"]);
                 return null;
             default:
                 page.ModelState.AddModelError("FullName", t["NameRequired"]);

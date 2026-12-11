@@ -34,6 +34,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<TrainingData>();
         services.AddSingleton<TrainingOverview>();
         services.AddSingleton<EmployeeData>();
+        services.AddSingleton<NewHireData>();
         services.AddSingleton<ReminderData>();
         services.AddSingleton<BillingData>();
         services.AddSingleton<Calendar.CalendarData>();

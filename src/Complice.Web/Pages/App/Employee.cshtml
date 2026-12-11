@@ -7,6 +7,77 @@
 <p><a asp-page="/App/Employees" asp-route-culture="@Model.Culture">← @T["EmployeesTitle"]</a></p>
 <h1 class="h3">@T["EditEmployeeTitle"]</h1>
 
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+@if (Model.Added && Model.NewHire is not null && Model.Current?.Email is not null)
+{
+    <div class="alert alert-success small">@T["NewHireAddedBanner"]</div>
+}
+
+@if (Model.Current is { IsArchived: false })
+{
+    <section class="mt-2 mb-4 border rounded p-3" id="new-hire">
+        <h2 class="h5">@T["NewHireTitle"]</h2>
+        @if (Model.NewHire is not { } hire)
+        {
+            <p class="small text-muted mb-0">@T["NewHireNoStart"]</p>
+        }
+        else
+        {
+            <p class="small mb-2">
+                @T["NewHireStarted", DateOnly.FromDateTime(hire.Employee.StartedOn).ToLongText()]
+                @if (hire.Employee.PackSentOn is { } sent)
+                {
+                    <span>· @T["NewHirePackSentOn", DateOnly.FromDateTime(sent).ToLongText()]</span>
+                }
+            </p>
+            <ul class="list-group list-group-flush small mb-3">
+                @foreach (var task in hire.Tasks)
+                {
+                    <li class="list-group-item px-0">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <span class="fw-semibold">@T["NewHireStep_" + task.StepCode]</span>
+                            @if (task.DoneOn is { } done)
+                            {
+                                <span class="badge text-bg-success">@T["NewHireDoneOn", done.ToLongText()]</span>
+                            }
+                            else if (task.IsOverdue(Model.Today))
+                            {
+                                <span class="badge text-bg-danger">@T["NewHireOverdue", task.DueOn.ToLongText()]</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-warning">@T["NewHireDueOn", task.DueOn.ToLongText()]</span>
+                            }
+                        </div>
+                        <div class="text-muted">@T["NewHireStepHint_" + task.StepCode]</div>
+                        <form method="post" asp-page-handler="Step" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" class="d-flex flex-wrap gap-2 align-items-center mt-1">
+                            <input type="hidden" name="step" value="@task.StepCode" />
+                            <label class="visually-hidden" for="done-@task.StepCode">@T["NewHireDoneDate"]</label>
+                            <input type="date" class="form-control form-control-sm w-auto" id="done-@task.StepCode" name="doneOn" value="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">@T[task.IsDone ? "NewHireRecordAgain" : "NewHireRecordDone"]</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+            <h3 class="h6">@T["NewHirePackTitle"]</h3>
+            <p class="small text-muted mb-2">@T["NewHirePackHint", Model.ToSign.Count]</p>
+            @if (Model.Current.Email is null)
+            {
+                <p class="small text-danger mb-0">@T["NewHireNoEmail"]</p>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="SendPack" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id">
+                    <button type="submit" class="btn btn-sm text-white" style="background:#0f6e6a">@T[hire.Employee.PackSentOn is null ? "NewHirePackSend" : "NewHirePackResend"]</button>
+                </form>
+            }
+        }
+    </section>
+}
+
 <form method="post" class="border rounded p-3">
     <div class="row g-2 align-items-start">
         <partial name="_EmployeeFields" model="Model" />

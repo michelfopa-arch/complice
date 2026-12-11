@@ -17,6 +17,8 @@ public sealed record Employee
     public string? JobTitle { get; init; }
     public string PreferredCulture { get; init; } = "en";
     public bool IsArchived { get; init; }
+    /// <summary>Their first day; starts the new-hire deadlines. Null for employees added before it was asked.</summary>
+    public DateTime? StartedOn { get; init; }
     public int SignedCount { get; init; }
     public int PolicyCount { get; init; }
 }
@@ -30,7 +32,7 @@ public sealed record SignatureSummary(int Expected, int Signed);
 /// <summary>One email to send with a signing link. The token itself never reaches the database.</summary>
 public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody);
 
-public enum SaveEmployeeStatus { Saved, NameRequired, EmailTaken, NotFound }
+public enum SaveEmployeeStatus { Saved, NameRequired, EmailTaken, NotFound, InvalidDate }
 
 public sealed record SaveEmployeeResult(SaveEmployeeStatus Status, int? EmployeeId = null);
 
@@ -69,6 +71,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     private const int NotFoundError = 50051;
     private const int LinkInvalidError = 50053;
     private const int QuizNotPassedError = 50054;
+    private const int InvalidDateError = 50031;
 
     public async Task<IReadOnlyList<Employee>> ListAsync(int tenantId, bool includeArchived = false, CancellationToken cancellationToken = default)
     {
@@ -81,7 +84,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
 
     /// <summary>Adds an employee (<paramref name="employeeId"/> null) or changes one.</summary>
     public async Task<SaveEmployeeResult> SaveAsync(
-        int tenantId, int? employeeId, string fullName, string? email, string? jobTitle, string culture, CancellationToken cancellationToken = default)
+        int tenantId, int? employeeId, string fullName, string? email, string? jobTitle, string culture, DateOnly? startedOn = null,
+        CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -89,15 +93,17 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             var id = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.Employee_Save", new
             {
                 TenantId = tenantId, EmployeeId = employeeId, FullName = fullName, Email = email, JobTitle = jobTitle, PreferredCulture = culture,
+                StartedOn = startedOn?.ToDateTime(TimeOnly.MinValue),
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new SaveEmployeeResult(SaveEmployeeStatus.Saved, id);
         }
-        catch (SqlException ex) when (ex.Number is NameRequiredError or EmailTakenError or NotFoundError)
+        catch (SqlException ex) when (ex.Number is NameRequiredError or EmailTakenError or NotFoundError or InvalidDateError)
         {
             return new SaveEmployeeResult(ex.Number switch
             {
                 NameRequiredError => SaveEmployeeStatus.NameRequired,
                 EmailTakenError => SaveEmployeeStatus.EmailTaken,
+                InvalidDateError => SaveEmployeeStatus.InvalidDate,
                 _ => SaveEmployeeStatus.NotFound,
             });
         }

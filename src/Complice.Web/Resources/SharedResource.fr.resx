@@ -1815,4 +1815,118 @@
   <data name="PostersFromObligation" xml:space="preserve">
     <value>Noter vos affiches</value>
   </data>
+  <data name="StartedOnLabel" xml:space="preserve">
+    <value>Premier jour de travail</value>
+  </data>
+  <data name="StartedOnHint" xml:space="preserve">
+    <value>Sert à suivre ce qu’il faut remettre à un nouvel employé, et pour quand.</value>
+  </data>
+  <data name="StartedOnInvalid" xml:space="preserve">
+    <value>Entrez un premier jour après 1950 et à moins d’un an d’aujourd’hui.</value>
+  </data>
+  <data name="NewHireTitle" xml:space="preserve">
+    <value>Nouvel employé</value>
+  </data>
+  <data name="NewHireNoStart" xml:space="preserve">
+    <value>Ajoutez un premier jour de travail ci-dessous pour suivre ce qu’il faut remettre à cet employé.</value>
+  </data>
+  <data name="NewHireStarted" xml:space="preserve">
+    <value>Premier jour : {0}</value>
+  </data>
+  <data name="NewHirePackSentOn" xml:space="preserve">
+    <value>trousse envoyée le {0}</value>
+  </data>
+  <data name="NewHireStep_esa_poster" xml:space="preserve">
+    <value>Affiche sur les normes d’emploi</value>
+  </data>
+  <data name="NewHireStep_job_info" xml:space="preserve">
+    <value>Renseignements écrits sur l’emploi</value>
+  </data>
+  <data name="NewHireStepHint_esa_poster" xml:space="preserve">
+    <value>Remettez une copie de l’affiche la plus récente dans les 30 jours suivant le premier jour. Le courriel de la trousse l’inclut.</value>
+  </data>
+  <data name="NewHireStepHint_job_info" xml:space="preserve">
+    <value>À partir de 25 employés : avant le premier jour si possible, remettez par écrit le nom et les coordonnées de l’entreprise, le salaire de départ, la période et le jour de paie, et les heures prévues.</value>
+  </data>
+  <data name="NewHireDueOn" xml:space="preserve">
+    <value>à faire d’ici le {0}</value>
+  </data>
+  <data name="NewHireOverdue" xml:space="preserve">
+    <value>en retard depuis le {0}</value>
+  </data>
+  <data name="NewHireDoneOn" xml:space="preserve">
+    <value>fait le {0}</value>
+  </data>
+  <data name="NewHireDoneDate" xml:space="preserve">
+    <value>Date de remise</value>
+  </data>
+  <data name="NewHireRecordDone" xml:space="preserve">
+    <value>Noter comme remis</value>
+  </data>
+  <data name="NewHireRecordAgain" xml:space="preserve">
+    <value>Changer la date</value>
+  </data>
+  <data name="NewHirePackTitle" xml:space="preserve">
+    <value>Trousse d’accueil</value>
+  </data>
+  <data name="NewHirePackHint" xml:space="preserve">
+    <value>Un courriel à l’employé, dans sa langue : l’affiche sur les normes d’emploi et un lien pour signer chaque politique qu’il n’a pas encore signée ({0}).</value>
+  </data>
+  <data name="NewHirePackSend" xml:space="preserve">
+    <value>Envoyer la trousse</value>
+  </data>
+  <data name="NewHirePackResend" xml:space="preserve">
+    <value>Renvoyer la trousse</value>
+  </data>
+  <data name="NewHireAddedBanner" xml:space="preserve">
+    <value>Employé ajouté. Envoyez-lui la trousse d’accueil ci-dessous.</value>
+  </data>
+  <data name="NewHireNoEmail" xml:space="preserve">
+    <value>Ajoutez une adresse courriel pour envoyer la trousse.</value>
+  </data>
+  <data name="NewHirePackSent" xml:space="preserve">
+    <value>Trousse envoyée. L’affiche est notée comme remise aujourd’hui.</value>
+  </data>
+  <data name="NewHireStepSaved" xml:space="preserve">
+    <value>Étape enregistrée.</value>
+  </data>
+  <data name="NewHireStepDateInvalid" xml:space="preserve">
+    <value>Entrez une date qui n’est pas dans le futur.</value>
+  </data>
+  <data name="PlanRequiredNewHire" xml:space="preserve">
+    <value>L’envoi de la trousse d’accueil fait partie du forfait payant.</value>
+  </data>
+  <data name="PackEmailSubject" xml:space="preserve">
+    <value>Bienvenue chez {0} : documents pour vos premiers jours</value>
+  </data>
+  <data name="PackEmailHello" xml:space="preserve">
+    <value>Bonjour {0},</value>
+  </data>
+  <data name="PackEmailIntro" xml:space="preserve">
+    <value>Bienvenue chez {0}. Voici ce que la loi nous demande de vous remettre à votre arrivée.</value>
+  </data>
+  <data name="PackEmailPosterTitle" xml:space="preserve">
+    <value>Vos droits au travail</value>
+  </data>
+  <data name="PackEmailPosterText" xml:space="preserve">
+    <value>L’affiche du ministère du Travail de l’Ontario explique vos droits selon la Loi sur les normes d’emploi. Consultez-la ou téléchargez-la ici :</value>
+  </data>
+  <data name="PackEmailPoliciesTitle" xml:space="preserve">
+    <value>Nos politiques à lire et à signer</value>
+  </data>
+  <data name="PackEmailExpires" xml:space="preserve">
+    <value>Les liens sont valides 30 jours et vous sont personnels. Ne transférez pas ce courriel.</value>
+  </data>
+  <data name="ReminderNewHires" xml:space="preserve">
+    <value>Nouveaux employés</value>
+  </data>
+  <data name="ReminderNewHireItem" xml:space="preserve">
+    <value>{0} : {1}, à faire d’ici le {2}</value>
+  </data>
+  <data name="ReminderNewHireLateItem" xml:space="preserve">
+    <value>{0} : {1}, en retard depuis le {2}</value>
+  </data>
+  <data name="DashNewHiresTitle" xml:space="preserve">
+    <value>Nouveaux employés : étapes à terminer</value>
+  </data>
 </root>

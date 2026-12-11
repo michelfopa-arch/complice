@@ -1,0 +1,18 @@
+-- Active employees who have a start date, with the latest date of each new-hire step (NULL: not done).
+-- @EmployeeId: only that employee.
+CREATE PROCEDURE [tenant].[NewHire_List]
+    @TenantId   INT,
+    @EmployeeId INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[StartedOn],
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_sent') AS [PackSentOn],
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster') AS [EsaPosterOn],
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn]
+    FROM [tenant].[Employee] e
+    WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0 AND e.[StartedOn] IS NOT NULL
+      AND (@EmployeeId IS NULL OR e.[EmployeeId] = @EmployeeId)
+    ORDER BY e.[StartedOn] DESC, e.[FullName];
+END;

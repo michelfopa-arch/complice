@@ -20,7 +20,7 @@ public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 /// <summary>Decides what one business's reminder says, then records the check and queues the emails.</summary>
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
-    ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -72,7 +72,8 @@ public sealed class ReminderService(
             .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel)).ToList();
         var courses = await training.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var posterSnapshot = await posters.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
-        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing);
+        var hires = await newHires.OpenAsync(tenantId, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
+        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing, hires);
     }
 
     /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>

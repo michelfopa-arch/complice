@@ -1,54 +1,140 @@
+using Complice.Core.Billing;
+using Complice.Core.Email;
 using Complice.Core.Employees;
+using Complice.Core.Policies;
+using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Core.Training;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Signing;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>Change an employee's name, email, job title or language.</summary>
-public class EmployeeModel(EmployeeData employees, BusinessData business, TrainingData training, IStringLocalizer<SharedResource> t) : PageModel
+/// <summary>
+/// One employee: change their details, see their training, and get them started: the new-hire pack
+/// (employment standards poster and the policies to sign, in one email) and the steps due after hiring.
+/// </summary>
+public class EmployeeModel(
+    EmployeeData employees, BusinessData business, TrainingData training, NewHireData newHires, PolicyData policies,
+    ObligationData obligations, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
+    public const string MessageKey = "EmployeeMessage";
+
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
+    [BindProperty(SupportsGet = true)] public bool Added { get; set; }
     [BindProperty] public string? FullName { get; set; }
     [BindProperty] public string? Email { get; set; }
     [BindProperty] public string? JobTitle { get; set; }
     [BindProperty] public string? Language { get; set; } = "en";
+    [BindProperty] public DateOnly? StartedOn { get; set; }
+
+    public Employee? Current { get; private set; }
     public IReadOnlyList<TrainingRecord> Training { get; private set; } = [];
     public IReadOnlyDictionary<string, string> CourseTitles { get; private set; } = new Dictionary<string, string>();
+    /// <summary>Null when the employee has no start date.</summary>
+    public NewHireStatus? NewHire { get; private set; }
+    /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
+    public IReadOnlyList<PolicySummary> ToSign { get; private set; } = [];
+    public string? Message { get; private set; }
+    public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        var employee = (await employees.ListAsync(tenantId, includeArchived: true, cancellationToken)).FirstOrDefault(e => e.EmployeeId == Id);
-        if (employee is null) return NotFound();
+        if (!await LoadAsync(tenantId, cancellationToken)) return NotFound();
 
-        (FullName, Email, JobTitle, Language) = (employee.FullName, employee.Email, employee.JobTitle, employee.PreferredCulture);
-        await LoadTrainingAsync(tenantId, cancellationToken);
+        (FullName, Email, JobTitle, Language) = (Current!.FullName, Current.Email, Current.JobTitle, Current.PreferredCulture);
+        StartedOn = Current.StartedOn is { } started ? DateOnly.FromDateTime(started) : null;
+        Message = TempData[MessageKey] as string;
         return Page();
     }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        var saved = await EmployeeForm.SaveAsync(this, employees, t, tenantId, Id, FullName, Email, JobTitle, Language, cancellationToken);
+        var saved = await EmployeeForm.SaveAsync(this, employees, t, tenantId, Id, FullName, Email, JobTitle, Language, StartedOn, cancellationToken);
         if (saved is null)
         {
-            await LoadTrainingAsync(tenantId, cancellationToken);
+            if (!await LoadAsync(tenantId, cancellationToken)) return NotFound();
             return Page();
         }
         return RedirectToPage("/App/Employees", new { culture = Culture });
     }
 
-    private async Task LoadTrainingAsync(int tenantId, CancellationToken cancellationToken)
+    /// <summary>Emails the pack: the employment standards poster and a signing link for each policy not signed yet.</summary>
+    public async Task<IActionResult> OnPostSendPackAsync(CancellationToken cancellationToken)
     {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await LoadAsync(tenantId, cancellationToken) || Current!.IsArchived) return NotFound();
+        if (Current.Email is null) return Back("NewHireNoEmail");
+
+        var profile = (await business.GetAsync(tenantId, cancellationToken))!;
+        var language = Current.PreferredCulture;
+        var links = ToSign.Select(p => (Policy: p, Token: Complice.Core.Auth.LoginCodes.GenerateLinkToken())).ToList();
+        var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.LegalName, Current.FullName,
+            links.Select(l => (l.Policy.Title(language), $"{Request.Scheme}://{Request.Host}/{language}/sign/{l.Token}")).ToList());
+
+        var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text,
+            links.Select(l => new PackLink(l.Policy.AdoptedPolicyId!.Value, l.Token)), cancellationToken);
+        switch (status)
+        {
+            case SendPackStatus.Sent:
+                outbox.Notify();
+                return Back("NewHirePackSent");
+            case SendPackStatus.PlanRequired:
+                TempData[BillingModel.MessageKey] = t["PlanRequiredNewHire"].Value;
+                return RedirectToPage("/App/Billing", new { culture = Culture });
+            default:
+                return Back("NewHireNoEmail");
+        }
+    }
+
+    /// <summary>Records a step done by hand, such as the poster given on paper.</summary>
+    public async Task<IActionResult> OnPostStepAsync(string step, DateOnly? doneOn, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (step is not (NewHireSteps.EsaPoster or NewHireSteps.JobInfo)) return NotFound();
+        if (doneOn is null || doneOn > Today) return Back("NewHireStepDateInvalid");
+        return await newHires.RecordStepAsync(tenantId, UserClaims.UserId(User), Id, step, doneOn.Value, cancellationToken)
+            ? Back("NewHireStepSaved")
+            : Back("NewHireStepDateInvalid");
+    }
+
+    private IActionResult Back(string messageKey)
+    {
+        TempData[MessageKey] = t[messageKey].Value;
+        return RedirectToPage(new { culture = Culture, id = Id });
+    }
+
+    private async Task<bool> LoadAsync(int tenantId, CancellationToken cancellationToken)
+    {
+        Current = (await employees.ListAsync(tenantId, includeArchived: true, cancellationToken)).FirstOrDefault(e => e.EmployeeId == Id);
+        if (Current is null || await business.GetAsync(tenantId, cancellationToken) is not { } profile) return false;
+
         Training = await training.RecordsAsync(tenantId, Id, cancellationToken);
-        if (Training.Count == 0 || await business.GetAsync(tenantId, cancellationToken) is not { } profile) return;
-        CourseTitles = (await training.CoursesAsync(profile.JurisdictionCode, cancellationToken))
-            .ToDictionary(c => c.TrainingCode, c => c.Title(Culture));
+        if (Training.Count > 0)
+            CourseTitles = (await training.CoursesAsync(profile.JurisdictionCode, cancellationToken)).ToDictionary(c => c.TrainingCode, c => c.Title(Culture));
+
+        if (Current.IsArchived) return true;
+        if ((await newHires.ListAsync(tenantId, Id, cancellationToken)).FirstOrDefault() is { } hire)
+        {
+            var jobInfoApplies = (await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken))
+                .Any(o => o.ObligationCode == "new_hire_info");
+            NewHire = NewHireData.Tasks(hire, jobInfoApplies);
+        }
+
+        var toSign = new List<PolicySummary>();
+        foreach (var policy in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        {
+            var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
+            if (signatures.Any(s => s.EmployeeId == Id && s.SignedUtc is null)) toSign.Add(policy);
+        }
+        ToSign = toSign;
+        return true;
     }
 }

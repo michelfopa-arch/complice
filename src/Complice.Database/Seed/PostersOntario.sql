@@ -1,4 +1,6 @@
 -- Ontario posters and documents to post in the workplace (rules.Poster). Safe to run again.
+-- Not the employment standards poster: since April 3, 2019 it is given to each employee (the new-hire pack),
+-- not posted.
 DECLARE @Posters NVARCHAR(400) = N'https://www.ontario.ca/page/posters-required-workplace';
 
 MERGE [rules].[Poster] AS target
@@ -37,12 +39,7 @@ USING (VALUES
         N'"In Case of Injury at Work" poster (WSIB Form 82)', N'Affiche « En cas de lésion au travail » (formulaire 82 de la CSPAAT)',
         N'If your business is covered by WSIB, post WSIB''s Form 82 where workers can see it.',
         N'Si votre entreprise est couverte par la CSPAAT, affichez le formulaire 82 de la CSPAAT là où les travailleurs peuvent le voir.',
-        N'https://www.wsib.ca/en/firstaid', NULL),
-    ('esa_poster', 'esa_poster', NULL, 80,
-        N'Employment standards poster', N'Affiche sur les normes d''emploi',
-        N'Post the latest "Employment Standards in Ontario" poster where employees can see it, and give each employee a copy within 30 days of hiring.',
-        N'Affichez la plus récente affiche « Les normes d''emploi en Ontario » là où les employés peuvent la voir, et remettez-en une copie à chaque employé dans les 30 jours suivant son embauche.',
-        @Posters, NULL)
+        N'https://www.wsib.ca/en/firstaid', NULL)
 ) AS source ([PosterCode], [ObligationCode], [AlsoNeedsObligationCode], [SortOrder], [TitleEn], [TitleFr], [HintEn], [HintFr], [SourceUrlEn], [SourceUrlFr])
 ON target.[JurisdictionCode] = 'ON' AND target.[PosterCode] = source.[PosterCode]
 WHEN MATCHED THEN UPDATE SET

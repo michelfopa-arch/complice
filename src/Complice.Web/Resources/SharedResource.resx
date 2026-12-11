@@ -1815,4 +1815,118 @@
   <data name="PostersFromObligation" xml:space="preserve">
     <value>Record your posters</value>
   </data>
+  <data name="StartedOnLabel" xml:space="preserve">
+    <value>First day of work</value>
+  </data>
+  <data name="StartedOnHint" xml:space="preserve">
+    <value>Used to track what to give a new employee and by when.</value>
+  </data>
+  <data name="StartedOnInvalid" xml:space="preserve">
+    <value>Enter a first day after 1950 and less than a year from now.</value>
+  </data>
+  <data name="NewHireTitle" xml:space="preserve">
+    <value>New employee</value>
+  </data>
+  <data name="NewHireNoStart" xml:space="preserve">
+    <value>Add a first day of work below to track what to give this employee.</value>
+  </data>
+  <data name="NewHireStarted" xml:space="preserve">
+    <value>First day: {0}</value>
+  </data>
+  <data name="NewHirePackSentOn" xml:space="preserve">
+    <value>pack emailed on {0}</value>
+  </data>
+  <data name="NewHireStep_esa_poster" xml:space="preserve">
+    <value>Employment standards poster</value>
+  </data>
+  <data name="NewHireStep_job_info" xml:space="preserve">
+    <value>Written job information</value>
+  </data>
+  <data name="NewHireStepHint_esa_poster" xml:space="preserve">
+    <value>Give a copy of the latest poster within 30 days of the first day. The pack email includes it.</value>
+  </data>
+  <data name="NewHireStepHint_job_info" xml:space="preserve">
+    <value>With 25 or more employees: before the first day if possible, give in writing your business name and contact details, the starting pay, the pay period and pay day, and the expected hours.</value>
+  </data>
+  <data name="NewHireDueOn" xml:space="preserve">
+    <value>due {0}</value>
+  </data>
+  <data name="NewHireOverdue" xml:space="preserve">
+    <value>late since {0}</value>
+  </data>
+  <data name="NewHireDoneOn" xml:space="preserve">
+    <value>done on {0}</value>
+  </data>
+  <data name="NewHireDoneDate" xml:space="preserve">
+    <value>Date given</value>
+  </data>
+  <data name="NewHireRecordDone" xml:space="preserve">
+    <value>Mark as given</value>
+  </data>
+  <data name="NewHireRecordAgain" xml:space="preserve">
+    <value>Change the date</value>
+  </data>
+  <data name="NewHirePackTitle" xml:space="preserve">
+    <value>New-hire pack</value>
+  </data>
+  <data name="NewHirePackHint" xml:space="preserve">
+    <value>One email to the employee, in their language: the employment standards poster and a link to sign each policy they have not signed ({0}).</value>
+  </data>
+  <data name="NewHirePackSend" xml:space="preserve">
+    <value>Email the pack</value>
+  </data>
+  <data name="NewHirePackResend" xml:space="preserve">
+    <value>Email the pack again</value>
+  </data>
+  <data name="NewHireAddedBanner" xml:space="preserve">
+    <value>Employee added. Email them the new-hire pack below.</value>
+  </data>
+  <data name="NewHireNoEmail" xml:space="preserve">
+    <value>Add an email address to send the pack.</value>
+  </data>
+  <data name="NewHirePackSent" xml:space="preserve">
+    <value>Pack sent. The poster is marked as given today.</value>
+  </data>
+  <data name="NewHireStepSaved" xml:space="preserve">
+    <value>Step saved.</value>
+  </data>
+  <data name="NewHireStepDateInvalid" xml:space="preserve">
+    <value>Enter a date that is not in the future.</value>
+  </data>
+  <data name="PlanRequiredNewHire" xml:space="preserve">
+    <value>Sending the new-hire pack is part of the paid plan.</value>
+  </data>
+  <data name="PackEmailSubject" xml:space="preserve">
+    <value>Welcome to {0}: documents for your first days</value>
+  </data>
+  <data name="PackEmailHello" xml:space="preserve">
+    <value>Hello {0},</value>
+  </data>
+  <data name="PackEmailIntro" xml:space="preserve">
+    <value>Welcome to {0}. Here is what the law asks us to give you when you start.</value>
+  </data>
+  <data name="PackEmailPosterTitle" xml:space="preserve">
+    <value>Your rights at work</value>
+  </data>
+  <data name="PackEmailPosterText" xml:space="preserve">
+    <value>The Ontario Ministry of Labour poster explains your rights under the Employment Standards Act. Read or download it here:</value>
+  </data>
+  <data name="PackEmailPoliciesTitle" xml:space="preserve">
+    <value>Our policies to read and sign</value>
+  </data>
+  <data name="PackEmailExpires" xml:space="preserve">
+    <value>The links work for 30 days and only for you. Do not forward this email.</value>
+  </data>
+  <data name="ReminderNewHires" xml:space="preserve">
+    <value>New employees</value>
+  </data>
+  <data name="ReminderNewHireItem" xml:space="preserve">
+    <value>{0}: {1}, due {2}</value>
+  </data>
+  <data name="ReminderNewHireLateItem" xml:space="preserve">
+    <value>{0}: {1}, late since {2}</value>
+  </data>
+  <data name="DashNewHiresTitle" xml:space="preserve">
+    <value>New employees: steps to finish</value>
+  </data>
 </root>

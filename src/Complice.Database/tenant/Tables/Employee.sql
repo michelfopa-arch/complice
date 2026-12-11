@@ -1,4 +1,5 @@
 -- A person who works for the business and signs its policies. No account: they sign through emailed links.
+-- StartedOn: their first day, which starts the new-hire deadlines (NULL for employees added before it was asked).
 CREATE TABLE [tenant].[Employee]
 (
     [EmployeeId]       INT            IDENTITY (1, 1) NOT NULL,
@@ -10,6 +11,7 @@ CREATE TABLE [tenant].[Employee]
     [PreferredCulture] CHAR(2)        NOT NULL CONSTRAINT [DF_Employee_PreferredCulture] DEFAULT ('en'),
     [IsArchived]       BIT            NOT NULL CONSTRAINT [DF_Employee_IsArchived] DEFAULT (0),
     [CreatedUtc]       DATETIME2(0)   NOT NULL CONSTRAINT [DF_Employee_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
+    [StartedOn]        DATE           NULL,
     CONSTRAINT [PK_Employee] PRIMARY KEY CLUSTERED ([EmployeeId]),
     CONSTRAINT [UQ_Employee_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [FK_Employee_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),

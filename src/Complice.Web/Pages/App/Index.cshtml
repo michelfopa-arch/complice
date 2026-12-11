@@ -97,6 +97,23 @@ else
             <a asp-page="/App/Training" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashTrainingOpen"]</a>
         </div>
     }
+    @if (Model.NewHires.Count > 0)
+    {
+        <div class="alert alert-warning">
+            <div class="fw-semibold mb-1">@T["DashNewHiresTitle"]</div>
+            <ul class="small mb-0 ps-3">
+                @foreach (var hire in Model.NewHires)
+                {
+                    var nextTask = hire.Open.MinBy(task => task.DueOn)!;
+                    <li>
+                        <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@hire.Employee.EmployeeId">@hire.Employee.FullName</a>
+                        · @T["NewHireStep_" + nextTask.StepCode]
+                        · <span class="@(nextTask.IsOverdue(OntarioClock.Today) ? "text-danger fw-semibold" : "")">@T[nextTask.IsOverdue(OntarioClock.Today) ? "NewHireOverdue" : "NewHireDueOn", nextTask.DueOn.ToLongText()]</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
     @if (Model.Posters.Missing > 0)
     {
         <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">

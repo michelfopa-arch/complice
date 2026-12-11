@@ -41,6 +41,9 @@ public static class ReminderEmailText
                 (t["ReminderUnsignedItem", p.Title(language), p.Unsigned, p.Employees].Value, $"{app}/policydocument/{p.TemplateCode}")));
             Add("ReminderTraining", digest.Training.Select(c =>
                 (t["ReminderTrainingItem", c.Title(language), TrainingCounts(t, c.Expired, c.Missing, c.ExpiringSoon)].Value, $"{app}/training")));
+            Add("ReminderNewHires", digest.NewHires.Select(h =>
+                (t[h.DueOn < OntarioClock.Today ? "ReminderNewHireLateItem" : "ReminderNewHireItem",
+                    h.FullName, t["NewHireStep_" + h.StepCode].Value, h.DueOn.ToLongText()].Value, $"{app}/employee/{h.EmployeeId}")));
             Add("ReminderPosters", digest.PostersMissing > 0
                 ? [(t["ReminderPostersItem", digest.PostersMissing].Value, $"{app}/posters")]
                 : Array.Empty<(string, string)>());
