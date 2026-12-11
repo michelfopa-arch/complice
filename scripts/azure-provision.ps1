@@ -9,7 +9,7 @@
   - Storage account: "files" for documents and "dataprotection" for sign-in keys (soft delete, versioning, no public access)
   - Key Vault for the Stripe secrets (read by the web app through its managed identity)
   - Communication Services email with an Azure-managed sender domain (DoNotReply@....azurecomm.net), no DNS needed
-  - Log Analytics + Application Insights, and a monthly budget alert
+  - Log Analytics + Application Insights (daily data cap 0.5 GB), and a monthly budget alert
   The web app reaches SQL, storage, email and Key Vault with its managed identity: no passwords anywhere.
   Then run ./scripts/azure-deploy.ps1 to publish the database and the app, and ./scripts/stripe-setup.ps1 -Target Azure.
 
@@ -50,7 +50,7 @@ Write-Step "Resource group $rg"
 Invoke-Az group create --name $rg --location $n.Location --tags app=complice | Out-Null
 
 Write-Step "Monitoring"
-$workspaceId = Invoke-Az monitor log-analytics workspace create --resource-group $rg --workspace-name $n.LogAnalytics --location $n.Location --retention-time 30 --query id -o tsv
+$workspaceId = Invoke-Az monitor log-analytics workspace create --resource-group $rg --workspace-name $n.LogAnalytics --location $n.Location --retention-time 30 --quota 0.5 --query id -o tsv
 $insights = Invoke-Az monitor app-insights component create --app $n.AppInsights --resource-group $rg --location $n.Location --workspace $workspaceId --application-type web --query connectionString -o tsv
 
 Write-Step "App Service plan and web app"
@@ -123,6 +123,12 @@ $fromAddress = "DoNotReply@$($domain.mailFromSenderDomain)"
 
 Write-Step "Web app settings"
 $baseUrl = "https://$($n.WebApp).azurewebsites.net"
+# Once azure-domain.ps1 has moved the site and the sender to the custom domain, keep them on a rerun.
+$current = @(az webapp config appsettings list --name $n.WebApp --resource-group $rg -o json --only-show-errors 2>$null | ConvertFrom-Json)
+$currentBase = ($current | Where-Object name -eq "Jurisdictions__BaseUrls__ON" | Select-Object -First 1).value
+$currentFrom = ($current | Where-Object name -eq "Email__FromAddress" | Select-Object -First 1).value
+if ($currentBase -and $currentBase -notlike "*.azurewebsites.net") { $baseUrl = $currentBase }
+if ($currentFrom -and $currentFrom -notlike "*.azurecomm.net") { $fromAddress = $currentFrom }
 $settings = @(
     "ASPNETCORE_ENVIRONMENT=Production",
     "ASPNETCORE_FORWARDEDHEADERS_ENABLED=true",

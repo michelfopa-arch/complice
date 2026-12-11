@@ -1,0 +1,229 @@
+<#
+.SYNOPSIS
+  Puts the Complice web app and its email on a domain you own (default compliceontario.ca). Safe to run again.
+
+.DESCRIPTION
+  Run after ./scripts/azure-provision.ps1 and ./scripts/azure-deploy.ps1.
+  1. DNS: creates an Azure DNS zone for the domain and prints its 4 name servers. The only step outside
+     Azure is to enter those name servers at the registrar, once. Until they are in place, the script
+     stops after printing them; run it again later (the change can take a few hours to spread).
+  2. Web: points the domain and www to the web app, adds both host names, and creates and binds free
+     App Service managed certificates.
+  3. Email: adds the domain to Communication Services, writes its verification, SPF, DKIM and DMARC
+     records to the zone, waits for Azure to verify them, creates the sender noreply@<domain> and
+     links the domain to the Communication Services resource.
+  4. Inbound email (optional): MX records you pass, for a forwarding service now or Microsoft 365 later.
+  5. Web app settings: the site address and the sender address switch to the domain.
+
+  The zone belongs to this script: records it manages are replaced on each run. Add any other record
+  to this script rather than in the portal, so a rerun never removes it.
+
+.EXAMPLE
+  ./scripts/azure-domain.ps1
+  ./scripts/azure-domain.ps1 -MailExchangers "10 mx1.improvmx.com","20 mx2.improvmx.com"
+  ./scripts/azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC -DisplayName "Complice Quebec"
+#>
+param(
+    [string]$Prefix = "complice-on",
+    [string]$Domain = "compliceontario.ca",
+    [string]$Jurisdiction = "ON",
+    [string]$DisplayName = "Complice Ontario",
+    [string[]]$MailExchangers = @(),
+    [switch]$SkipWeb,
+    [switch]$SkipEmail,
+    [int]$VerifyMinutes = 30
+)
+
+$ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
+
+function Invoke-Az {
+    $output = az @args --only-show-errors 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "az $($args -join ' ') failed:`n$output" }
+    return ($output | Out-String).Trim()
+}
+function Write-Step([string]$text) { Write-Host "`n== $text" -ForegroundColor Cyan }
+
+# Runs an action again while DNS changes spread (Azure checks the public DNS before it accepts a host name).
+function Invoke-Retry([scriptblock]$action, [int]$tries = 20, [int]$seconds = 30) {
+    for ($i = 1; ; $i++) {
+        try { return & $action }
+        catch {
+            if ($i -ge $tries) { throw }
+            Write-Host "  not ready yet, trying again in $seconds s ($i/$tries)" -ForegroundColor DarkGray
+            Start-Sleep -Seconds $seconds
+        }
+    }
+}
+
+$Domain = $Domain.Trim().TrimEnd('.').ToLowerInvariant()
+$n = Get-CompliceAzureNames -Prefix $Prefix
+$rg = $n.ResourceGroup
+$app = $n.WebApp
+
+# ---- Record helpers: each one replaces the whole record set, so a rerun gives the same zone.
+function Remove-RecordSet([string]$type, [string]$name) {
+    az network dns record-set $type delete --resource-group $rg --zone-name $Domain --name $name --yes --only-show-errors 2>$null | Out-Null
+}
+function Set-TxtRecord([string]$name, [string[]]$values) {
+    Remove-RecordSet txt $name
+    Invoke-Az network dns record-set txt create --resource-group $rg --zone-name $Domain --name $name --ttl 3600 | Out-Null
+    foreach ($value in $values) {
+        Invoke-Az network dns record-set txt add-record --resource-group $rg --zone-name $Domain --record-set-name $name --value $value | Out-Null
+    }
+}
+function Set-CnameRecord([string]$name, [string]$target) {
+    Remove-RecordSet cname $name
+    Invoke-Az network dns record-set cname create --resource-group $rg --zone-name $Domain --name $name --ttl 3600 | Out-Null
+    Invoke-Az network dns record-set cname set-record --resource-group $rg --zone-name $Domain --record-set-name $name --cname $target | Out-Null
+}
+function Set-ARecord([string]$name, [string]$ip) {
+    Remove-RecordSet a $name
+    Invoke-Az network dns record-set a create --resource-group $rg --zone-name $Domain --name $name --ttl 3600 | Out-Null
+    Invoke-Az network dns record-set a add-record --resource-group $rg --zone-name $Domain --record-set-name $name --ipv4-address $ip | Out-Null
+}
+# "selector1._domainkey.compliceontario.ca" -> "selector1._domainkey"; the domain itself -> "@".
+function Get-RelativeName([string]$name) {
+    $name = "$name".Trim().TrimEnd('.').ToLowerInvariant()
+    if ($name -eq "" -or $name -eq "@" -or $name -eq $Domain) { return "@" }
+    if ($name.EndsWith(".$Domain")) { return $name.Substring(0, $name.Length - $Domain.Length - 1) }
+    return $name
+}
+
+Write-Step "DNS zone $Domain"
+Invoke-Az provider register --namespace Microsoft.Network --wait | Out-Null
+Invoke-Az network dns zone create --resource-group $rg --name $Domain | Out-Null
+$nameServers = @(Invoke-Az network dns zone show --resource-group $rg --name $Domain --query nameServers -o json | ConvertFrom-Json |
+    ForEach-Object { $_.TrimEnd('.').ToLowerInvariant() })
+
+$public = @()
+try {
+    $public = @(Resolve-DnsName -Name $Domain -Type NS -Server 1.1.1.1 -DnsOnly -ErrorAction Stop |
+        Where-Object Type -eq "NS" | ForEach-Object { $_.NameHost.TrimEnd('.').ToLowerInvariant() })
+}
+catch { }
+$delegated = @($public | Where-Object { $nameServers -contains $_ }).Count -gt 0
+if (-not $delegated) {
+    Write-Host "`nOne step at the registrar (once): replace the domain's name servers with these 4:" -ForegroundColor Yellow
+    $nameServers | ForEach-Object { Write-Host "  $_" }
+    Write-Host "Then run this script again. The change can take a few hours to spread." -ForegroundColor Yellow
+    return
+}
+Write-Host "The domain points to Azure DNS." -ForegroundColor DarkGray
+
+# Apex TXT values are gathered and written once, because the email checks share the name "@".
+$apexTxt = New-Object System.Collections.Generic.List[string]
+$settings = New-Object System.Collections.Generic.List[string]
+
+if (-not $SkipWeb) {
+    Write-Step "Web: $Domain and www.$Domain -> $app"
+    $verificationId = Invoke-Az webapp show --name $app --resource-group $rg --query customDomainVerificationId -o tsv
+    $appIp = (Resolve-DnsName -Name "$app.azurewebsites.net" -Type A -DnsOnly | Where-Object Type -eq "A" | Select-Object -First 1).IPAddress
+    if (-not $appIp) { throw "Could not find the IP address of $app.azurewebsites.net." }
+
+    Set-ARecord "@" $appIp
+    Set-CnameRecord "www" "$app.azurewebsites.net"
+    Set-TxtRecord "asuid" @($verificationId)
+    Set-TxtRecord "asuid.www" @($verificationId)
+
+    foreach ($hostName in @($Domain, "www.$Domain")) {
+        $bound = az webapp config hostname list --webapp-name $app --resource-group $rg --query "[?name=='$hostName'].name" -o tsv --only-show-errors 2>$null
+        if (-not $bound) {
+            Invoke-Retry { Invoke-Az webapp config hostname add --webapp-name $app --resource-group $rg --hostname $hostName | Out-Null }
+        }
+        $thumbprint = az webapp config ssl list --resource-group $rg --query "[?subjectName=='$hostName'].thumbprint | [0]" -o tsv --only-show-errors 2>$null
+        if (-not $thumbprint) {
+            Write-Host "  certificate for $hostName (a few minutes)" -ForegroundColor DarkGray
+            $thumbprint = Invoke-Retry { Invoke-Az webapp config ssl create --name $app --resource-group $rg --hostname $hostName --query thumbprint -o tsv }
+        }
+        Invoke-Az webapp config ssl bind --name $app --resource-group $rg --certificate-thumbprint $thumbprint --ssl-type SNI --hostname $hostName | Out-Null
+        Write-Host "  https://$hostName ready" -ForegroundColor Green
+    }
+    $settings.Add("Jurisdictions__BaseUrls__$Jurisdiction=https://$Domain")
+}
+
+if ($MailExchangers.Count -gt 0) {
+    Write-Step "Inbound email (MX)"
+    Remove-RecordSet mx "@"
+    Invoke-Az network dns record-set mx create --resource-group $rg --zone-name $Domain --name "@" --ttl 3600 | Out-Null
+    foreach ($entry in $MailExchangers) {
+        $parts = $entry.Trim() -split '\s+'
+        if ($parts.Count -ne 2) { throw "Write each mail server as '<preference> <host>', for example '10 mx1.example.com'." }
+        Invoke-Az network dns record-set mx add-record --resource-group $rg --zone-name $Domain --record-set-name "@" --preference $parts[0] --exchange $parts[1] | Out-Null
+    }
+}
+
+$emailReady = $false
+if (-not $SkipEmail) {
+    Write-Step "Email: $Domain in Communication Services"
+    $emailArgs = @("--domain-name", $Domain, "--email-service-name", $n.EmailService, "--resource-group", $rg)
+    $exists = az communication email domain show @emailArgs --query name -o tsv --only-show-errors 2>$null
+    if (-not $exists) {
+        Invoke-Az communication email domain create @emailArgs --location global --domain-management CustomerManaged | Out-Null
+    }
+    $emailDomain = Invoke-Az communication email domain show @emailArgs -o json | ConvertFrom-Json
+
+    # Write the records Azure asks for: TXT at "@" (ownership, SPF) go together; DKIM are CNAMEs; DMARC is a TXT.
+    $kinds = @("Domain", "SPF", "DKIM", "DKIM2", "DMARC")
+    $hasDmarc = $false
+    foreach ($kind in $kinds) {
+        $record = $emailDomain.verificationRecords.$kind
+        if (-not $record) { continue }
+        $name = Get-RelativeName $record.name
+        if ($record.type -eq "CNAME") { Set-CnameRecord $name $record.value.TrimEnd('.') }
+        elseif ($name -eq "@") { $apexTxt.Add($record.value) }
+        else { Set-TxtRecord $name @($record.value) }
+        if ($kind -eq "DMARC") { $hasDmarc = $true }
+    }
+    if (-not $hasDmarc) { Set-TxtRecord "_dmarc" @("v=DMARC1; p=quarantine; adkim=r; aspf=r") }
+}
+if ($apexTxt.Count -gt 0) { Set-TxtRecord "@" $apexTxt.ToArray() }
+
+if (-not $SkipEmail) {
+    $checks = @("Domain", "SPF", "DKIM", "DKIM2")
+    if ($hasDmarc) { $checks += "DMARC" }
+    foreach ($kind in $checks) {
+        $status = $emailDomain.verificationStates.$kind.status
+        if ($status -in @("NotStarted", "VerificationFailed", $null)) {
+            Invoke-Retry { Invoke-Az communication email domain initiate-verification @emailArgs --verification-type $kind | Out-Null } 5 30
+        }
+    }
+    $deadline = (Get-Date).AddMinutes($VerifyMinutes)
+    do {
+        $emailDomain = Invoke-Az communication email domain show @emailArgs -o json | ConvertFrom-Json
+        $pending = @($checks | Where-Object { $emailDomain.verificationStates.$_.status -ne "Verified" })
+        if ($pending.Count -eq 0) { break }
+        $failed = @($pending | Where-Object { $emailDomain.verificationStates.$_.status -eq "VerificationFailed" })
+        foreach ($kind in $failed) { Invoke-Az communication email domain initiate-verification @emailArgs --verification-type $kind | Out-Null }
+        Write-Host "  waiting for Azure to verify: $($pending -join ', ')" -ForegroundColor DarkGray
+        Start-Sleep -Seconds 30
+    } while ((Get-Date) -lt $deadline)
+
+    if ($pending.Count -gt 0) {
+        Write-Warning "Email checks not verified yet ($($pending -join ', ')). Emails keep coming from the Azure address. Run this script again later."
+    }
+    else {
+        $sender = az communication email domain sender-username show @emailArgs --sender-username noreply --query name -o tsv --only-show-errors 2>$null
+        if (-not $sender) {
+            Invoke-Az communication email domain sender-username create @emailArgs --sender-username noreply --username noreply --display-name $DisplayName | Out-Null
+        }
+        $acs = Invoke-Az communication show --name $n.Communication --resource-group $rg -o json | ConvertFrom-Json
+        $linked = @($acs.linkedDomains | Where-Object { $_ })
+        if ($linked -notcontains $emailDomain.id) {
+            Invoke-Az communication update --name $n.Communication --resource-group $rg --linked-domains @($linked + $emailDomain.id) | Out-Null
+        }
+        $settings.Add("Email__FromAddress=noreply@$Domain")
+        $emailReady = $true
+        Write-Host "  emails now come from noreply@$Domain" -ForegroundColor Green
+    }
+}
+
+if ($settings.Count -gt 0) {
+    Write-Step "Web app settings"
+    Invoke-Az webapp config appsettings set --name $app --resource-group $rg --settings @($settings.ToArray()) | Out-Null
+    $settings | ForEach-Object { Write-Host "  $_" -ForegroundColor DarkGray }
+}
+
+Write-Host "`nDone: $Domain" -ForegroundColor Green
+if (-not $SkipWeb) { Write-Host "Site: https://$Domain" }
+if (-not $SkipEmail -and -not $emailReady) { Write-Host "Email: not switched yet; run the script again once Azure has verified the domain." }

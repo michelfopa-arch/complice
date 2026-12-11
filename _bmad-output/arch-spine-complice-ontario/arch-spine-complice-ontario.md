@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-16
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-17
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -189,6 +189,12 @@ flowchart LR
 - **Rule:** In v1 a business belongs to one jurisdiction (`Tenant.JurisdictionCode`), and all its employees work there. Onboarding asks whether all employees work in that province. IF the owner answers no, THEN Complice explains that it covers single-province businesses for now and does not show an obligations list.
 - **Why:** most businesses with 5 to 99 employees work in one province; the simpler model is faster to build. Multi-province support is deferred (see Explicitly deferred decisions).
 
+### AD-17 — Everything that can be scripted is scripted `[ADOPTED]`
+- **Binds:** all
+- **Prevents:** setup that lives only in someone's memory or in portal clicks; a second laptop or a rebuild that differs from the first.
+- **Rule:** Every setup step for Azure, the database, Stripe, DNS and email is a PowerShell script in `scripts/` using the official CLIs (`az`, `stripe`, `sqlpackage`). Each script is safe to run again: it creates what is missing and updates the rest. A new setup step goes into a script, never into a portal. Only these steps stay manual: creating accounts, signing in (`az login`, `stripe login`), entering payment or bank details, buying a domain, and entering the Azure name servers at the registrar once per domain.
+- **Why:** owner requirement (2026-12-11). One person runs the product from two laptops; a scripted setup can be repeated, reviewed in git and rebuilt after a mistake.
+
 ## Consistency conventions
 
 | Concern | Convention |
@@ -310,7 +316,7 @@ erDiagram
 | Email | Azure Communication Services with a verified domain |
 | Secrets | Key Vault, read through the App Service's managed identity |
 | Access | Managed identity to SQL, Blob and Key Vault: no passwords in configuration |
-| Domains | One `.ca` per province, bought outside Azure, each bound to the App Service with a free managed certificate |
+| Domains | `compliceontario.ca` now, `complicequebec.ca` reserved; bought at a CIRA-certified registrar, DNS hosted in Azure DNS; `scripts/azure-domain.ps1` binds each to the App Service with free managed certificates and sets up email (SPF, DKIM, DMARC) |
 | Deployment | GitHub Actions: build and test, publish the DACPAC with `SeedTestData=0`, deploy the web app |
 | Monitoring | Application Insights; a health endpoint at `/health`; an Azure budget alert at $50 a month |
 | Backups | As in the brief: point-in-time restore, long-term retention, monthly BACPAC kept outside Azure, quarterly restore test |
@@ -329,9 +335,8 @@ erDiagram
 | Staging environment and deployment slots | Move to App Service Standard | First paying customers |
 | Caching of rules and public pages | Performance work | Page response over 500 ms at the 95th percentile |
 | Full-text search across guides | Content passes about 100 pages | Visitors cannot find pages |
-| Infrastructure as code (Bicep) | First Azure deployment | Before production goes live |
+| Infrastructure as code (Bicep) instead of the idempotent `az` scripts of AD-17 | Only if the scripts become hard to maintain | Several environments (staging, a second region) |
 
 ## Open questions
 
-- Which domain names? Availability not yet checked. (Owner, before the first Azure deployment.)
 - Check the exact current versions in the Stack table when the solution is created. (Winston, at solution creation.)

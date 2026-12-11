@@ -1,6 +1,6 @@
 # Payments and Azure: setup by script
 
-Everything is done by scripts in `scripts/`. They are safe to run again: each one creates what is missing and updates the rest. Nothing is configured by clicking in the Stripe or Azure portals.
+Everything is done by scripts in `scripts/`. They are safe to run again: each one creates what is missing and updates the rest. Nothing is configured by clicking in the Stripe or Azure portals. This is a project requirement (AD-17 in the architecture): a new setup step is added to a script, never done by hand.
 
 ## What only you can do
 
@@ -11,7 +11,8 @@ Everything is done by scripts in `scripts/`. They are safe to run again: each on
 | Create an Azure account with a pay-as-you-go subscription | azure.microsoft.com | Once |
 | Sign in to Azure: `az login` | This laptop | When the sign-in expires |
 | Activate live payments (business details, bank account), then rerun `stripe-setup.ps1 -Target Azure` with the **live** key | Stripe Dashboard | At launch |
-| Buy `compliceontario.ca` from a CIRA registrar | Registrar | Later |
+| Buy `compliceontario.ca` (and `complicequebec.ca` to reserve it) from a CIRA-certified registrar such as Webnames.ca: auto-renew on, no add-ons | Registrar | Before launch |
+| Enter the 4 Azure name servers that `azure-domain.ps1` prints | Registrar, domain settings | Once per domain |
 
 ## Order
 
@@ -27,7 +28,13 @@ az login
 ./scripts/azure-provision.ps1 -AlertEmail <your email>
 ./scripts/azure-deploy.ps1
 ./scripts/stripe-setup.ps1 -Target Azure          # webhook for the Azure site, secrets in Key Vault
+
+# Domain (after buying it)
+./scripts/azure-domain.ps1                        # 1st run: DNS zone, prints the name servers for the registrar
+./scripts/azure-domain.ps1                        # once they are in place: site, certificates, email records, sender
 ```
+
+`azure-domain.ps1` puts the site on `https://compliceontario.ca` (and `www`) with free certificates, and moves emails to `noreply@compliceontario.ca` once Azure has verified the domain's SPF, DKIM and DMARC records. To receive email at the domain, pass the mail servers of a forwarding service or Microsoft 365, for example `-MailExchangers "10 mx1.improvmx.com","20 mx2.improvmx.com"`. The DNS zone belongs to the script: add any new record there, not in the portal.
 
 Deploy again after each change with `./scripts/azure-deploy.ps1`.
 
