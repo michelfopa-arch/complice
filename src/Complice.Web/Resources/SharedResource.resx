@@ -2310,4 +2310,37 @@
   <data name="NlUnsubInvalid" xml:space="preserve">
     <value>This unsubscribe link does not work. Use the link in the most recent email.</value>
   </data>
+  <data name="SuggestTitle" xml:space="preserve">
+    <value>Did not find your question?</value>
+  </data>
+  <data name="SuggestIntro" xml:space="preserve">
+    <value>Ask it here. The questions Ontario employers ask most become new free pages.</value>
+  </data>
+  <data name="SuggestLabel" xml:space="preserve">
+    <value>Your question</value>
+  </data>
+  <data name="SuggestPlaceholder" xml:space="preserve">
+    <value>For example: Do I have to pay an employee who is sent home early?</value>
+  </data>
+  <data name="SuggestButton" xml:space="preserve">
+    <value>Suggest this question</value>
+  </data>
+  <data name="SuggestPrivacy" xml:space="preserve">
+    <value>No name or email needed. Please do not include personal information.</value>
+  </data>
+  <data name="SuggestTooShort" xml:space="preserve">
+    <value>Write your question in at least 10 characters (1,000 at most).</value>
+  </data>
+  <data name="SuggestBusy" xml:space="preserve">
+    <value>We are receiving many questions right now. Please try again in an hour.</value>
+  </data>
+  <data name="SuggestThanksTitle" xml:space="preserve">
+    <value>Thank you for your question</value>
+  </data>
+  <data name="SuggestThanksText" xml:space="preserve">
+    <value>We read every question. The most frequent ones become new free pages, in English and French. We cannot answer individual questions, and this is not legal advice.</value>
+  </data>
+  <data name="SuggestBackToGuides" xml:space="preserve">
+    <value>Back to the guides</value>
+  </data>
 </root>

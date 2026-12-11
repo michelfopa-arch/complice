@@ -2310,4 +2310,37 @@
   <data name="NlUnsubInvalid" xml:space="preserve">
     <value>Ce lien de désabonnement ne fonctionne pas. Utilisez le lien du courriel le plus récent.</value>
   </data>
+  <data name="SuggestTitle" xml:space="preserve">
+    <value>Vous ne trouvez pas votre question?</value>
+  </data>
+  <data name="SuggestIntro" xml:space="preserve">
+    <value>Posez-la ici. Les questions les plus fréquentes des employeurs de l&apos;Ontario deviennent de nouvelles pages gratuites.</value>
+  </data>
+  <data name="SuggestLabel" xml:space="preserve">
+    <value>Votre question</value>
+  </data>
+  <data name="SuggestPlaceholder" xml:space="preserve">
+    <value>Par exemple : dois-je payer un employé renvoyé chez lui plus tôt?</value>
+  </data>
+  <data name="SuggestButton" xml:space="preserve">
+    <value>Suggérer cette question</value>
+  </data>
+  <data name="SuggestPrivacy" xml:space="preserve">
+    <value>Aucun nom ni courriel requis. N&apos;incluez pas de renseignements personnels.</value>
+  </data>
+  <data name="SuggestTooShort" xml:space="preserve">
+    <value>Écrivez votre question en au moins 10 caractères (1 000 au plus).</value>
+  </data>
+  <data name="SuggestBusy" xml:space="preserve">
+    <value>Nous recevons beaucoup de questions en ce moment. Réessayez dans une heure.</value>
+  </data>
+  <data name="SuggestThanksTitle" xml:space="preserve">
+    <value>Merci pour votre question</value>
+  </data>
+  <data name="SuggestThanksText" xml:space="preserve">
+    <value>Nous lisons chaque question. Les plus fréquentes deviennent de nouvelles pages gratuites, en français et en anglais. Nous ne pouvons pas répondre aux questions individuelles, et ceci n&apos;est pas un avis juridique.</value>
+  </data>
+  <data name="SuggestBackToGuides" xml:space="preserve">
+    <value>Retour aux guides</value>
+  </data>
 </root>

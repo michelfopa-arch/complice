@@ -1,0 +1,27 @@
+@page "/suggest-a-question"
+@model Complice.Web.Pages.SuggestQuestionModel
+@{
+    ViewData["Title"] = T["SuggestTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        @if (Model.Sent)
+        {
+            <h1 class="h3 mb-3">@T["SuggestThanksTitle"]</h1>
+            <p>@T["SuggestThanksText"]</p>
+            <partial name="/Pages/News/_NewsletterSignup.cshtml" />
+            <p class="small"><a asp-page="/Guides/Index" asp-route-culture="@Model.Culture">← @T["SuggestBackToGuides"]</a></p>
+        }
+        else
+        {
+            <h1 class="h3 mb-3">@T["SuggestTitle"]</h1>
+            @if (Model.Error is not null)
+            {
+                <div class="alert alert-warning">@Model.Error</div>
+            }
+            <partial name="_SuggestQuestion" />
+        }
+    </div>
+</div>

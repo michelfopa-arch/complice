@@ -31,6 +31,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(_ => new Complice.Core.Guides.GuideLibrary());
         services.AddSingleton(_ => new Complice.Core.News.NewsLibrary());
         services.AddSingleton<Complice.Core.News.NewsletterData>();
+        services.AddSingleton<Complice.Core.Suggestions.SuggestionData>();
         services.AddSingleton(configuration.GetSection(Complice.Core.News.NewsletterOptions.SectionName).Get<Complice.Core.News.NewsletterOptions>() ?? new());
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();

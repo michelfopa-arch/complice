@@ -19,7 +19,7 @@ public static class SeoEndpoints
         {
             var text = new StringBuilder("User-agent: *\n");
             foreach (var language in Cultures.Supported)
-                foreach (var area in new[] { "app", "account", "sign", "news/subscribe", "news/confirm", "news/unsubscribe" })
+                foreach (var area in new[] { "app", "account", "sign", "news/subscribe", "news/confirm", "news/unsubscribe", "suggest-a-question" })
                     text.Append($"Disallow: /{language}/{area}\n");
             text.Append("Disallow: /calendar/\n");
             text.Append($"Sitemap: {Origin(context)}/sitemap.xml\n");
