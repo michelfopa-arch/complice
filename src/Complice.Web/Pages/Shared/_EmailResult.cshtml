@@ -21,7 +21,7 @@
             {
                 <div class="alert alert-warning small" role="alert">@T["ToolEmail_" + problem]</div>
             }
-            <form method="post" asp-page-handler="Email" asp-route-culture="@Cultures.Current(Context)" class="row g-2 align-items-end">
+            <form method="post" asp-page-handler="Email" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)" class="row g-2 align-items-end">
                 @foreach (var (name, value) in inputs)
                 {
                     <input type="hidden" name="@name" value="@value" />

@@ -17,5 +17,11 @@
             </div>
             <button type="submit" class="btn btn-lg w-100 text-white" style="background:#0f6e6a">@T["SendCodeButton"]</button>
         </form>
+        @{
+            var signInCulture = Cultures.Current(ViewContext.HttpContext);
+            var termsLink = $"<a href=\"/{signInCulture}/terms\">{Html.Encode(T["LegalTermsTitle"].Value)}</a>";
+            var privacyLink = $"<a href=\"/{signInCulture}/privacy\">{Html.Encode(T["LegalPrivacyTitle"].Value)}</a>";
+        }
+        <p class="small text-muted mt-3">@Html.Raw(string.Format(Html.Encode(T["SignInLegal"].Value), termsLink, privacyLink))</p>
     </div>
 </div>

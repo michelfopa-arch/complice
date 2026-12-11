@@ -1,0 +1,72 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@* Politique de confidentialité, français. Rédigée pour la révision d'un avocat (voir docs/legal-review.md).
+   À garder en phase avec _PrivacyEn et avec ce que l'application fait vraiment. *@
+
+<p>Cette politique explique quels renseignements personnels Complice recueille, pourquoi, qui y a accès, combien de temps nous les conservons et comment nous joindre. Elle suit la loi fédérale canadienne sur la protection des renseignements personnels dans le secteur privé (LPRPDE).</p>
+
+<h2 class="h5">1. Qui est responsable</h2>
+<p>@Legal.OperatorName("fr") exploite Complice et est responsable des renseignements personnels décrits ici. Notre responsable de la protection des renseignements personnels répond aux questions et aux demandes à @Legal.PrivacyEmail("fr"), ou par la poste au @Legal.MailingAddress("fr").</p>
+<p>Lorsqu'une entreprise inscrit des renseignements sur son personnel, c'est elle qui décide pourquoi ils sont recueillis; nous les conservons et les traitons pour son compte, comme fournisseur de services. Les employés qui ont des questions sur leurs renseignements devraient d'abord s'adresser à leur employeur; ils peuvent aussi nous écrire.</p>
+
+<h2 class="h5">2. Ce que nous recueillons</h2>
+<h3 class="h6">Personnes qui utilisent un compte</h3>
+<ul>
+    <li>Adresse courriel, nom s'il est donné, langue préférée, rôle (propriétaire ou gestionnaire), date de création du compte et de la dernière utilisation.</li>
+    <li>Le nom légal de l'entreprise et ses réponses aux questions sur l'entreprise (par exemple son nombre d'employés).</li>
+    <li>Ce que l'entreprise consigne : règles marquées comme faites, politiques adoptées, notes, fichiers et photos téléversés.</li>
+    <li>Facturation : forfait, état de l'abonnement et numéro de client attribué par Stripe. Stripe recueille la carte de paiement; nous ne voyons jamais le numéro de carte complet.</li>
+</ul>
+<h3 class="h6">Personnel inscrit par une entreprise</h3>
+<ul>
+    <li>Nom, adresse courriel, titre du poste, date d'entrée en fonction et langue préférée.</li>
+    <li>Lorsqu'une personne signe une politique : le nom tapé, la date et l'heure, une empreinte du texte exact signé, l'adresse IP et le navigateur, et les réponses aux courtes questions de la page de signature.</li>
+    <li>Les registres et attestations de formation, et les étapes de la trousse d'accueil.</li>
+</ul>
+<h3 class="h6">Visiteurs du site public</h3>
+<ul>
+    <li><strong>Outils gratuits :</strong> ce que vous tapez dans les calculateurs, le questionnaire et le vérificateur d'offres d'emploi sert à afficher le résultat et n'est pas conservé.</li>
+    <li><strong>« M'envoyer ce résultat par courriel » :</strong> votre adresse sert à envoyer ce seul courriel. Nous gardons pendant 30 jours une version codée de l'adresse (un hachage), et non l'adresse elle-même, pour limiter le nombre de résultats qu'une adresse peut recevoir. Le contenu du courriel est supprimé de notre système dès son envoi.</li>
+    <li><strong>Infolettre :</strong> votre adresse courriel, votre langue, les mots que vous avez acceptés et les dates de votre demande, de votre confirmation ou de votre désabonnement.</li>
+    <li><strong>Questions suggérées :</strong> la question et la page d'où elle a été envoyée. Aucun nom ni courriel n'est demandé; n'y incluez pas de renseignements personnels.</li>
+</ul>
+<h3 class="h6">Renseignements techniques</h3>
+<ul>
+    <li>Témoins (cookies) : un témoin garde votre session ouverte (30 jours), un autre retient votre langue, un autre protège les formulaires contre la falsification. Nous n'utilisons aucun témoin publicitaire ou de pistage.</li>
+    <li>Les adresses IP servent, en mémoire seulement, à limiter les abus comme les tentatives de connexion répétées. Les journaux d'erreurs et les mesures de performance sont conservés 30 jours et sont conçus pour ne contenir ni noms ni adresses courriel.</li>
+</ul>
+
+<h2 class="h5">3. Pourquoi nous les utilisons</h2>
+<p>Pour fournir le service : vous connecter, afficher les règles qui s'appliquent à votre entreprise, conserver vos registres, envoyer les courriels que vous ou votre entreprise demandez (codes de connexion, demandes de signature, trousses d'accueil, rappels, invitations, résultats), facturer les forfaits payants, protéger le service contre les abus et répondre à vos questions. L'infolettre est envoyée seulement aux personnes qui l'ont demandée et ont confirmé par courriel. Nous ne vendons pas de renseignements personnels et ne les utilisons pas à des fins publicitaires.</p>
+
+<h2 class="h5">4. Consentement</h2>
+<p>En créant un compte, vous acceptez les usages décrits ici. L'infolettre demande un consentement distinct, que vous pouvez retirer en tout temps avec le lien présent dans chaque courriel. Une entreprise qui inscrit les renseignements de son personnel est responsable de l'en informer, comme l'exigent nos <a asp-page="/Legal/Terms" asp-route-culture="fr">conditions d'utilisation</a>.</p>
+
+<h2 class="h5">5. Qui les traite pour nous, et où</h2>
+<ul>
+    <li><strong>Microsoft Azure</strong> héberge l'application, la base de données, les fichiers et le service d'envoi de courriels, dans sa région Canada Central (Toronto), avec des copies de sauvegarde au Canada.</li>
+    <li><strong>Stripe</strong> traite les paiements. Stripe peut conserver et traiter des renseignements à l'extérieur du Canada, notamment aux États-Unis, où ils peuvent être accessibles aux autorités en vertu des lois locales.</li>
+</ul>
+<p>Ces fournisseurs agissent selon nos instructions et doivent protéger les renseignements. Nous ne communiquons de renseignements personnels à personne d'autre, sauf si la loi l'exige.</p>
+
+<h2 class="h5">6. Durée de conservation</h2>
+<table class="table table-sm small">
+    <tbody>
+        <tr><th scope="row">Compte et registres de l'entreprise, y compris les signatures</th><td>Tant que le compte existe, puis supprimés dans les 90 jours suivant sa fermeture</td></tr>
+        <tr><th scope="row">Codes de connexion</th><td>Ils cessent de fonctionner après 10 minutes et sont supprimés 30 jours plus tard</td></tr>
+        <tr><th scope="row">Courriels envoyés au moyen de Complice</th><td>Supprimés 90 jours après l'envoi; les codes de connexion et les résultats des outils perdent leur contenu dès leur envoi</td></tr>
+        <tr><th scope="row">Infolettre</th><td>Demandes non confirmées : 30 jours. Après un désabonnement, nous gardons l'adresse et les dates comme preuve du consentement et pour qu'aucun courriel ne vous soit plus envoyé.</td></tr>
+        <tr><th scope="row">Compteurs de « M'envoyer ce résultat par courriel »</th><td>30 jours</td></tr>
+        <tr><th scope="row">Journaux d'erreurs</th><td>30 jours</td></tr>
+        <tr><th scope="row">Registres de facturation</th><td>Aussi longtemps que l'exigent les lois fiscales</td></tr>
+        <tr><th scope="row">Sauvegardes</th><td>Des copies de la base de données sont conservées jusqu'à 7 ans pour la reprise après sinistre. Elles servent seulement à rétablir le service et jamais à faire revenir autrement des renseignements supprimés.</td></tr>
+    </tbody>
+</table>
+
+<h2 class="h5">7. Comment nous les protégeons</h2>
+<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe, et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.</p>
+
+<h2 class="h5">8. Vos droits</h2>
+<p>Vous pouvez demander à voir les renseignements personnels que nous détenons à votre sujet, les faire corriger ou retirer un consentement. Écrivez à @Legal.PrivacyEmail("fr"); nous répondons dans les 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez porter plainte au <a href="https://www.priv.gc.ca/fr/" target="_blank" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>.</p>
+
+<h2 class="h5">9. Modifications de cette politique</h2>
+<p>Nous mettrons cette page à jour lorsque nos pratiques changeront. La date en haut de la page indique la version en vigueur. Pour les changements importants, nous aviserons par courriel les personnes propriétaires de comptes avant leur entrée en vigueur.</p>

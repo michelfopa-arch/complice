@@ -48,6 +48,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Calendar.CalendarData>();
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
+        services.AddSingleton<RetentionData>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);

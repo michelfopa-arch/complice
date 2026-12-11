@@ -1,0 +1,14 @@
+@page "/privacy"
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    ViewData["Title"] = T["LegalPrivacyTitle"];
+    ViewData["Description"] = T["LegalPrivacyDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 legal">
+        <h1 class="h3 mb-2">@T["LegalPrivacyTitle"]</h1>
+        <partial name="_LegalHeader" />
+        <partial name="@(culture == "fr" ? "_PrivacyFr" : "_PrivacyEn")" />
+    </div>
+</div>

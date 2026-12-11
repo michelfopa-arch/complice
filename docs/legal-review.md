@@ -1,0 +1,70 @@
+# Legal texts: review before launch
+
+Complice Ontario has three legal pages in English and French:
+
+| Page | English | French |
+|---|---|---|
+| Terms of use | `/en/terms` | `/fr/terms` |
+| Privacy policy | `/en/privacy` | `/fr/privacy` |
+| Disclaimer | `/en/disclaimer` | `/fr/disclaimer` |
+
+The texts were drafted without a lawyer. They are written for a one-time review before Complice opens to the public. Until `Legal:Reviewed` is set to `true`, each page shows a notice that the text is a draft.
+
+The text is in `src/Complice.Web/Pages/Legal/`, with one file per page and language (for example `_TermsEn.cshtml` and `_TermsFr.cshtml`). Each page shows "Last updated" from `LegalInfo.Updated` in `src/Complice.Web/Legal/LegalInfo.cs`; change that date whenever the text changes.
+
+## 1. Decisions to confirm
+
+These are business choices written into the terms. Change any of them before review if you want something different.
+
+| Topic | What the draft says | Where |
+|---|---|---|
+| Free trial | 14 days, no card needed | Terms §4 |
+| Billing | Monthly, in Canadian dollars, through Stripe; no sales tax charged for now | Terms §4 |
+| Cancelling | Any time; takes effect at the end of the paid month | Terms §4 |
+| Refunds | No refund for a month already started | Terms §4 |
+| Price changes | 30 days' notice by email | Terms §4 |
+| Customer's employee data | Complice acts as the customer's service provider; the customer stays responsible for it | Terms §5, Privacy §1 |
+| Shutting down the service | 60 days' notice, with time to download data | Terms §8 |
+| Liability cap | Fees paid in the 12 months before the claim | Terms §9 |
+| Closing an account | A copy of the data on request within 30 days; deletion within 90 days, except backups | Terms §10, Privacy §6 |
+| Changes to the terms | 30 days' notice by email | Terms §11 |
+| Governing law | Ontario law and Ontario courts | Terms §12 |
+| Languages | Both versions have equal value | Terms §13 |
+
+## 2. Facts to check
+
+These were written from memory and have not been checked against a source.
+
+- **Where the data is stored:** the draft says Azure Canada Central, in Toronto. Confirm the region when the Azure account is set up.
+- **Email service:** the draft says emails are sent by Azure from the same Canada Central region (Privacy §5). If another provider is chosen, change that section.
+- **Stripe:** the draft says payment data may be processed in the United States. Confirm this in Stripe's privacy notice for Canada.
+- **PIPEDA:** the draft says access requests are answered within 30 days. It also says that a breach creating a real risk of significant harm is reported to the Office of the Privacy Commissioner and to the people affected.
+- **Backups:** the draft says backups are kept up to 7 years. Azure SQL keeps long-term backups only if that is set up, so make the setting and the text match.
+- **Logs:** the draft says 30 days. Make it match the logging setting when hosting is chosen.
+- **CASL:** the draft treats "Email me this result" as an email the visitor asked for, not a commercial message. Ask the lawyer to confirm this.
+- **Disclaimer:** check that the wording "general information, not legal advice" is enough, for example for the termination and vacation pay calculators.
+
+## 3. Settings to fill in
+
+Until each value is set, the pages show a highlighted *[to be completed: …]* placeholder.
+
+| Setting | What it is | Example |
+|---|---|---|
+| `Legal:OperatorName` | The legal name of the business that runs Complice | "9999-9999 Québec inc." or your name |
+| `Legal:PrivacyEmail` | The address for privacy requests | privacy@ your domain |
+| `Newsletter:MailingAddress` | The postal address shown on the pages and in every newsletter (CASL) | A street address or PO box |
+| `Legal:Reviewed` | Set to `true` after the lawyer's review; this hides the draft notice | `true` |
+
+In development, set them with user-secrets. In production, set them as app settings.
+
+## 4. What the app already does to match the texts
+
+- **Deleting old data:** a daily job (`ops.Retention_Purge`) deletes:
+  - sign-in codes 30 days after they expire;
+  - sent or failed emails after 90 days;
+  - newsletter sign-ups never confirmed after 30 days;
+  - tool-email counters after 30 days.
+- **Email contents:** sign-in codes and tool results lose their body as soon as they are sent.
+- **Data separation:** each business's data is separated in the database by row-level security.
+- **Newsletter:** sign-up uses double opt-in and keeps a record of consent. Every email has an unsubscribe link and the one-click unsubscribe headers.
+- **Sign-in page:** it states that continuing means accepting the terms and the privacy policy.

@@ -1,0 +1,14 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+<p class="small text-muted mb-2">@T["LegalUpdated", Complice.Web.Legal.LegalInfo.Updated.ToLongText()]</p>
+@if (!Legal.Reviewed)
+{
+    <div class="alert alert-warning small">@T["LegalDraft"]</div>
+}
+<p class="small mb-4">
+    <a asp-page="/Legal/Terms" asp-route-culture="@culture">@T["LegalTermsTitle"]</a> ·
+    <a asp-page="/Legal/Privacy" asp-route-culture="@culture">@T["LegalPrivacyTitle"]</a> ·
+    <a asp-page="/Legal/Disclaimer" asp-route-culture="@culture">@T["LegalDisclaimerTitle"]</a>
+</p>

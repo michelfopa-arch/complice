@@ -1,6 +1,6 @@
 @* "Suggest a question" box for public pages. Posts to /suggest-a-question with the page it was sent from. *@
 @{
-    var language = Cultures.Current(Context);
+    var language = Cultures.Current(ViewContext.HttpContext);
 }
 <aside class="my-4 p-4 rounded" style="background:#f5f8f7" id="suggest">
     <h2 class="h6">@T["SuggestTitle"]</h2>

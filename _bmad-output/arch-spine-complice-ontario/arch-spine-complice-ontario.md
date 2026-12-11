@@ -215,7 +215,15 @@ flowchart LR
   - **Unsubscribe** takes effect at once and drops waiting newsletter emails.
   - **Sending:** an item marked `send` goes out once (`news.Issue`), only within `SendWithinDays` of its publish date.
   - **Without a mailing address,** the sign-up form is hidden and nothing is sent.
-  - **"Email me this result"** on the free tools: one email that the visitor asked for, with no advertising. It is queued as sensitive, so its body is cleared once sent. `ops.ToolEmail` keeps only a hash of the address, to allow at most 3 a day per address; on top of that, 300 an hour for the site and 10 per 10 minutes per IP address. The newsletter is offered only through its own unchecked box, which leads to the same double opt-in. The email reuses the tool's `_...Result` partial, so the page and the email always show the same result.- **Why:** roadmap item #9 (2026-12-11). CASL needs proof of consent, sender identification and an unsubscribe that works, processed within 10 business days.
+  - **"Email me this result"** on the free tools: one email that the visitor asked for, with no advertising. It is queued as sensitive, so its body is cleared once sent. `ops.ToolEmail` keeps only a hash of the address, to allow at most 3 a day per address; on top of that, 300 an hour for the site and 10 per 10 minutes per IP address. The newsletter is offered only through its own unchecked box, which leads to the same double opt-in. The email reuses the tool's `_...Result` partial, so the page and the email always show the same result.
+- **Why:** roadmap item #9 (2026-12-11). CASL needs proof of consent, sender identification and an unsubscribe that works, processed within 10 business days.
+
+### AD-19 — Personal data is kept only as long as the privacy policy says `[ADOPTED]`
+- **Binds:** auth, ops, news; the legal pages
+- **Prevents:** a privacy policy that promises deletion the app never does.
+- **Rule:** `ops.Retention_Purge`, run daily by `RetentionWorker`, deletes sign-in codes 30 days after they expire, sent or failed emails after 90 days, unconfirmed newsletter sign-ups and tool-email counters after 30 days. Business records stay while the account exists. When a retention period changes, change the procedure, the privacy policy (both languages) and `LegalInfo.Updated` together. Placeholders for unset legal settings show on the page, never a guess.
+- **Why:** roadmap item #12 (2026-12-11); PIPEDA principle 4.5 (keep only as long as needed) [from memory].
+
 
 ## Consistency conventions
 

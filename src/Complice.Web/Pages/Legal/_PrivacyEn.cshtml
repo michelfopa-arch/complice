@@ -1,0 +1,72 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@* Privacy policy, English. Drafted for a lawyer's review (see docs/legal-review.md). Keep in step with _PrivacyFr
+   and with what the app really does: retention periods match ops.Retention_Purge and the newsletter and tool rules. *@
+
+<p>This policy explains what personal information Complice collects, why, who sees it, how long we keep it and how to reach us. It follows Canada's federal privacy law for businesses (PIPEDA).</p>
+
+<h2 class="h5">1. Who is responsible</h2>
+<p>@Legal.OperatorName("en") operates Complice and is responsible for the personal information described here. Our privacy contact answers questions and requests at @Legal.PrivacyEmail("en"), or by mail at @Legal.MailingAddress("en").</p>
+<p>When a business enters information about its employees, the business decides why it is collected; we keep and process it on the business's behalf, as its service provider. Employees with questions about their information should ask their employer first; they can also write to us.</p>
+
+<h2 class="h5">2. What we collect</h2>
+<h3 class="h6">People who use an account</h3>
+<ul>
+    <li>Email address, name if given, preferred language, role (owner or manager), when the account was created and last used.</li>
+    <li>The business's legal name and its answers to the questions about the business (for example its number of employees).</li>
+    <li>What the business records: rules marked as done, adopted policies, notes, files and photos it uploads.</li>
+    <li>Billing: plan and subscription status, and the customer number given by Stripe. Stripe collects the payment card; we never see the full card number.</li>
+</ul>
+<h3 class="h6">Employees entered by a business</h3>
+<ul>
+    <li>Name, email address, job title, start date and preferred language.</li>
+    <li>When an employee signs a policy: the typed name, the date and time, a fingerprint of the exact text signed, the IP address and browser, and the answers to the short questions on the signing page.</li>
+    <li>Training records and certificates, and the steps of the new-hire pack.</li>
+</ul>
+<h3 class="h6">Visitors of the public site</h3>
+<ul>
+    <li><strong>Free tools:</strong> what you type in the calculators, the quiz and the job posting checker is used to show the result and is not stored.</li>
+    <li><strong>“Email me this result”:</strong> your address is used to send that one email. We keep a coded version of the address (a hash), not the address itself, for 30 days to limit how many results one address can receive. The email's content is deleted from our system once sent.</li>
+    <li><strong>Newsletter:</strong> your email address, language, the words you agreed to and the dates you asked, confirmed or unsubscribed.</li>
+    <li><strong>Suggested questions:</strong> the question and the page it was sent from. No name or email is asked for; please do not include personal information.</li>
+</ul>
+<h3 class="h6">Technical information</h3>
+<ul>
+    <li>Cookies: one keeps you signed in (30 days), one remembers your language, one protects forms against forgery. We use no advertising or tracking cookies.</li>
+    <li>IP addresses are used, in memory only, to limit abuse such as repeated sign-in attempts. Error logs and performance measures are kept 30 days and are designed not to contain names or email addresses.</li>
+</ul>
+
+<h2 class="h5">3. Why we use it</h2>
+<p>To provide the service: sign you in, show the rules that apply to your business, keep your records, send the emails you or your business ask for (sign-in codes, signature requests, new-hire packs, reminders, invitations, results), bill paid plans, protect the service against abuse, and answer your questions. The newsletter is sent only to people who asked for it and confirmed by email. We do not sell personal information and do not use it for advertising.</p>
+
+<h2 class="h5">4. Consent</h2>
+<p>By creating an account, you agree to the uses described here. The newsletter needs its own consent, which you can withdraw at any time with the link in each email. A business that enters its employees' information is responsible for informing them, as our <a asp-page="/Legal/Terms" asp-route-culture="en">terms of use</a> require.</p>
+
+<h2 class="h5">5. Who processes it for us, and where</h2>
+<ul>
+    <li><strong>Microsoft Azure</strong> hosts the app, the database, the files and the email sending service, in its Canada Central region (Toronto), with backup copies in Canada.</li>
+    <li><strong>Stripe</strong> processes payments. Stripe may store and process information outside Canada, including in the United States, where it may be accessible to authorities under local law.</li>
+</ul>
+<p>These providers act on our instructions and must protect the information. We share personal information with no one else, unless the law requires it.</p>
+
+<h2 class="h5">6. How long we keep it</h2>
+<table class="table table-sm small">
+    <tbody>
+        <tr><th scope="row">Account and business records, including signatures</th><td>While the account exists, then deleted within 90 days of closing it</td></tr>
+        <tr><th scope="row">Sign-in codes</th><td>They stop working after 10 minutes and are deleted 30 days later</td></tr>
+        <tr><th scope="row">Emails sent through Complice</th><td>Deleted 90 days after sending; sign-in codes and tool results lose their content as soon as they are sent</td></tr>
+        <tr><th scope="row">Newsletter</th><td>Unconfirmed requests: 30 days. After unsubscribing, we keep the address and dates as proof of consent and so that no email reaches you again.</td></tr>
+        <tr><th scope="row">“Email me this result” counts</th><td>30 days</td></tr>
+        <tr><th scope="row">Error logs</th><td>30 days</td></tr>
+        <tr><th scope="row">Billing records</th><td>As long as tax law requires</td></tr>
+        <tr><th scope="row">Backups</th><td>Copies of the database are kept for disaster recovery for up to 7 years. They are used only to restore the service and are never used to bring back deleted information otherwise.</td></tr>
+    </tbody>
+</table>
+
+<h2 class="h5">7. How we protect it</h2>
+<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords, and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.</p>
+
+<h2 class="h5">8. Your rights</h2>
+<p>You can ask to see the personal information we hold about you, have it corrected, or withdraw a consent. Write to @Legal.PrivacyEmail("en"); we answer within 30 days. If you are not satisfied, you can complain to the <a href="https://www.priv.gc.ca/en/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+
+<h2 class="h5">9. Changes to this policy</h2>
+<p>We will update this page when our practices change. The date at the top shows the current version. For important changes, we will email account owners before they apply.</p>

@@ -1,0 +1,14 @@
+@page "/disclaimer"
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    ViewData["Title"] = T["LegalDisclaimerTitle"];
+    ViewData["Description"] = T["LegalDisclaimerDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 legal">
+        <h1 class="h3 mb-2">@T["LegalDisclaimerTitle"]</h1>
+        <partial name="_LegalHeader" />
+        <partial name="@(culture == "fr" ? "_DisclaimerFr" : "_DisclaimerEn")" />
+    </div>
+</div>

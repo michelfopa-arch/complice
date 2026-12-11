@@ -2382,4 +2382,31 @@
   <data name="ToolEmailWhy" xml:space="preserve">
     <value>Vous recevez ce seul courriel parce qu&apos;il a été demandé sur notre site. Vous ne recevrez pas d&apos;autres courriels sans vous abonner.</value>
   </data>
+  <data name="LegalTermsTitle" xml:space="preserve">
+    <value>Conditions d&apos;utilisation</value>
+  </data>
+  <data name="LegalTermsDescription" xml:space="preserve">
+    <value>Les conditions d&apos;utilisation de Complice pour les employeurs de l&apos;Ontario : forfaits, essai, paiement, vos données, limites du service.</value>
+  </data>
+  <data name="LegalPrivacyTitle" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="LegalPrivacyDescription" xml:space="preserve">
+    <value>Quels renseignements personnels Complice recueille, pourquoi, qui les traite, où ils sont conservés et pendant combien de temps.</value>
+  </data>
+  <data name="LegalDisclaimerTitle" xml:space="preserve">
+    <value>Avis de non-responsabilité</value>
+  </data>
+  <data name="LegalDisclaimerDescription" xml:space="preserve">
+    <value>Complice donne de l&apos;information générale sur les règles du travail en Ontario, pas des conseils juridiques.</value>
+  </data>
+  <data name="LegalUpdated" xml:space="preserve">
+    <value>Dernière mise à jour : {0}</value>
+  </data>
+  <data name="LegalDraft" xml:space="preserve">
+    <value>Version provisoire en attente de révision juridique. Ce texte peut changer avant l&apos;ouverture de Complice au public.</value>
+  </data>
+  <data name="SignInLegal" xml:space="preserve">
+    <value>En continuant, vous acceptez les {0} et la {1}.</value>
+  </data>
 </root>
