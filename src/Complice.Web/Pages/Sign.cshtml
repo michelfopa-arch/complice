@@ -36,6 +36,35 @@
             </div>
 
             <form method="post" class="border rounded p-3">
+                @if (Model.Questions.Count > 0)
+                {
+                    <fieldset class="mb-4">
+                        <legend class="h6">@T["SignQuizTitle"]</legend>
+                        <p class="small text-muted">@T["SignQuizIntro"]</p>
+                        <span asp-validation-for="Answers" class="text-danger small d-block mb-2"></span>
+                        @for (var i = 0; i < Model.Questions.Count; i++)
+                        {
+                            var question = Model.Questions[i];
+                            var wrong = Model.WrongAnswers.Contains(question.QuestionCode);
+                            Model.Answers.TryGetValue(question.QuestionCode, out var given);
+                            <div class="mb-3 @(wrong ? "border-start border-3 border-danger ps-2" : "")" id="q-@question.QuestionCode">
+                                <div class="fw-semibold mb-1">@(i + 1). @question.Prompt(Model.Culture)</div>
+                                @foreach (var choice in question.Choices)
+                                {
+                                    var id = $"q-{question.QuestionCode}-{choice.ChoiceCode}";
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="Answers[@question.QuestionCode]" id="@id" value="@choice.ChoiceCode" checked="@(given == choice.ChoiceCode)" required />
+                                        <label class="form-check-label" for="@id">@choice.Text(Model.Culture)</label>
+                                    </div>
+                                }
+                                @if (wrong)
+                                {
+                                    <div class="small text-danger mt-1">@(given is null ? T["SignQuizNotAnswered"] : T["SignQuizNotRight"]) @question.Explanation(Model.Culture)</div>
+                                }
+                            </div>
+                        }
+                    </fieldset>
+                }
                 <div class="form-check mb-3">
                     <input asp-for="Confirmed" class="form-check-input" type="checkbox" />
                     <label asp-for="Confirmed" class="form-check-label">@T["SignConfirmLabel"]</label>

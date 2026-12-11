@@ -14,16 +14,21 @@ namespace Complice.Web.Pages;
 /// No account: the link's token is the only key, and it works once.
 /// </summary>
 [EnableRateLimiting("signing")]
-public class SignModel(EmployeeData employees, PolicyData policies, IStringLocalizer<SharedResource> t) : PageModel
+public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
     [BindProperty] public bool Confirmed { get; set; }
     [BindProperty] public string? TypedName { get; set; }
+    /// <summary>Quiz answers: question code to choice code.</summary>
+    [BindProperty] public Dictionary<string, string> Answers { get; set; } = [];
 
     public SigningPage? Link { get; private set; }
     public TemplateVersion? Version { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
     public DateTime? SignedUtc { get; private set; }
+    public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
+    /// <summary>Questions answered wrongly on the last try: their explanation is shown.</summary>
+    public IReadOnlyList<string> WrongAnswers { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
@@ -41,12 +46,20 @@ public class SignModel(EmployeeData employees, PolicyData policies, IStringLocal
         if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
         var name = TypedName?.Trim() ?? "";
         if (name.Length == 0) ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+        WrongAnswers = PolicyQuiz.Wrong(Questions, Answers);
+        if (WrongAnswers.Count > 0) ModelState.AddModelError(nameof(Answers), t[Answers.Count < Questions.Count ? "SignQuizAnswerAll" : "SignQuizTryAgain"]);
         if (!ModelState.IsValid) return Page();
 
         // The hash covers exactly the text this page showed, in this language.
         var text = TemplateRenderer.ToPlainText(Document);
         var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
-            HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(), cancellationToken);
+            HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
+            Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null, cancellationToken);
+        if (result == SignStatus.QuizNotPassed)
+        {
+            ModelState.AddModelError(nameof(Answers), t["SignQuizTryAgain"]);
+            return Page();
+        }
         if (result == SignStatus.NameRequired)
         {
             ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
@@ -66,6 +79,7 @@ public class SignModel(EmployeeData employees, PolicyData policies, IStringLocal
         if (Version is not null && SignedUtc is null && Link.IsInForce)
         {
             Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);
+            Questions = await quiz.ForTemplateAsync(Link.JurisdictionCode, Link.TemplateCode, cancellationToken);
         }
     }
 }

@@ -1,6 +1,7 @@
 -- An employee read and signed an adopted policy (AD-7). Insert-only: never updated or deleted.
 -- DocumentHash is the SHA-256 of the exact text shown, in the language read (Culture),
 -- so the binder can prove what was signed.
+-- QuizJson: the quiz questions and the answers given, as shown in that language (NULL when the policy had no quiz).
 CREATE TABLE [tenant].[Acknowledgment]
 (
     [AcknowledgmentId] INT            IDENTITY (1, 1) NOT NULL,
@@ -13,11 +14,13 @@ CREATE TABLE [tenant].[Acknowledgment]
     [DocumentHash]     BINARY(32)     NOT NULL,
     [IpAddress]        VARCHAR(45)    NULL,
     [UserAgent]        NVARCHAR(500)  NULL,
+    [QuizJson]         NVARCHAR(4000) NULL,
     CONSTRAINT [PK_Acknowledgment] PRIMARY KEY CLUSTERED ([AcknowledgmentId]),
     CONSTRAINT [FK_Acknowledgment_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_Acknowledgment_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_Acknowledgment_AdoptedPolicy] FOREIGN KEY ([AdoptedPolicyId]) REFERENCES [tenant].[AdoptedPolicy] ([AdoptedPolicyId]),
-    CONSTRAINT [CK_Acknowledgment_Culture] CHECK ([Culture] IN ('en', 'fr'))
+    CONSTRAINT [CK_Acknowledgment_Culture] CHECK ([Culture] IN ('en', 'fr')),
+    CONSTRAINT [CK_Acknowledgment_QuizJson] CHECK ([QuizJson] IS NULL OR ISJSON([QuizJson]) = 1)
 );
 GO
 

@@ -28,6 +28,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
+        services.AddSingleton<PolicyQuiz>();
         services.AddSingleton<TrainingData>();
         services.AddSingleton<TrainingOverview>();
         services.AddSingleton<EmployeeData>();

@@ -18,7 +18,7 @@ public sealed record UntranslatedAnswers(string Culture, int Employees, IReadOnl
 /// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
 /// Also shows who signed it and sends signing links to the others.</summary>
 public class PolicyDocumentModel(
-    PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, OutboxSignal outbox,
+    PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
@@ -32,6 +32,8 @@ public class PolicyDocumentModel(
     public int? JustRequested { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
     public IReadOnlyList<PolicySignature> Signatures { get; private set; } = [];
+    /// <summary>The questions employees answer before signing; empty when the policy has none.</summary>
+    public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
     public bool HasPaidFeatures { get; private set; }
     /// <summary>Languages employees read the policy in, where some answers are only written in the other language.</summary>
     public IReadOnlyList<UntranslatedAnswers> Untranslated { get; private set; } = [];
@@ -94,6 +96,7 @@ public class PolicyDocumentModel(
 
         Document = PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, Culture);
         Signatures = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees;
+        Questions = await quiz.ForTemplateAsync(profile.JurisdictionCode, Code, cancellationToken);
         Untranslated = Signatures.GroupBy(s => s.PreferredCulture)
             .Select(g => new UntranslatedAnswers(g.Key, g.Count(), PolicyValues.Untranslated(Version.Fields, Adopted.Values, g.Key)))
             .Where(u => u.Fields.Count > 0)

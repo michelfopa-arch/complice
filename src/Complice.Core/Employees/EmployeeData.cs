@@ -23,7 +23,7 @@ public sealed record Employee
 
 /// <summary>An active employee and where they stand on one policy in force.</summary>
 public sealed record PolicySignature(
-    int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc);
+    int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false);
 
 public sealed record SignatureSummary(int Expected, int Signed);
 
@@ -57,7 +57,7 @@ public sealed record SigningPage
         JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
 }
 
-public enum SignStatus { Signed, LinkInvalid, NameRequired }
+public enum SignStatus { Signed, LinkInvalid, NameRequired, QuizNotPassed }
 
 internal sealed record SigningLink(int TenantId, int EmployeeId, int AdoptedPolicyId, DateTime? UsedUtc, string Status);
 
@@ -68,6 +68,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     private const int EmailTakenError = 50050;
     private const int NotFoundError = 50051;
     private const int LinkInvalidError = 50053;
+    private const int QuizNotPassedError = 50054;
 
     public async Task<IReadOnlyList<Employee>> ListAsync(int tenantId, bool includeArchived = false, CancellationToken cancellationToken = default)
     {
@@ -193,7 +194,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     /// <summary>Records the signature for the exact text shown (<paramref name="documentText"/>, hashed here).</summary>
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
-        CancellationToken cancellationToken = default)
+        IReadOnlyDictionary<string, string>? quizAnswers = null, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -207,12 +208,18 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 DocumentHash = HashDocument(documentText),
                 IpAddress = ipAddress,
                 UserAgent = userAgent,
+                QuizAnswers = quizAnswers is null ? null : JsonSerializer.Serialize(quizAnswers),
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return SignStatus.Signed;
         }
-        catch (SqlException ex) when (ex.Number is LinkInvalidError or NameRequiredError)
+        catch (SqlException ex) when (ex.Number is LinkInvalidError or NameRequiredError or QuizNotPassedError)
         {
-            return ex.Number == LinkInvalidError ? SignStatus.LinkInvalid : SignStatus.NameRequired;
+            return ex.Number switch
+            {
+                LinkInvalidError => SignStatus.LinkInvalid,
+                QuizNotPassedError => SignStatus.QuizNotPassed,
+                _ => SignStatus.NameRequired,
+            };
         }
     }
 

@@ -24,6 +24,9 @@ public class SignatureTests : IAsyncLifetime
     private int _tenantId;
     private int _adoptedPolicyId;
 
+    /// <summary>The right answers to the harassment policy's quiz.</summary>
+    private static readonly Dictionary<string, string> Passed = new() { ["alternate"] = "b", ["online"] = "a", ["reprisal"] = "c" };
+
     private string Email(string name) => $"{name}-{_suffix}@test.complice.local";
 
     public async Task InitializeAsync()
@@ -108,7 +111,7 @@ public class SignatureTests : IAsyncLifetime
         var token = (await RequestAsync(id))[id];
         var page = (await _employees.GetSigningPageAsync(token))!;
 
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, token, "Dana P.", "fr", "the text", "203.0.113.7", "Test browser"));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, token, "Dana P.", "fr", "the text", "203.0.113.7", "Test browser", Passed));
         Assert.Equal(SignStatus.LinkInvalid, await _employees.SignAsync(page.TenantId, token, "Dana P.", "fr", "the text", null, null));
 
         await using var connection = await Connections.OpenForTenantAsync(_tenantId);
@@ -122,6 +125,45 @@ public class SignatureTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Signing_needs_the_quiz_right_and_keeps_the_questions_and_answers_in_the_language_read()
+    {
+        var id = await AddAsync("Gus");
+        var token = (await RequestAsync(id))[id];
+
+        Assert.Equal(SignStatus.QuizNotPassed, await _employees.SignAsync(_tenantId, token, "Gus", "fr", "t", null, null));
+        Assert.Equal(SignStatus.QuizNotPassed, await _employees.SignAsync(_tenantId, token, "Gus", "fr", "t", null, null,
+            new Dictionary<string, string>(Passed) { ["reprisal"] = "a" }));
+        Assert.Null((await _employees.GetSigningPageAsync(token))!.SignedUtc);   // the link still works
+
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, token, "Gus", "fr", "t", null, null, Passed));
+
+        await using var connection = await Connections.OpenForTenantAsync(_tenantId);
+        var quiz = await connection.QuerySingleAsync<string>("SELECT QuizJson FROM tenant.Acknowledgment WHERE EmployeeId = @Id", new { Id = id });
+        var items = System.Text.Json.JsonSerializer.Deserialize<List<Dictionary<string, string>>>(quiz)!;
+        Assert.Equal(3, items.Count);
+        Assert.StartsWith("La personne", items[0]["question"]);
+        Assert.Equal("Le signaler à l'autre personne nommée dans la politique", items[0]["answer"]);
+
+        var signature = Assert.Single((await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees);
+        Assert.True(signature.QuizAnswered);
+    }
+
+    [Fact]
+    public async Task Each_policy_has_a_quiz_with_one_right_answer_per_question()
+    {
+        var quiz = new PolicyQuiz(Connections);
+        foreach (var code in new[] { "ohs_policy", "violence_policy", "harassment_policy", "disconnect_policy", "monitoring_policy" })
+        {
+            var questions = await quiz.ForTemplateAsync("ON", code);
+            Assert.InRange(questions.Count, 2, 3);
+            Assert.All(questions, q => Assert.Single(q.Choices, c => c.IsCorrect));
+        }
+        var harassment = await quiz.ForTemplateAsync("ON", "harassment_policy");
+        Assert.Empty(PolicyQuiz.Wrong(harassment, Passed));
+        Assert.Equal(["alternate", "reprisal"], PolicyQuiz.Wrong(harassment, new Dictionary<string, string> { ["online"] = "a", ["reprisal"] = "b" }));
+    }
+
+    [Fact]
     public async Task A_new_request_replaces_the_old_link_and_signed_employees_are_not_asked_again()
     {
         var id = await AddAsync("Eli");
@@ -130,7 +172,7 @@ public class SignatureTests : IAsyncLifetime
 
         Assert.Equal("expired", (await _employees.GetSigningPageAsync(first))!.LinkStatus);
         var page = (await _employees.GetSigningPageAsync(second))!;
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Eli", "en", "t", null, null));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Eli", "en", "t", null, null, Passed));
 
         var third = (await RequestAsync(id))[id];
         Assert.Null(await _employees.GetSigningPageAsync(third));
@@ -163,8 +205,8 @@ public class SignatureTests : IAsyncLifetime
         var anna = (await _employees.SaveAsync(_tenantId, null, "Anna", Email("anna"), "Clerk", "en")).EmployeeId!.Value;
         var bo = await AddAsync("Bo");  // reads French
         var tokens = await RequestAsync(anna, bo);
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[anna], "Anna", "en", "english v1", null, null));
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[bo], "Bo", "fr", "french v1", null, null));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[anna], "Anna", "en", "english v1", null, null, Passed));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, tokens[bo], "Bo", "fr", "french v1", null, null, Passed));
 
         // Same wording in both languages (only the date changes): nobody signs again.
         _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,

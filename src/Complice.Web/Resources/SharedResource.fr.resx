@@ -1689,4 +1689,34 @@
   <data name="TrainingFromObligation" xml:space="preserve">
     <value>Inscrire les formations de vos employés</value>
   </data>
+  <data name="SignQuizTitle" xml:space="preserve">
+    <value>Quelques questions avant de signer</value>
+  </data>
+  <data name="SignQuizIntro" xml:space="preserve">
+    <value>Elles vérifient que les points principaux sont clairs. Si une réponse n&apos;est pas la bonne, vous verrez où la politique l&apos;explique et vous pourrez réessayer.</value>
+  </data>
+  <data name="SignQuizAnswerAll" xml:space="preserve">
+    <value>Répondez à toutes les questions avant de signer.</value>
+  </data>
+  <data name="SignQuizTryAgain" xml:space="preserve">
+    <value>Certaines réponses ne sont pas encore les bonnes. Relisez la partie de la politique indiquée sous chacune et réessayez.</value>
+  </data>
+  <data name="SignQuizNotAnswered" xml:space="preserve">
+    <value>Choisissez une réponse.</value>
+  </data>
+  <data name="SignQuizNotRight" xml:space="preserve">
+    <value>Pas tout à fait.</value>
+  </data>
+  <data name="SignQuizAnsweredBadge" xml:space="preserve">
+    <value>Questionnaire réussi</value>
+  </data>
+  <data name="SignQuizOwnerSummary" xml:space="preserve">
+    <value>Les employés répondent à {0} courtes questions avant de signer</value>
+  </data>
+  <data name="SignQuizCorrectAnswer" xml:space="preserve">
+    <value>réponse : {0}</value>
+  </data>
+  <data name="BinderQuizAnswered" xml:space="preserve">
+    <value>questionnaire réussi</value>
+  </data>
 </root>

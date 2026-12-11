@@ -65,7 +65,7 @@ public class BinderModel(
 
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
                 .Select(s => s.SignedUtc is { } signed
-                    ? new BinderSignatureRow(s.FullName, true, SignedText(signed))
+                    ? new BinderSignatureRow(s.FullName, true, s.QuizAnswered ? $"{SignedText(signed)} · {t["BinderQuizAnswered"]}" : SignedText(signed))
                     : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
                 .ToList();
 

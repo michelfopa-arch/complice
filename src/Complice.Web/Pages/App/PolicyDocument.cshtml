@@ -68,6 +68,10 @@
                         @if (signature.SignedUtc is { } signed)
                         {
                             <span class="badge text-bg-success">@T["SignedOn", OntarioClock.FromUtc(signed).ToLongText()]</span>
+                            @if (signature.QuizAnswered)
+                            {
+                                <span class="badge text-bg-light border ms-1">@T["SignQuizAnsweredBadge"]</span>
+                            }
                         }
                         else
                         {
@@ -98,6 +102,18 @@
         @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null))
         {
             <p class="small text-muted mt-2">@T["SignaturesNoEmailNote"]</p>
+        }
+        @if (Model.Questions.Count > 0)
+        {
+            <details class="small mt-3">
+                <summary>@T["SignQuizOwnerSummary", Model.Questions.Count]</summary>
+                <ol class="mt-2 mb-0">
+                    @foreach (var question in Model.Questions)
+                    {
+                        <li>@question.Prompt(culture) <span class="text-muted">(@T["SignQuizCorrectAnswer", question.Choices.First(c => c.IsCorrect).Text(culture)])</span></li>
+                    }
+                </ol>
+            </details>
         }
     }
 </section>

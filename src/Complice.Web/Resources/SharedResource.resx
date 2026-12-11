@@ -1689,4 +1689,34 @@
   <data name="TrainingFromObligation" xml:space="preserve">
     <value>Record your employees&apos; training</value>
   </data>
+  <data name="SignQuizTitle" xml:space="preserve">
+    <value>A few questions before you sign</value>
+  </data>
+  <data name="SignQuizIntro" xml:space="preserve">
+    <value>They check that the main points are clear. If an answer is not right, you will see where the policy explains it, and you can try again.</value>
+  </data>
+  <data name="SignQuizAnswerAll" xml:space="preserve">
+    <value>Answer every question before signing.</value>
+  </data>
+  <data name="SignQuizTryAgain" xml:space="preserve">
+    <value>Some answers are not right yet. Read the part of the policy shown under each one and try again.</value>
+  </data>
+  <data name="SignQuizNotAnswered" xml:space="preserve">
+    <value>Choose an answer.</value>
+  </data>
+  <data name="SignQuizNotRight" xml:space="preserve">
+    <value>Not quite.</value>
+  </data>
+  <data name="SignQuizAnsweredBadge" xml:space="preserve">
+    <value>Quiz answered</value>
+  </data>
+  <data name="SignQuizOwnerSummary" xml:space="preserve">
+    <value>Employees answer {0} short questions before signing</value>
+  </data>
+  <data name="SignQuizCorrectAnswer" xml:space="preserve">
+    <value>answer: {0}</value>
+  </data>
+  <data name="BinderQuizAnswered" xml:space="preserve">
+    <value>quiz answered</value>
+  </data>
 </root>
