@@ -28,6 +28,10 @@ public sealed record BinderLabels
     public string ColExpires { get; init; } = "";
     public string ColProvider { get; init; } = "";
     public string NoTrainingRows { get; init; } = "";
+    public string Posters { get; init; } = "";
+    public string ColPoster { get; init; } = "";
+    public string ColPostedOn { get; init; } = "";
+    public string ColLocation { get; init; } = "";
     public string Page { get; init; } = "";
     public string Of { get; init; } = "";
 }
@@ -48,6 +52,9 @@ public sealed record BinderTrainingRow(string Employee, bool IsOk, string StateT
 
 public sealed record BinderTraining(string Title, IReadOnlyList<BinderTrainingRow> Rows);
 
+/// <param name="IsPosted">False prints the status in red.</param>
+public sealed record BinderPosterRow(string Title, bool IsPosted, string StatusText, string? PostedOn, string? Location);
+
 /// <summary>What goes in the binder, with dates and statuses already written out.</summary>
 public sealed record BinderContent(
     string BusinessName,
@@ -55,7 +62,8 @@ public sealed record BinderContent(
     BinderLabels Labels,
     IReadOnlyList<BinderObligationRow> Obligations,
     IReadOnlyList<BinderPolicy> Policies,
-    IReadOnlyList<BinderTraining>? Training = null);
+    IReadOnlyList<BinderTraining>? Training = null,
+    IReadOnlyList<BinderPosterRow>? Posters = null);
 
 /// <summary>
 /// The inspection binder: one PDF with the business's obligations and their status,
@@ -115,9 +123,15 @@ public static class BinderDocument
             column.Item().PageBreak();
             Obligations(column, content);
 
-            if (content.Training is { Count: > 0 } training)
+            if (content.Posters is { Count: > 0 } posters)
             {
                 column.Item().PageBreak();
+                Posters(column, posters, labels);
+            }
+            if (content.Training is { Count: > 0 } training)
+            {
+                if (content.Posters is { Count: > 0 }) column.Item().PaddingTop(24);
+                else column.Item().PageBreak();
                 Training(column, training, labels);
             }
 
@@ -176,6 +190,33 @@ public static class BinderDocument
                 table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
                 table.Cell().Element(Cell).Text(row.NextReview ?? "—").FontSize(9);
                 table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(8).FontColor(Muted);
+            }
+        });
+    }
+
+    private static void Posters(ColumnDescriptor column, IReadOnlyList<BinderPosterRow> posters, BinderLabels labels)
+    {
+        column.Item().Text(labels.Posters).FontSize(16).Bold();
+        column.Item().PaddingTop(8).Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(5);
+                columns.RelativeColumn(2.2f);
+                columns.RelativeColumn(2.6f);
+                columns.RelativeColumn(3);
+            });
+            table.Header(header =>
+            {
+                foreach (var title in new[] { labels.ColPoster, labels.ColStatus, labels.ColPostedOn, labels.ColLocation })
+                    header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
+            });
+            foreach (var row in posters)
+            {
+                table.Cell().Element(Cell).Text(row.Title).SemiBold();
+                table.Cell().Element(Cell).Text(row.StatusText).FontSize(9).SemiBold().FontColor(row.IsPosted ? Colors.Green.Darken2 : Colors.Red.Darken2);
+                table.Cell().Element(Cell).Text(row.PostedOn ?? "").FontSize(9);
+                table.Cell().Element(Cell).Text(row.Location ?? "").FontSize(8).FontColor(Muted);
             }
         });
     }

@@ -5,6 +5,7 @@ using Complice.Core.Tenants;
 using Complice.Core.Training;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Storage;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
@@ -67,26 +68,16 @@ public class TrainingModel(
             ModelState.AddModelError(nameof(ExpiresOn), t["TrainingExpiryBeforeCompletion"]);
         var provider = Provider?.Trim() is { Length: > 0 } p ? p[..Math.Min(p.Length, 200)] : null;
 
-        TrainingFile? certificate = null;
-        (CertificateCheck Check, string? Extension, string? ContentType) inspected = default;
-        if (Certificate is { Length: > 0 })
-        {
-            var header = new byte[8];
-            await using (var peek = Certificate.OpenReadStream())
-                await peek.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false, cancellationToken);
-            inspected = CertificateFile.Inspect(Certificate.Length, header);
-            if (inspected.Check == CertificateCheck.TooLarge) ModelState.AddModelError(nameof(Certificate), t["CertificateTooLarge"]);
-            else if (inspected.Check != CertificateCheck.Ok) ModelState.AddModelError(nameof(Certificate), t["CertificateWrongType"]);
-        }
+        var (upload, uploadError) = await ProofUpload.CheckAsync(Certificate, cancellationToken);
+        if (uploadError is not null) ModelState.AddModelError(nameof(Certificate), t[uploadError]);
         if (!ModelState.IsValid) return Page();
 
-        if (Certificate is { Length: > 0 } && inspected.Check == CertificateCheck.Ok)
+        TrainingFile? certificate = null;
+        if (upload is not null)
         {
             var profile = await business.GetAsync(tenantId, cancellationToken);
-            var key = CertificateFile.NewKey(profile!.PublicId, inspected.Extension!);
-            await using (var content = Certificate.OpenReadStream())
-                await files.SaveAsync(key, content, inspected.ContentType!, cancellationToken);
-            certificate = new TrainingFile(key, CertificateFile.DisplayName(Certificate.FileName, inspected.Extension!), inspected.ContentType!);
+            var (key, name, contentType) = await ProofUpload.SaveAsync(upload, files, profile!.PublicId, "training", cancellationToken);
+            certificate = new TrainingFile(key, name, contentType);
         }
 
         var result = await training.AddAsync(tenantId, UserClaims.UserId(User),

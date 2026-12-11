@@ -118,7 +118,7 @@ else
             </div>
             <div class="col-12">
                 <label asp-for="Certificate" class="form-label small">@T["CertificateLabel"]</label>
-                <input asp-for="Certificate" type="file" class="form-control" accept="@CertificateFile.Accept" />
+                <input asp-for="Certificate" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
                 <div class="form-text">@T["CertificateHint"]</div>
                 <span asp-validation-for="Certificate" class="text-danger small"></span>
             </div>

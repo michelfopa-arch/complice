@@ -8,6 +8,7 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 :r .\TemplatesOntario.sql
 :r .\TrainingOntario.sql
 :r .\PolicyQuestionsOntario.sql
+:r .\PostersOntario.sql
 
 IF '$(SeedTestData)' = '1'
 BEGIN

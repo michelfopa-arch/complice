@@ -1,4 +1,5 @@
 using Complice.Core.Policies;
+using Complice.Core.Posters;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Core.Training;
@@ -12,7 +13,7 @@ namespace Complice.Web.Pages.App;
 
 /// <summary>One obligation of the business: what it asks, its sources, its status, and the record of what was done (AD-7).</summary>
 public class ObligationModel(
-    ObligationData obligations, PolicyData policies, BusinessData business, TrainingData training, IStringLocalizer<SharedResource> t) : PageModel
+    ObligationData obligations, PolicyData policies, BusinessData business, TrainingData training, PosterData posters, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RecordedKey = "EvidenceRecorded";
 
@@ -25,6 +26,8 @@ public class ObligationModel(
     public PolicySummary? Template { get; private set; }
     /// <summary>The obligation is proven by employees' training, recorded on the training page.</summary>
     public bool HasTraining { get; private set; }
+    /// <summary>The obligation asks for posters, recorded on the posters page.</summary>
+    public bool HasPosters { get; private set; }
     public bool JustRecorded { get; private set; }
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
@@ -82,7 +85,10 @@ public class ObligationModel(
         History = await obligations.HistoryAsync(tenantId, Code, cancellationToken);
         Template = (await policies.ListAsync(tenantId, cancellationToken)).FirstOrDefault(p => p.ObligationCode == Code);
         if (await business.GetAsync(tenantId, cancellationToken) is { } profile)
+        {
             HasTraining = (await training.CoursesAsync(profile.JurisdictionCode, cancellationToken)).Any(c => c.ObligationCode == Code);
+            HasPosters = (await posters.PostersAsync(profile.JurisdictionCode, cancellationToken)).Any(p => p.ObligationCode == Code);
+        }
         return true;
     }
 

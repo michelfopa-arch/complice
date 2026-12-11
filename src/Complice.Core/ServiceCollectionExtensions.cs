@@ -6,6 +6,7 @@ using Complice.Core.Employees;
 using Complice.Core.Health;
 using Complice.Core.Jurisdictions;
 using Complice.Core.Policies;
+using Complice.Core.Posters;
 using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Storage;
@@ -29,6 +30,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
         services.AddSingleton<PolicyQuiz>();
+        services.AddSingleton<PosterData>();
         services.AddSingleton<TrainingData>();
         services.AddSingleton<TrainingOverview>();
         services.AddSingleton<EmployeeData>();

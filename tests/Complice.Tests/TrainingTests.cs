@@ -3,6 +3,7 @@ using Complice.Core.Data;
 using Complice.Core.Employees;
 using Complice.Core.Reminders;
 using Complice.Core.Rules;
+using Complice.Core.Storage;
 using Complice.Core.Tenants;
 using Complice.Core.Training;
 using Dapper;
@@ -104,26 +105,26 @@ public class TrainingStatusTests
 }
 
 /// <summary>What a certificate upload may be.</summary>
-public class CertificateFileTests
+public class ProofFileTests
 {
     [Fact]
     public void The_type_comes_from_the_first_bytes_not_the_name()
     {
-        Assert.Equal((CertificateCheck.Ok, ".pdf", "application/pdf"), CertificateFile.Inspect(100, "%PDF-1.7"u8));
-        Assert.Equal(CertificateCheck.Ok, CertificateFile.Inspect(100, new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }).Check);
-        Assert.Equal(".jpg", CertificateFile.Inspect(100, new byte[] { 0xFF, 0xD8, 0xFF, 0xE0 }).Extension);
-        Assert.Equal(CertificateCheck.WrongType, CertificateFile.Inspect(100, "MZ\x90\0"u8).Check);
-        Assert.Equal(CertificateCheck.TooLarge, CertificateFile.Inspect(CertificateFile.MaxBytes + 1, "%PDF-1.7"u8).Check);
-        Assert.Equal(CertificateCheck.Empty, CertificateFile.Inspect(0, []).Check);
+        Assert.Equal((ProofCheck.Ok, ".pdf", "application/pdf"), ProofFile.Inspect(100, "%PDF-1.7"u8));
+        Assert.Equal(ProofCheck.Ok, ProofFile.Inspect(100, new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }).Check);
+        Assert.Equal(".jpg", ProofFile.Inspect(100, new byte[] { 0xFF, 0xD8, 0xFF, 0xE0 }).Extension);
+        Assert.Equal(ProofCheck.WrongType, ProofFile.Inspect(100, "MZ\x90\0"u8).Check);
+        Assert.Equal(ProofCheck.TooLarge, ProofFile.Inspect(ProofFile.MaxBytes + 1, "%PDF-1.7"u8).Check);
+        Assert.Equal(ProofCheck.Empty, ProofFile.Inspect(0, []).Check);
     }
 
     [Fact]
     public void The_name_shown_drops_folders_and_keeps_a_sensible_length()
     {
-        Assert.Equal("first aid.pdf", CertificateFile.DisplayName(@"C:\Users\x\first aid.pdf", ".pdf"));
-        Assert.Equal("certificate.pdf", CertificateFile.DisplayName("../", ".pdf"));
-        Assert.Equal(200, CertificateFile.DisplayName(new string('a', 300) + ".pdf", ".pdf").Length);
-        var key = CertificateFile.NewKey(Guid.NewGuid(), ".pdf");
+        Assert.Equal("first aid.pdf", ProofFile.DisplayName(@"C:\Users\x\first aid.pdf", ".pdf"));
+        Assert.Equal("file.pdf", ProofFile.DisplayName("../", ".pdf"));
+        Assert.Equal(200, ProofFile.DisplayName(new string('a', 300) + ".pdf", ".pdf").Length);
+        var key = ProofFile.NewKey(Guid.NewGuid(), "training", ".pdf");
         Assert.Matches("^tenants/[0-9a-f]{32}/training/[0-9a-f]{32}\\.pdf$", key);
     }
 }

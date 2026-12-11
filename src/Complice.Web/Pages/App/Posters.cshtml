@@ -1,0 +1,121 @@
+@page
+@model Complice.Web.Pages.App.PostersModel
+@{
+    ViewData["Title"] = T["PostersTitle"];
+    var culture = Model.Culture;
+    var titles = Model.Snapshot.Rows.ToDictionary(r => r.Poster.PosterCode, r => r.Poster.Title(culture));
+}
+
+<h1 class="h3">@T["PostersTitle"]</h1>
+<p class="text-muted">@T["PostersIntro"]</p>
+
+@if (Model.SavedMessage is { } saved)
+{
+    <div class="alert alert-success">@saved</div>
+}
+
+@if (Model.Snapshot.Rows.Count == 0)
+{
+    <p>@T["PostersNoneApply"]</p>
+}
+else
+{
+    <p class="fw-semibold">@T["PostersProgress", Model.Snapshot.Posted, Model.Snapshot.Rows.Count]</p>
+    <div class="list-group mb-4">
+        @foreach (var row in Model.Snapshot.Rows)
+        {
+            var poster = row.Poster;
+            <div class="list-group-item" id="poster-@poster.PosterCode">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                    <div class="fw-semibold">@poster.Title(culture)</div>
+                    @if (row.IsPosted)
+                    {
+                        <span class="badge text-bg-success">@T["PosterPostedOn", row.Latest!.PostedOn!.Value.ToLongText()]</span>
+                    }
+                    else if (row.Latest is not null)
+                    {
+                        <span class="badge text-bg-warning">@T["PosterTakenDown"]</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-danger">@T["PosterNotRecorded"]</span>
+                    }
+                </div>
+                <div class="small text-muted">@poster.Hint(culture)
+                    @if (poster.SourceUrl(culture) is { } url)
+                    {
+                        <a href="@url" target="_blank" rel="noopener" class="ms-1">@T["PosterWhereToGet"]</a>
+                    }
+                </div>
+                <div class="small mt-1 d-flex flex-wrap gap-3 align-items-center">
+                    @if (row.IsPosted && row.Latest!.Location is { } where)
+                    {
+                        <span>@T["PosterLocationShown", where]</span>
+                    }
+                    @if (row.IsPosted && row.Latest!.HasPhoto)
+                    {
+                        <a asp-page-handler="Photo" asp-route-culture="@culture" asp-route-id="@row.Latest.PosterRecordId">@T["PosterPhotoLink"]</a>
+                    }
+                    <a asp-page="/App/Posters" asp-route-culture="@culture" asp-route-code="@poster.PosterCode" asp-fragment="record-poster">@(row.IsPosted ? T["PosterRecordAgain"] : T["PosterRecordLink"])</a>
+                    @if (row.IsPosted)
+                    {
+                        <form method="post" asp-page-handler="TakenDown" class="d-inline">
+                            <input type="hidden" name="Code" value="@poster.PosterCode" />
+                            <button type="submit" class="btn btn-link btn-sm p-0">@T["PosterTakeDownButton"]</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <form method="post" asp-page-handler="Posted" enctype="multipart/form-data" class="border rounded p-3 mb-4" id="record-poster">
+        <h2 class="h6">@T["PosterRecordTitle"]</h2>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <label asp-for="Code" class="form-label small">@T["PosterLabel"]</label>
+                <select asp-for="Code" class="form-select" required>
+                    <option value="">@T["TrainingChoose"]</option>
+                    @foreach (var row in Model.Snapshot.Rows)
+                    {
+                        <option value="@row.Poster.PosterCode">@row.Poster.Title(culture)</option>
+                    }
+                </select>
+                <span asp-validation-for="Code" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PostedOn" class="form-label small">@T["PosterPostedOnLabel"]</label>
+                <input asp-for="PostedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+                <span asp-validation-for="PostedOn" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Location" class="form-label small">@T["PosterLocationLabel"]</label>
+                <input asp-for="Location" class="form-control" maxlength="200" />
+                <div class="form-text">@T["PosterLocationHint"]</div>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Photo" class="form-label small">@T["PosterPhotoLabel"]</label>
+                <input asp-for="Photo" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                <div class="form-text">@T["CertificateHint"]</div>
+                <span asp-validation-for="Photo" class="text-danger small"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["PosterRecordButton"]</button>
+    </form>
+
+    @if (Model.History.Count > 0)
+    {
+        <h2 class="h6">@T["HistoryTitle"]</h2>
+        <p class="small text-muted">@T["EvidenceKeptNote"]</p>
+        <ul class="list-unstyled small">
+            @foreach (var entry in Model.History)
+            {
+                <li class="border-start border-3 ps-2 mb-2">
+                    <span class="fw-semibold">@(titles.GetValueOrDefault(entry.PosterCode) ?? entry.PosterCode)</span>
+                    · @(entry.IsPosted ? T["PosterPostedOn", entry.PostedOn!.Value.ToLongText()] : T["PosterTakenDown"])
+                    <div class="text-muted">@T["HistoryBy", entry.RecordedBy, OntarioClock.FromUtc(entry.RecordedUtc).ToString("g")]</div>
+                </li>
+            }
+        </ul>
+    }
+}

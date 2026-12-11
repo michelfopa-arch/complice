@@ -43,15 +43,18 @@ public sealed record ReminderDigest(
     /// <summary>Trainings that need attention (expired, missing, or ending within <see cref="TrainingStatus.SoonDays"/> days).</summary>
     public IReadOnlyList<TrainingAlert> Training { get; init; } = [];
 
+    /// <summary>How many posters that apply are not recorded as up.</summary>
+    public int PostersMissing { get; init; }
+
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + (PostersMissing > 0 ? 1 : 0) + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(
         IReadOnlyList<Obligation> obligations, IEnumerable<UnsignedPolicy> policies, DateOnly today,
-        IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null)
+        IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null, int postersMissing = 0)
     {
         outdated ??= [];
         var replaced = outdated.Select(p => p.TemplateCode).ToHashSet(StringComparer.Ordinal);
@@ -72,6 +75,7 @@ public sealed record ReminderDigest(
                 .Where(c => c.Expired + c.Missing + c.ExpiringSoon > 0)
                 .Select(c => new TrainingAlert(c.Course.TrainingCode, c.Course.TitleEn, c.Course.TitleFr, c.Expired, c.Missing, c.ExpiringSoon))
                 .ToList(),
+            PostersMissing = postersMissing,
         };
     }
 }

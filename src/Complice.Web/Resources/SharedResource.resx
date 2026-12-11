@@ -592,7 +592,7 @@
     <value>off</value>
   </data>
   <data name="RemindersHint" xml:space="preserve">
-    <value>At most once a week: reviews coming up, rules that changed and policies not signed by everyone.</value>
+    <value>At most once a week: deadlines and reviews coming up, rules that changed, policies not signed by everyone, training to renew and posters to put up.</value>
   </data>
   <data name="RemindersTurnOff" xml:space="preserve">
     <value>Turn off</value>
@@ -1718,5 +1718,101 @@
   </data>
   <data name="BinderQuizAnswered" xml:space="preserve">
     <value>quiz answered</value>
+  </data>
+  <data name="NavPosters" xml:space="preserve">
+    <value>Posters</value>
+  </data>
+  <data name="PostersTitle" xml:space="preserve">
+    <value>Posters</value>
+  </data>
+  <data name="PostersIntro" xml:space="preserve">
+    <value>The posters and documents the law asks you to post where workers can see them. Record when each one went up and where, with a photo if you like: an inspector can ask.</value>
+  </data>
+  <data name="PostersNoneApply" xml:space="preserve">
+    <value>No poster applies to your business from your answers.</value>
+  </data>
+  <data name="PostersProgress" xml:space="preserve">
+    <value>{0} of {1} recorded as posted</value>
+  </data>
+  <data name="PosterPostedOn" xml:space="preserve">
+    <value>Posted since {0}</value>
+  </data>
+  <data name="PosterTakenDown" xml:space="preserve">
+    <value>Taken down</value>
+  </data>
+  <data name="PosterNotRecorded" xml:space="preserve">
+    <value>Not recorded</value>
+  </data>
+  <data name="PosterWhereToGet" xml:space="preserve">
+    <value>Where to get it</value>
+  </data>
+  <data name="PosterLocationShown" xml:space="preserve">
+    <value>Where: {0}</value>
+  </data>
+  <data name="PosterPhotoLink" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="PosterRecordLink" xml:space="preserve">
+    <value>Record it as posted</value>
+  </data>
+  <data name="PosterRecordAgain" xml:space="preserve">
+    <value>Record again</value>
+  </data>
+  <data name="PosterTakeDownButton" xml:space="preserve">
+    <value>Taken down</value>
+  </data>
+  <data name="PosterRecordTitle" xml:space="preserve">
+    <value>Record a poster as posted</value>
+  </data>
+  <data name="PosterLabel" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="PosterPostedOnLabel" xml:space="preserve">
+    <value>Posted on</value>
+  </data>
+  <data name="PosterLocationLabel" xml:space="preserve">
+    <value>Where (optional)</value>
+  </data>
+  <data name="PosterLocationHint" xml:space="preserve">
+    <value>For example: staff room, next to the time clock, or &quot;intranet&quot; for an electronic copy.</value>
+  </data>
+  <data name="PosterPhotoLabel" xml:space="preserve">
+    <value>Photo (optional)</value>
+  </data>
+  <data name="PosterRecordButton" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="PosterRequired" xml:space="preserve">
+    <value>Choose a poster.</value>
+  </data>
+  <data name="PosterSaved" xml:space="preserve">
+    <value>The poster was recorded as posted.</value>
+  </data>
+  <data name="PosterTakenDownSaved" xml:space="preserve">
+    <value>The poster was recorded as taken down.</value>
+  </data>
+  <data name="PlanRequiredPosters" xml:space="preserve">
+    <value>Recording posters is part of the paid plan.</value>
+  </data>
+  <data name="DashPostersTitle" xml:space="preserve">
+    <value>Some posters are not recorded as posted</value>
+  </data>
+  <data name="DashPostersOpen" xml:space="preserve">
+    <value>See posters</value>
+  </data>
+  <data name="ReminderPosters" xml:space="preserve">
+    <value>Posters</value>
+  </data>
+  <data name="ReminderPostersItem" xml:space="preserve">
+    <value>{0} poster(s) not recorded as posted</value>
+  </data>
+  <data name="BinderPosterUp" xml:space="preserve">
+    <value>Posted</value>
+  </data>
+  <data name="PosterLocationColumn" xml:space="preserve">
+    <value>Where</value>
+  </data>
+  <data name="PostersFromObligation" xml:space="preserve">
+    <value>Record your posters</value>
   </data>
 </root>

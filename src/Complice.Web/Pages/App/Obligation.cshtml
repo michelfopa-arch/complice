@@ -33,6 +33,10 @@
 {
     <p><a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@template.TemplateCode" class="btn btn-sm btn-outline-secondary">@T["UseTemplate", template.Title(culture)]</a></p>
 }
+@if (Model.HasPosters)
+{
+    <p><a asp-page="/App/Posters" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["PostersFromObligation"]</a></p>
+}
 @if (Model.HasTraining)
 {
     <p><a asp-page="/App/Training" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["TrainingFromObligation"]</a></p>

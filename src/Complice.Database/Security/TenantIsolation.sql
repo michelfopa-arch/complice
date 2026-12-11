@@ -21,5 +21,6 @@ CREATE SECURITY POLICY [security].[TenantIsolation]
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Employee],
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Acknowledgment],
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[TrainingRecord],
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[PosterRecord],
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [billing].[Subscription]
 WITH (STATE = ON);

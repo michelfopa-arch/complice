@@ -592,7 +592,7 @@
     <value>désactivé</value>
   </data>
   <data name="RemindersHint" xml:space="preserve">
-    <value>Au plus une fois par semaine : révisions à venir, règles qui ont changé et politiques que tous n&apos;ont pas signées.</value>
+    <value>Au plus une fois par semaine : échéances et révisions à venir, règles qui ont changé, politiques que tous n&apos;ont pas signées, formations à renouveler et affiches à installer.</value>
   </data>
   <data name="RemindersTurnOff" xml:space="preserve">
     <value>Désactiver</value>
@@ -1718,5 +1718,101 @@
   </data>
   <data name="BinderQuizAnswered" xml:space="preserve">
     <value>questionnaire réussi</value>
+  </data>
+  <data name="NavPosters" xml:space="preserve">
+    <value>Affiches</value>
+  </data>
+  <data name="PostersTitle" xml:space="preserve">
+    <value>Affiches</value>
+  </data>
+  <data name="PostersIntro" xml:space="preserve">
+    <value>Les affiches et documents que la loi vous demande d&apos;afficher là où les travailleurs peuvent les voir. Notez quand chacun a été affiché et où, avec une photo si vous le souhaitez : un inspecteur peut le demander.</value>
+  </data>
+  <data name="PostersNoneApply" xml:space="preserve">
+    <value>Aucune affiche ne s&apos;applique à votre entreprise selon vos réponses.</value>
+  </data>
+  <data name="PostersProgress" xml:space="preserve">
+    <value>{0} sur {1} notées comme affichées</value>
+  </data>
+  <data name="PosterPostedOn" xml:space="preserve">
+    <value>Affichée depuis le {0}</value>
+  </data>
+  <data name="PosterTakenDown" xml:space="preserve">
+    <value>Retirée</value>
+  </data>
+  <data name="PosterNotRecorded" xml:space="preserve">
+    <value>Non notée</value>
+  </data>
+  <data name="PosterWhereToGet" xml:space="preserve">
+    <value>Où l&apos;obtenir</value>
+  </data>
+  <data name="PosterLocationShown" xml:space="preserve">
+    <value>Où : {0}</value>
+  </data>
+  <data name="PosterPhotoLink" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="PosterRecordLink" xml:space="preserve">
+    <value>La noter comme affichée</value>
+  </data>
+  <data name="PosterRecordAgain" xml:space="preserve">
+    <value>Noter de nouveau</value>
+  </data>
+  <data name="PosterTakeDownButton" xml:space="preserve">
+    <value>Retirée</value>
+  </data>
+  <data name="PosterRecordTitle" xml:space="preserve">
+    <value>Noter une affiche comme affichée</value>
+  </data>
+  <data name="PosterLabel" xml:space="preserve">
+    <value>Affiche</value>
+  </data>
+  <data name="PosterPostedOnLabel" xml:space="preserve">
+    <value>Affichée le</value>
+  </data>
+  <data name="PosterLocationLabel" xml:space="preserve">
+    <value>Où (facultatif)</value>
+  </data>
+  <data name="PosterLocationHint" xml:space="preserve">
+    <value>Par exemple : salle des employés, près de l&apos;horodateur, ou « intranet » pour une copie électronique.</value>
+  </data>
+  <data name="PosterPhotoLabel" xml:space="preserve">
+    <value>Photo (facultatif)</value>
+  </data>
+  <data name="PosterRecordButton" xml:space="preserve">
+    <value>Noter</value>
+  </data>
+  <data name="PosterRequired" xml:space="preserve">
+    <value>Choisissez une affiche.</value>
+  </data>
+  <data name="PosterSaved" xml:space="preserve">
+    <value>L&apos;affiche a été notée comme affichée.</value>
+  </data>
+  <data name="PosterTakenDownSaved" xml:space="preserve">
+    <value>L&apos;affiche a été notée comme retirée.</value>
+  </data>
+  <data name="PlanRequiredPosters" xml:space="preserve">
+    <value>La prise de notes sur les affiches fait partie du forfait payant.</value>
+  </data>
+  <data name="DashPostersTitle" xml:space="preserve">
+    <value>Certaines affiches ne sont pas notées comme affichées</value>
+  </data>
+  <data name="DashPostersOpen" xml:space="preserve">
+    <value>Voir les affiches</value>
+  </data>
+  <data name="ReminderPosters" xml:space="preserve">
+    <value>Affiches</value>
+  </data>
+  <data name="ReminderPostersItem" xml:space="preserve">
+    <value>{0} affiche(s) non notée(s) comme affichée(s)</value>
+  </data>
+  <data name="BinderPosterUp" xml:space="preserve">
+    <value>Affichée</value>
+  </data>
+  <data name="PosterLocationColumn" xml:space="preserve">
+    <value>Où</value>
+  </data>
+  <data name="PostersFromObligation" xml:space="preserve">
+    <value>Noter vos affiches</value>
   </data>
 </root>
