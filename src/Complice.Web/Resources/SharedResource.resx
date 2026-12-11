@@ -2343,4 +2343,43 @@
   <data name="SuggestBackToGuides" xml:space="preserve">
     <value>Back to the guides</value>
   </data>
+  <data name="ToolEmailLabel" xml:space="preserve">
+    <value>Email me this result</value>
+  </data>
+  <data name="ToolEmailButton" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="ToolEmailNewsletter" xml:space="preserve">
+    <value>Also send me Ontario law updates: a few emails a year when a rule for employers changes. Unsubscribe at any time.</value>
+  </data>
+  <data name="ToolEmailPrivacy" xml:space="preserve">
+    <value>We send this one email and keep only a count, not your address. The box above is the only way to get more.</value>
+  </data>
+  <data name="ToolEmailSent" xml:space="preserve">
+    <value>Sent. Check your inbox in a minute.</value>
+  </data>
+  <data name="ToolEmailSentNewsletter" xml:space="preserve">
+    <value>Sent. Check your inbox in a minute. For the law updates, confirm with the link in the separate email we sent.</value>
+  </data>
+  <data name="ToolEmail_InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="ToolEmail_Limited" xml:space="preserve">
+    <value>This address has received the most results we send in a day. Try again tomorrow.</value>
+  </data>
+  <data name="ToolEmail_Busy" xml:space="preserve">
+    <value>Too many emails were requested just now. Try again in a few minutes.</value>
+  </data>
+  <data name="ToolEmailSubject" xml:space="preserve">
+    <value>Your result: {0}</value>
+  </data>
+  <data name="ToolEmailIntro" xml:space="preserve">
+    <value>Here is the result you asked for from the free tool “{0}”.</value>
+  </data>
+  <data name="ToolEmailReopen" xml:space="preserve">
+    <value>Open this result on the site</value>
+  </data>
+  <data name="ToolEmailWhy" xml:space="preserve">
+    <value>You receive this one email because it was requested on our site. You will not get other emails unless you subscribe.</value>
+  </data>
 </root>

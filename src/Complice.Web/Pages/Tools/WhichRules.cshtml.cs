@@ -14,7 +14,7 @@ namespace Complice.Web.Pages.Tools;
 /// through sign-in to the business setup page, which arrives filled in.
 /// </summary>
 [EnableRateLimiting("tools")]
-public class WhichRulesModel(BusinessData business, ObligationData obligations, IStringLocalizer<SharedResource> t) : PageModel
+public class WhichRulesModel(BusinessData business, ObligationData obligations, IStringLocalizer<SharedResource> t, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     [BindProperty(SupportsGet = true)] public Dictionary<string, string?> Answers { get; set; } = new();
 
@@ -48,5 +48,14 @@ public class WhichRulesModel(BusinessData business, ObligationData obligations, 
         OutsideProvince = answers.GetValueOrDefault("all_in_province") == "no";
         Results = await obligations.ForAnswersAsync(jurisdiction, answers, cancellationToken: cancellationToken);
         return Page();
+    }
+
+    /// <summary>"Email me this result": recomputes the result from the posted inputs, then emails it.</summary>
+    public async Task<IActionResult> OnPostEmailAsync(string? email, bool newsletter, CancellationToken cancellationToken)
+    {
+        var page = await OnGetAsync(cancellationToken);
+        if (Results is null) return page;
+        await emailer.RespondAsync(this, "which_rules", "/Pages/Tools/_WhichRulesResult.cshtml", t["QuizTitle"], email, newsletter, true, cancellationToken);
+        return page;
     }
 }

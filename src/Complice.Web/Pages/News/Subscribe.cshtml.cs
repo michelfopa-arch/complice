@@ -1,6 +1,4 @@
 using Complice.Core.Auth;
-using Complice.Core.Email;
-using Complice.Core.Jurisdictions;
 using Complice.Core.News;
 using Complice.Web.Localization;
 using Complice.Web.News;
@@ -16,9 +14,7 @@ namespace Complice.Web.Pages.News;
 /// The answer is the same whether the address is new, waiting or already subscribed.
 /// </summary>
 [EnableRateLimiting("newsletter")]
-public class SubscribeModel(
-    NewsletterData newsletter, NewsletterOptions options, JurisdictionOptions jurisdictions, OutboxSignal outbox,
-    IStringLocalizer<SharedResource> t, ILogger<SubscribeModel> logger) : PageModel
+public class SubscribeModel(NewsletterSignup signup, NewsletterOptions options, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
     public bool Sent { get; private set; }
@@ -47,18 +43,7 @@ public class SubscribeModel(
             return Page();
         }
 
-        var jurisdiction = RequestJurisdiction.Get(HttpContext);
-        var siteUrl = jurisdictions.BaseUrls.TryGetValue(jurisdiction, out var baseUrl)
-            ? $"{baseUrl.TrimEnd('/')}/{Culture}/news"
-            : $"{Request.Scheme}://{Request.Host}/{Culture}/news";
-        var token = NewsletterData.NewToken();
-        // Built by hand: routing lowercases URLs, and the token is case-sensitive.
-        var confirmUrl = $"{Request.Scheme}://{Request.Host}/{Culture}/news/confirm/{token}";
-        var message = NewsletterEmails.Confirmation(t, options, Culture, email, confirmUrl, siteUrl);
-
-        var outcome = await newsletter.RequestAsync(email, jurisdiction, Culture, t["NlConsent"], token, message, cancellationToken);
-        if (outcome == SubscribeOutcome.Queued) outbox.Notify();
-        logger.LogInformation("Newsletter request: {Outcome}.", outcome);
+        await signup.RequestAsync(HttpContext, email, t["NlConsent"], cancellationToken);
         return RedirectToPage(new { culture = Culture, sent = true });
     }
 }

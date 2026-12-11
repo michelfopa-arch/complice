@@ -1,0 +1,46 @@
+@* "Email me this result" under a free tool's result. Sends the tool's inputs again, so the page recomputes the result. *@
+@inject Complice.Web.Tools.ToolResultEmailer Emailer
+@using Complice.Web.Tools
+@{
+    var status = ViewData["EmailResultStatus"] as EmailResultStatus?;
+    var request = Context.Request;
+    var inputs = request.HasFormContentType
+        ? request.Form.Where(f => !ToolResultEmailer.OwnFields.Contains(f.Key)).SelectMany(f => f.Value.Select(v => (f.Key, v))).ToList()
+        : request.Query.SelectMany(q => q.Value.Select(v => (q.Key, v))).ToList();
+}
+@if (Emailer.IsAvailable)
+{
+    <div class="mt-3 pt-3 border-top" id="email-result">
+        @if (status == EmailResultStatus.Sent)
+        {
+            <div class="alert alert-success small mb-0" role="status">@T[ViewData["EmailResultNewsletter"] is true ? "ToolEmailSentNewsletter" : "ToolEmailSent"]</div>
+        }
+        else
+        {
+            @if (status is { } problem)
+            {
+                <div class="alert alert-warning small" role="alert">@T["ToolEmail_" + problem]</div>
+            }
+            <form method="post" asp-page-handler="Email" asp-route-culture="@Cultures.Current(Context)" class="row g-2 align-items-end">
+                @foreach (var (name, value) in inputs)
+                {
+                    <input type="hidden" name="@name" value="@value" />
+                }
+                <div class="col-sm-8">
+                    <label for="result-email" class="form-label small fw-semibold mb-1">@T["ToolEmailLabel"]</label>
+                    <input id="result-email" name="Email" type="email" required maxlength="256" autocomplete="email" class="form-control form-control-sm" value="@(ViewData["EmailResultAddress"] as string)" />
+                </div>
+                <div class="col-sm-4">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">@T["ToolEmailButton"]</button>
+                </div>
+                <div class="col-12">
+                    <div class="form-check small">
+                        <input class="form-check-input" type="checkbox" name="Newsletter" value="true" id="result-newsletter" />
+                        <label class="form-check-label" for="result-newsletter">@T["ToolEmailNewsletter"]</label>
+                    </div>
+                    <p class="small text-muted mb-0">@T["ToolEmailPrivacy"]</p>
+                </div>
+            </form>
+        }
+    </div>
+}

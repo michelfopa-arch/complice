@@ -8,14 +8,6 @@
     var report = Model.Report;
     var answers = new[] { Answer.Yes, Answer.No, Answer.NotSure };
 
-    string Money(decimal amount) => amount.ToString(amount % 1 == 0 ? "C0" : "C2");
-    string Badge(CheckStatus status) => status switch
-    {
-        CheckStatus.Ok => "text-bg-success",
-        CheckStatus.NotRequired => "text-bg-secondary",
-        CheckStatus.Review => "text-bg-warning",
-        _ => "text-bg-danger",
-    };
     string AnswerText(Answer answer) => answer switch
     {
         Answer.Yes => T["JobCheckYes"],
@@ -33,68 +25,8 @@
         @if (report is not null)
         {
             <section id="result" class="border rounded p-3 my-4" aria-live="polite">
-                <h2 class="h5">@T["JobCheckResultTitle"]</h2>
-
-                @if (report.TwentyFiveOrMore == Answer.No)
-                {
-                    <div class="alert alert-info small">@T["JobCheckUnder25"]</div>
-                }
-                else if (report.TwentyFiveOrMore == Answer.NotSure)
-                {
-                    <div class="alert alert-light border small">@T["JobCheckNotSure25"]</div>
-                }
-
-                <p class="fw-semibold mb-3">
-                    @if (report.ToFix == 0 && report.ToReview == 0)
-                    {
-                        @T["JobCheckSummaryNone"]
-                    }
-                    else
-                    {
-                        @if (report.ToFix > 0) { <span class="badge text-bg-danger me-2">@T["JobCheckSummaryFix", report.ToFix]</span> }
-                        @if (report.ToReview > 0) { <span class="badge text-bg-warning">@T["JobCheckSummaryReview", report.ToReview]</span> }
-                    }
-                </p>
-
-                <ul class="list-unstyled mb-0">
-                    @foreach (var check in report.Checks)
-                    {
-                        <li class="border-top pt-3 pb-2">
-                            <div class="d-flex flex-wrap align-items-baseline gap-2">
-                                <span class="badge @Badge(check.Status)">@T["JobCheckStatus_" + check.Status]</span>
-                                <span class="fw-semibold">@T["JobCheckItem_" + check.Code]</span>
-                            </div>
-
-                            @if (check.Code == "pay" && report.Pay is { } pay)
-                            {
-                                var amount = pay.IsRange ? T["JobCheckPayRange", Money(pay.Low), Money(pay.High)].Value : Money(pay.Low);
-                                var per = T["JobCheckPer_" + pay.Period].Value;
-                                <p class="mb-1 mt-2">@T["JobCheckPayRead", $"{amount} {per}"]
-                                    @if (pay.Period != PayPeriod.Year)
-                                    {
-                                        var annual = pay.IsRange ? T["JobCheckPayRange", Money(Math.Round(pay.AnnualLow)), Money(Math.Round(pay.AnnualHigh))].Value : Money(Math.Round(pay.AnnualLow));
-                                        <span>@T["JobCheckPayAnnual", annual]</span>
-                                    }
-                                </p>
-                                @if (pay.PeriodGuessed)
-                                {
-                                    <p class="small text-muted mb-1">@T["JobCheckPayGuessed", per]</p>
-                                }
-                            }
-
-                            <p class="mb-1 mt-2">@T[$"JobCheck_{check.Code}_{check.Status}", report.Pay is { } p ? Money(Math.Round(p.AnnualWidth)) : ""]</p>
-
-                            @if (check.Quote is { } quote && check.Code != "pay")
-                            {
-                                <figure class="small mb-1">
-                                    <figcaption class="text-muted">@T["JobCheckQuote"]</figcaption>
-                                    <blockquote class="border-start border-3 ps-2 mb-0 fst-italic">@quote</blockquote>
-                                </figure>
-                            }
-                        </li>
-                    }
-                </ul>
-                <p class="mt-2 mb-0 small"><a href="#check">@T["JobCheckCheckAnother"]</a></p>
+                <partial name="_JobPostingResult" model="Model" />
+                <partial name="_EmailResult" />
             </section>
         }
 

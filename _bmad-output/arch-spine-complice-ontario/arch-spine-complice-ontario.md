@@ -215,7 +215,7 @@ flowchart LR
   - **Unsubscribe** takes effect at once and drops waiting newsletter emails.
   - **Sending:** an item marked `send` goes out once (`news.Issue`), only within `SendWithinDays` of its publish date.
   - **Without a mailing address,** the sign-up form is hidden and nothing is sent.
-- **Why:** roadmap item #9 (2026-12-11). CASL needs proof of consent, sender identification and an unsubscribe that works, processed within 10 business days.
+  - **"Email me this result"** on the free tools: one email that the visitor asked for, with no advertising. It is queued as sensitive, so its body is cleared once sent. `ops.ToolEmail` keeps only a hash of the address, to allow at most 3 a day per address; on top of that, 300 an hour for the site and 10 per 10 minutes per IP address. The newsletter is offered only through its own unchecked box, which leads to the same double opt-in. The email reuses the tool's `_...Result` partial, so the page and the email always show the same result.- **Why:** roadmap item #9 (2026-12-11). CASL needs proof of consent, sender identification and an unsubscribe that works, processed within 10 business days.
 
 ## Consistency conventions
 

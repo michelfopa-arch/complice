@@ -1,0 +1,17 @@
+@* The result of the tool, shown on the page and sent by "Email me this result" (ViewData["ForEmail"]). *@
+@model Complice.Web.Pages.Tools.HolidayPayModel
+@using Complice.Core.Tools
+@{
+    var result = Model.Result!;
+}
+<p class="fs-5 fw-semibold mb-1">@T["HolResult", result.Pay.ToString("C2"), T["Holiday_" + result.Holiday.Code], result.Holiday.Date.ToLongText()]</p>
+<p class="mb-2">@T["HolResultPeriod", result.PeriodStart.ToLongText(), result.PeriodEnd.ToLongText()]</p>
+@if (result.Worked)
+{
+    <p class="fw-semibold mb-1">@T["HolWorkedTitle", Model.HoursWorked!.Value.ToString("0.##")]</p>
+    <ul class="mb-2">
+        <li>@T["HolOptionSubstitute", result.WorkedPay!.Value.ToString("C2"), result.Pay.ToString("C2")]</li>
+        <li>@T["HolOptionPremium", result.Pay.ToString("C2"), result.PremiumPay!.Value.ToString("C2"), (result.Pay + result.PremiumPay.Value).ToString("C2")]</li>
+    </ul>
+}
+<p class="small mb-0">@T["HolResultEligibility"]</p>

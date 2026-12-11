@@ -10,7 +10,7 @@ namespace Complice.Web.Pages.Tools;
 
 /// <summary>Free public calculator: Ontario public holiday pay. GET form, nothing stored.</summary>
 [EnableRateLimiting("tools")]
-public class HolidayPayModel(IStringLocalizer<SharedResource> t) : PageModel
+public class HolidayPayModel(IStringLocalizer<SharedResource> t, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     /// <summary>The holiday's date, yyyy-MM-dd.</summary>
     [BindProperty(SupportsGet = true)] public string? Holiday { get; set; }
@@ -68,5 +68,14 @@ public class HolidayPayModel(IStringLocalizer<SharedResource> t) : PageModel
         HoursWorked = hours;
         Result = HolidayPayCalculator.Calculate(holiday!, wages!.Value, vacation, hours, rate, (DayOfWeek)WeekStart);
         return Page();
+    }
+
+    /// <summary>"Email me this result": recomputes the result from the posted inputs, then emails it.</summary>
+    public async Task<IActionResult> OnPostEmailAsync(string? email, bool newsletter, CancellationToken cancellationToken)
+    {
+        var page = OnGet();
+        if (Result is null) return page;
+        await emailer.RespondAsync(this, "holiday_pay", "/Pages/Tools/_HolidayResult.cshtml", t["HolTitle"], email, newsletter, true, cancellationToken);
+        return page;
     }
 }

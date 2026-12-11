@@ -12,7 +12,7 @@ namespace Complice.Web.Pages.Tools;
 /// Anonymous, nothing stored; it brings owners in from search.
 /// </summary>
 [EnableRateLimiting("tools")]
-public class JobPostingCheckerModel(IStringLocalizer<SharedResource> text) : PageModel
+public class JobPostingCheckerModel(IStringLocalizer<SharedResource> text, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     [BindProperty] public string? Posting { get; set; }
     [BindProperty] public Answer TwentyFiveOrMore { get; set; }
@@ -39,5 +39,14 @@ public class JobPostingCheckerModel(IStringLocalizer<SharedResource> text) : Pag
 
         Report = JobPostingChecker.Check(posting, TwentyFiveOrMore, UsesAi);
         return Page();
+    }
+
+    /// <summary>"Email me this result": recomputes the result from the posted inputs, then emails it.</summary>
+    public async Task<IActionResult> OnPostEmailAsync(string? email, bool newsletter, CancellationToken cancellationToken)
+    {
+        var page = OnPost();
+        if (Report is null) return page;
+        await emailer.RespondAsync(this, "job_posting", "/Pages/Tools/_JobPostingResult.cshtml", text["JobCheckTitle"], email, newsletter, false, cancellationToken);
+        return page;
     }
 }

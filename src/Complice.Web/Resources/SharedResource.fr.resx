@@ -2343,4 +2343,43 @@
   <data name="SuggestBackToGuides" xml:space="preserve">
     <value>Retour aux guides</value>
   </data>
+  <data name="ToolEmailLabel" xml:space="preserve">
+    <value>M&apos;envoyer ce résultat par courriel</value>
+  </data>
+  <data name="ToolEmailButton" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="ToolEmailNewsletter" xml:space="preserve">
+    <value>M&apos;envoyer aussi les nouveautés du droit ontarien : quelques courriels par année quand une règle touchant les employeurs change. Désabonnement en tout temps.</value>
+  </data>
+  <data name="ToolEmailPrivacy" xml:space="preserve">
+    <value>Nous envoyons ce seul courriel et ne gardons qu&apos;un compte, pas votre adresse. La case ci-dessus est le seul moyen d&apos;en recevoir d&apos;autres.</value>
+  </data>
+  <data name="ToolEmailSent" xml:space="preserve">
+    <value>Envoyé. Vérifiez votre boîte de réception dans une minute.</value>
+  </data>
+  <data name="ToolEmailSentNewsletter" xml:space="preserve">
+    <value>Envoyé. Vérifiez votre boîte de réception dans une minute. Pour les nouveautés, confirmez avec le lien du courriel distinct que nous avons envoyé.</value>
+  </data>
+  <data name="ToolEmail_InvalidEmail" xml:space="preserve">
+    <value>Entrez une adresse courriel valide.</value>
+  </data>
+  <data name="ToolEmail_Limited" xml:space="preserve">
+    <value>Cette adresse a reçu le nombre maximal de résultats que nous envoyons par jour. Réessayez demain.</value>
+  </data>
+  <data name="ToolEmail_Busy" xml:space="preserve">
+    <value>Trop de courriels ont été demandés à l&apos;instant. Réessayez dans quelques minutes.</value>
+  </data>
+  <data name="ToolEmailSubject" xml:space="preserve">
+    <value>Votre résultat : {0}</value>
+  </data>
+  <data name="ToolEmailIntro" xml:space="preserve">
+    <value>Voici le résultat que vous avez demandé avec l&apos;outil gratuit « {0} ».</value>
+  </data>
+  <data name="ToolEmailReopen" xml:space="preserve">
+    <value>Ouvrir ce résultat sur le site</value>
+  </data>
+  <data name="ToolEmailWhy" xml:space="preserve">
+    <value>Vous recevez ce seul courriel parce qu&apos;il a été demandé sur notre site. Vous ne recevrez pas d&apos;autres courriels sans vous abonner.</value>
+  </data>
 </root>

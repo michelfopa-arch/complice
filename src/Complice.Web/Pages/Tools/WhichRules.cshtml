@@ -21,35 +21,10 @@
         else
         {
             <section id="result" class="my-4" aria-live="polite">
-                @if (Model.OutsideProvince)
+                <partial name="_WhichRulesResult" model="Model" />
+                @if (!Model.OutsideProvince)
                 {
-                    <div class="alert alert-warning">@T["QuizOutsideProvince"]</div>
-                }
-                else
-                {
-                    <p class="lead fs-6">@T["QuizResultCount", results.Count]</p>
-                    @foreach (var group in results.GroupBy(o => o.Category))
-                    {
-                        <h2 class="h6 mt-4 mb-2">@T["CategoryHeading_" + group.Key]</h2>
-                        <ul class="list-unstyled mb-0">
-                            @foreach (var obligation in group)
-                            {
-                                <li class="border-top py-2">
-                                    <a class="fw-semibold" asp-page="/Obligations/Detail" asp-route-culture="@culture"
-                                       asp-route-slug="@Complice.Core.Rules.PublicObligation.ToSlug(obligation.ObligationCode)">@obligation.Title(culture)</a>
-                                    <div class="small text-muted">@obligation.Summary(culture)</div>
-                                </li>
-                            }
-                        </ul>
-                    }
-
-                    <aside class="mt-4 p-4 rounded" style="background:#e6f2f1">
-                        <h2 class="h5">@T["QuizCtaTitle"]</h2>
-                        <p>@T["QuizCtaText"]</p>
-                        <a class="btn text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@culture"
-                           asp-route-returnUrl="@Model.SetupUrl">@T["JobCheckCtaButton"]</a>
-                        <p class="small text-muted mt-2 mb-0">@T["QuizCtaHint"]</p>
-                    </aside>
+                    <partial name="_EmailResult" />
                 }
                 <p class="small text-muted mt-3">@T["PublicDisclaimer"]</p>
                 <h2 class="h5 mt-5" id="answers">@T["QuizYourAnswers"]</h2>

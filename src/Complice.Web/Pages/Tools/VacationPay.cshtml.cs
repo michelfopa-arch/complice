@@ -9,7 +9,7 @@ namespace Complice.Web.Pages.Tools;
 
 /// <summary>Free public calculator: Ontario minimum vacation time and vacation pay. GET form, nothing stored.</summary>
 [EnableRateLimiting("tools")]
-public class VacationPayModel(IStringLocalizer<SharedResource> t) : PageModel
+public class VacationPayModel(IStringLocalizer<SharedResource> t, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     /// <summary>"under5" or "5plus".</summary>
     [BindProperty(SupportsGet = true)] public string? Service { get; set; }
@@ -36,5 +36,14 @@ public class VacationPayModel(IStringLocalizer<SharedResource> t) : PageModel
         GrossWages = wages;
         Result = EmploymentCalculators.Vacation(Service == "5plus", wages);
         return Page();
+    }
+
+    /// <summary>"Email me this result": recomputes the result from the posted inputs, then emails it.</summary>
+    public async Task<IActionResult> OnPostEmailAsync(string? email, bool newsletter, CancellationToken cancellationToken)
+    {
+        var page = OnGet();
+        if (Result is null) return page;
+        await emailer.RespondAsync(this, "vacation_pay", "/Pages/Tools/_VacationResult.cshtml", t["VacTitle"], email, newsletter, true, cancellationToken);
+        return page;
     }
 }

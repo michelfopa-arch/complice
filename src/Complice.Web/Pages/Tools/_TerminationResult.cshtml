@@ -1,0 +1,53 @@
+@* The result of the tool, shown on the page and sent by "Email me this result" (ViewData["ForEmail"]). *@
+@model Complice.Web.Pages.Tools.TerminationPayModel
+@using Complice.Core.Tools
+@{
+    var result = Model.Result!;
+    string Weeks(decimal weeks) => weeks.ToString(weeks % 1 == 0 ? "0" : "0.##");
+}
+<p class="mb-3">@T["TermService", result.Service.Years, result.Service.Months]</p>
+
+<h2 class="h6">@T["TermNoticeTitle"]</h2>
+@if (result.NoticeWeeks == 0)
+{
+    <p>@T["TermNoNotice"]</p>
+}
+else
+{
+    <p class="fs-5 fw-semibold mb-1">@T["TermNoticeWeeks", result.NoticeWeeks]</p>
+    <p>@T["TermNoticeHow"]</p>
+    @if (result.TerminationPay is { } pay)
+    {
+        <p class="mb-3">@T["TermPayAmount", pay.ToString("C2"), result.NoticeWeeks, Model.WeeklyWages!.Value.ToString("C2")]</p>
+    }
+}
+
+<h2 class="h6 mt-3">@T["TermSeveranceTitle"]</h2>
+@switch (result.Severance)
+{
+    case SeveranceStatus.UnderFiveYears:
+        <p>@T["TermSeveranceUnderFive"]</p>
+        break;
+    case SeveranceStatus.PayrollUnder:
+        <p>@T["TermSeverancePayrollUnder"]</p>
+        break;
+    default:
+        @if (result.Severance == SeveranceStatus.OwedIfPayroll)
+        {
+            <p class="small text-muted mb-1">@T["TermSeverancePayrollUnknown"]</p>
+        }
+        <p class="fs-5 fw-semibold mb-1">@T["TermSeveranceWeeks", Weeks(result.SeveranceWeeks)]</p>
+        @if (result.SeverancePay is { } severance)
+        {
+            <p class="mb-1">@T["TermPayAmount", severance.ToString("C2"), Weeks(result.SeveranceWeeks), Model.WeeklyWages!.Value.ToString("C2")]</p>
+        }
+        <p class="small">@T["TermSeveranceHow"]</p>
+        break;
+}
+
+<h2 class="h6 mt-3">@T["TermAlsoTitle"]</h2>
+<ul class="small mb-0">
+    <li>@T["TermAlsoBenefits"]</li>
+    <li>@T["TermAlsoVacation"]</li>
+    <li>@T["TermAlsoContract"]</li>
+</ul>

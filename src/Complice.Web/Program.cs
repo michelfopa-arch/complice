@@ -34,6 +34,8 @@ builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
 builder.Services.AddHostedService<ReminderWorker>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();
+builder.Services.AddSingleton<Complice.Web.News.NewsletterSignup>();
+builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddHostedService<NewsletterWorker>();
 
 // Payments (AD-10). Without a secret key the billing page says payments are not set up, and the trial and free plan still work.

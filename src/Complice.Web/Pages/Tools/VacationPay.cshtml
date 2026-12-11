@@ -17,12 +17,8 @@
         @if (result is not null)
         {
             <section id="result" class="border rounded p-3 my-4" aria-live="polite">
-                <p class="fs-5 fw-semibold mb-1">@T["VacResult", result.Weeks, (result.Rate * 100).ToString("0")]</p>
-                @if (result.Pay is { } pay)
-                {
-                    <p class="mb-1">@T["VacPayAmount", pay.ToString("C2"), (result.Rate * 100).ToString("0"), Model.GrossWages!.Value.ToString("C2")]</p>
-                }
-                <p class="small mb-0">@T["VacHowToPay"]</p>
+                <partial name="_VacationResult" model="Model" />
+                <partial name="_EmailResult" />
             </section>
         }
 

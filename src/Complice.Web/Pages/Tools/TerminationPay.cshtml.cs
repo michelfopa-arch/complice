@@ -10,7 +10,7 @@ namespace Complice.Web.Pages.Tools;
 
 /// <summary>Free public calculator: Ontario minimum notice, termination pay and severance pay. GET form, nothing stored.</summary>
 [EnableRateLimiting("tools")]
-public class TerminationPayModel(IStringLocalizer<SharedResource> t) : PageModel
+public class TerminationPayModel(IStringLocalizer<SharedResource> t, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string? Start { get; set; }
     [BindProperty(SupportsGet = true)] public string? End { get; set; }
@@ -47,4 +47,13 @@ public class TerminationPayModel(IStringLocalizer<SharedResource> t) : PageModel
 
     private static DateOnly? ParseDate(string? value) =>
         DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
+
+    /// <summary>"Email me this result": recomputes the result from the posted inputs, then emails it.</summary>
+    public async Task<IActionResult> OnPostEmailAsync(string? email, bool newsletter, CancellationToken cancellationToken)
+    {
+        var page = OnGet();
+        if (Result is null) return page;
+        await emailer.RespondAsync(this, "termination_pay", "/Pages/Tools/_TerminationResult.cshtml", t["TermTitle"], email, newsletter, true, cancellationToken);
+        return page;
+    }
 }
