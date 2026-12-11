@@ -46,7 +46,7 @@ public sealed class EmailOutboxWorker(
             {
                 try
                 {
-                    await sender.SendAsync(new EmailMessage(email.ToAddress, email.Subject, email.HtmlBody ?? "", email.TextBody ?? ""), cancellationToken);
+                    await sender.SendAsync(new EmailMessage(email.ToAddress, email.Subject, email.HtmlBody ?? "", email.TextBody ?? "", email.ListUnsubscribeUrl), cancellationToken);
                     await outbox.MarkSentAsync(email.EmailOutboxId, cancellationToken);
                 }
                 catch (Exception ex) when (!cancellationToken.IsCancellationRequested)

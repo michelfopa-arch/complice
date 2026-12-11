@@ -1,0 +1,38 @@
+{
+  "slug": "new-hire-written-information-2025",
+  "slugFr": "renseignements-nouveaux-employes-2025",
+  "jurisdiction": "ON",
+  "kind": "change",
+  "date": "2025-07-01",
+  "published": "2026-12-11",
+  "send": false,
+  "obligations": ["new_hire_info"],
+  "guides": ["new-employee-written-information", "hiring-your-first-employee"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" }
+  ],
+  "en": {
+    "title": "Written job information for new employees, since July 1, 2025",
+    "summary": "With 25 or more employees on a new hire's first day, you must give them written job information, such as pay, pay day and expected hours, before that day.",
+    "body": [
+      "Since July 1, 2025, if you have 25 or more employees on a new hire's first day, you must give them in writing, before that day: your legal and operating names, your contact details, where they will work, their starting pay, the pay period and pay day, and the expected hours."
+    ],
+    "steps": [
+      "Prepare a one-page job information sheet for each new hire.",
+      "Give it to them before their first day of work.",
+      "Keep a copy, so you can show what you gave and when."
+    ]
+  },
+  "fr": {
+    "title": "Renseignements écrits pour les nouveaux employés, depuis le 1er juillet 2025",
+    "summary": "Si vous avez 25 employés ou plus le premier jour d'une nouvelle personne, vous devez lui remettre par écrit, avant ce jour, des renseignements sur l'emploi comme le salaire, le jour de paie et les heures prévues.",
+    "body": [
+      "Depuis le 1er juillet 2025, si vous avez 25 employés ou plus le premier jour d'une nouvelle personne, vous devez lui remettre par écrit, avant ce jour : le nom légal et le nom commercial de l'entreprise, ses coordonnées, le lieu de travail, le salaire de départ, la période et le jour de paie, et les heures prévues."
+    ],
+    "steps": [
+      "Préparez une fiche d'une page sur l'emploi pour chaque nouvelle personne.",
+      "Remettez-la avant son premier jour de travail.",
+      "Gardez-en une copie pour pouvoir montrer ce que vous avez remis et quand."
+    ]
+  }
+}

@@ -33,6 +33,8 @@ if (builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"] is { Length: 
 builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
 builder.Services.AddHostedService<ReminderWorker>();
+builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();
+builder.Services.AddHostedService<NewsletterWorker>();
 
 // Payments (AD-10). Without a secret key the billing page says payments are not set up, and the trial and free plan still work.
 var stripe = builder.Configuration.GetSection(StripeOptions.SectionName).Get<StripeOptions>() ?? new();
@@ -83,6 +85,10 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("signing", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1) }));
+    // Newsletter sign-up: each request can email someone, so few per IP address (the database also limits each email address).
+    options.AddPolicy("newsletter", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
     // Free public tools: generous for people, a brake for scrapers.
     options.AddPolicy("tools", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",

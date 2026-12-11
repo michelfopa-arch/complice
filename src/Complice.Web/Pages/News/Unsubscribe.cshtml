@@ -1,0 +1,28 @@
+@page "/news/unsubscribe/{token}"
+@model Complice.Web.Pages.News.UnsubscribeModel
+@{
+    ViewData["Title"] = T["NlUnsubTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-3">@T["NlUnsubTitle"]</h1>
+        @if (Model.Subscriber is null)
+        {
+            <div class="alert alert-warning">@T["NlUnsubInvalid"]</div>
+        }
+        else if (Model.Done || !Model.Subscriber.IsSubscribed)
+        {
+            <div class="alert alert-success">@T["NlUnsubDone", Model.MaskedEmail]</div>
+        }
+        else
+        {
+            <p>@T["NlUnsubText", Model.MaskedEmail]</p>
+            <form method="post">
+                <button type="submit" class="btn btn-outline-danger">@T["NlUnsubscribe"]</button>
+            </form>
+        }
+        <p class="small mt-3"><a asp-page="/News/Index" asp-route-culture="@Model.Culture">← @T["NewsBack"]</a></p>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@page "/news/subscribe"
+@model Complice.Web.Pages.News.SubscribeModel
+@{
+    ViewData["Title"] = T["NlTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        @if (Model.Sent)
+        {
+            <h1 class="h3 mb-3">@T["NlSentTitle"]</h1>
+            <p>@T["NlSentText"]</p>
+            <p class="small"><a asp-page="/News/Index" asp-route-culture="@Model.Culture">← @T["NewsBack"]</a></p>
+        }
+        else
+        {
+            <h1 class="h3 mb-3">@T["NlTitle"]</h1>
+            @if (Model.Error is not null)
+            {
+                <div class="alert alert-warning">@Model.Error</div>
+            }
+            <partial name="_NewsletterSignup" />
+            <p class="small"><a asp-page="/News/Index" asp-route-culture="@Model.Culture">← @T["NewsBack"]</a></p>
+        }
+    </div>
+</div>

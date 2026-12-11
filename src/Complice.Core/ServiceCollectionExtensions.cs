@@ -29,6 +29,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<TeamData>();
         // Explicit factory: the container would otherwise pick the IEnumerable<Guide> constructor and pass no guides.
         services.AddSingleton(_ => new Complice.Core.Guides.GuideLibrary());
+        services.AddSingleton(_ => new Complice.Core.News.NewsLibrary());
+        services.AddSingleton<Complice.Core.News.NewsletterData>();
+        services.AddSingleton(configuration.GetSection(Complice.Core.News.NewsletterOptions.SectionName).Get<Complice.Core.News.NewsletterOptions>() ?? new());
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();

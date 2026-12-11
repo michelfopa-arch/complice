@@ -1,0 +1,40 @@
+{
+  "slug": "accessibility-report-due-december-31-2026",
+  "slugFr": "rapport-accessibilite-31-decembre-2026",
+  "jurisdiction": "ON",
+  "kind": "deadline",
+  "date": "2026-12-31",
+  "published": "2026-12-11",
+  "send": false,
+  "obligations": ["aoda_report"],
+  "guides": [],
+  "sources": [
+    { "en": "Ontario: Accessibility rules for businesses and non-profits", "fr": "Ontario : règles d'accessibilité pour les entreprises et les organismes sans but lucratif", "url": "https://www.ontario.ca/page/accessibility-rules-businesses-and-non-profits" }
+  ],
+  "en": {
+    "title": "Accessibility compliance report due December 31, 2026",
+    "summary": "Businesses and non-profits with 20 or more employees in Ontario must file their accessibility compliance report by December 31, 2026.",
+    "body": [
+      "Under Ontario's accessibility rules, organizations with 20 or more employees file an accessibility compliance report every 3 years. The current deadline is December 31, 2026.",
+      "The report confirms that you meet the accessibility standards that apply to you, such as accessible customer service."
+    ],
+    "steps": [
+      "Check whether you have 20 or more employees in Ontario.",
+      "Review the accessibility rules that apply to your organization.",
+      "File your compliance report by December 31, 2026."
+    ]
+  },
+  "fr": {
+    "title": "Rapport de conformité en matière d'accessibilité dû le 31 décembre 2026",
+    "summary": "Les entreprises et organismes sans but lucratif qui ont 20 employés ou plus en Ontario doivent déposer leur rapport de conformité en matière d'accessibilité au plus tard le 31 décembre 2026.",
+    "body": [
+      "Selon les règles d'accessibilité de l'Ontario, les organisations de 20 employés ou plus déposent un rapport de conformité en matière d'accessibilité tous les 3 ans. L'échéance actuelle est le 31 décembre 2026.",
+      "Le rapport confirme que vous respectez les normes d'accessibilité qui vous visent, comme le service à la clientèle accessible."
+    ],
+    "steps": [
+      "Vérifiez si vous avez 20 employés ou plus en Ontario.",
+      "Revoyez les règles d'accessibilité qui s'appliquent à votre organisation.",
+      "Déposez votre rapport de conformité au plus tard le 31 décembre 2026."
+    ]
+  }
+}

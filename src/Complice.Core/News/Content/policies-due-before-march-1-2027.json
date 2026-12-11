@@ -1,0 +1,45 @@
+{
+  "slug": "policies-due-before-march-1-2027",
+  "slugFr": "politiques-avant-1er-mars-2027",
+  "jurisdiction": "ON",
+  "kind": "deadline",
+  "date": "2027-03-01",
+  "published": "2026-12-11",
+  "send": true,
+  "obligations": ["disconnect_policy", "monitoring_policy"],
+  "guides": ["right-to-disconnect-policy", "electronic-monitoring-policy", "reaching-25-employees"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Written policy on disconnecting from work", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la déconnexion du travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work" },
+    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
+  ],
+  "en": {
+    "title": "25 employees on January 1, 2027? Two written policies are due before March 1",
+    "summary": "Count your employees on January 1, 2027. At 25 or more, you need a written policy on disconnecting from work and one on electronic monitoring before March 1, 2027.",
+    "body": [
+      "Ontario checks your headcount once a year, on January 1. If you have 25 or more employees in Ontario that day, you must have two written policies in place before March 1 of the same year.",
+      "The first covers disconnecting from work: not answering emails and calls outside working hours. The second says whether and how you monitor employees electronically, and for what purposes.",
+      "Part-time employees count. If you already have both policies, check that they still describe what you do."
+    ],
+    "steps": [
+      "Count everyone you employ in Ontario on January 1, 2027, full-time and part-time.",
+      "At 25 or more, write or update your policy on disconnecting from work.",
+      "Write or update your policy on electronic monitoring.",
+      "Have both in place before March 1, 2027, and give your employees a copy."
+    ]
+  },
+  "fr": {
+    "title": "25 employés au 1er janvier 2027? Deux politiques écrites avant le 1er mars",
+    "summary": "Comptez vos employés le 1er janvier 2027. À 25 ou plus, il vous faut une politique écrite sur la déconnexion du travail et une sur la surveillance électronique avant le 1er mars 2027.",
+    "body": [
+      "L'Ontario regarde votre effectif une fois par année, le 1er janvier. Si vous avez 25 employés ou plus en Ontario ce jour-là, vous devez avoir deux politiques écrites avant le 1er mars de la même année.",
+      "La première porte sur la déconnexion du travail : ne pas répondre aux courriels et aux appels en dehors des heures de travail. La seconde indique si et comment vous surveillez électroniquement votre personnel, et à quelles fins.",
+      "Les employés à temps partiel comptent. Si vous avez déjà les deux politiques, vérifiez qu'elles décrivent toujours vos pratiques."
+    ],
+    "steps": [
+      "Comptez toutes les personnes que vous employez en Ontario le 1er janvier 2027, à temps plein et à temps partiel.",
+      "À 25 ou plus, rédigez ou mettez à jour votre politique sur la déconnexion du travail.",
+      "Rédigez ou mettez à jour votre politique sur la surveillance électronique.",
+      "Ayez les deux en place avant le 1er mars 2027 et remettez-en une copie à votre personnel."
+    ]
+  }
+}

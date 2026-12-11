@@ -1,0 +1,26 @@
+@* The newsletter sign-up box. Hidden until Newsletter:MailingAddress is set (every newsletter email must show it). *@
+@inject Complice.Core.News.NewsletterOptions NewsletterOptions
+@{
+    var language = Cultures.Current(Context);
+}
+@if (NewsletterOptions.IsReady)
+{
+    <aside class="my-4 p-4 rounded border" id="newsletter">
+        <h2 class="h5">@T["NlTitle"]</h2>
+        <p class="small">@T["NlConsent"]</p>
+        <form method="post" asp-page="/News/Subscribe" asp-route-culture="@language" class="row g-2 align-items-end">
+            <div class="col-sm-8">
+                <label for="nl-email" class="form-label small">@T["NlEmailLabel"]</label>
+                <input id="nl-email" name="Email" type="email" required maxlength="256" autocomplete="email" class="form-control" />
+            </div>
+            @* Left empty by people; bots that fill every field are ignored. *@
+            <div class="d-none" aria-hidden="true">
+                <label for="nl-website">Website</label>
+                <input id="nl-website" name="Website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="col-sm-4">
+                <button type="submit" class="btn text-white w-100" style="background:#0f6e6a">@T["NlButton"]</button>
+            </div>
+        </form>
+    </aside>
+}

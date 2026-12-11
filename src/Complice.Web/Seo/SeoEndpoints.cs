@@ -1,6 +1,7 @@
 using System.Text;
 using System.Xml.Linq;
 using Complice.Core.Guides;
+using Complice.Core.News;
 using Complice.Core.Rules;
 using Complice.Web.Localization;
 
@@ -18,14 +19,14 @@ public static class SeoEndpoints
         {
             var text = new StringBuilder("User-agent: *\n");
             foreach (var language in Cultures.Supported)
-                foreach (var area in new[] { "app", "account", "sign" })
+                foreach (var area in new[] { "app", "account", "sign", "news/subscribe", "news/confirm", "news/unsubscribe" })
                     text.Append($"Disallow: /{language}/{area}\n");
             text.Append("Disallow: /calendar/\n");
             text.Append($"Sitemap: {Origin(context)}/sitemap.xml\n");
             return Results.Text(text.ToString(), "text/plain");
         });
 
-        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations, GuideLibrary guides) =>
+        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations, GuideLibrary guides, NewsLibrary news) =>
         {
             var jurisdiction = RequestJurisdiction.Get(context);
             var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
@@ -39,6 +40,12 @@ public static class SeoEndpoints
             var pages = paths.Select(p => (Func<string, string>)(_ => p)).ToList();
             if (jurisdiction == "ON")
                 pages.AddRange(guides.All.Select(g => (Func<string, string>)(language => "/guides/" + g.SlugFor(language))));
+            var items = news.For(jurisdiction);
+            if (items.Count > 0)
+            {
+                pages.Add(_ => "/news");
+                pages.AddRange(items.Select(i => (Func<string, string>)(language => "/news/" + i.SlugFor(language))));
+            }
 
             var origin = Origin(context);
             var urls = pages.SelectMany(path => Cultures.Supported.Select(language =>

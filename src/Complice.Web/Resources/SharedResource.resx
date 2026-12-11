@@ -2208,4 +2208,106 @@
   <data name="PublicGuidesTitle" xml:space="preserve">
     <value>Guides on this rule</value>
   </data>
+  <data name="NavNews" xml:space="preserve">
+    <value>Law updates</value>
+  </data>
+  <data name="NewsTitle" xml:space="preserve">
+    <value>What changed in Ontario law</value>
+  </data>
+  <data name="NewsDescription" xml:space="preserve">
+    <value>Recent and upcoming changes to the rules for Ontario employers, with what to do. Free, in English and French.</value>
+  </data>
+  <data name="NewsIntro" xml:space="preserve">
+    <value>Rules that took effect and deadlines coming up for Ontario employers, in plain language, with what to do.</value>
+  </data>
+  <data name="NewsEffective" xml:space="preserve">
+    <value>In force: {0}</value>
+  </data>
+  <data name="NewsDeadline" xml:space="preserve">
+    <value>Deadline: {0}</value>
+  </data>
+  <data name="NewsPublished" xml:space="preserve">
+    <value>Published {0}</value>
+  </data>
+  <data name="NewsStepsTitle" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="NewsGuidesTitle" xml:space="preserve">
+    <value>Guides on this topic</value>
+  </data>
+  <data name="NewsBack" xml:space="preserve">
+    <value>All law updates</value>
+  </data>
+  <data name="NlTitle" xml:space="preserve">
+    <value>Get these updates by email</value>
+  </data>
+  <data name="NlConsent" xml:space="preserve">
+    <value>Complice will email you when a rule for Ontario employers changes or a deadline is coming. A few emails a year, no ads. Unsubscribe at any time with the link in each email.</value>
+  </data>
+  <data name="NlEmailLabel" xml:space="preserve">
+    <value>Your email</value>
+  </data>
+  <data name="NlButton" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="NlSentTitle" xml:space="preserve">
+    <value>Check your email</value>
+  </data>
+  <data name="NlSentText" xml:space="preserve">
+    <value>If this address can receive the updates, we sent it a link to confirm. Nothing is sent until you confirm. The link works for 7 days.</value>
+  </data>
+  <data name="NlConfirmTitle" xml:space="preserve">
+    <value>Confirm your subscription</value>
+  </data>
+  <data name="NlConfirmPageText" xml:space="preserve">
+    <value>Press the button to start receiving Ontario law updates by email.</value>
+  </data>
+  <data name="NlConfirmButton" xml:space="preserve">
+    <value>Confirm my subscription</value>
+  </data>
+  <data name="NlConfirmedText" xml:space="preserve">
+    <value>You are subscribed. You will get an email when a rule for Ontario employers changes or a deadline is coming.</value>
+  </data>
+  <data name="NlAlreadyText" xml:space="preserve">
+    <value>This subscription is already confirmed.</value>
+  </data>
+  <data name="NlExpiredText" xml:space="preserve">
+    <value>This link has expired. Sign up again to get a new one.</value>
+  </data>
+  <data name="NlInvalidText" xml:space="preserve">
+    <value>This link does not work. Sign up again to get a new one.</value>
+  </data>
+  <data name="NlConfirmSubject" xml:space="preserve">
+    <value>Confirm your subscription to Ontario law updates</value>
+  </data>
+  <data name="NlConfirmIntro" xml:space="preserve">
+    <value>You asked to receive emails from Complice when a rule for Ontario employers changes or a deadline is coming.</value>
+  </data>
+  <data name="NlConfirmAction" xml:space="preserve">
+    <value>To start, confirm your subscription. The link works for 7 days.</value>
+  </data>
+  <data name="NlConfirmIgnore" xml:space="preserve">
+    <value>If you did not ask for this, ignore this email: you will not receive anything else.</value>
+  </data>
+  <data name="NlReadMore" xml:space="preserve">
+    <value>Read it on the site</value>
+  </data>
+  <data name="NlWhy" xml:space="preserve">
+    <value>You receive this email because you subscribed to Ontario law updates from Complice.</value>
+  </data>
+  <data name="NlUnsubscribe" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="NlUnsubTitle" xml:space="preserve">
+    <value>Unsubscribe from Ontario law updates</value>
+  </data>
+  <data name="NlUnsubText" xml:space="preserve">
+    <value>Stop the Ontario law update emails to {0}?</value>
+  </data>
+  <data name="NlUnsubDone" xml:space="preserve">
+    <value>Done: {0} will not receive Ontario law updates anymore.</value>
+  </data>
+  <data name="NlUnsubInvalid" xml:space="preserve">
+    <value>This unsubscribe link does not work. Use the link in the most recent email.</value>
+  </data>
 </root>

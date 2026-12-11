@@ -11,3 +11,5 @@ GO
 GRANT EXECUTE ON SCHEMA::[ops] TO [AppExecutor];
 GO
 GRANT EXECUTE ON SCHEMA::[auth] TO [AppExecutor];
+GO
+GRANT EXECUTE ON SCHEMA::[news] TO [AppExecutor];

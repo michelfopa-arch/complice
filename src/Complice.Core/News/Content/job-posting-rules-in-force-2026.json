@@ -1,0 +1,43 @@
+{
+  "slug": "job-posting-rules-in-force-2026",
+  "slugFr": "regles-offres-emploi-en-vigueur-2026",
+  "jurisdiction": "ON",
+  "kind": "change",
+  "date": "2026-01-01",
+  "published": "2026-12-11",
+  "send": false,
+  "obligations": ["job_postings", "ai_disclosure"],
+  "guides": ["ontario-job-posting-rules", "pay-ranges-in-job-postings", "ai-in-hiring-disclosure", "canadian-experience-in-job-postings"],
+  "sources": [
+    { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
+  ],
+  "en": {
+    "title": "New rules for public job postings took effect on January 1, 2026",
+    "summary": "Employers with 25 or more employees must show pay, say whether the job is vacant, disclose AI screening, drop Canadian experience requirements and answer interviewed applicants within 45 days.",
+    "body": [
+      "Since January 1, 2026, if you have 25 or more employees on the day you post a public job ad, the ad must give the expected pay or a pay range of $50,000 or less. Jobs paying over $200,000 a year do not need it.",
+      "The posting must also say whether the job is an existing vacancy and, if you use artificial intelligence to screen, assess or select applicants, say so. It cannot require Canadian experience.",
+      "Applicants you interviewed must hear back within 45 days of their last interview."
+    ],
+    "steps": [
+      "Check each public posting for pay, vacancy and AI statements.",
+      "Remove any Canadian experience requirement.",
+      "Plan a reply to every interviewed applicant within 45 days."
+    ]
+  },
+  "fr": {
+    "title": "De nouvelles règles sur les offres d'emploi publiques sont en vigueur depuis le 1er janvier 2026",
+    "summary": "Les employeurs de 25 employés ou plus doivent indiquer le salaire, préciser si le poste est vacant, mentionner le tri par IA, retirer l'exigence d'expérience canadienne et répondre aux candidatures reçues en entrevue dans les 45 jours.",
+    "body": [
+      "Depuis le 1er janvier 2026, si vous avez 25 employés ou plus le jour où vous publiez une offre d'emploi, l'offre doit indiquer le salaire prévu ou une fourchette d'au plus 50 000 $. Ce n'est pas requis pour les postes payés plus de 200 000 $ par année.",
+      "L'offre doit aussi préciser s'il s'agit d'un poste vacant existant et, si vous utilisez l'intelligence artificielle pour trier, évaluer ou choisir les candidatures, l'indiquer. Elle ne peut pas exiger d'expérience canadienne.",
+      "Les personnes reçues en entrevue doivent avoir de vos nouvelles dans les 45 jours suivant leur dernière entrevue."
+    ],
+    "steps": [
+      "Vérifiez que chaque offre publique indique le salaire, le poste vacant et l'utilisation de l'IA.",
+      "Retirez toute exigence d'expérience canadienne.",
+      "Prévoyez une réponse à chaque personne reçue en entrevue dans les 45 jours."
+    ]
+  }
+}

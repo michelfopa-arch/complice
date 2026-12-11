@@ -1,6 +1,7 @@
 namespace Complice.Core.Email;
 
-public sealed record EmailMessage(string To, string Subject, string HtmlBody, string TextBody);
+/// <param name="ListUnsubscribeUrl">Newsletter emails only: sent as the List-Unsubscribe and List-Unsubscribe-Post headers (RFC 8058).</param>
+public sealed record EmailMessage(string To, string Subject, string HtmlBody, string TextBody, string? ListUnsubscribeUrl = null);
 
 /// <summary>Sends email through the configured provider (AD-8). Only the background outbox sender calls it (AD-9).</summary>
 public interface IEmailSender

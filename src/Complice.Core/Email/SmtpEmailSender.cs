@@ -14,6 +14,11 @@ public sealed class SmtpEmailSender(SmtpOptions options, string from) : IEmailSe
     {
         using var mail = new MailMessage(from, message.To) { Subject = message.Subject, Body = message.TextBody };
         mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, null, MediaTypeNames.Text.Html));
+        if (message.ListUnsubscribeUrl is not null)
+        {
+            mail.Headers.Add("List-Unsubscribe", $"<{message.ListUnsubscribeUrl}>");
+            mail.Headers.Add("List-Unsubscribe-Post", "List-Unsubscribe=One-Click");
+        }
 
         using var client = new SmtpClient(options.Host, options.Port)
         {

@@ -16,6 +16,8 @@ CREATE TABLE [ops].[EmailOutbox]
     [SentUtc]        DATETIME2(0)   NULL,
     [FailedAttempts] TINYINT        NOT NULL CONSTRAINT [DF_EmailOutbox_FailedAttempts] DEFAULT (0),
     [LastError]      NVARCHAR(1000) NULL,
+    -- Newsletter emails only: the one-click unsubscribe address, sent as the List-Unsubscribe header (RFC 8058).
+    [ListUnsubscribeUrl] NVARCHAR(400) NULL,
     CONSTRAINT [PK_EmailOutbox] PRIMARY KEY CLUSTERED ([EmailOutboxId]),
     CONSTRAINT [CK_EmailOutbox_Status] CHECK ([Status] IN ('P', 'C', 'S', 'F'))
 );

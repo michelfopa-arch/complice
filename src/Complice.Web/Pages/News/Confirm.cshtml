@@ -1,0 +1,35 @@
+@page "/news/confirm/{token}"
+@model Complice.Web.Pages.News.ConfirmModel
+@{
+    ViewData["Title"] = T["NlConfirmTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-3">@T["NlConfirmTitle"]</h1>
+        @switch (Model.Outcome)
+        {
+            case null:
+                @* A button, not an automatic confirmation: mail scanners open links without a person. *@
+                <p>@T["NlConfirmPageText"]</p>
+                <form method="post">
+                    <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["NlConfirmButton"]</button>
+                </form>
+                break;
+            case Complice.Core.News.ConfirmOutcome.Confirmed:
+                <div class="alert alert-success">@T["NlConfirmedText"]</div>
+                break;
+            case Complice.Core.News.ConfirmOutcome.AlreadyConfirmed:
+                <div class="alert alert-info">@T["NlAlreadyText"]</div>
+                break;
+            case Complice.Core.News.ConfirmOutcome.Expired:
+                <div class="alert alert-warning">@T["NlExpiredText"]</div>
+                break;
+            default:
+                <div class="alert alert-warning">@T["NlInvalidText"]</div>
+                break;
+        }
+        <p class="small mt-3"><a asp-page="/News/Index" asp-route-culture="@Model.Culture">← @T["NewsBack"]</a></p>
+    </div>
+</div>

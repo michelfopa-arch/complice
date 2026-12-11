@@ -53,6 +53,7 @@
                         @if (RequestJurisdiction.Get(Context) == "ON")
                         {
                             <li class="nav-item"><a class="nav-link" asp-page="/Guides/Index" asp-route-culture="@language">@T["NavGuides"]</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-page="/News/Index" asp-route-culture="@language">@T["NavNews"]</a></li>
                         }
                         <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
                     }

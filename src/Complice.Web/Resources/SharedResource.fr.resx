@@ -2208,4 +2208,106 @@
   <data name="PublicGuidesTitle" xml:space="preserve">
     <value>Guides sur cette règle</value>
   </data>
+  <data name="NavNews" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="NewsTitle" xml:space="preserve">
+    <value>Ce qui a changé dans le droit ontarien</value>
+  </data>
+  <data name="NewsDescription" xml:space="preserve">
+    <value>Les changements récents et à venir dans les règles des employeurs de l&apos;Ontario, avec quoi faire. Gratuit, en français et en anglais.</value>
+  </data>
+  <data name="NewsIntro" xml:space="preserve">
+    <value>Les règles entrées en vigueur et les échéances à venir pour les employeurs de l&apos;Ontario, en langage clair, avec quoi faire.</value>
+  </data>
+  <data name="NewsEffective" xml:space="preserve">
+    <value>En vigueur : {0}</value>
+  </data>
+  <data name="NewsDeadline" xml:space="preserve">
+    <value>Échéance : {0}</value>
+  </data>
+  <data name="NewsPublished" xml:space="preserve">
+    <value>Publié le {0}</value>
+  </data>
+  <data name="NewsStepsTitle" xml:space="preserve">
+    <value>Quoi faire</value>
+  </data>
+  <data name="NewsGuidesTitle" xml:space="preserve">
+    <value>Guides sur ce sujet</value>
+  </data>
+  <data name="NewsBack" xml:space="preserve">
+    <value>Toutes les nouveautés</value>
+  </data>
+  <data name="NlTitle" xml:space="preserve">
+    <value>Recevez ces nouveautés par courriel</value>
+  </data>
+  <data name="NlConsent" xml:space="preserve">
+    <value>Complice vous écrira quand une règle touchant les employeurs de l&apos;Ontario change ou qu&apos;une échéance approche. Quelques courriels par année, sans publicité. Désabonnez-vous en tout temps avec le lien dans chaque courriel.</value>
+  </data>
+  <data name="NlEmailLabel" xml:space="preserve">
+    <value>Votre courriel</value>
+  </data>
+  <data name="NlButton" xml:space="preserve">
+    <value>M&apos;abonner</value>
+  </data>
+  <data name="NlSentTitle" xml:space="preserve">
+    <value>Vérifiez vos courriels</value>
+  </data>
+  <data name="NlSentText" xml:space="preserve">
+    <value>Si cette adresse peut recevoir les nouveautés, nous y avons envoyé un lien de confirmation. Rien n&apos;est envoyé avant votre confirmation. Le lien est valide 7 jours.</value>
+  </data>
+  <data name="NlConfirmTitle" xml:space="preserve">
+    <value>Confirmez votre abonnement</value>
+  </data>
+  <data name="NlConfirmPageText" xml:space="preserve">
+    <value>Appuyez sur le bouton pour commencer à recevoir les nouveautés du droit ontarien par courriel.</value>
+  </data>
+  <data name="NlConfirmButton" xml:space="preserve">
+    <value>Confirmer mon abonnement</value>
+  </data>
+  <data name="NlConfirmedText" xml:space="preserve">
+    <value>Votre abonnement est confirmé. Vous recevrez un courriel quand une règle touchant les employeurs de l&apos;Ontario change ou qu&apos;une échéance approche.</value>
+  </data>
+  <data name="NlAlreadyText" xml:space="preserve">
+    <value>Cet abonnement est déjà confirmé.</value>
+  </data>
+  <data name="NlExpiredText" xml:space="preserve">
+    <value>Ce lien est expiré. Inscrivez-vous de nouveau pour en recevoir un autre.</value>
+  </data>
+  <data name="NlInvalidText" xml:space="preserve">
+    <value>Ce lien ne fonctionne pas. Inscrivez-vous de nouveau pour en recevoir un autre.</value>
+  </data>
+  <data name="NlConfirmSubject" xml:space="preserve">
+    <value>Confirmez votre abonnement aux nouveautés du droit ontarien</value>
+  </data>
+  <data name="NlConfirmIntro" xml:space="preserve">
+    <value>Vous avez demandé à recevoir des courriels de Complice quand une règle touchant les employeurs de l&apos;Ontario change ou qu&apos;une échéance approche.</value>
+  </data>
+  <data name="NlConfirmAction" xml:space="preserve">
+    <value>Pour commencer, confirmez votre abonnement. Le lien est valide 7 jours.</value>
+  </data>
+  <data name="NlConfirmIgnore" xml:space="preserve">
+    <value>Si vous n&apos;avez rien demandé, ignorez ce courriel : vous ne recevrez rien d&apos;autre.</value>
+  </data>
+  <data name="NlReadMore" xml:space="preserve">
+    <value>Lire sur le site</value>
+  </data>
+  <data name="NlWhy" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que cette adresse est inscrite aux nouveautés du droit ontarien de Complice.</value>
+  </data>
+  <data name="NlUnsubscribe" xml:space="preserve">
+    <value>Se désabonner</value>
+  </data>
+  <data name="NlUnsubTitle" xml:space="preserve">
+    <value>Se désabonner des nouveautés du droit ontarien</value>
+  </data>
+  <data name="NlUnsubText" xml:space="preserve">
+    <value>Arrêter les courriels sur les nouveautés du droit ontarien envoyés à {0}?</value>
+  </data>
+  <data name="NlUnsubDone" xml:space="preserve">
+    <value>C&apos;est fait : {0} ne recevra plus les nouveautés du droit ontarien.</value>
+  </data>
+  <data name="NlUnsubInvalid" xml:space="preserve">
+    <value>Ce lien de désabonnement ne fonctionne pas. Utilisez le lien du courriel le plus récent.</value>
+  </data>
 </root>

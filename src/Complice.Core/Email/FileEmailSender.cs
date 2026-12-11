@@ -26,6 +26,7 @@ public sealed class FileEmailSender : IEmailSender
             .AppendLine($"To: {message.To}")
             .AppendLine($"Subject: =?utf-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(message.Subject))}?=")
             .AppendLine($"Date: {DateTimeOffset.UtcNow:R}")
+            .Append(message.ListUnsubscribeUrl is null ? "" : $"List-Unsubscribe: <{message.ListUnsubscribeUrl}>\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n")
             .AppendLine("MIME-Version: 1.0")
             .AppendLine($"Content-Type: multipart/alternative; boundary=\"{boundary}\"")
             .AppendLine()

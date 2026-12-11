@@ -1,0 +1,30 @@
+@page "/news"
+@model Complice.Web.Pages.News.IndexModel
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["NewsTitle"];
+    ViewData["Description"] = T["NewsDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["NewsTitle"]</h1>
+        <p class="lead fs-6">@T["NewsIntro"]</p>
+
+        <ul class="list-unstyled mt-4">
+            @foreach (var item in Model.Items)
+            {
+                var text = item.Text(culture);
+                <li class="mb-4">
+                    <div class="small text-muted">@T[item.Kind == "deadline" ? "NewsDeadline" : "NewsEffective", item.Date.ToLongText()]</div>
+                    <a class="fw-semibold" style="color:#0f6e6a" asp-page="/News/Detail" asp-route-culture="@culture" asp-route-slug="@item.SlugFor(culture)">@text.Title</a>
+                    <div class="small">@text.Summary</div>
+                </li>
+            }
+        </ul>
+
+        <partial name="_NewsletterSignup" />
+
+        <p class="small text-muted mt-4">@T["PublicDisclaimer"]</p>
+    </div>
+</div>

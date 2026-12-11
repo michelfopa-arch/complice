@@ -205,6 +205,18 @@ flowchart LR
 - **Rule:** Every setup step for Azure, the database, Stripe, DNS and email is a PowerShell script in `scripts/` using the official CLIs (`az`, `stripe`, `sqlpackage`). Each script is safe to run again: it creates what is missing and updates the rest. A new setup step goes into a script, never into a portal. Only these steps stay manual: creating accounts, signing in (`az login`, `stripe login`), entering payment or bank details, buying a domain, and entering the Azure name servers at the registrar once per domain.
 - **Why:** owner requirement (2026-12-11). One person runs the product from two laptops; a scripted setup can be repeated, reviewed in git and rebuilt after a mistake.
 
+### AD-18 — The newsletter follows Canada's anti-spam law (CASL) `[ADOPTED]`
+- **Binds:** news, ops
+- **Prevents:** emailing people who never agreed, unsubscribes that do not work, and old items sent by surprise.
+- **Rule:**
+  - **Content:** news items live in JSON files beside the guides (`Complice.Core/News/Content`), with a slug per language.
+  - **Sign-up:** double opt-in. `news.Subscriber` keeps the consent record: the wording shown, when it was asked for, and when it was confirmed. Requests never confirmed are deleted after 30 days.
+  - **Every newsletter email** names the sender, gives the mailing address (`Newsletter:MailingAddress`) and carries a personal unsubscribe link. It also has the `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click unsubscribe (RFC 8058).
+  - **Unsubscribe** takes effect at once and drops waiting newsletter emails.
+  - **Sending:** an item marked `send` goes out once (`news.Issue`), only within `SendWithinDays` of its publish date.
+  - **Without a mailing address,** the sign-up form is hidden and nothing is sent.
+- **Why:** roadmap item #9 (2026-12-11). CASL needs proof of consent, sender identification and an unsubscribe that works, processed within 10 business days.
+
 ## Consistency conventions
 
 | Concern | Convention |
