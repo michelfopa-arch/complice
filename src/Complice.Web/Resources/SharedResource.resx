@@ -1509,4 +1509,28 @@
   <data name="ReminderDeadlinePassedItem" xml:space="preserve">
     <value>{0} (the deadline was {1})</value>
   </data>
+  <data name="TranslateHint" xml:space="preserve">
+    <value>Write it in English and in French so each version reads well. One language is enough to adopt the policy.</value>
+  </data>
+  <data name="PreviewInOther" xml:space="preserve">
+    <value>Preview in French</value>
+  </data>
+  <data name="PreviewInPage" xml:space="preserve">
+    <value>Back to English</value>
+  </data>
+  <data name="PreviewOtherLanguage" xml:space="preserve">
+    <value>French version</value>
+  </data>
+  <data name="Untranslated_fr" xml:space="preserve">
+    <value>{0} employee(s) read this policy in French, but some answers are not written in French yet: {1}. Until they are, the French version shows them in English.</value>
+  </data>
+  <data name="Untranslated_en" xml:space="preserve">
+    <value>{0} employee(s) read this policy in English, but some answers are not written in English yet: {1}. Until they are, the English version shows them in French.</value>
+  </data>
+  <data name="AddTranslation_fr" xml:space="preserve">
+    <value>Add the French answers</value>
+  </data>
+  <data name="AddTranslation_en" xml:space="preserve">
+    <value>Add the English answers</value>
+  </data>
 </root>

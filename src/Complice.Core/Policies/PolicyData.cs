@@ -27,9 +27,11 @@ public sealed record PolicySummary
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
 
+/// <param name="IsTranslatable">The answer is words to translate (a job title, a description): the business can give
+/// it in English and in French. Otherwise one answer serves both languages (a name, a phone number).</param>
 public sealed record TemplateField(
     string FieldCode, int SortOrder, string LabelEn, string LabelFr, string? HintEn, string? HintFr,
-    bool IsRequired, int MaxLength, string? DefaultValue)
+    bool IsRequired, int MaxLength, string? DefaultValue, bool IsTranslatable = false)
 {
     public string Label(string culture) => culture == "fr" ? LabelFr : LabelEn;
     public string? Hint(string culture) => culture == "fr" ? HintFr : HintEn;
@@ -106,6 +108,83 @@ public static class PolicyValues
         var text = System.Text.RegularExpressions.Regex.Replace(value ?? "", @"\s+", " ").Trim();
         return text.Length > maxLength ? text[..maxLength] : text;
     }
+
+    // Answers to a field to translate are kept per language, as "field_code:en" and "field_code:fr".
+    // A plain "field_code" is an answer for both languages: every other field, and answers saved before
+    // the two boxes existed.
+    public static readonly string[] Languages = ["en", "fr"];
+
+    /// <summary>The key of a field's answer in one language, for example "signed_by_title:fr".</summary>
+    public static string Key(string fieldCode, string culture) => $"{fieldCode}:{culture}";
+
+    /// <summary>Every key a field's answers can be saved under: for both languages, then one per language.</summary>
+    public static IEnumerable<string> Keys(string fieldCode) => Languages.Select(c => Key(fieldCode, c)).Prepend(fieldCode);
+
+    /// <summary>
+    /// The answer to show in <paramref name="culture"/>: the answer in that language, else the one in the other
+    /// language, else the answer for both. Null when there is none.
+    /// </summary>
+    public static string? Answer(IReadOnlyDictionary<string, string?> values, string fieldCode, string culture)
+    {
+        var other = culture == "fr" ? "en" : "fr";
+        return new[] { Key(fieldCode, culture), Key(fieldCode, other), fieldCode }
+            .Select(key => values.GetValueOrDefault(key)?.Trim())
+            .FirstOrDefault(value => !string.IsNullOrEmpty(value));
+    }
+
+    /// <summary>True when the field has an answer in at least one language.</summary>
+    public static bool HasAnswer(IReadOnlyDictionary<string, string?> values, string fieldCode) =>
+        Answer(values, fieldCode, "en") is not null;
+
+    /// <summary>The answers as the text in <paramref name="culture"/> uses them: each field code holds its answer in that language.</summary>
+    public static Dictionary<string, string?> ForCulture(IReadOnlyDictionary<string, string?> values, string culture)
+    {
+        var resolved = new Dictionary<string, string?>(values);
+        foreach (var fieldCode in values.Keys.Select(FieldCodeOf).OfType<string>().Distinct())
+            resolved[fieldCode] = Answer(values, fieldCode, culture);
+        return resolved;
+    }
+
+    /// <summary>The answers to save for one field from a form: one per language for a field to translate, else one.</summary>
+    public static IEnumerable<KeyValuePair<string, string>> FromForm(TemplateField field, IReadOnlyDictionary<string, string?> form) =>
+        field.IsTranslatable
+            ? Languages.Select(culture => KeyValuePair.Create(Key(field.FieldCode, culture), Clean(form.GetValueOrDefault(Key(field.FieldCode, culture)), field.MaxLength)))
+            : [KeyValuePair.Create(field.FieldCode, Clean(form.GetValueOrDefault(field.FieldCode), field.MaxLength))];
+
+    /// <summary>
+    /// The boxes of a form for one field, filled from earlier answers, else the field's default. An earlier answer
+    /// saved before the two boxes existed goes in the box of <paramref name="culture"/>, the language it was likely typed in.
+    /// </summary>
+    public static IEnumerable<KeyValuePair<string, string?>> ToForm(TemplateField field, IReadOnlyDictionary<string, string?> previous, string culture)
+    {
+        static string? Filled(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
+        if (!field.IsTranslatable)
+        {
+            yield return KeyValuePair.Create(field.FieldCode, Filled(previous.GetValueOrDefault(field.FieldCode)) ?? field.DefaultValue);
+            yield break;
+        }
+        var anyLanguage = Languages.Any(c => Filled(previous.GetValueOrDefault(Key(field.FieldCode, c))) is not null);
+        foreach (var language in Languages)
+        {
+            var value = Filled(previous.GetValueOrDefault(Key(field.FieldCode, language)));
+            if (!anyLanguage) value = language == culture ? Filled(previous.GetValueOrDefault(field.FieldCode)) ?? field.DefaultValue : field.DefaultValue;
+            yield return KeyValuePair.Create(Key(field.FieldCode, language), value);
+        }
+    }
+
+    /// <summary>
+    /// Fields to translate that have an answer, but none written in <paramref name="culture"/>: the text in that
+    /// language shows them in the other language.
+    /// </summary>
+    public static IReadOnlyList<TemplateField> Untranslated(IEnumerable<TemplateField> fields, IReadOnlyDictionary<string, string?> values, string culture) =>
+        fields.Where(f => f.IsTranslatable && HasAnswer(values, f.FieldCode)
+                          && string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(f.FieldCode, culture))))
+              .ToList();
+
+    private static string? FieldCodeOf(string key) =>
+        Languages.Select(c => ":" + c).FirstOrDefault(suffix => key.EndsWith(suffix, StringComparison.Ordinal)) is { } s
+            ? key[..^s.Length]
+            : null;
 }
 
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);

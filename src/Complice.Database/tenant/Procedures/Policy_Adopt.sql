@@ -1,4 +1,5 @@
 -- Adopts the current version of a template with the business's answers (@ValuesJson: {"field_code":"value"}).
+-- A field to translate is answered per language ("field_code:en", "field_code:fr"): one language is enough.
 -- Always inserts (AD-7). When the template's obligation applies to the business, also records it as done
 -- on @AdoptedOn. Returns the new AdoptedPolicyId.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT,
@@ -34,7 +35,10 @@ BEGIN
     IF ISJSON(@ValuesJson) <> 1 OR EXISTS
         (SELECT 1 FROM [rules].[TemplateField] f
          WHERE f.[TemplateVersionId] = @TemplateVersionId AND f.[IsRequired] = 1
-           AND NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N'"'))), N'') IS NULL)
+           AND COALESCE(
+                   NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N'"'))), N''),
+                   NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N':en"'))), N''),
+                   NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N':fr"'))), N'')) IS NULL)
         THROW 50040, N'FIELDS_MISSING', 1;
 
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')

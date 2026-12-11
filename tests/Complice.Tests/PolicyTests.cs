@@ -123,6 +123,27 @@ public class PolicyDatabaseTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Job_titles_and_descriptions_are_answered_per_language_and_one_language_is_enough()
+    {
+        var template = (await _policies.GetVersionAsync("ON", "monitoring_policy"))!;
+        Assert.Equal(["methods", "circumstances", "purposes", "contact_title", "signed_by_title"],
+            template.Fields.Where(f => f.IsTranslatable).Select(f => f.FieldCode));
+
+        var values = template.Fields.Where(f => !f.IsTranslatable).ToDictionary(f => f.FieldCode, f => "Sophie");
+        foreach (var field in template.Fields.Where(f => f.IsTranslatable))
+            values[PolicyValues.Key(field.FieldCode, "fr")] = $"Réponse {field.FieldCode}";
+
+        var result = await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, values, Today);
+
+        Assert.Equal(AdoptStatus.Adopted, result.Status);
+        var latest = (await _policies.GetLatestAdoptionAsync(_tenantId, "monitoring_policy"))!;
+        Assert.Equal("Réponse methods", PolicyValues.Answer(latest.Values, "methods", "en"));
+
+        values.Remove(PolicyValues.Key("methods", "fr"));
+        Assert.Equal(AdoptStatus.FieldsMissing, (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, values, Today)).Status);
+    }
+
+    [Fact]
     public async Task Adopting_again_adds_a_row_and_the_latest_is_in_force()
     {
         var template = (await _policies.GetVersionAsync("ON", "ohs_policy"))!;

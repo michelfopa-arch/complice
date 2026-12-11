@@ -20,6 +20,13 @@
             <a asp-page="/App/PolicyUpdate" asp-route-culture="@culture" asp-route-code="@Model.Code">@T["UpdSeeChanges"]</a>
         </div>
     }
+    @foreach (var gap in Model.Untranslated)
+    {
+        <div class="alert alert-info">
+            @T[$"Untranslated_{gap.Culture}", gap.Employees, string.Join(" · ", gap.Fields.Select(f => f.Label(culture)))]
+            <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code">@T[$"AddTranslation_{gap.Culture}"]</a>
+        </div>
+    }
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <span class="small text-muted">@T["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]</span>
         <span class="d-flex gap-2">

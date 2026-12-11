@@ -18,33 +18,12 @@
 
 <div class="row g-4">
     <div class="col-lg-4">
-        <form method="post">
+        <form method="post" id="policy-form">
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
             <p class="small text-muted">@T["PolicyFormIntro"]</p>
             @foreach (var field in template.Fields)
             {
-                var name = $"Values[{field.FieldCode}]";
-                var id = $"field-{field.FieldCode}";
-                <div class="mb-3">
-                    <label for="@id" class="form-label small fw-semibold">@field.Label(culture)</label>
-                    @if (field.MaxLength > 200)
-                    {
-                        <textarea id="@id" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@field.IsRequired">@Model.Values.GetValueOrDefault(field.FieldCode)</textarea>
-                    }
-                    else
-                    {
-                        <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
-                               maxlength="@field.MaxLength" required="@field.IsRequired" />
-                    }
-                    @if (field.Hint(culture) is { } hint)
-                    {
-                        <div class="form-text">@hint</div>
-                    }
-                    @if (ViewData.ModelState[name]?.Errors.FirstOrDefault() is { } error)
-                    {
-                        <div class="text-danger small">@error.ErrorMessage</div>
-                    }
-                </div>
+                <partial name="_PolicyField" model="new Complice.Web.Pages.App.PolicyFieldInput(field, Model.Values, culture)" />
             }
             <div class="mb-3">
                 <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>
@@ -52,14 +31,19 @@
                 <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <button type="submit" asp-page-handler="Preview" formnovalidate class="btn btn-outline-secondary">@T["PreviewButton"]</button>
+                <button type="submit" asp-page-handler="Preview" name="PreviewIn" value="@culture" formnovalidate class="btn btn-outline-secondary">@T["PreviewButton"]</button>
                 <button type="submit" asp-page-handler="Adopt" class="btn text-white" style="background:#0f6e6a">@T["AdoptButton"]</button>
             </div>
         </form>
     </div>
     <div class="col-lg-8">
         <div class="border rounded p-4 bg-white">
-            <div class="small text-muted text-uppercase mb-2">@T["PreviewTitle"]</div>
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+                <div class="small text-muted text-uppercase">@T["PreviewTitle"]@(Model.PreviewCulture != culture ? $" · {T["PreviewOtherLanguage"]}" : "")</div>
+                <button type="submit" form="policy-form" asp-page-handler="Preview" name="PreviewIn"
+                        value="@(Model.PreviewCulture == culture ? Model.OtherCulture : culture)" formnovalidate
+                        class="btn btn-link btn-sm p-0">@(Model.PreviewCulture == culture ? T["PreviewInOther"] : T["PreviewInPage"])</button>
+            </div>
             <partial name="_PolicyDocument" model="Model.Preview" />
         </div>
         <p class="small text-muted mt-2">@T["PolicyDisclaimer"]</p>

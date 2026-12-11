@@ -9,7 +9,8 @@ public sealed record BlockChange(ChangeKind Kind, DocumentBlock Block);
 public sealed record ChangeGroup(DocumentBlock? Heading, IReadOnlyList<BlockChange> Changes);
 
 /// <summary>What adopting a newer version of a template takes: the answers carried over and the blanks still to fill.</summary>
-/// <param name="Values">An answer for every field of the new version: the earlier answer, else the field's default, else empty.</param>
+/// <param name="Values">The answers for the new version's fields: the earlier ones (in each language for a field to translate),
+/// else the field's default under its code, else empty.</param>
 /// <param name="NewFields">Fields the earlier version did not have.</param>
 /// <param name="MissingFields">Required fields still empty after carrying the answers over: the business must fill them.</param>
 public sealed record PolicyUpdatePlan(
@@ -24,13 +25,20 @@ public static class PolicyUpdate
         var values = new Dictionary<string, string?>(StringComparer.Ordinal);
         foreach (var field in to.Fields)
         {
-            var value = previous.GetValueOrDefault(field.FieldCode);
-            values[field.FieldCode] = string.IsNullOrWhiteSpace(value) ? field.DefaultValue : value;
+            // Every answer the field had: for both languages, or one per language.
+            var carried = false;
+            foreach (var key in PolicyValues.Keys(field.FieldCode))
+            {
+                if (string.IsNullOrWhiteSpace(previous.GetValueOrDefault(key))) continue;
+                values[key] = previous[key];
+                carried = true;
+            }
+            if (!carried) values[field.FieldCode] = field.DefaultValue;
         }
         return new PolicyUpdatePlan(
             values,
             to.Fields.Where(f => !known.Contains(f.FieldCode)).ToList(),
-            to.Fields.Where(f => f.IsRequired && string.IsNullOrWhiteSpace(values[f.FieldCode])).ToList());
+            to.Fields.Where(f => f.IsRequired && !PolicyValues.HasAnswer(values, f.FieldCode)).ToList());
     }
 
     /// <summary>

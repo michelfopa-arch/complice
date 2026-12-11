@@ -11,6 +11,9 @@ CREATE TABLE [rules].[TemplateField]
     [IsRequired]        BIT            NOT NULL,
     [MaxLength]         INT            NOT NULL CONSTRAINT [DF_TemplateField_MaxLength] DEFAULT (100),
     [DefaultValue]      NVARCHAR(200)  NULL,
+    -- 1: the answer is words to translate (a job title, a description), so the business can give it in
+    -- English and in French. 0: the same in both languages (a name, a phone number).
+    [IsTranslatable]    BIT            NOT NULL CONSTRAINT [DF_TemplateField_IsTranslatable] DEFAULT (0),
     CONSTRAINT [PK_TemplateField] PRIMARY KEY CLUSTERED ([TemplateVersionId], [FieldCode]),
     CONSTRAINT [FK_TemplateField_TemplateVersion] FOREIGN KEY ([TemplateVersionId]) REFERENCES [rules].[TemplateVersion] ([TemplateVersionId])
 );

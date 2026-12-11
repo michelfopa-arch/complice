@@ -22,7 +22,7 @@ BEGIN
     WHERE v.[TemplateVersionId] = @TemplateVersionId
       AND t.[JurisdictionCode] = @JurisdictionCode AND t.[TemplateCode] = @TemplateCode;
 
-    SELECT f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue]
+    SELECT f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
     FROM [rules].[TemplateField] f
     JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = f.[TemplateVersionId]
     JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]

@@ -264,3 +264,17 @@ FROM @TemplateField f
 JOIN [rules].[Template] t ON t.[JurisdictionCode] = 'ON' AND t.[TemplateCode] = f.[Code]
 JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = f.[VersionLabel]
 WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+
+-- Answers that are words to translate get an English and a French box. Names and numbers stay one box.
+-- This flag only changes the form, not the published text, so it is set on existing versions too.
+DECLARE @Translatable TABLE ([FieldCode] VARCHAR(40) PRIMARY KEY);
+INSERT INTO @Translatable VALUES
+    ('signed_by_title'), ('report_to_title'), ('alternate_title'), ('contact_title'),
+    ('methods'), ('circumstances'), ('purposes');
+
+UPDATE f SET [IsTranslatable] = CASE WHEN x.[FieldCode] IS NULL THEN 0 ELSE 1 END
+FROM [rules].[TemplateField] f
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = f.[TemplateVersionId]
+JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId] AND t.[JurisdictionCode] = 'ON'
+LEFT JOIN @Translatable x ON x.[FieldCode] = f.[FieldCode]
+WHERE f.[IsTranslatable] <> CASE WHEN x.[FieldCode] IS NULL THEN 0 ELSE 1 END;

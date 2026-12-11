@@ -77,28 +77,7 @@
                 <p class="fw-semibold mb-2">@T["UpdNewFields"]</p>
                 @foreach (var field in plan.MissingFields)
                 {
-                    var name = $"Values[{field.FieldCode}]";
-                    var id = $"field-{field.FieldCode}";
-                    <div class="mb-3">
-                        <label for="@id" class="form-label small fw-semibold">@field.Label(culture)</label>
-                        @if (field.MaxLength > 200)
-                        {
-                            <textarea id="@id" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@field.IsRequired">@Model.Values.GetValueOrDefault(field.FieldCode)</textarea>
-                        }
-                        else
-                        {
-                            <input id="@id" name="@name" value="@Model.Values.GetValueOrDefault(field.FieldCode)" class="form-control"
-                                   maxlength="@field.MaxLength" required="@field.IsRequired" />
-                        }
-                        @if (field.Hint(culture) is { } hint)
-                        {
-                            <div class="form-text">@hint</div>
-                        }
-                        @if (ViewData.ModelState[name]?.Errors.FirstOrDefault() is { } error)
-                        {
-                            <div class="text-danger small">@error.ErrorMessage</div>
-                        }
-                    </div>
+                    <partial name="_PolicyField" model="new Complice.Web.Pages.App.PolicyFieldInput(field, Model.Values, culture)" />
                 }
             }
             <p class="small mb-2">@T["UpdKeepsAnswers"]</p>

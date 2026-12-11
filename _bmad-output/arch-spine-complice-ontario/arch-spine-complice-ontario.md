@@ -180,6 +180,7 @@ flowchart LR
 - **Rule:** URLs carry the language: `/en/…` and `/fr/…`, with a slug per language for guide pages and `hreflang` links between the twins. The bare domain redirects to the saved preference, then the browser language, then the province default (`en` for Ontario, `fr` for Québec).
 - **Rule:** Interface text lives in `.resx` resource files (`SharedResource.resx`, `SharedResource.fr.resx`). A test fails when a key is missing in either language.
 - **Rule:** Database content uses `<Entity>Text` tables with `Culture` in `en`, `fr`. Procedures take `@Culture`. A rule, obligation or template version cannot be published until both languages exist: no silent fallback for legal content.
+- **Rule:** A business's answers to template fields marked `IsTranslatable` (job titles, descriptions) are saved per language as `field:en` and `field:fr`; names and numbers are saved once. One language is enough to adopt. Until the other is written, that language's text shows the answer as typed, and the policy page tells the owner which employees read it in that language.
 - **Rule:** Emails go out in the recipient's `PreferredCulture`. An acknowledgment records the language of the text signed, with that text's hash.
 - **Rule:** Dates and amounts use `en-CA` or `fr-CA` formatting. Law names and links in French use the official French versions on e-Laws.
 

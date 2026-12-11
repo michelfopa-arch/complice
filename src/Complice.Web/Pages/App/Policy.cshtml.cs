@@ -8,6 +8,9 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
+/// <summary>One blank of a policy form: its answers so far (by key) and the page's language.</summary>
+public sealed record PolicyFieldInput(TemplateField Field, IReadOnlyDictionary<string, string?> Values, string Culture);
+
 /// <summary>Fill in a template, preview it in the page's language, and adopt it (AD-6, AD-7).</summary>
 public class PolicyModel(PolicyData policies, BusinessData business, IStringLocalizer<SharedResource> t) : PageModel
 {
@@ -16,12 +19,16 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
     [BindProperty(SupportsGet = true)] public string Code { get; set; } = "";
     [BindProperty] public Dictionary<string, string?> Values { get; set; } = new();
     [BindProperty] public DateOnly? AdoptedOn { get; set; }
+    /// <summary>The language of the preview, from the preview buttons: the page's language unless the other one is asked for.</summary>
+    [BindProperty] public string? PreviewIn { get; set; }
 
     public TemplateVersion? Template { get; private set; }
     public AdoptedPolicy? Latest { get; private set; }
     public IReadOnlyList<DocumentBlock> Preview { get; private set; } = [];
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
+    public string OtherCulture => Culture == "fr" ? "en" : "fr";
+    public string PreviewCulture => PreviewIn == OtherCulture ? OtherCulture : Culture;
 
     private BusinessProfile? _business;
 
@@ -30,7 +37,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
 
         var previous = Latest?.Values ?? [];
-        Values = Template!.Fields.ToDictionary(f => f.FieldCode, f => previous.GetValueOrDefault(f.FieldCode) ?? f.DefaultValue);
+        Values = Template!.Fields.SelectMany(f => PolicyValues.ToForm(f, previous, Culture)).ToDictionary();
         AdoptedOn = Today;
         BuildPreview();
         return Page();
@@ -51,9 +58,9 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
         var values = new Dictionary<string, string>();
         foreach (var field in Template!.Fields)
         {
-            var value = PolicyValues.Clean(Values.GetValueOrDefault(field.FieldCode), field.MaxLength);
-            if (field.IsRequired && value.Length == 0) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
-            values[field.FieldCode] = value;
+            var answers = PolicyValues.FromForm(field, Values).ToList();
+            if (field.IsRequired && answers.All(a => a.Value.Length == 0)) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
+            foreach (var (key, value) in answers) values[key] = value;
         }
         if (AdoptedOn is null) ModelState.AddModelError(nameof(AdoptedOn), t["DateRequired"]);
         else if (AdoptedOn > Today) ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
@@ -88,15 +95,14 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
 
     private void BuildPreview()
     {
-        var values = new Dictionary<string, string?>(Values)
-        {
-            [TemplateRenderer.BusinessNameField] = _business!.LegalName,
-            [TemplateRenderer.AdoptedOnField] = AdoptedOn?.ToLongText(),
-        };
+        var language = PreviewCulture;
+        var values = PolicyValues.ForCulture(Values, language);
+        values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
+        values[TemplateRenderer.AdoptedOnField] = AdoptedOn?.ToLongText(language);
         if (AdoptedOn is { } on && DateOnly.TryParseExact(PolicyValues.PreparedOn(Latest, on), "yyyy-MM-dd", out var preparedOn))
-            values[TemplateRenderer.PreparedOnField] = preparedOn.ToLongText();
+            values[TemplateRenderer.PreparedOnField] = preparedOn.ToLongText(language);
         var labels = Template!.Fields.ToDictionary(f => f.FieldCode, f => f.Label(Culture));
-        Preview = TemplateRenderer.Render(Template.Body(Culture), values,
+        Preview = TemplateRenderer.Render(Template.Body(language), values,
             field => $"[{labels.GetValueOrDefault(field) ?? t["AdoptedOnLabel"]}]");
     }
 

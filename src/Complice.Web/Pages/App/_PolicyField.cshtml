@@ -1,0 +1,51 @@
+@using Complice.Core.Policies
+@model Complice.Web.Pages.App.PolicyFieldInput
+@{
+    // One box, or for words to translate one box per language, the page's language first.
+    var field = Model.Field;
+    var culture = Model.Culture;
+    var boxes = field.IsTranslatable
+        ? PolicyValues.Languages.OrderBy(c => c == culture ? 0 : 1).Select(c => (Key: PolicyValues.Key(field.FieldCode, c), Language: (string?)c)).ToList()
+        : [(Key: field.FieldCode, Language: (string?)null)];
+    string Id(string key) => "field-" + key.Replace(':', '-');
+    var errors = boxes.Select(b => b.Key).Prepend(field.FieldCode).Distinct()
+        .SelectMany(key => ViewData.ModelState[$"Values[{key}]"]?.Errors ?? [])
+        .Select(e => e.ErrorMessage).Distinct();
+}
+<div class="mb-3">
+    <label for="@Id(boxes[0].Key)" class="form-label small fw-semibold">@field.Label(culture)</label>
+    @foreach (var box in boxes)
+    {
+        var name = $"Values[{box.Key}]";
+        var value = Model.Values.GetValueOrDefault(box.Key);
+        var required = field.IsRequired && box.Language is null;
+        <div class="@(box.Language is null ? "" : "input-group mb-1")">
+            @if (box.Language is { } language)
+            {
+                <span class="input-group-text small" title="@(language == "fr" ? "Français" : "English")">@language.ToUpperInvariant()</span>
+            }
+            @if (field.MaxLength > 200)
+            {
+                <textarea id="@Id(box.Key)" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@required"
+                          lang="@box.Language" aria-label="@(box.Language is null ? null : $"{field.Label(culture)} ({(box.Language == "fr" ? "Français" : "English")})")">@value</textarea>
+            }
+            else
+            {
+                <input id="@Id(box.Key)" name="@name" value="@value" class="form-control" maxlength="@field.MaxLength" required="@required"
+                       lang="@box.Language" aria-label="@(box.Language is null ? null : $"{field.Label(culture)} ({(box.Language == "fr" ? "Français" : "English")})")" />
+            }
+        </div>
+    }
+    @if (field.Hint(culture) is { } hint)
+    {
+        <div class="form-text">@hint</div>
+    }
+    @if (field.IsTranslatable)
+    {
+        <div class="form-text">@T["TranslateHint"]</div>
+    }
+    @foreach (var error in errors)
+    {
+        <div class="text-danger small">@error</div>
+    }
+</div>

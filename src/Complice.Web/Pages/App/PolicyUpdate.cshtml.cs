@@ -36,7 +36,7 @@ public class PolicyUpdateModel(
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
-        Values = Plan!.MissingFields.ToDictionary(f => f.FieldCode, _ => (string?)null);
+        Values = Plan!.MissingFields.SelectMany(f => PolicyValues.ToForm(f, Plan.Values, Culture)).ToDictionary();
         return Page();
     }
 
@@ -47,9 +47,13 @@ public class PolicyUpdateModel(
         var values = new Dictionary<string, string>();
         foreach (var field in To!.Fields)
         {
-            var value = PolicyValues.Clean(Plan!.MissingFields.Contains(field) ? Values.GetValueOrDefault(field.FieldCode) : Plan.Values[field.FieldCode], field.MaxLength);
-            if (field.IsRequired && value.Length == 0) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
-            values[field.FieldCode] = value;
+            // New blanks come from the form; the others keep the earlier answers, in each language.
+            var answers = Plan!.MissingFields.Contains(field)
+                ? PolicyValues.FromForm(field, Values).ToList()
+                : PolicyValues.Keys(field.FieldCode).Where(Plan.Values.ContainsKey)
+                    .Select(key => KeyValuePair.Create(key, PolicyValues.Clean(Plan.Values[key], field.MaxLength))).ToList();
+            if (field.IsRequired && answers.All(a => a.Value.Length == 0)) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
+            foreach (var (key, value) in answers) values[key] = value;
         }
         if (!ModelState.IsValid) return Page();
 

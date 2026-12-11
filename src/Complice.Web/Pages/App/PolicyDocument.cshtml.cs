@@ -12,6 +12,9 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
+/// <summary>Answers to translate for the <paramref name="Employees"/> employees who read the policy in <paramref name="Culture"/>.</summary>
+public sealed record UntranslatedAnswers(string Culture, int Employees, IReadOnlyList<TemplateField> Fields);
+
 /// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
 /// Also shows who signed it and sends signing links to the others.</summary>
 public class PolicyDocumentModel(
@@ -30,6 +33,8 @@ public class PolicyDocumentModel(
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
     public IReadOnlyList<PolicySignature> Signatures { get; private set; } = [];
     public bool HasPaidFeatures { get; private set; }
+    /// <summary>Languages employees read the policy in, where some answers are only written in the other language.</summary>
+    public IReadOnlyList<UntranslatedAnswers> Untranslated { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     /// <summary>Employees a link can be sent to: not signed yet, and with an email address.</summary>
@@ -89,6 +94,11 @@ public class PolicyDocumentModel(
 
         Document = PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, Culture);
         Signatures = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees;
+        Untranslated = Signatures.GroupBy(s => s.PreferredCulture)
+            .Select(g => new UntranslatedAnswers(g.Key, g.Count(), PolicyValues.Untranslated(Version.Fields, Adopted.Values, g.Key)))
+            .Where(u => u.Fields.Count > 0)
+            .OrderBy(u => u.Culture)
+            .ToList();
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         return null;
     }
