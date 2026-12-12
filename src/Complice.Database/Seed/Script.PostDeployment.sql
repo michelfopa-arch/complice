@@ -9,6 +9,8 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 :r .\TrainingOntario.sql
 :r .\PolicyQuestionsOntario.sql
 :r .\PostersOntario.sql
+-- Law changes made with scripts/law-change.ps1 (generated): after the files above, which they extend.
+:r .\LawChanges.sql
 
 IF '$(SeedTestData)' = '1'
 BEGIN

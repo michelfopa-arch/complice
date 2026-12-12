@@ -34,11 +34,13 @@ public class RetentionTests : IAsyncLifetime
         await using (var connection = await Connections.OpenAsync())
         {
             await connection.ExecuteAsync("""
-                INSERT ops.EmailOutbox (ToAddress, Subject, Status, CreatedUtc) VALUES
-                    (@OldSent, N'x', 'S', DATEADD(DAY, -91, SYSUTCDATETIME())),
-                    (@OldFailed, N'x', 'F', DATEADD(DAY, -91, SYSUTCDATETIME())),
-                    (@OldPending, N'x', 'P', DATEADD(DAY, -91, SYSUTCDATETIME())),
-                    (@RecentSent, N'x', 'S', DATEADD(DAY, -10, SYSUTCDATETIME()));
+                -- The waiting email is scheduled a year ahead so that a running app's email sender, which shares this
+                    -- database, cannot send it during the test (it would then be an old sent email, rightly purged).
+                    INSERT ops.EmailOutbox (ToAddress, Subject, Status, CreatedUtc, NextAttemptUtc) VALUES
+                    (@OldSent, N'x', 'S', DATEADD(DAY, -91, SYSUTCDATETIME()), SYSUTCDATETIME()),
+                    (@OldFailed, N'x', 'F', DATEADD(DAY, -91, SYSUTCDATETIME()), SYSUTCDATETIME()),
+                    (@OldPending, N'x', 'P', DATEADD(DAY, -91, SYSUTCDATETIME()), DATEADD(YEAR, 1, SYSUTCDATETIME())),
+                    (@RecentSent, N'x', 'S', DATEADD(DAY, -10, SYSUTCDATETIME()), SYSUTCDATETIME());
                 INSERT news.Subscriber (Email, JurisdictionCode, Culture, Status, ConsentText, RequestedUtc) VALUES
                     (@OldRequest, 'ON', 'en', 'P', N'consent', DATEADD(DAY, -31, SYSUTCDATETIME())),
                     (@RecentRequest, 'ON', 'en', 'P', N'consent', DATEADD(DAY, -5, SYSUTCDATETIME())),

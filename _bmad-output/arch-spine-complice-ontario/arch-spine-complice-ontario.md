@@ -258,6 +258,25 @@ flowchart LR
   - The `ops.Admin_*` procedures run with the same app role. On an ordinary connection they see no business.
 - **Why:** roadmap item #17 (2026-12-11).
 
+### AD-24 — Law changes are files, checked and tested before any database sees them `[ADOPTED]`
+- **Binds:** rules seed data, `tools/Complice.LawChange`, `scripts/law-change.ps1`
+- **Prevents:** hand-edited SQL strings for legal text, a French version that lost a paragraph, and a placeholder with no field.
+- **Rule:**
+  - **Each change is a folder** in `src/Complice.Database/LawChanges`: `change.json` (with a note naming the source), plus `body.en.md` and `body.fr.md` for a template.
+    - `new-template` starts a new template version from the current one; `new-rule` starts a new rule version from the one in force.
+  - **`check`** refuses a change when:
+    - text is missing in one language, or a TODO is left;
+    - a placeholder has no field, or a field is never used;
+    - the English and French texts differ in shape (headings, list items, paragraphs);
+    - a version label or date comes before an existing one;
+    - a condition is not one of the business questions' answers, or a source is not https.
+  - **`build`** writes `Seed/LawChanges.sql`, which the post-deployment script runs after the main seed files on every publish:
+    - template versions and their fields are inserted once and never changed;
+    - a rule change ends the current version and adds the new one, with its own conditions and sources, again on every publish, because the main seed re-applies its rows.
+  - **`publish-local`** builds, publishes the local database and runs every test. A test fails when `LawChanges.sql` is out of date with the folders.
+  - **`preview`** shows the line changes and how many businesses will be asked to update.
+- **Why:** roadmap item #18 (2026-12-11).
+
 
 ## Consistency conventions
 
