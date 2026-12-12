@@ -260,7 +260,7 @@
     {
         <div class="table-responsive">
             <table class="table table-sm align-middle small">
-                <thead><tr><th scope="col">@T["AdminColTo"]</th><th scope="col">@T["AdminColSubject"]</th><th scope="col">@T["AdminColCreated"]</th><th scope="col">@T["AdminColError"]</th><th scope="col"></th></tr></thead>
+                <thead><tr><th scope="col">@T["AdminColTo"]</th><th scope="col">@T["AdminColSubject"]</th><th scope="col">@T["AdminColCreated"]</th><th scope="col">@T["AdminColError"]</th><th scope="col"><span class="visually-hidden">@T["ColumnActions"]</span></th></tr></thead>
                 <tbody>
                     @foreach (var e in Model.FailedEmails)
                     {

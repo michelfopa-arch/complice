@@ -44,11 +44,25 @@
         }
         else if (block.Kind == BlockKind.Heading && i == 0)
         {
-            <h2 class="h4">@Line(block)</h2>
+            if (ViewData["DocumentTitleIsH1"] is true)
+            {
+                <h1 class="h4">@Line(block)</h1>
+            }
+            else
+            {
+                <h2 class="h4">@Line(block)</h2>
+            }
         }
         else if (block.Kind == BlockKind.Heading)
         {
-            <h3 class="h6 mt-3">@Line(block)</h3>
+            if (ViewData["DocumentTitleIsH1"] is true)
+            {
+                <h2 class="h6 mt-3">@Line(block)</h2>
+            }
+            else
+            {
+                <h3 class="h6 mt-3">@Line(block)</h3>
+            }
         }
         else
         {

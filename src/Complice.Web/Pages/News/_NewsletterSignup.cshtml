@@ -5,7 +5,7 @@
 }
 @if (NewsletterOptions.IsReady)
 {
-    <aside class="my-4 p-4 rounded border" id="newsletter">
+    <section class="my-4 p-4 rounded border" id="newsletter">
         <h2 class="h5">@T["NlTitle"]</h2>
         <p class="small">@T["NlConsent"]</p>
         <form method="post" asp-page="/News/Subscribe" asp-route-culture="@language" class="row g-2 align-items-end">
@@ -22,5 +22,5 @@
                 <button type="submit" class="btn text-white w-100" style="background:#0f6e6a">@T["NlButton"]</button>
             </div>
         </form>
-    </aside>
+    </section>
 }

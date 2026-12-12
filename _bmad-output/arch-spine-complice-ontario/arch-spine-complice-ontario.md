@@ -288,6 +288,21 @@ flowchart LR
   - The worker logs its own failures as warnings, so they never feed the error log.
 - **Why:** roadmap item #19 (2026-12-12). Application Insights stays on Azure for performance and request traces; this design works on the laptop too and needs no consent.
 
+### AD-26 — Every page meets WCAG 2.2 AA, on a phone and on paper, checked by a script `[ADOPTED]`
+- **Binds:** `_Layout.cshtml`, `wwwroot/css/site.css`, `wwwroot/js/page.js`, the error page, `tools/a11y`, `scripts/a11y-check.ps1`
+- **Prevents:** a compliance product that fails the accessibility law it explains (AODA, which points to WCAG); a menu that does not fit a phone; printouts full of buttons.
+- **Rule:**
+  - **Layout:** a "skip to content" link first; the menu folds behind a "Menu" button below 768 px (public) or 1400 px (signed in, 11 links); `aria-current="page"` on the current menu link.
+  - **Text:** 16 px base. Colours of at least 4.5:1, including on the tinted panels and alerts: darker grey, link, red and amber than Bootstrap's defaults (`site.css`).
+  - **Targets:** at least 24 px tall, or spaced so they do not touch (lists of links, footer links, questions).
+  - **Structure:** one `h1` per page, then no skipped heading levels. No `aside` inside `main`. Every table column has a header, even if only for screen readers.
+  - **Forms:** errors are written next to their field; `page.js` ties each message to its field (`aria-describedby`, `aria-invalid`).
+  - **Errors:** unknown addresses (404), too many requests (429) and crashes show the error page in the visitor's language, with no technical detail.
+  - **Print:** no menu, footer, form or button; collapsed answers open; links underlined in black.
+  - **No inline script:** handlers live in `page.js` (`data-print` for print buttons), ready for a content security policy.
+  - **Check:** `scripts/a11y-check.ps1` crawls about 260 pages in both languages, anonymous and signed in, with axe-core (WCAG 2.2 A and AA and best practices), four screen widths and print. It must pass before a release.
+- **Why:** roadmap item #20 (2026-12-12).
+
 
 ## Consistency conventions
 

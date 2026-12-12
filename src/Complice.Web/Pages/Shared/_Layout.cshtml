@@ -2,6 +2,9 @@
 @{
     var language = Cultures.Current(ViewContext.HttpContext);
     var signedIn = User.Identity?.IsAuthenticated == true;
+    // aria-current="page" on the menu link of the page being shown (the attribute is left out when null).
+    var currentPage = ViewContext.RouteData.Values["page"] as string;
+    string? Current(params string[] pages) => pages.Contains(currentPage) ? "page" : null;
 }
 <!DOCTYPE html>
 <html lang="@(language)-CA">
@@ -23,29 +26,34 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">@T["SkipToContent"]</a>
     <header class="d-print-none">
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-4">
+        <nav class="navbar @(signedIn ? "navbar-expand-xxl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold" style="color:#0f6e6a" asp-page="/Index" asp-route-culture="@language">Complice</a>
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span> <span class="ms-1">@T["NavMenu"]</span>
+                </button>
+                <div class="collapse navbar-collapse" id="site-menu">
+                <ul class="navbar-nav ms-auto">
                     @if (signedIn)
                     {
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Index" asp-route-culture="@language">@T["NavDashboard"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Policies" asp-route-culture="@language">@T["NavPolicies"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Employees" asp-route-culture="@language">@T["NavEmployees"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Training" asp-route-culture="@language">@T["NavTraining"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Posters" asp-route-culture="@language">@T["NavPosters"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Calendar" asp-route-culture="@language">@T["NavCalendar"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Team" asp-route-culture="@language">@T["NavTeam"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Index")" asp-page="/App/Index" asp-route-culture="@language">@T["NavDashboard"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language">@T["NavPolicies"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language">@T["NavEmployees"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Training")" asp-page="/App/Training" asp-route-culture="@language">@T["NavTraining"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Posters")" asp-page="/App/Posters" asp-route-culture="@language">@T["NavPosters"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Calendar")" asp-page="/App/Calendar" asp-route-culture="@language">@T["NavCalendar"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Team")" asp-page="/App/Team" asp-route-culture="@language">@T["NavTeam"]</a></li>
                         @if (Complice.Web.Auth.UserClaims.IsOwner(User))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-page="/App/Billing" asp-route-culture="@language">@T["NavBilling"]</a></li>
+                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Billing")" asp-page="/App/Billing" asp-route-culture="@language">@T["NavBilling"]</a></li>
                         }
                         @if (Operators.IsOperator(User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-page="/Admin/Index" asp-route-culture="@language">@T["NavAdmin"]</a></li>
+                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/Admin/Index")" asp-page="/Admin/Index" asp-route-culture="@language">@T["NavAdmin"]</a></li>
                         }
-                        <li class="nav-item"><a class="nav-link" asp-page="/App/Account" asp-route-culture="@language">@T["NavAccount"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Account")" asp-page="/App/Account" asp-route-culture="@language">@T["NavAccount"]</a></li>
                         <li class="nav-item">
                             <form method="post" asp-page="/Account/SignOut" asp-route-culture="@language" class="d-inline">
                                 <button type="submit" class="btn btn-link nav-link">@T["NavSignOut"]</button>
@@ -54,24 +62,25 @@
                     }
                     else
                     {
-                        <li class="nav-item"><a class="nav-link" asp-page="/Obligations/Index" asp-route-culture="@language">@T["NavRules"]</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Tools/Index" asp-route-culture="@language">@T["NavTools"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/Obligations/Index")" asp-page="/Obligations/Index" asp-route-culture="@language">@T["NavRules"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/Tools/Index")" asp-page="/Tools/Index" asp-route-culture="@language">@T["NavTools"]</a></li>
                         @if (RequestJurisdiction.Get(Context) == "ON")
                         {
-                            <li class="nav-item"><a class="nav-link" asp-page="/Guides/Index" asp-route-culture="@language">@T["NavGuides"]</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-page="/News/Index" asp-route-culture="@language">@T["NavNews"]</a></li>
+                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/Guides/Index")" asp-page="/Guides/Index" asp-route-culture="@language">@T["NavGuides"]</a></li>
+                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/News/Index")" asp-page="/News/Index" asp-route-culture="@language">@T["NavNews"]</a></li>
                         }
-                        <li class="nav-item"><a class="nav-link" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/Account/SignIn")" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>
                     }
                     <li class="nav-item">
                         <a class="nav-link fw-semibold" href="@(ViewData["AlternatePath"] as string ?? Cultures.AlternatePath(Context))" lang="@(language == "fr" ? "en" : "fr")">@T["LanguageSwitch"]</a>
                     </li>
                 </ul>
+                </div>
             </div>
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-5">
+        <main id="main" tabindex="-1" class="pb-5">
             @RenderBody()
         </main>
     </div>
@@ -80,15 +89,16 @@
         <div class="container">
             &copy; 2026 Complice · @T["Disclaimer"]
             <span class="d-block mt-1">
-                <a class="text-muted" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
-                <a class="text-muted" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·
-                <a class="text-muted" asp-page="/Legal/Privacy" asp-route-culture="@language">@T["LegalPrivacyTitle"]</a> ·
-                <a class="text-muted" asp-page="/Legal/Disclaimer" asp-route-culture="@language">@T["LegalDisclaimerTitle"]</a>
+                <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Legal/Privacy" asp-route-culture="@language">@T["LegalPrivacyTitle"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Legal/Disclaimer" asp-route-culture="@language">@T["LegalDisclaimerTitle"]</a>
             </span>
         </div>
     </footer>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/page.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -121,9 +121,25 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/en/error");
+    app.UseExceptionHandler("/error");
     app.UseHsts();
 }
+
+// An unknown address, too many requests or a crash shows the error page in the visitor's language (roadmap #20):
+// "/error" becomes "/fr/error" when the address that failed was French.
+app.UseStatusCodePagesWithReExecute("/error");
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path == "/error")
+    {
+        var failed = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodeReExecuteFeature>()?.OriginalPath
+            ?? context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerPathFeature>()?.Path ?? "";
+        var first = failed.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        var language = Cultures.IsSupported(first) ? first! : Cultures.ForVisitor(context, RequestJurisdiction.Get(context));
+        context.Request.Path = $"/{language}/error";
+    }
+    await next();
+});
 
 app.UseHttpsRedirection();
 
@@ -173,6 +189,8 @@ Complice.Web.Calendar.CalendarFile.Map(app);
 // Stripe calls this after each subscription change. Anonymous: the Stripe signature is the proof.
 app.MapPost("/stripe/webhook", async (HttpContext context, StripeBilling billing, ILogger<StripeBilling> logger) =>
 {
+    // Stripe reads the status code only: no error page in the response.
+    if (context.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodePagesFeature>() is { } pages) pages.Enabled = false;
     using var reader = new StreamReader(context.Request.Body);
     var json = await reader.ReadToEndAsync(context.RequestAborted);
     try

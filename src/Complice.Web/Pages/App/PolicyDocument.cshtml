@@ -5,6 +5,8 @@
     var adopted = Model.Adopted!;
     var culture = Model.Culture;
     ViewData["Title"] = version.Title(culture);
+    // The policy's own title is the page's main heading.
+    ViewData["DocumentTitleIsH1"] = true;
 }
 
 <div class="d-print-none">
@@ -31,7 +33,7 @@
         <span class="small text-muted">@T["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]</span>
         <span class="d-flex gap-2">
             <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
-            <button type="button" class="btn btn-sm text-white" style="background:#0f6e6a" onclick="window.print()">@T["PrintButton"]</button>
+            <button type="button" class="btn btn-sm text-white" style="background:#0f6e6a" data-print>@T["PrintButton"]</button>
         </span>
     </div>
 </div>

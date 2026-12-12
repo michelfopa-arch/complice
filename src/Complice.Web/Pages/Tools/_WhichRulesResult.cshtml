@@ -29,12 +29,12 @@ else
 
     @if (!forEmail)
     {
-        <aside class="mt-4 p-4 rounded" style="background:#e6f2f1">
+        <section class="mt-4 p-4 rounded" style="background:#e6f2f1">
             <h2 class="h5">@T["QuizCtaTitle"]</h2>
             <p>@T["QuizCtaText"]</p>
             <a class="btn text-white" style="background:#0f6e6a" asp-page="/Account/SignIn" asp-route-culture="@culture"
                asp-route-returnUrl="@Model.SetupUrl">@T["JobCheckCtaButton"]</a>
             <p class="small text-muted mt-2 mb-0">@T["QuizCtaHint"]</p>
-        </aside>
+        </section>
     }
 }

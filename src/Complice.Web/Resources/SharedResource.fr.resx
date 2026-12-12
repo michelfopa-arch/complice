@@ -2982,4 +2982,40 @@
   <data name="AdminMarkFixed" xml:space="preserve">
     <value>Marquer corrigée</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Aller au contenu</value>
+  </data>
+  <data name="NavLabel" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+  <data name="NavMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="ColumnActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="ErrorNotFoundTitle" xml:space="preserve">
+    <value>Page introuvable</value>
+  </data>
+  <data name="ErrorNotFoundText" xml:space="preserve">
+    <value>Cette adresse ne mène à aucune page. Elle a peut-être changé, ou une lettre manque.</value>
+  </data>
+  <data name="ErrorTooManyTitle" xml:space="preserve">
+    <value>Trop de demandes</value>
+  </data>
+  <data name="ErrorTooManyText" xml:space="preserve">
+    <value>Trop de demandes sont venues de votre connexion en peu de temps. Attendez une minute, puis réessayez.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Un problème est survenu</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>La page n’a pas pu s’afficher. Le problème a été enregistré et nous allons l’examiner. Réessayez dans quelques minutes.</value>
+  </data>
+  <data name="ErrorHome" xml:space="preserve">
+    <value>Page d’accueil</value>
+  </data>
+  <data name="ErrorReference" xml:space="preserve">
+    <value>Référence : {0}</value>
+  </data>
 </root>

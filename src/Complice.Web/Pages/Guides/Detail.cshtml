@@ -54,11 +54,11 @@
                 </section>
             }
 
-            <aside class="my-4 p-4 rounded border">
+            <section class="my-4 p-4 rounded border">
                 <h2 class="h5">@T["GuideNextTitle"]</h2>
                 <p>@text.NextText</p>
                 <a class="btn text-white" style="background:#0f6e6a" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
-            </aside>
+            </section>
 
             @if (Model.Rules.Count > 0)
             {
