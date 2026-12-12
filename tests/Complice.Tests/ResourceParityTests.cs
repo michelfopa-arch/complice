@@ -43,6 +43,18 @@ public class ResourceParityTests
     }
 
     [Fact]
+    public void Pages_have_no_corrupted_characters()
+    {
+        // The same check over the page markup and both resource files: "Â·" once reached the dashboard (roadmap #22).
+        var web = Path.GetDirectoryName(ResourcesFolder())!;
+        var files = Directory.GetFiles(Path.Combine(web, "Pages"), "*.cshtml", SearchOption.AllDirectories)
+            .Concat(Directory.GetFiles(ResourcesFolder(), "*.resx"));
+        var corrupted = files.Where(f => File.ReadAllText(f) is var text && (text.Contains('Ã') || text.Contains('Â') || text.Contains("â€")))
+            .Select(Path.GetFileName);
+        Assert.Empty(corrupted);
+    }
+
+    [Fact]
     public void Placeholders_match_between_languages()
     {
         var en = Read("SharedResource.resx");

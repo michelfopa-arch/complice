@@ -23,5 +23,7 @@ build/
 # Front-end libraries shipped with the web app (their folders are named dist/)
 !src/Complice.Web/wwwroot/lib/**/dist/
 
-# Accessibility check output (scripts/a11y-check.ps1)
-tools/a11y/report.json
+# Browser check output (scripts/a11y-check.ps1, scripts/e2e-check.ps1)
+tools/browser/*-report.json
+tools/browser/report.json
+tools/browser/failures/

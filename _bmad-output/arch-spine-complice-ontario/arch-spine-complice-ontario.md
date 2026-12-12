@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-17
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-28
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -289,7 +289,7 @@ flowchart LR
 - **Why:** roadmap item #19 (2026-12-12). Application Insights stays on Azure for performance and request traces; this design works on the laptop too and needs no consent.
 
 ### AD-26 — Every page meets WCAG 2.2 AA, on a phone and on paper, checked by a script `[ADOPTED]`
-- **Binds:** `_Layout.cshtml`, `wwwroot/css/site.css`, `wwwroot/js/page.js`, the error page, `tools/a11y`, `scripts/a11y-check.ps1`
+- **Binds:** `_Layout.cshtml`, `wwwroot/css/site.css`, `wwwroot/js/page.js`, the error page, `tools/browser/scan.mjs`, `scripts/a11y-check.ps1`
 - **Prevents:** a compliance product that fails the accessibility law it explains (AODA, which points to WCAG); a menu that does not fit a phone; printouts full of buttons.
 - **Rule:**
   - **Layout:** a "skip to content" link first; the menu folds behind a "Menu" button below 768 px (public) or 1400 px (signed in, 11 links); `aria-current="page"` on the current menu link.
@@ -327,6 +327,16 @@ flowchart LR
   - A sign-in cookie stays valid until it expires (30 days, sliding), even after signing out on another device. There is no "sign out everywhere".
   - Uploads keep the server's 30 MB request limit, so the 5 MB check can answer with a clear message.
 - **Why:** roadmap item #21 (2026-12-12).
+
+### AD-28 — A release goes out only after one script passes: database, tests, packages, every path, every page `[ADOPTED]`
+- **Binds:** `scripts/release-check.ps1`, `scripts/e2e-check.ps1`, `scripts/a11y-check.ps1`, `scripts/lib/TestApp.ps1`, `tools/browser/paths.mjs`, `tools/browser/scan.mjs`
+- **Prevents:** a release where a main path is broken although every unit test passes; checks run by hand and forgotten; test businesses left in the database.
+- **Rule:**
+  - **One command:** `scripts/release-check.ps1` publishes the database, runs the tests, refuses packages with a known vulnerability (NuGet and npm), builds the web app once into a temporary folder (a dev app on port 7180 keeps running), then runs the paths and the page scan on port 5199. It prints one table and exits with 1 when a step failed. `-SkipPages` drops the 10-minute page scan for a quick run, never for a release.
+  - **Paths:** `paths.mjs` plays a new customer in a real browser, from the first visit to closing the business: free tools, newsletter, help message, sign-up, set-up, policy, employees, a signature by an employee in French from the email link (with the quiz), the new-hire pack, an obligation done, training with a certificate, a poster with a photo, the calendar feed, the binder, a team member who joins and is removed, a reminder and its email preferences link, billing up to Stripe Checkout (the browser stops before Stripe, nothing is paid), admin, French dashboard, export, sign-out and sign-in, closing. Emails are read from the file mail folder; a failure saves a screenshot in `tools/browser/failures/`.
+  - **Own data only:** every business a check creates starts with "E2E check" or "A11y check" and every address with "e2e-check-" or "a11y-check-". `Remove-TestData` purges them (rows as `Tenant_Purge`, files as the retention worker) before and after each run, so a crashed run is cleaned up by the next.
+  - **Release:** only from a green run, on a commit with nothing uncommitted.
+- **Why:** roadmap item #22 (2026-12-12). Its first run found a garbled "Â·" on the dashboard and long-time employees listed as owed the written job information, which applies only to people hired since July 1, 2025; both are fixed and now have tests.
 
 
 ## Consistency conventions

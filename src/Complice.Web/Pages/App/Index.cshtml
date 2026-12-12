@@ -223,7 +223,7 @@ else
                     {
                         @if (obligation.DueOn is { } due)
                         {
-                            <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" Â· ")
+                            <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" · ")
                         }
                         @obligation.Summary(culture)
                     }

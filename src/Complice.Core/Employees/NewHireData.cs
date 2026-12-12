@@ -51,19 +51,22 @@ public sealed class NewHireData(SqlConnectionFactory connections)
     /// <summary>Days after the first day to give the employment standards poster (ESA s. 2).</summary>
     public const int EsaPosterDays = 30;
 
+    /// <summary>The written job information is owed to people who start on or after this day (ESA s. 2.1, in force July 1, 2025).</summary>
+    public static readonly DateOnly JobInfoSince = new(2025, 7, 1);
+
     private const int InvalidDateError = 50031;
     private const int InvalidError = 50073;
 
     /// <summary>
     /// What to give a new employee: the employment standards poster within 30 days of starting, and, when the
     /// business has 25 or more employees (<paramref name="jobInfoApplies"/>), the written job information before
-    /// the first day.
+    /// the first day, for people who started on or after <see cref="JobInfoSince"/>.
     /// </summary>
     public static NewHireStatus Tasks(NewHire hire, bool jobInfoApplies)
     {
         var started = DateOnly.FromDateTime(hire.StartedOn);
         var tasks = new List<NewHireTask>();
-        if (jobInfoApplies)
+        if (jobInfoApplies && started >= JobInfoSince)
             tasks.Add(new NewHireTask(NewHireSteps.JobInfo, started, ToDate(hire.JobInfoOn)));
         tasks.Add(new NewHireTask(NewHireSteps.EsaPoster, started.AddDays(EsaPosterDays), ToDate(hire.EsaPosterOn)));
         return new NewHireStatus(hire, tasks);

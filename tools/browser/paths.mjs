@@ -1,0 +1,460 @@
+// End-to-end check of the main paths through the running app (roadmap #22). Run it with scripts/e2e-check.ps1
+// (or scripts/release-check.ps1), which builds the app, starts it on a spare port and deletes what this created.
+//
+//   node paths.mjs <baseUrl> <mailFolder> <suffix> <report.json>
+//
+// Plays a new customer from the first visit to closing the business, in a real browser: the free tools, the
+// newsletter, the contact form, signing up, setting up the business, employees, a policy and its signatures (by
+// the employee, in French, from the email link), training, posters, the calendar, the binder, a team member,
+// reminders, billing, the admin page, the data export and closing. Emails are read from the file mail folder.
+// Every business it creates is named "E2E check …" and every address starts with "e2e-check-", so the script
+// that runs it can delete them. Exits with 1 when a path fails; a screenshot of each failure goes to failures/.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [base, mailFolder, suffix, outFile] = process.argv.slice(2);
+const owner = { email: `e2e-check-${suffix}@example.com` };
+const member = { email: `e2e-check-member-${suffix}@example.com` };
+const reader = `e2e-check-news-${suffix}@example.com`;
+const business = `E2E check ${suffix} Café`;
+const dana = { name: 'Dana Tremblay', email: `e2e-check-dana-${suffix}@example.com` };   // signs in French
+const sam = { name: 'Sam Lee', email: `e2e-check-sam-${suffix}@example.com` };          // a new hire
+const failDir = path.join(path.dirname(outFile), 'failures');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+const daysAgo = n => new Date(Date.now() - n * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+const squash = text => text.replace(/\s+/g, ' ').trim();
+
+// A real one-pixel PNG and a small PDF, for the poster photo and the training certificate.
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+const pdf = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj ' +
+  '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n');
+
+fs.rmSync(failDir, { recursive: true, force: true });
+const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
+const newContext = () => browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+const visitor = await newContext();
+owner.context = await newContext();
+member.context = await newContext();
+const employeeBrowser = await newContext();
+
+class PathError extends Error {}
+function check(condition, message) { if (!condition) throw new PathError(message); }
+
+// --- Helpers ---
+
+let lastPage = null;   // for the screenshot when a path fails
+
+async function open(context, url) {
+  const page = context.pages()[0] ?? await context.newPage();
+  lastPage = page;
+  const response = await page.goto(url, { waitUntil: 'load' });
+  check(response && response.status() < 400, `${url} answered ${response?.status()} `);
+  return page;
+}
+
+// Clicks a submit button and waits for the page that comes back.
+async function submit(page, button) {
+  const [response] = await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator(button).first().click()]);
+  check(response && response.status() < 400, `${button} answered ${response?.status()} on ${page.url()}`);
+  return response;
+}
+
+async function expectAlert(page, kind = 'success') {
+  const alert = page.locator(`.alert-${kind}`).first();
+  check(await alert.count() > 0, `no ${kind} message on ${new URL(page.url()).pathname}`);
+  return (await alert.innerText()).trim();
+}
+
+// The newest email to `to` sent after `after` whose text matches `pattern`; waits for the outbox worker.
+async function mailTo(to, after, pattern = /./) {
+  for (let i = 0; i < 60; i++) {
+    const files = fs.readdirSync(mailFolder).filter(f => f.endsWith('.eml')).map(f => path.join(mailFolder, f))
+      .filter(f => fs.statSync(f).mtimeMs >= after - 1000).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+    for (const f of files) {
+      const text = fs.readFileSync(f, 'utf8');
+      if (new RegExp(`^To: ${to.replace(/[.+]/g, '\\$&')}\\s*$`, 'mi').test(text) && pattern.test(text)) return text;
+    }
+    await sleep(500);
+  }
+  throw new PathError(`no email to ${to} matching ${pattern}`);
+}
+
+function linkIn(mail, part) {
+  const link = mail.match(new RegExp(`https?://[^\\s"<>]*${part}[^\\s"<>]*`))?.[0];
+  check(link, `no ${part} link in the email`);
+  return link;
+}
+
+// Signs in with the emailed code. The sign-in pages allow 10 requests a minute from one address; when the run
+// gets there, it waits for the next minute once.
+async function signIn(person, language = 'en') {
+  try { return await signInOnce(person, language); }
+  catch (error) {
+    if (!String(error.message).includes(' 429 ')) throw error;
+    await sleep(61000);
+    return await signInOnce(person, language);
+  }
+}
+
+async function signInOnce(person, language) {
+  const before = Date.now();
+  const page = await open(person.context, `/${language}/account/signin`);
+  await page.fill('input[name=Email]', person.email);
+  await submit(page, 'main form button[type=submit]');
+  check(page.url().includes('/account/verify'), `sign-in went to ${page.url()} instead of the code page`);
+  const code = (await mailTo(person.email, before, /^\s*\d{6}\s*$/m)).match(/^\s*(\d{6})\s*$/m)[1];
+  await page.fill('input[name=Code]', code);
+  await submit(page, 'main form button[type=submit]');
+  check(!page.url().includes('/account/'), `the code did not sign in (now on ${page.url()})`);
+  return page;
+}
+
+// Downloads a link the way the browser would (with the session cookie) and returns the response.
+async function fetchAs(context, url, type) {
+  const response = await context.request.get(url);
+  check(response.ok(), `${url} answered ${response.status()}`);
+  check(!type || (response.headers()['content-type'] ?? '').includes(type), `${url} is ${response.headers()['content-type']}, not ${type}`);
+  return response;
+}
+
+// --- The paths, in order; a path that needs an earlier one is skipped when that one failed ---
+
+const paths = [];
+const step = (name, run, needs = []) => paths.push({ name, run, needs });
+
+step('Home page in English and French', async () => {
+  const page = await open(visitor, '/');
+  check(/\/(en|fr)\/?$/.test(new URL(page.url()).pathname), `/ went to ${page.url()}`);
+  for (const language of ['en', 'fr']) {
+    await open(visitor, `/${language}`);
+    check((await page.getAttribute('html', 'lang'))?.startsWith(language), `/${language} is not marked lang=${language}`);
+    check(await page.locator('h1').count() > 0, `/${language} has no heading`);
+  }
+  const missing = await visitor.request.get('/en/page-that-does-not-exist');
+  check(missing.status() === 404, `an unknown page answered ${missing.status()}, not 404`);
+});
+
+step('Which rules apply to my business', async () => {
+  const page = await open(visitor, '/en/tools/which-rules-apply');
+  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
+  for (const [question, answer] of Object.entries(picks)) await page.check(`input[name="Answers[${question}]"][value="${answer}"]`);
+  await submit(page, 'main form button[type=submit]');
+  const rules = await page.locator('#result a[href*="/obligations/"]').count();
+  check(rules >= 5, `the result lists ${rules} rules`);
+});
+
+step('Pay calculators', async () => {
+  const vacation = await open(visitor, '/en/tools/vacation-pay-calculator');
+  await vacation.check('input[name=Service][value="5plus"]');
+  await vacation.fill('input[name=Wages]', '1000');
+  await submit(vacation, 'main form button[type=submit]');
+  check((await vacation.locator('#result').innerText()).includes('60'), 'vacation pay on $1,000 after 5 years is not $60');
+  const termination = await open(visitor, '/fr/tools/termination-pay-calculator');
+  await termination.fill('input[name=Start]', '2020-01-06');
+  await termination.fill('input[name=End]', daysAgo(1));
+  await termination.fill('input[name=Wages]', '900');
+  await termination.check('input[name=Payroll][value="No"]');
+  await submit(termination, 'main form button[type=submit]');
+  check(await termination.locator('#result').count() > 0, 'the termination pay calculator shows no result');
+});
+
+step('Job posting checker', async () => {
+  const page = await open(visitor, '/en/tools/job-posting-checker');
+  await page.fill('textarea[name=Posting]', 'Cook wanted for our café in Kingston. Canadian experience required. Apply by email with your resume.');
+  await page.check('input[name=TwentyFiveOrMore][value="Yes"]');
+  await page.check('input[name=UsesAi][value="No"]');
+  await submit(page, 'form#check button[type=submit]');
+  const result = await page.locator('#result').innerText();
+  check(result.includes("can't require Canadian experience"), 'the checker did not flag "Canadian experience required"');
+  check(result.includes('We found no pay'), 'the checker did not flag the missing pay');
+});
+
+step('Newsletter sign-up and confirmation', async () => {
+  const before = Date.now();
+  const page = await open(visitor, '/en/news/subscribe');
+  await page.fill('#nl-email', reader);
+  await submit(page, 'main form button[type=submit]');
+  check(/sent=true/i.test(page.url()), `the sign-up went to ${page.url()}`);
+  const confirm = linkIn(await mailTo(reader, before, /news\/confirm/), 'news/confirm/');
+  await open(visitor, confirm);
+  await submit(page, 'main form button[type=submit]');
+  await expectAlert(page);
+});
+
+step('Contact form', async () => {
+  const page = await open(visitor, '/en/help');
+  await page.fill('form:has(textarea[name=Message]) input[name=Email]', `e2e-check-contact-${suffix}@example.com`);
+  await page.fill('textarea[name=Message]', 'E2E check: this message comes from the release check and can be ignored.');
+  await submit(page, 'form:has(textarea[name=Message]) button[type=submit]');
+  await expectAlert(page);
+});
+
+step('Suggest a question', async () => {
+  const page = await open(visitor, '/fr/suggest-a-question');
+  await page.fill('#suggest-question', `${business}: est-ce que la vérification fonctionne de bout en bout ?`);
+  await submit(page, 'form:has(#suggest-question) button[type=submit]');
+  check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
+});
+
+step('Sign up and set up the business', async () => {
+  const page = await signIn(owner);
+  check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
+  await page.fill('input[name=LegalName]', business);
+  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
+  const questions = [...new Set(await page.$$eval('form input[type=radio]', inputs => inputs.map(i => i.name)))];
+  check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
+  for (const name of questions) {
+    const code = name.match(/\[(.+)\]/)[1];
+    const preferred = page.locator(`input[name="${name}"][value="${picks[code]}"]`);
+    await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
+  }
+  await submit(page, 'main form button[type=submit]');
+  check(new URL(page.url()).pathname === '/en/app', `set-up went to ${page.url()}`);
+  check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
+  check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
+});
+
+step('Adopt the harassment policy', async () => {
+  const page = await open(owner.context, '/en/app/policy/harassment_policy');
+  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+    if (!(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
+  check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
+  await expectAlert(page);
+  const pdfLink = page.locator('a[href*="handler=Pdf"], a[href*=".pdf"], a[href*="/download"]').first();
+  if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
+}, ['Sign up and set up the business']);
+
+step('Add employees', async () => {
+  for (const [person, language, started] of [[dana, 'fr', '2024-05-01'], [sam, 'en', daysAgo(3)]]) {
+    const page = await open(owner.context, '/en/app/employees');
+    const form = 'form[action*="handler=Add"]';
+    await page.fill(`${form} #FullName`, person.name);
+    await page.fill(`${form} #Email`, person.email);
+    await page.fill(`${form} #JobTitle`, 'Cook');
+    await page.selectOption(`${form} #Language`, language);
+    await page.fill(`${form} #StartedOn`, started);
+    await submit(page, `${form} button[type=submit]`);
+    person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];
+    check(person.id, `adding ${person.name} went to ${page.url()}`);
+  }
+  const list = await open(owner.context, '/en/app/employees');
+  const text = await list.locator('main').innerText();
+  check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
+}, ['Sign up and set up the business']);
+
+step('Ask for signatures; the employee signs in French', async () => {
+  // The owner's page lists each quiz question with its right answer; read them in French, the employee's language.
+  const french = await open(owner.context, '/fr/app/policydocument/harassment_policy');
+  const answers = await french.$$eval('details ol li', items => items.map(li => {
+    const span = li.querySelector('span');
+    return { prompt: li.textContent.replace(span?.textContent ?? '', '').trim(), answer: (span?.textContent ?? '').replace(/^\(|\)$/g, '').split(/:\s*/).slice(1).join(': ').trim() };
+  }));
+  const before = Date.now();
+  const page = await open(owner.context, '/en/app/policydocument/harassment_policy');
+  await submit(page, 'form[action*="handler=RequestSignatures"] button[type=submit]');
+  check((await expectAlert(page)).startsWith('2 '), 'the page does not say 2 signing links were sent');
+
+  const link = linkIn(await mailTo(dana.email, before, /\/fr\/sign\//), '/fr/sign/');
+  const sign = await open(employeeBrowser, link);
+  check(await sign.getAttribute('html', 'lang') === 'fr-CA', 'the signing page is not in French');
+  for (const question of await sign.locator('form [id^="q-"]:has(input[type=radio])').all()) {
+    const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
+    const right = answers.find(a => squash(a.prompt) === prompt);
+    check(right, `no right answer found for "${prompt}"`);
+    await question.getByLabel(right.answer, { exact: true }).check();
+  }
+  await sign.check('input[type=checkbox][name=Confirmed]');
+  await sign.fill('input[name=TypedName]', dana.name);
+  await submit(sign, 'main form button[type=submit]');
+  await expectAlert(sign);
+
+  await page.reload({ waitUntil: 'load' });
+  check(await page.locator(`li:has-text("${dana.name}") .badge.text-bg-success`).count() === 1, 'the owner does not see the signature');
+}, ['Adopt the harassment policy', 'Add employees']);
+
+step('Send the new-hire information', async () => {
+  const before = Date.now();
+  const page = await open(owner.context, `/en/app/employee/${sam.id}`);
+  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
+  await expectAlert(page, 'info');
+  linkIn(await mailTo(sam.email, before, /\/en\/sign\//), '/en/sign/');
+}, ['Adopt the harassment policy', 'Add employees']);
+
+step('Mark an obligation done', async () => {
+  const page = await open(owner.context, '/en/app/obligation/wsib_registration');
+  await page.fill('input[name=CompletedOn]', today);
+  await page.fill('textarea[name=Note]', 'Account 1234567');
+  await submit(page, 'form[action*="handler=Done"] button[type=submit]');
+  await expectAlert(page);
+}, ['Sign up and set up the business']);
+
+step('Record training with a certificate', async () => {
+  const page = await open(owner.context, '/en/app/training');
+  const form = '#add-training';
+  await page.selectOption(`${form} select[name=EmployeeId]`, dana.id);
+  const course = await page.$$eval(`${form} select[name=TrainingCode] option`, options => options.map(o => o.value).find(v => v));
+  await page.selectOption(`${form} select[name=TrainingCode]`, course);
+  await page.fill(`${form} input[name=CompletedOn]`, today);
+  await page.setInputFiles(`${form} input[name=Certificate]`, { name: 'certificate.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await submit(page, `${form} button[type=submit]`);
+  await expectAlert(page);
+  const certificate = page.locator('a[href*="handler=Certificate"]').first();
+  check(await certificate.count(), 'no link to the certificate');
+  const body = await (await fetchAs(owner.context, await certificate.getAttribute('href'))).body();
+  check(body.subarray(0, 5).toString() === '%PDF-', 'the certificate that comes back is not the PDF that was sent');
+}, ['Add employees']);
+
+step('Record a poster with a photo', async () => {
+  const page = await open(owner.context, '/en/app/posters');
+  const form = '#record-poster';
+  const code = await page.$$eval(`${form} select[name=Code] option`, options => options.map(o => o.value).find(v => v));
+  await page.selectOption(`${form} select[name=Code]`, code);
+  await page.fill(`${form} input[name=PostedOn]`, today);
+  await page.fill(`${form} input[name=Location]`, 'Kitchen, by the staff door');
+  await page.setInputFiles(`${form} input[name=Photo]`, { name: 'poster.png', mimeType: 'image/png', buffer: png });
+  await submit(page, `${form} button[type=submit]`);
+  await expectAlert(page);
+  const photo = page.locator('a[href*="handler=Photo"]').first();
+  check(await photo.count(), 'no link to the poster photo');
+  await fetchAs(owner.context, await photo.getAttribute('href'), 'image/');
+}, ['Sign up and set up the business']);
+
+step('Calendar feed and download', async () => {
+  const page = await open(owner.context, '/en/app/calendar');
+  await submit(page, 'form[action*="handler=Feed"] button[type=submit]');
+  await expectAlert(page);
+  const feedUrl = await page.locator('.alert-success input[readonly]').inputValue();
+  const feed = await (await fetchAs(visitor, feedUrl, 'text/calendar')).text();   // works without signing in
+  check(feed.includes('BEGIN:VCALENDAR') && feed.includes('BEGIN:VEVENT'), 'the calendar feed has no events');
+  const download = await page.locator('a[href*="handler=Download"]').getAttribute('href');
+  check((await (await fetchAs(owner.context, download, 'text/calendar')).text()).includes('BEGIN:VEVENT'), 'the download has no events');
+}, ['Sign up and set up the business']);
+
+step('Download the compliance binder', async () => {
+  const response = await fetchAs(owner.context, '/en/app/binder', 'application/pdf');
+  const body = await response.body();
+  check(body.subarray(0, 5).toString() === '%PDF-' && body.length > 5000, `the binder is ${body.length} bytes`);
+}, ['Sign up and set up the business']);
+
+step('Invite a team member who joins, then remove them', async () => {
+  const before = Date.now();
+  const page = await open(owner.context, '/en/app/team');
+  await page.fill('form[action*="handler=Invite"] input[name=Email]', member.email);
+  await submit(page, 'form[action*="handler=Invite"] button[type=submit]');
+  await expectAlert(page, 'info');
+  const invite = linkIn(await mailTo(member.email, before, /invite/i), 'invite');
+  const join = await open(member.context, invite);
+  await submit(join, 'main form button[type=submit]');
+  check(new URL(join.url()).pathname.endsWith('/app'), `joining went to ${join.url()}`);
+  check((await join.locator('main').innerText()).includes(business), 'the member does not see the business');
+
+  await page.reload({ waitUntil: 'load' });
+  await submit(page, `li:has-text("${member.email}") form[action*="handler=Remove"] button[type=submit]`);
+  check(await page.locator(`li:has-text("${member.email}")`).count() === 0, 'the member is still listed');
+}, ['Sign up and set up the business']);
+
+step('Reminder email and email preferences', async () => {
+  const before = Date.now();
+  const page = await open(owner.context, '/en/app');
+  await submit(page, 'form[action*="handler=TestReminder"] button[type=submit]');
+  const preferences = linkIn(await mailTo(owner.email, before, /email-preferences/), 'email-preferences/');
+  const stop = await open(visitor, preferences);
+  await submit(stop, 'main form button[type=submit]');
+  await expectAlert(stop);
+}, ['Sign up and set up the business']);
+
+step('Billing page and Stripe checkout', async () => {
+  const page = await open(owner.context, '/en/app/billing');
+  const checkout = page.locator('form[action*="handler=Checkout"] button[type=submit]');
+  if (!(await checkout.count())) {
+    check(await page.locator('.text-danger').count() > 0, 'no checkout button and no "payments not set up" note');
+    return;   // Stripe keys not set on this computer: the page says so
+  }
+  // Stops at Stripe's door: the redirect must go to Stripe Checkout (test mode on this computer), nothing is paid.
+  // The browser follows redirects without asking the route, so the route answers the app's own POST and keeps its
+  // redirect to read; the browser never goes to Stripe.
+  let stripe = null;
+  const toCheckout = /handler=Checkout/i;
+  await page.route(toCheckout, async route => {
+    const response = await route.fetch({ maxRedirects: 0 });
+    stripe = response.headers().location ?? `status ${response.status()}`;
+    await route.fulfill({ status: 200, contentType: 'text/plain', body: 'Stopped before Stripe by the release check.' });
+  });
+  await checkout.click();
+  for (let i = 0; i < 80 && !stripe; i++) await sleep(250);
+  await page.unroute(toCheckout);
+  check(stripe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${stripe}, not Stripe Checkout`);
+}, ['Sign up and set up the business']);
+
+step('Admin page for an operator', async () => {
+  const page = await open(owner.context, '/en/admin');
+  check(await page.locator('h1').count() > 0, 'the admin page has no heading');
+  const outsider = await member.context.request.get('/en/admin', { maxRedirects: 0 });
+  check(outsider.status() !== 200, 'a non-operator can open the admin page');
+}, ['Sign up and set up the business']);
+
+step('Dashboard in French', async () => {
+  const page = await open(owner.context, '/fr/app');
+  check(await page.getAttribute('html', 'lang') === 'fr-CA', 'the French dashboard is not marked lang=fr');
+  check((await page.locator('main').innerText()).includes(business), 'the French dashboard does not show the business');
+}, ['Sign up and set up the business']);
+
+step('Export the business data', async () => {
+  const page = await open(owner.context, '/en/app/account');
+  const response = await fetchAs(owner.context, await page.locator('a[href*="handler=Export"]').getAttribute('href'));
+  const body = await response.body();
+  check(body.length > 500, `the export is ${body.length} bytes`);
+}, ['Sign up and set up the business']);
+
+step('Sign out and back in', async () => {
+  const page = await open(owner.context, '/en/app');
+  const menu = page.locator('.navbar-toggler');   // the signed-in menu folds behind "Menu" below 1400 px
+  if (await menu.isVisible()) await menu.click();
+  await submit(page, 'form[action*="signout" i] button[type=submit]');
+  const after = await owner.context.request.get('/en/app', { maxRedirects: 0 });
+  check(after.status() === 302 && (after.headers().location ?? '').includes('/account/signin'), 'the app still opens after signing out');
+  await signIn(owner);
+}, ['Sign up and set up the business']);
+
+step('Close the business', async () => {
+  const page = await open(owner.context, '/en/app/account');
+  await page.fill('input[name=ConfirmName]', business);
+  await submit(page, 'form[action*="handler=Close"] button[type=submit]');
+  check(page.url().includes('/account/closed'), `closing went to ${page.url()}`);
+  const app = await owner.context.request.get('/en/app', { maxRedirects: 0 });
+  check(app.status() === 302, 'the closed business still opens');
+}, ['Sign up and set up the business']);
+
+// --- Run ---
+
+const results = [];
+for (const p of paths) {
+  const blocked = p.needs.filter(n => results.find(r => r.name === n)?.status !== 'passed');
+  const started = Date.now();
+  if (blocked.length) {
+    results.push({ name: p.name, status: 'skipped', message: `needs: ${blocked.join(', ')}` });
+    console.log(`  -  ${p.name} (skipped: needs ${blocked.join(', ')})`);
+    continue;
+  }
+  try {
+    await p.run();
+    results.push({ name: p.name, status: 'passed', seconds: (Date.now() - started) / 1000 });
+    console.log(`  ok ${p.name}`);
+  } catch (error) {
+    fs.mkdirSync(failDir, { recursive: true });
+    const shot = path.join(failDir, p.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png');
+    await lastPage?.screenshot({ path: shot, fullPage: true }).catch(() => {});
+    const message = error instanceof PathError ? error.message : String(error.message ?? error).split('\n')[0];
+    results.push({ name: p.name, status: 'failed', message, screenshot: shot });
+    console.log(`  XX ${p.name}: ${message}`);
+  }
+}
+
+await browser.close();
+fs.writeFileSync(outFile, JSON.stringify({ base, when: new Date().toISOString(), results }, null, 2));
+const failed = results.filter(r => r.status !== 'passed').length;
+console.log(`Paths checked: ${results.length}. Passed: ${results.length - failed}. Failed or skipped: ${failed}.`);
+process.exit(failed ? 1 : 0);

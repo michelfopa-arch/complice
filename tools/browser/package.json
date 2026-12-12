@@ -1,0 +1,10 @@
+{
+  "name": "complice-browser-checks",
+  "private": true,
+  "description": "Browser checks of the running Complice app: main paths (paths.mjs, roadmap #22) and accessibility, phone, print and security headers (scan.mjs, roadmap #20-21). Run with scripts/release-check.ps1.",
+  "type": "module",
+  "dependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "playwright": "1.57.0"
+  }
+}

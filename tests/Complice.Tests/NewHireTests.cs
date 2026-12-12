@@ -34,6 +34,15 @@ public class NewHireTaskTests
     }
 
     [Fact]
+    public void The_job_information_is_owed_only_to_people_who_started_on_or_after_July_1_2025()
+    {
+        var before = NewHireData.Tasks(Hire(1, new DateOnly(2025, 6, 30)), jobInfoApplies: true);
+        Assert.Equal([NewHireSteps.EsaPoster], before.Tasks.Select(t => t.StepCode));
+        var since = NewHireData.Tasks(Hire(2, new DateOnly(2025, 7, 1)), jobInfoApplies: true);
+        Assert.Equal([NewHireSteps.JobInfo, NewHireSteps.EsaPoster], since.Tasks.Select(t => t.StepCode));
+    }
+
+    [Fact]
     public void A_step_done_is_never_late_and_all_steps_done_completes_the_hire()
     {
         var started = Today.AddDays(-60);
