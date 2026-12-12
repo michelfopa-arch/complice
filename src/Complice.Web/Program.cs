@@ -56,6 +56,7 @@ builder.Services.AddRazorPages(options =>
 {
     options.Conventions.Add(new CulturePrefixConvention());
     options.Conventions.AuthorizeFolder("/App");
+    options.Conventions.AuthorizeFolder("/Admin");
 });
 
 // Sign-in with an email code, then a 30-day cookie (AD-11).

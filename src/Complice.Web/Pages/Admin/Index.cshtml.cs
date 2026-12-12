@@ -1,0 +1,70 @@
+using System.Security.Claims;
+using Complice.Core.Admin;
+using Complice.Core.Email;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.Admin;
+
+/// <summary>
+/// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, contact messages,
+/// suggested questions and failed emails. Anyone who is not on Operator:Emails gets "not found", so the page does not
+/// reveal that it exists. Signing in is required by the /Admin folder convention.
+/// </summary>
+public class IndexModel(AdminData admin, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+{
+    public const string MessageKey = "AdminMessage";
+
+    [BindProperty(SupportsGet = true)] public string? Search { get; set; }
+
+    public AdminOverview? Overview { get; private set; }
+    public IReadOnlyList<AdminBusiness> Businesses { get; private set; } = [];
+    public IReadOnlyList<AdminMessage> Messages { get; private set; } = [];
+    public IReadOnlyList<AdminSuggestion> Suggestions { get; private set; } = [];
+    public IReadOnlyList<AdminFailedEmail> FailedEmails { get; private set; } = [];
+    public string? Message { get; private set; }
+    public string Culture => Cultures.Current(HttpContext);
+
+    public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
+    {
+        if (!operators.IsOperator(User.FindFirstValue(ClaimTypes.Email))) context.Result = NotFound();
+    }
+
+    public async Task OnGetAsync(CancellationToken cancellationToken)
+    {
+        Message = TempData[MessageKey] as string;
+        Overview = await admin.OverviewAsync(cancellationToken);
+        Businesses = await admin.BusinessesAsync(Search, cancellationToken: cancellationToken);
+        Messages = await admin.MessagesAsync(cancellationToken: cancellationToken);
+        Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
+        FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
+    }
+
+    public async Task<IActionResult> OnPostRetryAsync(int id, CancellationToken cancellationToken)
+    {
+        var retried = await admin.RetryEmailAsync(id, cancellationToken);
+        if (retried) outbox.Notify();
+        return Back(retried ? "AdminRetried" : "AdminNothingChanged", "emails");
+    }
+
+    public async Task<IActionResult> OnPostMessageAsync(int id, string status, CancellationToken cancellationToken)
+    {
+        if (!AdminData.MessageStatuses.Contains(status)) return BadRequest();
+        return Back(await admin.SetMessageStatusAsync(id, status, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "messages");
+    }
+
+    public async Task<IActionResult> OnPostSuggestionAsync(int id, string status, string? publishedPath, CancellationToken cancellationToken)
+    {
+        if (!AdminData.SuggestionStatuses.Contains(status)) return BadRequest();
+        return Back(await admin.SetSuggestionStatusAsync(id, status, publishedPath, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "suggestions");
+    }
+
+    private IActionResult Back(string key, string fragment)
+    {
+        TempData[MessageKey] = t[key].Value;
+        return RedirectToPage(null, null, new { culture = Culture, search = Search }, fragment);
+    }
+}

@@ -32,6 +32,21 @@ public sealed class SqlConnectionFactory
         return connection;
     }
 
+    /// <summary>
+    /// Opens a connection that sees every tenant (AD-23). Only the admin page uses it, after checking that the signed-in
+    /// person is the operator; nothing else may call it.
+    /// </summary>
+    public async Task<SqlConnection> OpenForOperatorAsync(CancellationToken cancellationToken = default)
+    {
+        var connection = await OpenAsync(cancellationToken);
+        await connection.ExecuteAsync(new CommandDefinition(
+            "sys.sp_set_session_context",
+            new { key = "Operator", value = 1, read_only = 1 },
+            commandType: CommandType.StoredProcedure,
+            cancellationToken: cancellationToken));
+        return connection;
+    }
+
     /// <summary>Opens a connection for one tenant. The tenant cannot be changed on this connection.</summary>
     public async Task<SqlConnection> OpenForTenantAsync(int tenantId, CancellationToken cancellationToken = default)
     {

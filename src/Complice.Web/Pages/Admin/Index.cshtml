@@ -1,0 +1,215 @@
+@page
+@model Complice.Web.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = T["AdminTitle"];
+    ViewData["NoIndex"] = true;
+    var o = Model.Overview!;
+    var culture = Model.Culture;
+    string When(DateTime utc) => utc.ToLongText();
+}
+
+<h1 class="h3">@T["AdminTitle"]</h1>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+
+<div class="row g-2 mb-4" id="overview">
+    @foreach (var (label, value, warn) in new (string, int, bool)[]
+    {
+        (T["AdminBusinesses"], o.Businesses, false), (T["AdminPaid"], o.Paid, false), (T["AdminTrial"], o.Trial, false),
+        (T["AdminFree"], o.Free, false), (T["AdminNewThisWeek"], o.NewThisWeek, false), (T["AdminUsers"], o.Users, false),
+        (T["AdminSubscribers"], o.Subscribers, false), (T["AdminClosing"], o.Closing, false),
+        (T["AdminNewMessages"], o.NewMessages, o.NewMessages > 0), (T["AdminNewSuggestions"], o.NewSuggestions, o.NewSuggestions > 0),
+        (T["AdminFailedEmails"], o.FailedEmails, o.FailedEmails > 0), (T["AdminWaitingEmails"], o.WaitingEmails, false),
+    })
+    {
+        <div class="col-6 col-md-3 col-lg-2">
+            <div class="border rounded p-2 h-100 @(warn ? "border-warning bg-warning-subtle" : "")">
+                <div class="fs-4 fw-bold">@value</div>
+                <div class="small text-muted">@label</div>
+            </div>
+        </div>
+    }
+</div>
+
+<section class="mb-5" id="businesses">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+        <h2 class="h5 mb-0">@T["AdminBusinessesTitle"]</h2>
+        <form method="get" class="d-flex gap-2" role="search">
+            <label for="Search" class="visually-hidden">@T["AdminSearch"]</label>
+            <input asp-for="Search" class="form-control form-control-sm" placeholder="@T["AdminSearch"]" />
+            <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminSearchButton"]</button>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle small">
+            <thead><tr>
+                <th scope="col">@T["AdminColBusiness"]</th><th scope="col">@T["AdminColOwner"]</th><th scope="col">@T["AdminColPlan"]</th>
+                <th scope="col" class="text-end">@T["AdminColUsers"]</th><th scope="col" class="text-end">@T["AdminColEmployees"]</th>
+                <th scope="col">@T["AdminColCreated"]</th><th scope="col">@T["AdminColLastSignIn"]</th>
+            </tr></thead>
+            <tbody>
+                @foreach (var b in Model.Businesses)
+                {
+                    <tr class="@(b.ClosedUtc is null ? "" : "text-muted")">
+                        <td><span class="fw-semibold">@b.LegalName</span> <span class="text-muted">#@b.TenantId · @b.JurisdictionCode</span></td>
+                        <td>@(b.OwnerEmail ?? "—")</td>
+                        <td>
+                            @if (b.ClosedUtc is { } closed)
+                            {
+                                <span class="badge text-bg-secondary">@T["AdminClosed", When(closed)]</span>
+                            }
+                            else if (b.Access == "paid")
+                            {
+                                <span class="badge text-bg-success">@T["PlanName_" + (b.PlanCode ?? "essentials")]</span>
+                                @if (b.SubscriptionStatus is not ("active" or null))
+                                {
+                                    <span class="badge text-bg-warning">@b.SubscriptionStatus</span>
+                                }
+                            }
+                            else if (b.Access == "trial")
+                            {
+                                <span class="badge text-bg-warning">@T["AdminTrialUntil", When(b.TrialEndsUtc)]</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-light border">@T["AdminFree"]</span>
+                            }
+                        </td>
+                        <td class="text-end">@b.Users</td>
+                        <td class="text-end">@b.Employees</td>
+                        <td>@When(b.CreatedUtc)</td>
+                        <td>@(b.LastSignInUtc is { } last ? When(last) : "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Businesses.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+</section>
+
+<section class="mb-5" id="messages">
+    <h2 class="h5">@T["AdminMessagesTitle"]</h2>
+    @if (Model.Messages.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    @foreach (var m in Model.Messages)
+    {
+        <article class="border rounded p-3 mb-2 @(m.Status == "N" ? "border-warning" : "opacity-75")">
+            <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                <div>
+                    <span class="badge @(m.Status == "N" ? "text-bg-warning" : "text-bg-light border")">@T["AdminMessageStatus_" + m.Status]</span>
+                    <strong>@T["ContactTopic_" + m.Topic]</strong> · @(m.Name is null ? m.Email : $"{m.Name} <{m.Email}>") · @m.Culture.ToUpperInvariant()
+                    @if (m.TenantId is { } tenant)
+                    {
+                        <span class="text-muted">· @T["AdminFromBusiness", tenant]</span>
+                    }
+                </div>
+                <span class="text-muted">@When(m.CreatedUtc)</span>
+            </div>
+            <p class="mb-2 mt-2" style="white-space:pre-wrap">@m.Message</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="mailto:@m.Email?subject=@Uri.EscapeDataString("Complice")">@T["AdminReply"]</a>
+                @foreach (var status in Complice.Core.Admin.AdminData.MessageStatuses.Where(s => s != m.Status))
+                {
+                    <form method="post" asp-page-handler="Message" asp-route-culture="@culture" asp-route-search="@Model.Search">
+                        <input type="hidden" name="id" value="@m.ContactMessageId" />
+                        <input type="hidden" name="status" value="@status" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminMarkMessage_" + status]</button>
+                    </form>
+                }
+            </div>
+        </article>
+    }
+</section>
+
+<section class="mb-5" id="suggestions">
+    <h2 class="h5">@T["AdminSuggestionsTitle"]</h2>
+    @if (Model.Suggestions.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    @foreach (var s in Model.Suggestions)
+    {
+        <article class="border rounded p-3 mb-2 @(s.Status == "N" ? "border-warning" : "opacity-75")">
+            <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                <div>
+                    <span class="badge @(s.Status == "N" ? "text-bg-warning" : "text-bg-light border")">@T["AdminSuggestionStatus_" + s.Status]</span>
+                    @s.Culture.ToUpperInvariant() · @(s.PagePath ?? "—")
+                    @if (s.PublishedPath is { } published)
+                    {
+                        <span>· <a href="@published">@published</a></span>
+                    }
+                </div>
+                <span class="text-muted">@When(s.CreatedUtc)</span>
+            </div>
+            <p class="mb-2 mt-2">@s.Question</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                @if (s.Status != "P")
+                {
+                    <form method="post" asp-page-handler="Suggestion" asp-route-culture="@culture" asp-route-search="@Model.Search" class="d-flex gap-2">
+                        <input type="hidden" name="id" value="@s.QuestionSuggestionId" />
+                        <input type="hidden" name="status" value="P" />
+                        <label class="visually-hidden" for="path-@s.QuestionSuggestionId">@T["AdminPublishedPath"]</label>
+                        <input id="path-@s.QuestionSuggestionId" name="publishedPath" class="form-control form-control-sm" placeholder="/@culture/guides/…" />
+                        <button type="submit" class="btn btn-sm btn-outline-success text-nowrap">@T["AdminMarkSuggestion_P"]</button>
+                    </form>
+                }
+                @foreach (var status in new[] { "D", "N" }.Where(x => x != s.Status))
+                {
+                    <form method="post" asp-page-handler="Suggestion" asp-route-culture="@culture" asp-route-search="@Model.Search">
+                        <input type="hidden" name="id" value="@s.QuestionSuggestionId" />
+                        <input type="hidden" name="status" value="@status" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminMarkSuggestion_" + status]</button>
+                    </form>
+                }
+            </div>
+        </article>
+    }
+</section>
+
+<section class="mb-5" id="emails">
+    <h2 class="h5">@T["AdminEmailsTitle"]</h2>
+    <p class="small text-muted">@T["AdminEmailsHelp"]</p>
+    @if (Model.FailedEmails.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle small">
+                <thead><tr><th scope="col">@T["AdminColTo"]</th><th scope="col">@T["AdminColSubject"]</th><th scope="col">@T["AdminColCreated"]</th><th scope="col">@T["AdminColError"]</th><th scope="col"></th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model.FailedEmails)
+                    {
+                        <tr>
+                            <td>@e.ToAddress</td>
+                            <td>@e.Subject</td>
+                            <td>@When(e.CreatedUtc)</td>
+                            <td class="text-break">@e.LastError</td>
+                            <td>
+                                @if (e.CanRetry)
+                                {
+                                    <form method="post" asp-page-handler="Retry" asp-route-culture="@culture" asp-route-search="@Model.Search">
+                                        <input type="hidden" name="id" value="@e.EmailOutboxId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminRetry"]</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@T["AdminCannotRetry"]</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

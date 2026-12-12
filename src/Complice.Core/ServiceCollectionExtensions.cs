@@ -35,6 +35,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Complice.Core.Tools.ToolEmailData>();
         services.AddSingleton(configuration.GetSection(Complice.Core.News.NewsletterOptions.SectionName).Get<Complice.Core.News.NewsletterOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Support.SupportOptions.SectionName).Get<Complice.Core.Support.SupportOptions>() ?? new());
+        services.AddSingleton(configuration.GetSection(Complice.Core.Admin.OperatorOptions.SectionName).Get<Complice.Core.Admin.OperatorOptions>() ?? new());
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
@@ -53,6 +54,7 @@ public static class ServiceCollectionExtensions
     services.AddSingleton<Complice.Core.Account.AccountData>();
     services.AddSingleton<Complice.Core.Support.ContactData>();
     services.AddSingleton<ChecklistData>();
+    services.AddSingleton<Complice.Core.Admin.AdminData>();
     services.AddSingleton<Complice.Core.Account.ClosedBusinessPurge>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();

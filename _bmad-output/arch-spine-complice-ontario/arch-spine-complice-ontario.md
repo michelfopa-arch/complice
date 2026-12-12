@@ -249,6 +249,15 @@ flowchart LR
 - **Rule:** `ops.ContactMessage` stores every message (topic, language, page, and the account when signed in) and queues one notice to `Support:Email`, in the same transaction. No acknowledgment goes to the sender; the page says when to expect an answer. Limits: 5 posts a minute per IP address (reading the page is never limited), 5 messages a day per email address, 100 an hour for the site. Messages are deleted after 1 year, or with their business.
 - **Why:** roadmap item #15 (2026-12-11).
 
+### AD-23 — One operator connection sees every business, only behind the operator check `[ADOPTED]`
+- **Binds:** security, ops, Core/Data, the admin page
+- **Prevents:** an admin page that needs a back door around Row-Level Security, or a check that can be skipped.
+- **Rule:**
+  - `security.fn_TenantFilter` lets a row through when `SESSION_CONTEXT(N'Operator') = 1`. Only `SqlConnectionFactory.OpenForOperatorAsync` sets it (read-only for the connection), and only `AdminData` calls that, for its reads of business data. Status changes touch `ops` tables on ordinary connections.
+  - **The admin page** (`/Admin`) requires signing in and answers 404 unless the email is in `Operator:Emails`. That setting lives in user secrets (`scripts/set-operator.ps1`) or Azure app settings, never in git. The menu shows Admin only to operators.
+  - The `ops.Admin_*` procedures run with the same app role. On an ordinary connection they see no business.
+- **Why:** roadmap item #17 (2026-12-11).
+
 
 ## Consistency conventions
 

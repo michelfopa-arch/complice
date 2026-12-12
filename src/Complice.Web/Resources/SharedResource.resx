@@ -2751,4 +2751,166 @@
   <data name="ChecklistHide" xml:space="preserve">
     <value>Hide this list</value>
   </data>
+  <data name="NavAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="AdminTitle" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="AdminBusinesses" xml:space="preserve">
+    <value>businesses</value>
+  </data>
+  <data name="AdminPaid" xml:space="preserve">
+    <value>paying</value>
+  </data>
+  <data name="AdminTrial" xml:space="preserve">
+    <value>in trial</value>
+  </data>
+  <data name="AdminFree" xml:space="preserve">
+    <value>free</value>
+  </data>
+  <data name="AdminNewThisWeek" xml:space="preserve">
+    <value>new in 7 days</value>
+  </data>
+  <data name="AdminUsers" xml:space="preserve">
+    <value>users</value>
+  </data>
+  <data name="AdminSubscribers" xml:space="preserve">
+    <value>newsletter subscribers</value>
+  </data>
+  <data name="AdminClosing" xml:space="preserve">
+    <value>closed, waiting for deletion</value>
+  </data>
+  <data name="AdminNewMessages" xml:space="preserve">
+    <value>new messages</value>
+  </data>
+  <data name="AdminNewSuggestions" xml:space="preserve">
+    <value>new suggested questions</value>
+  </data>
+  <data name="AdminFailedEmails" xml:space="preserve">
+    <value>failed emails</value>
+  </data>
+  <data name="AdminWaitingEmails" xml:space="preserve">
+    <value>emails waiting to go</value>
+  </data>
+  <data name="AdminBusinessesTitle" xml:space="preserve">
+    <value>Businesses</value>
+  </data>
+  <data name="AdminSearch" xml:space="preserve">
+    <value>Name or email</value>
+  </data>
+  <data name="AdminSearchButton" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="AdminColBusiness" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="AdminColOwner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="AdminColPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="AdminColUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="AdminColEmployees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="AdminColCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="AdminColLastSignIn" xml:space="preserve">
+    <value>Last sign-in</value>
+  </data>
+  <data name="AdminClosed" xml:space="preserve">
+    <value>closed {0}</value>
+  </data>
+  <data name="AdminTrialUntil" xml:space="preserve">
+    <value>trial until {0}</value>
+  </data>
+  <data name="AdminNone" xml:space="preserve">
+    <value>Nothing here.</value>
+  </data>
+  <data name="AdminMessagesTitle" xml:space="preserve">
+    <value>Contact messages</value>
+  </data>
+  <data name="AdminMessageStatus_N" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="AdminMessageStatus_A" xml:space="preserve">
+    <value>answered</value>
+  </data>
+  <data name="AdminMessageStatus_C" xml:space="preserve">
+    <value>closed</value>
+  </data>
+  <data name="AdminFromBusiness" xml:space="preserve">
+    <value>business #{0}</value>
+  </data>
+  <data name="AdminReply" xml:space="preserve">
+    <value>Reply by email</value>
+  </data>
+  <data name="AdminMarkMessage_N" xml:space="preserve">
+    <value>Mark as new</value>
+  </data>
+  <data name="AdminMarkMessage_A" xml:space="preserve">
+    <value>Mark as answered</value>
+  </data>
+  <data name="AdminMarkMessage_C" xml:space="preserve">
+    <value>Close without answer</value>
+  </data>
+  <data name="AdminSuggestionsTitle" xml:space="preserve">
+    <value>Suggested questions</value>
+  </data>
+  <data name="AdminSuggestionStatus_N" xml:space="preserve">
+    <value>new</value>
+  </data>
+  <data name="AdminSuggestionStatus_P" xml:space="preserve">
+    <value>answered by a page</value>
+  </data>
+  <data name="AdminSuggestionStatus_D" xml:space="preserve">
+    <value>set aside</value>
+  </data>
+  <data name="AdminPublishedPath" xml:space="preserve">
+    <value>Address of the page that answers it</value>
+  </data>
+  <data name="AdminMarkSuggestion_P" xml:space="preserve">
+    <value>Answered by this page</value>
+  </data>
+  <data name="AdminMarkSuggestion_D" xml:space="preserve">
+    <value>Set aside</value>
+  </data>
+  <data name="AdminMarkSuggestion_N" xml:space="preserve">
+    <value>Mark as new</value>
+  </data>
+  <data name="AdminEmailsTitle" xml:space="preserve">
+    <value>Failed emails</value>
+  </data>
+  <data name="AdminEmailsHelp" xml:space="preserve">
+    <value>Emails given up after 5 tries. Sign-in codes and other private emails lose their content when given up: the person must ask again.</value>
+  </data>
+  <data name="AdminColTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="AdminColSubject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="AdminColError" xml:space="preserve">
+    <value>Last error</value>
+  </data>
+  <data name="AdminRetry" xml:space="preserve">
+    <value>Send again</value>
+  </data>
+  <data name="AdminCannotRetry" xml:space="preserve">
+    <value>content deleted</value>
+  </data>
+  <data name="AdminRetried" xml:space="preserve">
+    <value>The email is back in the queue.</value>
+  </data>
+  <data name="AdminSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="AdminNothingChanged" xml:space="preserve">
+    <value>Nothing changed.</value>
+  </data>
 </root>

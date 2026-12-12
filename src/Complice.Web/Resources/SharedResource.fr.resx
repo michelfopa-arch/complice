@@ -2751,4 +2751,166 @@
   <data name="ChecklistHide" xml:space="preserve">
     <value>Masquer cette liste</value>
   </data>
+  <data name="NavAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="AdminTitle" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="AdminBusinesses" xml:space="preserve">
+    <value>entreprises</value>
+  </data>
+  <data name="AdminPaid" xml:space="preserve">
+    <value>payantes</value>
+  </data>
+  <data name="AdminTrial" xml:space="preserve">
+    <value>en essai</value>
+  </data>
+  <data name="AdminFree" xml:space="preserve">
+    <value>gratuites</value>
+  </data>
+  <data name="AdminNewThisWeek" xml:space="preserve">
+    <value>nouvelles en 7 jours</value>
+  </data>
+  <data name="AdminUsers" xml:space="preserve">
+    <value>utilisateurs</value>
+  </data>
+  <data name="AdminSubscribers" xml:space="preserve">
+    <value>abonnés à l&apos;infolettre</value>
+  </data>
+  <data name="AdminClosing" xml:space="preserve">
+    <value>fermées, en attente de suppression</value>
+  </data>
+  <data name="AdminNewMessages" xml:space="preserve">
+    <value>nouveaux messages</value>
+  </data>
+  <data name="AdminNewSuggestions" xml:space="preserve">
+    <value>nouvelles questions suggérées</value>
+  </data>
+  <data name="AdminFailedEmails" xml:space="preserve">
+    <value>courriels en échec</value>
+  </data>
+  <data name="AdminWaitingEmails" xml:space="preserve">
+    <value>courriels en attente d&apos;envoi</value>
+  </data>
+  <data name="AdminBusinessesTitle" xml:space="preserve">
+    <value>Entreprises</value>
+  </data>
+  <data name="AdminSearch" xml:space="preserve">
+    <value>Nom ou courriel</value>
+  </data>
+  <data name="AdminSearchButton" xml:space="preserve">
+    <value>Chercher</value>
+  </data>
+  <data name="AdminColBusiness" xml:space="preserve">
+    <value>Entreprise</value>
+  </data>
+  <data name="AdminColOwner" xml:space="preserve">
+    <value>Propriétaire</value>
+  </data>
+  <data name="AdminColPlan" xml:space="preserve">
+    <value>Forfait</value>
+  </data>
+  <data name="AdminColUsers" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="AdminColEmployees" xml:space="preserve">
+    <value>Employés</value>
+  </data>
+  <data name="AdminColCreated" xml:space="preserve">
+    <value>Créée le</value>
+  </data>
+  <data name="AdminColLastSignIn" xml:space="preserve">
+    <value>Dernière connexion</value>
+  </data>
+  <data name="AdminClosed" xml:space="preserve">
+    <value>fermée le {0}</value>
+  </data>
+  <data name="AdminTrialUntil" xml:space="preserve">
+    <value>essai jusqu&apos;au {0}</value>
+  </data>
+  <data name="AdminNone" xml:space="preserve">
+    <value>Rien ici.</value>
+  </data>
+  <data name="AdminMessagesTitle" xml:space="preserve">
+    <value>Messages de contact</value>
+  </data>
+  <data name="AdminMessageStatus_N" xml:space="preserve">
+    <value>nouveau</value>
+  </data>
+  <data name="AdminMessageStatus_A" xml:space="preserve">
+    <value>répondu</value>
+  </data>
+  <data name="AdminMessageStatus_C" xml:space="preserve">
+    <value>fermé</value>
+  </data>
+  <data name="AdminFromBusiness" xml:space="preserve">
+    <value>entreprise no {0}</value>
+  </data>
+  <data name="AdminReply" xml:space="preserve">
+    <value>Répondre par courriel</value>
+  </data>
+  <data name="AdminMarkMessage_N" xml:space="preserve">
+    <value>Marquer comme nouveau</value>
+  </data>
+  <data name="AdminMarkMessage_A" xml:space="preserve">
+    <value>Marquer comme répondu</value>
+  </data>
+  <data name="AdminMarkMessage_C" xml:space="preserve">
+    <value>Fermer sans répondre</value>
+  </data>
+  <data name="AdminSuggestionsTitle" xml:space="preserve">
+    <value>Questions suggérées</value>
+  </data>
+  <data name="AdminSuggestionStatus_N" xml:space="preserve">
+    <value>nouvelle</value>
+  </data>
+  <data name="AdminSuggestionStatus_P" xml:space="preserve">
+    <value>répondue par une page</value>
+  </data>
+  <data name="AdminSuggestionStatus_D" xml:space="preserve">
+    <value>mise de côté</value>
+  </data>
+  <data name="AdminPublishedPath" xml:space="preserve">
+    <value>Adresse de la page qui y répond</value>
+  </data>
+  <data name="AdminMarkSuggestion_P" xml:space="preserve">
+    <value>Répondue par cette page</value>
+  </data>
+  <data name="AdminMarkSuggestion_D" xml:space="preserve">
+    <value>Mettre de côté</value>
+  </data>
+  <data name="AdminMarkSuggestion_N" xml:space="preserve">
+    <value>Marquer comme nouvelle</value>
+  </data>
+  <data name="AdminEmailsTitle" xml:space="preserve">
+    <value>Courriels en échec</value>
+  </data>
+  <data name="AdminEmailsHelp" xml:space="preserve">
+    <value>Courriels abandonnés après 5 essais. Les codes de connexion et les autres courriels privés perdent leur contenu une fois abandonnés : la personne doit refaire sa demande.</value>
+  </data>
+  <data name="AdminColTo" xml:space="preserve">
+    <value>Destinataire</value>
+  </data>
+  <data name="AdminColSubject" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="AdminColError" xml:space="preserve">
+    <value>Dernière erreur</value>
+  </data>
+  <data name="AdminRetry" xml:space="preserve">
+    <value>Renvoyer</value>
+  </data>
+  <data name="AdminCannotRetry" xml:space="preserve">
+    <value>contenu supprimé</value>
+  </data>
+  <data name="AdminRetried" xml:space="preserve">
+    <value>Le courriel est de retour dans la file d&apos;envoi.</value>
+  </data>
+  <data name="AdminSaved" xml:space="preserve">
+    <value>Enregistré.</value>
+  </data>
+  <data name="AdminNothingChanged" xml:space="preserve">
+    <value>Rien n&apos;a changé.</value>
+  </data>
 </root>

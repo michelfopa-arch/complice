@@ -1,4 +1,5 @@
-﻿@{
+﻿@inject Complice.Core.Admin.OperatorOptions Operators
+@{
     var language = Cultures.Current(ViewContext.HttpContext);
     var signedIn = User.Identity?.IsAuthenticated == true;
 }
@@ -39,6 +40,10 @@
                         @if (Complice.Web.Auth.UserClaims.IsOwner(User))
                         {
                             <li class="nav-item"><a class="nav-link" asp-page="/App/Billing" asp-route-culture="@language">@T["NavBilling"]</a></li>
+                        }
+                        @if (Operators.IsOperator(User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-page="/Admin/Index" asp-route-culture="@language">@T["NavAdmin"]</a></li>
                         }
                         <li class="nav-item"><a class="nav-link" asp-page="/App/Account" asp-route-culture="@language">@T["NavAccount"]</a></li>
                         <li class="nav-item">
