@@ -104,6 +104,13 @@ public class SignatureTests : IAsyncLifetime
         Assert.Equal(("ok", "Ben", "harassment_policy", "fr"), (page!.LinkStatus, page.FullName, page.TemplateCode, page.PreferredCulture));
     }
 
+    private static async Task<int> SignedCountAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        return await connection.ExecuteScalarAsync<int>(
+            "SELECT ISNULL(SUM([Count]), 0) FROM ops.UsageDaily WHERE [Day] = rules.fn_Today() AND JurisdictionCode = 'ON' AND EventCode = 'ack.signed' AND Detail = 'harassment_policy'");
+    }
+
     [Fact]
     public async Task Signing_records_the_proof_once_and_uses_up_the_link()
     {
@@ -111,7 +118,9 @@ public class SignatureTests : IAsyncLifetime
         var token = (await RequestAsync(id))[id];
         var page = (await _employees.GetSigningPageAsync(token))!;
 
+        var signedBefore = await SignedCountAsync();
         Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, token, "Dana P.", "fr", "the text", "203.0.113.7", "Test browser", Passed));
+        Assert.True(await SignedCountAsync() > signedBefore, "the signature is counted (roadmap #19)");
         Assert.Equal(SignStatus.LinkInvalid, await _employees.SignAsync(page.TenantId, token, "Dana P.", "fr", "the text", null, null));
 
         await using var connection = await Connections.OpenForTenantAsync(_tenantId);

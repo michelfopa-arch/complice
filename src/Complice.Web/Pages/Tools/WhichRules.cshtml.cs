@@ -1,3 +1,4 @@
+using Complice.Web.Monitoring;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Localization;
@@ -47,6 +48,7 @@ public class WhichRulesModel(BusinessData business, ObligationData obligations, 
         Answers = answers.ToDictionary(a => a.Key, a => (string?)a.Value);
         OutsideProvince = answers.GetValueOrDefault("all_in_province") == "no";
         Results = await obligations.ForAnswersAsync(jurisdiction, answers, cancellationToken: cancellationToken);
+        HttpContext.CountTool("which_rules");
         return Page();
     }
 

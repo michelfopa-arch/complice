@@ -1,3 +1,4 @@
+using Complice.Web.Monitoring;
 using Complice.Core.Tools;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -38,6 +39,7 @@ public class JobPostingCheckerModel(IStringLocalizer<SharedResource> text, Compl
         }
 
         Report = JobPostingChecker.Check(posting, TwentyFiveOrMore, UsesAi);
+        HttpContext.CountTool("job_posting");
         return Page();
     }
 

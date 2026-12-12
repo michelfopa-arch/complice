@@ -93,7 +93,7 @@ flowchart LR
 **Tenancy, audit and telemetry backbone:**
 - **Tenancy:** every row in `tenant`, `billing` and `auth` carries `TenantId`. See tenant isolation (AD-4).
 - **Audit:** acknowledgments and adopted policies are insert-only evidence. See immutable evidence (AD-7).
-- **Telemetry:** Application Insights on Azure, console logs locally. Custom events measure the brief's targets: `tool.used` (which free tool), `account.created`, `subscription.started`, `policy.adopted`, `ack.signed`.
+- **Telemetry:** daily counts in `ops.UsageDaily` measure the brief's targets: `tool.used` (which free tool), `account.created`, `subscription.started`, `policy.adopted`, `ack.signed`. Errors go to `ops.AppError` and are emailed to the operator. Application Insights on Azure for requests and performance. See usage and errors (AD-25).
 
 ## Invariants and decisions
 
@@ -276,6 +276,17 @@ flowchart LR
   - **`publish-local`** builds, publishes the local database and runs every test. A test fails when `LawChanges.sql` is out of date with the folders.
   - **`preview`** shows the line changes and how many businesses will be asked to update.
 - **Why:** roadmap item #18 (2026-12-11).
+
+### AD-25 — Usage is counted, not tracked; errors are logged in the database and emailed `[ADOPTED]`
+- **Binds:** `ops.UsageDaily`, `ops.AppError`, `Complice.Core.Monitoring`, `MonitoringWorker`, the admin page, `scripts/azure-provision.ps1`
+- **Prevents:** a tracking script and cookie banner on a site for small businesses; errors seen only by whoever reads the logs; an alert email for every failing request.
+- **Rule:**
+  - **Usage is a count per day, province, event and detail**, with no person, business or address. Events that change data (account created, policy adopted or updated, signature, subscription started or canceled) are counted by their procedure, in the same transaction. Free-tool results are counted in memory by the web app, robots excluded, and saved every minute.
+  - **Every log entry at Error or above** also goes to a bounded in-memory queue (`ErrorLogProvider`). The worker saves it to `ops.AppError`, one row per kind of error: same source, exception type, message template and the method that threw.
+  - **Alerts:** the worker emails `Operator:Emails` about new errors, and errors back after being marked fixed, at most once an hour per kind. On Azure, two Azure Monitor alerts also cover the case where the app or its database is down: server errors and the `/health` check.
+  - **Retention:** error rows are deleted 30 days after they were last seen, as the privacy policy says for logs. Usage counts have no personal data and are kept.
+  - The worker logs its own failures as warnings, so they never feed the error log.
+- **Why:** roadmap item #19 (2026-12-12). Application Insights stays on Azure for performance and request traces; this design works on the laptop too and needs no consent.
 
 
 ## Consistency conventions

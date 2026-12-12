@@ -42,6 +42,10 @@ builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddHostedService<NewsletterWorker>();
 builder.Services.AddHostedService<RetentionWorker>();
 
+// Usage counts and the error log, with an email to the operator when a new error appears (roadmap #19).
+builder.Services.AddSingleton<ILoggerProvider, Complice.Core.Monitoring.ErrorLogProvider>();
+builder.Services.AddHostedService<MonitoringWorker>();
+
 // Payments (AD-10). Without a secret key the billing page says payments are not set up, and the trial and free plan still work.
 var stripe = builder.Configuration.GetSection(StripeOptions.SectionName).Get<StripeOptions>() ?? new();
 builder.Services.AddSingleton(stripe);

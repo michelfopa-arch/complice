@@ -1,3 +1,4 @@
+using Complice.Web.Monitoring;
 using Complice.Core.Tools;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,6 +36,7 @@ public class VacationPayModel(IStringLocalizer<SharedResource> t, Complice.Web.T
 
         GrossWages = wages;
         Result = EmploymentCalculators.Vacation(Service == "5plus", wages);
+        HttpContext.CountTool("vacation_pay");
         return Page();
     }
 

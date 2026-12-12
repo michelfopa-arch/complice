@@ -64,7 +64,10 @@ In development, set them with user-secrets. In production, set them as app setti
   - sign-in codes 30 days after they expire;
   - sent or failed emails after 90 days;
   - newsletter sign-ups never confirmed after 30 days;
-  - tool-email counters after 30 days.
+  - tool-email counters after 30 days;
+  - contact-form messages after 1 year;
+  - the app's error log (`ops.AppError`) 30 days after an error was last seen, matching the 30 days the privacy policy gives for logs.
+- **Usage counts:** `ops.UsageDaily` counts events per day (tool results, accounts, adopted policies, signatures, subscriptions) with no person or business attached. Privacy §2 says so.
 - **Email contents:** sign-in codes and tool results lose their body as soon as they are sent.
 - **Data separation:** each business's data is separated in the database by row-level security.
 - **Newsletter:** sign-up uses double opt-in and keeps a record of consent. Every email has an unsubscribe link and the one-click unsubscribe headers.

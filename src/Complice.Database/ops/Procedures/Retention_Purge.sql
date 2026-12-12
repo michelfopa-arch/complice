@@ -5,6 +5,7 @@
 --   Newsletter requests never confirmed: 30 days
 --   Tool email counts (hashes): 30 days
 --   Contact-form messages:      1 year
+--   Error log (ops.AppError):   30 days after the error was last seen
 -- Business records (signatures, evidence, training, files) are not touched: they stay while the account exists.
 -- Returns one row with the number of rows deleted from each table.
 CREATE PROCEDURE [ops].[Retention_Purge]
@@ -13,7 +14,7 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
-    DECLARE @LoginCodes INT, @Emails INT, @Requests INT, @ToolEmails INT, @ContactMessages INT;
+    DECLARE @LoginCodes INT, @Emails INT, @Requests INT, @ToolEmails INT, @ContactMessages INT, @AppErrors INT;
 
     DELETE FROM [auth].[LoginCode] WHERE [ExpiresUtc] < DATEADD(DAY, -30, @Now);
     SET @LoginCodes = @@ROWCOUNT;
@@ -30,5 +31,8 @@ BEGIN
     DELETE FROM [ops].[ContactMessage] WHERE [CreatedUtc] < DATEADD(YEAR, -1, @Now);
     SET @ContactMessages = @@ROWCOUNT;
 
-    SELECT @LoginCodes AS [LoginCodes], @Emails AS [Emails], @Requests AS [NewsletterRequests], @ToolEmails AS [ToolEmails], @ContactMessages AS [ContactMessages];
+    DELETE FROM [ops].[AppError] WHERE [LastSeenUtc] < DATEADD(DAY, -30, @Now);
+    SET @AppErrors = @@ROWCOUNT;
+
+    SELECT @LoginCodes AS [LoginCodes], @Emails AS [Emails], @Requests AS [NewsletterRequests], @ToolEmails AS [ToolEmails], @ContactMessages AS [ContactMessages], @AppErrors AS [AppErrors];
 END;

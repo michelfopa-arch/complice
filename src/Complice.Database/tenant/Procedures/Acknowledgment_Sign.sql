@@ -80,5 +80,7 @@ BEGIN
 
     UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
 
+    EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @TemplateCode;
+
     COMMIT TRANSACTION;
 END;

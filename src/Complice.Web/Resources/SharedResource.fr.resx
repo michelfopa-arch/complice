@@ -2913,4 +2913,73 @@
   <data name="AdminNothingChanged" xml:space="preserve">
     <value>Rien n&apos;a changé.</value>
   </data>
+  <data name="AdminOpenErrors" xml:space="preserve">
+    <value>Erreurs ouvertes</value>
+  </data>
+  <data name="AdminUsageTitle" xml:space="preserve">
+    <value>Utilisation</value>
+  </data>
+  <data name="AdminUsageHelp" xml:space="preserve">
+    <value>Comptes par jour, heure de l’Est. Aucune personne ni entreprise n’y est associée. Les outils gratuits sont comptés quand ils affichent un résultat, sauf pour les robots.</value>
+  </data>
+  <data name="AdminColEvent" xml:space="preserve">
+    <value>Événement</value>
+  </data>
+  <data name="AdminColToday" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="AdminCol7Days" xml:space="preserve">
+    <value>7 jours</value>
+  </data>
+  <data name="AdminCol30Days" xml:space="preserve">
+    <value>30 jours</value>
+  </data>
+  <data name="AdminColTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="AdminEvent_account_created" xml:space="preserve">
+    <value>Comptes créés</value>
+  </data>
+  <data name="AdminEvent_tool_used" xml:space="preserve">
+    <value>Outils gratuits utilisés</value>
+  </data>
+  <data name="AdminEvent_policy_adopted" xml:space="preserve">
+    <value>Politiques adoptées</value>
+  </data>
+  <data name="AdminEvent_policy_updated" xml:space="preserve">
+    <value>Politiques mises à jour vers une nouvelle version</value>
+  </data>
+  <data name="AdminEvent_ack_signed" xml:space="preserve">
+    <value>Politiques signées par le personnel</value>
+  </data>
+  <data name="AdminEvent_subscription_started" xml:space="preserve">
+    <value>Abonnements commencés</value>
+  </data>
+  <data name="AdminEvent_subscription_canceled" xml:space="preserve">
+    <value>Abonnements annulés</value>
+  </data>
+  <data name="AdminErrorsTitle" xml:space="preserve">
+    <value>Erreurs</value>
+  </data>
+  <data name="AdminErrorsHelp" xml:space="preserve">
+    <value>Erreurs enregistrées par l’application, regroupées par type. Une nouvelle erreur est envoyée par courriel aux adresses de l’exploitation, au plus une fois par heure par type. Marquez-la corrigée une fois réglée : si elle revient, elle se rouvre et un nouveau courriel est envoyé. Conservées 30 jours après la dernière occurrence.</value>
+  </data>
+  <data name="AdminErrorOpen" xml:space="preserve">
+    <value>Ouverte</value>
+  </data>
+  <data name="AdminErrorFixed" xml:space="preserve">
+    <value>Corrigée</value>
+  </data>
+  <data name="AdminErrorSeen" xml:space="preserve">
+    <value>{0} fois, première le {1}, dernière le {2}</value>
+  </data>
+  <data name="AdminErrorPage" xml:space="preserve">
+    <value>Page :</value>
+  </data>
+  <data name="AdminErrorDetail" xml:space="preserve">
+    <value>Trace de la pile</value>
+  </data>
+  <data name="AdminMarkFixed" xml:space="preserve">
+    <value>Marquer corrigée</value>
+  </data>
 </root>

@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Complice.Core.Admin;
 using Complice.Core.Email;
+using Complice.Core.Monitoring;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -11,10 +12,10 @@ namespace Complice.Web.Pages.Admin;
 
 /// <summary>
 /// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, contact messages,
-/// suggested questions and failed emails. Anyone who is not on Operator:Emails gets "not found", so the page does not
+/// suggested questions, failed emails, usage counts and logged errors (roadmap #19). Anyone who is not on Operator:Emails gets "not found", so the page does not
 /// reveal that it exists. Signing in is required by the /Admin folder convention.
 /// </summary>
-public class IndexModel(AdminData admin, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "AdminMessage";
 
@@ -25,6 +26,8 @@ public class IndexModel(AdminData admin, OperatorOptions operators, OutboxSignal
     public IReadOnlyList<AdminMessage> Messages { get; private set; } = [];
     public IReadOnlyList<AdminSuggestion> Suggestions { get; private set; } = [];
     public IReadOnlyList<AdminFailedEmail> FailedEmails { get; private set; } = [];
+    public IReadOnlyList<UsageRow> Usage { get; private set; } = [];
+    public IReadOnlyList<AppErrorRow> Errors { get; private set; } = [];
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -41,6 +44,8 @@ public class IndexModel(AdminData admin, OperatorOptions operators, OutboxSignal
         Messages = await admin.MessagesAsync(cancellationToken: cancellationToken);
         Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
         FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
+        Usage = await monitoring.UsageAsync(cancellationToken);
+        Errors = await monitoring.ErrorsAsync(cancellationToken: cancellationToken);
     }
 
     public async Task<IActionResult> OnPostRetryAsync(int id, CancellationToken cancellationToken)
@@ -61,6 +66,9 @@ public class IndexModel(AdminData admin, OperatorOptions operators, OutboxSignal
         if (!AdminData.SuggestionStatuses.Contains(status)) return BadRequest();
         return Back(await admin.SetSuggestionStatusAsync(id, status, publishedPath, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "suggestions");
     }
+
+    public async Task<IActionResult> OnPostResolveErrorAsync(int id, CancellationToken cancellationToken) =>
+        Back(await monitoring.ResolveErrorAsync(id, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "errors");
 
     private IActionResult Back(string key, string fragment)
     {

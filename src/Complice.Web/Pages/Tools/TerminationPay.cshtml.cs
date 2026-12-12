@@ -1,3 +1,4 @@
+using Complice.Web.Monitoring;
 using System.Globalization;
 using Complice.Core.Tools;
 using Complice.Web.Localization;
@@ -42,6 +43,7 @@ public class TerminationPayModel(IStringLocalizer<SharedResource> t, Complice.We
         if (!ModelState.IsValid) return Page();
 
         Result = EmploymentCalculators.Termination(start!.Value, end!.Value, WeeklyWages, Payroll);
+        HttpContext.CountTool("termination_pay");
         return Page();
     }
 

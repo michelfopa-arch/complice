@@ -24,8 +24,8 @@ BEGIN
     DECLARE @JurisdictionCode CHAR(2) =
         (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0);
 
-    DECLARE @ObligationCode VARCHAR(60), @VersionLabel VARCHAR(20);
-    SELECT @ObligationCode = t.[ObligationCode], @VersionLabel = v.[VersionLabel]
+    DECLARE @ObligationCode VARCHAR(60), @VersionLabel VARCHAR(20), @TemplateId INT, @TemplateCode VARCHAR(60);
+    SELECT @ObligationCode = t.[ObligationCode], @VersionLabel = v.[VersionLabel], @TemplateId = t.[TemplateId], @TemplateCode = t.[TemplateCode]
     FROM [rules].[TemplateVersion] v
     JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
     JOIN [rules].[fn_CurrentTemplateVersion](@Today) cv ON cv.[TemplateVersionId] = v.[TemplateVersionId]
@@ -56,6 +56,11 @@ BEGIN
          JOIN [rules].[Obligation] o ON o.[ObligationId] = f.[ObligationId]
          WHERE o.[ObligationCode] = @ObligationCode);
 
+    -- Counted as an update when the business already adopted this template (roadmap #19).
+    DECLARE @UsageEvent VARCHAR(40) = CASE WHEN EXISTS
+        (SELECT 1 FROM [tenant].[AdoptedPolicy] ap JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+         WHERE ap.[TenantId] = @TenantId AND v.[TemplateId] = @TemplateId) THEN 'policy.updated' ELSE 'policy.adopted' END;
+
     BEGIN TRANSACTION;
 
     INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr])
@@ -65,6 +70,8 @@ BEGIN
     IF @ObligationId IS NOT NULL
         INSERT INTO [tenant].[ObligationEvidence] ([TenantId], [ObligationId], [IsDone], [CompletedOn], [Note], [RecordedByUserId])
         VALUES (@TenantId, @ObligationId, 1, @AdoptedOn, N'Complice template v' + @VersionLabel, @ActorUserId);
+
+    EXEC [ops].[Usage_Count] @EventCode = @UsageEvent, @JurisdictionCode = @JurisdictionCode, @Detail = @TemplateCode;
 
     COMMIT TRANSACTION;
 

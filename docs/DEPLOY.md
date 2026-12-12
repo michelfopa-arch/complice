@@ -38,6 +38,8 @@ az login
 
 Deploy again after each change with `./scripts/azure-deploy.ps1`.
 
+**Error alerts.** `-AlertEmail` receives three kinds of alert: the app's own email when a new error is logged (at most once an hour per kind of error, details on the admin page), and two Azure alerts that work even when the app or its database is down: more than 5 server errors in 15 minutes, and the `/health` check failing. The same address can open the admin page once signed in.
+
 ## Test a payment
 
 Use Stripe's test card `4242 4242 4242 4242`, any future date, any CVC and any postal code. Then open **Plan** in the app: it shows the subscription right away, and the webhook keeps it up to date (renewals, card failures, cancellation).

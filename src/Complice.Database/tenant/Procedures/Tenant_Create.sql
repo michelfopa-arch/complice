@@ -53,6 +53,8 @@ BEGIN
 
     UPDATE [auth].[AppUser] SET [TenantId] = @TenantId, [Role] = 'owner' WHERE [UserId] = @UserId;
 
+    EXEC [ops].[Usage_Count] @EventCode = 'account.created', @JurisdictionCode = @JurisdictionCode;
+
     COMMIT TRANSACTION;
 
     SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]

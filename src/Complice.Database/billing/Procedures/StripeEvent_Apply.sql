@@ -38,6 +38,14 @@ BEGIN
         IF (@KnownCustomer IS NULL OR @KnownCustomer = @StripeCustomerId)
            AND (@LastEventUtc IS NULL OR @EventCreatedUtc >= @LastEventUtc)
         BEGIN
+            -- Counted when a subscription becomes active (not when a late payment goes through), or is canceled (roadmap #19).
+            DECLARE @OldStatus VARCHAR(30) = (SELECT [Status] FROM [billing].[Subscription] WHERE [TenantId] = @TenantId);
+            DECLARE @JurisdictionCode CHAR(2) = (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId);
+            IF @Status IN ('active', 'trialing') AND ISNULL(@OldStatus, '') NOT IN ('active', 'trialing', 'past_due', 'unpaid')
+                EXEC [ops].[Usage_Count] @EventCode = 'subscription.started', @JurisdictionCode = @JurisdictionCode, @Detail = @PlanCode;
+            ELSE IF @Status = 'canceled' AND ISNULL(@OldStatus, '') <> 'canceled'
+                EXEC [ops].[Usage_Count] @EventCode = 'subscription.canceled', @JurisdictionCode = @JurisdictionCode, @Detail = @PlanCode;
+
             IF @HasRow = 1
                 UPDATE [billing].[Subscription]
                 SET [StripeCustomerId] = @StripeCustomerId, [StripeSubscriptionId] = @StripeSubscriptionId,

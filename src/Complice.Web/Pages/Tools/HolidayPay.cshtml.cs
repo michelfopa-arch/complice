@@ -1,3 +1,4 @@
+using Complice.Web.Monitoring;
 using System.Globalization;
 using Complice.Core.Tools;
 using Complice.Web.Localization;
@@ -67,6 +68,7 @@ public class HolidayPayModel(IStringLocalizer<SharedResource> t, Complice.Web.To
 
         HoursWorked = hours;
         Result = HolidayPayCalculator.Calculate(holiday!, wages!.Value, vacation, hours, rate, (DayOfWeek)WeekStart);
+        HttpContext.CountTool("holiday_pay");
         return Page();
     }
 

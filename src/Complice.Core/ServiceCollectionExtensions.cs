@@ -51,11 +51,14 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
         services.AddSingleton<RetentionData>();
-    services.AddSingleton<Complice.Core.Account.AccountData>();
-    services.AddSingleton<Complice.Core.Support.ContactData>();
-    services.AddSingleton<ChecklistData>();
-    services.AddSingleton<Complice.Core.Admin.AdminData>();
-    services.AddSingleton<Complice.Core.Account.ClosedBusinessPurge>();
+        services.AddSingleton<Complice.Core.Account.AccountData>();
+        services.AddSingleton<Complice.Core.Support.ContactData>();
+        services.AddSingleton<ChecklistData>();
+        services.AddSingleton<Complice.Core.Admin.AdminData>();
+        services.AddSingleton<Complice.Core.Account.ClosedBusinessPurge>();
+        services.AddSingleton<Complice.Core.Monitoring.MonitoringData>();
+        services.AddSingleton(_ => new Complice.Core.Monitoring.UsageCounter());
+        services.AddSingleton<Complice.Core.Monitoring.ErrorQueue>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);

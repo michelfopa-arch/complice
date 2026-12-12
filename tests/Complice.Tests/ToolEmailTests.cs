@@ -6,6 +6,8 @@ using Dapper;
 namespace Complice.Tests;
 
 /// <summary>"Email me this result": ops.ToolEmail_Queue against the local database, with its own address.</summary>
+// ops.ToolEmail_Queue deletes old rows like the purge does, so this class is in the purge collection too.
+[Collection(RetentionPurge.Collection)]
 public class ToolEmailTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

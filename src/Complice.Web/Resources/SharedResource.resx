@@ -2913,4 +2913,73 @@
   <data name="AdminNothingChanged" xml:space="preserve">
     <value>Nothing changed.</value>
   </data>
+  <data name="AdminOpenErrors" xml:space="preserve">
+    <value>Open errors</value>
+  </data>
+  <data name="AdminUsageTitle" xml:space="preserve">
+    <value>Usage</value>
+  </data>
+  <data name="AdminUsageHelp" xml:space="preserve">
+    <value>Counts per day, Eastern time. No person or business is stored with them. Free tools are counted when they show a result, robots excluded.</value>
+  </data>
+  <data name="AdminColEvent" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="AdminColToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="AdminCol7Days" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="AdminCol30Days" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="AdminColTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="AdminEvent_account_created" xml:space="preserve">
+    <value>Accounts created</value>
+  </data>
+  <data name="AdminEvent_tool_used" xml:space="preserve">
+    <value>Free tools used</value>
+  </data>
+  <data name="AdminEvent_policy_adopted" xml:space="preserve">
+    <value>Policies adopted</value>
+  </data>
+  <data name="AdminEvent_policy_updated" xml:space="preserve">
+    <value>Policies updated to a new version</value>
+  </data>
+  <data name="AdminEvent_ack_signed" xml:space="preserve">
+    <value>Policies signed by employees</value>
+  </data>
+  <data name="AdminEvent_subscription_started" xml:space="preserve">
+    <value>Subscriptions started</value>
+  </data>
+  <data name="AdminEvent_subscription_canceled" xml:space="preserve">
+    <value>Subscriptions canceled</value>
+  </data>
+  <data name="AdminErrorsTitle" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="AdminErrorsHelp" xml:space="preserve">
+    <value>Errors the app logged, grouped by kind. A new error is emailed to the operator addresses, at most once an hour per kind. Mark it fixed once corrected: if it happens again, it reopens and is emailed again. Kept 30 days after it was last seen.</value>
+  </data>
+  <data name="AdminErrorOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="AdminErrorFixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="AdminErrorSeen" xml:space="preserve">
+    <value>{0} time(s), first {1}, last {2}</value>
+  </data>
+  <data name="AdminErrorPage" xml:space="preserve">
+    <value>Page:</value>
+  </data>
+  <data name="AdminErrorDetail" xml:space="preserve">
+    <value>Stack trace</value>
+  </data>
+  <data name="AdminMarkFixed" xml:space="preserve">
+    <value>Mark fixed</value>
+  </data>
 </root>

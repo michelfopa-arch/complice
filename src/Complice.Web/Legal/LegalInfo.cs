@@ -23,7 +23,7 @@ public sealed class LegalOptions
 public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter)
 {
     /// <summary>Date of the current texts. Change it with every change to the terms or the privacy policy.</summary>
-    public static readonly DateOnly Updated = new(2026, 12, 11);
+    public static readonly DateOnly Updated = new(2026, 12, 12);
 
     public bool Reviewed => legal.Reviewed;
 

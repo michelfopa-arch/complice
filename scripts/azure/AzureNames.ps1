@@ -21,6 +21,7 @@ function Get-CompliceAzureNames([string]$Prefix = "complice-on") {
         Database       = "Complice"
         LogAnalytics   = "log-$Prefix"
         AppInsights    = "appi-$Prefix"
+        ActionGroup    = "ag-$Prefix"
         EmailService   = "ecs-$Prefix-$code"
         Communication  = "acs-$Prefix-$code"
     }

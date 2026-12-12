@@ -5,6 +5,9 @@ using Dapper;
 namespace Complice.Tests;
 
 /// <summary>ops.Retention_Purge against the local database: old personal data goes, recent data and confirmed subscribers stay.</summary>
+// Every class that runs ops.Retention_Purge is in this collection: they run one after another, so one purge never
+// deletes rows another test is about to count.
+[Collection(RetentionPurge.Collection)]
 public class RetentionTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

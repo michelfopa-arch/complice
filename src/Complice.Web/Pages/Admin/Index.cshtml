@@ -6,6 +6,8 @@
     var o = Model.Overview!;
     var culture = Model.Culture;
     string When(DateTime utc) => utc.ToLongText();
+    var openErrors = Model.Errors.Count(e => e.IsOpen);
+    string[] events = ["account.created", "tool.used", "policy.adopted", "policy.updated", "ack.signed", "subscription.started", "subscription.canceled"];
 }
 
 <h1 class="h3">@T["AdminTitle"]</h1>
@@ -22,6 +24,7 @@
         (T["AdminSubscribers"], o.Subscribers, false), (T["AdminClosing"], o.Closing, false),
         (T["AdminNewMessages"], o.NewMessages, o.NewMessages > 0), (T["AdminNewSuggestions"], o.NewSuggestions, o.NewSuggestions > 0),
         (T["AdminFailedEmails"], o.FailedEmails, o.FailedEmails > 0), (T["AdminWaitingEmails"], o.WaitingEmails, false),
+        (T["AdminOpenErrors"], openErrors, openErrors > 0),
     })
     {
         <div class="col-6 col-md-3 col-lg-2">
@@ -32,6 +35,39 @@
         </div>
     }
 </div>
+
+<section class="mb-5" id="usage">
+    <h2 class="h5">@T["AdminUsageTitle"]</h2>
+    <p class="small text-muted">@T["AdminUsageHelp"]</p>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle small">
+            <thead><tr>
+                <th scope="col">@T["AdminColEvent"]</th>
+                <th scope="col" class="text-end">@T["AdminColToday"]</th><th scope="col" class="text-end">@T["AdminCol7Days"]</th>
+                <th scope="col" class="text-end">@T["AdminCol30Days"]</th><th scope="col" class="text-end">@T["AdminColTotal"]</th>
+            </tr></thead>
+            <tbody>
+                @foreach (var code in events.Concat(Model.Usage.Select(u => u.EventCode).Where(c => !events.Contains(c)).Distinct()))
+                {
+                    var rows = Model.Usage.Where(u => u.EventCode == code).ToList();
+                    <tr class="fw-semibold">
+                        <th scope="row">@T["AdminEvent_" + code.Replace('.', '_')]</th>
+                        <td class="text-end">@rows.Sum(r => r.Today)</td><td class="text-end">@rows.Sum(r => r.Last7)</td>
+                        <td class="text-end">@rows.Sum(r => r.Last30)</td><td class="text-end">@rows.Sum(r => r.Total)</td>
+                    </tr>
+                    @foreach (var r in rows.Where(r => r.Detail != "").OrderByDescending(r => r.Last30).ThenBy(r => r.Detail))
+                    {
+                        <tr class="text-muted">
+                            <td class="ps-4"><code>@r.Detail</code></td>
+                            <td class="text-end">@r.Today</td><td class="text-end">@r.Last7</td>
+                            <td class="text-end">@r.Last30</td><td class="text-end">@r.Total</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
 
 <section class="mb-5" id="businesses">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
@@ -169,6 +205,46 @@
                     </form>
                 }
             </div>
+        </article>
+    }
+</section>
+
+<section class="mb-5" id="errors">
+    <h2 class="h5">@T["AdminErrorsTitle"]</h2>
+    <p class="small text-muted">@T["AdminErrorsHelp"]</p>
+    @if (Model.Errors.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    @foreach (var e in Model.Errors)
+    {
+        <article class="border rounded p-3 mb-2 @(e.IsOpen ? "border-danger" : "opacity-75")">
+            <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                <div>
+                    <span class="badge @(e.IsOpen ? "text-bg-danger" : "text-bg-light border")">@T[e.IsOpen ? "AdminErrorOpen" : "AdminErrorFixed"]</span>
+                    <code>@(e.ExceptionType ?? "—")</code> · @e.Source
+                </div>
+                <span class="text-muted">@T["AdminErrorSeen", e.Count, When(e.FirstSeenUtc), When(e.LastSeenUtc)]</span>
+            </div>
+            <p class="mb-1 mt-2 text-break">@e.Message</p>
+            @if (e.RequestPath is { } path)
+            {
+                <p class="small text-muted mb-1">@T["AdminErrorPage"] <code>@path</code></p>
+            }
+            @if (e.Detail is { } detail)
+            {
+                <details class="small mb-2">
+                    <summary>@T["AdminErrorDetail"]</summary>
+                    <pre class="bg-body-tertiary border rounded p-2 mt-1 mb-0" style="white-space:pre-wrap;max-height:20rem;overflow:auto">@detail</pre>
+                </details>
+            }
+            @if (e.IsOpen)
+            {
+                <form method="post" asp-page-handler="ResolveError" asp-route-culture="@culture" asp-route-search="@Model.Search">
+                    <input type="hidden" name="id" value="@e.AppErrorId" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminMarkFixed"]</button>
+                </form>
+            }
         </article>
     }
 </section>

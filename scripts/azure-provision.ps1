@@ -10,6 +10,8 @@
   - Key Vault for the Stripe secrets (read by the web app through its managed identity)
   - Communication Services email with an Azure-managed sender domain (DoNotReply@....azurecomm.net), no DNS needed
   - Log Analytics + Application Insights (daily data cap 0.5 GB), and a monthly budget alert
+  - Error alerts by email to -AlertEmail: Azure alerts on server errors and on the /health check, and the app's own
+    error email (Operator:Emails is set to -AlertEmail, which also opens the admin page to that sign-in address)
   The web app reaches SQL, storage, email and Key Vault with its managed identity: no passwords anywhere.
   Then run ./scripts/azure-deploy.ps1 to publish the database and the app, and ./scripts/stripe-setup.ps1 -Target Azure.
 
@@ -141,12 +143,25 @@ $settings = @(
     "Email__AcsEndpoint=https://$($acs.hostName)",
     "Email__FromAddress=$fromAddress",
     "Jurisdictions__BaseUrls__ON=$baseUrl",
+    "Operator__Emails__0=$AlertEmail",
     "Stripe__SecretKey=@Microsoft.KeyVault(VaultName=$($n.KeyVault);SecretName=StripeSecretKey)",
     "Stripe__WebhookSecret=@Microsoft.KeyVault(VaultName=$($n.KeyVault);SecretName=StripeWebhookSecret)"
 )
 Invoke-Az webapp config appsettings set --name $n.WebApp --resource-group $rg --settings @settings | Out-Null
 $connection = "Server=tcp:$($n.SqlServer).database.windows.net,1433;Database=$($n.Database);Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60"
 Invoke-Az webapp config connection-string set --name $n.WebApp --resource-group $rg --connection-string-type SQLAzure --settings "Complice=$connection" | Out-Null
+
+Write-Step "Error alerts (to $AlertEmail)"
+# The app emails new errors itself (roadmap #19, Operator:Emails above). These two Azure alerts also work when the
+# app or its database is down, when it cannot send anything: server errors, and the /health check failing.
+$actionGroup = Invoke-Az monitor action-group create --name $n.ActionGroup --resource-group $rg --short-name complice `
+    --action email operator $AlertEmail --query id -o tsv
+Invoke-Az monitor metrics alert create --name "complice-server-errors" --resource-group $rg --scopes $webScope `
+    --condition "total Http5xx > 5" --window-size 15m --evaluation-frequency 5m --severity 2 --action $actionGroup `
+    --description "More than 5 server errors (HTTP 5xx) in 15 minutes. Details: the admin page, or Application Insights." | Out-Null
+Invoke-Az monitor metrics alert create --name "complice-health" --resource-group $rg --scopes $webScope `
+    --condition "avg HealthCheckStatus < 100" --window-size 15m --evaluation-frequency 5m --severity 1 --action $actionGroup `
+    --description "The /health check (app and database) failed during the last 15 minutes." | Out-Null
 
 Write-Step "Monthly budget alert ($MonthlyBudget CAD-equivalent, to $AlertEmail)"
 $start = (Get-Date -Day 1).ToString("yyyy-MM-01")

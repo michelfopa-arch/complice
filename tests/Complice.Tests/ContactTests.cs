@@ -6,6 +6,9 @@ using Dapper;
 namespace Complice.Tests;
 
 /// <summary>The help page's contact form (roadmap #15): ops.ContactMessage_Create against the local database.</summary>
+// Every class that runs ops.Retention_Purge is in this collection: they run one after another, so one purge never
+// deletes rows another test is about to count.
+[Collection(RetentionPurge.Collection)]
 public class ContactTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

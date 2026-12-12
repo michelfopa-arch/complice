@@ -1,0 +1,20 @@
+-- How much Complice is used (roadmap #19): one count per day, province, event and detail. No person, business or
+-- address is stored, so this needs no consent banner and is kept with no time limit.
+-- Events (EventCode, Detail):
+--   tool.used             free tool code (holiday_pay, vacation_pay, termination_pay, job_posting, which_rules)
+--   account.created       ''
+--   policy.adopted        template code: the business's first adoption of that template
+--   policy.updated        template code: a new adoption of a template the business already had
+--   ack.signed            template code
+--   subscription.started  plan code: Stripe says active or trialing after any other state
+--   subscription.canceled plan code
+-- The procedures that make these changes count them in the same transaction; tool use is counted by the web app.
+CREATE TABLE [ops].[UsageDaily]
+(
+    [Day]              DATE         NOT NULL,
+    [JurisdictionCode] CHAR(2)      NOT NULL,
+    [EventCode]        VARCHAR(40)  NOT NULL,
+    [Detail]           VARCHAR(60)  NOT NULL CONSTRAINT [DF_UsageDaily_Detail] DEFAULT (''),
+    [Count]            INT          NOT NULL,
+    CONSTRAINT [PK_UsageDaily] PRIMARY KEY CLUSTERED ([Day], [JurisdictionCode], [EventCode], [Detail])
+);
