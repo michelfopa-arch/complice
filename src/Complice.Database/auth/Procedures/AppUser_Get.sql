@@ -7,5 +7,5 @@ BEGIN
 
     SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
     FROM [auth].[AppUser]
-    WHERE [UserId] = @UserId;
+    WHERE [UserId] = @UserId AND [DeletedUtc] IS NULL;
 END;

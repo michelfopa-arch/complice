@@ -49,6 +49,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<OutboxData>();
         services.AddSingleton<OutboxSignal>();
         services.AddSingleton<RetentionData>();
+    services.AddSingleton<Complice.Core.Account.AccountData>();
+    services.AddSingleton<Complice.Core.Account.ClosedBusinessPurge>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);

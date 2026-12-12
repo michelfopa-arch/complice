@@ -1,0 +1,138 @@
+using System.Globalization;
+using System.IO.Compression;
+using System.Text;
+using Complice.Core.Account;
+using Complice.Core.Policies;
+using Complice.Core.Storage;
+using Complice.Core.Tenants;
+using Complice.Web.Signing;
+
+namespace Complice.Web.Account;
+
+/// <summary>
+/// The owner's "Download everything" (roadmap #13): one ZIP with a CSV per table, the text of each policy in force
+/// in English and French, and the uploaded proof files. Built in memory: a small business's data is a few megabytes.
+/// </summary>
+public sealed class BusinessExport(AccountData account, BusinessData business, PolicyData policies, IFileStore files)
+{
+    private static readonly UTF8Encoding Utf8WithBom = new(encoderShouldEmitUTF8Identifier: true);
+
+    public async Task<byte[]> BuildAsync(int tenantId, CancellationToken cancellationToken)
+    {
+        var profile = await business.GetAsync(tenantId, cancellationToken)
+            ?? throw new InvalidOperationException("The business was not found.");
+        var tables = await account.ExportBusinessAsync(tenantId, cancellationToken);
+        var prefix = $"tenants/{profile.PublicId:N}/";
+
+        using var buffer = new MemoryStream();
+        using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            Write(zip, "README.txt", Readme(profile.LegalName));
+
+            foreach (var table in tables)
+            {
+                var fileKey = IndexOf(table, "FileKey");
+                foreach (var row in table.Rows)
+                {
+                    // Copy the uploaded file and point the CSV at its place in the ZIP.
+                    if (fileKey >= 0 && row[fileKey] is string key && key.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        var entry = "files/" + key[prefix.Length..];
+                        await using var content = await files.OpenReadAsync(key, cancellationToken);
+                        if (content is not null)
+                        {
+                            await using var target = zip.CreateEntry(entry).Open();
+                            await content.CopyToAsync(target, cancellationToken);
+                            row[fileKey] = entry;
+                        }
+                    }
+                }
+                Write(zip, $"data/{table.Name}.csv", Csv(table));
+            }
+
+            foreach (var summary in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+            {
+                var adopted = await policies.GetLatestAdoptionAsync(tenantId, summary.TemplateCode, cancellationToken);
+                if (adopted is null) continue;
+                var version = await policies.GetVersionAsync(profile.JurisdictionCode, summary.TemplateCode, adopted.TemplateVersionId, cancellationToken);
+                if (version is null) continue;
+                foreach (var culture in new[] { "en", "fr" })
+                {
+                    var blocks = PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture);
+                    var text = new StringBuilder().Append("# ").AppendLine(version.Title(culture)).AppendLine();
+                    foreach (var block in blocks)
+                    {
+                        text.AppendLine(block.Kind switch
+                        {
+                            BlockKind.Heading => "## " + block.PlainText,
+                            BlockKind.ListItem => "- " + block.PlainText,
+                            _ => block.PlainText,
+                        });
+                        if (block.Kind != BlockKind.ListItem) text.AppendLine();
+                    }
+                    Write(zip, $"policies/{summary.TemplateCode}-{culture}.txt", text.ToString());
+                }
+            }
+        }
+        return buffer.ToArray();
+    }
+
+    private static int IndexOf(ExportTable table, string column) =>
+        table.Columns.ToList().FindIndex(c => string.Equals(c, column, StringComparison.OrdinalIgnoreCase));
+
+    private static void Write(ZipArchive zip, string name, string text)
+    {
+        using var writer = new StreamWriter(zip.CreateEntry(name).Open(), Utf8WithBom);
+        writer.Write(text);
+    }
+
+    /// <summary>RFC 4180 CSV. Dates in UTC as yyyy-MM-dd HH:mm:ss. Text that a spreadsheet would run as a formula
+    /// (starting with = + - @) gets a leading apostrophe.</summary>
+    internal static string Csv(ExportTable table)
+    {
+        var csv = new StringBuilder();
+        csv.AppendJoin(',', table.Columns.Select(Quote)).Append("\r\n");
+        foreach (var row in table.Rows)
+        {
+            csv.AppendJoin(',', row.Select(value => Quote(Format(value)))).Append("\r\n");
+        }
+        return csv.ToString();
+    }
+
+    private static string Format(object? value) => value switch
+    {
+        null => "",
+        DateTime d when d.TimeOfDay == TimeSpan.Zero && d.Kind != DateTimeKind.Utc => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+        DateTime d => d.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+        DateTimeOffset d => d.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+        bool b => b ? "true" : "false",
+        IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
+        string s when s.Length > 0 && s[0] is '=' or '+' or '-' or '@' => "'" + s,
+        _ => value.ToString() ?? "",
+    };
+
+    private static string Quote(string value) =>
+        value.IndexOfAny([',', '"', '\r', '\n']) >= 0 ? "\"" + value.Replace("\"", "\"\"") + "\"" : value;
+
+    private static string Readme(string legalName) => $"""
+        Complice — {legalName}
+        Exported {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC
+
+        data/       One CSV file per kind of record (UTF-8, comma-separated). Times are UTC.
+                    business, business-answers, team, employees, policies-adopted, signatures,
+                    obligation-records, training, posters, new-hire-steps, subscription.
+        policies/   The text of each policy in force, in English (-en) and French (-fr).
+        files/      The proof files you uploaded (training certificates, poster photos).
+                    The FileKey column of training.csv and posters.csv gives each file's place here.
+
+        ---
+
+        Données exportées le {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC
+
+        data/       Un fichier CSV par type de données (UTF-8, séparé par des virgules). Heures en UTC.
+        policies/   Le texte de chaque politique en vigueur, en anglais (-en) et en français (-fr).
+        files/      Les preuves téléversées (attestations de formation, photos d'affiches).
+                    La colonne FileKey de training.csv et de posters.csv indique où trouver chaque fichier.
+
+        """;
+}

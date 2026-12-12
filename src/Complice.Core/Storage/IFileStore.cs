@@ -12,6 +12,9 @@ public interface IFileStore
     Task<Stream?> OpenReadAsync(string key, CancellationToken cancellationToken = default);
 
     Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default);
+
+    /// <summary>Deletes every file whose key starts with "<paramref name="prefix"/>/" (a closed business's folder). No error when there is none.</summary>
+    Task DeleteFolderAsync(string prefix, CancellationToken cancellationToken = default);
 }
 
 public sealed class StorageOptions

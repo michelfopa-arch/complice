@@ -1,0 +1,162 @@
+using System.Security.Claims;
+using System.Text.Json;
+using Complice.Core.Account;
+using Complice.Core.Auth;
+using Complice.Core.Billing;
+using Complice.Core.Email;
+using Complice.Core.Tenants;
+using Complice.Web.Account;
+using Complice.Web.Auth;
+using Complice.Web.Billing;
+using Complice.Web.Localization;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.App;
+
+/// <summary>
+/// The user's own controls (roadmap #13): change the sign-in email, download the data, delete the account
+/// or, for the owner, close the business. Works with or without a business.
+/// </summary>
+public class AccountModel(
+    AccountData account, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export,
+    OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
+{
+    public const string MessageKey = "AccountMessage";
+
+    [BindProperty] public string? NewEmail { get; set; }
+    [BindProperty] public string? ConfirmName { get; set; }
+    [BindProperty] public bool ConfirmDelete { get; set; }
+
+    public AccountExport? Me { get; private set; }
+    public string? BusinessName { get; private set; }
+    public bool IsOwner => UserClaims.IsOwner(User);
+    public bool HasBusiness => UserClaims.TenantId(User) is not null;
+    public bool OwnsBusiness => IsOwner && HasBusiness;
+    public bool HasActiveSubscription { get; private set; }
+    public string? Message { get; private set; }
+    public string? Error { get; private set; }
+    public string Culture => Cultures.Current(HttpContext);
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        Message = TempData[MessageKey] as string;
+        return await LoadAsync(cancellationToken) ? Page() : SignedOut();
+    }
+
+    public async Task<IActionResult> OnPostEmailAsync(CancellationToken cancellationToken)
+    {
+        if (!LoginCodes.TryNormalizeEmail(NewEmail, out var email))
+        {
+            ModelState.AddModelError(nameof(NewEmail), t["InvalidEmail"]);
+            return await LoadAsync(cancellationToken) ? Page() : SignedOut();
+        }
+
+        var token = LoginCodes.GenerateLinkToken();
+        var link = Url.Page("/Account/ChangeEmail", pageHandler: null, values: new { culture = Culture, token }, protocol: Request.Scheme)!;
+        var message = AccountEmails.ConfirmChange(t, Culture, email, link);
+        var status = await account.RequestEmailChangeAsync(UserClaims.UserId(User), email, token, Culture, message, cancellationToken);
+        if (status == EmailChangeRequestStatus.Sent) outbox.Notify();
+        TempData[MessageKey] = status switch
+        {
+            EmailChangeRequestStatus.Sent => t["AccountEmailSent", email, AccountData.EmailChangeValidMinutes].Value,
+            EmailChangeRequestStatus.Same => t["AccountEmailSame"].Value,
+            _ => t["AccountEmailLimited"].Value,
+        };
+        return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>The owner gets the whole business as a ZIP; anyone else gets what Complice keeps about them.</summary>
+    public async Task<IActionResult> OnGetExportAsync(CancellationToken cancellationToken)
+    {
+        var today = OntarioClock.Today.ToString("yyyy-MM-dd");
+        if (OwnsBusiness)
+        {
+            var zip = await export.BuildAsync(UserClaims.TenantId(User)!.Value, cancellationToken);
+            return File(zip, "application/zip", $"complice-export-{today}.zip");
+        }
+
+        var me = await account.ExportUserAsync(UserClaims.UserId(User), cancellationToken);
+        if (me is null) return SignedOut();
+        var businessName = HasBusiness ? (await business.GetAsync(UserClaims.TenantId(User)!.Value, cancellationToken))?.LegalName : null;
+        var json = JsonSerializer.SerializeToUtf8Bytes(new { account = me, business = businessName },
+            new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+        return File(json, "application/json", $"complice-my-data-{today}.json");
+    }
+
+    /// <summary>A manager, or an owner with no business, deletes their own account.</summary>
+    public async Task<IActionResult> OnPostDeleteAsync(CancellationToken cancellationToken)
+    {
+        if (!ConfirmDelete)
+        {
+            Error = t["AccountDeleteConfirmMissing"].Value;
+            return await LoadAsync(cancellationToken) ? Page() : SignedOut();
+        }
+        var status = await account.DeleteUserAsync(UserClaims.UserId(User), cancellationToken);
+        if (status == DeleteUserStatus.CloseBusinessFirst)
+        {
+            Error = t["AccountCloseFirst"].Value;
+            return await LoadAsync(cancellationToken) ? Page() : SignedOut();
+        }
+        return await SignOutToAsync("account");
+    }
+
+    /// <summary>The owner closes the business: the subscription stops now, everyone loses access, the data goes in 30 days.</summary>
+    public async Task<IActionResult> OnPostCloseAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId || !IsOwner) return RedirectToPage(new { culture = Culture });
+
+        var plan = await billing.GetPlanAsync(tenantId, cancellationToken);
+        if (plan?.StripeCustomerId is { } customerId && IsBilling(plan.Status))
+        {
+            if (!stripe.IsConfigured) return await CloseErrorAsync("AccountCloseBillingError", cancellationToken);
+            try
+            {
+                await stripe.CancelAllNowAsync(customerId, cancellationToken);
+            }
+            catch (Stripe.StripeException ex)
+            {
+                logger.LogError(ex, "Could not cancel the subscription of tenant {TenantId} while closing it.", tenantId);
+                return await CloseErrorAsync("AccountCloseBillingError", cancellationToken);
+            }
+        }
+
+        return await account.CloseBusinessAsync(tenantId, UserClaims.UserId(User), ConfirmName, cancellationToken) switch
+        {
+            CloseBusinessStatus.Closed => await SignOutToAsync("business"),
+            CloseBusinessStatus.NameMismatch => await CloseErrorAsync("AccountCloseNameMismatch", cancellationToken),
+            _ => RedirectToPage(new { culture = Culture }),
+        };
+    }
+
+    private static bool IsBilling(string? status) => status is "active" or "trialing" or "past_due" or "unpaid" or "incomplete";
+
+    private async Task<IActionResult> CloseErrorAsync(string key, CancellationToken cancellationToken)
+    {
+        Error = t[key].Value;
+        return await LoadAsync(cancellationToken) ? Page() : SignedOut();
+    }
+
+    private async Task<bool> LoadAsync(CancellationToken cancellationToken)
+    {
+        Me = await account.ExportUserAsync(UserClaims.UserId(User), cancellationToken);
+        if (Me is null) return false;
+        if (UserClaims.TenantId(User) is { } tenantId)
+        {
+            BusinessName = (await business.GetAsync(tenantId, cancellationToken))?.LegalName;
+            if (IsOwner) HasActiveSubscription = IsBilling((await billing.GetPlanAsync(tenantId, cancellationToken))?.Status);
+        }
+        return true;
+    }
+
+    private IActionResult SignedOut() => RedirectToPage("/Account/SignIn", new { culture = Culture });
+
+    private async Task<IActionResult> SignOutToAsync(string what)
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return RedirectToPage("/Account/Closed", new { culture = Culture, what });
+    }
+}

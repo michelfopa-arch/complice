@@ -36,6 +36,7 @@ builder.Services.AddHostedService<ReminderWorker>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection(Complice.Web.Legal.LegalOptions.SectionName).Get<Complice.Web.Legal.LegalOptions>() ?? new());
 builder.Services.AddSingleton<Complice.Web.Legal.LegalInfo>();
+builder.Services.AddScoped<Complice.Web.Account.BusinessExport>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterSignup>();
 builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddHostedService<NewsletterWorker>();

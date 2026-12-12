@@ -13,6 +13,9 @@ CREATE TABLE [auth].[AppUser]
     [LastSignInUtc]    DATETIME2(0)     NULL,
     -- owner: set up the business, manages billing and users. manager: invited by the owner, does the rest.
     [Role]             VARCHAR(10)      NOT NULL CONSTRAINT [DF_AppUser_Role] DEFAULT ('owner'),
+    -- Set when the user deleted their account (or the owner closed the business): the email and name are replaced, the row
+    -- stays because business records point to it ("recorded by"). A deleted user cannot sign in; the address can start over.
+    [DeletedUtc]       DATETIME2(0)     NULL,
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),

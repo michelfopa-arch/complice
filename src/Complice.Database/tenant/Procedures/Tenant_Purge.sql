@@ -1,0 +1,35 @@
+-- Deletes every row of a closed business, on a connection for that tenant. Refuses unless the business was closed
+-- and its waiting period is over (ops.TenantClosure), so it can never delete a live business. Safe to run again.
+-- Files are deleted by the app afterwards, which then calls ops.TenantClosure_MarkPurged.
+-- Errors: 50092 NOT_DUE.
+CREATE PROCEDURE [tenant].[Tenant_Purge]
+    @TenantId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM [ops].[TenantClosure] WHERE [TenantId] = @TenantId AND [PurgeAfterUtc] <= SYSUTCDATETIME())
+        THROW 50092, N'NOT_DUE', 1;
+
+    BEGIN TRANSACTION;
+
+    DELETE FROM [auth].[Invitation] WHERE [TenantId] = @TenantId;
+    DELETE FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId;
+    DELETE FROM [auth].[CalendarFeed] WHERE [TenantId] = @TenantId;
+    DELETE FROM [ops].[ReminderLog] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[ObligationEvidence] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId;
+    DELETE FROM [billing].[Subscription] WHERE [TenantId] = @TenantId;
+    DELETE FROM [billing].[StripeEvent] WHERE [TenantId] = @TenantId;
+    UPDATE [auth].[AppUser] SET [TenantId] = NULL WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId;
+
+    COMMIT TRANSACTION;
+END;

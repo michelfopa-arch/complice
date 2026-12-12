@@ -2409,4 +2409,160 @@
   <data name="SignInLegal" xml:space="preserve">
     <value>By continuing, you accept the {0} and the {1}.</value>
   </data>
+  <data name="NavAccount" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="AccountTitle" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="AccountIntro" xml:space="preserve">
+    <value>Your sign-in email, your data and closing your account.</value>
+  </data>
+  <data name="AccountEmailTitle" xml:space="preserve">
+    <value>Sign-in email</value>
+  </data>
+  <data name="AccountEmailCurrent" xml:space="preserve">
+    <value>You sign in with {0}.</value>
+  </data>
+  <data name="AccountEmailHelp" xml:space="preserve">
+    <value>We send a link to the new address. The change happens only when you open it, and we tell your current address.</value>
+  </data>
+  <data name="AccountNewEmail" xml:space="preserve">
+    <value>New email address</value>
+  </data>
+  <data name="AccountEmailButton" xml:space="preserve">
+    <value>Send the link</value>
+  </data>
+  <data name="AccountEmailSent" xml:space="preserve">
+    <value>We sent a link to {0}. Open it within {1} minutes to confirm the change.</value>
+  </data>
+  <data name="AccountEmailSame" xml:space="preserve">
+    <value>That is already your sign-in email.</value>
+  </data>
+  <data name="AccountEmailLimited" xml:space="preserve">
+    <value>Too many requests. Try again in an hour.</value>
+  </data>
+  <data name="AccountExportTitle" xml:space="preserve">
+    <value>Download your data</value>
+  </data>
+  <data name="AccountExportOwner" xml:space="preserve">
+    <value>A ZIP file with all of your business&apos;s records as spreadsheets (CSV), the text of your policies in English and French, and the files you uploaded.</value>
+  </data>
+  <data name="AccountExportUser" xml:space="preserve">
+    <value>A file with what Complice keeps about you. The business&apos;s records belong to its owner, who can download them.</value>
+  </data>
+  <data name="AccountExportButton" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="AccountCloseTitle" xml:space="preserve">
+    <value>Close the business and delete the account</value>
+  </data>
+  <data name="AccountCloseAccess" xml:space="preserve">
+    <value>You, and anyone you invited, lose access right away. Signing links sent to employees stop working.</value>
+  </data>
+  <data name="AccountCloseBilling" xml:space="preserve">
+    <value>Your subscription is cancelled now. The month already started is not refunded.</value>
+  </data>
+  <data name="AccountCloseDelete" xml:space="preserve">
+    <value>All records and files are deleted after {0} days. Until then, you can write to us for a copy.</value>
+  </data>
+  <data name="AccountCloseExportFirst" xml:space="preserve">
+    <value>Download your data first: closing cannot be undone.</value>
+  </data>
+  <data name="AccountCloseTypeName" xml:space="preserve">
+    <value>To confirm, type the business name: {0}</value>
+  </data>
+  <data name="AccountCloseButton" xml:space="preserve">
+    <value>Close the business</value>
+  </data>
+  <data name="AccountCloseNameMismatch" xml:space="preserve">
+    <value>The name does not match. Nothing was closed.</value>
+  </data>
+  <data name="AccountCloseBillingError" xml:space="preserve">
+    <value>We could not cancel your subscription with Stripe. Nothing was closed; try again in a few minutes.</value>
+  </data>
+  <data name="AccountDeleteTitle" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="AccountDeleteManager" xml:space="preserve">
+    <value>You lose access to {0}. The business keeps its records, including what you recorded.</value>
+  </data>
+  <data name="AccountDeleteAlone" xml:space="preserve">
+    <value>Your account is deleted. You can sign up again later with the same address.</value>
+  </data>
+  <data name="AccountDeleteConfirm" xml:space="preserve">
+    <value>I understand that this cannot be undone.</value>
+  </data>
+  <data name="AccountDeleteButton" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="AccountDeleteConfirmMissing" xml:space="preserve">
+    <value>Check the box to confirm.</value>
+  </data>
+  <data name="AccountCloseFirst" xml:space="preserve">
+    <value>As the owner, close the business to delete your account.</value>
+  </data>
+  <data name="AccountNewsletterNote" xml:space="preserve">
+    <value>The newsletter is separate from your account: use the unsubscribe link in any newsletter email.</value>
+  </data>
+  <data name="EmailChangeSubject" xml:space="preserve">
+    <value>Confirm your new Complice sign-in email</value>
+  </data>
+  <data name="EmailChangeIntro" xml:space="preserve">
+    <value>You asked to sign in to Complice with this address from now on.</value>
+  </data>
+  <data name="EmailChangeButton" xml:space="preserve">
+    <value>Confirm this address</value>
+  </data>
+  <data name="EmailChangeExpires" xml:space="preserve">
+    <value>The link works for 1 hour.</value>
+  </data>
+  <data name="EmailChangeIgnore" xml:space="preserve">
+    <value>If you did not ask for this, ignore this email: nothing changes.</value>
+  </data>
+  <data name="EmailChangedSubject" xml:space="preserve">
+    <value>Your Complice sign-in email was changed</value>
+  </data>
+  <data name="EmailChangedBody" xml:space="preserve">
+    <value>From now on, you sign in to Complice with {0}, not with this address.</value>
+  </data>
+  <data name="EmailChangedWarning" xml:space="preserve">
+    <value>If you did not make this change, contact us right away through the Complice website.</value>
+  </data>
+  <data name="ChangeEmailTitle" xml:space="preserve">
+    <value>Change your sign-in email</value>
+  </data>
+  <data name="ChangeEmailQuestion" xml:space="preserve">
+    <value>Sign in with {1} instead of {0}?</value>
+  </data>
+  <data name="ChangeEmailButton" xml:space="preserve">
+    <value>Yes, use this address</value>
+  </data>
+  <data name="ChangeEmailDone" xml:space="preserve">
+    <value>Done. You now sign in with {0}.</value>
+  </data>
+  <data name="ChangeEmailInUse" xml:space="preserve">
+    <value>{0} already has a Complice account. Nothing changed.</value>
+  </data>
+  <data name="ChangeEmailExpired" xml:space="preserve">
+    <value>This link no longer works. It may have expired or been used. Ask for a new one from your account page.</value>
+  </data>
+  <data name="ClosedBusinessTitle" xml:space="preserve">
+    <value>Your business is closed</value>
+  </data>
+  <data name="ClosedAccountTitle" xml:space="preserve">
+    <value>Your account is deleted</value>
+  </data>
+  <data name="ClosedBusinessText" xml:space="preserve">
+    <value>Nobody can sign in to it anymore. Its records and files will be deleted in {0} days.</value>
+  </data>
+  <data name="ClosedAccountText" xml:space="preserve">
+    <value>You can no longer sign in with this account.</value>
+  </data>
+  <data name="ClosedThanks" xml:space="preserve">
+    <value>Thank you for using Complice.</value>
+  </data>
+  <data name="ClosedHome" xml:space="preserve">
+    <value>Back to the home page</value>
+  </data>
 </root>

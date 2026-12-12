@@ -94,6 +94,21 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
             ToEvent($"sync_{subscription.Id}_{now.Ticks}", "sync", now, subscription, tenantId), cancellationToken);
     }
 
+    /// <summary>
+    /// Closing the business: cancels every subscription of the customer that still bills, at once and without a refund
+    /// (terms §4). The customer stays in Stripe for the billing records tax law requires.
+    /// </summary>
+    public async Task CancelAllNowAsync(string customerId, CancellationToken cancellationToken)
+    {
+        var service = new SubscriptionService(Client);
+        var list = await service.ListAsync(
+            new SubscriptionListOptions { Customer = customerId, Status = "all", Limit = 20 }, cancellationToken: cancellationToken);
+        foreach (var subscription in list.Data.Where(s => s.Status is not ("canceled" or "incomplete_expired")))
+        {
+            await service.CancelAsync(subscription.Id, new SubscriptionCancelOptions { Prorate = false, InvoiceNow = false }, cancellationToken: cancellationToken);
+        }
+    }
+
     /// <summary>Verifies the signature and applies a subscription event. Unknown event types are ignored.</summary>
     public async Task<bool> HandleWebhookAsync(string json, string signature, CancellationToken cancellationToken)
     {

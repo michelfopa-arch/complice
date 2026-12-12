@@ -1,0 +1,89 @@
+@page
+@model Complice.Web.Pages.App.AccountModel
+@{
+    ViewData["Title"] = T["AccountTitle"];
+    var me = Model.Me!;
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="h3">@T["AccountTitle"]</h1>
+        <p class="text-muted">@T["AccountIntro"]</p>
+
+        @if (Model.Message is { } message)
+        {
+            <div class="alert alert-info small" role="status">@message</div>
+        }
+        @if (Model.Error is { } error)
+        {
+            <div class="alert alert-danger small" role="alert">@error</div>
+        }
+
+        <section class="card mb-4" id="email">
+            <div class="card-body">
+                <h2 class="h5">@T["AccountEmailTitle"]</h2>
+                <p class="mb-2">@T["AccountEmailCurrent", me.Email]</p>
+                <p class="small text-muted">@T["AccountEmailHelp"]</p>
+                <form method="post" asp-page-handler="Email" asp-route-culture="@Model.Culture" class="row g-2 align-items-start">
+                    <div class="col-sm-8">
+                        <label asp-for="NewEmail" class="visually-hidden">@T["AccountNewEmail"]</label>
+                        <input asp-for="NewEmail" type="email" class="form-control" placeholder="@T["AccountNewEmail"]" autocomplete="email" required />
+                        <span asp-validation-for="NewEmail" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="submit" class="btn btn-outline-primary w-100">@T["AccountEmailButton"]</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card mb-4" id="export">
+            <div class="card-body">
+                <h2 class="h5">@T["AccountExportTitle"]</h2>
+                <p class="small text-muted">@(Model.OwnsBusiness ? T["AccountExportOwner"] : T["AccountExportUser"])</p>
+                <a class="btn btn-outline-primary" asp-page-handler="Export" asp-route-culture="@Model.Culture">@T["AccountExportButton"]</a>
+            </div>
+        </section>
+
+        @if (Model.OwnsBusiness)
+        {
+            <section class="card border-danger mb-4" id="close">
+                <div class="card-body">
+                    <h2 class="h5 text-danger">@T["AccountCloseTitle"]</h2>
+                    <ul class="small">
+                        <li>@T["AccountCloseAccess"]</li>
+                        @if (Model.HasActiveSubscription)
+                        {
+                            <li>@T["AccountCloseBilling"]</li>
+                        }
+                        <li>@T["AccountCloseDelete", Complice.Core.Account.AccountData.ClosedKeepDays]</li>
+                        <li>@T["AccountCloseExportFirst"]</li>
+                    </ul>
+                    <form method="post" asp-page-handler="Close" asp-route-culture="@Model.Culture">
+                        <label asp-for="ConfirmName" class="form-label small">@T["AccountCloseTypeName", Model.BusinessName ?? ""]</label>
+                        <input asp-for="ConfirmName" class="form-control mb-2" autocomplete="off" required />
+                        <button type="submit" class="btn btn-danger">@T["AccountCloseButton"]</button>
+                    </form>
+                </div>
+            </section>
+        }
+        else
+        {
+            <section class="card border-danger mb-4" id="delete">
+                <div class="card-body">
+                    <h2 class="h5 text-danger">@T["AccountDeleteTitle"]</h2>
+                    <p class="small">@(Model.HasBusiness ? T["AccountDeleteManager", Model.BusinessName ?? ""] : T["AccountDeleteAlone"])</p>
+                    <form method="post" asp-page-handler="Delete" asp-route-culture="@Model.Culture">
+                        <div class="form-check mb-2">
+                            <input asp-for="ConfirmDelete" class="form-check-input" />
+                            <label asp-for="ConfirmDelete" class="form-check-label small">@T["AccountDeleteConfirm"]</label>
+                        </div>
+                        <button type="submit" class="btn btn-danger">@T["AccountDeleteButton"]</button>
+                    </form>
+                </div>
+            </section>
+        }
+
+        <p class="small text-muted">@T["AccountNewsletterNote"]</p>
+    </div>
+</div>

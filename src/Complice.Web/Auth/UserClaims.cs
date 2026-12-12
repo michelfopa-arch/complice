@@ -62,7 +62,8 @@ public static class UserClaims
             await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return;
         }
-        if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role)
+        if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role
+            || principal.FindFirstValue(ClaimTypes.Email) != user.Email)
             context.ReplacePrincipal(Principal(user));
         context.Properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
         context.ShouldRenew = true;

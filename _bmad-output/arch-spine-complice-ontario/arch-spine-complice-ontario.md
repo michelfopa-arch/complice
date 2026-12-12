@@ -224,6 +224,16 @@ flowchart LR
 - **Rule:** `ops.Retention_Purge`, run daily by `RetentionWorker`, deletes sign-in codes 30 days after they expire, sent or failed emails after 90 days, unconfirmed newsletter sign-ups and tool-email counters after 30 days. Business records stay while the account exists. When a retention period changes, change the procedure, the privacy policy (both languages) and `LegalInfo.Updated` together. Placeholders for unset legal settings show on the page, never a guess.
 - **Why:** roadmap item #12 (2026-12-11); PIPEDA principle 4.5 (keep only as long as needed) [from memory].
 
+### AD-20 — Users manage, export and delete their own data `[ADOPTED]`
+- **Binds:** auth, tenant, ops, billing; the My account page
+- **Prevents:** privacy requests that need the operator, and deletions that break business records.
+- **Rule:**
+  - **Email change:** a link to the new address (1 hour, `auth.EmailChange`), confirmed by a button press; the old address is told. Whether the new address already has an account is checked only at confirmation, so the form cannot probe addresses.
+  - **Deleting a user** erases the row instead of removing it (`auth.AppUser_Erase`: email replaced, name cleared, `DeletedUtc` set), because business records point to it. `AppUser_Get` ignores erased users, so their sessions end. The address can sign up again.
+  - **Closing a business** (owner, typing its name): Stripe subscriptions are cancelled first, then `tenant.Tenant_Close` ends all access at once and records `ops.TenantClosure`. After 30 days `ClosedBusinessPurge` deletes the rows (`tenant.Tenant_Purge`, which refuses a business that is not closed and due) and the `tenants/{publicId:N}/` files.
+  - **Export:** the owner gets a ZIP (a CSV per table from `tenant.Tenant_Export`, the policies in force in both languages, the uploaded files); anyone else gets their own data as JSON.
+- **Why:** roadmap item #13 (2026-12-11); PIPEDA access and deletion, and the terms' closing section.
+
 
 ## Consistency conventions
 

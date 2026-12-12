@@ -28,4 +28,13 @@ public sealed class AzureBlobFileStore : IFileStore
 
     public async Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default) =>
         await _container.GetBlobClient(FileKey.Validate(key)).ExistsAsync(cancellationToken);
+
+    public async Task DeleteFolderAsync(string prefix, CancellationToken cancellationToken = default)
+    {
+        var folder = FileKey.Validate(prefix) + "/";
+        await foreach (var blob in _container.GetBlobsAsync(BlobTraits.None, BlobStates.None, folder, cancellationToken))
+        {
+            await _container.DeleteBlobIfExistsAsync(blob.Name, DeleteSnapshotsOption.IncludeSnapshots, cancellationToken: cancellationToken);
+        }
+    }
 }

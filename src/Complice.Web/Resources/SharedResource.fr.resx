@@ -2409,4 +2409,160 @@
   <data name="SignInLegal" xml:space="preserve">
     <value>En continuant, vous acceptez les {0} et la {1}.</value>
   </data>
+  <data name="NavAccount" xml:space="preserve">
+    <value>Mon compte</value>
+  </data>
+  <data name="AccountTitle" xml:space="preserve">
+    <value>Mon compte</value>
+  </data>
+  <data name="AccountIntro" xml:space="preserve">
+    <value>Votre adresse de connexion, vos données et la fermeture de votre compte.</value>
+  </data>
+  <data name="AccountEmailTitle" xml:space="preserve">
+    <value>Adresse de connexion</value>
+  </data>
+  <data name="AccountEmailCurrent" xml:space="preserve">
+    <value>Vous vous connectez avec {0}.</value>
+  </data>
+  <data name="AccountEmailHelp" xml:space="preserve">
+    <value>Nous envoyons un lien à la nouvelle adresse. Le changement se fait seulement quand vous l&apos;ouvrez, et nous en avisons votre adresse actuelle.</value>
+  </data>
+  <data name="AccountNewEmail" xml:space="preserve">
+    <value>Nouvelle adresse courriel</value>
+  </data>
+  <data name="AccountEmailButton" xml:space="preserve">
+    <value>Envoyer le lien</value>
+  </data>
+  <data name="AccountEmailSent" xml:space="preserve">
+    <value>Nous avons envoyé un lien à {0}. Ouvrez-le d&apos;ici {1} minutes pour confirmer le changement.</value>
+  </data>
+  <data name="AccountEmailSame" xml:space="preserve">
+    <value>C&apos;est déjà votre adresse de connexion.</value>
+  </data>
+  <data name="AccountEmailLimited" xml:space="preserve">
+    <value>Trop de demandes. Réessayez dans une heure.</value>
+  </data>
+  <data name="AccountExportTitle" xml:space="preserve">
+    <value>Télécharger vos données</value>
+  </data>
+  <data name="AccountExportOwner" xml:space="preserve">
+    <value>Un fichier ZIP avec tous les dossiers de votre entreprise en tableurs (CSV), le texte de vos politiques en anglais et en français, et les fichiers que vous avez téléversés.</value>
+  </data>
+  <data name="AccountExportUser" xml:space="preserve">
+    <value>Un fichier avec ce que Complice conserve à votre sujet. Les dossiers de l&apos;entreprise appartiennent à son propriétaire, qui peut les télécharger.</value>
+  </data>
+  <data name="AccountExportButton" xml:space="preserve">
+    <value>Télécharger</value>
+  </data>
+  <data name="AccountCloseTitle" xml:space="preserve">
+    <value>Fermer l&apos;entreprise et supprimer le compte</value>
+  </data>
+  <data name="AccountCloseAccess" xml:space="preserve">
+    <value>Vous et les personnes que vous avez invitées perdez l&apos;accès immédiatement. Les liens de signature envoyés aux employés cessent de fonctionner.</value>
+  </data>
+  <data name="AccountCloseBilling" xml:space="preserve">
+    <value>Votre abonnement est annulé maintenant. Le mois déjà commencé n&apos;est pas remboursé.</value>
+  </data>
+  <data name="AccountCloseDelete" xml:space="preserve">
+    <value>Tous les dossiers et fichiers sont supprimés après {0} jours. D&apos;ici là, vous pouvez nous écrire pour en obtenir une copie.</value>
+  </data>
+  <data name="AccountCloseExportFirst" xml:space="preserve">
+    <value>Téléchargez d&apos;abord vos données : la fermeture est définitive.</value>
+  </data>
+  <data name="AccountCloseTypeName" xml:space="preserve">
+    <value>Pour confirmer, tapez le nom de l&apos;entreprise : {0}</value>
+  </data>
+  <data name="AccountCloseButton" xml:space="preserve">
+    <value>Fermer l&apos;entreprise</value>
+  </data>
+  <data name="AccountCloseNameMismatch" xml:space="preserve">
+    <value>Le nom ne correspond pas. Rien n&apos;a été fermé.</value>
+  </data>
+  <data name="AccountCloseBillingError" xml:space="preserve">
+    <value>Nous n&apos;avons pas pu annuler votre abonnement auprès de Stripe. Rien n&apos;a été fermé; réessayez dans quelques minutes.</value>
+  </data>
+  <data name="AccountDeleteTitle" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="AccountDeleteManager" xml:space="preserve">
+    <value>Vous perdez l&apos;accès à {0}. L&apos;entreprise conserve ses dossiers, y compris ce que vous avez inscrit.</value>
+  </data>
+  <data name="AccountDeleteAlone" xml:space="preserve">
+    <value>Votre compte est supprimé. Vous pourrez vous inscrire de nouveau plus tard avec la même adresse.</value>
+  </data>
+  <data name="AccountDeleteConfirm" xml:space="preserve">
+    <value>Je comprends que c&apos;est définitif.</value>
+  </data>
+  <data name="AccountDeleteButton" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="AccountDeleteConfirmMissing" xml:space="preserve">
+    <value>Cochez la case pour confirmer.</value>
+  </data>
+  <data name="AccountCloseFirst" xml:space="preserve">
+    <value>En tant que propriétaire, fermez l&apos;entreprise pour supprimer votre compte.</value>
+  </data>
+  <data name="AccountNewsletterNote" xml:space="preserve">
+    <value>L&apos;infolettre est distincte de votre compte : utilisez le lien de désabonnement dans n&apos;importe quel courriel de l&apos;infolettre.</value>
+  </data>
+  <data name="EmailChangeSubject" xml:space="preserve">
+    <value>Confirmez votre nouvelle adresse de connexion Complice</value>
+  </data>
+  <data name="EmailChangeIntro" xml:space="preserve">
+    <value>Vous avez demandé à vous connecter à Complice avec cette adresse à partir de maintenant.</value>
+  </data>
+  <data name="EmailChangeButton" xml:space="preserve">
+    <value>Confirmer cette adresse</value>
+  </data>
+  <data name="EmailChangeExpires" xml:space="preserve">
+    <value>Le lien fonctionne pendant 1 heure.</value>
+  </data>
+  <data name="EmailChangeIgnore" xml:space="preserve">
+    <value>Si vous n&apos;avez pas fait cette demande, ignorez ce courriel : rien ne change.</value>
+  </data>
+  <data name="EmailChangedSubject" xml:space="preserve">
+    <value>Votre adresse de connexion Complice a été changée</value>
+  </data>
+  <data name="EmailChangedBody" xml:space="preserve">
+    <value>À partir de maintenant, vous vous connectez à Complice avec {0}, et non avec cette adresse.</value>
+  </data>
+  <data name="EmailChangedWarning" xml:space="preserve">
+    <value>Si vous n&apos;avez pas fait ce changement, communiquez avec nous immédiatement par le site de Complice.</value>
+  </data>
+  <data name="ChangeEmailTitle" xml:space="preserve">
+    <value>Changer votre adresse de connexion</value>
+  </data>
+  <data name="ChangeEmailQuestion" xml:space="preserve">
+    <value>Vous connecter avec {1} au lieu de {0}?</value>
+  </data>
+  <data name="ChangeEmailButton" xml:space="preserve">
+    <value>Oui, utiliser cette adresse</value>
+  </data>
+  <data name="ChangeEmailDone" xml:space="preserve">
+    <value>C&apos;est fait. Vous vous connectez maintenant avec {0}.</value>
+  </data>
+  <data name="ChangeEmailInUse" xml:space="preserve">
+    <value>{0} a déjà un compte Complice. Rien n&apos;a changé.</value>
+  </data>
+  <data name="ChangeEmailExpired" xml:space="preserve">
+    <value>Ce lien ne fonctionne plus. Il a peut-être expiré ou déjà servi. Demandez-en un nouveau à partir de la page de votre compte.</value>
+  </data>
+  <data name="ClosedBusinessTitle" xml:space="preserve">
+    <value>Votre entreprise est fermée</value>
+  </data>
+  <data name="ClosedAccountTitle" xml:space="preserve">
+    <value>Votre compte est supprimé</value>
+  </data>
+  <data name="ClosedBusinessText" xml:space="preserve">
+    <value>Plus personne ne peut s&apos;y connecter. Ses dossiers et fichiers seront supprimés dans {0} jours.</value>
+  </data>
+  <data name="ClosedAccountText" xml:space="preserve">
+    <value>Vous ne pouvez plus vous connecter avec ce compte.</value>
+  </data>
+  <data name="ClosedThanks" xml:space="preserve">
+    <value>Merci d&apos;avoir utilisé Complice.</value>
+  </data>
+  <data name="ClosedHome" xml:space="preserve">
+    <value>Retour à l&apos;accueil</value>
+  </data>
 </root>

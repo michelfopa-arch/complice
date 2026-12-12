@@ -1,0 +1,23 @@
+﻿-- Everything stored for one business, for the owner's export (roadmap #13). Run on a connection for that tenant.
+-- One result set per table, in the order Complice.Core.Account.ExportData.Tables names them. SELECT * on purpose:
+-- a column added later is exported without touching this procedure. The app leaves out binary columns (hashes).
+CREATE PROCEDURE [tenant].[Tenant_Export]
+    @TenantId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT * FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId;
+    SELECT * FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId ORDER BY [QuestionCode];
+    SELECT [UserId], [Email], [DisplayName], [Role], [PreferredCulture], [CreatedUtc], [LastSignInUtc]
+    FROM [auth].[AppUser] WHERE [TenantId] = @TenantId ORDER BY [UserId];
+    SELECT * FROM [tenant].[Employee] WHERE [TenantId] = @TenantId ORDER BY [EmployeeId];
+    SELECT * FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId ORDER BY [AdoptedPolicyId];
+    SELECT * FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId ORDER BY [AcknowledgmentId];
+    SELECT * FROM [tenant].[ObligationEvidence] WHERE [TenantId] = @TenantId ORDER BY [EvidenceId];
+    SELECT * FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId ORDER BY [TrainingRecordId];
+    SELECT * FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId ORDER BY [PosterRecordId];
+    SELECT * FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId ORDER BY [NewHireStepId];
+    SELECT [PlanCode], [Status], [CurrentPeriodEndUtc], [CancelAtPeriodEnd], [UpdatedUtc]
+    FROM [billing].[Subscription] WHERE [TenantId] = @TenantId;
+END;
