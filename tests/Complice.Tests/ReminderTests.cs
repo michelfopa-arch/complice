@@ -170,4 +170,41 @@ public class ReminderDataTests : IAsyncLifetime
 
         Assert.False((await _business.GetAsync(_tenantId))!.RemindersEnabled);
     }
+    [Fact]
+    public async Task Each_user_gets_a_stop_link_and_turning_off_keeps_them_out_of_the_reminder()
+    {
+        var recipient = Assert.Single(await _reminders.RecipientsAsync(_tenantId));
+        Assert.True(recipient.WeeklyReminders);
+        Assert.Matches("^[0-9a-f]{64}$", recipient.EmailPrefsToken);
+        Assert.Equal(recipient.EmailPrefsToken, Assert.Single(await _reminders.RecipientsAsync(_tenantId)).EmailPrefsToken);
+
+        var account = new Complice.Core.Account.AccountData(Connections);
+        var stop = $"https://example.test/fr/email-preferences/{recipient.EmailPrefsToken}";
+        await _reminders.RecordAsync(_tenantId, [To(_email) with { UnsubscribeUrl = stop }], isTest: true, nowUtc: Start);
+        await using (var connection = await Connections.OpenAsync())
+            Assert.Equal(stop, await connection.ExecuteScalarAsync<string>("SELECT ListUnsubscribeUrl FROM ops.EmailOutbox WHERE ToAddress = @Email", new { Email = _email }));
+
+        Assert.Equal((_email, true), await account.GetEmailPrefsAsync(recipient.EmailPrefsToken) is { } p ? (p.Email, p.WeeklyReminders) : default);
+        Assert.True(await account.UnsubscribeRemindersAsync(recipient.EmailPrefsToken));
+        Assert.False((await account.GetEmailPrefsAsync(recipient.EmailPrefsToken))!.WeeklyReminders);
+        await using (var connection = await Connections.OpenAsync())
+            Assert.Equal(0, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @Email AND Status = 'P'", new { Email = _email }));
+
+        // Opted out: a real run queues nothing for them, a development test still does.
+        Assert.Equal(new ReminderRecordResult(true, 0), await _reminders.RecordAsync(_tenantId, [To(_email)], nowUtc: Start.AddDays(8)));
+        Assert.Equal(new ReminderRecordResult(true, 1), await _reminders.RecordAsync(_tenantId, [To(_email)], isTest: true, nowUtc: Start.AddDays(8)));
+
+        await account.SetWeeklyRemindersAsync(_userId, true);
+        Assert.True(Assert.Single(await _reminders.RecipientsAsync(_tenantId)).WeeklyReminders);
+    }
+
+    [Fact]
+    public async Task Unknown_or_malformed_stop_links_do_nothing()
+    {
+        var account = new Complice.Core.Account.AccountData(Connections);
+        Assert.Null(await account.GetEmailPrefsAsync(new string('a', 64)));
+        Assert.False(await account.UnsubscribeRemindersAsync(new string('a', 64)));
+        Assert.False(await account.UnsubscribeRemindersAsync("' OR 1=1 --"));
+        Assert.False(await account.UnsubscribeRemindersAsync(new string('A', 64)));
+    }
 }

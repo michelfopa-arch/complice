@@ -17,7 +17,9 @@ public enum CloseBusinessStatus { Closed, OwnerRequired, NameMismatch }
 
 public sealed record EmailChangePreview(int UserId, string OldEmail, string NewEmail, string Culture);
 
-public sealed record AccountExport(string Email, string? DisplayName, string Role, string PreferredCulture, DateTime CreatedUtc, DateTime? LastSignInUtc);
+public sealed record AccountExport(string Email, string? DisplayName, string Role, string PreferredCulture, DateTime CreatedUtc, DateTime? LastSignInUtc, bool WeeklyReminders);
+
+public sealed record EmailPrefs(string Email, bool WeeklyReminders);
 
 /// <summary>One table of the business export: column names and rows, values as the database returned them.</summary>
 public sealed record ExportTable(string Name, IReadOnlyList<string> Columns, IReadOnlyList<object?[]> Rows);
@@ -161,6 +163,34 @@ public sealed class AccountData(SqlConnectionFactory connections)
         while (await reader.NextResultAsync(cancellationToken));
         return tables;
     }
+
+    /// <summary>The person a "stop these emails" link belongs to; null for an unknown token.</summary>
+    public async Task<EmailPrefs?> GetEmailPrefsAsync(string token, CancellationToken cancellationToken = default)
+    {
+        if (!IsToken(token)) return null;
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await connection.QuerySingleOrDefaultAsync<EmailPrefs>(new CommandDefinition(
+            "auth.EmailPrefs_GetByToken", new { Token = token }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>Turns the weekly reminder off from its link (or one-click unsubscribe). False for an unknown token.</summary>
+    public async Task<bool> UnsubscribeRemindersAsync(string token, CancellationToken cancellationToken = default)
+    {
+        if (!IsToken(token)) return false;
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await connection.QuerySingleAsync<bool>(new CommandDefinition(
+            "auth.EmailPrefs_Unsubscribe", new { Token = token }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    public async Task SetWeeklyRemindersAsync(int userId, bool on, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        await connection.ExecuteAsync(new CommandDefinition(
+            "auth.AppUser_SetWeeklyReminders", new { UserId = userId, On = on }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>64 lowercase hex characters, as auth.ReminderRecipient_List makes them.</summary>
+    private static bool IsToken(string? token) => token is { Length: 64 } && token.All(c => c is (>= '0' and <= '9') or (>= 'a' and <= 'f'));
 
     public async Task<IReadOnlyList<DueClosure>> ListDueClosuresAsync(CancellationToken cancellationToken = default)
     {

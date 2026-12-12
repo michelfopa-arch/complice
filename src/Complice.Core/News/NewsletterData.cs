@@ -77,6 +77,16 @@ public sealed class NewsletterData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
+    /// <summary>The newsletter status of an address in a province ("P", "C" or "U"), with its unsubscribe token; null when never asked.</summary>
+    public async Task<(string Status, string? UnsubscribeToken)?> GetByEmailAsync(string email, string jurisdictionCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        var rows = await connection.QueryAsync<(string Status, string? UnsubscribeToken)>(new CommandDefinition(
+            "news.Subscriber_GetByEmail", new { Email = email, JurisdictionCode = jurisdictionCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        return rows.Select(r => ((string, string?)?)r).FirstOrDefault();
+    }
+
     /// <summary>True when the token belongs to a subscriber (unsubscribed now or before).</summary>
     public async Task<bool> UnsubscribeAsync(string unsubscribeToken, CancellationToken cancellationToken = default)
     {

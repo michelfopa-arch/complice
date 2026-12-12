@@ -655,7 +655,7 @@
     <value>Open my dashboard</value>
   </data>
   <data name="ReminderFooter" xml:space="preserve">
-    <value>You get this email at most once a week. You can turn it off on your dashboard. General information, not legal advice.</value>
+    <value>You get this email at most once a week because you sign in for {0}. General information, not legal advice.</value>
   </data>
   <data name="NavBilling" xml:space="preserve">
     <value>Plan</value>
@@ -2502,9 +2502,6 @@
   <data name="AccountCloseFirst" xml:space="preserve">
     <value>As the owner, close the business to delete your account.</value>
   </data>
-  <data name="AccountNewsletterNote" xml:space="preserve">
-    <value>The newsletter is separate from your account: use the unsubscribe link in any newsletter email.</value>
-  </data>
   <data name="EmailChangeSubject" xml:space="preserve">
     <value>Confirm your new Complice sign-in email</value>
   </data>
@@ -2564,5 +2561,80 @@
   </data>
   <data name="ClosedHome" xml:space="preserve">
     <value>Back to the home page</value>
+  </data>
+  <data name="ReminderStop" xml:space="preserve">
+    <value>Stop these weekly emails</value>
+  </data>
+  <data name="ReminderManage" xml:space="preserve">
+    <value>Choose your emails</value>
+  </data>
+  <data name="PrefsTitle" xml:space="preserve">
+    <value>Email preferences</value>
+  </data>
+  <data name="PrefsInvalid" xml:space="preserve">
+    <value>This link does not work. Sign in and open My account to choose your emails.</value>
+  </data>
+  <data name="PrefsText" xml:space="preserve">
+    <value>Stop the weekly reminder sent to {0}?</value>
+  </data>
+  <data name="PrefsStop" xml:space="preserve">
+    <value>Stop the weekly reminder</value>
+  </data>
+  <data name="PrefsStopped" xml:space="preserve">
+    <value>Done. {0} no longer gets the weekly reminder.</value>
+  </data>
+  <data name="PrefsTurnBackOn" xml:space="preserve">
+    <value>To turn it back on, sign in and open</value>
+  </data>
+  <data name="PrefsOthers" xml:space="preserve">
+    <value>Sign-in codes and invitations are still sent when you ask for them.</value>
+  </data>
+  <data name="AccountEmailsTitle" xml:space="preserve">
+    <value>Emails</value>
+  </data>
+  <data name="AccountRemindersLabel" xml:space="preserve">
+    <value>Weekly reminder</value>
+  </data>
+  <data name="AccountRemindersHelp" xml:space="preserve">
+    <value>What is due, what is late and who has not signed, at most once a week.</value>
+  </data>
+  <data name="AccountRemindersBusinessOff" xml:space="preserve">
+    <value>The owner turned reminders off for the whole business on the dashboard.</value>
+  </data>
+  <data name="AccountRemindersOnSaved" xml:space="preserve">
+    <value>You will get the weekly reminder.</value>
+  </data>
+  <data name="AccountRemindersOffSaved" xml:space="preserve">
+    <value>You will no longer get the weekly reminder.</value>
+  </data>
+  <data name="AccountNewsletterLabel" xml:space="preserve">
+    <value>Newsletter: what changed in Ontario law</value>
+  </data>
+  <data name="AccountNewsletterOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="AccountNewsletterOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="AccountNewsletterPending" xml:space="preserve">
+    <value>waiting for your confirmation</value>
+  </data>
+  <data name="AccountNewsletterHelp" xml:space="preserve">
+    <value>A few emails a year, no ads, sent to your sign-in address.</value>
+  </data>
+  <data name="AccountNewsletterJoin" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="AccountNewsletterStop" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="AccountNewsletterSent" xml:space="preserve">
+    <value>We sent a confirmation link to {0}. The newsletter starts once you open it.</value>
+  </data>
+  <data name="AccountNewsletterStopped" xml:space="preserve">
+    <value>You are unsubscribed from the newsletter.</value>
+  </data>
+  <data name="AccountEmailsAlways" xml:space="preserve">
+    <value>Always sent, because Complice needs them to work: sign-in codes, invitations, and notices about your account.</value>
   </data>
 </root>

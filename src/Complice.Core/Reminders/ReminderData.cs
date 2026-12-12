@@ -6,9 +6,11 @@ using Dapper;
 namespace Complice.Core.Reminders;
 
 /// <summary>Someone who signs in for a business and gets its reminders.</summary>
-public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture);
+/// <param name="EmailPrefsToken">The secret of this person's "stop these emails" link.</param>
+public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture, bool WeeklyReminders, string EmailPrefsToken);
 
-public sealed record ReminderEmail(string To, string Subject, string HtmlBody, string TextBody);
+/// <param name="UnsubscribeUrl">One-click unsubscribe address, sent as the List-Unsubscribe header (RFC 8058).</param>
+public sealed record ReminderEmail(string To, string Subject, string HtmlBody, string TextBody, string? UnsubscribeUrl = null);
 
 /// <param name="Recorded">False when another run already handled this business.</param>
 public sealed record ReminderRecordResult(bool Recorded, int Queued);
@@ -29,7 +31,7 @@ public sealed class ReminderData(SqlConnectionFactory connections)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         return (await connection.QueryAsync<ReminderRecipient>(new CommandDefinition(
-            "auth.TenantUser_List", new { TenantId = tenantId },
+            "auth.ReminderRecipient_List", new { TenantId = tenantId },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).ToList();
     }
 
@@ -39,7 +41,7 @@ public sealed class ReminderData(SqlConnectionFactory connections)
         int tenantId, IReadOnlyList<ReminderEmail> emails, bool isTest = false, DateTime? nowUtc = null,
         CancellationToken cancellationToken = default)
     {
-        var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody }));
+        var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody, unsubscribe = e.UnsubscribeUrl }));
         await using var connection = await connections.OpenAsync(cancellationToken);
         return await connection.QuerySingleAsync<ReminderRecordResult>(new CommandDefinition(
             "ops.Reminder_Record", new { TenantId = tenantId, EmailsJson = json, IsTest = isTest, Now = nowUtc },

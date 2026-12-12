@@ -234,6 +234,15 @@ flowchart LR
   - **Export:** the owner gets a ZIP (a CSV per table from `tenant.Tenant_Export`, the policies in force in both languages, the uploaded files); anyone else gets their own data as JSON.
 - **Why:** roadmap item #13 (2026-12-11); PIPEDA access and deletion, and the terms' closing section.
 
+### AD-21 — Every optional email can be stopped from the email itself `[ADOPTED]`
+- **Binds:** auth, ops, news; reminder emails, the My account page
+- **Prevents:** people who cannot stop an email they never needed.
+- **Rule:**
+  - **Optional emails** are the weekly reminder and the newsletter. Each carries a personal stop link and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers (RFC 8058). The link opens a page with one button, and a POST without a form token only turns that email off.
+  - **The weekly reminder** is chosen per user (`auth.AppUser.WeeklyReminders`, on by default). The owner's dashboard switch still turns it off for the whole business. `Reminder_Record` queues only users who keep it on (the development test button excepted). The stop token (`EmailPrefsToken`, 64 hex characters) is made the first time a reminder is prepared and cleared when the user is erased.
+  - **Always sent,** because the app needs them: sign-in codes, invitations, email-change messages and account notices. Emails to employees (signature requests, new-hire packs) are sent for their employer and have no stop link.
+- **Why:** roadmap item #14 (2026-12-11).
+
 
 ## Consistency conventions
 

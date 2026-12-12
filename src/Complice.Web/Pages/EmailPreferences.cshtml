@@ -1,0 +1,29 @@
+@page "/email-preferences/{token}"
+@model Complice.Web.Pages.EmailPreferencesModel
+@{
+    ViewData["Title"] = T["PrefsTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-3">@T["PrefsTitle"]</h1>
+        @if (Model.Prefs is null)
+        {
+            <div class="alert alert-warning">@T["PrefsInvalid"]</div>
+        }
+        else if (Model.Done || !Model.Prefs.WeeklyReminders)
+        {
+            <div class="alert alert-success">@T["PrefsStopped", Model.MaskedEmail]</div>
+            <p class="small">@T["PrefsTurnBackOn"] <a asp-page="/App/Account" asp-route-culture="@Model.Culture" asp-fragment="emails">@T["AccountTitle"]</a></p>
+        }
+        else
+        {
+            <p>@T["PrefsText", Model.MaskedEmail]</p>
+            <form method="post">
+                <button type="submit" class="btn btn-outline-danger">@T["PrefsStop"]</button>
+            </form>
+            <p class="small text-muted mt-3">@T["PrefsOthers"]</p>
+        }
+    </div>
+</div>

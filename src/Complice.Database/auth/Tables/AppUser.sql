@@ -16,6 +16,10 @@ CREATE TABLE [auth].[AppUser]
     -- Set when the user deleted their account (or the owner closed the business): the email and name are replaced, the row
     -- stays because business records point to it ("recorded by"). A deleted user cannot sign in; the address can start over.
     [DeletedUtc]       DATETIME2(0)     NULL,
+    -- Email preferences (roadmap #14): the weekly reminder is on unless the user turns it off. EmailPrefsToken is the
+    -- secret in the "stop these emails" link of every reminder; set the first time a reminder is prepared.
+    [WeeklyReminders]  BIT              NOT NULL CONSTRAINT [DF_AppUser_WeeklyReminders] DEFAULT (1),
+    [EmailPrefsToken]  VARCHAR(64)      NULL,
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),
@@ -29,3 +33,6 @@ GO
 
 -- The people of a business: team page, manager count, reminder recipients.
 CREATE INDEX [IX_AppUser_Tenant] ON [auth].[AppUser] ([TenantId]) INCLUDE ([Role]);
+GO
+
+CREATE UNIQUE INDEX [IX_AppUser_EmailPrefsToken] ON [auth].[AppUser] ([EmailPrefsToken]) WHERE [EmailPrefsToken] IS NOT NULL;

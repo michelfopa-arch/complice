@@ -1,5 +1,7 @@
 -- Records a reminder check and queues its emails, in one transaction (AD-9).
--- @EmailsJson: [{"to":"...","subject":"...","html":"...","text":"..."}], or [] when there is nothing to say.
+-- @EmailsJson: [{"to":"...","subject":"...","html":"...","text":"...","unsubscribe":"..."}], or [] when there is nothing to say.
+-- Only users who keep the weekly reminder on are queued (all of them for a test); "unsubscribe" becomes the
+-- List-Unsubscribe header (roadmap #14).
 -- Only addresses of the business's own users are queued. Unless @IsTest = 1, does nothing when another run
 -- already handled the business (ops.fn_ReminderIsDue), so two app instances never send it twice.
 -- Returns Recorded (0 or 1) and Queued.
@@ -26,14 +28,15 @@ BEGIN
         RETURN;
     END;
 
-    DECLARE @Email TABLE ([ToAddress] NVARCHAR(256), [Subject] NVARCHAR(400), [HtmlBody] NVARCHAR(MAX), [TextBody] NVARCHAR(MAX));
+    DECLARE @Email TABLE ([ToAddress] NVARCHAR(256), [Subject] NVARCHAR(400), [HtmlBody] NVARCHAR(MAX), [TextBody] NVARCHAR(MAX), [ListUnsubscribeUrl] NVARCHAR(400));
     INSERT INTO @Email
-    SELECT e.[to], e.[subject], e.[html], e.[text]
-    FROM OPENJSON(@EmailsJson) WITH ([to] NVARCHAR(256), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX)) e
-    WHERE EXISTS (SELECT 1 FROM [auth].[AppUser] u WHERE u.[TenantId] = @TenantId AND u.[Email] = e.[to]);
+    SELECT e.[to], e.[subject], e.[html], e.[text], e.[unsubscribe]
+    FROM OPENJSON(@EmailsJson) WITH ([to] NVARCHAR(256), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX), [unsubscribe] NVARCHAR(400)) e
+    WHERE EXISTS (SELECT 1 FROM [auth].[AppUser] u WHERE u.[TenantId] = @TenantId AND u.[Email] = e.[to]
+                  AND u.[DeletedUtc] IS NULL AND (u.[WeeklyReminders] = 1 OR @IsTest = 1));
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody])
-    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody] FROM @Email;
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl])
+    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl] FROM @Email;
 
     DECLARE @Queued INT = @@ROWCOUNT;
 

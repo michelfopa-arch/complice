@@ -4,11 +4,13 @@ using Complice.Core.Account;
 using Complice.Core.Auth;
 using Complice.Core.Billing;
 using Complice.Core.Email;
+using Complice.Core.News;
 using Complice.Core.Tenants;
 using Complice.Web.Account;
 using Complice.Web.Auth;
 using Complice.Web.Billing;
 using Complice.Web.Localization;
+using Complice.Web.News;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +25,7 @@ namespace Complice.Web.Pages.App;
 /// </summary>
 public class AccountModel(
     AccountData account, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export,
+    NewsletterData newsletter, NewsletterSignup newsletterSignup, NewsletterOptions newsletterOptions,
     OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
 {
     public const string MessageKey = "AccountMessage";
@@ -37,6 +40,10 @@ public class AccountModel(
     public bool HasBusiness => UserClaims.TenantId(User) is not null;
     public bool OwnsBusiness => IsOwner && HasBusiness;
     public bool HasActiveSubscription { get; private set; }
+    public bool BusinessRemindersOff { get; private set; }
+    /// <summary>Newsletter status of the sign-in address in this province: null (never asked), "P", "C" or "U".</summary>
+    public string? NewsletterStatus { get; private set; }
+    public bool NewsletterReady => newsletterOptions.IsReady;
     public string? Message { get; private set; }
     public string? Error { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
@@ -67,6 +74,33 @@ public class AccountModel(
             _ => t["AccountEmailLimited"].Value,
         };
         return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>The user's own weekly reminder; the owner's switch on the dashboard still stops it for everyone.</summary>
+    public async Task<IActionResult> OnPostRemindersAsync(bool on, CancellationToken cancellationToken)
+    {
+        await account.SetWeeklyRemindersAsync(UserClaims.UserId(User), on, cancellationToken);
+        TempData[MessageKey] = t[on ? "AccountRemindersOnSaved" : "AccountRemindersOffSaved"].Value;
+        return RedirectToPage(null, null, new { culture = Culture }, "emails");
+    }
+
+    /// <summary>Newsletter for the sign-in address: subscribing goes through the usual email confirmation.</summary>
+    public async Task<IActionResult> OnPostNewsletterAsync(bool subscribe, CancellationToken cancellationToken)
+    {
+        var email = User.FindFirstValue(ClaimTypes.Email);
+        if (email is null) return SignedOut();
+        var current = await newsletter.GetByEmailAsync(email, RequestJurisdiction.Get(HttpContext), cancellationToken);
+        if (subscribe)
+        {
+            await newsletterSignup.RequestAsync(HttpContext, email, t["NlConsent"], cancellationToken);
+            TempData[MessageKey] = t["AccountNewsletterSent", email].Value;
+        }
+        else if (current is { Status: "C", UnsubscribeToken: { } token })
+        {
+            await newsletter.UnsubscribeAsync(token, cancellationToken);
+            TempData[MessageKey] = t["AccountNewsletterStopped"].Value;
+        }
+        return RedirectToPage(null, null, new { culture = Culture }, "emails");
     }
 
     /// <summary>The owner gets the whole business as a ZIP; anyone else gets what Complice keeps about them.</summary>
@@ -144,9 +178,12 @@ public class AccountModel(
     {
         Me = await account.ExportUserAsync(UserClaims.UserId(User), cancellationToken);
         if (Me is null) return false;
+        NewsletterStatus = (await newsletter.GetByEmailAsync(Me.Email, RequestJurisdiction.Get(HttpContext), cancellationToken))?.Status;
         if (UserClaims.TenantId(User) is { } tenantId)
         {
-            BusinessName = (await business.GetAsync(tenantId, cancellationToken))?.LegalName;
+            var profile = await business.GetAsync(tenantId, cancellationToken);
+            BusinessName = profile?.LegalName;
+            BusinessRemindersOff = profile is { RemindersEnabled: false };
             if (IsOwner) HasActiveSubscription = IsBilling((await billing.GetPlanAsync(tenantId, cancellationToken))?.Status);
         }
         return true;

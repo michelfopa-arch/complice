@@ -42,12 +42,15 @@ public sealed class ReminderService(
             throw new InvalidOperationException($"Jurisdictions:BaseUrls:{profile.JurisdictionCode} is missing: reminder links need the site address.");
         }
 
+        // Users who turned the weekly reminder off are left out (the development test button still reaches everyone).
         var emails = (await reminders.RecipientsAsync(tenantId, cancellationToken))
+            .Where(r => r.WeeklyReminders || isTest)
             .Select(r =>
             {
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : profile.PreferredCulture;
-                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, digest, baseUrl);
-                return new ReminderEmail(r.Email, subject, html, text);
+                var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
+                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, digest, baseUrl, unsubscribe);
+                return new ReminderEmail(r.Email, subject, html, text, unsubscribe);
             })
             .ToList();
 

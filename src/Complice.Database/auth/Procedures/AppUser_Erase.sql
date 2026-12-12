@@ -18,6 +18,7 @@ BEGIN
         [DisplayName] = NULL,
         [TenantId] = NULL,
         [Role] = 'owner',
-        [DeletedUtc] = @Now
+        [DeletedUtc] = @Now,
+        [EmailPrefsToken] = NULL
     WHERE [UserId] = @UserId;
 END;

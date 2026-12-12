@@ -5,7 +5,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT [Email], [DisplayName], [Role], [PreferredCulture], [CreatedUtc], [LastSignInUtc]
+    SELECT [Email], [DisplayName], [Role], [PreferredCulture], [CreatedUtc], [LastSignInUtc], [WeeklyReminders]
     FROM [auth].[AppUser]
     WHERE [UserId] = @UserId AND [DeletedUtc] IS NULL;
 END;

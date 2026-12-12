@@ -655,7 +655,7 @@
     <value>Ouvrir mon tableau de bord</value>
   </data>
   <data name="ReminderFooter" xml:space="preserve">
-    <value>Vous recevez ce courriel au plus une fois par semaine. Vous pouvez le désactiver dans votre tableau de bord. Information générale, pas un avis juridique.</value>
+    <value>Vous recevez ce courriel au plus une fois par semaine parce que vous vous connectez pour {0}. Information générale, pas un avis juridique.</value>
   </data>
   <data name="NavBilling" xml:space="preserve">
     <value>Abonnement</value>
@@ -2502,9 +2502,6 @@
   <data name="AccountCloseFirst" xml:space="preserve">
     <value>En tant que propriétaire, fermez l&apos;entreprise pour supprimer votre compte.</value>
   </data>
-  <data name="AccountNewsletterNote" xml:space="preserve">
-    <value>L&apos;infolettre est distincte de votre compte : utilisez le lien de désabonnement dans n&apos;importe quel courriel de l&apos;infolettre.</value>
-  </data>
   <data name="EmailChangeSubject" xml:space="preserve">
     <value>Confirmez votre nouvelle adresse de connexion Complice</value>
   </data>
@@ -2564,5 +2561,80 @@
   </data>
   <data name="ClosedHome" xml:space="preserve">
     <value>Retour à l&apos;accueil</value>
+  </data>
+  <data name="ReminderStop" xml:space="preserve">
+    <value>Ne plus recevoir ces courriels hebdomadaires</value>
+  </data>
+  <data name="ReminderManage" xml:space="preserve">
+    <value>Choisir vos courriels</value>
+  </data>
+  <data name="PrefsTitle" xml:space="preserve">
+    <value>Préférences de courriel</value>
+  </data>
+  <data name="PrefsInvalid" xml:space="preserve">
+    <value>Ce lien ne fonctionne pas. Connectez-vous et ouvrez Mon compte pour choisir vos courriels.</value>
+  </data>
+  <data name="PrefsText" xml:space="preserve">
+    <value>Arrêter le rappel hebdomadaire envoyé à {0}?</value>
+  </data>
+  <data name="PrefsStop" xml:space="preserve">
+    <value>Arrêter le rappel hebdomadaire</value>
+  </data>
+  <data name="PrefsStopped" xml:space="preserve">
+    <value>C&apos;est fait. {0} ne reçoit plus le rappel hebdomadaire.</value>
+  </data>
+  <data name="PrefsTurnBackOn" xml:space="preserve">
+    <value>Pour le réactiver, connectez-vous et ouvrez</value>
+  </data>
+  <data name="PrefsOthers" xml:space="preserve">
+    <value>Les codes de connexion et les invitations sont toujours envoyés quand vous les demandez.</value>
+  </data>
+  <data name="AccountEmailsTitle" xml:space="preserve">
+    <value>Courriels</value>
+  </data>
+  <data name="AccountRemindersLabel" xml:space="preserve">
+    <value>Rappel hebdomadaire</value>
+  </data>
+  <data name="AccountRemindersHelp" xml:space="preserve">
+    <value>Ce qui est à faire, ce qui est en retard et qui n&apos;a pas signé, au plus une fois par semaine.</value>
+  </data>
+  <data name="AccountRemindersBusinessOff" xml:space="preserve">
+    <value>Le propriétaire a désactivé les rappels pour toute l&apos;entreprise dans le tableau de bord.</value>
+  </data>
+  <data name="AccountRemindersOnSaved" xml:space="preserve">
+    <value>Vous recevrez le rappel hebdomadaire.</value>
+  </data>
+  <data name="AccountRemindersOffSaved" xml:space="preserve">
+    <value>Vous ne recevrez plus le rappel hebdomadaire.</value>
+  </data>
+  <data name="AccountNewsletterLabel" xml:space="preserve">
+    <value>Infolettre : ce qui a changé dans la loi en Ontario</value>
+  </data>
+  <data name="AccountNewsletterOn" xml:space="preserve">
+    <value>activée</value>
+  </data>
+  <data name="AccountNewsletterOff" xml:space="preserve">
+    <value>désactivée</value>
+  </data>
+  <data name="AccountNewsletterPending" xml:space="preserve">
+    <value>en attente de votre confirmation</value>
+  </data>
+  <data name="AccountNewsletterHelp" xml:space="preserve">
+    <value>Quelques courriels par année, sans publicité, envoyés à votre adresse de connexion.</value>
+  </data>
+  <data name="AccountNewsletterJoin" xml:space="preserve">
+    <value>M&apos;abonner</value>
+  </data>
+  <data name="AccountNewsletterStop" xml:space="preserve">
+    <value>Me désabonner</value>
+  </data>
+  <data name="AccountNewsletterSent" xml:space="preserve">
+    <value>Nous avons envoyé un lien de confirmation à {0}. L&apos;infolettre commence dès que vous l&apos;ouvrez.</value>
+  </data>
+  <data name="AccountNewsletterStopped" xml:space="preserve">
+    <value>Votre abonnement à l&apos;infolettre est annulé.</value>
+  </data>
+  <data name="AccountEmailsAlways" xml:space="preserve">
+    <value>Toujours envoyés, parce que Complice en a besoin pour fonctionner : codes de connexion, invitations et avis sur votre compte.</value>
   </data>
 </root>

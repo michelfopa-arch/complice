@@ -11,7 +11,7 @@ namespace Complice.Web.Reminders;
 public static class ReminderEmailText
 {
     public static (string Subject, string Html, string Text) Build(
-        IStringLocalizer<SharedResource> t, string language, string businessName, ReminderDigest digest, string baseUrl)
+        IStringLocalizer<SharedResource> t, string language, string businessName, ReminderDigest digest, string baseUrl, string? unsubscribeUrl = null)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -52,7 +52,10 @@ public static class ReminderEmailText
             var intro = t["ReminderIntro", businessName].Value;
             var missing = digest.MissingCount > 0 ? t["ReminderMissing", digest.MissingCount].Value : null;
             var button = t["ReminderButton"].Value;
-            var footer = t["ReminderFooter"].Value;
+            var footer = t["ReminderFooter", businessName].Value;
+            var stop = t["ReminderStop"].Value;
+            var manage = t["ReminderManage"].Value;
+            var account = $"{app}/account#emails";
 
             var text = new StringBuilder().Append(intro).Append("\n\n");
             foreach (var (title, items) in sections)
@@ -63,6 +66,8 @@ public static class ReminderEmailText
             }
             if (missing is not null) text.Append(missing).Append("\n\n");
             text.Append(button).Append(": ").Append(app).Append("\n\n").Append(footer).Append('\n');
+            if (unsubscribeUrl is not null) text.Append(stop).Append(": ").Append(unsubscribeUrl).Append('\n');
+            text.Append(manage).Append(": ").Append(account).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
@@ -81,7 +86,10 @@ public static class ReminderEmailText
             html.Append("<p style='margin-top:18px'><a href='").Append(Encode(app))
                 .Append("' style='display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
                 .Append(Encode(button)).Append("</a></p>")
-                .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("</p></div>");
+                .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("<br>");
+            if (unsubscribeUrl is not null)
+                html.Append("<a style='color:#5d6b75' href='").Append(Encode(unsubscribeUrl)).Append("'>").Append(Encode(stop)).Append("</a> · ");
+            html.Append("<a style='color:#5d6b75' href='").Append(Encode(account)).Append("'>").Append(Encode(manage)).Append("</a></p></div>");
 
             return (subject, html.ToString(), text.ToString());
         }
