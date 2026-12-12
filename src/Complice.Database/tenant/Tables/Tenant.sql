@@ -10,6 +10,8 @@ CREATE TABLE [tenant].[Tenant]
     [IsArchived]       BIT              NOT NULL CONSTRAINT [DF_Tenant_IsArchived] DEFAULT (0),
     -- Weekly reminder email to the business's users (ops.Reminder_ListDue). On unless the owner turns it off.
     [RemindersEnabled] BIT              NOT NULL CONSTRAINT [DF_Tenant_RemindersEnabled] DEFAULT (1),
+    -- Set when someone hides the first-run checklist on the dashboard (roadmap #16).
+    [ChecklistHiddenUtc] DATETIME2(0)   NULL,
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
     CONSTRAINT [UQ_Tenant_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [FK_Tenant_Jurisdiction] FOREIGN KEY ([JurisdictionCode]) REFERENCES [rules].[Jurisdiction] ([JurisdictionCode]),

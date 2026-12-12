@@ -19,7 +19,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
     BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
+    ChecklistData checklists, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -27,6 +27,8 @@ public class IndexModel(
     public bool JustSaved { get; private set; }
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
     public PlanInfo? Plan { get; private set; }
+    /// <summary>The first-run checklist (roadmap #16); shown while <see cref="Checklist.IsVisible"/>.</summary>
+    public Checklist? Checklist { get; private set; }
     public TrainingSnapshot Training { get; private set; } = new([]);
     public PosterSnapshot Posters { get; private set; } = new([]);
     public IReadOnlyList<NewHireStatus> NewHires { get; private set; } = [];
@@ -63,6 +65,7 @@ public class IndexModel(
         Business = await business.GetAsync(tenantId, cancellationToken);
         if (Business is null) return NotFound();
         Plan = await billing.GetPlanAsync(tenantId, cancellationToken);
+        Checklist = await checklists.GetAsync(tenantId, cancellationToken);
 
         if (Business.AllEmployeesInJurisdiction)
         {
@@ -85,6 +88,13 @@ public class IndexModel(
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         if (!await business.SetRemindersAsync(tenantId, enabled, cancellationToken)) return NotFound();
         TempData[ReminderMessageKey] = t[enabled ? "RemindersTurnedOn" : "RemindersTurnedOff"].Value;
+        return RedirectToPage(new { culture = Culture });
+    }
+
+    public async Task<IActionResult> OnPostHideChecklistAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        await checklists.HideAsync(tenantId, cancellationToken);
         return RedirectToPage(new { culture = Culture });
     }
 

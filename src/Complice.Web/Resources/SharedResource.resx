@@ -2703,4 +2703,52 @@
   <data name="ContactBusy" xml:space="preserve">
     <value>We are receiving too many messages right now. Please try again in an hour.</value>
   </data>
+  <data name="ChecklistTitle" xml:space="preserve">
+    <value>Get set up in 4 steps</value>
+  </data>
+  <data name="ChecklistProgress" xml:space="preserve">
+    <value>{0} of {1} done</value>
+  </data>
+  <data name="ChecklistStep_answer" xml:space="preserve">
+    <value>Answer the questions about your business</value>
+  </data>
+  <data name="ChecklistStep_adopt" xml:space="preserve">
+    <value>Adopt your first policy</value>
+  </data>
+  <data name="ChecklistStep_employees" xml:space="preserve">
+    <value>Add your employees</value>
+  </data>
+  <data name="ChecklistStep_sign" xml:space="preserve">
+    <value>Send a policy to your employees to sign</value>
+  </data>
+  <data name="ChecklistHelp_adopt" xml:space="preserve">
+    <value>Start with a required policy: fill in the blanks, preview it, then adopt it.</value>
+  </data>
+  <data name="ChecklistHelp_employees" xml:space="preserve">
+    <value>Their name, and an email address so they can sign online.</value>
+  </data>
+  <data name="ChecklistHelp_sign" xml:space="preserve">
+    <value>Each employee gets a personal link; you see who signed, as proof for an inspection.</value>
+  </data>
+  <data name="ChecklistGo_adopt" xml:space="preserve">
+    <value>Choose a policy</value>
+  </data>
+  <data name="ChecklistGo_employees" xml:space="preserve">
+    <value>Add employees</value>
+  </data>
+  <data name="ChecklistGo_sign" xml:space="preserve">
+    <value>Send for signature</value>
+  </data>
+  <data name="ChecklistDone" xml:space="preserve">
+    <value>(done)</value>
+  </data>
+  <data name="ChecklistToDo" xml:space="preserve">
+    <value>(to do)</value>
+  </data>
+  <data name="ChecklistHelpLink" xml:space="preserve">
+    <value>Questions? See the help page.</value>
+  </data>
+  <data name="ChecklistHide" xml:space="preserve">
+    <value>Hide this list</value>
+  </data>
 </root>

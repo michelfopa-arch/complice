@@ -42,6 +42,11 @@
     </p>
 }
 
+@if (business.AllEmployeesInJurisdiction && Model.Checklist is { IsVisible: true } checklist)
+{
+    <partial name="_Checklist" model="checklist" />
+}
+
 @if (!business.AllEmployeesInJurisdiction)
 {
     <div class="alert alert-warning">@T["OneProvinceOnly", business.JurisdictionName(culture)]</div>

@@ -2703,4 +2703,52 @@
   <data name="ContactBusy" xml:space="preserve">
     <value>Nous recevons trop de messages en ce moment. Veuillez réessayer dans une heure.</value>
   </data>
+  <data name="ChecklistTitle" xml:space="preserve">
+    <value>Démarrer en 4 étapes</value>
+  </data>
+  <data name="ChecklistProgress" xml:space="preserve">
+    <value>{0} sur {1} terminées</value>
+  </data>
+  <data name="ChecklistStep_answer" xml:space="preserve">
+    <value>Répondre aux questions sur votre entreprise</value>
+  </data>
+  <data name="ChecklistStep_adopt" xml:space="preserve">
+    <value>Adopter votre première politique</value>
+  </data>
+  <data name="ChecklistStep_employees" xml:space="preserve">
+    <value>Ajouter vos employés</value>
+  </data>
+  <data name="ChecklistStep_sign" xml:space="preserve">
+    <value>Envoyer une politique à signer à vos employés</value>
+  </data>
+  <data name="ChecklistHelp_adopt" xml:space="preserve">
+    <value>Commencez par une politique requise : remplissez les blancs, prévisualisez-la, puis adoptez-la.</value>
+  </data>
+  <data name="ChecklistHelp_employees" xml:space="preserve">
+    <value>Leur nom, et une adresse courriel pour qu&apos;ils puissent signer en ligne.</value>
+  </data>
+  <data name="ChecklistHelp_sign" xml:space="preserve">
+    <value>Chaque employé reçoit un lien personnel; vous voyez qui a signé, comme preuve en cas d&apos;inspection.</value>
+  </data>
+  <data name="ChecklistGo_adopt" xml:space="preserve">
+    <value>Choisir une politique</value>
+  </data>
+  <data name="ChecklistGo_employees" xml:space="preserve">
+    <value>Ajouter des employés</value>
+  </data>
+  <data name="ChecklistGo_sign" xml:space="preserve">
+    <value>Envoyer pour signature</value>
+  </data>
+  <data name="ChecklistDone" xml:space="preserve">
+    <value>(terminé)</value>
+  </data>
+  <data name="ChecklistToDo" xml:space="preserve">
+    <value>(à faire)</value>
+  </data>
+  <data name="ChecklistHelpLink" xml:space="preserve">
+    <value>Des questions? Consultez la page d&apos;aide.</value>
+  </data>
+  <data name="ChecklistHide" xml:space="preserve">
+    <value>Masquer cette liste</value>
+  </data>
 </root>
