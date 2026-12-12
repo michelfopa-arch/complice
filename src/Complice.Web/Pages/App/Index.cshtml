@@ -182,6 +182,14 @@ else
 
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
         <div class="flex-grow-1">
+            <div class="fw-semibold">@T["DashComplaintsTitle"]</div>
+            <div class="small @(Model.OpenComplaints.Any(c => c.IsLate(OntarioClock.Today)) ? "text-danger fw-semibold" : "text-muted")">@(Model.OpenComplaints.Count > 0 ? T["DashComplaintsOpen", Model.OpenComplaints.Count] : T["DashComplaintsHint"])</div>
+        </div>
+        <a asp-page="/App/Complaints" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashComplaintsButton"]</a>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+        <div class="flex-grow-1">
             <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>
             <div class="small text-muted">@T["RemindersHint"]</div>
         </div>

@@ -1,0 +1,145 @@
+@page
+@model Complice.Web.Pages.App.ComplaintsModel
+@using Complice.Core.Complaints
+@{
+    ViewData["Title"] = T["ComplaintsTitle"];
+    var culture = Model.Culture;
+}
+
+<h1 class="h3">@T["ComplaintsTitle"]</h1>
+<p class="text-muted">@T["ComplaintsIntro"]</p>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+@if (Model.Error is { } error)
+{
+    <div class="alert alert-danger small" role="alert">@error</div>
+}
+
+@if (Model.Guide is { } guide)
+{
+    <section class="border rounded p-4 bg-white mb-4" aria-labelledby="steps-title">
+        <h2 id="steps-title" class="h5">@T["ComplaintsStepsTitle"]</h2>
+        <p>@guide.Answer</p>
+        <ol>
+            @foreach (var step in guide.Steps)
+            {
+                <li>@step</li>
+            }
+        </ol>
+        @if (guide.Notes is { Count: > 0 } notes)
+        {
+            <ul class="small text-muted mb-0">
+                @foreach (var note in notes)
+                {
+                    <li>@note</li>
+                }
+            </ul>
+        }
+    </section>
+}
+
+<section class="border rounded p-4 bg-white mb-4" aria-labelledby="timeline-title">
+    <h2 id="timeline-title" class="h5">@T["ComplaintsTimelineTitle"]</h2>
+    <ul class="mb-2">
+        <li>@T["ComplaintsTimelineInvestigation", Complaints.InvestigationDays]</li>
+        <li>@T["ComplaintsTimelineResults", Complaints.ResultsDays]</li>
+        <li>@T["ComplaintsTimelineReprisal"]</li>
+    </ul>
+    <p class="small text-muted mb-0">@T["ComplaintsTimelineSource"]</p>
+</section>
+
+<section class="border rounded p-4 bg-white mb-4" aria-labelledby="forms-title">
+    <h2 id="forms-title" class="h5">@T["ComplaintsFormsTitle"]</h2>
+    @if (Model.HasPaidFeatures)
+    {
+        <p class="small text-muted">@T["ComplaintsFormsHint"]</p>
+        <ul>
+            @foreach (var form in Complaints.Forms)
+            {
+                <li><a asp-page="/App/ComplaintForm" asp-route-culture="@culture" asp-route-code="@form">@T["ComplaintForm_" + form]</a></li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="mb-2">@T["ComplaintsPaidOnly"]</p>
+        <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a>
+    }
+</section>
+
+<section class="mb-4" aria-labelledby="cases-title">
+    <h2 id="cases-title" class="h5">@T["ComplaintsCasesTitle"]</h2>
+    @if (!Model.IsOwner)
+    {
+        <p class="text-muted">@T["ComplaintsOwnerOnly"]</p>
+    }
+    else
+    {
+        <p class="small text-muted">@T["ComplaintsCasesHint"]</p>
+        @if (Model.Cases.Count == 0)
+        {
+            <p class="text-muted">@T["ComplaintsNoCases"]</p>
+        }
+        else
+        {
+            <ul class="list-group mb-3">
+                @foreach (var c in Model.Cases)
+                {
+                    var late = c.IsLate(Model.Today);
+                    <li class="list-group-item" id="case-@c.ComplaintCaseId">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <div>
+                                <div class="fw-semibold">@c.Reference</div>
+                                <div class="small text-muted">@T["CaseReceived", c.ReceivedOn.ToLongText()]</div>
+                            </div>
+                            <div class="small text-end">
+                                @if (c.NextDueOn is { } due)
+                                {
+                                    <span class="@(late ? "text-danger fw-semibold" : "")">@T[(late ? "CaseLate_" : "CaseNext_") + c.NextStep, due.ToLongText()]</span>
+                                }
+                                else
+                                {
+                                    <span class="text-success">@T["CaseDone", c.ResultsSentOn!.Value.ToLongText()]</span>
+                                }
+                            </div>
+                        </div>
+                        <details class="mt-2 small">
+                            <summary>@T["CaseUpdate"]<span class="visually-hidden"> @c.Reference</span></summary>
+                            <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2 mt-1">
+                                <input type="hidden" name="CaseId" value="@c.ComplaintCaseId" />
+                                <partial name="_CaseFields" model="@((c.ComplaintCaseId, c.Reference, (DateOnly?)DateOnly.FromDateTime(c.ReceivedOn), c.InvestigatorKind, c.InvestigationStartedOn is { } s ? DateOnly.FromDateTime(s) : (DateOnly?)null, c.InvestigationEndedOn is { } e ? DateOnly.FromDateTime(e) : (DateOnly?)null, c.ResultsSentOn is { } r ? DateOnly.FromDateTime(r) : (DateOnly?)null, Model.Today))" />
+                                <div class="col-12 d-flex flex-wrap gap-2">
+                                    <button type="submit" class="btn btn-sm text-white bg-brand">@T["CaseSave"]</button>
+                                </div>
+                            </form>
+                            <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="mt-2">
+                                <input type="hidden" name="caseId" value="@c.ComplaintCaseId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["CaseDelete"]</button>
+                            </form>
+                        </details>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (Model.HasPaidFeatures)
+        {
+            <div class="border rounded p-3">
+                <h3 class="h6">@T["CaseOpenTitle"]</h3>
+                <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2">
+                    <partial name="_CaseFields" model="@((0, Model.Reference, Model.ReceivedOn, Model.InvestigatorKind, Model.InvestigationStartedOn, Model.InvestigationEndedOn, Model.ResultsSentOn, Model.Today))" />
+                    <div class="col-12">
+                        <button type="submit" class="btn text-white bg-brand">@T["CaseOpenButton"]</button>
+                    </div>
+                </form>
+            </div>
+        }
+        else
+        {
+            <p class="mb-0">@T["ComplaintsPaidOnly"] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a></p>
+        }
+    }
+</section>

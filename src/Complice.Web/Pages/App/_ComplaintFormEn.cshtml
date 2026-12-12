@@ -1,0 +1,114 @@
+@model Complice.Web.Pages.App.ComplaintFormModel
+@{
+    // The five forms of the harassment complaint kit, in English (roadmap #25). Keep in step with _ComplaintFormFr.
+    void Line(string label, string? value = null)
+    {
+        <div class="row g-2 align-items-end mb-2">
+            <div class="col-sm-4 small fw-semibold">@label</div>
+            <div class="col-sm-8">@if (value is null) { <div class="fill-line"></div> } else { <div class="fill-line pt-1">@value</div> }</div>
+        </div>
+    }
+    void Box(string label, string? hint = null, bool tall = false)
+    {
+        <div class="mb-3">
+            <div class="small fw-semibold">@label</div>
+            @if (hint is not null) { <div class="small text-muted">@hint</div> }
+            <div class="fill-box @(tall ? "tall" : "")"></div>
+        </div>
+    }
+    void Check(string text)
+    {
+        <li class="mb-2"><span class="check-box" aria-hidden="true"></span>@text <span class="text-muted small">— date: ____________</span></li>
+    }
+    var business = Model.BusinessName;
+}
+@switch (Model.Code)
+{
+    case "complaint":
+        <h1 class="h4">Workplace harassment complaint</h1>
+        <p class="small">Fill in what you can. You do not need every detail to make a complaint. Give the completed form to the person named in the harassment program.</p>
+        Line("Business", business); Line("Reference (no names)", Model.Reference); Line("Date received", Model.Received);
+        <h2>Person making the complaint</h2>
+        Line("Name"); Line("Job title"); Line("Phone or email");
+        <h2>Person or people the complaint is about</h2>
+        Line("Name or description"); Line("Role (co-worker, supervisor, owner, customer, other)");
+        <h2>What happened</h2>
+        Box("Describe what was said or done, when and where. One event per paragraph, with dates if you can.", null, true);
+        Box("Witnesses: who saw or heard it, and how to reach them"); Box("Documents or other proof (messages, emails, photos, notes)"); Line("Reported before? To whom and when?"); Box("What would you like to happen? (optional)");
+        <h2>What happens next</h2>
+        <p class="small">The employer will make sure the complaint is investigated in a way that suits the circumstances, and will tell you the results and any corrective action in writing. Information is kept confidential, except where it is needed to investigate, to take corrective action, or as the law requires. No one may be punished for making a complaint in good faith or for taking part in an investigation.</p>
+        Line("Signature of the person making the complaint"); Line("Date"); Line("Received by (name and signature)"); Line("Date received");
+        break;
+
+    case "interview":
+        <h1 class="h4">Investigation interview notes</h1>
+        Line("Business", business); Line("Reference (no names)", Model.Reference);
+        Line("Person interviewed");
+        <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Person who complained <span class="check-box ms-3" aria-hidden="true"></span>Person complained about <span class="check-box ms-3" aria-hidden="true"></span>Witness</div>
+        Line("Date, time and place"); Line("Interviewer"); Line("Others present (support person, interpreter)");
+        <h2>Said at the start</h2>
+        <ul class="small">
+            <li>Why we are meeting, and that no conclusion has been reached.</li>
+            <li>What is said is kept confidential, except where needed for the investigation, corrective action or the law.</li>
+            <li>No one may be punished for taking part in good faith. Please do not discuss the interview with others.</li>
+            <li>The person complained about will hear each allegation and be able to answer it.</li>
+        </ul>
+        <h2>Questions and answers</h2>
+        Box("Write the questions asked and the answers, in the person's own words where you can.", null, true); Box("More notes", null, true);
+        Line("Documents received"); Line("Follow-up needed"); Line("Interviewer's signature and date"); Line("Person interviewed: read and signed (optional)");
+        break;
+
+    case "results-complainant":
+        <h1 class="h4">Results of the investigation: letter to the person who complained</h1>
+        <p class="small text-muted">The law requires the results and any corrective action in writing. Share a summary of the findings; the full investigation report does not have to be given.</p>
+        Line("Date"); Line("To"); Line("Re: your complaint received on", Model.Received); Line("Reference", Model.Reference);
+        <p>We have completed the investigation of your complaint of workplace harassment@(Model.Ended is { } ended ? $" (investigation ended on {ended})" : "").</p>
+        <p class="mb-1">The investigation found that the allegations were:</p>
+        <ul class="list-unstyled ms-2">
+            <li><span class="check-box" aria-hidden="true"></span>substantiated</li>
+            <li><span class="check-box" aria-hidden="true"></span>partly substantiated</li>
+            <li><span class="check-box" aria-hidden="true"></span>not substantiated</li>
+        </ul>
+        Box("Summary of the findings"); Box("Corrective action taken or planned (if any)");
+        <p>No one may be punished for making a complaint in good faith. If anything happens that you feel is reprisal, or the behaviour continues, tell @(new string('_', 24)) right away.</p>
+        Line("Name and title"); Line("Signature");
+        break;
+
+    case "results-respondent":
+        <h1 class="h4">Results of the investigation: letter to the person complained about</h1>
+        <p class="small text-muted">Send this when the person complained about is a worker of the business. The law requires the results and any corrective action in writing.</p>
+        Line("Date"); Line("To"); Line("Re: the complaint received on", Model.Received); Line("Reference", Model.Reference);
+        <p>We have completed the investigation of the complaint of workplace harassment made about you@(Model.Ended is { } endedOn ? $" (investigation ended on {endedOn})" : "").</p>
+        <p class="mb-1">The investigation found that the allegations were:</p>
+        <ul class="list-unstyled ms-2">
+            <li><span class="check-box" aria-hidden="true"></span>substantiated</li>
+            <li><span class="check-box" aria-hidden="true"></span>partly substantiated</li>
+            <li><span class="check-box" aria-hidden="true"></span>not substantiated</li>
+        </ul>
+        Box("Summary of the findings"); Box("Corrective action concerning you (if any)");
+        <p>Any reprisal against the person who complained or against witnesses is not allowed and will lead to further action. Please keep this matter confidential.</p>
+        Line("Name and title"); Line("Signature");
+        break;
+
+    default:
+        <h1 class="h4">Investigation file checklist</h1>
+        Line("Business", business); Line("Reference (no names)", Model.Reference); Line("Date received", Model.Received);
+        <ul class="list-unstyled mt-3">
+            @{
+                Check("Complaint received and written down (complaint form).");
+                Check("Safety considered right away: separate schedules or locations if needed, without penalizing the person who complained.");
+                Check("Investigator chosen: impartial, and not under the control of the person complained about. If that person is the owner or a manager of the investigator, an outside investigator is used.");
+                Check("Both people told that an investigation is starting.");
+                Check("Person who complained interviewed (interview notes).");
+                Check("Person complained about told of each allegation and interviewed (interview notes).");
+                Check("Witnesses interviewed (interview notes).");
+                Check("Documents and other proof collected.");
+                Check($"Investigation ended, ideally within {Complice.Core.Complaints.Complaints.InvestigationDays} days of the complaint (Code of Practice).");
+                Check("Findings and corrective action decided.");
+                Check($"Results and corrective action sent in writing to both people, ideally within {Complice.Core.Complaints.Complaints.ResultsDays} days after the investigation ended.");
+                Check("File kept confidential, apart from regular employee files.");
+                Check("Harassment program reviewed: did it work as written?");
+            }
+        </ul>
+        break;
+}

@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-30
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-31
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -362,6 +362,17 @@ flowchart LR
   - **Leaving:** the owner removes the accountant from the Team page; the accountant removes a client from the Clients page. A client with no owner is closed instead (typing its name), through `Tenant_Archive`, shared with `Tenant_Close`. An accountant with clients cannot delete their account or close their own business (50097).
 - **Why:** roadmap item #24 (2026-12-12). A real test-mode subscription (card 4242) was checked once from the Clients page through Stripe Checkout; the practice became active and its client moved from free to paid.
 
+
+### AD-31 — A harassment complaint case keeps a reference and dates, never names `[ADOPTED]`
+- **Binds:** `tenant.ComplaintCase`, `tenant.ComplaintCase_Save`, `tenant.ComplaintCase_List`, `tenant.ComplaintCase_ListOpen`, `tenant.ComplaintCase_Delete`, `tenant.Tenant_Export`, `tenant.Tenant_Purge`, `auth.ReminderRecipient_List` (`Role`), `Complice.Core.Complaints`, `ReminderService`, `Pages/App/Complaints`, `Pages/App/ComplaintForm`
+- **Prevents:** Complice holding the most sensitive facts an employer has (who accused whom of what); a manager seeing a complaint that may be about them; the Code of Practice times being shown as legal deadlines.
+- **Rule:**
+  - **Dates only (owner decision, 2026-12-12):** a case is a reference chosen by the owner (no names, 40 characters), who investigates (inside or outside the business) and four dates: received, investigation started, investigation ended, results sent in writing. The procedure checks that none is in the future and each comes after the one before (50101). Names and details live only in the printable forms, filled in by hand and kept offline.
+  - **Owner only:** saving, listing and deleting check `auth.fn_SignedInUser` for the owner role; a manager or an accountant gets an empty list. The weekly reminder lists open cases to owners only (`ReminderRecipient_List` returns the role).
+  - **Paid (owner decision):** the free plan sees the steps and the timeline; the forms and case tracking need a paid plan or the trial (`fn_Access`, 50060).
+  - **Timeline:** OHSA s. 32.0.7 requires an investigation appropriate in the circumstances and written results to both people. The 90-day and 10-day targets (`Complaints.InvestigationDays`, `ResultsDays`) come from the Ministry's Code of Practice and are shown as guidance.
+  - **Row-Level Security:** the table is under the tenant policy; the export includes cases, and purge deletes them.
+- **Why:** roadmap item #25 (2026-12-12).
 
 ## Consistency conventions
 

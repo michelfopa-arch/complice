@@ -1,0 +1,35 @@
+@page "{code}"
+@model Complice.Web.Pages.App.ComplaintFormModel
+@{
+    ViewData["Title"] = T["ComplaintForm_" + Model.Code];
+    var culture = Model.Culture;
+}
+
+<div class="d-print-none mb-3">
+    <p><a asp-page="/App/Complaints" asp-route-culture="@culture">← @T["ComplaintsTitle"]</a></p>
+    <div class="d-flex flex-wrap align-items-end gap-3">
+        @if (Model.Cases.Count > 0)
+        {
+            <form method="get" class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                    <label class="form-label small" for="case-pick">@T["ComplaintFormCase"]</label>
+                    <select class="form-select form-select-sm" id="case-pick" name="caseId">
+                        <option value="">@T["ComplaintFormNoCase"]</option>
+                        @foreach (var c in Model.Cases)
+                        {
+                            <option value="@c.ComplaintCaseId" selected="@(c.ComplaintCaseId == Model.Case?.ComplaintCaseId)">@c.Reference</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-secondary">@T["ComplaintFormFill"]</button>
+            </form>
+        }
+        <button type="button" class="btn btn-sm text-white bg-brand" data-print>@T["PrintButton"]</button>
+    </div>
+    <p class="small text-muted mt-2 mb-0">@T["ComplaintFormHint"]</p>
+</div>
+
+<article class="complaint-form" lang="@culture">
+    <partial name="@(culture == "fr" ? "_ComplaintFormFr" : "_ComplaintFormEn")" model="Model" />
+    <p class="small text-muted mt-4 mb-0">@T["ComplaintFormFooter", Model.BusinessName]</p>
+</article>

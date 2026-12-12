@@ -3224,4 +3224,205 @@
   <data name="InviteHasAccountant" xml:space="preserve">
     <value>Cette entreprise a déjà un comptable.</value>
   </data>
+  <data name="ComplaintsTitle" xml:space="preserve">
+    <value>Trousse de plainte pour harcèlement</value>
+  </data>
+  <data name="ComplaintsIntro" xml:space="preserve">
+    <value>Que faire quand une personne signale du harcèlement au travail : les étapes, l’échéancier, des formulaires à imprimer et un suivi privé des dates clés. Information, pas un avis juridique.</value>
+  </data>
+  <data name="ComplaintsStepsTitle" xml:space="preserve">
+    <value>Les étapes</value>
+  </data>
+  <data name="ComplaintsTimelineTitle" xml:space="preserve">
+    <value>Échéancier</value>
+  </data>
+  <data name="ComplaintsTimelineInvestigation" xml:space="preserve">
+    <value>Terminer l’enquête dans les {0} jours civils suivant la réception de la plainte, sauf circonstances atténuantes.</value>
+  </data>
+  <data name="ComplaintsTimelineResults" xml:space="preserve">
+    <value>Communiquer par écrit les résultats et toute mesure corrective aux deux personnes dans les {0} jours suivant la fin de l’enquête.</value>
+  </data>
+  <data name="ComplaintsTimelineReprisal" xml:space="preserve">
+    <value>En aucun cas une personne ne peut être pénalisée pour avoir porté plainte de bonne foi ou participé à l’enquête.</value>
+  </data>
+  <data name="ComplaintsTimelineSource" xml:space="preserve">
+    <value>La loi (Loi sur la santé et la sécurité au travail, art. 32.0.7) exige une enquête appropriée aux circonstances et des résultats par écrit. Les délais de 90 et de 10 jours viennent du Code de pratique du ministère en matière de harcèlement au travail : des lignes directrices, pas un délai légal.</value>
+  </data>
+  <data name="ComplaintsFormsTitle" xml:space="preserve">
+    <value>Formulaires à imprimer</value>
+  </data>
+  <data name="ComplaintsFormsHint" xml:space="preserve">
+    <value>Imprimez-les et remplissez-les à la main. Les noms et les détails restent sur papier dans un dossier sous clé, jamais dans Complice.</value>
+  </data>
+  <data name="ComplaintForm_complaint" xml:space="preserve">
+    <value>Formulaire de plainte</value>
+  </data>
+  <data name="ComplaintForm_interview" xml:space="preserve">
+    <value>Notes d’entrevue</value>
+  </data>
+  <data name="ComplaintForm_results-complainant" xml:space="preserve">
+    <value>Lettre de résultats à la personne qui a porté plainte</value>
+  </data>
+  <data name="ComplaintForm_results-respondent" xml:space="preserve">
+    <value>Lettre de résultats à la personne visée par la plainte</value>
+  </data>
+  <data name="ComplaintForm_file-checklist" xml:space="preserve">
+    <value>Liste de contrôle du dossier d’enquête</value>
+  </data>
+  <data name="ComplaintsPaidOnly" xml:space="preserve">
+    <value>Les formulaires et le suivi des dossiers sont inclus dans les forfaits payants et l’essai gratuit.</value>
+  </data>
+  <data name="ComplaintsCasesTitle" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="ComplaintsOwnerOnly" xml:space="preserve">
+    <value>Seule la personne propriétaire de l’entreprise voit les dossiers de plainte.</value>
+  </data>
+  <data name="ComplaintsCasesHint" xml:space="preserve">
+    <value>Utilisez une référence sans nom, par exemple 2026-01. Complice ne garde que les dates et vous rappelle la prochaine étape.</value>
+  </data>
+  <data name="ComplaintsNoCases" xml:space="preserve">
+    <value>Aucun dossier de plainte.</value>
+  </data>
+  <data name="CaseReceived" xml:space="preserve">
+    <value>Reçue le {0}</value>
+  </data>
+  <data name="CaseNext_StartInvestigation" xml:space="preserve">
+    <value>Commencer l’enquête; viser la fin pour le {0}</value>
+  </data>
+  <data name="CaseNext_FinishInvestigation" xml:space="preserve">
+    <value>Terminer l’enquête d’ici le {0}</value>
+  </data>
+  <data name="CaseNext_SendResults" xml:space="preserve">
+    <value>Envoyer les résultats par écrit d’ici le {0}</value>
+  </data>
+  <data name="CaseLate_StartInvestigation" xml:space="preserve">
+    <value>Enquête non commencée; la cible était le {0}</value>
+  </data>
+  <data name="CaseLate_FinishInvestigation" xml:space="preserve">
+    <value>Enquête au-delà de la cible du {0}</value>
+  </data>
+  <data name="CaseLate_SendResults" xml:space="preserve">
+    <value>Les résultats étaient attendus le {0}</value>
+  </data>
+  <data name="CaseDone" xml:space="preserve">
+    <value>Fermé : résultats envoyés le {0}</value>
+  </data>
+  <data name="CaseUpdate" xml:space="preserve">
+    <value>Mettre à jour les dates</value>
+  </data>
+  <data name="CaseSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="CaseDelete" xml:space="preserve">
+    <value>Supprimer le dossier</value>
+  </data>
+  <data name="CaseOpenTitle" xml:space="preserve">
+    <value>Ouvrir un dossier</value>
+  </data>
+  <data name="CaseOpenButton" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="CaseReference" xml:space="preserve">
+    <value>Référence (sans nom)</value>
+  </data>
+  <data name="CaseReferenceHint" xml:space="preserve">
+    <value>Par exemple 2026-01.</value>
+  </data>
+  <data name="CaseInvestigator" xml:space="preserve">
+    <value>Enquête menée par</value>
+  </data>
+  <data name="CaseInvestigatorUnknown" xml:space="preserve">
+    <value>Pas encore choisi</value>
+  </data>
+  <data name="CaseInvestigatorInternal" xml:space="preserve">
+    <value>Une personne de l’entreprise</value>
+  </data>
+  <data name="CaseInvestigatorExternal" xml:space="preserve">
+    <value>Une personne externe</value>
+  </data>
+  <data name="CaseReceivedOn" xml:space="preserve">
+    <value>Plainte reçue le</value>
+  </data>
+  <data name="CaseStartedOn" xml:space="preserve">
+    <value>Début de l’enquête</value>
+  </data>
+  <data name="CaseEndedOn" xml:space="preserve">
+    <value>Fin de l’enquête</value>
+  </data>
+  <data name="CaseSentOn" xml:space="preserve">
+    <value>Résultats envoyés par écrit</value>
+  </data>
+  <data name="CaseOpened" xml:space="preserve">
+    <value>Dossier {0} ouvert.</value>
+  </data>
+  <data name="CaseSaved" xml:space="preserve">
+    <value>Dossier {0} enregistré.</value>
+  </data>
+  <data name="CaseDeleted" xml:space="preserve">
+    <value>Dossier supprimé.</value>
+  </data>
+  <data name="CaseNotFound" xml:space="preserve">
+    <value>Ce dossier est introuvable.</value>
+  </data>
+  <data name="CaseOwnerOnly" xml:space="preserve">
+    <value>Seule la personne propriétaire peut ouvrir ou modifier les dossiers de plainte.</value>
+  </data>
+  <data name="CaseReferenceRequired" xml:space="preserve">
+    <value>Entrez une référence, sans nom.</value>
+  </data>
+  <data name="CaseDatesInvalid" xml:space="preserve">
+    <value>Vérifiez les dates : aucune ne peut être dans le futur, et chaque étape doit suivre la précédente.</value>
+  </data>
+  <data name="PlanRequiredComplaints" xml:space="preserve">
+    <value>Le suivi des dossiers de plainte est inclus dans les forfaits payants. Choisissez un forfait pour continuer.</value>
+  </data>
+  <data name="ReminderComplaints" xml:space="preserve">
+    <value>Plaintes de harcèlement</value>
+  </data>
+  <data name="ReminderComplaint_StartInvestigation" xml:space="preserve">
+    <value>Dossier {0} : commencer l’enquête (cible : {1})</value>
+  </data>
+  <data name="ReminderComplaint_FinishInvestigation" xml:space="preserve">
+    <value>Dossier {0} : terminer l’enquête d’ici le {1}</value>
+  </data>
+  <data name="ReminderComplaint_SendResults" xml:space="preserve">
+    <value>Dossier {0} : envoyer les résultats par écrit d’ici le {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_StartInvestigation" xml:space="preserve">
+    <value>Dossier {0} : enquête non commencée, la cible était le {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_FinishInvestigation" xml:space="preserve">
+    <value>Dossier {0} : enquête au-delà de la cible du {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_SendResults" xml:space="preserve">
+    <value>Dossier {0} : résultats attendus le {1}</value>
+  </data>
+  <data name="ComplaintFormCase" xml:space="preserve">
+    <value>Remplir à partir d’un dossier</value>
+  </data>
+  <data name="ComplaintFormNoCase" xml:space="preserve">
+    <value>Aucun dossier (formulaire vierge)</value>
+  </data>
+  <data name="ComplaintFormFill" xml:space="preserve">
+    <value>Remplir</value>
+  </data>
+  <data name="ComplaintFormHint" xml:space="preserve">
+    <value>Gardez le formulaire rempli dans un dossier confidentiel sous clé. Ne le téléversez pas dans Complice.</value>
+  </data>
+  <data name="ComplaintFormFooter" xml:space="preserve">
+    <value>{0} · Complice : information, pas un avis juridique.</value>
+  </data>
+  <data name="DashComplaintsTitle" xml:space="preserve">
+    <value>Trousse de plainte pour harcèlement</value>
+  </data>
+  <data name="DashComplaintsHint" xml:space="preserve">
+    <value>Étapes, formulaires et échéancier pour quand une personne signale du harcèlement.</value>
+  </data>
+  <data name="DashComplaintsOpen" xml:space="preserve">
+    <value>Dossiers de plainte ouverts : {0}</value>
+  </data>
+  <data name="DashComplaintsButton" xml:space="preserve">
+    <value>Ouvrir la trousse</value>
+  </data>
 </root>

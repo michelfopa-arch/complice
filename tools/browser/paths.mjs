@@ -342,6 +342,23 @@ step('Record a poster with a photo', async () => {
   await fetchAs(owner.context, await photo.getAttribute('href'), 'image/');
 }, ['Sign up and set up the business']);
 
+step('Harassment complaint kit: open a case and print a form', async () => {
+  const page = await open(owner.context, '/en/app/complaints');
+  check(await page.locator('#timeline-title').count() > 0, 'the complaint kit shows no timeline');
+  await page.fill('#case0-ref', 'E2E-01');
+  await page.fill('#case0-received', today);
+  await page.selectOption('#case0-kind', 'internal');
+  await submit(page, 'form[action*="handler=Save"]:has(#case0-ref) button[type=submit]');
+  await expectAlert(page, 'info');
+  const item = page.locator('li[id^="case-"]', { hasText: 'E2E-01' });
+  check(await item.count() === 1, 'the new case is not listed');
+  const caseId = (await item.getAttribute('id')).slice('case-'.length);
+  const form = await open(owner.context, `/en/app/complaintform/results-complainant?caseId=${caseId}`);
+  check((await form.locator('article.complaint-form').innerText()).includes('E2E-01'), 'the results letter does not carry the case reference');
+  check(await form.locator('[data-print]').count() > 0, 'the form has no print button');
+  await open(owner.context, '/fr/app/complaintform/complaint');
+}, ['Sign up and set up the business']);
+
 step('Calendar feed and download', async () => {
   const page = await open(owner.context, '/en/app/calendar');
   await submit(page, 'form[action*="handler=Feed"] button[type=submit]');

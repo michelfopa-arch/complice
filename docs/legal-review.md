@@ -44,6 +44,7 @@ These were written from memory and have not been checked against a source.
 - **Backups:** the draft says backups are kept up to 7 years. Azure SQL keeps long-term backups only if that is set up, so make the setting and the text match.
 - **Logs:** the draft says 30 days. Make it match the logging setting when hosting is chosen.
 - **CASL:** the draft treats "Email me this result" as an email the visitor asked for, not a commercial message. Ask the lawyer to confirm this.
+- **Harassment complaint kit:** the forms and the timeline page say the law requires an appropriate investigation and written results (OHSA s. 32.0.7), and present the 90-day and 10-day times as the Code of Practice's guidance. Ask the lawyer to check the wording of the forms, especially the results letters. Complaint cases hold only a reference and dates (AD-31).
 - **Disclaimer:** check that the wording "general information, not legal advice" is enough, for example for the termination and vacation pay calculators.
 
 ## 3. Settings to fill in

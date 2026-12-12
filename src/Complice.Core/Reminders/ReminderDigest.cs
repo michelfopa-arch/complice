@@ -53,10 +53,13 @@ public sealed record ReminderDigest(
     /// <summary>New employees with something still to give them, soonest deadline first.</summary>
     public IReadOnlyList<NewHireAlert> NewHires { get; init; } = [];
 
+    /// <summary>Open harassment complaint cases (roadmap #25): the reminder service keeps them for the owner's email only.</summary>
+    public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> Complaints { get; init; } = [];
+
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + Complaints.Count + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(

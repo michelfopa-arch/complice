@@ -20,7 +20,8 @@ public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 /// <summary>Decides what one business's reminder says, then records the check and queues the emails.</summary>
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
-    ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
+    Complice.Core.Complaints.ComplaintData complaints, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -45,11 +46,15 @@ public sealed class ReminderService(
         // Users who turned the weekly reminder off are left out (the development test button still reaches everyone).
         var emails = (await reminders.RecipientsAsync(tenantId, cancellationToken))
             .Where(r => r.WeeklyReminders || isTest)
-            .Select(r =>
+            // Complaint cases (roadmap #25) go to the owner only: a manager must not learn that a complaint exists.
+            .Select(r => (Recipient: r, Digest: r.Role == Complice.Core.Auth.UserRoles.Owner ? digest : digest with { Complaints = [] }))
+            .Where(x => !x.Digest.IsEmpty)
+            .Select(x =>
             {
+                var (r, mine) = x;
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : profile.PreferredCulture;
                 var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
-                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, digest, baseUrl, unsubscribe);
+                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, mine, baseUrl, unsubscribe);
                 return new ReminderEmail(r.Email, subject, html, text, unsubscribe);
             })
             .ToList();
@@ -76,7 +81,8 @@ public sealed class ReminderService(
         var courses = await training.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var posterSnapshot = await posters.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var hires = await newHires.OpenAsync(tenantId, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
-        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing, hires);
+        return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing, hires)
+            with { Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken) };
     }
 
     /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>

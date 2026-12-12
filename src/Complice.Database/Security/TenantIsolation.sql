@@ -64,5 +64,8 @@ CREATE SECURITY POLICY [security].[TenantIsolation]
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [billing].[Subscription] AFTER UPDATE,
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [billing].[PolicyPurchase],
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [billing].[PolicyPurchase] AFTER INSERT,
-    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [billing].[PolicyPurchase] AFTER UPDATE
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [billing].[PolicyPurchase] AFTER UPDATE,
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[ComplaintCase],
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ComplaintCase] AFTER INSERT,
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ComplaintCase] AFTER UPDATE
 WITH (STATE = ON);

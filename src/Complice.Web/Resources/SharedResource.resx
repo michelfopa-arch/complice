@@ -3224,4 +3224,205 @@
   <data name="InviteHasAccountant" xml:space="preserve">
     <value>This business already has an accountant.</value>
   </data>
+  <data name="ComplaintsTitle" xml:space="preserve">
+    <value>Harassment complaint kit</value>
+  </data>
+  <data name="ComplaintsIntro" xml:space="preserve">
+    <value>What to do when someone reports workplace harassment: the steps, the timeline, printable forms and a private tracker of key dates. Information, not legal advice.</value>
+  </data>
+  <data name="ComplaintsStepsTitle" xml:space="preserve">
+    <value>The steps</value>
+  </data>
+  <data name="ComplaintsTimelineTitle" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="ComplaintsTimelineInvestigation" xml:space="preserve">
+    <value>Finish the investigation within {0} calendar days of receiving the complaint, unless there are extenuating circumstances.</value>
+  </data>
+  <data name="ComplaintsTimelineResults" xml:space="preserve">
+    <value>Send the results and any corrective action in writing to both people within {0} days after the investigation ends.</value>
+  </data>
+  <data name="ComplaintsTimelineReprisal" xml:space="preserve">
+    <value>At no point may anyone be punished for complaining in good faith or for taking part in the investigation.</value>
+  </data>
+  <data name="ComplaintsTimelineSource" xml:space="preserve">
+    <value>The law (Occupational Health and Safety Act, s. 32.0.7) requires an investigation appropriate in the circumstances and the results in writing. The 90-day and 10-day times come from the Ministry’s Code of Practice to Address Workplace Harassment: guidance, not a legal deadline.</value>
+  </data>
+  <data name="ComplaintsFormsTitle" xml:space="preserve">
+    <value>Printable forms</value>
+  </data>
+  <data name="ComplaintsFormsHint" xml:space="preserve">
+    <value>Print them and fill them in by hand. Names and details stay on paper in a locked file, never in Complice.</value>
+  </data>
+  <data name="ComplaintForm_complaint" xml:space="preserve">
+    <value>Complaint form</value>
+  </data>
+  <data name="ComplaintForm_interview" xml:space="preserve">
+    <value>Interview notes</value>
+  </data>
+  <data name="ComplaintForm_results-complainant" xml:space="preserve">
+    <value>Results letter to the person who complained</value>
+  </data>
+  <data name="ComplaintForm_results-respondent" xml:space="preserve">
+    <value>Results letter to the person complained about</value>
+  </data>
+  <data name="ComplaintForm_file-checklist" xml:space="preserve">
+    <value>Investigation file checklist</value>
+  </data>
+  <data name="ComplaintsPaidOnly" xml:space="preserve">
+    <value>The forms and case tracking come with a paid plan or the free trial.</value>
+  </data>
+  <data name="ComplaintsCasesTitle" xml:space="preserve">
+    <value>Cases</value>
+  </data>
+  <data name="ComplaintsOwnerOnly" xml:space="preserve">
+    <value>Only the owner of the business sees complaint cases.</value>
+  </data>
+  <data name="ComplaintsCasesHint" xml:space="preserve">
+    <value>Use a reference with no names, for example 2026-01. Complice keeps only the dates and reminds you of the next step.</value>
+  </data>
+  <data name="ComplaintsNoCases" xml:space="preserve">
+    <value>No complaint cases.</value>
+  </data>
+  <data name="CaseReceived" xml:space="preserve">
+    <value>Received {0}</value>
+  </data>
+  <data name="CaseNext_StartInvestigation" xml:space="preserve">
+    <value>Start the investigation; aim to finish by {0}</value>
+  </data>
+  <data name="CaseNext_FinishInvestigation" xml:space="preserve">
+    <value>Finish the investigation by {0}</value>
+  </data>
+  <data name="CaseNext_SendResults" xml:space="preserve">
+    <value>Send the results in writing by {0}</value>
+  </data>
+  <data name="CaseLate_StartInvestigation" xml:space="preserve">
+    <value>Investigation not started; the target was {0}</value>
+  </data>
+  <data name="CaseLate_FinishInvestigation" xml:space="preserve">
+    <value>Investigation past its target of {0}</value>
+  </data>
+  <data name="CaseLate_SendResults" xml:space="preserve">
+    <value>Results were due {0}</value>
+  </data>
+  <data name="CaseDone" xml:space="preserve">
+    <value>Closed: results sent {0}</value>
+  </data>
+  <data name="CaseUpdate" xml:space="preserve">
+    <value>Update the dates</value>
+  </data>
+  <data name="CaseSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CaseDelete" xml:space="preserve">
+    <value>Delete the case</value>
+  </data>
+  <data name="CaseOpenTitle" xml:space="preserve">
+    <value>Open a case</value>
+  </data>
+  <data name="CaseOpenButton" xml:space="preserve">
+    <value>Open the case</value>
+  </data>
+  <data name="CaseReference" xml:space="preserve">
+    <value>Reference (no names)</value>
+  </data>
+  <data name="CaseReferenceHint" xml:space="preserve">
+    <value>For example 2026-01.</value>
+  </data>
+  <data name="CaseInvestigator" xml:space="preserve">
+    <value>Investigation done by</value>
+  </data>
+  <data name="CaseInvestigatorUnknown" xml:space="preserve">
+    <value>Not chosen yet</value>
+  </data>
+  <data name="CaseInvestigatorInternal" xml:space="preserve">
+    <value>Someone in the business</value>
+  </data>
+  <data name="CaseInvestigatorExternal" xml:space="preserve">
+    <value>An outside investigator</value>
+  </data>
+  <data name="CaseReceivedOn" xml:space="preserve">
+    <value>Complaint received</value>
+  </data>
+  <data name="CaseStartedOn" xml:space="preserve">
+    <value>Investigation started</value>
+  </data>
+  <data name="CaseEndedOn" xml:space="preserve">
+    <value>Investigation ended</value>
+  </data>
+  <data name="CaseSentOn" xml:space="preserve">
+    <value>Results sent in writing</value>
+  </data>
+  <data name="CaseOpened" xml:space="preserve">
+    <value>Case {0} opened.</value>
+  </data>
+  <data name="CaseSaved" xml:space="preserve">
+    <value>Case {0} saved.</value>
+  </data>
+  <data name="CaseDeleted" xml:space="preserve">
+    <value>Case deleted.</value>
+  </data>
+  <data name="CaseNotFound" xml:space="preserve">
+    <value>That case was not found.</value>
+  </data>
+  <data name="CaseOwnerOnly" xml:space="preserve">
+    <value>Only the owner can open or change complaint cases.</value>
+  </data>
+  <data name="CaseReferenceRequired" xml:space="preserve">
+    <value>Enter a reference, with no names.</value>
+  </data>
+  <data name="CaseDatesInvalid" xml:space="preserve">
+    <value>Check the dates: none can be in the future, and each step must come after the one before.</value>
+  </data>
+  <data name="PlanRequiredComplaints" xml:space="preserve">
+    <value>Complaint case tracking comes with a paid plan. Choose a plan to continue.</value>
+  </data>
+  <data name="ReminderComplaints" xml:space="preserve">
+    <value>Harassment complaints</value>
+  </data>
+  <data name="ReminderComplaint_StartInvestigation" xml:space="preserve">
+    <value>Case {0}: start the investigation (target {1})</value>
+  </data>
+  <data name="ReminderComplaint_FinishInvestigation" xml:space="preserve">
+    <value>Case {0}: finish the investigation by {1}</value>
+  </data>
+  <data name="ReminderComplaint_SendResults" xml:space="preserve">
+    <value>Case {0}: send the results in writing by {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_StartInvestigation" xml:space="preserve">
+    <value>Case {0}: investigation not started, the target was {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_FinishInvestigation" xml:space="preserve">
+    <value>Case {0}: investigation past its target of {1}</value>
+  </data>
+  <data name="ReminderComplaintLate_SendResults" xml:space="preserve">
+    <value>Case {0}: results were due {1}</value>
+  </data>
+  <data name="ComplaintFormCase" xml:space="preserve">
+    <value>Fill in from a case</value>
+  </data>
+  <data name="ComplaintFormNoCase" xml:space="preserve">
+    <value>No case (blank form)</value>
+  </data>
+  <data name="ComplaintFormFill" xml:space="preserve">
+    <value>Fill in</value>
+  </data>
+  <data name="ComplaintFormHint" xml:space="preserve">
+    <value>Keep the filled-in form in a locked, confidential file. Do not upload it to Complice.</value>
+  </data>
+  <data name="ComplaintFormFooter" xml:space="preserve">
+    <value>{0} · Complice: information, not legal advice.</value>
+  </data>
+  <data name="DashComplaintsTitle" xml:space="preserve">
+    <value>Harassment complaint kit</value>
+  </data>
+  <data name="DashComplaintsHint" xml:space="preserve">
+    <value>Steps, forms and timeline for when someone reports harassment.</value>
+  </data>
+  <data name="DashComplaintsOpen" xml:space="preserve">
+    <value>Open complaint cases: {0}</value>
+  </data>
+  <data name="DashComplaintsButton" xml:space="preserve">
+    <value>Open the kit</value>
+  </data>
 </root>

@@ -23,4 +23,6 @@ BEGIN
     SELECT t.[TemplateCode], p.[AmountCents], p.[Currency], p.[PurchasedUtc], p.[UpdatesUntilUtc], p.[RefundedUtc]
     FROM [billing].[PolicyPurchase] p LEFT JOIN [rules].[Template] t ON t.[TemplateId] = p.[TemplateId]
     WHERE p.[TenantId] = @TenantId ORDER BY p.[PolicyPurchaseId];
+    SELECT [Reference], [ReceivedOn], [InvestigatorKind], [InvestigationStartedOn], [InvestigationEndedOn], [ResultsSentOn], [CreatedUtc]
+    FROM [tenant].[ComplaintCase] WHERE [TenantId] = @TenantId ORDER BY [ComplaintCaseId];
 END;

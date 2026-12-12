@@ -122,6 +122,13 @@ main li + li {
 .progress-6 { height: 6px; }
 .progress-8 { height: 8px; }
 
+/* Printable fill-in forms (roadmap #25): lines and boxes to write on by hand. */
+.fill-line { border-bottom: 1px solid #6c757d; min-height: 2rem; }
+.fill-box { border: 1px solid #6c757d; min-height: 7rem; border-radius: 4px; }
+.fill-box.tall { min-height: 14rem; }
+.check-box { display: inline-block; width: 1em; height: 1em; border: 1px solid #333; margin-right: .4em; vertical-align: -0.1em; }
+.complaint-form h2 { font-size: 1.05rem; margin-top: 1.25rem; }
+
 /* Printing: the page's content only, black on white. Forms and buttons are for the screen. */
 @media print {
   body {

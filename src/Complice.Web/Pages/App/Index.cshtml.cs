@@ -19,7 +19,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
     BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    ChecklistData checklists, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
+    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -34,6 +34,8 @@ public class IndexModel(
     public IReadOnlyList<NewHireStatus> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
+    /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
+    public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> OpenComplaints { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     public const string ReminderMessageKey = "ReminderMessage";
@@ -76,6 +78,8 @@ public class IndexModel(
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             NewHires = await newHires.OpenAsync(tenantId, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         }
+
+        OpenComplaints = (await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(c => c.IsOpen).ToList();
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
         JustSaved = TempData[BusinessModel.SavedKey] is true;

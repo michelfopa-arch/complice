@@ -12,7 +12,8 @@ BEGIN
     SET [EmailPrefsToken] = LOWER(CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', CAST(NEWID() AS VARBINARY(16)) + CRYPT_GEN_RANDOM(16)), 2))
     WHERE [TenantId] = @TenantId AND [EmailPrefsToken] IS NULL AND [DeletedUtc] IS NULL;
 
-    SELECT u.[Email], u.[DisplayName], u.[PreferredCulture], u.[WeeklyReminders], u.[EmailPrefsToken]
+    -- Role: complaint cases (roadmap #25) are shown to the owner only.
+    SELECT u.[Email], u.[DisplayName], u.[PreferredCulture], u.[WeeklyReminders], u.[EmailPrefsToken], u.[Role]
     FROM [auth].[AppUser] u
     WHERE u.[TenantId] = @TenantId AND u.[DeletedUtc] IS NULL
     ORDER BY u.[UserId];

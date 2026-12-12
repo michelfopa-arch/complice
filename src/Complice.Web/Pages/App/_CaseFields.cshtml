@@ -1,0 +1,36 @@
+@model (int Id, string? Reference, DateOnly? ReceivedOn, string? InvestigatorKind, DateOnly? StartedOn, DateOnly? EndedOn, DateOnly? SentOn, DateOnly Today)
+@{
+    // The fields of a complaint case (roadmap #25). Ids carry the case so several forms on one page stay distinct.
+    var p = $"case{Model.Id}-";
+    var max = Model.Today.ToString("yyyy-MM-dd");
+    string? D(DateOnly? d) => d?.ToString("yyyy-MM-dd");
+}
+<div class="col-sm-6">
+    <label class="form-label small" for="@(p)ref">@T["CaseReference"]</label>
+    <input class="form-control" id="@(p)ref" name="Reference" value="@Model.Reference" maxlength="40" required autocomplete="off" aria-describedby="@(p)ref-hint" />
+    <div class="form-text" id="@(p)ref-hint">@T["CaseReferenceHint"]</div>
+</div>
+<div class="col-sm-6">
+    <label class="form-label small" for="@(p)kind">@T["CaseInvestigator"]</label>
+    <select class="form-select" id="@(p)kind" name="InvestigatorKind">
+        <option value="" selected="@(Model.InvestigatorKind is null)">@T["CaseInvestigatorUnknown"]</option>
+        <option value="internal" selected="@(Model.InvestigatorKind == "internal")">@T["CaseInvestigatorInternal"]</option>
+        <option value="external" selected="@(Model.InvestigatorKind == "external")">@T["CaseInvestigatorExternal"]</option>
+    </select>
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)received">@T["CaseReceivedOn"]</label>
+    <input class="form-control" type="date" id="@(p)received" name="ReceivedOn" value="@D(Model.ReceivedOn)" max="@max" required />
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)started">@T["CaseStartedOn"]</label>
+    <input class="form-control" type="date" id="@(p)started" name="InvestigationStartedOn" value="@D(Model.StartedOn)" max="@max" />
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)ended">@T["CaseEndedOn"]</label>
+    <input class="form-control" type="date" id="@(p)ended" name="InvestigationEndedOn" value="@D(Model.EndedOn)" max="@max" />
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)sent">@T["CaseSentOn"]</label>
+    <input class="form-control" type="date" id="@(p)sent" name="ResultsSentOn" value="@D(Model.SentOn)" max="@max" />
+</div>

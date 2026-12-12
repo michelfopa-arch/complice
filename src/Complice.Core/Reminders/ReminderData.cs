@@ -7,7 +7,7 @@ namespace Complice.Core.Reminders;
 
 /// <summary>Someone who signs in for a business and gets its reminders.</summary>
 /// <param name="EmailPrefsToken">The secret of this person's "stop these emails" link.</param>
-public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture, bool WeeklyReminders, string EmailPrefsToken);
+public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture, bool WeeklyReminders, string EmailPrefsToken, string Role = "owner");
 
 /// <param name="UnsubscribeUrl">One-click unsubscribe address, sent as the List-Unsubscribe header (RFC 8058).</param>
 public sealed record ReminderEmail(string To, string Subject, string HtmlBody, string TextBody, string? UnsubscribeUrl = null);
