@@ -3035,4 +3035,193 @@
   <data name="PolicyBought" xml:space="preserve"><value>Bought · new versions until {0}</value></data>
   <data name="PolicyBuyOnce" xml:space="preserve"><value>Buy once · {0}</value></data>
   <data name="PolicyOrSubscribe" xml:space="preserve"><value>or subscribe</value></data>
+  <data name="NavClients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="ClientBarWorkingOn" xml:space="preserve">
+    <value>You are working in your client’s business: {0}.</value>
+  </data>
+  <data name="ClientBarSwitch" xml:space="preserve">
+    <value>Switch business</value>
+  </data>
+  <data name="BillingCoveredBy" xml:space="preserve">
+    <value>Covered by {0}</value>
+  </data>
+  <data name="BillingCoveredHint" xml:space="preserve">
+    <value>Your accountant’s plan pays for this business: every feature is included, and there is nothing to pay.</value>
+  </data>
+  <data name="PriceAccountant" xml:space="preserve">
+    <value>$149/month</value>
+  </data>
+  <data name="ClientsTitle" xml:space="preserve">
+    <value>Your clients</value>
+  </data>
+  <data name="ClientsIntro" xml:space="preserve">
+    <value>The accountant plan: one sign-in for up to {0} client businesses, {1} in all. Your clients pay nothing.</value>
+  </data>
+  <data name="ClientsThanks" xml:space="preserve">
+    <value>Thank you. Your plan is active: every client of your practice now has every feature.</value>
+  </data>
+  <data name="PracticeStartTitle" xml:space="preserve">
+    <value>Start your practice</value>
+  </data>
+  <data name="PracticeFeatureOneSignIn" xml:space="preserve">
+    <value>One sign-in for up to {0} client businesses: switch between them in one click.</value>
+  </data>
+  <data name="PracticeFeatureClientsPay" xml:space="preserve">
+    <value>Your clients get every feature and pay nothing while you subscribe.</value>
+  </data>
+  <data name="PracticeFeatureBothWays" xml:space="preserve">
+    <value>Set a client up yourself and hand it to its owner by email, or accept an invitation from a business.</value>
+  </data>
+  <data name="PracticeName" xml:space="preserve">
+    <value>Practice name</value>
+  </data>
+  <data name="PracticeStartButton" xml:space="preserve">
+    <value>Start my practice</value>
+  </data>
+  <data name="PracticeNameRequired" xml:space="preserve">
+    <value>Enter the name of your practice.</value>
+  </data>
+  <data name="PracticeStarted" xml:space="preserve">
+    <value>Your practice is ready. Add your first client, or subscribe so your clients get every feature.</value>
+  </data>
+  <data name="PracticeRenamed" xml:space="preserve">
+    <value>The name of your practice is saved.</value>
+  </data>
+  <data name="PracticeRename" xml:space="preserve">
+    <value>Rename the practice</value>
+  </data>
+  <data name="PracticeRenameButton" xml:space="preserve">
+    <value>Save the name</value>
+  </data>
+  <data name="PracticeNotClient" xml:space="preserve">
+    <value>This business is not one of your clients.</value>
+  </data>
+  <data name="PracticeRemoveNameMismatch" xml:space="preserve">
+    <value>The name typed does not match the business. Nothing was closed.</value>
+  </data>
+  <data name="PracticeClientRemoved" xml:space="preserve">
+    <value>The business is no longer in your clients. Its owner keeps everything.</value>
+  </data>
+  <data name="PracticeClientClosed" xml:space="preserve">
+    <value>The business is closed. Its data will be deleted in 30 days.</value>
+  </data>
+  <data name="ClientsPlanActive" xml:space="preserve">
+    <value>Accountant plan, {0}, active</value>
+  </data>
+  <data name="ClientsPlanNone" xml:space="preserve">
+    <value>No plan yet. With the accountant plan ({0}), up to {1} clients get every feature. Without it, each client has the 14-day trial and then the free plan.</value>
+  </data>
+  <data name="ClientsSubscribe" xml:space="preserve">
+    <value>Subscribe, {0}</value>
+  </data>
+  <data name="ClientsListTitle" xml:space="preserve">
+    <value>Clients ({0} of {1})</value>
+  </data>
+  <data name="ClientsAdd" xml:space="preserve">
+    <value>Add a client</value>
+  </data>
+  <data name="ClientsFull" xml:space="preserve">
+    <value>Your practice has {0} clients, the most the plan allows. Remove one to add another.</value>
+  </data>
+  <data name="ClientsNone" xml:space="preserve">
+    <value>No clients yet. Add one, or ask a business to invite you from its Team page.</value>
+  </data>
+  <data name="ClientsOpenNow" xml:space="preserve">
+    <value>Open now</value>
+  </data>
+  <data name="ClientsOwner" xml:space="preserve">
+    <value>Owner: {0}</value>
+  </data>
+  <data name="ClientsOwnerInvited" xml:space="preserve">
+    <value>No owner yet. Invitation sent to {0}.</value>
+  </data>
+  <data name="ClientsNoOwner" xml:space="preserve">
+    <value>No owner yet. Open it, then hand it over from its Team page.</value>
+  </data>
+  <data name="ClientsOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ClientsRemove" xml:space="preserve">
+    <value>Remove from my clients</value>
+  </data>
+  <data name="ClientsRemoveHint" xml:space="preserve">
+    <value>{0} keeps all its records; you will no longer open it, and your plan stops covering it.</value>
+  </data>
+  <data name="ClientsRemoveCloseHint" xml:space="preserve">
+    <value>This business has no owner yet, so removing it closes it: no one can open it any more, and its data is deleted in {0} days.</value>
+  </data>
+  <data name="ClientsRemoveButton" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ClientsBackToOwn" xml:space="preserve">
+    <value>Back to my own business</value>
+  </data>
+  <data name="ClientsCloseClient" xml:space="preserve">
+    <value>Leave the client’s business</value>
+  </data>
+  <data name="ClientsInvitedHint" xml:space="preserve">
+    <value>A business that already uses Complice can invite you from its Team page. It joins your clients when you accept.</value>
+  </data>
+  <data name="ClientSetupTitle" xml:space="preserve">
+    <value>Set up a client business</value>
+  </data>
+  <data name="ClientSetupIntro" xml:space="preserve">
+    <value>A few questions about your client’s business. The answers decide which obligations it sees. You can hand it to its owner afterwards.</value>
+  </data>
+  <data name="BusinessAccountantHint" xml:space="preserve">
+    <value>An accountant working for several businesses?</value>
+  </data>
+  <data name="BusinessAccountantLink" xml:space="preserve">
+    <value>Start a practice instead.</value>
+  </data>
+  <data name="AccountRemoveClientsFirst" xml:space="preserve">
+    <value>Your practice still has clients. Hand them over or remove them on the Clients page first.</value>
+  </data>
+  <data name="TeamRoleAccountant" xml:space="preserve">
+    <value>Accountant</value>
+  </data>
+  <data name="TeamHasAccountant" xml:space="preserve">
+    <value>This business already has an accountant. Remove them before inviting another.</value>
+  </data>
+  <data name="TeamHasOwner" xml:space="preserve">
+    <value>This business already has an owner.</value>
+  </data>
+  <data name="TeamHandOverTitle" xml:space="preserve">
+    <value>Hand the business to its owner</value>
+  </data>
+  <data name="TeamHandOverHint" xml:space="preserve">
+    <value>The owner gets an email link. Once they accept, they manage the business, its team and its billing; you keep working on it as their accountant.</value>
+  </data>
+  <data name="TeamHandOverButton" xml:space="preserve">
+    <value>Send to the owner</value>
+  </data>
+  <data name="TeamAccountantTitle" xml:space="preserve">
+    <value>Invite your accountant</value>
+  </data>
+  <data name="TeamAccountantHint" xml:space="preserve">
+    <value>Your accountant can then open this business from their own sign-in. If they have the accountant plan, it covers this business and you pay nothing.</value>
+  </data>
+  <data name="TeamAccountantButton" xml:space="preserve">
+    <value>Invite the accountant</value>
+  </data>
+  <data name="InviteEmailIntroOwner" xml:space="preserve">
+    <value>{0}, your accountant, set up {1} on Complice to keep it compliant with Ontario workplace rules. It is ready for you to take over.</value>
+  </data>
+  <data name="InviteEmailIntroAccountant" xml:space="preserve">
+    <value>{0} invites you, as their accountant, to work on {1} on Complice.</value>
+  </data>
+  <data name="InviteIntroOwner" xml:space="preserve">
+    <value>Your accountant set up {0} on Complice for you. Accept to become its owner.</value>
+  </data>
+  <data name="InviteIntroAccountant" xml:space="preserve">
+    <value>{0} invites you to work on its business as its accountant. It will join the clients of your practice.</value>
+  </data>
+  <data name="InviteClientLimit" xml:space="preserve">
+    <value>Your practice already has {0} clients, the most the plan allows. Remove one, then open this link again.</value>
+  </data>
+  <data name="InviteHasAccountant" xml:space="preserve">
+    <value>This business already has an accountant.</value>
+  </data>
 </root>

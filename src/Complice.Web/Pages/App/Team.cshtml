@@ -21,11 +21,15 @@
                 <div class="small text-muted">
                     @if (member.IsPending)
                     {
+                        @if (member.Role != Complice.Core.Auth.UserRoles.Manager)
+                        {
+                            <span>@T[member.IsAccountant ? "TeamRoleAccountant" : "TeamRoleOwner"] · </span>
+                        }
                         @T["TeamPending", member.ExpiresUtc!.Value.ToLongText()]
                     }
                     else
                     {
-                        @T[member.IsOwner ? "TeamRoleOwner" : "TeamRoleManager"]
+                        @T[member.IsOwner ? "TeamRoleOwner" : member.IsAccountant ? "TeamRoleAccountant" : "TeamRoleManager"]
                         @if (member.UserId == Model.CurrentUserId)
                         {
                             <span> · @T["TeamYou"]</span>
@@ -40,7 +44,7 @@
                     <button type="submit" class="btn btn-sm btn-outline-secondary">@T["TeamCancelInvite"]</button>
                 </form>
             }
-            else if (Model.IsOwner && !member.IsOwner)
+            else if (Model.IsOwner && !member.IsOwner && member.UserId != Model.CurrentUserId)
             {
                 <form method="post" asp-page-handler="Remove" asp-route-culture="@Model.Culture">
                     <input type="hidden" name="userId" value="@member.UserId" />
@@ -79,6 +83,58 @@ else
             </div>
             <div class="col-sm-3">
                 <button type="submit" class="btn text-white w-100 bg-brand">@T["TeamInviteButton"]</button>
+            </div>
+        </form>
+    </section>
+}
+
+@if (Model.CanHandOver)
+{
+    @* Roadmap #24: the accountant set this business up; its owner takes it over by email. *@
+    <section class="border rounded p-3 mt-4" aria-labelledby="handover-title">
+        <h2 id="handover-title" class="h5">@T["TeamHandOverTitle"]</h2>
+        <p class="small text-muted">@T["TeamHandOverHint"]</p>
+        <form method="post" asp-page-handler="Invite" asp-route-culture="@Model.Culture" class="row g-2 align-items-end">
+            <input type="hidden" name="Kind" value="@Complice.Core.Auth.InvitationKinds.Owner" />
+            <div class="col-sm-6">
+                <label class="form-label small" for="handover-email">@T["TeamInviteEmail"]</label>
+                <input id="handover-email" name="Email" type="email" class="form-control" autocomplete="off" required />
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label small" for="handover-language">@T["TeamInviteLanguage"]</label>
+                <select id="handover-language" name="Language" class="form-select">
+                    <option value="en" selected="@(Model.Language == "en")">English</option>
+                    <option value="fr" selected="@(Model.Language == "fr")">Français</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <button type="submit" class="btn btn-outline-primary w-100">@T["TeamHandOverButton"]</button>
+            </div>
+        </form>
+    </section>
+}
+
+@if (Model.CanInviteAccountant)
+{
+    @* Roadmap #24: the business invites its accountant, whose plan then covers it. *@
+    <section class="border rounded p-3 mt-4" aria-labelledby="accountant-title">
+        <h2 id="accountant-title" class="h5">@T["TeamAccountantTitle"]</h2>
+        <p class="small text-muted">@T["TeamAccountantHint"]</p>
+        <form method="post" asp-page-handler="Invite" asp-route-culture="@Model.Culture" class="row g-2 align-items-end">
+            <input type="hidden" name="Kind" value="@Complice.Core.Auth.InvitationKinds.Accountant" />
+            <div class="col-sm-6">
+                <label class="form-label small" for="accountant-email">@T["TeamInviteEmail"]</label>
+                <input id="accountant-email" name="Email" type="email" class="form-control" autocomplete="off" required />
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label small" for="accountant-language">@T["TeamInviteLanguage"]</label>
+                <select id="accountant-language" name="Language" class="form-select">
+                    <option value="en" selected="@(Model.Language == "en")">English</option>
+                    <option value="fr" selected="@(Model.Language == "fr")">Français</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <button type="submit" class="btn btn-outline-primary w-100">@T["TeamAccountantButton"]</button>
             </div>
         </form>
     </section>

@@ -39,7 +39,7 @@ Remove-TestData $Server $Database $business 'a11y-check-'
 Write-Host 'Creating the test business...' -ForegroundColor Cyan
 $tenantId = Invoke-TestSql $Server $Database @"
 DECLARE @u INT; INSERT auth.AppUser (Email) VALUES ('$email'); SET @u = SCOPE_IDENTITY();
-DECLARE @r TABLE (UserId INT, PublicId UNIQUEIDENTIFIER, Email NVARCHAR(256), DisplayName NVARCHAR(200), TenantId INT, PreferredCulture CHAR(2), Role VARCHAR(20));
+DECLARE @r TABLE (UserId INT, PublicId UNIQUEIDENTIFIER, Email NVARCHAR(256), DisplayName NVARCHAR(200), TenantId INT, PreferredCulture CHAR(2), Role VARCHAR(20), ClientName NVARCHAR(200), HasPractice BIT);
 INSERT @r EXEC tenant.Tenant_Create @UserId = @u, @JurisdictionCode = 'ON', @LegalName = N'A11y check — Café Accès', @PreferredCulture = 'en',
   @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n25_49"},{"q":"sector","o":"food"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"yes"},{"q":"vehicles_equipment","o":"no"}]';
 DECLARE @t INT = (SELECT TenantId FROM auth.AppUser WHERE UserId = @u);
@@ -59,6 +59,13 @@ INSERT @x EXEC tenant.PosterRecord_Add @TenantId = @t, @ActorUserId = @u, @Poste
 INSERT @x EXEC tenant.TrainingRecord_Add @TenantId = @t, @ActorUserId = @u, @EmployeeId = @emp, @TrainingCode = 'awareness_worker', @CompletedOn = @today;
 INSERT auth.SigningToken (TokenHash, TenantId, EmployeeId, AdoptedPolicyId, ExpiresUtc, CreatedByUserId)
 VALUES (HASHBYTES('SHA2_256', CAST('$token' AS VARCHAR(100))), @t, @emp, (SELECT Id FROM @a), DATEADD(DAY, 7, SYSUTCDATETIME()), @u);
+-- Roadmap #24: the owner is also an accountant with one client, so the Clients page and the client bar are scanned.
+EXEC sp_set_session_context N'TenantId', NULL;
+INSERT auth.Practice (OwnerUserId, Name) VALUES (@u, N'A11y check — Cabinet Comptable');
+DELETE @r;
+INSERT @r EXEC tenant.Tenant_Create @UserId = @u, @JurisdictionCode = 'ON', @LegalName = N'A11y check — Client Boulangerie', @PreferredCulture = 'fr', @AsClient = 1,
+  @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n6_9"},{"q":"sector","o":"retail"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"no"},{"q":"vehicles_equipment","o":"no"}]';
+UPDATE auth.AppUser SET CurrentClientTenantId = NULL WHERE UserId = @u;
 SELECT @t;
 "@
 if ($tenantId -notmatch '^\d+$') { throw "Could not create the test business: $tenantId" }

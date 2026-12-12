@@ -11,9 +11,9 @@ public enum EmailChangeRequestStatus { Sent, Same, Limited }
 
 public enum EmailChangeConfirmStatus { Changed, Invalid, InUse }
 
-public enum DeleteUserStatus { Deleted, CloseBusinessFirst, NotFound }
+public enum DeleteUserStatus { Deleted, CloseBusinessFirst, NotFound, RemoveClientsFirst }
 
-public enum CloseBusinessStatus { Closed, OwnerRequired, NameMismatch }
+public enum CloseBusinessStatus { Closed, OwnerRequired, NameMismatch, RemoveClientsFirst }
 
 public sealed record EmailChangePreview(int UserId, string OldEmail, string NewEmail, string Culture);
 
@@ -49,6 +49,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
     private const int CloseBusinessFirstError = 50090;
     private const int NameMismatchError = 50091;
     private const int UserNotFoundError = 50093;
+    private const int RemoveClientsFirstError = 50097;
 
     public async Task<EmailChangeRequestStatus> RequestEmailChangeAsync(
         int userId, string newEmail, string token, string culture, EmailMessage message, CancellationToken cancellationToken = default)
@@ -110,9 +111,14 @@ public sealed class AccountData(SqlConnectionFactory connections)
                 "auth.AppUser_Delete", new { UserId = userId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return DeleteUserStatus.Deleted;
         }
-        catch (SqlException ex) when (ex.Number is CloseBusinessFirstError or UserNotFoundError)
+        catch (SqlException ex) when (ex.Number is CloseBusinessFirstError or UserNotFoundError or RemoveClientsFirstError)
         {
-            return ex.Number == CloseBusinessFirstError ? DeleteUserStatus.CloseBusinessFirst : DeleteUserStatus.NotFound;
+            return ex.Number switch
+            {
+                CloseBusinessFirstError => DeleteUserStatus.CloseBusinessFirst,
+                RemoveClientsFirstError => DeleteUserStatus.RemoveClientsFirst,
+                _ => DeleteUserStatus.NotFound,
+            };
         }
     }
 
@@ -126,9 +132,14 @@ public sealed class AccountData(SqlConnectionFactory connections)
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return CloseBusinessStatus.Closed;
         }
-        catch (SqlException ex) when (ex.Number is OwnerRequiredError or NameMismatchError)
+        catch (SqlException ex) when (ex.Number is OwnerRequiredError or NameMismatchError or RemoveClientsFirstError)
         {
-            return ex.Number == OwnerRequiredError ? CloseBusinessStatus.OwnerRequired : CloseBusinessStatus.NameMismatch;
+            return ex.Number switch
+            {
+                OwnerRequiredError => CloseBusinessStatus.OwnerRequired,
+                RemoveClientsFirstError => CloseBusinessStatus.RemoveClientsFirst,
+                _ => CloseBusinessStatus.NameMismatch,
+            };
         }
     }
 

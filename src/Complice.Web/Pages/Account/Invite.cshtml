@@ -11,6 +11,10 @@
         {
             <div class="alert alert-warning">@T["InviteOtherBusiness"]</div>
         }
+        else if (Model.AccountantProblem is { } problem)
+        {
+            <div class="alert alert-warning">@T[problem, Complice.Core.Auth.Practices.MaxClients]</div>
+        }
         else if (Model.Invitation is not { } invitation)
         {
             <div class="alert alert-warning">@T["InviteExpired"]</div>
@@ -18,7 +22,12 @@
         }
         else
         {
-            <p>@T["InviteIntro", invitation.LegalName]</p>
+            <p>@T[invitation.Kind switch
+            {
+                Complice.Core.Auth.InvitationKinds.Owner => "InviteIntroOwner",
+                Complice.Core.Auth.InvitationKinds.Accountant => "InviteIntroAccountant",
+                _ => "InviteIntro",
+            }, invitation.LegalName]</p>
             <p class="text-muted small">@T["InviteAs", invitation.Email]</p>
             <form method="post">
                 <input type="hidden" asp-for="Token" />

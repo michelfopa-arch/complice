@@ -19,13 +19,17 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
     [BindProperty] public string? LegalName { get; set; }
     [BindProperty] public Dictionary<string, string?> Answers { get; set; } = new();
 
+    /// <summary>An accountant sets up a new client of their practice (roadmap #24), even while another business is open.</summary>
+    [BindProperty(SupportsGet = true)] public bool Client { get; set; }
+
     public IReadOnlyList<ProfileQuestion> Questions { get; private set; } = [];
     public bool IsNew { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
-        if (UserClaims.TenantId(User) is { } tenantId)
+        if (Client && !UserClaims.HasPractice(User)) return RedirectToPage("/App/Clients", new { culture = Culture });
+        if (!Client && UserClaims.TenantId(User) is { } tenantId)
         {
             var profile = await business.GetAsync(tenantId, cancellationToken);
             if (profile is null) return NotFound();
@@ -50,7 +54,7 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        var tenantId = UserClaims.TenantId(User);
+        var tenantId = Client ? null : UserClaims.TenantId(User);
         IsNew = tenantId is null;
         var jurisdiction = tenantId is { } id
             ? (await business.GetAsync(id, cancellationToken))?.JurisdictionCode
@@ -91,7 +95,7 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
             return RedirectToDashboard();
         }
 
-        var created = await business.CreateAsync(userId, jurisdiction, name, Culture, answers, cancellationToken);
+        var created = await business.CreateAsync(userId, jurisdiction, name, Culture, answers, cancellationToken, asClient: Client);
         switch (created.Status)
         {
             case CreateBusinessStatus.Created:
@@ -101,6 +105,11 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
                 // Set up on another device: refresh the cookie and show that business.
                 if (await auth.GetUserAsync(userId, cancellationToken) is { } user) await UserClaims.SignInAsync(HttpContext, user);
                 return RedirectToDashboard();
+            case CreateBusinessStatus.ClientLimit:
+                ModelState.AddModelError("", t["ClientsFull", Practices.MaxClients]);
+                return Page();
+            case CreateBusinessStatus.PracticeRequired:
+                return RedirectToPage("/App/Clients", new { culture = Culture });
             case CreateBusinessStatus.JurisdictionNotOpen:
                 ModelState.AddModelError("", t["JurisdictionNotOpen"]);
                 return Page();

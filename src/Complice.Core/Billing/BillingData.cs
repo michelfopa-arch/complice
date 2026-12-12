@@ -64,6 +64,8 @@ public sealed record PaidPurchase(
 /// <summary>A business's plan and subscription (billing.Plan_Get).</summary>
 public sealed record PlanInfo
 {
+    /// <summary>The accountant practice whose $149 plan pays for this business (roadmap #24), else null.</summary>
+    public string? CoveredBy { get; init; }
     public string Access { get; init; } = Billing.Access.Free;
     public DateTime TrialEndsUtc { get; init; }
     public string RecommendedPlan { get; init; } = Plans.Essentials;

@@ -20,6 +20,9 @@ const reader = `e2e-check-news-${suffix}@example.com`;
 const business = `E2E check ${suffix} Café`;
 const dana = { name: 'Dana Tremblay', email: `e2e-check-dana-${suffix}@example.com` };   // signs in French
 const sam = { name: 'Sam Lee', email: `e2e-check-sam-${suffix}@example.com` };          // a new hire
+const accountant = { email: `e2e-check-cpa-${suffix}@example.com` };            // roadmap #24
+const clientOwner = { email: `e2e-check-client-${suffix}@example.com` };
+const client = `E2E check ${suffix} Client Bakery`;
 const failDir = path.join(path.dirname(outFile), 'failures');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
@@ -37,6 +40,8 @@ const newContext = () => browser.newContext({ ignoreHTTPSErrors: true, baseURL: 
 const visitor = await newContext();
 owner.context = await newContext();
 member.context = await newContext();
+accountant.context = await newContext();
+clientOwner.context = await newContext();
 const employeeBrowser = await newContext();
 
 class PathError extends Error {}
@@ -109,6 +114,16 @@ async function signInOnce(person, language) {
   await submit(page, 'main form button[type=submit]');
   check(!page.url().includes('/account/'), `the code did not sign in (now on ${page.url()})`);
   return page;
+}
+
+// Opens a page behind the sign-in rate limit (10 requests a minute from one address), waiting a minute once if needed.
+async function openLimited(context, url) {
+  try { return await open(context, url); }
+  catch (error) {
+    if (!String(error.message).includes(' 429 ')) throw error;
+    await sleep(61000);
+    return await open(context, url);
+  }
 }
 
 // Downloads a link the way the browser would (with the session cookie) and returns the response.
@@ -198,10 +213,9 @@ step('Suggest a question', async () => {
   check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
 });
 
-step('Sign up and set up the business', async () => {
-  const page = await signIn(owner);
-  check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
-  await page.fill('input[name=LegalName]', business);
+// Fills the business set-up questions and submits; lands on the dashboard.
+async function setUpBusiness(page, legalName) {
+  await page.fill('input[name=LegalName]', legalName);
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
   const questions = [...new Set(await page.$$eval('form input[type=radio]', inputs => inputs.map(i => i.name)))];
   check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
@@ -212,6 +226,12 @@ step('Sign up and set up the business', async () => {
   }
   await submit(page, 'main form button[type=submit]');
   check(new URL(page.url()).pathname === '/en/app', `set-up went to ${page.url()}`);
+}
+
+step('Sign up and set up the business', async () => {
+  const page = await signIn(owner);
+  check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
+  await setUpBusiness(page, business);
   check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
 });
@@ -355,6 +375,47 @@ step('Invite a team member who joins, then remove them', async () => {
   await submit(page, `li:has-text("${member.email}") form[action*="handler=Remove"] button[type=submit]`);
   check(await page.locator(`li:has-text("${member.email}")`).count() === 0, 'the member is still listed');
 }, ['Sign up and set up the business']);
+
+// Roadmap #24: an accountant starts a practice, sets a client up, hands it to its owner, and is offered the $149 plan.
+step('Accountant: set up a client and hand it to its owner', async () => {
+  await signIn(accountant);
+  const page = await open(accountant.context, '/en/app/clients');
+  await page.fill('input[name=PracticeName]', `E2E check ${suffix} CPA`);
+  await submit(page, 'form[action*="handler=Save"] button[type=submit]');
+  await expectAlert(page, 'info');
+  check(await page.locator('nav a[href$="/app/clients"]').count() > 0, 'the menu does not show Clients');
+
+  await open(accountant.context, '/en/app/business?client=true');
+  await setUpBusiness(page, client);
+  check((await page.locator('#client-bar').innerText()).includes(client), 'the client bar does not name the client');
+
+  const before = Date.now();
+  await open(accountant.context, '/en/app/team');
+  const handOver = 'form:has(input[name=Kind][value=owner])';
+  await page.fill(`${handOver} input[name=Email]`, clientOwner.email);
+  await submit(page, `${handOver} button[type=submit]`);
+  await expectAlert(page, 'info');
+  const invite = linkIn(await mailTo(clientOwner.email, before, /invite/i), 'invite');
+  const join = await openLimited(clientOwner.context, invite);
+  await submit(join, 'main form button[type=submit]');
+  check(new URL(join.url()).pathname.endsWith('/app'), `taking the business over went to ${join.url()}`);
+  check((await join.locator('main').innerText()).includes(client), 'the owner does not see the business');
+  check(await join.locator('#client-bar').count() === 0, 'the owner sees the accountant bar');
+
+  await open(accountant.context, '/en/app/team');
+  check((await page.locator(`li:has-text("${accountant.email}")`).innerText()).includes('Accountant'), 'the team page does not show the accountant');
+  await open(accountant.context, '/en/app/clients');
+  check((await page.locator('main').innerText()).includes(clientOwner.email), 'the clients page does not show the new owner');
+
+  const subscribe = 'form[action*="handler=Subscribe"] button[type=submit]';
+  if (await page.locator(subscribe).count()) {
+    const toStripe = await stripeRedirect(page, subscribe, 'Subscribe');
+    check(toStripe?.startsWith('https://checkout.stripe.com/'), `the accountant plan button led to ${toStripe}, not Stripe Checkout`);
+    await open(accountant.context, '/en/app/clients');
+  }
+  await submit(page, 'form[action*="handler=Open"]:not(:has(input[name=tenantId])) button[type=submit]');
+  check(await page.locator('#client-bar').count() === 0, 'the client stays open after leaving it');
+});
 
 step('Reminder email and email preferences', async () => {
   const before = Date.now();

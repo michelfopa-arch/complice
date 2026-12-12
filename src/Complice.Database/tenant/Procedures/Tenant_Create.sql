@@ -1,14 +1,19 @@
 -- Creates the signed-in user's business with its setup answers, and links the user to it.
 -- @AnswersJson: [{"q":"headcount","o":"n6_19"}, ...]. Every active question needs a valid option.
 -- Returns the user, now with a TenantId.
--- Errors: 50020 USER_HAS_BUSINESS, 50021 JURISDICTION_NOT_OPEN, 50022 PROFILE_INCOMPLETE, 50023 NAME_REQUIRED.
+-- @AsClient = 1: an accountant sets up a client of their practice (roadmap #24) instead; the business has no owner
+-- until the accountant hands it over, and it opens for them (AppUser.CurrentClientTenantId).
+-- Errors: 50020 USER_HAS_BUSINESS, 50021 JURISDICTION_NOT_OPEN, 50022 PROFILE_INCOMPLETE, 50023 NAME_REQUIRED,
+--         50094 CLIENT_LIMIT, 50096 PRACTICE_REQUIRED.
 -- Runs before the tenant exists, so the connection has no tenant session context.
 CREATE PROCEDURE [tenant].[Tenant_Create]
     @UserId           INT,
     @JurisdictionCode CHAR(2),
     @LegalName        NVARCHAR(200),
     @PreferredCulture CHAR(2),
-    @AnswersJson      NVARCHAR(MAX)
+    @AnswersJson      NVARCHAR(MAX),
+    @AsClient         BIT = 0,
+    @MaxClients       INT = 25
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -37,7 +42,13 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    IF NOT EXISTS (SELECT 1 FROM [auth].[AppUser] WITH (UPDLOCK, ROWLOCK) WHERE [UserId] = @UserId AND [TenantId] IS NULL)
+    DECLARE @PracticeId INT = (SELECT [PracticeId] FROM [auth].[Practice] WHERE [OwnerUserId] = @UserId);
+    IF @AsClient = 1 AND @PracticeId IS NULL
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50096, N'PRACTICE_REQUIRED', 1;
+    END;
+    IF @AsClient = 0 AND NOT EXISTS (SELECT 1 FROM [auth].[AppUser] WITH (UPDLOCK, ROWLOCK) WHERE [UserId] = @UserId AND [TenantId] IS NULL)
     BEGIN
         ROLLBACK TRANSACTION;
         THROW 50020, N'USER_HAS_BUSINESS', 1;
@@ -51,13 +62,19 @@ BEGIN
     SELECT @TenantId, @JurisdictionCode, [QuestionCode], [OptionCode], @UserId
     FROM @Answers;
 
-    UPDATE [auth].[AppUser] SET [TenantId] = @TenantId, [Role] = 'owner' WHERE [UserId] = @UserId;
+    IF @AsClient = 1
+    BEGIN
+        EXEC [auth].[PracticeClient_Add] @PracticeId = @PracticeId, @TenantId = @TenantId, @ClientName = @LegalName,
+            @AddedHow = 'created', @MaxClients = @MaxClients;
+        UPDATE [auth].[AppUser] SET [CurrentClientTenantId] = @TenantId WHERE [UserId] = @UserId;
+    END
+    ELSE
+        UPDATE [auth].[AppUser] SET [TenantId] = @TenantId, [Role] = 'owner', [CurrentClientTenantId] = NULL WHERE [UserId] = @UserId;
 
     EXEC [ops].[Usage_Count] @EventCode = 'account.created', @JurisdictionCode = @JurisdictionCode;
 
     COMMIT TRANSACTION;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
-    FROM [auth].[AppUser]
-    WHERE [UserId] = @UserId;
+    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice]
+    FROM [auth].[fn_SignedInUser](@UserId) f;
 END;

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Complice.Core.Auth;
 using Complice.Core.Billing;
 using Stripe;
 using Stripe.Checkout;
@@ -23,7 +24,7 @@ public sealed class StripeOptions
 /// Stripe Checkout for new subscriptions and the Customer Portal for everything after (AD-10).
 /// Prices are found by lookup key (complice_on_essentials_monthly), created by scripts/stripe-setup.ps1.
 /// </summary>
-public sealed class StripeBilling(StripeOptions options, BillingData billing)
+public sealed class StripeBilling(StripeOptions options, BillingData billing, PracticeData practices)
 {
     private readonly ConcurrentDictionary<string, string> _priceIds = new();
     private string? _portalConfigurationId;
@@ -52,10 +53,43 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
             },
             AllowPromotionCodes = true,
             Locale = language == "fr" ? "fr-CA" : "en",
-            SuccessUrl = returnUrl + "?done=1",
+            SuccessUrl = returnUrl + "?done=true",   // "1" does not bind to a bool parameter
             CancelUrl = returnUrl,
         }, cancellationToken: cancellationToken);
         return session.Url;
+    }
+
+    /// <summary>Starts a Stripe Checkout for an accountant practice's $149 plan (roadmap #24); returns the page to send them to.</summary>
+    public async Task<string> PracticeCheckoutUrlAsync(
+        Practice practice, string jurisdictionCode, string email, string language, string returnUrl, CancellationToken cancellationToken)
+    {
+        var customerId = practice.StripeCustomerId ?? await CreatePracticeCustomerAsync(practice, email, language, cancellationToken);
+        var session = await new SessionService(Client).CreateAsync(new SessionCreateOptions
+        {
+            Mode = "subscription",
+            Customer = customerId,
+            ClientReferenceId = $"practice-{practice.PracticeId}",
+            LineItems = [new SessionLineItemOptions { Price = await PriceIdAsync(jurisdictionCode, Practices.PlanCode, cancellationToken), Quantity = 1 }],
+            SubscriptionData = new SessionSubscriptionDataOptions
+            {
+                Metadata = new Dictionary<string, string> { ["practice_id"] = practice.PracticeId.ToString(), ["plan"] = Practices.PlanCode },
+            },
+            AllowPromotionCodes = true,
+            Locale = language == "fr" ? "fr-CA" : "en",
+            SuccessUrl = returnUrl + "?done=true",   // "1" does not bind to a bool parameter
+            CancelUrl = returnUrl,
+        }, cancellationToken: cancellationToken);
+        return session.Url;
+    }
+
+    /// <summary>Like <see cref="SyncAsync"/>, for a practice coming back from Checkout.</summary>
+    public async Task SyncPracticeAsync(int practiceId, string customerId, CancellationToken cancellationToken)
+    {
+        var list = await new SubscriptionService(Client).ListAsync(
+            new SubscriptionListOptions { Customer = customerId, Status = "all", Limit = 1 }, cancellationToken: cancellationToken);
+        if (list.Data.FirstOrDefault() is not { } subscription) return;
+        var now = DateTime.UtcNow;
+        await practices.ApplyEventAsync(ToPracticeEvent($"sync_{subscription.Id}_{now.Ticks}", "sync", now, subscription, practiceId), cancellationToken);
     }
 
     /// <summary>
@@ -188,6 +222,12 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
             return false;
         }
 
+        // An accountant practice's plan (roadmap #24).
+        if (subscription.Metadata.TryGetValue("practice_id", out var practiceValue) && int.TryParse(practiceValue, out var practiceId))
+        {
+            return await practices.ApplyEventAsync(ToPracticeEvent(stripeEvent.Id, stripeEvent.Type, stripeEvent.Created, subscription, practiceId), cancellationToken);
+        }
+
         var tenantId = subscription.Metadata.TryGetValue("tenant_id", out var value) && int.TryParse(value, out var id) ? id : (int?)null;
         return await billing.ApplyEventAsync(ToEvent(stripeEvent.Id, stripeEvent.Type, stripeEvent.Created, subscription, tenantId), cancellationToken);
     }
@@ -217,6 +257,11 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
             subscription.CancelAtPeriodEnd);
     }
 
+    private static PracticeSubscriptionEvent ToPracticeEvent(string id, string type, DateTime createdUtc, Subscription subscription, int practiceId) =>
+        new(id, type, createdUtc, practiceId, subscription.CustomerId, subscription.Id,
+            type == "customer.subscription.deleted" ? "canceled" : subscription.Status,
+            subscription.Items?.Data.FirstOrDefault()?.CurrentPeriodEnd, subscription.CancelAtPeriodEnd);
+
     /// <summary>"complice_on_plus_monthly" → "plus". Follows plan changes made in the portal.</summary>
     internal static string? PlanFromLookupKey(string? lookupKey) =>
         lookupKey?.Split('_') is [_, _, var plan, ..] && Plans.IsKnown(plan) ? plan : null;
@@ -231,6 +276,19 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
             Metadata = new Dictionary<string, string> { ["tenant_id"] = tenantId.ToString() },
         }, new RequestOptions { IdempotencyKey = $"customer-tenant-{tenantId}" }, cancellationToken);
         await billing.SetCustomerAsync(tenantId, customer.Id, cancellationToken);
+        return customer.Id;
+    }
+
+    private async Task<string> CreatePracticeCustomerAsync(Practice practice, string email, string language, CancellationToken cancellationToken)
+    {
+        var customer = await new CustomerService(Client).CreateAsync(new CustomerCreateOptions
+        {
+            Name = practice.Name,
+            Email = email,
+            PreferredLocales = [language == "fr" ? "fr-CA" : "en-CA"],
+            Metadata = new Dictionary<string, string> { ["practice_id"] = practice.PracticeId.ToString() },
+        }, new RequestOptions { IdempotencyKey = $"customer-practice-{practice.PracticeId}" }, cancellationToken);
+        await practices.SetCustomerAsync(practice.PracticeId, customer.Id, cancellationToken);
         return customer.Id;
     }
 

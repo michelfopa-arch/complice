@@ -12,6 +12,8 @@ public static class UserClaims
     public const string TenantIdType = "complice:tenant";
     public const string PublicIdType = "complice:user";
     public const string RoleType = "complice:role";
+    public const string ClientNameType = "complice:client";
+    public const string PracticeType = "complice:practice";
 
     /// <summary>How long the cookie is trusted before the user's business and role are read again.</summary>
     public static readonly TimeSpan RecheckAfter = TimeSpan.FromMinutes(1);
@@ -36,6 +38,8 @@ public static class UserClaims
             new(RoleType, user.Role),
         };
         if (user.TenantId is { } tenantId) claims.Add(new(TenantIdType, tenantId.ToString(CultureInfo.InvariantCulture)));
+        if (user.ClientName is { } clientName) claims.Add(new(ClientNameType, clientName));
+        if (user.HasPractice) claims.Add(new(PracticeType, "1"));
         return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
     }
 
@@ -63,7 +67,8 @@ public static class UserClaims
             return;
         }
         if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role
-            || principal.FindFirstValue(ClaimTypes.Email) != user.Email)
+            || principal.FindFirstValue(ClaimTypes.Email) != user.Email || ClientName(principal) != user.ClientName
+            || HasPractice(principal) != user.HasPractice)
             context.ReplacePrincipal(Principal(user));
         context.Properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
         context.ShouldRenew = true;
@@ -76,4 +81,13 @@ public static class UserClaims
 
     /// <summary>The owner manages billing and the team; managers do everything else.</summary>
     public static bool IsOwner(ClaimsPrincipal user) => user.FindFirstValue(RoleType) == UserRoles.Owner;
+
+    /// <summary>The client business an accountant is working on (roadmap #24), else null.</summary>
+    public static string? ClientName(ClaimsPrincipal user) => user.FindFirstValue(ClientNameType);
+
+    /// <summary>The business open is an accountant's client, not one the user belongs to.</summary>
+    public static bool IsClient(ClaimsPrincipal user) => user.HasClaim(c => c.Type == ClientNameType);
+
+    /// <summary>The user has an accountant practice: the menu shows its clients.</summary>
+    public static bool HasPractice(ClaimsPrincipal user) => user.HasClaim(c => c.Type == PracticeType);
 }

@@ -6,7 +6,12 @@ using Microsoft.Data.SqlClient;
 
 namespace Complice.Core.Auth;
 
-public sealed record SignedInUser(int UserId, Guid PublicId, string Email, string? DisplayName, int? TenantId, string PreferredCulture, string Role)
+/// <summary>
+/// The user as the app sees them (auth.fn_SignedInUser). An accountant working on a client (roadmap #24) gets that
+/// business as <see cref="TenantId"/> and its name as <see cref="ClientName"/>.
+/// </summary>
+public sealed record SignedInUser(
+    int UserId, Guid PublicId, string Email, string? DisplayName, int? TenantId, string PreferredCulture, string Role, string? ClientName = null, bool HasPractice = false)
 {
     public bool IsOwner => Role == UserRoles.Owner;
 }
@@ -15,6 +20,9 @@ public static class UserRoles
 {
     public const string Owner = "owner";
     public const string Manager = "manager";
+
+    /// <summary>An accountant working on a client business that has its own owner (roadmap #24): does what a manager does.</summary>
+    public const string Accountant = "accountant";
 }
 
 public enum CreateCodeResult { Created, RateLimited }

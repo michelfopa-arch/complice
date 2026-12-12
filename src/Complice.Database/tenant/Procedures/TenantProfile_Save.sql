@@ -35,6 +35,8 @@ BEGIN
     BEGIN TRANSACTION;
 
     UPDATE [tenant].[Tenant] SET [LegalName] = @LegalName WHERE [TenantId] = @TenantId;
+    -- The accountant's list shows the name without opening each business (roadmap #24).
+    UPDATE [auth].[PracticeClient] SET [ClientName] = @LegalName WHERE [TenantId] = @TenantId AND [RemovedUtc] IS NULL;
 
     -- Only changed answers get a new date and author.
     UPDATE x SET [OptionCode] = a.[OptionCode], [AnsweredUtc] = SYSUTCDATETIME(), [AnsweredByUserId] = @ActorUserId

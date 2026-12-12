@@ -84,6 +84,10 @@ DELETE FROM ops.ContactMessage WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM ops.QuestionSuggestion WHERE Question LIKE N'$BusinessPrefix%';
 DELETE FROM auth.EmailChange WHERE UserId IN (SELECT UserId FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%');
 DELETE FROM auth.Invitation WHERE Email LIKE '$EmailPrefix%';
+DELETE s FROM billing.PracticeSubscription s JOIN auth.Practice p ON p.PracticeId = s.PracticeId JOIN auth.AppUser u ON u.UserId = p.OwnerUserId WHERE u.Email LIKE '$EmailPrefix%';
+DELETE pc FROM auth.PracticeClient pc JOIN auth.Practice p ON p.PracticeId = pc.PracticeId JOIN auth.AppUser u ON u.UserId = p.OwnerUserId WHERE u.Email LIKE '$EmailPrefix%';
+DELETE p FROM auth.Practice p JOIN auth.AppUser u ON u.UserId = p.OwnerUserId WHERE u.Email LIKE '$EmailPrefix%';
+UPDATE auth.AppUser SET CurrentClientTenantId = NULL WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%';
 "@ | Out-Null
     $left = Invoke-TestSql $Server $Database "SELECT COUNT(*) FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%';"

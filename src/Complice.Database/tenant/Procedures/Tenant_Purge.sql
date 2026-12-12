@@ -31,6 +31,8 @@ BEGIN
     DELETE FROM [billing].[StripeEvent] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ContactMessage] WHERE [TenantId] = @TenantId;
     UPDATE [auth].[AppUser] SET [TenantId] = NULL WHERE [TenantId] = @TenantId;
+    UPDATE [auth].[AppUser] SET [CurrentClientTenantId] = NULL WHERE [CurrentClientTenantId] = @TenantId;
+    DELETE FROM [auth].[PracticeClient] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId;
 
     COMMIT TRANSACTION;

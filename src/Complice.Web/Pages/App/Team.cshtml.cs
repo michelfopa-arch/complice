@@ -21,7 +21,15 @@ public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox
     public IReadOnlyList<TeamMember> Members { get; private set; } = [];
     public bool IsOwner => UserClaims.IsOwner(User);
     public int CurrentUserId => UserClaims.UserId(User);
-    public bool CanInvite => Members.Count(m => !m.IsOwner) < TeamData.MaxManagers;
+    public bool CanInvite => Members.Count(m => m.IsManager) < TeamData.MaxManagers;
+
+    /// <summary>An accountant working on a business they set up, not handed over yet (roadmap #24).</summary>
+    public bool CanHandOver => IsOwner && UserClaims.IsClient(User) && !Members.Any(m => m.IsOwner);
+
+    /// <summary>The real owner may invite an accountant while the business has none (roadmap #24).</summary>
+    public bool CanInviteAccountant => IsOwner && !UserClaims.IsClient(User) && !Members.Any(m => m.IsAccountant);
+
+    [BindProperty] public string Kind { get; set; } = InvitationKinds.Manager;
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -50,8 +58,9 @@ public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox
 
         var token = LoginCodes.GenerateLinkToken();
         var link = Url.Page("/Account/Invite", pageHandler: null, values: new { culture = language, token }, protocol: Request.Scheme)!;
-        var message = InvitationEmail.Build(t, language, email, profile.LegalName, User.FindFirstValue(ClaimTypes.Email) ?? "", link);
-        var status = await team.InviteAsync(tenantId, UserClaims.UserId(User), email, language, token, message, cancellationToken);
+        var kind = InvitationKinds.IsKnown(Kind) ? Kind : InvitationKinds.Manager;
+        var message = InvitationEmail.Build(t, language, email, profile.LegalName, User.FindFirstValue(ClaimTypes.Email) ?? "", link, kind);
+        var status = await team.InviteAsync(tenantId, UserClaims.UserId(User), email, language, token, message, cancellationToken, kind);
         switch (status)
         {
             case InviteStatus.Sent:
@@ -68,6 +77,8 @@ public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox
                     InviteStatus.AlreadyMember => "TeamAlreadyMember",
                     InviteStatus.UserLimit => "TeamUserLimit",
                     InviteStatus.OwnerRequired => "OwnerOnlyTeam",
+                    InviteStatus.HasAccountant => "TeamHasAccountant",
+                    InviteStatus.HasOwner => "TeamHasOwner",
                     _ => "InvalidEmail",
                 });
         }

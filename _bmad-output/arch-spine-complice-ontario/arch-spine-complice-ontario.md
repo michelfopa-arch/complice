@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-29
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-30
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -348,6 +348,19 @@ flowchart LR
   - **Payment:** Stripe Checkout in `payment` mode on the business's Stripe customer, with an invoice (receipt) and the business and policy in the metadata. The purchase is recorded once per Checkout session, from the return page (session read back) or the `checkout.session.completed` webhook, whichever comes first. A charge refunded in full (`charge.refunded`) ends the purchase; the business is read from the payment's metadata, because a connection without a business sees no purchases.
   - **Isolation:** `billing.PolicyPurchase` is under Row-Level Security (filter and block predicates), purged with the business and included in the data export.
 - **Why:** roadmap item #23 (2026-12-12). A real test-mode payment (card 4242) was checked once from the policies page through Stripe Checkout back to an unlocked policy.
+
+
+### AD-30 — An accountant's practice works on up to 25 client businesses with one sign-in `[ADOPTED]`
+- **Binds:** `auth.Practice`, `auth.PracticeClient`, `auth.fn_SignedInUser`, `auth.PracticeClient_Add`, `auth.Practice_Open`, `auth.PracticeClient_Remove`, `auth.Invitation` (`Kind`), `billing.PracticeSubscription`, `billing.fn_Access`, `tenant.Tenant_Create` (`@AsClient`), `tenant.Tenant_Archive`, `UserClaims`, `StripeBilling`, `Pages/App/Clients`, `Pages/App/Team`, `scripts/stripe-setup.ps1`
+- **Prevents:** an accountant needing one account per client; a client paying while its accountant already pays; a practice going past what it paid for; a business left with no one able to open it.
+- **Rule:**
+  - **What is sold (owner decision, 2026-12-12):** $149 a month (Stripe price `complice_on_accountant_monthly`) covers up to 25 client businesses, which pay nothing. The limit is hard: a 26th client is refused when it is set up and when an invitation is accepted (`PracticeClient_Add`, under an app lock per practice).
+  - **Two ways in (owner decision):** the accountant sets a business up (`Tenant_Create @AsClient = 1`; no owner yet) and hands it over with an `owner` invitation; or a business invites its accountant with an `accountant` invitation, which creates the practice on acceptance if needed. A business has one accountant at a time (unique filtered index).
+  - **One sign-in, one business open:** `AppUser.CurrentClientTenantId` names the client open now. `auth.fn_SignedInUser` is the only place that turns a user into the cookie's TenantId and role: the client instead of the user's own business, with role `accountant` (does what a manager does) or `owner` while the client has no owner yet. Every procedure that signs in or checks the actor's role reads it, and the cookie is re-read every minute, so removing an accountant takes effect like removing a manager.
+  - **Row-Level Security unchanged:** the connection still carries one TenantId, the open client's. `auth.PracticeClient` is outside the policy (the practice lists all its clients at once) and keeps a copy of each client's name, updated by `TenantProfile_Save`, so the list needs no connection per client.
+  - **Billing:** `fn_Access` returns `paid` for a business whose practice subscription is active, trialing or past due; `Plan_Get` names the practice (`CoveredBy`). Practice subscriptions carry `practice_id` in Stripe metadata and are mirrored into `billing.PracticeSubscription` by the same webhook, once per event and never older than the stored state.
+  - **Leaving:** the owner removes the accountant from the Team page; the accountant removes a client from the Clients page. A client with no owner is closed instead (typing its name), through `Tenant_Archive`, shared with `Tenant_Close`. An accountant with clients cannot delete their account or close their own business (50097).
+- **Why:** roadmap item #24 (2026-12-12). A real test-mode subscription (card 4242) was checked once from the Clients page through Stripe Checkout; the practice became active and its client moved from free to paid.
 
 
 ## Consistency conventions

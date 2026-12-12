@@ -1,7 +1,7 @@
 -- A user deletes their own account (roadmap #13). The row stays, because business records point to it, but the email
 -- and name are replaced and it can no longer sign in; the same address can sign up again as a new user.
 -- An owner who still has a business must close it first (tenant.Tenant_Close does both).
--- Errors: 50090 CLOSE_BUSINESS_FIRST, 50093 USER_NOT_FOUND.
+-- Errors: 50090 CLOSE_BUSINESS_FIRST, 50093 USER_NOT_FOUND, 50097 REMOVE_CLIENTS_FIRST.
 CREATE PROCEDURE [auth].[AppUser_Delete]
     @UserId INT
 AS

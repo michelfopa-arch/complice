@@ -25,7 +25,12 @@
 }
 
 <div class="border rounded p-4 bg-white mb-4">
-    @if (plan.Access == Access.Paid)
+    @if (plan.CoveredBy is { } practiceName && plan.Status is not ("active" or "trialing" or "past_due"))
+    {
+        <div class="fs-5 fw-semibold">@T["BillingCoveredBy", practiceName]</div>
+        <p class="text-muted mb-0">@T["BillingCoveredHint"]</p>
+    }
+    else if (plan.Access == Access.Paid)
     {
         <div class="fs-5 fw-semibold">@T["PlanName_" + (plan.PlanCode ?? offer)] · @Model.Price(plan.PlanCode ?? offer)</div>
         <p class="text-muted mb-3">

@@ -5,7 +5,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
-    FROM [auth].[AppUser]
-    WHERE [UserId] = @UserId AND [DeletedUtc] IS NULL;
+    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice]
+    FROM [auth].[fn_SignedInUser](@UserId) f;
 END;

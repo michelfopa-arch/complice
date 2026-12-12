@@ -9,7 +9,7 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    IF NOT EXISTS (SELECT 1 FROM [auth].[AppUser] WHERE [UserId] = @UserId AND [TenantId] = @TenantId)
+    IF NOT EXISTS (SELECT 1 FROM [auth].[fn_SignedInUser](@UserId) WHERE [TenantId] = @TenantId)
         THROW 50070, 'The user does not belong to this business.', 1;
 
     MERGE [auth].[CalendarFeed] WITH (HOLDLOCK) AS [target]

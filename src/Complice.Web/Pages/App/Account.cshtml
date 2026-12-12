@@ -109,7 +109,7 @@
             <section class="card border-danger mb-4" id="delete">
                 <div class="card-body">
                     <h2 class="h5 text-danger">@T["AccountDeleteTitle"]</h2>
-                    <p class="small">@(Model.HasBusiness ? T["AccountDeleteManager", Model.BusinessName ?? ""] : T["AccountDeleteAlone"])</p>
+                    <p class="small">@(Model.HasBusiness && !Model.IsClient ? T["AccountDeleteManager", Model.BusinessName ?? ""] : T["AccountDeleteAlone"])</p>
                     <form method="post" asp-page-handler="Delete" asp-route-culture="@Model.Culture">
                         <div class="form-check mb-2">
                             <input asp-for="ConfirmDelete" class="form-check-input" />

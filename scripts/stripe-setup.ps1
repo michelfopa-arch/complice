@@ -6,6 +6,7 @@
   Everything goes through the Stripe API with your secret key; nothing is clicked in the dashboard.
   - Products and prices (CAD, monthly), found again by lookup key: complice_on_essentials_monthly, complice_on_plus_monthly.
   - One-time prices (roadmap #23): complice_on_policy_once ($49, one policy), complice_on_policies_all_once ($99, every policy).
+  - Accountant plan (roadmap #24): complice_on_accountant_monthly ($149, up to 25 client businesses).
   - Customer Portal settings (change card, invoices, cancel at period end), tagged metadata app=complice.
   - Target Local: stores the key and the "stripe listen" webhook secret in this laptop's user secrets.
     scripts/start-dev.ps1 then forwards Stripe events to https://localhost:7180/stripe/webhook.
@@ -32,7 +33,9 @@ $webProject = Join-Path $root "src/Complice.Web"
 # Plans sold in Ontario (decided 2026-12-10). Amounts in cents, CAD, no tax collected yet.
 $plans = @(
     @{ Code = "essentials"; Name = "Complice Essentials (Ontario)"; Amount = 2900; Description = "Fewer than 25 employees" },
-    @{ Code = "plus";       Name = "Complice Plus (Ontario)";       Amount = 5900; Description = "25 to 99 employees" }
+    @{ Code = "plus";       Name = "Complice Plus (Ontario)";       Amount = 5900; Description = "25 to 99 employees" },
+    # The accountant plan (roadmap #24, decided 2026-12-12): one practice, up to 25 client businesses that pay nothing.
+    @{ Code = "accountant"; Name = "Complice for accountants (Ontario)"; Amount = 14900; Description = "Up to 25 client businesses" }
 )
 # Policies bought once (decided 2026-12-12): Recurring = $false makes a one-time price.
 $plans += @(

@@ -39,6 +39,10 @@
                     @if (signedIn)
                     {
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Index")" asp-page="/App/Index" asp-route-culture="@language">@T["NavDashboard"]</a></li>
+                        @if (Complice.Web.Auth.UserClaims.HasPractice(User))
+                        {
+                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Clients")" asp-page="/App/Clients" asp-route-culture="@language">@T["NavClients"]</a></li>
+                        }
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language">@T["NavPolicies"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language">@T["NavEmployees"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Training")" asp-page="/App/Training" asp-route-culture="@language">@T["NavTraining"]</a></li>
@@ -80,6 +84,13 @@
         </nav>
     </header>
     <div class="container">
+        @if (signedIn && Complice.Web.Auth.UserClaims.ClientName(User) is { } clientName)
+        {
+            <div class="alert alert-secondary d-print-none d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 small" role="note" id="client-bar">
+                <span>@T["ClientBarWorkingOn", clientName]</span>
+                <a asp-page="/App/Clients" asp-route-culture="@language">@T["ClientBarSwitch"]</a>
+            </div>
+        }
         <main id="main" tabindex="-1" class="pb-5">
             @RenderBody()
         </main>

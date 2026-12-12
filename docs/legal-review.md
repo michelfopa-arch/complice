@@ -23,6 +23,7 @@ These are business choices written into the terms. Change any of them before rev
 | Cancelling | Any time; takes effect at the end of the paid month | Terms §4 |
 | Refunds | No refund for a month already started | Terms §4 |
 | One-time purchases | $49 a policy or $99 for every policy; new versions for 12 months; not refunded once paid | Terms §4 |
+| Accountant plan | $149 a month for up to 25 client businesses, which pay nothing; the business owner can remove the accountant at any time; the business then goes back to its own trial or free plan | Terms §4 |
 | Price changes | 30 days' notice by email | Terms §4 |
 | Customer's employee data | Complice acts as the customer's service provider; the customer stays responsible for it | Terms §5, Privacy §1 |
 | Shutting down the service | 60 days' notice, with time to download data | Terms §8 |

@@ -187,6 +187,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["auth.AppUser"] = "sign-in reads the user before the business is known",
         ["auth.CalendarFeed"] = "the calendar app reads the feed by its secret address, before the business is known",
         ["auth.Invitation"] = "the invited person opens the link before joining the business",
+        ["auth.PracticeClient"] = "an accountant's practice lists all its client businesses at once (roadmap #24)",
         ["auth.SigningToken"] = "the employee opens the link without signing in",
         ["billing.StripeEvent"] = "Stripe's webhook has no business in the session",
         ["ops.ContactMessage"] = "operator inbox; the business is only a note",

@@ -35,7 +35,8 @@ BEGIN
 
     COMMIT TRANSACTION;
 
-    SELECT [UserId], [PublicId], [Email], [DisplayName], [TenantId], [PreferredCulture], [Role]
-    FROM [auth].[AppUser]
-    WHERE [Email] = @Email;
+    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice]
+    FROM [auth].[AppUser] u
+    CROSS APPLY [auth].[fn_SignedInUser](u.[UserId]) f
+    WHERE u.[Email] = @Email;
 END;

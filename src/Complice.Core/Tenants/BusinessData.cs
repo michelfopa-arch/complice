@@ -42,7 +42,7 @@ public static class ProfileQuestionCodes
     public const string AllInProvince = "all_in_province";
 }
 
-public enum CreateBusinessStatus { Created, UserHasBusiness, JurisdictionNotOpen, Incomplete, NameRequired }
+public enum CreateBusinessStatus { Created, UserHasBusiness, JurisdictionNotOpen, Incomplete, NameRequired, ClientLimit, PracticeRequired }
 
 public sealed record CreateBusinessResult(CreateBusinessStatus Status, SignedInUser? User = null);
 
@@ -56,6 +56,8 @@ public sealed class BusinessData(SqlConnectionFactory connections)
     private const int IncompleteError = 50022;
     private const int NameRequiredError = 50023;
     private const int NotFoundError = 50024;
+    private const int ClientLimitError = 50094;
+    private const int PracticeRequiredError = 50096;
 
     /// <summary>The setup questions of a jurisdiction. None when the jurisdiction is not open.</summary>
     public async Task<IReadOnlyList<ProfileQuestion>> ListQuestionsAsync(string jurisdictionCode, CancellationToken cancellationToken = default)
@@ -70,10 +72,13 @@ public sealed class BusinessData(SqlConnectionFactory connections)
         return questions.Select(q => q with { Options = options[q.QuestionCode].ToList() }).ToList();
     }
 
-    /// <summary>Creates the user's business. On success the returned user carries the new TenantId.</summary>
+    /// <summary>
+    /// Creates the user's business. On success the returned user carries the new TenantId. With <paramref name="asClient"/>
+    /// an accountant sets up a client of their practice instead (roadmap #24), which then opens for them.
+    /// </summary>
     public async Task<CreateBusinessResult> CreateAsync(
         int userId, string jurisdictionCode, string legalName, string culture,
-        IReadOnlyDictionary<string, string> answers, CancellationToken cancellationToken = default)
+        IReadOnlyDictionary<string, string> answers, CancellationToken cancellationToken = default, bool asClient = false)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         try
@@ -86,13 +91,17 @@ public sealed class BusinessData(SqlConnectionFactory connections)
                     LegalName = legalName,
                     PreferredCulture = culture,
                     AnswersJson = ToJson(answers),
+                    AsClient = asClient,
+                    Practices.MaxClients,
                 }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new CreateBusinessResult(CreateBusinessStatus.Created, user);
         }
-        catch (SqlException ex) when (ex.Number is >= UserHasBusinessError and <= NameRequiredError)
+        catch (SqlException ex) when (ex.Number is >= UserHasBusinessError and <= NameRequiredError or ClientLimitError or PracticeRequiredError)
         {
             return new CreateBusinessResult(ex.Number switch
             {
+                ClientLimitError => CreateBusinessStatus.ClientLimit,
+                PracticeRequiredError => CreateBusinessStatus.PracticeRequired,
                 UserHasBusinessError => CreateBusinessStatus.UserHasBusiness,
                 JurisdictionNotOpenError => CreateBusinessStatus.JurisdictionNotOpen,
                 IncompleteError => CreateBusinessStatus.Incomplete,

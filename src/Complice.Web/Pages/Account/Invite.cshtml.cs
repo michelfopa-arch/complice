@@ -19,6 +19,9 @@ public class InviteModel(TeamData team) : PageModel
     public InvitationPreview? Invitation { get; private set; }
     public bool HasOtherBusiness { get; private set; }
 
+    /// <summary>Why an accountant could not take the business on (roadmap #24), else null.</summary>
+    public string? AccountantProblem { get; private set; }
+
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
         if (!string.IsNullOrEmpty(Token)) Invitation = await team.FindAsync(Token, cancellationToken);
@@ -31,6 +34,12 @@ public class InviteModel(TeamData team) : PageModel
         if (result.Status != AcceptStatus.Accepted)
         {
             HasOtherBusiness = result.Status == AcceptStatus.UserHasBusiness;
+            AccountantProblem = result.Status switch
+            {
+                AcceptStatus.ClientLimit => "InviteClientLimit",
+                AcceptStatus.HasAccountant => "InviteHasAccountant",
+                _ => null,
+            };
             return Page();
         }
         await UserClaims.SignInAsync(HttpContext, result.User!);

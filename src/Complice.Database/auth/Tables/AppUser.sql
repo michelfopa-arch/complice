@@ -20,10 +20,14 @@ CREATE TABLE [auth].[AppUser]
     -- secret in the "stop these emails" link of every reminder; set the first time a reminder is prepared.
     [WeeklyReminders]  BIT              NOT NULL CONSTRAINT [DF_AppUser_WeeklyReminders] DEFAULT (1),
     [EmailPrefsToken]  VARCHAR(64)      NULL,
+    -- An accountant (roadmap #24) working on one of their practice's clients: the business the app opens instead of
+    -- TenantId. auth.fn_SignedInUser checks it is still an active client.
+    [CurrentClientTenantId] INT         NULL,
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),
     CONSTRAINT [FK_AppUser_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
+    CONSTRAINT [FK_AppUser_CurrentClient] FOREIGN KEY ([CurrentClientTenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [CK_AppUser_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr')),
     CONSTRAINT [CK_AppUser_Role] CHECK ([Role] IN ('owner', 'manager'))
 );
@@ -36,3 +40,6 @@ CREATE INDEX [IX_AppUser_Tenant] ON [auth].[AppUser] ([TenantId]) INCLUDE ([Role
 GO
 
 CREATE UNIQUE INDEX [IX_AppUser_EmailPrefsToken] ON [auth].[AppUser] ([EmailPrefsToken]) WHERE [EmailPrefsToken] IS NOT NULL;
+GO
+-- Closing or purging a business lets go of the accountants who had it open, without scanning every user.
+CREATE INDEX [IX_AppUser_CurrentClient] ON [auth].[AppUser] ([CurrentClientTenantId]) WHERE [CurrentClientTenantId] IS NOT NULL;

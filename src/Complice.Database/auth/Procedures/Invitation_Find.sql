@@ -7,7 +7,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT i.[Email], t.[LegalName], i.[Culture]
+    SELECT i.[Email], t.[LegalName], i.[Culture], i.[Kind]
     FROM [auth].[Invitation] i
     JOIN [tenant].[Tenant] t ON t.[TenantId] = i.[TenantId]
     WHERE i.[TokenHash] = @TokenHash AND i.[TenantId] = @TenantId

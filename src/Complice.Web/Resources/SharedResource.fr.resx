@@ -3035,4 +3035,193 @@
   <data name="PolicyBought" xml:space="preserve"><value>Achetée · nouvelles versions jusqu&apos;au {0}</value></data>
   <data name="PolicyBuyOnce" xml:space="preserve"><value>Acheter une fois · {0}</value></data>
   <data name="PolicyOrSubscribe" xml:space="preserve"><value>ou s&apos;abonner</value></data>
+  <data name="NavClients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="ClientBarWorkingOn" xml:space="preserve">
+    <value>Vous travaillez dans l’entreprise de votre client : {0}.</value>
+  </data>
+  <data name="ClientBarSwitch" xml:space="preserve">
+    <value>Changer d’entreprise</value>
+  </data>
+  <data name="BillingCoveredBy" xml:space="preserve">
+    <value>Couvert par {0}</value>
+  </data>
+  <data name="BillingCoveredHint" xml:space="preserve">
+    <value>Le forfait de votre comptable paie pour cette entreprise : toutes les fonctions sont incluses et vous n’avez rien à payer.</value>
+  </data>
+  <data name="PriceAccountant" xml:space="preserve">
+    <value>149 $/mois</value>
+  </data>
+  <data name="ClientsTitle" xml:space="preserve">
+    <value>Vos clients</value>
+  </data>
+  <data name="ClientsIntro" xml:space="preserve">
+    <value>Le forfait comptable : une seule connexion pour un maximum de {0} entreprises clientes, {1} en tout. Vos clients ne paient rien.</value>
+  </data>
+  <data name="ClientsThanks" xml:space="preserve">
+    <value>Merci. Votre forfait est actif : chaque client de votre cabinet a maintenant toutes les fonctions.</value>
+  </data>
+  <data name="PracticeStartTitle" xml:space="preserve">
+    <value>Créer votre cabinet</value>
+  </data>
+  <data name="PracticeFeatureOneSignIn" xml:space="preserve">
+    <value>Une seule connexion pour un maximum de {0} entreprises clientes : passez de l’une à l’autre en un clic.</value>
+  </data>
+  <data name="PracticeFeatureClientsPay" xml:space="preserve">
+    <value>Vos clients ont toutes les fonctions et ne paient rien tant que votre abonnement est actif.</value>
+  </data>
+  <data name="PracticeFeatureBothWays" xml:space="preserve">
+    <value>Créez vous-même une entreprise cliente et remettez-la à son propriétaire par courriel, ou acceptez l’invitation d’une entreprise.</value>
+  </data>
+  <data name="PracticeName" xml:space="preserve">
+    <value>Nom du cabinet</value>
+  </data>
+  <data name="PracticeStartButton" xml:space="preserve">
+    <value>Créer mon cabinet</value>
+  </data>
+  <data name="PracticeNameRequired" xml:space="preserve">
+    <value>Entrez le nom de votre cabinet.</value>
+  </data>
+  <data name="PracticeStarted" xml:space="preserve">
+    <value>Votre cabinet est prêt. Ajoutez votre premier client, ou abonnez-vous pour que vos clients aient toutes les fonctions.</value>
+  </data>
+  <data name="PracticeRenamed" xml:space="preserve">
+    <value>Le nom de votre cabinet est enregistré.</value>
+  </data>
+  <data name="PracticeRename" xml:space="preserve">
+    <value>Renommer le cabinet</value>
+  </data>
+  <data name="PracticeRenameButton" xml:space="preserve">
+    <value>Enregistrer le nom</value>
+  </data>
+  <data name="PracticeNotClient" xml:space="preserve">
+    <value>Cette entreprise ne fait pas partie de vos clients.</value>
+  </data>
+  <data name="PracticeRemoveNameMismatch" xml:space="preserve">
+    <value>Le nom tapé ne correspond pas à l’entreprise. Rien n’a été fermé.</value>
+  </data>
+  <data name="PracticeClientRemoved" xml:space="preserve">
+    <value>L’entreprise ne fait plus partie de vos clients. Son propriétaire garde tout.</value>
+  </data>
+  <data name="PracticeClientClosed" xml:space="preserve">
+    <value>L’entreprise est fermée. Ses données seront supprimées dans 30 jours.</value>
+  </data>
+  <data name="ClientsPlanActive" xml:space="preserve">
+    <value>Forfait comptable, {0}, actif</value>
+  </data>
+  <data name="ClientsPlanNone" xml:space="preserve">
+    <value>Pas encore de forfait. Avec le forfait comptable ({0}), jusqu’à {1} clients ont toutes les fonctions. Sans lui, chaque client a l’essai de 14 jours, puis le forfait gratuit.</value>
+  </data>
+  <data name="ClientsSubscribe" xml:space="preserve">
+    <value>S’abonner, {0}</value>
+  </data>
+  <data name="ClientsListTitle" xml:space="preserve">
+    <value>Clients ({0} sur {1})</value>
+  </data>
+  <data name="ClientsAdd" xml:space="preserve">
+    <value>Ajouter un client</value>
+  </data>
+  <data name="ClientsFull" xml:space="preserve">
+    <value>Votre cabinet a {0} clients, le maximum du forfait. Retirez-en un pour en ajouter un autre.</value>
+  </data>
+  <data name="ClientsNone" xml:space="preserve">
+    <value>Aucun client pour l’instant. Ajoutez-en un, ou demandez à une entreprise de vous inviter depuis sa page Équipe.</value>
+  </data>
+  <data name="ClientsOpenNow" xml:space="preserve">
+    <value>Ouverte</value>
+  </data>
+  <data name="ClientsOwner" xml:space="preserve">
+    <value>Propriétaire : {0}</value>
+  </data>
+  <data name="ClientsOwnerInvited" xml:space="preserve">
+    <value>Pas encore de propriétaire. Invitation envoyée à {0}.</value>
+  </data>
+  <data name="ClientsNoOwner" xml:space="preserve">
+    <value>Pas encore de propriétaire. Ouvrez-la, puis remettez-la depuis sa page Équipe.</value>
+  </data>
+  <data name="ClientsOpen" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="ClientsRemove" xml:space="preserve">
+    <value>Retirer de mes clients</value>
+  </data>
+  <data name="ClientsRemoveHint" xml:space="preserve">
+    <value>{0} garde tous ses dossiers; vous ne l’ouvrirez plus, et votre forfait cessera de la couvrir.</value>
+  </data>
+  <data name="ClientsRemoveCloseHint" xml:space="preserve">
+    <value>Cette entreprise n’a pas encore de propriétaire : la retirer la ferme. Plus personne ne pourra l’ouvrir, et ses données seront supprimées dans {0} jours.</value>
+  </data>
+  <data name="ClientsRemoveButton" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="ClientsBackToOwn" xml:space="preserve">
+    <value>Revenir à ma propre entreprise</value>
+  </data>
+  <data name="ClientsCloseClient" xml:space="preserve">
+    <value>Quitter l’entreprise du client</value>
+  </data>
+  <data name="ClientsInvitedHint" xml:space="preserve">
+    <value>Une entreprise qui utilise déjà Complice peut vous inviter depuis sa page Équipe. Elle s’ajoute à vos clients quand vous acceptez.</value>
+  </data>
+  <data name="ClientSetupTitle" xml:space="preserve">
+    <value>Créer une entreprise cliente</value>
+  </data>
+  <data name="ClientSetupIntro" xml:space="preserve">
+    <value>Quelques questions sur l’entreprise de votre client. Les réponses déterminent les obligations qu’elle voit. Vous pourrez ensuite la remettre à son propriétaire.</value>
+  </data>
+  <data name="BusinessAccountantHint" xml:space="preserve">
+    <value>Comptable au service de plusieurs entreprises?</value>
+  </data>
+  <data name="BusinessAccountantLink" xml:space="preserve">
+    <value>Créez plutôt un cabinet.</value>
+  </data>
+  <data name="AccountRemoveClientsFirst" xml:space="preserve">
+    <value>Votre cabinet a encore des clients. Remettez-les ou retirez-les d’abord dans la page Clients.</value>
+  </data>
+  <data name="TeamRoleAccountant" xml:space="preserve">
+    <value>Comptable</value>
+  </data>
+  <data name="TeamHasAccountant" xml:space="preserve">
+    <value>Cette entreprise a déjà un comptable. Retirez cette personne avant d’inviter quelqu’un d’autre.</value>
+  </data>
+  <data name="TeamHasOwner" xml:space="preserve">
+    <value>Cette entreprise a déjà un propriétaire.</value>
+  </data>
+  <data name="TeamHandOverTitle" xml:space="preserve">
+    <value>Remettre l’entreprise à son propriétaire</value>
+  </data>
+  <data name="TeamHandOverHint" xml:space="preserve">
+    <value>Le propriétaire reçoit un lien par courriel. Une fois l’invitation acceptée, cette personne gère l’entreprise, son équipe et sa facturation; vous continuez d’y travailler comme comptable.</value>
+  </data>
+  <data name="TeamHandOverButton" xml:space="preserve">
+    <value>Envoyer au propriétaire</value>
+  </data>
+  <data name="TeamAccountantTitle" xml:space="preserve">
+    <value>Inviter votre comptable</value>
+  </data>
+  <data name="TeamAccountantHint" xml:space="preserve">
+    <value>Votre comptable pourra alors ouvrir cette entreprise avec sa propre connexion. Si son cabinet a le forfait comptable, ce forfait couvre cette entreprise et vous n’avez rien à payer.</value>
+  </data>
+  <data name="TeamAccountantButton" xml:space="preserve">
+    <value>Inviter le comptable</value>
+  </data>
+  <data name="InviteEmailIntroOwner" xml:space="preserve">
+    <value>{0}, votre comptable, a créé {1} sur Complice pour l’aider à respecter les règles de travail de l’Ontario. L’entreprise est prête pour vous.</value>
+  </data>
+  <data name="InviteEmailIntroAccountant" xml:space="preserve">
+    <value>{0} vous invite, à titre de comptable, à travailler sur {1} dans Complice.</value>
+  </data>
+  <data name="InviteIntroOwner" xml:space="preserve">
+    <value>Votre comptable a créé {0} sur Complice pour vous. Acceptez pour en devenir le propriétaire.</value>
+  </data>
+  <data name="InviteIntroAccountant" xml:space="preserve">
+    <value>{0} vous invite à travailler sur son entreprise comme comptable. Elle s’ajoutera aux clients de votre cabinet.</value>
+  </data>
+  <data name="InviteClientLimit" xml:space="preserve">
+    <value>Votre cabinet a déjà {0} clients, le maximum du forfait. Retirez-en un, puis rouvrez ce lien.</value>
+  </data>
+  <data name="InviteHasAccountant" xml:space="preserve">
+    <value>Cette entreprise a déjà un comptable.</value>
+  </data>
 </root>

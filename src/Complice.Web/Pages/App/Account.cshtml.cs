@@ -24,7 +24,7 @@ namespace Complice.Web.Pages.App;
 /// or, for the owner, close the business. Works with or without a business.
 /// </summary>
 public class AccountModel(
-    AccountData account, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export,
+    AccountData account, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export, PracticeData practices,
     NewsletterData newsletter, NewsletterSignup newsletterSignup, NewsletterOptions newsletterOptions,
     OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
 {
@@ -38,7 +38,9 @@ public class AccountModel(
     public string? BusinessName { get; private set; }
     public bool IsOwner => UserClaims.IsOwner(User);
     public bool HasBusiness => UserClaims.TenantId(User) is not null;
-    public bool OwnsBusiness => IsOwner && HasBusiness;
+    /// <summary>An accountant working on a client (roadmap #24) does not own it, even before it is handed over.</summary>
+    public bool IsClient => UserClaims.IsClient(User);
+    public bool OwnsBusiness => IsOwner && HasBusiness && !IsClient;
     public bool HasActiveSubscription { get; private set; }
     public bool BusinessRemindersOff { get; private set; }
     /// <summary>Newsletter status of the sign-in address in this province: null (never asked), "P", "C" or "U".</summary>
@@ -129,10 +131,29 @@ public class AccountModel(
             Error = t["AccountDeleteConfirmMissing"].Value;
             return await LoadAsync(cancellationToken) ? Page() : SignedOut();
         }
-        var status = await account.DeleteUserAsync(UserClaims.UserId(User), cancellationToken);
-        if (status == DeleteUserStatus.CloseBusinessFirst)
+        // An accountant (roadmap #24): clients first, then the practice's subscription stops before the account goes.
+        if (await practices.GetAsync(UserClaims.UserId(User), cancellationToken) is { } practice)
         {
-            Error = t["AccountCloseFirst"].Value;
+            if (practice.ClientCount > 0) return await CloseErrorAsync("AccountRemoveClientsFirst", cancellationToken);
+            if (practice.StripeCustomerId is { } practiceCustomer && IsBilling(practice.Status))
+            {
+                if (!stripe.IsConfigured) return await CloseErrorAsync("AccountCloseBillingError", cancellationToken);
+                try
+                {
+                    await stripe.CancelAllNowAsync(practiceCustomer, cancellationToken);
+                }
+                catch (Stripe.StripeException ex)
+                {
+                    logger.LogError(ex, "Could not cancel the subscription of practice {PracticeId} while deleting the account.", practice.PracticeId);
+                    return await CloseErrorAsync("AccountCloseBillingError", cancellationToken);
+                }
+            }
+        }
+
+        var status = await account.DeleteUserAsync(UserClaims.UserId(User), cancellationToken);
+        if (status is DeleteUserStatus.CloseBusinessFirst or DeleteUserStatus.RemoveClientsFirst)
+        {
+            Error = t[status == DeleteUserStatus.CloseBusinessFirst ? "AccountCloseFirst" : "AccountRemoveClientsFirst"].Value;
             return await LoadAsync(cancellationToken) ? Page() : SignedOut();
         }
         return await SignOutToAsync("account");
@@ -141,7 +162,10 @@ public class AccountModel(
     /// <summary>The owner closes the business: the subscription stops now, everyone loses access, the data goes in 30 days.</summary>
     public async Task<IActionResult> OnPostCloseAsync(CancellationToken cancellationToken)
     {
-        if (UserClaims.TenantId(User) is not { } tenantId || !IsOwner) return RedirectToPage(new { culture = Culture });
+        if (UserClaims.TenantId(User) is not { } tenantId || !OwnsBusiness) return RedirectToPage(new { culture = Culture });
+        // An owner who is also an accountant with clients cannot close: their account goes with the business.
+        if (await practices.GetAsync(UserClaims.UserId(User), cancellationToken) is { ClientCount: > 0 })
+            return await CloseErrorAsync("AccountRemoveClientsFirst", cancellationToken);
 
         var plan = await billing.GetPlanAsync(tenantId, cancellationToken);
         if (plan?.StripeCustomerId is { } customerId && IsBilling(plan.Status))
@@ -162,6 +186,7 @@ public class AccountModel(
         {
             CloseBusinessStatus.Closed => await SignOutToAsync("business"),
             CloseBusinessStatus.NameMismatch => await CloseErrorAsync("AccountCloseNameMismatch", cancellationToken),
+            CloseBusinessStatus.RemoveClientsFirst => await CloseErrorAsync("AccountRemoveClientsFirst", cancellationToken),
             _ => RedirectToPage(new { culture = Culture }),
         };
     }

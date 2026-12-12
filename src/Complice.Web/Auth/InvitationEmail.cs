@@ -6,17 +6,25 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Auth;
 
-/// <summary>The email inviting a manager to a business, in the language the owner chose for them.</summary>
+/// <summary>The email inviting a manager, owner or accountant to a business, in the language the owner chose for them.</summary>
 public static class InvitationEmail
 {
-    public static EmailMessage Build(IStringLocalizer<SharedResource> t, string language, string to, string businessName, string inviter, string link)
+    public static EmailMessage Build(
+        IStringLocalizer<SharedResource> t, string language, string to, string businessName, string inviter, string link,
+        string kind = Complice.Core.Auth.InvitationKinds.Manager)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
         try
         {
             var subject = t["InviteEmailSubject", businessName].Value;
-            var intro = t["InviteEmailIntro", inviter, businessName].Value;
+            // Roadmap #24: an accountant hands a business to its owner, or a business invites its accountant.
+            var intro = t[kind switch
+            {
+                Complice.Core.Auth.InvitationKinds.Owner => "InviteEmailIntroOwner",
+                Complice.Core.Auth.InvitationKinds.Accountant => "InviteEmailIntroAccountant",
+                _ => "InviteEmailIntro",
+            }, inviter, businessName].Value;
             var button = t["InviteEmailButton"].Value;
             var expires = t["InviteEmailExpires"].Value;
             var ignore = t["InviteEmailIgnore"].Value;

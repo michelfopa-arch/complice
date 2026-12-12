@@ -156,7 +156,7 @@ await signIn.fill('input[name=Code]', await readSignInCode(before));
 await signIn.click('main form button[type=submit]');
 await signIn.waitForLoadState('load');
 await signIn.close();
-await crawl(owner, langs.flatMap(l => [`/${l}/app`, `/${l}/admin`, `/${l}/app/account`, `/${l}/app/billing`, `/${l}/app/business`]), 'app', 200);
+await crawl(owner, langs.flatMap(l => [`/${l}/app`, `/${l}/admin`, `/${l}/app/account`, `/${l}/app/billing`, `/${l}/app/business`, `/${l}/app/clients`, `/${l}/app/business?client=true`]), 'app', 200);
 
 await browser.close();
 fs.writeFileSync(outFile, JSON.stringify(results, null, 1));

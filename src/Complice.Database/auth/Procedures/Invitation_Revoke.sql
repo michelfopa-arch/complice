@@ -8,7 +8,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    IF NOT EXISTS (SELECT 1 FROM [auth].[AppUser] WHERE [UserId] = @ActorUserId AND [TenantId] = @TenantId AND [Role] = 'owner')
+    IF NOT EXISTS (SELECT 1 FROM [auth].[fn_SignedInUser](@ActorUserId) WHERE [TenantId] = @TenantId AND [Role] = 'owner')
         THROW 50080, N'OWNER_REQUIRED', 1;
 
     UPDATE [auth].[Invitation]
