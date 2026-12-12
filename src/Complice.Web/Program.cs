@@ -99,6 +99,13 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("suggest", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+    // Help page: reading is never limited (people and search engines); sending the contact form is, per IP address.
+    // The database also caps each email address per day and the whole site per hour.
+    options.AddPolicy("contact", context => HttpMethods.IsPost(context.Request.Method)
+        ? RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) })
+        : RateLimitPartition.GetNoLimiter("read"));
     // Free public tools: generous for people, a brake for scrapers.
     options.AddPolicy("tools", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",

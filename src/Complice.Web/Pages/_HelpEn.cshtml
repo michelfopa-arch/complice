@@ -1,0 +1,40 @@
+@{ const string c = "en"; }
+<h2 class="h5 mt-4">Getting started</h2>
+<details><summary>What does Complice do?</summary>
+<p>Complice shows which Ontario workplace rules apply to your business, gives you policy templates to fill in and adopt, collects your employees' signatures and keeps the proof in an inspection binder. It gives general information, not legal advice: see the <a asp-page="/Legal/Disclaimer" asp-route-culture="@c">disclaimer</a>.</p></details>
+<details><summary>Where do I start?</summary>
+<p>Answer the questions about your business, then follow your dashboard: adopt the required policies, add your employees and send them the policies to sign. The <a asp-page="/Tools/WhichRules" asp-route-culture="@c">free quiz</a> shows the rules that apply before you sign up.</p></details>
+
+<h2 class="h5 mt-4">Signing in</h2>
+<details><summary>Why is there no password?</summary>
+<p>You type your email and we send a 6-digit code, or a link, that works for 10 minutes. There is no password to forget or to steal.</p></details>
+<details><summary>I did not get the code.</summary>
+<p>Check your spam or junk folder, and that the address is spelled right. Wait a minute, then ask for a new code: only the latest one works.</p></details>
+<details><summary>How do I change my sign-in email?</summary>
+<p>Open <a asp-page="/App/Account" asp-route-culture="@c">My account</a> and type the new address. We send it a link; the change happens when you open it.</p></details>
+<details><summary>Can someone else help me manage the business?</summary>
+<p>Yes. The owner can invite up to 2 managers from the <a asp-page="/App/Team" asp-route-culture="@c">Team</a> page. They sign in with their own email.</p></details>
+
+<h2 class="h5 mt-4">Policies and signatures</h2>
+<details><summary>How do my employees sign?</summary>
+<p>They get an email with a personal link. They read the policy in English or French, may answer a short quiz, and sign. They do not need an account.</p></details>
+<details><summary>What happens when the law changes?</summary>
+<p>Your dashboard and the weekly reminder tell you which policy has a new version and what changed. Once you adopt it, only the employees whose text changed are asked to sign again.</p></details>
+<details><summary>What do I show an inspector?</summary>
+<p>The inspection binder: one PDF with your obligations, the policies in force and who signed them, your training records and posters. Download it from your dashboard.</p></details>
+
+<h2 class="h5 mt-4">Plans and billing</h2>
+<details><summary>How does the free trial work?</summary>
+<p>You get 14 days of the paid features, with no card. After that, choose one on the <a asp-page="/App/Billing" asp-route-culture="@c">Plan</a> page, or keep using the free features.</p></details>
+<details><summary>How do I change my card, change plan or cancel?</summary>
+<p>The owner opens the Plan page, which leads to Stripe's secure page. A cancellation takes effect at the end of the month already paid; started months are not refunded (<a asp-page="/Legal/Terms" asp-route-culture="@c">terms</a>, section 4).</p></details>
+
+<h2 class="h5 mt-4">Your data and emails</h2>
+<details><summary>Can I download or delete my data?</summary>
+<p>Yes, from <a asp-page="/App/Account" asp-route-culture="@c">My account</a>: the owner downloads everything as a ZIP file, and can close the business. A closed business's records are deleted 30 days later. See the <a asp-page="/Legal/Privacy" asp-route-culture="@c">privacy policy</a>.</p></details>
+<details><summary>How do I stop the weekly reminder or the newsletter?</summary>
+<p>Use the link at the bottom of the email, or the Emails section of <a asp-page="/App/Account" asp-route-culture="@c">My account</a>.</p></details>
+
+<h2 class="h5 mt-4">Questions about the law</h2>
+<details><summary>Can you tell me what to do in my situation?</summary>
+<p>No: Complice cannot give legal advice. Our <a asp-page="/Guides/Index" asp-route-culture="@c">guides</a> and <a asp-page="/Tools/Index" asp-route-culture="@c">free tools</a> explain the general rules, with their official sources. The province's <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0" target="_blank" rel="noopener">guide to the Employment Standards Act</a> covers most questions, and a lawyer or an HR professional can look at your situation. If a question is missing from our guides, <a asp-page="/SuggestQuestion" asp-route-culture="@c">suggest it</a>.</p></details>

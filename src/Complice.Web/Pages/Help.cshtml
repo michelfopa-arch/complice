@@ -1,0 +1,67 @@
+@page "/help"
+@model Complice.Web.Pages.HelpModel
+@using Complice.Core.Support
+@{
+    ViewData["Title"] = T["HelpTitle"];
+    ViewData["Description"] = T["HelpDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 help">
+        <h1 class="h3 mb-2">@T["HelpTitle"]</h1>
+        <p class="text-muted">@T["HelpIntro"]</p>
+
+        <partial name="@(Model.Culture == "fr" ? "_HelpFr" : "_HelpEn")" />
+
+        <section class="card mt-4" id="contact">
+            <div class="card-body">
+                <h2 class="h5">@T["ContactTitle"]</h2>
+                @if (Model.Sent)
+                {
+                    <div class="alert alert-success mb-0" role="status">@T["ContactSent"]</div>
+                }
+                else
+                {
+                    <p class="small text-muted">@T["ContactIntro"]</p>
+                    @if (Model.Error is { } error)
+                    {
+                        <div class="alert alert-danger small" role="alert">@error</div>
+                    }
+                    <form method="post" asp-route-culture="@Model.Culture" asp-fragment="contact">
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <label asp-for="Email" class="form-label small">@T["ContactEmail"]</label>
+                                <input asp-for="Email" type="email" class="form-control" autocomplete="email" required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="Name" class="form-label small">@T["ContactName"]</label>
+                                <input asp-for="Name" class="form-control" autocomplete="name" maxlength="@ContactData.MaxNameLength" />
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Topic" class="form-label small">@T["ContactTopic"]</label>
+                                <select asp-for="Topic" class="form-select">
+                                    @foreach (var topic in ContactData.Topics)
+                                    {
+                                        <option value="@topic" selected="@(topic == Model.Topic)">@T["ContactTopic_" + topic]</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Message" class="form-label small">@T["ContactMessage"]</label>
+                                <textarea asp-for="Message" class="form-control" rows="6" minlength="@ContactData.MinLength" maxlength="@ContactData.MaxLength" required></textarea>
+                                <div class="form-text">@T["ContactNoLegalAdvice"]</div>
+                            </div>
+                        </div>
+                        <div class="visually-hidden" aria-hidden="true">
+                            <label for="Website">Website</label>
+                            <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                        </div>
+                        <input type="hidden" asp-for="PagePath" value="@(Model.PagePath ?? $"/{Model.Culture}/help")" />
+                        <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["ContactSend"]</button>
+                        <p class="small text-muted mt-2 mb-0">@T["ContactPrivacy"] <a asp-page="/Legal/Privacy" asp-route-culture="@Model.Culture">@T["LegalPrivacyTitle"]</a></p>
+                    </form>
+                }
+            </div>
+        </section>
+    </div>
+</div>

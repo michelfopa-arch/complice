@@ -243,6 +243,12 @@ flowchart LR
   - **Always sent,** because the app needs them: sign-in codes, invitations, email-change messages and account notices. Emails to employees (signature requests, new-hire packs) are sent for their employer and have no stop link.
 - **Why:** roadmap item #14 (2026-12-11).
 
+### AD-22 — The contact form never emails the address typed into it `[ADOPTED]`
+- **Binds:** ops; the help page
+- **Prevents:** the form being used to send email to strangers, and support messages lost in an inbox.
+- **Rule:** `ops.ContactMessage` stores every message (topic, language, page, and the account when signed in) and queues one notice to `Support:Email`, in the same transaction. No acknowledgment goes to the sender; the page says when to expect an answer. Limits: 5 posts a minute per IP address (reading the page is never limited), 5 messages a day per email address, 100 an hour for the site. Messages are deleted after 1 year, or with their business.
+- **Why:** roadmap item #15 (2026-12-11).
+
 
 ## Consistency conventions
 

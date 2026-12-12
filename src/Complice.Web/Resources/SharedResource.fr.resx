@@ -2637,4 +2637,70 @@
   <data name="AccountEmailsAlways" xml:space="preserve">
     <value>Toujours envoyés, parce que Complice en a besoin pour fonctionner : codes de connexion, invitations et avis sur votre compte.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="HelpDescription" xml:space="preserve">
+    <value>Réponses aux questions fréquentes sur Complice : connexion, politiques et signatures, forfaits, vos données. Et un formulaire pour nous écrire.</value>
+  </data>
+  <data name="HelpIntro" xml:space="preserve">
+    <value>Les réponses aux questions les plus fréquentes. Rien ici? Écrivez-nous au bas de la page.</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Écrivez-nous</value>
+  </data>
+  <data name="ContactIntro" xml:space="preserve">
+    <value>Nous répondons par courriel, habituellement dans un délai de 2 jours ouvrables.</value>
+  </data>
+  <data name="ContactEmail" xml:space="preserve">
+    <value>Votre courriel (pour notre réponse)</value>
+  </data>
+  <data name="ContactName" xml:space="preserve">
+    <value>Votre nom (facultatif)</value>
+  </data>
+  <data name="ContactTopic" xml:space="preserve">
+    <value>Sujet</value>
+  </data>
+  <data name="ContactTopic_account" xml:space="preserve">
+    <value>Connexion ou mon compte</value>
+  </data>
+  <data name="ContactTopic_billing" xml:space="preserve">
+    <value>Forfait et paiement</value>
+  </data>
+  <data name="ContactTopic_policies" xml:space="preserve">
+    <value>Politiques, employés et signatures</value>
+  </data>
+  <data name="ContactTopic_bug" xml:space="preserve">
+    <value>Quelque chose ne fonctionne pas</value>
+  </data>
+  <data name="ContactTopic_privacy" xml:space="preserve">
+    <value>Confidentialité ou mes renseignements personnels</value>
+  </data>
+  <data name="ContactTopic_other" xml:space="preserve">
+    <value>Autre chose</value>
+  </data>
+  <data name="ContactMessage" xml:space="preserve">
+    <value>Votre message</value>
+  </data>
+  <data name="ContactNoLegalAdvice" xml:space="preserve">
+    <value>Nous pouvons vous aider avec Complice, mais nous ne pouvons pas donner de conseils juridiques sur votre situation.</value>
+  </data>
+  <data name="ContactSend" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="ContactPrivacy" xml:space="preserve">
+    <value>Nous utilisons votre message seulement pour vous répondre et le gardons 1 an.</value>
+  </data>
+  <data name="ContactSent" xml:space="preserve">
+    <value>Merci, votre message est envoyé. Nous vous répondrons par courriel, habituellement dans un délai de 2 jours ouvrables.</value>
+  </data>
+  <data name="ContactTooShort" xml:space="preserve">
+    <value>Veuillez écrire un message d&apos;au moins 10 caractères.</value>
+  </data>
+  <data name="ContactLimited" xml:space="preserve">
+    <value>Vous avez déjà envoyé plusieurs messages aujourd&apos;hui. Nous y répondrons; veuillez attendre notre réponse.</value>
+  </data>
+  <data name="ContactBusy" xml:space="preserve">
+    <value>Nous recevons trop de messages en ce moment. Veuillez réessayer dans une heure.</value>
+  </data>
 </root>

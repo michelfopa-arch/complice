@@ -1,0 +1,40 @@
+@{ const string c = "fr"; }
+<h2 class="h5 mt-4">Pour commencer</h2>
+<details><summary>Que fait Complice?</summary>
+<p>Complice indique quelles règles du travail de l'Ontario s'appliquent à votre entreprise, fournit des modèles de politiques à remplir et à adopter, recueille la signature de vos employés et garde les preuves dans un cartable d'inspection. Complice donne de l'information générale, pas des conseils juridiques : voir l'<a asp-page="/Legal/Disclaimer" asp-route-culture="@c">avis de non-responsabilité</a>.</p></details>
+<details><summary>Par où commencer?</summary>
+<p>Répondez aux questions sur votre entreprise, puis suivez votre tableau de bord : adoptez les politiques requises, ajoutez vos employés et envoyez-leur les politiques à signer. Le <a asp-page="/Tools/WhichRules" asp-route-culture="@c">questionnaire gratuit</a> montre les règles qui s'appliquent avant même de vous inscrire.</p></details>
+
+<h2 class="h5 mt-4">Connexion</h2>
+<details><summary>Pourquoi n'y a-t-il pas de mot de passe?</summary>
+<p>Vous tapez votre courriel et nous envoyons un code à 6 chiffres, ou un lien, valide pendant 10 minutes. Il n'y a aucun mot de passe à oublier ni à se faire voler.</p></details>
+<details><summary>Je n'ai pas reçu le code.</summary>
+<p>Vérifiez vos courriels indésirables et l'orthographe de l'adresse. Attendez une minute, puis demandez un nouveau code : seul le dernier fonctionne.</p></details>
+<details><summary>Comment changer mon adresse de connexion?</summary>
+<p>Ouvrez <a asp-page="/App/Account" asp-route-culture="@c">Mon compte</a> et tapez la nouvelle adresse. Nous lui envoyons un lien; le changement se fait quand vous l'ouvrez.</p></details>
+<details><summary>Quelqu'un d'autre peut-il m'aider à gérer l'entreprise?</summary>
+<p>Oui. Le propriétaire peut inviter jusqu'à 2 gestionnaires à partir de la page <a asp-page="/App/Team" asp-route-culture="@c">Équipe</a>. Chaque personne se connecte avec son propre courriel.</p></details>
+
+<h2 class="h5 mt-4">Politiques et signatures</h2>
+<details><summary>Comment mes employés signent-ils?</summary>
+<p>Ils reçoivent un courriel avec un lien personnel. Ils lisent la politique en français ou en anglais, répondent parfois à un court questionnaire, puis signent. Aucun compte n'est nécessaire.</p></details>
+<details><summary>Que se passe-t-il quand la loi change?</summary>
+<p>Votre tableau de bord et le rappel hebdomadaire indiquent quelle politique a une nouvelle version et ce qui a changé. Une fois la nouvelle version adoptée, seuls les employés dont le texte a changé doivent signer de nouveau.</p></details>
+<details><summary>Que dois-je montrer à un inspecteur?</summary>
+<p>Le cartable d'inspection : un PDF avec vos obligations, les politiques en vigueur et qui les a signées, vos dossiers de formation et vos affiches. Téléchargez-le à partir de votre tableau de bord.</p></details>
+
+<h2 class="h5 mt-4">Forfaits et abonnement</h2>
+<details><summary>Comment fonctionne l'essai gratuit?</summary>
+<p>Vous avez 14 jours des fonctions payantes, sans carte. Ensuite, choisissez un forfait à la page <a asp-page="/App/Billing" asp-route-culture="@c">Abonnement</a>, ou continuez avec les fonctions gratuites.</p></details>
+<details><summary>Comment changer de carte, de forfait ou annuler?</summary>
+<p>Le propriétaire ouvre Abonnement, qui mène à la page sécurisée de Stripe. Une annulation prend effet à la fin du mois déjà payé; les mois commencés ne sont pas remboursés (<a asp-page="/Legal/Terms" asp-route-culture="@c">conditions</a>, article 4).</p></details>
+
+<h2 class="h5 mt-4">Vos données et vos courriels</h2>
+<details><summary>Puis-je télécharger ou supprimer mes données?</summary>
+<p>Oui, à partir de <a asp-page="/App/Account" asp-route-culture="@c">Mon compte</a> : le propriétaire télécharge tout dans un fichier ZIP et peut fermer l'entreprise. Les dossiers d'une entreprise fermée sont supprimés 30 jours plus tard. Voir la <a asp-page="/Legal/Privacy" asp-route-culture="@c">politique de confidentialité</a>.</p></details>
+<details><summary>Comment arrêter le rappel hebdomadaire ou l'infolettre?</summary>
+<p>Utilisez le lien au bas du courriel, ou la section Courriels de <a asp-page="/App/Account" asp-route-culture="@c">Mon compte</a>.</p></details>
+
+<h2 class="h5 mt-4">Questions sur la loi</h2>
+<details><summary>Pouvez-vous me dire quoi faire dans ma situation?</summary>
+<p>Non : Complice ne peut pas donner de conseils juridiques. Nos <a asp-page="/Guides/Index" asp-route-culture="@c">guides</a> et nos <a asp-page="/Tools/Index" asp-route-culture="@c">outils gratuits</a> expliquent les règles générales, avec leurs sources officielles. Le texte de la <a href="https://www.ontario.ca/fr/lois/loi/00e41" target="_blank" rel="noopener">Loi de 2000 sur les normes d'emploi</a> fait foi, et un avocat ou un professionnel des ressources humaines peut examiner votre situation. S'il manque une question dans nos guides, <a asp-page="/SuggestQuestion" asp-route-culture="@c">suggérez-la</a>.</p></details>

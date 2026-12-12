@@ -53,6 +53,7 @@ Until each value is set, the pages show a highlighted *[to be completed: …]* p
 | `Legal:OperatorName` | The legal name of the business that runs Complice | "9999-9999 Québec inc." or your name |
 | `Legal:PrivacyEmail` | The address for privacy requests | privacy@ your domain |
 | `Newsletter:MailingAddress` | The postal address shown on the pages and in every newsletter (CASL) | A street address or PO box |
+| `Support:Email` | Where contact-form messages are sent (they are also stored in the database) | support@ your domain |
 | `Legal:Reviewed` | Set to `true` after the lawyer's review; this hides the draft notice | `true` |
 
 In development, set them with user-secrets. In production, set them as app settings.

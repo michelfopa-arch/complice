@@ -4,6 +4,7 @@
 --   Emails sent or given up:    90 days after they were queued (sign-in codes and tool results lose their body when sent)
 --   Newsletter requests never confirmed: 30 days
 --   Tool email counts (hashes): 30 days
+--   Contact-form messages:      1 year
 -- Business records (signatures, evidence, training, files) are not touched: they stay while the account exists.
 -- Returns one row with the number of rows deleted from each table.
 CREATE PROCEDURE [ops].[Retention_Purge]
@@ -12,7 +13,7 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
-    DECLARE @LoginCodes INT, @Emails INT, @Requests INT, @ToolEmails INT;
+    DECLARE @LoginCodes INT, @Emails INT, @Requests INT, @ToolEmails INT, @ContactMessages INT;
 
     DELETE FROM [auth].[LoginCode] WHERE [ExpiresUtc] < DATEADD(DAY, -30, @Now);
     SET @LoginCodes = @@ROWCOUNT;
@@ -26,5 +27,8 @@ BEGIN
     DELETE FROM [ops].[ToolEmail] WHERE [CreatedUtc] < DATEADD(DAY, -30, @Now);
     SET @ToolEmails = @@ROWCOUNT;
 
-    SELECT @LoginCodes AS [LoginCodes], @Emails AS [Emails], @Requests AS [NewsletterRequests], @ToolEmails AS [ToolEmails];
+    DELETE FROM [ops].[ContactMessage] WHERE [CreatedUtc] < DATEADD(YEAR, -1, @Now);
+    SET @ContactMessages = @@ROWCOUNT;
+
+    SELECT @LoginCodes AS [LoginCodes], @Emails AS [Emails], @Requests AS [NewsletterRequests], @ToolEmails AS [ToolEmails], @ContactMessages AS [ContactMessages];
 END;
