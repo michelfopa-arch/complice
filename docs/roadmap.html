@@ -82,7 +82,7 @@ footer{color:var(--soft);font-size:14px;padding:20px 0 40px;border-top:1px solid
 <script>
 {
 // ---- Data: update statuses here when a feature is finished (status: done | now | todo, done: "YYYY-MM-DD").
-const updated = "2026-12-11";
+const updated = "2026-12-12";
 const sizes = { S: 1, M: 2.5, L: 5 };
 const phases = [
   { id: "A", name: "Finish the paid product", goal: "What paying businesses get: proof for every obligation." },
@@ -110,8 +110,8 @@ const items = [
   { n: 16, p: "C", t: "First-run checklist on the dashboard", w: "Answer the questions, adopt a policy, add employees, send for signature: ticks itself off, points to the next step, disappears when done or hidden.", s: "S", status: "done", done: "2026-12-11" },
   { n: 17, p: "D", t: "Admin page for the owner of Complice", w: "Counts, every business with its plan and owner (search by name or email), contact messages, suggested questions and failed emails, with actions. Only for the operator emails set by scripts/set-operator.ps1.", s: "M", status: "done", done: "2026-12-11" },
   { n: 18, p: "D", t: "Law-change script", w: "scripts/law-change.ps1: start a new template or rule version from the current one, check both languages and the blanks, preview what changes and who it reaches, publish locally and run every test.", s: "S", status: "done", done: "2026-12-11" },
-  { n: 19, p: "D", t: "Usage tracking and error alerts", w: "Tool used, account created, policy adopted, subscription started.", s: "S", status: "now" },
-  { n: 20, p: "D", t: "Accessibility, phone and print pass", w: "The site sells accessibility compliance, so it must meet WCAG AA itself.", s: "M", status: "todo" },
+  { n: 19, p: "D", t: "Usage tracking and error alerts", w: "Daily counts on the admin page (tools used, accounts, policies adopted, signatures, subscriptions), with no cookies and no personal data. Errors grouped by kind on the admin page and emailed to the operator at most once an hour; Azure alerts for when the site is down.", s: "S", status: "done", done: "2026-12-12" },
+  { n: 20, p: "D", t: "Accessibility, phone and print pass", w: "The site sells accessibility compliance, so it must meet WCAG AA itself.", s: "M", status: "now" },
   { n: 21, p: "D", t: "Security review", w: "Security headers, rate limits, and checks that no business sees another's data.", s: "M", status: "todo" },
   { n: 22, p: "D", t: "End-to-end test script before each release", w: "Runs every main path in the real app.", s: "S", status: "todo" },
   { n: 23, p: "E", t: "One-time document purchase ($29–99)", w: "Without a subscription.", s: "M", status: "todo" },
