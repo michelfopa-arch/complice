@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Complice.Core.Billing;
+using Complice.Core.Policies;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Billing;
@@ -10,9 +11,12 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>The business's plan: trial days left, the plan for its size through Stripe Checkout, and the Stripe portal once subscribed.</summary>
+/// <summary>
+/// The business's plan: trial days left, the plan for its size through Stripe Checkout, and the Stripe portal once
+/// subscribed. Without a subscription, policies can also be bought once (roadmap #23).
+/// </summary>
 public class BillingModel(
-    BusinessData business, BillingData billing, StripeBilling stripe, IStringLocalizer<SharedResource> t,
+    BusinessData business, BillingData billing, PolicyData policies, StripeBilling stripe, IStringLocalizer<SharedResource> t,
     ILogger<BillingModel> logger) : PageModel
 {
     public const string MessageKey = "BillingMessage";
@@ -22,14 +26,36 @@ public class BillingModel(
     public bool PaymentsReady => stripe.IsConfigured;
     public bool JustPaid { get; private set; }
     public string? Message { get; private set; }
+    public bool JustBought { get; private set; }
+    public IReadOnlyList<PolicySummary> Policies { get; private set; } = [];
+    public IReadOnlyList<PolicyPurchase> Purchases { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     /// <summary>The plan for the business's size: Plus from 25 employees, else Essentials.</summary>
     public string PlanToOffer => Plan.RecommendedPlan;
 
-    public async Task<IActionResult> OnGetAsync(bool done, CancellationToken cancellationToken)
+    /// <summary>Policies that can be bought once now: not bought, or bought with the 12 months of updates over.</summary>
+    public IEnumerable<PolicySummary> ToBuy => Policies.Where(p => p.BoughtUpdatesUntil is not { } until || until < DateTime.UtcNow);
+
+    /// <summary>"Every policy" is offered unless an active purchase of it is still within its updates.</summary>
+    public bool OfferAll => !Purchases.Any(p => p.IsAllPolicies && p.RefundedUtc is null && p.UpdatesUntilUtc > DateTime.UtcNow);
+
+    public async Task<IActionResult> OnGetAsync(bool done, string? purchase, CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
+
+        if (!string.IsNullOrEmpty(purchase) && PaymentsReady)
+        {
+            try
+            {
+                if (await stripe.SyncPurchaseAsync(Business!.TenantId, purchase, cancellationToken)) await LoadAsync(cancellationToken);
+            }
+            catch (Stripe.StripeException ex)
+            {
+                logger.LogWarning(ex, "Could not read the purchase back from Stripe; the webhook will bring it.");
+            }
+            JustBought = true;
+        }
 
         if (done && PaymentsReady && Plan.StripeCustomerId is { } customerId)
         {
@@ -60,6 +86,20 @@ public class BillingModel(
         return Redirect(url);
     }
 
+    /// <summary>Pays once for one policy (<paramref name="code"/>) or, without a code, for every policy.</summary>
+    public async Task<IActionResult> OnPostBuyAsync(string? code, CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        if (!PaymentsReady || Plan.Access == Access.Paid) return RedirectToPage(new { culture = Culture });
+        if (code is not null && !ToBuy.Any(p => p.TemplateCode == code)) return NotFound();
+        if (code is null && !OfferAll) return RedirectToPage(new { culture = Culture });
+
+        var url = await stripe.PurchaseCheckoutUrlAsync(
+            Business!.TenantId, Plan, Business.JurisdictionCode, code, Business.LegalName,
+            User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
+        return Redirect(url);
+    }
+
     public async Task<IActionResult> OnPostPortalAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
@@ -81,6 +121,8 @@ public class BillingModel(
         }
         Business = await business.GetAsync(tenantId, cancellationToken);
         Plan = await billing.GetPlanAsync(tenantId, cancellationToken) ?? new();
+        Policies = await policies.ListAsync(tenantId, cancellationToken);
+        Purchases = await billing.ListPurchasesAsync(tenantId, cancellationToken);
         return Business is null ? NotFound() : null;
     }
 

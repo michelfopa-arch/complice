@@ -1,6 +1,8 @@
 -- The templates of the business's jurisdiction, whether each is required by an obligation that
 -- applies to the business, and the latest adoption (if any) compared with the current version.
 -- NextVersionLabel/NextPublishedOn: the next version, when one is announced for a later date.
+-- BoughtUpdatesUntil: bought once (roadmap #23), new versions included until then. CanAdopt: adopting the current
+-- version now passes the plan check of tenant.Policy_Adopt (always on a paid plan or the trial).
 CREATE PROCEDURE [tenant].[Policy_List]
     @TenantId INT
 AS
@@ -15,6 +17,7 @@ BEGIN
 
     DECLARE @AnswersJson NVARCHAR(MAX) =
         (SELECT [QuestionCode] AS [q], [OptionCode] AS [o] FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId FOR JSON PATH);
+    DECLARE @IsFree BIT = CASE WHEN EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free') THEN 1 ELSE 0 END;
 
     SELECT t.[TemplateCode], t.[ObligationCode], t.[TitleEn], t.[TitleFr],
            cv.[TemplateVersionId] AS [CurrentVersionId], current_version.[VersionLabel] AS [CurrentVersionLabel],
@@ -25,7 +28,14 @@ BEGIN
                                   JOIN [rules].[Obligation] o ON o.[ObligationId] = f.[ObligationId]
                                   WHERE o.[ObligationCode] = t.[ObligationCode]) THEN 1 ELSE 0 END AS BIT) AS [IsRequired],
            latest.[AdoptedPolicyId], latest.[AdoptedOn], adopted_version.[VersionLabel] AS [AdoptedVersionLabel],
-           CAST(CASE WHEN latest.[TemplateVersionId] <> cv.[TemplateVersionId] THEN 1 ELSE 0 END AS BIT) AS [IsOutdated]
+           CAST(CASE WHEN latest.[TemplateVersionId] <> cv.[TemplateVersionId] THEN 1 ELSE 0 END AS BIT) AS [IsOutdated],
+           bought.[UpdatesUntil] AS [BoughtUpdatesUntil],
+           CAST(CASE WHEN @IsFree = 0 THEN 1
+                     WHEN current_version.[PublishedOn] <= CAST(bought.[UpdatesUntil] AS DATE) THEN 1
+                     WHEN NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) p
+                                      WHERE p.[TemplateId] <> t.[TemplateId]
+                                        AND NOT EXISTS (SELECT 1 FROM [billing].[fn_PolicyBought](@TenantId, p.[TemplateId]) b WHERE b.[UpdatesUntil] IS NOT NULL)) THEN 1
+                     ELSE 0 END AS BIT) AS [CanAdopt]
     FROM [rules].[Template] t
     JOIN [rules].[fn_CurrentTemplateVersion](@Today) cv ON cv.[TemplateId] = t.[TemplateId]
     JOIN [rules].[TemplateVersion] current_version ON current_version.[TemplateVersionId] = cv.[TemplateVersionId]
@@ -44,6 +54,7 @@ BEGIN
         WHERE n.[TemplateId] = t.[TemplateId] AND n.[PublishedOn] > @Today
         ORDER BY n.[PublishedOn], n.[TemplateVersionId]
     ) next_version
+    CROSS APPLY [billing].[fn_PolicyBought](@TenantId, t.[TemplateId]) bought
     LEFT JOIN [rules].[TemplateVersion] adopted_version ON adopted_version.[TemplateVersionId] = latest.[TemplateVersionId]
     WHERE t.[JurisdictionCode] = @JurisdictionCode
     ORDER BY t.[SortOrder];

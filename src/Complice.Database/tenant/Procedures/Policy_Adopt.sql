@@ -3,7 +3,8 @@
 -- Always inserts (AD-7). When the template's obligation applies to the business, also records it as done
 -- on @AdoptedOn. Returns the new AdoptedPolicyId.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT,
--- 50060 PLAN_REQUIRED (the free plan keeps one policy: it can update that one, not adopt a second).
+-- 50060 PLAN_REQUIRED (the free plan keeps one policy: it can update that one, not adopt a second. A policy
+-- bought once is adopted outside that limit, in any version published up to 12 months after buying: roadmap #23).
 CREATE PROCEDURE [tenant].[Policy_Adopt]
     @TenantId          INT,
     @ActorUserId       INT,
@@ -43,9 +44,14 @@ BEGIN
                    NULLIF(LTRIM(RTRIM(JSON_VALUE(@ValuesJson, N'$."' + f.[FieldCode] + N':fr"'))), N'')) IS NULL)
         THROW 50040, N'FIELDS_MISSING', 1;
 
+    -- Free plan: this version is bought, or this is the one free policy (bought policies do not use it up).
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
+       AND NOT EXISTS (SELECT 1 FROM [billing].[fn_PolicyBought](@TenantId, @TemplateId) b
+                       JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = @TemplateVersionId
+                       WHERE v.[PublishedOn] <= CAST(b.[UpdatesUntil] AS DATE))
        AND EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) p
-                   WHERE p.[TemplateId] <> (SELECT [TemplateId] FROM [rules].[TemplateVersion] WHERE [TemplateVersionId] = @TemplateVersionId))
+                   WHERE p.[TemplateId] <> @TemplateId
+                     AND NOT EXISTS (SELECT 1 FROM [billing].[fn_PolicyBought](@TenantId, p.[TemplateId]) b WHERE b.[UpdatesUntil] IS NOT NULL))
         THROW 50060, N'PLAN_REQUIRED', 1;
 
     DECLARE @AnswersJson NVARCHAR(MAX) =

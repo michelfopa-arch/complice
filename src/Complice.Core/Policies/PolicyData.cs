@@ -23,6 +23,10 @@ public sealed record PolicySummary
     public DateTime? AdoptedOn { get; init; }
     public string? AdoptedVersionLabel { get; init; }
     public bool IsOutdated { get; init; }
+    /// <summary>Bought once (roadmap #23): new versions published up to this date are included.</summary>
+    public DateTime? BoughtUpdatesUntil { get; init; }
+    /// <summary>Adopting the current version now passes the plan check (always true on a paid plan or the trial).</summary>
+    public bool CanAdopt { get; init; } = true;
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }

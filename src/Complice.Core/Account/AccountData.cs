@@ -42,7 +42,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
     public static readonly string[] Tables =
     [
         "business", "business-answers", "team", "employees", "policies-adopted", "signatures",
-        "obligation-records", "training", "posters", "new-hire-steps", "subscription",
+        "obligation-records", "training", "posters", "new-hire-steps", "subscription", "policy-purchases",
     ];
 
     private const int OwnerRequiredError = 50080;

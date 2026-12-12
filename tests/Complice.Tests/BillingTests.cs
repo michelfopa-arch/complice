@@ -46,6 +46,7 @@ public class BillingTests : IAsyncLifetime
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM billing.PolicyPurchase WHERE TenantId = @TenantId;
             DELETE FROM billing.Subscription WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
@@ -130,5 +131,84 @@ public class BillingTests : IAsyncLifetime
         await _billing.SetCustomerAsync(_tenantId, $"cus_{_suffix}");
 
         Assert.Equal($"cus_{_suffix}", (await _billing.GetPlanAsync(_tenantId))!.StripeCustomerId);
+    }
+
+    // --- Policies bought once (roadmap #23) ---
+
+    private PaidPurchase Purchase(string id, string? templateCode, DateTime? when = null) =>
+        new(_tenantId, templateCode, templateCode is null ? 9900 : 4900, "cad", $"cs_test_{_suffix}_{id}", $"pi_{_suffix}_{id}", when ?? DateTime.UtcNow);
+
+    private async Task<PolicySummary> PolicyAsync(string templateCode) =>
+        (await _policies.ListAsync(_tenantId)).Single(p => p.TemplateCode == templateCode);
+
+    [Fact]
+    public async Task A_policy_bought_once_is_adopted_on_the_free_plan_without_using_up_the_free_policy()
+    {
+        await AgeAsync(15);
+        Assert.True(await _billing.RecordPurchaseAsync(Purchase("1", "violence_policy")));
+
+        Assert.Equal(AdoptStatus.Adopted, (await AdoptAsync("harassment_policy")).Status);   // the one free policy
+        Assert.Equal(AdoptStatus.Adopted, (await AdoptAsync("violence_policy")).Status);     // bought
+        Assert.Equal(AdoptStatus.PlanRequired, (await AdoptAsync("ohs_policy")).Status);     // neither
+
+        var violence = await PolicyAsync("violence_policy");
+        Assert.True(violence.CanAdopt);
+        Assert.Equal(DateTime.UtcNow.AddMonths(Purchases.UpdateMonths).Date, violence.BoughtUpdatesUntil!.Value.Date);
+        Assert.False((await PolicyAsync("ohs_policy")).CanAdopt);
+        Assert.Null((await PolicyAsync("ohs_policy")).BoughtUpdatesUntil);
+
+        var listed = Assert.Single(await _billing.ListPurchasesAsync(_tenantId));
+        Assert.Equal(("violence_policy", 4900, "CAD"), (listed.TemplateCode, listed.AmountCents, listed.Currency));
+    }
+
+    [Fact]
+    public async Task A_purchase_is_recorded_once_per_checkout_session_and_only_for_a_policy_of_the_province()
+    {
+        Assert.True(await _billing.RecordPurchaseAsync(Purchase("1", "violence_policy")));
+        Assert.False(await _billing.RecordPurchaseAsync(Purchase("1", "violence_policy")));   // the webhook after the return page
+        Assert.Single(await _billing.ListPurchasesAsync(_tenantId));
+
+        var error = await Assert.ThrowsAsync<Microsoft.Data.SqlClient.SqlException>(() => _billing.RecordPurchaseAsync(Purchase("2", "no_such_policy")));
+        Assert.Equal(50100, error.Number);
+    }
+
+    [Fact]
+    public async Task Every_policy_bought_once_unlocks_them_all_until_it_is_refunded()
+    {
+        await AgeAsync(15);
+        Assert.True(await _billing.RecordPurchaseAsync(Purchase("all", null)));
+        Assert.All(await _policies.ListAsync(_tenantId), p => Assert.True(p.CanAdopt));
+        Assert.Equal(AdoptStatus.Adopted, (await AdoptAsync("violence_policy")).Status);
+        Assert.Equal(AdoptStatus.Adopted, (await AdoptAsync("ohs_policy")).Status);
+
+        Assert.True(await _billing.RefundPurchaseAsync(_tenantId, $"pi_{_suffix}_all"));
+        Assert.False(await _billing.RefundPurchaseAsync(_tenantId, $"pi_{_suffix}_all"));   // already refunded
+        Assert.Equal(AdoptStatus.PlanRequired, (await AdoptAsync("harassment_policy")).Status);
+        Assert.NotNull(Assert.Single(await _billing.ListPurchasesAsync(_tenantId)).RefundedUtc);
+    }
+
+    [Fact]
+    public async Task New_versions_are_included_for_12_months_after_buying()
+    {
+        await AgeAsync(15);
+        await AdoptAsync("harassment_policy");   // the free policy is used, so only a purchase can unlock another one
+        var published = (await PolicyAsync("violence_policy")).CurrentPublishedOn;
+
+        // Bought 13 months before the current version came out: its updates ended a month before it.
+        await _billing.RecordPurchaseAsync(Purchase("old", "violence_policy", published.AddMonths(-13)));
+        Assert.False((await PolicyAsync("violence_policy")).CanAdopt);
+        Assert.Equal(AdoptStatus.PlanRequired, (await AdoptAsync("violence_policy")).Status);
+
+        // Bought 11 months before: the current version is still included.
+        await _billing.RecordPurchaseAsync(Purchase("recent", "violence_policy", published.AddMonths(-11)));
+        Assert.True((await PolicyAsync("violence_policy")).CanAdopt);
+        Assert.Equal(AdoptStatus.Adopted, (await AdoptAsync("violence_policy")).Status);
+    }
+
+    [Fact]
+    public void Prices_are_found_by_lookup_key()
+    {
+        Assert.Equal("complice_on_policy_once", Purchases.LookupKey("ON", "violence_policy"));
+        Assert.Equal("complice_on_policies_all_once", Purchases.LookupKey("ON", null));
     }
 }

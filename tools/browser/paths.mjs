@@ -366,27 +366,40 @@ step('Reminder email and email preferences', async () => {
   await expectAlert(stop);
 }, ['Sign up and set up the business']);
 
-step('Billing page and Stripe checkout', async () => {
+// Clicks a button that leads to Stripe Checkout and returns where the app sent the browser. Stops at Stripe's
+// door: the browser follows redirects without asking the route, so the route answers the app's own POST and keeps
+// its redirect to read; the browser never goes to Stripe and nothing is paid.
+async function stripeRedirect(page, button, handler) {
+  let location = null;
+  const toApp = new RegExp(`handler=${handler}`, 'i');
+  await page.route(toApp, async route => {
+    const response = await route.fetch({ maxRedirects: 0 });
+    location = response.headers().location ?? `status ${response.status()}`;
+    await route.fulfill({ status: 200, contentType: 'text/plain', body: 'Stopped before Stripe by the release check.' });
+  });
+  await page.locator(button).first().click();
+  for (let i = 0; i < 80 && !location; i++) await sleep(250);
+  await page.unroute(toApp);
+  return location;
+}
+
+step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', async () => {
   const page = await open(owner.context, '/en/app/billing');
-  const checkout = page.locator('form[action*="handler=Checkout"] button[type=submit]');
-  if (!(await checkout.count())) {
+  const subscribe = 'form[action*="handler=Checkout"] button[type=submit]';
+  if (!(await page.locator(subscribe).count())) {
     check(await page.locator('.text-danger').count() > 0, 'no checkout button and no "payments not set up" note');
     return;   // Stripe keys not set on this computer: the page says so
   }
-  // Stops at Stripe's door: the redirect must go to Stripe Checkout (test mode on this computer), nothing is paid.
-  // The browser follows redirects without asking the route, so the route answers the app's own POST and keeps its
-  // redirect to read; the browser never goes to Stripe.
-  let stripe = null;
-  const toCheckout = /handler=Checkout/i;
-  await page.route(toCheckout, async route => {
-    const response = await route.fetch({ maxRedirects: 0 });
-    stripe = response.headers().location ?? `status ${response.status()}`;
-    await route.fulfill({ status: 200, contentType: 'text/plain', body: 'Stopped before Stripe by the release check.' });
-  });
-  await checkout.click();
-  for (let i = 0; i < 80 && !stripe; i++) await sleep(250);
-  await page.unroute(toCheckout);
-  check(stripe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${stripe}, not Stripe Checkout`);
+  const toSubscribe = await stripeRedirect(page, subscribe, 'Checkout');
+  check(toSubscribe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${toSubscribe}, not Stripe Checkout`);
+
+  // Roadmap #23: one policy ($49) or every policy ($99), paid once.
+  await open(owner.context, '/en/app/billing');
+  const buyOne = '#once form:has(input[name=code]) button[type=submit]';
+  check(await page.locator(buyOne).count() >= 5, 'the billing page does not offer each policy once');
+  check((await page.locator('#once').innerText()).includes('$99'), 'the billing page does not offer every policy for $99');
+  const toBuy = await stripeRedirect(page, buyOne, 'Buy');
+  check(toBuy?.startsWith('https://checkout.stripe.com/'), `the buy button led to ${toBuy}, not Stripe Checkout`);
 }, ['Sign up and set up the business']);
 
 step('Admin page for an operator', async () => {

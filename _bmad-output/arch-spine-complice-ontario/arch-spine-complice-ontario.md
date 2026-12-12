@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-28
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-29
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -337,6 +337,17 @@ flowchart LR
   - **Own data only:** every business a check creates starts with "E2E check" or "A11y check" and every address with "e2e-check-" or "a11y-check-". `Remove-TestData` purges them (rows as `Tenant_Purge`, files as the retention worker) before and after each run, so a crashed run is cleaned up by the next.
   - **Release:** only from a green run, on a commit with nothing uncommitted.
 - **Why:** roadmap item #22 (2026-12-12). Its first run found a garbled "Â·" on the dashboard and long-time employees listed as owed the written job information, which applies only to people hired since July 1, 2025; both are fixed and now have tests.
+
+### AD-29 — A policy can be bought once, with 12 months of new versions `[ADOPTED]`
+- **Binds:** `billing.PolicyPurchase`, `billing.fn_PolicyBought`, `tenant.Policy_Adopt`, `tenant.Policy_List`, `StripeBilling`, `Pages/App/Billing`, `Pages/App/Policies`, `scripts/stripe-setup.ps1`
+- **Prevents:** losing the owner who needs one policy and will never subscribe; a purchase that unlocks more than was paid for; a payment that does not unlock anything.
+- **Rule:**
+  - **What is sold (owner decision, 2026-12-12):** one policy for $49 or every policy of the province for $99, CAD, no tax yet. Stripe prices `complice_on_policy_once` and `complice_on_policies_all_once`, made by `stripe-setup.ps1`. Document only: filling in, adopting, PDF and the printed sheet. E-signatures, reminders and the binder stay in the monthly plans.
+  - **Updates:** a purchase covers every version of the policy published on or before 12 months after buying (`UpdatesUntilUtc`). After that, buy again or subscribe.
+  - **One rule, in the database:** on the free plan `Policy_Adopt` accepts a version that is bought, or the one free policy; bought policies do not use up the free one. `Policy_List` returns `CanAdopt` and `BoughtUpdatesUntil` from the same rule, so pages never decide it themselves.
+  - **Payment:** Stripe Checkout in `payment` mode on the business's Stripe customer, with an invoice (receipt) and the business and policy in the metadata. The purchase is recorded once per Checkout session, from the return page (session read back) or the `checkout.session.completed` webhook, whichever comes first. A charge refunded in full (`charge.refunded`) ends the purchase; the business is read from the payment's metadata, because a connection without a business sees no purchases.
+  - **Isolation:** `billing.PolicyPurchase` is under Row-Level Security (filter and block predicates), purged with the business and included in the data export.
+- **Why:** roadmap item #23 (2026-12-12). A real test-mode payment (card 4242) was checked once from the policies page through Stripe Checkout back to an unlocked policy.
 
 
 ## Consistency conventions

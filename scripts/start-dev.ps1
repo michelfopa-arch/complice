@@ -68,7 +68,7 @@ if ($stripeLine -and (Get-Command stripe -ErrorAction SilentlyContinue)) {
     $stripeKey = $stripeLine.Substring("Stripe:SecretKey = ".Length)
     $listener = Start-Process stripe -PassThru -WindowStyle Hidden -ArgumentList @(
         "listen", "--forward-to", "$url/stripe/webhook", "--skip-verify", "--api-key", $stripeKey,
-        "--events", "customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,customer.subscription.paused,customer.subscription.resumed")
+        "--events", "customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,customer.subscription.paused,customer.subscription.resumed,checkout.session.completed,checkout.session.async_payment_succeeded,charge.refunded")
     Write-Step "Stripe test events are forwarded to $url/stripe/webhook"
 }
 

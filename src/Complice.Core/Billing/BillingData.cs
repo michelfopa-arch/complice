@@ -24,6 +24,43 @@ public static class Plans
     public static string LookupKey(string jurisdictionCode, string plan) => $"complice_{jurisdictionCode.ToLowerInvariant()}_{plan}_monthly";
 }
 
+/// <summary>
+/// Policies bought once, without a subscription (roadmap #23, decided 2026-12-12): one policy or every policy, with new
+/// versions included for 12 months. Stripe prices carry the lookup keys below, created by scripts/stripe-setup.ps1.
+/// </summary>
+public static class Purchases
+{
+    /// <summary>Months of new versions included after buying.</summary>
+    public const int UpdateMonths = 12;
+
+    /// <summary>The Checkout metadata value for "every policy".</summary>
+    public const string AllPolicies = "all";
+
+    public static string LookupKey(string jurisdictionCode, string? templateCode) =>
+        $"complice_{jurisdictionCode.ToLowerInvariant()}_{(templateCode is null ? "policies_all" : "policy")}_once";
+}
+
+/// <summary>A one-time purchase (billing.PolicyPurchase_List). TemplateCode NULL: every policy.</summary>
+public sealed record PolicyPurchase
+{
+    public int PolicyPurchaseId { get; init; }
+    public string? TemplateCode { get; init; }
+    public string? TitleEn { get; init; }
+    public string? TitleFr { get; init; }
+    public int AmountCents { get; init; }
+    public string Currency { get; init; } = "CAD";
+    public DateTime PurchasedUtc { get; init; }
+    public DateTime UpdatesUntilUtc { get; init; }
+    public DateTime? RefundedUtc { get; init; }
+
+    public bool IsAllPolicies => TemplateCode is null;
+    public string? Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+}
+
+/// <summary>A paid Stripe Checkout session for a one-time purchase, reduced to what billing.PolicyPurchase keeps.</summary>
+public sealed record PaidPurchase(
+    int TenantId, string? TemplateCode, int AmountCents, string Currency, string CheckoutSessionId, string? PaymentIntentId, DateTime PurchasedUtc);
+
 /// <summary>A business's plan and subscription (billing.Plan_Get).</summary>
 public sealed record PlanInfo
 {
@@ -90,6 +127,33 @@ public sealed class BillingData(SqlConnectionFactory connections)
             StripeCustomerId = e.CustomerId, StripeSubscriptionId = e.SubscriptionId, e.PlanCode, e.Status,
             e.CurrentPeriodEndUtc, e.CancelAtPeriodEnd,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>Records a paid purchase once per Checkout session. True when recorded now, false when it already was.</summary>
+    public async Task<bool> RecordPurchaseAsync(PaidPurchase purchase, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(purchase.TenantId, cancellationToken);
+        return await connection.QuerySingleAsync<bool>(new CommandDefinition("billing.PolicyPurchase_Record", new
+        {
+            purchase.TenantId, purchase.TemplateCode, purchase.AmountCents, purchase.Currency,
+            StripeCheckoutSessionId = purchase.CheckoutSessionId, StripePaymentIntentId = purchase.PaymentIntentId, purchase.PurchasedUtc,
+        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>A purchase fully refunded in Stripe stops counting. True when one was found.</summary>
+    public async Task<bool> RefundPurchaseAsync(int tenantId, string paymentIntentId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<int>(new CommandDefinition("billing.PolicyPurchase_Refund",
+            new { TenantId = tenantId, StripePaymentIntentId = paymentIntentId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) > 0;
+    }
+
+    public async Task<IReadOnlyList<PolicyPurchase>> ListPurchasesAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return (await connection.QueryAsync<PolicyPurchase>(new CommandDefinition("billing.PolicyPurchase_List",
+            new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
     }
 
     internal static bool IsPlanRequired(SqlException ex) => ex.Number == PlanRequiredError;

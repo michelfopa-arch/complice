@@ -15,6 +15,10 @@
 {
     <div class="alert alert-success">@(plan.Access == Access.Paid ? T["BillingThanks"] : T["BillingThanksPending"])</div>
 }
+@if (Model.JustBought)
+{
+    <div class="alert alert-success">@T["OnceThanks"]</div>
+}
 @if (Model.Message is { } message)
 {
     <div class="alert alert-warning">@message</div>
@@ -88,4 +92,73 @@
         }
     }
 </div>
+
+@if (plan.Access != Access.Paid)
+{
+    @* Roadmap #23: a policy bought once, without a subscription. *@
+    <section id="once" class="border rounded p-4 bg-white mb-4" aria-labelledby="once-title">
+        <h2 id="once-title" class="h5">@T["OnceTitle"]</h2>
+        <p class="small text-muted">@T["OnceIntro", Purchases.UpdateMonths]</p>
+        @if (!Model.PaymentsReady)
+        {
+            <p class="small text-danger mb-0">@T["BillingNotSetUp"]</p>
+        }
+        else if (!Model.ToBuy.Any())
+        {
+            <p class="small mb-0">@T["OnceNothingLeft"]</p>
+        }
+        else
+        {
+            <ul class="list-group mb-3">
+                @foreach (var policy in Model.ToBuy)
+                {
+                    <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <span>
+                            @policy.Title(culture)
+                            @if (policy.IsRequired)
+                            {
+                                <span class="small text-danger-emphasis d-block">@T["PolicyRequired"]</span>
+                            }
+                        </span>
+                        <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
+                            <input type="hidden" name="code" value="@policy.TemplateCode" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                @T[policy.BoughtUpdatesUntil is null ? "OnceBuy" : "OnceBuyAgain", T["PriceOnePolicy"]]
+                            </button>
+                        </form>
+                    </li>
+                }
+            </ul>
+            @if (Model.OfferAll)
+            {
+                <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
+                    <button type="submit" class="btn text-white bg-brand">@T["OnceAll", Model.Policies.Count, T["PriceAllPolicies"]]</button>
+                </form>
+                <p class="small text-muted mt-2 mb-0">@T["OnceAllHint"]</p>
+            }
+        }
+    </section>
+}
+
+@if (Model.Purchases.Any())
+{
+    <section class="mb-4" aria-labelledby="purchases-title">
+        <h2 id="purchases-title" class="h5">@T["PurchasesTitle"]</h2>
+        <ul class="list-group">
+            @foreach (var purchase in Model.Purchases)
+            {
+                <li class="list-group-item">
+                    <span class="fw-semibold">@(purchase.IsAllPolicies ? T["PurchaseAll"].Value : purchase.Title(culture))</span>
+                    <span class="small text-muted d-block">
+                        @T["PurchaseLine", OntarioClock.FromUtc(purchase.PurchasedUtc).ToLongText(), OntarioClock.FromUtc(purchase.UpdatesUntilUtc).ToLongText()]
+                        @if (purchase.RefundedUtc is not null)
+                        {
+                            <span class="badge text-bg-secondary ms-1">@T["PurchaseRefunded"]</span>
+                        }
+                    </span>
+                </li>
+            }
+        </ul>
+    </section>
+}
 <p class="small text-muted">@T["BillingTaxNote"]</p>

@@ -35,10 +35,23 @@
                         {
                             <span class="badge text-bg-secondary">@T["PolicyNotAdopted"]</span>
                         }
+                        @if (policy.BoughtUpdatesUntil is { } boughtUntil)
+                        {
+                            <span class="badge text-bg-light border ms-1">@T["PolicyBought", OntarioClock.FromUtc(boughtUntil).ToLongText()]</span>
+                        }
                     </div>
                 </div>
                 <div class="d-flex flex-column align-items-end gap-1">
-                    @if (policy.IsOutdated)
+                    @if (!policy.CanAdopt)
+                    {
+                        @* Free plan, its one policy used: buy this one once (roadmap #23) or subscribe. *@
+                        <form method="post" asp-page="/App/Billing" asp-page-handler="Buy" asp-route-culture="@culture">
+                            <input type="hidden" name="code" value="@policy.TemplateCode" />
+                            <button type="submit" class="btn btn-sm text-white bg-brand">@T["PolicyBuyOnce", T["PriceOnePolicy"]]</button>
+                        </form>
+                        <a asp-page="/App/Billing" asp-route-culture="@culture" class="small">@T["PolicyOrSubscribe"]</a>
+                    }
+                    else if (policy.IsOutdated)
                     {
                         <a asp-page="/App/PolicyUpdate" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm btn-warning">
                             @T["UpdSeeChanges"]

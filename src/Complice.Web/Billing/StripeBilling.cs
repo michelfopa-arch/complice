@@ -58,6 +58,59 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
         return session.Url;
     }
 
+    /// <summary>
+    /// Starts a Stripe Checkout that pays once for one policy (<paramref name="templateCode"/>) or every policy (null),
+    /// roadmap #23. Stripe makes an invoice for it, so the owner gets a receipt. Comes back with the session id.
+    /// </summary>
+    public async Task<string> PurchaseCheckoutUrlAsync(
+        int tenantId, PlanInfo plan, string jurisdictionCode, string? templateCode, string legalName, string email,
+        string language, string returnUrl, CancellationToken cancellationToken)
+    {
+        var customerId = plan.StripeCustomerId ?? await CreateCustomerAsync(tenantId, legalName, email, language, cancellationToken);
+        var metadata = new Dictionary<string, string>
+        {
+            ["tenant_id"] = tenantId.ToString(), ["purchase"] = templateCode ?? Purchases.AllPolicies,
+        };
+        var session = await new SessionService(Client).CreateAsync(new SessionCreateOptions
+        {
+            Mode = "payment",
+            Customer = customerId,
+            ClientReferenceId = tenantId.ToString(),
+            LineItems = [new SessionLineItemOptions { Price = await PriceIdByKeyAsync(Purchases.LookupKey(jurisdictionCode, templateCode), cancellationToken), Quantity = 1 }],
+            Metadata = metadata,
+            PaymentIntentData = new SessionPaymentIntentDataOptions { Metadata = metadata },
+            InvoiceCreation = new SessionInvoiceCreationOptions { Enabled = true },
+            AllowPromotionCodes = true,
+            Locale = language == "fr" ? "fr-CA" : "en",
+            SuccessUrl = returnUrl + "?purchase={CHECKOUT_SESSION_ID}",
+            CancelUrl = returnUrl,
+        }, cancellationToken: cancellationToken);
+        return session.Url;
+    }
+
+    /// <summary>
+    /// Reads a Checkout session back when the owner returns from paying, and records the purchase if it is paid and
+    /// belongs to <paramref name="tenantId"/>, so the policy unlocks without waiting for the webhook.
+    /// </summary>
+    public async Task<bool> SyncPurchaseAsync(int tenantId, string sessionId, CancellationToken cancellationToken)
+    {
+        var session = await new SessionService(Client).GetAsync(sessionId, cancellationToken: cancellationToken);
+        if (ToPurchase(session) is not { } purchase || purchase.TenantId != tenantId) return false;
+        await billing.RecordPurchaseAsync(purchase, cancellationToken);
+        return true;
+    }
+
+    /// <summary>A paid one-time Checkout session made by <see cref="PurchaseCheckoutUrlAsync"/>, else null.</summary>
+    internal static PaidPurchase? ToPurchase(Session session)
+    {
+        if (session.Mode != "payment" || session.PaymentStatus != "paid") return null;
+        if (!session.Metadata.TryGetValue("tenant_id", out var value) || !int.TryParse(value, out var tenantId)) return null;
+        if (!session.Metadata.TryGetValue("purchase", out var what) || string.IsNullOrWhiteSpace(what)) return null;
+        return new PaidPurchase(
+            tenantId, what == Purchases.AllPolicies ? null : what, (int)(session.AmountTotal ?? 0), session.Currency ?? "cad",
+            session.Id, session.PaymentIntentId, session.Created);
+    }
+
     /// <summary>The Stripe Customer Portal: change card, see invoices, cancel.</summary>
     public async Task<string> PortalUrlAsync(string customerId, string returnUrl, CancellationToken cancellationToken)
     {
@@ -119,6 +172,17 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
 
         // Throws StripeException when the signature is wrong or too old (replayed).
         var stripeEvent = EventUtility.ConstructEvent(json, signature, options.WebhookSecret, throwOnApiVersionMismatch: false);
+
+        // One-time purchases (roadmap #23): recorded once per session, stopped when fully refunded.
+        if (stripeEvent.Type is "checkout.session.completed" or "checkout.session.async_payment_succeeded" && stripeEvent.Data.Object is Session session)
+        {
+            return ToPurchase(session) is { } purchase && await billing.RecordPurchaseAsync(purchase, cancellationToken);
+        }
+        if (stripeEvent.Type == "charge.refunded" && stripeEvent.Data.Object is Charge charge)
+        {
+            return await RefundAsync(charge, cancellationToken);
+        }
+
         if (stripeEvent.Data.Object is not Subscription subscription || !stripeEvent.Type.StartsWith("customer.subscription.", StringComparison.Ordinal))
         {
             return false;
@@ -126,6 +190,19 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
 
         var tenantId = subscription.Metadata.TryGetValue("tenant_id", out var value) && int.TryParse(value, out var id) ? id : (int?)null;
         return await billing.ApplyEventAsync(ToEvent(stripeEvent.Id, stripeEvent.Type, stripeEvent.Created, subscription, tenantId), cancellationToken);
+    }
+
+    /// <summary>
+    /// A charge refunded in full: the purchase it paid stops counting. The business is read from the payment's
+    /// metadata, since a connection without a business sees no purchases (Row-Level Security). Partial refunds keep it.
+    /// </summary>
+    private async Task<bool> RefundAsync(Charge charge, CancellationToken cancellationToken)
+    {
+        if (!charge.Refunded || charge.PaymentIntentId is not { } paymentIntentId) return false;
+        var intent = await new PaymentIntentService(Client).GetAsync(paymentIntentId, cancellationToken: cancellationToken);
+        if (!intent.Metadata.ContainsKey("purchase")
+            || !intent.Metadata.TryGetValue("tenant_id", out var value) || !int.TryParse(value, out var tenantId)) return false;
+        return await billing.RefundPurchaseAsync(tenantId, paymentIntentId, cancellationToken);
     }
 
     private static StripeSubscriptionEvent ToEvent(string id, string type, DateTime createdUtc, Subscription subscription, int? tenantId)
@@ -157,9 +234,11 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing)
         return customer.Id;
     }
 
-    private async Task<string> PriceIdAsync(string jurisdictionCode, string planCode, CancellationToken cancellationToken)
+    private Task<string> PriceIdAsync(string jurisdictionCode, string planCode, CancellationToken cancellationToken) =>
+        PriceIdByKeyAsync(Plans.LookupKey(jurisdictionCode, planCode), cancellationToken);
+
+    private async Task<string> PriceIdByKeyAsync(string key, CancellationToken cancellationToken)
     {
-        var key = Plans.LookupKey(jurisdictionCode, planCode);
         if (_priceIds.TryGetValue(key, out var cached)) return cached;
 
         var prices = await new PriceService(Client).ListAsync(

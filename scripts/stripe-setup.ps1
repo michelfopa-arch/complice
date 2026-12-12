@@ -5,6 +5,7 @@
 .DESCRIPTION
   Everything goes through the Stripe API with your secret key; nothing is clicked in the dashboard.
   - Products and prices (CAD, monthly), found again by lookup key: complice_on_essentials_monthly, complice_on_plus_monthly.
+  - One-time prices (roadmap #23): complice_on_policy_once ($49, one policy), complice_on_policies_all_once ($99, every policy).
   - Customer Portal settings (change card, invoices, cancel at period end), tagged metadata app=complice.
   - Target Local: stores the key and the "stripe listen" webhook secret in this laptop's user secrets.
     scripts/start-dev.ps1 then forwards Stripe events to https://localhost:7180/stripe/webhook.
@@ -33,8 +34,14 @@ $plans = @(
     @{ Code = "essentials"; Name = "Complice Essentials (Ontario)"; Amount = 2900; Description = "Fewer than 25 employees" },
     @{ Code = "plus";       Name = "Complice Plus (Ontario)";       Amount = 5900; Description = "25 to 99 employees" }
 )
+# Policies bought once (decided 2026-12-12): Recurring = $false makes a one-time price.
+$plans += @(
+    @{ Code = "policy";       Key = "complice_on_policy_once";       Name = "Complice policy, bought once (Ontario)";       Amount = 4900; Description = "One policy, new versions for 12 months"; Recurring = $false },
+    @{ Code = "policies_all"; Key = "complice_on_policies_all_once"; Name = "Complice, every policy bought once (Ontario)"; Amount = 9900; Description = "Every policy, new versions for 12 months"; Recurring = $false }
+)
 $events = @("customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted",
-            "customer.subscription.paused", "customer.subscription.resumed")
+            "customer.subscription.paused", "customer.subscription.resumed",
+            "checkout.session.completed", "checkout.session.async_payment_succeeded", "charge.refunded")
 
 if (-not (Get-Command stripe -ErrorAction SilentlyContinue)) { throw "The Stripe CLI is missing. Run ./scripts/install-tools.ps1 first." }
 
@@ -82,9 +89,10 @@ function Invoke-Stripe([string]$method, [string]$path, [string[]]$data = @()) {
 
 # 2. Products and prices, found again by lookup key.
 foreach ($plan in $plans) {
-    $lookupKey = "complice_on_$($plan.Code)_monthly"
+    $lookupKey = if ($plan.Key) { $plan.Key } else { "complice_on_$($plan.Code)_monthly" }
+    $recurring = $plan.Recurring -ne $false
     $existing = (Invoke-Stripe "get" "/v1/prices" @("lookup_keys[]=$lookupKey", "active=true")).data | Select-Object -First 1
-    if ($existing -and $existing.unit_amount -eq $plan.Amount -and $existing.currency -eq "cad") {
+    if ($existing -and $existing.unit_amount -eq $plan.Amount -and $existing.currency -eq "cad" -and [bool]$existing.recurring -eq $recurring) {
         Write-Host "Price $lookupKey is ready ($($existing.id))." -ForegroundColor DarkGray
         continue
     }
@@ -98,8 +106,10 @@ foreach ($plan in $plans) {
     }
 
     # A new amount means a new price; the lookup key moves to it and older subscriptions keep their price.
-    $price = Invoke-Stripe "post" "/v1/prices" @("product=$($product.id)", "unit_amount=$($plan.Amount)", "currency=cad",
-        "recurring[interval]=month", "lookup_key=$lookupKey", "transfer_lookup_key=true", "metadata[app]=complice")
+    $priceData = @("product=$($product.id)", "unit_amount=$($plan.Amount)", "currency=cad",
+        "lookup_key=$lookupKey", "transfer_lookup_key=true", "metadata[app]=complice")
+    if ($recurring) { $priceData += "recurring[interval]=month" }
+    $price = Invoke-Stripe "post" "/v1/prices" $priceData
     Write-Host "Created price $lookupKey ($($price.id))." -ForegroundColor Green
 }
 

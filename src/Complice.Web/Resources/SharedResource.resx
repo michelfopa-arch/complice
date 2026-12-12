@@ -706,7 +706,7 @@
     <value>Free plan</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>You keep your obligations list and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders.</value>
+    <value>You keep your obligations list and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders, or buy a policy once.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>Subscribe to {0}</value>
@@ -745,7 +745,7 @@
     <value>Prices in Canadian dollars. No sales tax is charged at this time.</value>
   </data>
   <data name="PlanRequiredPolicy" xml:space="preserve">
-    <value>The free plan includes one policy. Subscribe to adopt more.</value>
+    <value>The free plan includes one policy. Buy this one once or subscribe to adopt more.</value>
   </data>
   <data name="PlanRequiredSignatures" xml:space="preserve">
     <value>Collecting signatures is part of the paid plan.</value>
@@ -3018,4 +3018,21 @@
   <data name="ErrorReference" xml:space="preserve">
     <value>Reference: {0}</value>
   </data>
+  <data name="OnceTitle" xml:space="preserve"><value>Or pay once</value></data>
+  <data name="OnceIntro" xml:space="preserve"><value>Buy a policy once, without a subscription: you fill it in, adopt it and print it, and you get its new versions for {0} months. Employee e-signatures, reminders and the binder come with a monthly plan.</value></data>
+  <data name="OnceBuy" xml:space="preserve"><value>Buy · {0}</value></data>
+  <data name="OnceBuyAgain" xml:space="preserve"><value>Buy again · {0}</value></data>
+  <data name="OnceAll" xml:space="preserve"><value>Every policy ({0}) · {1}</value></data>
+  <data name="OnceAllHint" xml:space="preserve"><value>Every policy Complice has for your province, including those you may need as your business grows.</value></data>
+  <data name="OnceNothingLeft" xml:space="preserve"><value>You already bought every policy.</value></data>
+  <data name="OnceThanks" xml:space="preserve"><value>Thank you for your purchase. It is listed below and you can adopt the policy now. If it is not listed yet, refresh the page in a minute.</value></data>
+  <data name="PriceOnePolicy" xml:space="preserve"><value>$49</value></data>
+  <data name="PriceAllPolicies" xml:space="preserve"><value>$99</value></data>
+  <data name="PurchasesTitle" xml:space="preserve"><value>Your purchases</value></data>
+  <data name="PurchaseAll" xml:space="preserve"><value>Every policy</value></data>
+  <data name="PurchaseLine" xml:space="preserve"><value>Bought on {0} · new versions included until {1}</value></data>
+  <data name="PurchaseRefunded" xml:space="preserve"><value>Refunded</value></data>
+  <data name="PolicyBought" xml:space="preserve"><value>Bought · new versions until {0}</value></data>
+  <data name="PolicyBuyOnce" xml:space="preserve"><value>Buy once · {0}</value></data>
+  <data name="PolicyOrSubscribe" xml:space="preserve"><value>or subscribe</value></data>
 </root>

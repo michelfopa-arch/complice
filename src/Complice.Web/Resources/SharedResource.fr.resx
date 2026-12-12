@@ -706,7 +706,7 @@
     <value>Forfait gratuit</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>Vous gardez votre liste d&apos;obligations et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels.</value>
+    <value>Vous gardez votre liste d&apos;obligations et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels, ou achetez une politique une seule fois.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>M&apos;abonner à {0}</value>
@@ -745,7 +745,7 @@
     <value>Prix en dollars canadiens. Aucune taxe de vente n&apos;est facturée pour le moment.</value>
   </data>
   <data name="PlanRequiredPolicy" xml:space="preserve">
-    <value>Le forfait gratuit comprend une politique. Abonnez-vous pour en adopter d&apos;autres.</value>
+    <value>Le forfait gratuit comprend une politique. Achetez celle-ci une seule fois ou abonnez-vous pour en adopter d&apos;autres.</value>
   </data>
   <data name="PlanRequiredSignatures" xml:space="preserve">
     <value>La collecte de signatures fait partie de l&apos;abonnement payant.</value>
@@ -3018,4 +3018,21 @@
   <data name="ErrorReference" xml:space="preserve">
     <value>Référence : {0}</value>
   </data>
+  <data name="OnceTitle" xml:space="preserve"><value>Ou payez une seule fois</value></data>
+  <data name="OnceIntro" xml:space="preserve"><value>Achetez une politique une seule fois, sans abonnement : vous la remplissez, l&apos;adoptez et l&apos;imprimez, et vous recevez ses nouvelles versions pendant {0} mois. Les signatures électroniques du personnel, les rappels et le cahier viennent avec un forfait mensuel.</value></data>
+  <data name="OnceBuy" xml:space="preserve"><value>Acheter · {0}</value></data>
+  <data name="OnceBuyAgain" xml:space="preserve"><value>Racheter · {0}</value></data>
+  <data name="OnceAll" xml:space="preserve"><value>Toutes les politiques ({0}) · {1}</value></data>
+  <data name="OnceAllHint" xml:space="preserve"><value>Toutes les politiques que Complice offre pour votre province, y compris celles dont vous pourriez avoir besoin en grandissant.</value></data>
+  <data name="OnceNothingLeft" xml:space="preserve"><value>Vous avez déjà acheté toutes les politiques.</value></data>
+  <data name="OnceThanks" xml:space="preserve"><value>Merci pour votre achat. Il figure ci-dessous et vous pouvez adopter la politique dès maintenant. S&apos;il n&apos;y figure pas encore, actualisez la page dans une minute.</value></data>
+  <data name="PriceOnePolicy" xml:space="preserve"><value>49 $</value></data>
+  <data name="PriceAllPolicies" xml:space="preserve"><value>99 $</value></data>
+  <data name="PurchasesTitle" xml:space="preserve"><value>Vos achats</value></data>
+  <data name="PurchaseAll" xml:space="preserve"><value>Toutes les politiques</value></data>
+  <data name="PurchaseLine" xml:space="preserve"><value>Achat du {0} · nouvelles versions comprises jusqu&apos;au {1}</value></data>
+  <data name="PurchaseRefunded" xml:space="preserve"><value>Remboursé</value></data>
+  <data name="PolicyBought" xml:space="preserve"><value>Achetée · nouvelles versions jusqu&apos;au {0}</value></data>
+  <data name="PolicyBuyOnce" xml:space="preserve"><value>Acheter une fois · {0}</value></data>
+  <data name="PolicyOrSubscribe" xml:space="preserve"><value>ou s&apos;abonner</value></data>
 </root>
