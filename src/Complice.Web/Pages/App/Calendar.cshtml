@@ -71,7 +71,7 @@ else
                     @foreach (var item in month)
                     {
                         <li class="d-flex gap-3 border-top py-2">
-                            <span class="text-nowrap fw-semibold" style="min-width:7.5rem">@item.Date.ToLongText()</span>
+                            <span class="text-nowrap fw-semibold date-col">@item.Date.ToLongText()</span>
                             <span>
                                 <span class="badge @Badge(item.Kind) me-1">@T["CalKind_" + item.Kind]</span>
                                 <a asp-page="@(item.IsTraining ? "/App/Training" : "/App/Obligation")" asp-route-culture="@culture" asp-route-code="@(item.IsTraining ? null : item.ObligationCode)">@item.Title(culture)</a>
@@ -98,7 +98,7 @@ else
                         var webcal = "webcal://" + url[(url.IndexOf("://", StringComparison.Ordinal) + 3)..];
                         <div class="alert alert-success small">
                             <p class="mb-2">@T["CalFeedCreated"]</p>
-                            <input class="form-control form-control-sm font-monospace mb-2" readonly value="@url" aria-label="@T["CalFeedAddressLabel"]" onclick="this.select()" />
+                            <input class="form-control form-control-sm font-monospace mb-2" readonly value="@url" aria-label="@T["CalFeedAddressLabel"]" data-select-all />
                             <a class="btn btn-sm btn-outline-secondary me-1 mb-1" href="@webcal">@T["CalOpenApp"]</a>
                             <a class="btn btn-sm btn-outline-secondary mb-1" href="https://calendar.google.com/calendar/render?cid=@Uri.EscapeDataString(webcal)" target="_blank" rel="noopener">@T["CalOpenGoogle"]</a>
                             <p class="mt-2 mb-0">@T["CalFeedKeepPrivate"]</p>
@@ -114,7 +114,7 @@ else
                         </p>
                     }
                     <form method="post" asp-page-handler="Feed" asp-route-culture="@culture" class="mb-3">
-                        <button type="submit" class="btn btn-sm text-white" style="background:#0f6e6a">
+                        <button type="submit" class="btn btn-sm text-white bg-brand">
                             @(Model.Feed is null ? T["CalFeedCreate"] : T["CalFeedReset"])
                         </button>
                         @if (Model.Feed is not null)

@@ -91,7 +91,7 @@
                     <textarea asp-for="Note" class="form-control" rows="2" maxlength="500"></textarea>
                     <div class="form-text">@T["NoteHint"]</div>
                 </div>
-                <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["MarkDoneButton"]</button>
+                <button type="submit" class="btn text-white bg-brand">@T["MarkDoneButton"]</button>
             </form>
 
             @if (obligation.CompletedOn is not null)

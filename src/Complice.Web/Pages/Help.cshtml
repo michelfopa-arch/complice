@@ -57,7 +57,7 @@
                             <input asp-for="Website" tabindex="-1" autocomplete="off" />
                         </div>
                         <input type="hidden" asp-for="PagePath" value="@(Model.PagePath ?? $"/{Model.Culture}/help")" />
-                        <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["ContactSend"]</button>
+                        <button type="submit" class="btn text-white mt-3 bg-brand">@T["ContactSend"]</button>
                         <p class="small text-muted mt-2 mb-0">@T["ContactPrivacy"] <a asp-page="/Legal/Privacy" asp-route-culture="@Model.Culture">@T["LegalPrivacyTitle"]</a></p>
                     </form>
                 }

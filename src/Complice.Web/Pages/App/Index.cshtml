@@ -134,8 +134,8 @@ else
             <div class="border rounded p-3 h-100">
                 <div class="text-muted small">@T["ProgressLabel"]</div>
                 <div class="fs-3 fw-bold">@Model.DoneCount / @Model.Obligations.Count</div>
-                <div class="progress" role="progressbar" aria-label="@T["ProgressLabel"]" aria-valuenow="@Model.PercentDone" aria-valuemin="0" aria-valuemax="100" style="height:8px">
-                    <div class="progress-bar" style="width:@(Model.PercentDone)%;background:#0f6e6a"></div>
+                <div class="progress progress-8" role="progressbar" aria-label="@T["ProgressLabel"]" aria-valuenow="@Model.PercentDone" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-brand" data-progress="@Model.PercentDone"></div>
                 </div>
                 <div class="small text-muted mt-1">@(toDo == 0 ? T["AllDone"] : T["StillToDo", toDo])</div>
             </div>
@@ -177,7 +177,7 @@ else
             <div class="fw-semibold">@T["BinderDownload"]</div>
             <div class="small text-muted">@T["BinderHint"]</div>
         </div>
-        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white" style="background:#0f6e6a">@T["BinderOpen"]</a>
+        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white bg-brand">@T["BinderOpen"]</a>
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">

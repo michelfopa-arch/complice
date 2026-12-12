@@ -59,7 +59,7 @@
             <p class="text-muted">@T["BillingFreeHint"]</p>
         }
 
-        <div class="border rounded p-3 mb-3" style="border-color:#0f6e6a !important">
+        <div class="border rounded p-3 mb-3 border-brand">
             <div class="fw-semibold">@T["PlanName_" + offer] · @Model.Price(offer)</div>
             <div class="small text-muted mb-2">@T["PlanFor_" + offer]</div>
             <ul class="small mb-3">
@@ -71,7 +71,7 @@
             @if (Model.PaymentsReady)
             {
                 <form method="post" asp-page-handler="Checkout" asp-route-culture="@culture">
-                    <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["BillingSubscribe", T["PlanName_" + offer]]</button>
+                    <button type="submit" class="btn text-white bg-brand">@T["BillingSubscribe", T["PlanName_" + offer]]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>
             }

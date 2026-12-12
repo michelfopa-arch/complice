@@ -19,7 +19,7 @@
                     {
                         var text = guide.Text(culture);
                         <li class="mb-3">
-                            <a class="fw-semibold" style="color:#0f6e6a" asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@text.Title</a>
+                            <a class="fw-semibold text-brand" asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@text.Title</a>
                             <div class="small text-muted">@text.Description</div>
                         </li>
                     }

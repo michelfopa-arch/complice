@@ -46,7 +46,7 @@
                     }
                     else
                     {
-                        <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm text-white" style="background:#0f6e6a">
+                        <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm text-white bg-brand">
                             @(policy.AdoptedPolicyId is null ? T["PolicyFillIn"] : T["PolicyUpdate"])
                         </a>
                     }

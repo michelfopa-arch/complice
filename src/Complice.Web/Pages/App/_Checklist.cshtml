@@ -9,15 +9,15 @@
             <h2 class="h5 mb-1" id="checklist-title">@T["ChecklistTitle"]</h2>
             <span class="small text-muted">@T["ChecklistProgress", Model.DoneCount, steps.Count]</span>
         </div>
-        <div class="progress mb-3" role="progressbar" aria-label="@T["ChecklistTitle"]" aria-valuenow="@Model.DoneCount" aria-valuemin="0" aria-valuemax="@steps.Count" style="height:6px">
-            <div class="progress-bar" style="width:@(Model.DoneCount * 100 / steps.Count)%;background:#0f6e6a"></div>
+        <div class="progress progress-6 mb-3" role="progressbar" aria-label="@T["ChecklistTitle"]" aria-valuenow="@Model.DoneCount" aria-valuemin="0" aria-valuemax="@steps.Count">
+            <div class="progress-bar bg-brand" data-progress="@(Model.DoneCount * 100 / steps.Count)"></div>
         </div>
         <ol class="list-unstyled mb-2">
             @foreach (var step in steps)
             {
                 var isNext = step.Code == Model.NextStep;
                 <li class="d-flex gap-2 align-items-start py-2 @(step.Done ? "text-muted" : "")">
-                    <span aria-hidden="true" class="fw-bold" style="width:1.4em;color:@(step.Done ? "#0f6e6a" : "#8a959c")">@(step.Done ? "✓" : "○")</span>
+                    <span aria-hidden="true" class="fw-bold check-mark @(step.Done ? "text-brand" : "text-pending")">@(step.Done ? "✓" : "○")</span>
                     <div class="flex-grow-1">
                         <div class="@(isNext ? "fw-semibold" : "")">
                             @T["ChecklistStep_" + step.Code]
@@ -30,21 +30,20 @@
                     </div>
                     @if (!step.Done)
                     {
-                        var css = isNext ? "btn btn-sm text-white" : "btn btn-sm btn-outline-secondary";
-                        var style = isNext ? "background:#0f6e6a" : "";
+                        var css = isNext ? "btn btn-sm text-white bg-brand" : "btn btn-sm btn-outline-secondary";
                         @switch (step.Code)
                         {
                             case "adopt":
-                                <a class="@css" style="@style" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_adopt"]</a>
+                                <a class="@css" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_adopt"]</a>
                                 break;
                             case "employees":
-                                <a class="@css" style="@style" asp-page="/App/Employees" asp-route-culture="@culture">@T["ChecklistGo_employees"]</a>
+                                <a class="@css" asp-page="/App/Employees" asp-route-culture="@culture">@T["ChecklistGo_employees"]</a>
                                 break;
                             case "sign" when Model.FirstTemplateCode is { } code:
-                                <a class="@css" style="@style" asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@code">@T["ChecklistGo_sign"]</a>
+                                <a class="@css" asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@code">@T["ChecklistGo_sign"]</a>
                                 break;
                             case "sign":
-                                <a class="@css" style="@style" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_sign"]</a>
+                                <a class="@css" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_sign"]</a>
                                 break;
                         }
                     }

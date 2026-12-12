@@ -17,7 +17,7 @@
             <h1 class="h3 mb-2">@text.Title</h1>
             <p class="small text-muted mb-3">@T["GuideUpdated", guide.Updated.ToLongText()]</p>
 
-            <div class="p-3 rounded mb-4 fs-6" style="background:#e6f2f1">
+            <div class="p-3 rounded mb-4 fs-6 bg-brand-soft">
                 <p class="fw-semibold mb-0">@text.Answer</p>
             </div>
 
@@ -57,7 +57,7 @@
             <section class="my-4 p-4 rounded border">
                 <h2 class="h5">@T["GuideNextTitle"]</h2>
                 <p>@text.NextText</p>
-                <a class="btn text-white" style="background:#0f6e6a" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
+                <a class="btn text-white bg-brand" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
             </section>
 
             @if (Model.Rules.Count > 0)

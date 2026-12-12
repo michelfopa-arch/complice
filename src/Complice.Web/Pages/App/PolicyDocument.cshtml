@@ -33,7 +33,7 @@
         <span class="small text-muted">@T["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]</span>
         <span class="d-flex gap-2">
             <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
-            <button type="button" class="btn btn-sm text-white" style="background:#0f6e6a" data-print>@T["PrintButton"]</button>
+            <button type="button" class="btn btn-sm text-white bg-brand" data-print>@T["PrintButton"]</button>
         </span>
     </div>
 </div>
@@ -98,7 +98,7 @@
         else if (Model.ToAsk.Any())
         {
             <form method="post" asp-page-handler="RequestSignatures">
-                <button type="submit" class="btn text-white" style="background:#0f6e6a">@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>
+                <button type="submit" class="btn text-white bg-brand">@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>
             </form>
         }
         @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null))

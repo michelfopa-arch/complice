@@ -55,10 +55,10 @@
                     {
                         <span class="text-danger small">@error.ErrorMessage</span>
                     }
-                    <p class="small mt-2 mb-0" style="color:#0f6e6a"><b>@T["WhyWeAsk"]</b> @question.Why(culture)</p>
+                    <p class="small mt-2 mb-0 text-brand"><b>@T["WhyWeAsk"]</b> @question.Why(culture)</p>
                 </fieldset>
             }
-            <button type="submit" class="btn btn-lg text-white" style="background:#0f6e6a">
+            <button type="submit" class="btn btn-lg text-white bg-brand">
                 @(results is null ? T["QuizButton"] : T["QuizUpdateButton"])
             </button>
         </form>

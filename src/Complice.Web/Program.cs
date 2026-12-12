@@ -16,6 +16,14 @@ using Microsoft.Extensions.WebEncoders;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// No "Server: Kestrel" header: it tells an attacker what to try (roadmap #21).
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
+// The visitor's real address (rate limits, signature evidence): on Azure every request comes through Microsoft's front
+// end, and scripts/azure-provision.ps1 sets ASPNETCORE_FORWARDEDHEADERS_ENABLED=true so .NET reads it from
+// X-Forwarded-For. Locally that header is ignored, so nobody can fake an address.
+builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
+
 builder.Services.AddCompliceCore(builder.Configuration);
 
 // On Azure: sign-in keys kept in Blob storage so sessions survive restarts and deployments,
@@ -88,6 +96,14 @@ builder.Services.AddAuthorization();
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    // Every request, per IP address: far above what people do (a page is about five requests, and a whole office
+    // shares one address at a staff meeting), but a brake on floods and scrapers. The health check is not counted.
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        context.Request.Path.StartsWithSegments("/health")
+            ? RateLimitPartition.GetNoLimiter("health")
+            : RateLimitPartition.GetFixedWindowLimiter(
+                context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 600, Window = TimeSpan.FromMinutes(1) }));
     options.AddPolicy("signin", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
@@ -118,6 +134,25 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+
+// Security headers on every response, error pages included (roadmap #21, AD-27).
+var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(app.Environment.IsDevelopment());
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        var headers = context.Response.Headers;
+        foreach (var (name, value) in securityHeaders) headers[name] = value;
+        if (Complice.Core.Security.SecurityHeaders.NoStore(
+                context.Request.Path, context.User.Identity?.IsAuthenticated == true, headers.ContainsKey("Cache-Control")))
+        {
+            headers.CacheControl = "no-store";
+            headers.Pragma = "no-cache";
+        }
+        return Task.CompletedTask;
+    });
+    await next();
+});
 
 if (!app.Environment.IsDevelopment())
 {

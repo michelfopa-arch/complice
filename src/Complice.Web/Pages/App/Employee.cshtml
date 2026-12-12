@@ -71,7 +71,7 @@
             else
             {
                 <form method="post" asp-page-handler="SendPack" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id">
-                    <button type="submit" class="btn btn-sm text-white" style="background:#0f6e6a">@T[hire.Employee.PackSentOn is null ? "NewHirePackSend" : "NewHirePackResend"]</button>
+                    <button type="submit" class="btn btn-sm text-white bg-brand">@T[hire.Employee.PackSentOn is null ? "NewHirePackSend" : "NewHirePackResend"]</button>
                 </form>
             }
         }
@@ -82,7 +82,7 @@
     <div class="row g-2 align-items-start">
         <partial name="_EmployeeFields" model="Model" />
     </div>
-    <button type="submit" class="btn text-white mt-3" style="background:#0f6e6a">@T["BusinessSaveButton"]</button>
+    <button type="submit" class="btn text-white mt-3 bg-brand">@T["BusinessSaveButton"]</button>
 </form>
 
 <section class="mt-4">

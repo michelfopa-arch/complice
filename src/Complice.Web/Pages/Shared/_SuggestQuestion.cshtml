@@ -2,7 +2,7 @@
 @{
     var language = Cultures.Current(ViewContext.HttpContext);
 }
-<section class="my-4 p-4 rounded" style="background:#f5f8f7" id="suggest">
+<section class="my-4 p-4 rounded bg-panel" id="suggest">
     <h2 class="h6">@T["SuggestTitle"]</h2>
     <p class="small mb-2">@T["SuggestIntro"]</p>
     <form method="post" asp-page="/SuggestQuestion" asp-route-culture="@language">

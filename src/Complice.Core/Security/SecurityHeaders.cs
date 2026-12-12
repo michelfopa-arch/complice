@@ -1,0 +1,60 @@
+namespace Complice.Core.Security;
+
+/// <summary>
+/// The security headers on every response (roadmap #21, AD-27). Kept here, not in the web project, so tests can check them.
+/// </summary>
+public static class SecurityHeaders
+{
+    /// <summary>
+    /// Content security policy: scripts, styles, fonts and images come from this site only, with no inline script or style
+    /// (pages use classes and wwwroot/js/page.js). Forms may lead to Stripe, because the billing buttons post here and are
+    /// then sent on to Stripe Checkout or the Stripe customer portal. No site may show these pages in a frame.
+    /// </summary>
+    /// <param name="development">Adds the websocket that "dotnet watch" uses to refresh the browser.</param>
+    public static string ContentSecurityPolicy(bool development = false) => string.Join("; ",
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        development ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'none'",
+        "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
+        "upgrade-insecure-requests");
+
+    /// <summary>The headers every response carries, with their values.</summary>
+    public static IReadOnlyDictionary<string, string> ForEveryResponse(bool development = false) => new Dictionary<string, string>
+    {
+        ["Content-Security-Policy"] = ContentSecurityPolicy(development),
+        ["X-Content-Type-Options"] = "nosniff",
+        ["X-Frame-Options"] = "DENY",
+        // Signing, email-preference and calendar addresses hold a secret: never send any part of them to another site.
+        ["Referrer-Policy"] = "same-origin",
+        ["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+        ["Cross-Origin-Opener-Policy"] = "same-origin",
+    };
+
+    /// <summary>
+    /// True when the browser and any proxy must not keep a copy of the response: pages for a signed-in person, and pages
+    /// reached through a secret link (signing, email preferences, newsletter confirmation and unsubscribe, account
+    /// links), so the next person on a shared computer cannot bring them back with the Back button.
+    /// </summary>
+    /// <param name="responseSetsCaching">The response chose its own caching (static files do): kept for signed-in people.</param>
+    public static bool NoStore(string path, bool signedIn, bool responseSetsCaching = false)
+    {
+        if (signedIn && !responseSetsCaching) return true;
+        var parts = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        // Paths start with the language: /en/sign/{token}, /fr/email-preferences/{token}, /en/news/confirm/{token} ...
+        var rest = parts.Length > 1 && parts[0].Length == 2 ? parts[1..] : parts;
+        if (rest.Length == 0) return false;
+        return rest[0].ToLowerInvariant() switch
+        {
+            "sign" or "email-preferences" or "account" or "app" or "admin" => true,
+            "news" => rest.Length > 1 && rest[1].ToLowerInvariant() is "confirm" or "unsubscribe",
+            "calendar" => true,
+            _ => false,
+        };
+    }
+}

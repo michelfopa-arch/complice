@@ -48,12 +48,19 @@ function axeFindings(axe) {
 
 async function checkPage(context, url, area) {
   const page = await context.newPage();
-  const entry = { url, area, status: 0, axe: [], overflow: [], print: null, skipLink: null };
+  const entry = { url, area, status: 0, axe: [], overflow: [], print: null, skipLink: null, security: [] };
+  // Anything the content security policy refuses (roadmap #21): the browser says so in the console.
+  page.on('console', m => { if (/Content Security Policy/i.test(m.text())) entry.security.push(m.text().slice(0, 200)); });
   let links = [];
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
     const response = await page.goto(base + url, { waitUntil: 'load' });
     entry.status = response?.status() ?? 0;
+    const headers = response?.headers() ?? {};
+    for (const name of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy'])
+      if (!headers[name]) entry.security.push(`missing header ${name}`);
+    if (area !== 'public' && !(headers['cache-control'] ?? '').includes('no-store')) entry.security.push('signed-in page without Cache-Control: no-store');
+    if (headers.server) entry.security.push(`Server header: ${headers.server}`);
     if (!(response?.headers()['content-type'] ?? '').includes('text/html')) { entry.skipped = true; return links; }
 
     entry.axe = axeFindings(await new AxeBuilder({ page }).withTags(tags).analyze());
@@ -155,7 +162,7 @@ await browser.close();
 fs.writeFileSync(outFile, JSON.stringify(results, null, 1));
 
 // Summary: one line per problem kind, with a few example pages.
-const problems = results.filter(r => r.error || r.axe?.length || r.overflow?.length || r.print?.length || (r.skipLink && r.skipLink !== 'ok'));
+const problems = results.filter(r => r.error || r.axe?.length || r.overflow?.length || r.print?.length || (r.skipLink && r.skipLink !== 'ok') || r.security?.length);
 console.log(`Pages checked: ${results.length} (${results.filter(r => r.area === 'public').length} public, ${results.filter(r => r.area === 'app').length} signed in). Pages with a problem: ${problems.length}.`);
 const rules = {};
 for (const r of results) for (const v of r.axe ?? []) (rules[v.id] ??= { v, pages: [] }).pages.push(r.url);
@@ -163,5 +170,6 @@ for (const { v, pages } of Object.values(rules)) console.log(`  axe ${v.impact} 
 for (const r of results.filter(r => r.overflow?.length)) console.log(`  too wide ${r.url}: ${r.overflow.map(o => `${o.width}px (${o.elements.join(', ')})`).join('; ')}`);
 for (const r of results.filter(r => r.print?.length)) console.log(`  printed ${r.url}: ${r.print.join(' | ')}`);
 for (const r of results.filter(r => r.skipLink && r.skipLink !== 'ok')) console.log(`  no skip link ${r.url}: first Tab reaches ${r.skipLink}`);
+for (const r of results.filter(r => r.security?.length)) console.log(`  security ${r.url}: ${r.security.slice(0, 3).join(' | ')}`);
 for (const r of results.filter(r => r.error)) console.log(`  error ${r.url}: ${r.error}`);
 process.exit(problems.length ? 1 : 0);

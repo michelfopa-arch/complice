@@ -303,6 +303,31 @@ flowchart LR
   - **Check:** `scripts/a11y-check.ps1` crawls about 260 pages in both languages, anonymous and signed in, with axe-core (WCAG 2.2 A and AA and best practices), four screen widths and print. It must pass before a release.
 - **Why:** roadmap item #20 (2026-12-12).
 
+### AD-27 — Security headers, rate limits, and three layers between businesses `[ADOPTED]`
+- **Binds:** `Program.cs`, `Complice.Core/Security/SecurityHeaders.cs`, `Security/TenantIsolation.sql`, `wwwroot/css/site.css`, `wwwroot/js/page.js`, `TenantIsolationTests`, `SecurityHeaderTests`
+- **Prevents:** one business seeing or changing another's records; injected script; the site shown in another site's frame; a private page brought back from a shared computer's browser cache; floods.
+- **Rule:**
+  - **Between businesses, three layers:**
+    - Pages take the business only from the sign-in cookie, which is read again from the database every minute.
+    - Every tenant procedure filters by `@TenantId`.
+    - Row-Level Security sits under both. The filter predicate hides other businesses' rows. Block predicates (`AFTER INSERT`, `AFTER UPDATE`) refuse writing a row for another business on a tenant connection. Connections with no tenant (sign-up, Stripe, reminders, closure, operator) are not limited.
+    - `TenantIsolationTests` tries B's real ids from A at all three layers, and fails when a table with a `TenantId` column is neither under the policy nor listed with its reason.
+  - **Headers on every response:**
+    - Content security policy: scripts, styles, images and fonts from this site only, with no `unsafe-inline`. Forms may lead to Stripe Checkout and the Stripe portal. `frame-ancestors 'none'`.
+    - Also `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` (secret links never leak), a `Permissions-Policy` that turns off camera, microphone and location, and `Cross-Origin-Opener-Policy`.
+    - HSTS for one year outside Development. No `Server` header.
+  - **No inline style or script:** pages use classes in `site.css`, and `page.js` (`data-progress`, `data-select-all`, `data-print`). `SecurityHeaderTests` fails on `style="`, `on…="` or an inline `<script>`.
+  - **No browser cache for private pages:** `Cache-Control: no-store` for every page a signed-in person sees (static files keep their caching), and for secret-link pages: signing, email preferences, newsletter confirm and unsubscribe, account and calendar.
+  - **Rate limits per IP address:**
+    - 600 requests a minute for everything except `/health`.
+    - Tighter limits on sign-in (10), newsletter (10), suggestions (10), help messages (5), tools (30) and signing links (120), plus the database's limits per email and per site.
+    - On Azure the address comes from `X-Forwarded-For` (`ASPNETCORE_FORWARDEDHEADERS_ENABLED`, set by `azure-provision.ps1`). Locally that header is ignored, so nobody can fake an address.
+  - **Check:** `scripts/a11y-check.ps1` also fails on a missing header, a signed-in page without `no-store`, a `Server` header, or anything the browser refuses under the policy.
+- **Accepted for now:**
+  - A sign-in cookie stays valid until it expires (30 days, sliding), even after signing out on another device. There is no "sign out everywhere".
+  - Uploads keep the server's 30 MB request limit, so the 5 MB check can answer with a clear message.
+- **Why:** roadmap item #21 (2026-12-12).
+
 
 ## Consistency conventions
 

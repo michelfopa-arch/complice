@@ -45,7 +45,7 @@
                             <div>@question.Key</div>
                             @foreach (var option in question)
                             {
-                                <span class="badge rounded-pill border text-body me-1" style="background:#e6f2f1">@option.Option(culture)</span>
+                                <span class="badge rounded-pill border text-body me-1 bg-brand-soft">@option.Option(culture)</span>
                             }
                         </li>
                     }
@@ -106,10 +106,10 @@
             </ul>
         </section>
 
-        <section class="mt-4 p-4 rounded" style="background:#e6f2f1">
+        <section class="mt-4 p-4 rounded bg-brand-soft">
             <h2 class="h5">@T["PublicCtaTitle"]</h2>
             <p>@T["PublicCtaText"]</p>
-            <a class="btn text-white" style="background:#0f6e6a" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+            <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
         </section>
 
         @if (Model.Related.Count > 0)

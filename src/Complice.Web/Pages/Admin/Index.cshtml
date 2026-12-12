@@ -148,7 +148,7 @@
                 </div>
                 <span class="text-muted">@When(m.CreatedUtc)</span>
             </div>
-            <p class="mb-2 mt-2" style="white-space:pre-wrap">@m.Message</p>
+            <p class="mb-2 mt-2 pre-wrap">@m.Message</p>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-sm btn-outline-primary" href="mailto:@m.Email?subject=@Uri.EscapeDataString("Complice")">@T["AdminReply"]</a>
                 @foreach (var status in Complice.Core.Admin.AdminData.MessageStatuses.Where(s => s != m.Status))
@@ -235,7 +235,7 @@
             {
                 <details class="small mb-2">
                     <summary>@T["AdminErrorDetail"]</summary>
-                    <pre class="bg-body-tertiary border rounded p-2 mt-1 mb-0" style="white-space:pre-wrap;max-height:20rem;overflow:auto">@detail</pre>
+                    <pre class="bg-body-tertiary border rounded p-2 mt-1 mb-0 pre-wrap scroll-box">@detail</pre>
                 </details>
             }
             @if (e.IsOpen)

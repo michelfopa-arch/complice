@@ -17,7 +17,7 @@
                 var text = item.Text(culture);
                 <li class="mb-4">
                     <div class="small text-muted">@T[item.Kind == "deadline" ? "NewsDeadline" : "NewsEffective", item.Date.ToLongText()]</div>
-                    <a class="fw-semibold" style="color:#0f6e6a" asp-page="/News/Detail" asp-route-culture="@culture" asp-route-slug="@item.SlugFor(culture)">@text.Title</a>
+                    <a class="fw-semibold text-brand" asp-page="/News/Detail" asp-route-culture="@culture" asp-route-slug="@item.SlugFor(culture)">@text.Title</a>
                     <div class="small">@text.Summary</div>
                 </li>
             }

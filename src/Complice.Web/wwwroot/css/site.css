@@ -103,6 +103,25 @@ main li + li {
   color: #7a5a00;
 }
 
+/* Brand colours and small layout helpers. Pages use these classes, never style="...", so the content security
+   policy can refuse inline styles (roadmap #21). */
+.bg-brand { background: #0f6e6a; }
+.btn.bg-brand { color: #fff; border-color: #0f6e6a; }
+.btn.bg-brand:hover, .btn.bg-brand:focus-visible, .btn.bg-brand:active, .btn.bg-brand.active { background: #0b5653; border-color: #0b5653; color: #fff; }
+.bg-brand-soft { background: #e6f2f1; }
+.bg-panel { background: #f5f8f7; }
+.text-brand { color: #0f6e6a; }
+.text-pending { color: #8a959c; }
+.border-brand { border-color: #0f6e6a !important; }
+.pre-wrap { white-space: pre-wrap; }
+.scroll-box { max-height: 20rem; overflow: auto; }
+.date-col { min-width: 7.5rem; }
+.code-spaced { letter-spacing: 3px; }
+.code-input { letter-spacing: 6px; }
+.check-mark { width: 1.4em; }
+.progress-6 { height: 6px; }
+.progress-8 { height: 8px; }
+
 /* Printing: the page's content only, black on white. Forms and buttons are for the screen. */
 @media print {
   body {

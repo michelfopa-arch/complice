@@ -19,3 +19,9 @@ document.querySelectorAll("[data-valmsg-for]").forEach((message, i) => {
         field.setAttribute("aria-describedby", `${field.getAttribute("aria-describedby") ?? ""} ${message.id}`.trim());
     });
 });
+
+// Progress bars: the width comes from data-progress, so pages need no inline style (roadmap #21, content security policy).
+document.querySelectorAll("[data-progress]").forEach(bar => { bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`; });
+
+// Read-only addresses to copy (data-select-all): one click selects the whole address.
+document.querySelectorAll("[data-select-all]").forEach(input => input.addEventListener("click", () => input.select()));
