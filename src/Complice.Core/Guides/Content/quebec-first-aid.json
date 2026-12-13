@@ -1,0 +1,55 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-first-aid",
+  "slugFr": "premiers-secours-quebec",
+  "group": "policies",
+  "order": 11,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "first-aid" },
+  "obligations": ["first_aid"],
+  "sources": [
+    { "en": "Regulation respecting minimum standards of first aid and first-aid services", "fr": "Règlement sur les normes minimales de premiers secours et de premiers soins", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010" },
+    { "en": "CNESST: First aid equipment", "fr": "CNESST : Matériel de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours" },
+    { "en": "CNESST: Workplace first aider training (DC 100-543)", "fr": "CNESST : La formation des secouristes en milieu de travail (DC 100-543)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc-100-543.pdf" }
+  ],
+  "en": {
+    "title": "First aid in Québec: how many kits and first aiders do I need?",
+    "description": "A Québec employer provides first aid kits close to the work and, on every shift, at least one trained first aider for up to 50 workers, 2 for 51 to 150, and one more per additional 100.",
+    "answer": "Provide enough first aid kits, easy to reach and close to where people work: one small kit for 1 to 25 workers on a shift, one medium kit (or 2 small ones) for 26 to 50. On every shift, have at least one first aider for 50 workers or fewer, 2 for 51 to 150, then one more for each additional hundred or part of a hundred. A first aider has taken the 16-hour workplace first aid course and renews it every 3 years.",
+    "who": [
+      "Every Québec employer, from the first worker, for each establishment and each shift.",
+      "On a construction site, the first aider count starts at 10 workers; forestry and sites over 100 workers have extra rules."
+    ],
+    "steps": [
+      "Count the workers on each shift and choose the kit size and the number of first aiders from the CNESST tables.",
+      "Pick first aiders whose work will not slow them down when they must help, and register them for the 16-hour workplace first aid course with a training provider recognized by the CNESST.",
+      "Put the kits in places easy to reach, keep them complete and clean, and replace used or expired items.",
+      "Post the names of the first aiders in a visible place, and keep the accident, incident and first aid register near the kit."
+    ],
+    "notes": [
+      "The CNESST subsidizes the course for the first aiders the regulation requires, paid directly to the training provider; the employer pays their wages and travel during the course."
+    ],
+    "nextText": "Complice adds first aid to your list of Québec rules, with the posters to put up.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Premiers secours au Québec : combien de trousses et de secouristes?",
+    "description": "L'employeur québécois fournit des trousses près des lieux de travail et, à chaque quart, au moins une personne secouriste formée pour 50 travailleuses et travailleurs ou moins, 2 de 51 à 150, puis une de plus par centaine additionnelle.",
+    "answer": "Fournissez assez de trousses de premiers secours, faciles d'accès et près des lieux de travail : une petite trousse pour 1 à 25 travailleuses et travailleurs par quart, une moyenne (ou 2 petites) pour 26 à 50. À chaque quart de travail, ayez au moins une personne secouriste pour 50 travailleuses et travailleurs ou moins, 2 de 51 à 150, puis une de plus par centaine ou fraction de centaine additionnelle. Une personne secouriste a suivi la formation Secourisme en milieu de travail de 16 heures et la renouvelle tous les 3 ans.",
+    "who": [
+      "Tout employeur québécois, dès la première embauche, pour chaque établissement et chaque quart de travail.",
+      "Sur un chantier de construction, le calcul des secouristes commence à 10 travailleuses et travailleurs; la foresterie et les lieux de plus de 100 personnes ont des règles additionnelles."
+    ],
+    "steps": [
+      "Comptez les travailleuses et travailleurs de chaque quart et choisissez la taille des trousses et le nombre de secouristes selon les tableaux de la CNESST.",
+      "Désignez des personnes dont le travail ne nuira pas à la rapidité de leur intervention, et inscrivez-les à la formation de 16 heures auprès d'un fournisseur de services reconnu par la CNESST.",
+      "Placez les trousses dans des endroits faciles d'accès, gardez-les complètes et propres, et remplacez le matériel utilisé ou périmé.",
+      "Affichez le nom des secouristes dans un endroit visible, et gardez le registre d'accidents, d'incidents et de premiers secours près de la trousse."
+    ],
+    "notes": [
+      "Pour les secouristes exigés par le règlement, la CNESST verse une subvention de formation directement au fournisseur de services; l'employeur paie le salaire et le déplacement pendant la formation."
+    ],
+    "nextText": "Complice ajoute les premiers secours à votre liste de règles québécoises, avec les affiches à installer.",
+    "nextButton": "Voir la règle"
+  }
+}

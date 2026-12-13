@@ -1,0 +1,57 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-harassment-complaint",
+  "slugFr": "plainte-harcelement-quebec",
+  "group": "situations",
+  "order": 13,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
+  "obligations": ["harassment_policy"],
+  "sources": [
+    { "en": "Act respecting labour standards, sections 81.18 to 81.20 and 123.7", "fr": "Loi sur les normes du travail, articles 81.18 à 81.20 et 123.7", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "CNESST: Complaint concerning psychological or sexual harassment", "fr": "CNESST : Plainte pour harcèlement psychologique ou sexuel", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-psychological-or-sexual", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-harcelement-psychologique-sexuel" },
+    { "en": "CNESST: Psychological harassment prevention and complaint policy", "fr": "CNESST : Politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement" }
+  ],
+  "en": {
+    "title": "An employee complains of harassment in Québec: what do I do?",
+    "description": "When a Québec employer learns of psychological or sexual harassment, it must take reasonable steps to stop it, following its own policy: receive the complaint, protect the people involved, look into the facts and act.",
+    "answer": "Act quickly and follow your harassment policy. The law requires you to take reasonable steps to prevent psychological harassment and, when you learn of it, to make it stop. Receive the complaint through the person your policy names, protect the people involved and keep the information confidential, look into the facts in an impartial way, then take and record the measures needed.",
+    "who": [
+      "Every employer covered by the Act respecting labour standards, whatever its size.",
+      "It applies to harassment by a manager, a co-worker, a customer or a supplier, and includes sexual harassment."
+    ],
+    "steps": [
+      "Receive the complaint or report through the person named in your policy, and note the date and the facts reported.",
+      "Protect the people involved right away, for example by changing schedules or reporting lines, without penalizing the person who complained.",
+      "Look into the facts in an impartial way, yourself or with an outside investigator, and keep the information confidential.",
+      "Take the measures needed to stop the harassment and prevent it from happening again, tell the people involved the outcome, and keep the file.",
+      "Review the risk in your prevention program or action plan."
+    ],
+    "notes": [
+      "A non-unionized employee can complain to the CNESST within 2 years of the last incident of harassment; the CNESST offers free mediation and may investigate."
+    ],
+    "nextText": "Complice gives you a Québec harassment policy that names who receives complaints and how they are handled.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Une personne salariée se plaint de harcèlement au Québec : quoi faire?",
+    "description": "Quand l'employeur québécois apprend une situation de harcèlement psychologique ou sexuel, il doit prendre les moyens raisonnables pour la faire cesser en suivant sa politique : recevoir la plainte, protéger, examiner les faits et agir.",
+    "answer": "Agissez rapidement et suivez votre politique contre le harcèlement. La loi vous oblige à prendre les moyens raisonnables pour prévenir le harcèlement psychologique et, lorsqu'une telle conduite est portée à votre connaissance, pour la faire cesser. Recevez la plainte par la personne désignée dans votre politique, protégez les personnes concernées et préservez la confidentialité, examinez les faits de façon impartiale, puis prenez et consignez les mesures nécessaires.",
+    "who": [
+      "Tout employeur visé par la Loi sur les normes du travail, quelle que soit sa taille.",
+      "Cela s'applique au harcèlement venant d'une personne gestionnaire, d'une ou d'un collègue, de la clientèle ou d'un fournisseur, y compris le harcèlement sexuel."
+    ],
+    "steps": [
+      "Recevez la plainte ou le signalement par la personne désignée dans votre politique, et notez la date et les faits rapportés.",
+      "Protégez sans tarder les personnes concernées, par exemple en modifiant les horaires ou les liens hiérarchiques, sans pénaliser la personne qui s'est plainte.",
+      "Examinez les faits de façon impartiale, vous-même ou avec une personne enquêtrice externe, et préservez la confidentialité.",
+      "Prenez les mesures nécessaires pour faire cesser le harcèlement et éviter qu'il se reproduise, informez les personnes concernées du résultat et conservez le dossier.",
+      "Revoyez ce risque dans votre programme de prévention ou votre plan d'action."
+    ],
+    "notes": [
+      "Une personne salariée non syndiquée peut porter plainte à la CNESST dans les 2 ans suivant la dernière manifestation de harcèlement; la CNESST offre une médiation gratuite et peut faire enquête."
+    ],
+    "nextText": "Complice vous fournit une politique québécoise contre le harcèlement qui désigne qui reçoit les plaintes et comment elles sont traitées.",
+    "nextButton": "Voir la règle"
+  }
+}
