@@ -8,8 +8,11 @@ namespace Complice.Web.Background;
 /// Sends the weekly reminder emails. Every half hour during the day in Toronto (8 am to 6 pm), looks at the
 /// businesses due for a check (at most daily, emails at most weekly; see ops.fn_ReminderIsDue) and queues their
 /// emails in the outbox. Safe with several app instances: ops.Reminder_Record lets only one handle a business.
+/// Then sends the trial emails that are due (roadmap #50): each goes once, ops.TrialEmail_Record makes sure of it.
 /// </summary>
-public sealed class ReminderWorker(ReminderData reminders, ReminderService service, ILogger<ReminderWorker> logger) : BackgroundService
+public sealed class ReminderWorker(
+    ReminderData reminders, ReminderService service, Complice.Core.Billing.TrialEmailData trialEmails, TrialEmailService trial,
+    ILogger<ReminderWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
     private const int FirstHour = 8;
@@ -57,6 +60,35 @@ public sealed class ReminderWorker(ReminderData reminders, ReminderService servi
             catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
             {
                 logger.LogError(ex, "Reminder for business {TenantId} failed; it will be tried again at the next run.", tenantId);
+            }
+        }
+
+        await SendTrialEmailsAsync(cancellationToken);
+    }
+
+    private async Task SendTrialEmailsAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<int> due;
+        try
+        {
+            due = await trialEmails.ListDueAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the businesses due for a trial email; trying again at the next run.");
+            return;
+        }
+
+        foreach (var tenantId in due)
+        {
+            try
+            {
+                if (await trial.RunAsync(tenantId, cancellationToken: cancellationToken) is { } code)
+                    logger.LogInformation("Trial email {Code} for business {TenantId} queued.", code, tenantId);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Trial email for business {TenantId} failed; it will be tried again at the next run.", tenantId);
             }
         }
     }

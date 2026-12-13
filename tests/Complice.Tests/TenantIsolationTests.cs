@@ -192,6 +192,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["billing.StripeEvent"] = "Stripe's webhook has no business in the session",
         ["ops.ContactMessage"] = "operator inbox; the business is only a note",
         ["ops.ReminderLog"] = "the reminder worker runs for every business",
+        ["ops.TrialEmail"] = "the reminder worker sends the trial emails for every business",
         ["ops.TenantClosure"] = "outlives the business it records",
     };
 

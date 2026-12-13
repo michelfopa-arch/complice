@@ -4100,4 +4100,40 @@
   <data name="ImportDone" xml:space="preserve">
     <value>Employees added: {0}.</value>
   </data>
+  <data name="TrialWelcomeSubject" xml:space="preserve">
+    <value>Welcome to Complice, {0}</value>
+  </data>
+  <data name="TrialWelcomeIntro" xml:space="preserve">
+    <value>Your free trial for {0} has started: every feature is open until {1}, with no card. Three steps get you set up:</value>
+  </data>
+  <data name="TrialDay7Subject" xml:space="preserve">
+    <value>Halfway through your trial: what is left for {0}</value>
+  </data>
+  <data name="TrialDay7Intro" xml:space="preserve">
+    <value>You are halfway through the trial for {0}, which ends on {1}. Here is what is left to do:</value>
+  </data>
+  <data name="TrialDay7Open" xml:space="preserve">
+    <value>Obligations not done yet: {0}</value>
+  </data>
+  <data name="TrialDay7AllDone" xml:space="preserve">
+    <value>{0} is set up: your policies are adopted and sent for signature. Your weekly reminder will tell you what comes due.</value>
+  </data>
+  <data name="TrialEndingSubject" xml:space="preserve">
+    <value>Your Complice trial ends on {0}</value>
+  </data>
+  <data name="TrialEndingIntro" xml:space="preserve">
+    <value>The free trial for {0} ends on {1}.</value>
+  </data>
+  <data name="TrialEndingFree" xml:space="preserve">
+    <value>After that, the free plan keeps your list of obligations and one policy. Signing links, reminders, the binder and your other policies need a plan.</value>
+  </data>
+  <data name="TrialEndingButton" xml:space="preserve">
+    <value>See the plans</value>
+  </data>
+  <data name="TrialOpenButton" xml:space="preserve">
+    <value>Open Complice</value>
+  </data>
+  <data name="TrialFooter" xml:space="preserve">
+    <value>You get this email because {0} started a free trial of Complice. There are three of these emails, then they stop.</value>
+  </data>
 </root>

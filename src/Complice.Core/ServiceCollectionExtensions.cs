@@ -57,6 +57,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Complice.Core.Account.AccountData>();
         services.AddSingleton<Complice.Core.Support.ContactData>();
         services.AddSingleton<ChecklistData>();
+        services.AddSingleton<TrialEmailData>();
         services.AddSingleton<Complice.Core.Admin.AdminData>();
         services.AddSingleton<Complice.Core.Account.ClosedBusinessPurge>();
         services.AddSingleton<Complice.Core.Monitoring.MonitoringData>();

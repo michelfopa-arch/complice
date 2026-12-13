@@ -4100,4 +4100,40 @@
   <data name="ImportDone" xml:space="preserve">
     <value>Personnes ajoutées : {0}.</value>
   </data>
+  <data name="TrialWelcomeSubject" xml:space="preserve">
+    <value>Bienvenue dans Complice, {0}</value>
+  </data>
+  <data name="TrialWelcomeIntro" xml:space="preserve">
+    <value>L'essai gratuit de {0} a commencé : toutes les fonctions sont ouvertes jusqu'au {1}, sans carte. Trois étapes pour bien démarrer :</value>
+  </data>
+  <data name="TrialDay7Subject" xml:space="preserve">
+    <value>Mi-parcours de votre essai : ce qui reste pour {0}</value>
+  </data>
+  <data name="TrialDay7Intro" xml:space="preserve">
+    <value>Vous êtes à mi-parcours de l'essai de {0}, qui se termine le {1}. Voici ce qui reste à faire :</value>
+  </data>
+  <data name="TrialDay7Open" xml:space="preserve">
+    <value>Obligations pas encore faites : {0}</value>
+  </data>
+  <data name="TrialDay7AllDone" xml:space="preserve">
+    <value>{0} est en place : vos politiques sont adoptées et envoyées pour signature. Votre rappel hebdomadaire vous dira ce qui arrive à échéance.</value>
+  </data>
+  <data name="TrialEndingSubject" xml:space="preserve">
+    <value>Votre essai de Complice se termine le {0}</value>
+  </data>
+  <data name="TrialEndingIntro" xml:space="preserve">
+    <value>L'essai gratuit de {0} se termine le {1}.</value>
+  </data>
+  <data name="TrialEndingFree" xml:space="preserve">
+    <value>Ensuite, le forfait gratuit conserve votre liste d'obligations et une politique. Les liens de signature, les rappels, le cartable et vos autres politiques demandent un forfait.</value>
+  </data>
+  <data name="TrialEndingButton" xml:space="preserve">
+    <value>Voir les forfaits</value>
+  </data>
+  <data name="TrialOpenButton" xml:space="preserve">
+    <value>Ouvrir Complice</value>
+  </data>
+  <data name="TrialFooter" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que {0} a commencé un essai gratuit de Complice. Il y a trois courriels de ce type, puis ils s'arrêtent.</value>
+  </data>
 </root>

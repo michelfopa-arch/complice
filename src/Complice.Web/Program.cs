@@ -40,6 +40,7 @@ if (builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"] is { Length: 
 }
 builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
+builder.Services.AddSingleton<Complice.Web.Reminders.TrialEmailService>();
 builder.Services.AddHostedService<ReminderWorker>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection(Complice.Web.Legal.LegalOptions.SectionName).Get<Complice.Web.Legal.LegalOptions>() ?? new());

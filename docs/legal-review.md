@@ -59,6 +59,7 @@ These were written from memory and have not been checked against a source.
   - **Removing it.** When an own policy is removed, the obligation it marked done stays done. Should the app warn the owner, or reopen the obligation?
   - **Language.** In Québec, the French title and text are required, from the Charter's rule on written communications to staff (s. 41, from memory, the same reading as the French at work guide). In Ontario, one language is enough and the French page shows the English text when there is no French. This assumes Ontario private employers have no French-language duty, from memory.
   - **Signatures.** Employees sign an own policy by link like a template, without a quiz. A signature still counts after a new save with the same wording in the language read, as for templates.
+- **Trial emails (roadmap #50):** three emails to the owner during the 14-day trial (welcome, day 7, 2 days before it ends), with no unsubscribe link. I treat them as messages about the account the owner opened, which CASL exempts from the unsubscribe rule (from memory, CASL s. 6(6)). The ending email names what the free plan keeps and links to the plans: ask whether that makes it a commercial message that needs an unsubscribe link.
 - **Disclaimer:** check that the wording "general information, not legal advice" is enough, for example for the termination and vacation pay calculators.
 
 ## 3. Settings to fill in
