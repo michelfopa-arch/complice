@@ -30,7 +30,7 @@ env:
 jobs:
   release-check:
     name: Release check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest moved to 26.04, which Playwright does not support yet
     timeout-minutes: 60
     services:
       sql:
