@@ -1,0 +1,59 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-hiring-your-first-employee",
+  "slugFr": "embaucher-une-premiere-personne-quebec",
+  "group": "hiring",
+  "order": 9,
+  "updated": "2026-12-13",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": ["cnesst_registration", "harassment_policy", "prevention_action_plan", "first_aid", "french_at_work"],
+  "sources": [
+    { "en": "Revenu Québec: Hiring an employee", "fr": "Revenu Québec : Embauche d'un employé", "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/embauche-dun-employe/" },
+    { "en": "Revenu Québec: Registering for source deductions", "fr": "Revenu Québec : Inscription au fichier des retenues à la source", "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/inscription-au-fichier-des-retenues-a-la-source/" },
+    { "en": "CNESST: Registering with the CNESST", "fr": "CNESST : S'inscrire à la CNESST", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/inscription-cnesst" },
+    { "en": "Act respecting labour standards, section 81.19 (harassment policy)", "fr": "Loi sur les normes du travail, article 81.19 (politique contre le harcèlement)", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "Québec: Language obligations of businesses", "fr": "Québec : Obligations des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" }
+  ],
+  "en": {
+    "title": "Hiring your first employee in Québec: what to do",
+    "description": "Before or soon after your first hire in Québec: register with Revenu Québec for source deductions, register with the CNESST within 60 days, adopt a harassment policy and set up health and safety basics.",
+    "answer": "From the first employee, a Québec employer withholds and remits source deductions to Revenu Québec, registers with the CNESST within 60 days of the first day of work, adopts a harassment prevention and complaint policy, and has a health and safety action plan with a liaison officer. Documents for staff must be available in French.",
+    "who": [
+      "Every business that hires its first employee in Québec, full-time or part-time.",
+      "A person you hire as a self-employed contractor may still count as a worker for the CNESST; check before you decide."
+    ],
+    "steps": [
+      "Register with Revenu Québec for source deductions (you get a file number), then withhold and remit income tax, QPP and QPIP contributions and pay the employer contributions.",
+      "Register with the CNESST within 60 days of your first worker's first day of work; you may register up to 30 days before. Late registration brings late fees.",
+      "Adopt a psychological and sexual harassment prevention and complaint policy and make it available to your staff.",
+      "With 19 workers or fewer, prepare a written health and safety action plan, have a health and safety liaison officer chosen, and provide a first aid kit.",
+      "Give the offer of employment, the contract and the work documents in French, and issue RL-1 slips by the last day of February of the next year."
+    ],
+    "notes": [
+      "The CNESST also asks every employer to file a statement of wages before March 15 each year."
+    ],
+    "nextText": "Answer a few questions to see every Québec rule that applies to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Embaucher une première personne au Québec : quoi faire",
+    "description": "Avant ou peu après votre première embauche au Québec : inscrivez-vous à Revenu Québec pour les retenues à la source, à la CNESST dans les 60 jours, adoptez une politique contre le harcèlement et organisez la prévention.",
+    "answer": "Dès la première personne salariée, l'employeur québécois fait les retenues à la source et les remet à Revenu Québec, s'inscrit à la CNESST dans les 60 jours suivant la première journée de travail, adopte une politique de prévention et de prise en charge du harcèlement, et a un plan d'action en santé et en sécurité avec un agent de liaison en santé et en sécurité. Les documents destinés au personnel doivent être offerts en français.",
+    "who": [
+      "Toute entreprise qui embauche une première personne au Québec, à temps plein ou à temps partiel.",
+      "Une personne embauchée comme travailleuse autonome peut quand même être traitée comme du personnel par la CNESST; vérifiez avant de décider."
+    ],
+    "steps": [
+      "Inscrivez-vous au fichier des retenues à la source de Revenu Québec (vous recevez un numéro de dossier), puis retenez et versez l'impôt et les cotisations au RRQ et au RQAP, et payez les cotisations de l'employeur.",
+      "Inscrivez-vous à la CNESST dans les 60 jours suivant la première journée de travail de votre première embauche; vous pouvez le faire jusqu'à 30 jours avant. Une inscription en retard entraîne des frais.",
+      "Adoptez une politique de prévention et de prise en charge du harcèlement psychologique et sexuel, et rendez-la disponible au personnel.",
+      "Avec 19 travailleuses et travailleurs ou moins, préparez un plan d'action écrit en santé et en sécurité, faites désigner un agent de liaison en santé et en sécurité et fournissez une trousse de premiers secours.",
+      "Remettez en français l'offre d'emploi, le contrat et les documents de travail, et produisez les relevés 1 au plus tard le dernier jour de février de l'année suivante."
+    ],
+    "notes": [
+      "La CNESST demande aussi à tout employeur de transmettre sa déclaration des salaires avant le 15 mars de chaque année."
+    ],
+    "nextText": "Répondez à quelques questions pour voir toutes les règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

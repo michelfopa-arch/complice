@@ -1,0 +1,56 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-francization-25-employees",
+  "slugFr": "francisation-25-personnes-quebec",
+  "group": "hiring",
+  "order": 15,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "francization" },
+  "obligations": ["francization", "french_at_work"],
+  "sources": [
+    { "en": "Charter of the French language", "fr": "Charte de la langue française", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" },
+    { "en": "Québec: Language obligations of businesses", "fr": "Québec : Obligations des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
+    { "en": "OQLF: Francization process for businesses", "fr": "OQLF : Démarche de francisation des entreprises", "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html" },
+    { "en": "Québec: Businesses with 25 to 49 employees are invited to register with the OQLF", "fr": "Québec : les entreprises employant de 25 à 49 personnes sont invitées à s'inscrire à l'OQLF", "url": "https://www.quebec.ca/nouvelles/actualites/details/demarche-de-francisation-les-entreprises-employant-de-25-a-49-personnes-sont-invitees-a-sinscrire-a-loffice-quebecois-de-la-langue-francaise-sans-attendre-55609" }
+  ],
+  "en": {
+    "title": "25 employees in Québec: registering with the OQLF and francization",
+    "description": "A business that employs 25 or more people in Québec over 6 months must register with the Office québécois de la langue française within the next 6 months and follow the francization process. Since June 1, 2025, this includes businesses with 25 to 49.",
+    "answer": "Once you have employed 25 people or more in Québec over a period of 6 months, register with the Office québécois de la langue française (OQLF) within 6 months after that period. Registration starts the francization process: you assess how French is used in your business, and if French is not yet generalized at every level, the OQLF asks you for a francization program. When it is, the OQLF issues a francization certificate.",
+    "who": [
+      "Every business employing 25 or more people in Québec over 6 months, since June 1, 2025 for those with 25 to 49 people.",
+      "The French at work rules (job offers, contracts, documents for staff) apply to every employer, whatever its size."
+    ],
+    "steps": [
+      "Count the people you employ in Québec each month; once you have had 25 or more over 6 months, note the end of that period.",
+      "Register with the OQLF within 6 months after that date, using the form on its francization page.",
+      "Within 3 months of the registration certificate, assess the use of French in your business and send the result to the OQLF.",
+      "If the OQLF asks for a francization program, submit it within the time it gives, carry it out and report on it until you get the francization certificate."
+    ],
+    "notes": [
+      "A business with 25 or more people may have to show its OQLF document to obtain some government contracts or grants, or the validation of a job offer for foreign workers."
+    ],
+    "nextText": "Complice adds OQLF registration to your list of Québec rules when your headcount reaches 25.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "25 personnes au Québec : l'inscription à l'OQLF et la francisation",
+    "description": "Une entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois doit s'inscrire à l'Office québécois de la langue française dans les 6 mois suivants et suivre la démarche de francisation. Depuis le 1er juin 2025, cela vise aussi les entreprises de 25 à 49 personnes.",
+    "answer": "Dès que votre entreprise compte 25 personnes ou plus à son service au Québec pendant une période de 6 mois, inscrivez-vous à l'Office québécois de la langue française (OQLF) au plus tard 6 mois après la fin de cette période. L'inscription lance la démarche de francisation : vous évaluez l'utilisation du français dans l'entreprise et, si le français n'est pas encore généralisé à tous les niveaux, l'OQLF vous demande un programme de francisation. Quand il l'est, l'OQLF délivre un certificat de francisation.",
+    "who": [
+      "Toute entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois, depuis le 1er juin 2025 pour celles de 25 à 49 personnes.",
+      "Les règles sur le français au travail (offres d'emploi, contrats, documents destinés au personnel) s'appliquent à tout employeur, quelle que soit sa taille."
+    ],
+    "steps": [
+      "Comptez chaque mois les personnes que vous employez au Québec; dès que vous en avez eu 25 ou plus pendant 6 mois, notez la fin de cette période.",
+      "Inscrivez-vous à l'OQLF au plus tard 6 mois après cette date, avec le formulaire de sa page sur la démarche de francisation.",
+      "Dans les 3 mois suivant la délivrance de l'attestation d'inscription, évaluez l'utilisation du français dans l'entreprise et transmettez le résultat à l'OQLF.",
+      "Si l'OQLF exige un programme de francisation, remettez-le dans le délai indiqué, appliquez-le et faites rapport jusqu'à l'obtention du certificat de francisation."
+    ],
+    "notes": [
+      "Une entreprise de 25 personnes ou plus peut devoir présenter son document de l'OQLF pour obtenir certains contrats ou subventions publics, ou la validation d'une offre d'emploi pour du personnel étranger."
+    ],
+    "nextText": "Complice ajoute l'inscription à l'OQLF à votre liste de règles québécoises quand votre effectif atteint 25 personnes.",
+    "nextButton": "Voir la règle"
+  }
+}
