@@ -2,11 +2,13 @@
 
 Bilingual (EN/FR) compliance SaaS for small employers in Ontario and Québec. ASP.NET Core Razor Pages, Dapper,
 stored procedures, SQL Database Project (DACPAC) on local SQL Server `.\SQLEXPRESS`. Everything runs locally until
-launch; Azure comes after.
+the owner says Azure is ready; nothing is deployed before that.
 
 ## Who decides
 
-- The owner proposes ideas; the team decides.
+- The owner proposes ideas and does not decide: Claude and the BMad team decide. Winston (`/bmad-agent-architect`)
+  is the architect for technical design. The owner is told outcomes; only what a person must do (accounts, logins,
+  payments, buying domains) is asked of them.
 - Claude drives the plan and its order (docs/roadmap.html). Claude may stop at any time, even in the middle of
   development, and readjust the plan: reorder, split, add or drop items, and say why in a few lines.
 - At the start of each working day, before building, Claude reviews the plan: what shipped, what was learned, and
