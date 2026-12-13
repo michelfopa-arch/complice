@@ -33,10 +33,10 @@
   },
   "fr": {
     "title": "Échelle salariale dans les offres d'emploi en Ontario : qui doit l'indiquer",
-    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus doivent indiquer le salaire prévu ou une fourchette d'au plus 50 000 $ dans leurs offres d'emploi publiques.",
-    "answer": "Si vous avez 25 employés ou plus le jour de la publication, chaque offre d'emploi publique doit indiquer le salaire prévu ou une fourchette. L'écart ne peut pas dépasser 50 000 $, et les emplois payés plus de 200 000 $ par année sont exemptés.",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 personnes employées ou plus doivent indiquer le salaire prévu ou une fourchette d'au plus 50 000 $ dans leurs offres d'emploi publiques.",
+    "answer": "Si vous avez 25 personnes employées ou plus le jour de la publication, chaque offre d'emploi publique doit indiquer le salaire prévu ou une fourchette. L'écart ne peut pas dépasser 50 000 $, et les emplois payés plus de 200 000 $ par année sont exemptés.",
     "who": [
-      "Les employeurs qui ont 25 employés ou plus le jour de la publication.",
+      "Les employeurs qui ont 25 personnes employées ou plus le jour de la publication.",
       "Les offres d'emploi publiques pour du travail en Ontario, depuis le 1er janvier 2026."
     ],
     "steps": [
@@ -47,7 +47,7 @@
     ],
     "notes": [
       "Une fourchette de 40 000 $ à 95 000 $ est trop large : l'écart est de 55 000 $. Restez à 50 000 $ ou moins.",
-      "Sous 25 employés, indiquer le salaire n'est pas obligatoire, mais bien des personnes ignorent les offres qui ne le donnent pas."
+      "Sous 25 personnes employées, indiquer le salaire n'est pas obligatoire, mais bien des personnes ignorent les offres qui ne le donnent pas."
     ],
     "nextText": "Le vérificateur gratuit lit votre offre et vous dit si le salaire manque ou si la fourchette est trop large.",
     "nextButton": "Vérifier une offre d'emploi"

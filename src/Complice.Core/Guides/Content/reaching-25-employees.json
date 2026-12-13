@@ -29,21 +29,21 @@
     "nextButton": "Which rules apply to me?"
   },
   "fr": {
-    "title": "Vous venez d'atteindre 25 employés en Ontario : ce qui change",
-    "description": "À 25 employés en Ontario : politiques sur la déconnexion et la surveillance électronique, renseignements écrits aux nouveaux employés et règles de 2026 sur les offres d'emploi.",
-    "answer": "À 25 employés, l'Ontario ajoute de nouvelles obligations : une politique écrite sur la déconnexion du travail, une politique écrite sur la surveillance électronique, des renseignements écrits pour les nouveaux employés, et les règles sur les offres d'emploi touchant le salaire, les postes vacants, l'IA et l'expérience canadienne.",
+    "title": "Vous venez d'atteindre 25 personnes employées en Ontario : ce qui change",
+    "description": "À 25 personnes employées en Ontario : politiques sur la déconnexion et la surveillance électronique, renseignements écrits aux personnes nouvellement embauchées et règles de 2026 sur les offres d'emploi.",
+    "answer": "À 25 personnes employées, l'Ontario ajoute de nouvelles obligations : une politique écrite sur la déconnexion du travail, une politique écrite sur la surveillance électronique, des renseignements écrits pour les personnes nouvellement embauchées, et les règles sur les offres d'emploi touchant le salaire, les postes vacants, l'IA et l'expérience canadienne.",
     "who": [
-      "Les employeurs qui ont 25 employés ou plus en Ontario, en comptant le temps plein et le temps partiel.",
+      "Les employeurs qui ont 25 personnes employées ou plus en Ontario, en comptant le temps plein et le temps partiel.",
       "Chaque règle se compte à sa propre date : le 1er janvier pour les deux politiques, le jour de publication pour les offres, le premier jour de la nouvelle personne pour les renseignements."
     ],
     "steps": [
-      "Si vous aviez 25 employés ou plus le 1er janvier, ayez la politique de déconnexion avant le 1er mars.",
+      "Si vous aviez 25 personnes employées ou plus le 1er janvier, ayez la politique de déconnexion avant le 1er mars.",
       "Même date pour la politique de surveillance électronique, même si vous ne surveillez personne.",
       "Remettez à chaque nouvelle personne les renseignements écrits sur l'emploi avant son premier jour.",
       "Mettez à jour votre modèle d'offre d'emploi : salaire ou fourchette, mention du poste vacant, mention de l'IA, aucune exigence d'expérience canadienne, et réponse aux personnes reçues en entrevue dans les 45 jours.",
       "Vérifiez ce qui s'appliquait déjà à 20 : un comité mixte sur la santé et la sécurité et un rapport de conformité en matière d'accessibilité tous les 3 ans."
     ],
-    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir toutes les règles selon votre nombre d'employés et votre secteur.",
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir toutes les règles selon la taille de votre personnel et votre secteur.",
     "nextButton": "Quelles règles s'appliquent à moi?"
   }
 }

@@ -29,10 +29,10 @@
   },
   "fr": {
     "title": "Utiliser l'IA pour trier les candidatures en Ontario : quoi divulguer",
-    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 employés ou plus qui utilisent l'intelligence artificielle pour trier, évaluer ou choisir des candidatures doivent l'indiquer dans chaque offre d'emploi publique.",
-    "answer": "Si vous avez 25 employés ou plus et utilisez l'intelligence artificielle pour trier, évaluer ou choisir des candidatures, chaque offre d'emploi publique doit l'indiquer. Une courte phrase dans l'offre suffit.",
+    "description": "Depuis le 1er janvier 2026, les employeurs de l'Ontario de 25 personnes employées ou plus qui utilisent l'intelligence artificielle pour trier, évaluer ou choisir des candidatures doivent l'indiquer dans chaque offre d'emploi publique.",
+    "answer": "Si vous avez 25 personnes employées ou plus et utilisez l'intelligence artificielle pour trier, évaluer ou choisir des candidatures, chaque offre d'emploi publique doit l'indiquer. Une courte phrase dans l'offre suffit.",
     "who": [
-      "Les employeurs qui ont 25 employés ou plus le jour de la publication, depuis le 1er janvier 2026.",
+      "Les employeurs qui ont 25 personnes employées ou plus le jour de la publication, depuis le 1er janvier 2026.",
       "Toute IA qui trie, évalue ou choisit des candidatures : le classement ou le filtrage automatique d'un site d'emploi ou d'un logiciel d'embauche compte, même si une personne fait le choix final."
     ],
     "steps": [
