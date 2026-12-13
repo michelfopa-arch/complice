@@ -38,21 +38,21 @@
     "description": "Ce qu'un employeur de l'Ontario doit faire après une plainte de harcèlement au travail : une enquête appropriée aux circonstances, la confidentialité et les résultats par écrit aux deux personnes.",
     "answer": "Vous devez veiller à ce qu'une enquête appropriée aux circonstances soit menée, garder les renseignements confidentiels sauf au besoin, et informer par écrit la personne qui a porté plainte et la personne visée des résultats et de toute mesure corrective.",
     "who": [
-      "Tout employeur de l'Ontario, peu importe sa taille, dès qu'un travailleur signale du harcèlement ou que vous l'apprenez.",
-      "La plainte peut viser un collègue, un superviseur, un client ou le propriétaire."
+      "Tout employeur de l'Ontario, peu importe sa taille, dès qu'une travailleuse ou un travailleur signale du harcèlement ou que vous l'apprenez.",
+      "La plainte peut viser une ou un collègue, une personne qui supervise, une personne de la clientèle ou la personne propriétaire."
     ],
     "steps": [
       "Suivez votre programme sur le harcèlement : il devrait déjà dire qui enquête et comment.",
-      "Choisissez une personne enquêtrice impartiale. Si la personne visée est le propriétaire ou un supérieur de la personne enquêtrice, faites appel à quelqu'un de l'extérieur.",
+      "Choisissez une personne enquêtrice impartiale. Si la personne visée est la personne propriétaire ou une personne en autorité sur la personne enquêtrice, faites appel à quelqu'un de l'extérieur.",
       "Enquêtez rapidement : rencontrez les personnes concernées et les témoins, et conservez notes et documents.",
       "Décidez des conclusions et de toute mesure corrective, et protégez la personne qui a porté plainte contre les représailles.",
       "Remettez par écrit à la personne qui a porté plainte et à la personne visée les résultats et toute mesure corrective, et conservez le dossier."
     ],
     "notes": [
-      "Un inspecteur du ministère peut ordonner une enquête par une personne externe, aux frais de l'employeur.",
-      "C'est une situation délicate : obtenez un avis juridique si une personne peut être en danger ou si la plainte vise le propriétaire."
+      "Lors d'une inspection, le ministère peut ordonner une enquête par une personne externe, aux frais de l'employeur.",
+      "C'est une situation délicate : obtenez un avis juridique si une personne peut être en danger ou si la plainte vise la personne propriétaire."
     ],
-    "nextText": "Commencez par un programme sur le harcèlement qui explique à tous comment les plaintes sont traitées. Complice offre un modèle bilingue.",
+    "nextText": "Commencez par un programme sur le harcèlement qui explique à tout le personnel comment les plaintes sont traitées. Complice offre un modèle bilingue.",
     "nextButton": "Voir la règle et son modèle"
   }
 }

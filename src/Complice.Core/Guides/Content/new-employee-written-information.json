@@ -29,12 +29,12 @@
     "nextButton": "Create a free account"
   },
   "fr": {
-    "title": "Renseignements écrits à remettre aux nouveaux employés en Ontario",
-    "description": "Les employeurs de l'Ontario de 25 employés ou plus doivent remettre des renseignements écrits sur l'emploi avant le premier jour. Tout employeur remet l'affiche sur les normes d'emploi dans les 30 jours.",
-    "answer": "Tout employeur de l'Ontario doit remettre l'affiche sur les normes d'emploi à chaque nouvel employé dans les 30 jours. Avec 25 employés ou plus, vous devez aussi remettre des renseignements écrits sur l'emploi, comme le salaire, le jour de paie et les heures prévues, avant le premier jour de travail.",
+    "title": "Renseignements écrits à remettre aux personnes nouvellement embauchées en Ontario",
+    "description": "Les employeurs de l'Ontario de 25 personnes employées ou plus doivent remettre des renseignements écrits sur l'emploi avant le premier jour. Tout employeur remet l'affiche sur les normes d'emploi dans les 30 jours.",
+    "answer": "Tout employeur de l'Ontario doit remettre l'affiche sur les normes d'emploi à chaque personne nouvellement embauchée dans les 30 jours. Avec 25 personnes employées ou plus, vous devez aussi remettre des renseignements écrits sur l'emploi, comme le salaire, le jour de paie et les heures prévues, avant le premier jour de travail.",
     "who": [
-      "Tout employeur : l'affiche « Les normes d'emploi en Ontario » pour chaque nouvel employé, dans les 30 jours suivant l'embauche.",
-      "Les employeurs qui ont 25 employés ou plus le premier jour de la nouvelle personne, depuis le 1er juillet 2025 : les renseignements écrits sur l'emploi, avant ce premier jour si c'est possible."
+      "Tout employeur : l'affiche « Les normes d'emploi en Ontario » pour chaque personne nouvellement embauchée, dans les 30 jours suivant l'embauche.",
+      "Les employeurs qui ont 25 personnes employées ou plus le premier jour de la nouvelle personne, depuis le 1er juillet 2025 : les renseignements écrits sur l'emploi, avant ce premier jour si c'est possible."
     ],
     "steps": [
       "Donnez le nom légal de l'entreprise et son nom commercial s'il est différent.",

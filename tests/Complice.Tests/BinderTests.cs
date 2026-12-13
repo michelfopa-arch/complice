@@ -13,7 +13,7 @@ public class BinderTests
         Disclaimer = "Information générale, pas un avis juridique.", Obligations = "Obligations", ColObligation = "Obligation",
         ColStatus = "Statut", ColCompleted = "Fait le", ColNextReview = "Prochaine révision", ColNote = "Note",
         Policies = "Politiques en vigueur", NoPolicies = "Aucune politique.", Signatures = "Signatures",
-        ColEmployee = "Employé", ColSigned = "Signature", NoEmployees = "Aucun employé actif.", Page = "Page", Of = "de",
+        ColEmployee = "Membre du personnel", ColSigned = "Signature", NoEmployees = "Aucun membre du personnel actif.", Page = "Page", Of = "de",
     };
 
     private static readonly BinderObligationRow[] Rows =
@@ -35,7 +35,7 @@ public class BinderTests
     {
         var pdf = BinderDocument.Generate(new BinderContent("Bistro Lumière inc.", "Ontario", Labels, Rows,
         [
-            Policy("Politique sur le harcèlement", new("Marc Dubois", true, "2 décembre 2026, 09:15"), new("Julie Roy", false, "Non signé")),
+            Policy("Politique sur le harcèlement", new("Marc Dubois", true, "2 décembre 2026, 09:15"), new("Julie Roy", false, "À signer")),
             Policy("Politique sur la violence"),
         ]));
 
@@ -83,7 +83,7 @@ public class BinderTests
         var pdf = BinderDocument.Generate(new BinderContent("Bistro Lumière inc.", "Ontario", Labels, Rows, [],
             [new BinderTraining("Certificat de secourisme", [new BinderTrainingRow("Marc Dubois", true, "Valide", "15 janvier 2024", null, null)])],
             [
-                new BinderPosterRow("Affiche sur la santé et la sécurité", true, "Affichée", "1 décembre 2026", "Salle des employés"),
+                new BinderPosterRow("Affiche sur la santé et la sécurité", true, "Affichée", "1 décembre 2026", "Salle du personnel"),
                 new BinderPosterRow("Affiche sur les normes d'emploi", false, "Non notée", null, null),
             ]));
 
