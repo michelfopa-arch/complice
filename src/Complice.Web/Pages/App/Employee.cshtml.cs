@@ -40,6 +40,9 @@ public class EmployeeModel(
     /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
     public IReadOnlyList<PolicySummary> ToSign { get; private set; } = [];
     public string? Message { get; private set; }
+    /// <summary>The business's province: the pack and the new-hire steps follow it, not the address the owner is on.</summary>
+    public string Jurisdiction { get; private set; } = "ON";
+    public bool IsQuebec => Jurisdiction == "QC";
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
 
@@ -66,7 +69,7 @@ public class EmployeeModel(
         return RedirectToPage("/App/Employees", new { culture = Culture });
     }
 
-    /// <summary>Emails the pack: the employment standards poster and a signing link for each policy not signed yet.</summary>
+    /// <summary>Emails the pack: the employment standards poster (Ontario) or workers' rights (Québec), and a signing link for each policy not signed yet.</summary>
     public async Task<IActionResult> OnPostSendPackAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
@@ -76,7 +79,7 @@ public class EmployeeModel(
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var language = Current.PreferredCulture;
         var links = ToSign.Select(p => (Policy: p, Token: Complice.Core.Auth.LoginCodes.GenerateLinkToken())).ToList();
-        var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.LegalName, Current.FullName,
+        var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.JurisdictionCode, profile.LegalName, Current.FullName,
             links.Select(l => (l.Policy.Title(language), $"{Request.Scheme}://{Request.Host}/{language}/sign/{l.Token}")).ToList());
 
         var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text,
@@ -85,7 +88,7 @@ public class EmployeeModel(
         {
             case SendPackStatus.Sent:
                 outbox.Notify();
-                return Back("NewHirePackSent");
+                return Back(IsQuebec ? "NewHirePackSentQuebec" : "NewHirePackSent");
             case SendPackStatus.PlanRequired:
                 TempData[BillingModel.MessageKey] = t["PlanRequiredNewHire"].Value;
                 return RedirectToPage("/App/Billing", new { culture = Culture });
@@ -98,7 +101,7 @@ public class EmployeeModel(
     public async Task<IActionResult> OnPostStepAsync(string step, DateOnly? doneOn, CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        if (step is not (NewHireSteps.EsaPoster or NewHireSteps.JobInfo)) return NotFound();
+        if (!NewHireSteps.IsRecordable(step)) return NotFound();
         if (doneOn is null || doneOn > Today) return Back("NewHireStepDateInvalid");
         return await newHires.RecordStepAsync(tenantId, UserClaims.UserId(User), Id, step, doneOn.Value, cancellationToken)
             ? Back("NewHireStepSaved")
@@ -115,6 +118,7 @@ public class EmployeeModel(
     {
         Current = (await employees.ListAsync(tenantId, includeArchived: true, cancellationToken)).FirstOrDefault(e => e.EmployeeId == Id);
         if (Current is null || await business.GetAsync(tenantId, cancellationToken) is not { } profile) return false;
+        Jurisdiction = profile.JurisdictionCode;
 
         Training = await training.RecordsAsync(tenantId, Id, cancellationToken);
         if (Training.Count > 0)
@@ -125,7 +129,7 @@ public class EmployeeModel(
         {
             var jobInfoApplies = (await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken))
                 .Any(o => o.ObligationCode == "new_hire_info");
-            NewHire = NewHireData.Tasks(hire, jobInfoApplies);
+            NewHire = NewHireData.Tasks(hire, profile.JurisdictionCode, jobInfoApplies);
         }
 
         var toSign = new List<PolicySummary>();

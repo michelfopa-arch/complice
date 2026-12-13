@@ -1929,6 +1929,24 @@
   <data name="DashNewHiresTitle" xml:space="preserve">
     <value>New employees: steps to finish</value>
   </data>
+  <data name="NewHireStep_safety_info" xml:space="preserve">
+    <value>Health and safety information</value>
+  </data>
+  <data name="NewHireStepHint_safety_info" xml:space="preserve">
+    <value>By the first day, before they start working: tell them about the risks of their work and how to do it safely, then train and supervise them as needed.</value>
+  </data>
+  <data name="NewHirePackHintQuebec" xml:space="preserve">
+    <value>One email to the employee, in their language: a link to the CNESST page on workers' rights and a link to sign each policy they have not signed ({0}).</value>
+  </data>
+  <data name="NewHirePackSentQuebec" xml:space="preserve">
+    <value>Pack sent.</value>
+  </data>
+  <data name="PackEmailIntroQuebec" xml:space="preserve">
+    <value>Welcome to {0}. Here is information for your first days and our policies to read.</value>
+  </data>
+  <data name="PackEmailRightsTextQuebec" xml:space="preserve">
+    <value>The CNESST explains your rights and obligations at work, including health and safety (page in French):</value>
+  </data>
   <data name="NavTeam" xml:space="preserve">
     <value>Team</value>
   </data>

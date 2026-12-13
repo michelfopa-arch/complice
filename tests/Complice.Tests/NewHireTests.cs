@@ -23,11 +23,11 @@ public class NewHireTaskTests
     public void The_poster_is_due_30_days_after_the_first_day_and_the_job_information_on_the_first_day_when_it_applies()
     {
         var started = Today.AddDays(-10);
-        var small = NewHireData.Tasks(Hire(1, started), jobInfoApplies: false);
+        var small = NewHireData.Tasks(Hire(1, started), "ON", jobInfoApplies: false);
         var poster = Assert.Single(small.Tasks);
         Assert.Equal((NewHireSteps.EsaPoster, started.AddDays(30), false), (poster.StepCode, poster.DueOn, poster.IsOverdue(Today)));
 
-        var large = NewHireData.Tasks(Hire(1, started), jobInfoApplies: true);
+        var large = NewHireData.Tasks(Hire(1, started), "ON", jobInfoApplies: true);
         Assert.Equal([NewHireSteps.JobInfo, NewHireSteps.EsaPoster], large.Tasks.Select(t => t.StepCode));
         Assert.True(large.Tasks[0].IsOverdue(Today));
         Assert.False(large.IsComplete);
@@ -36,9 +36,9 @@ public class NewHireTaskTests
     [Fact]
     public void The_job_information_is_owed_only_to_people_who_started_on_or_after_July_1_2025()
     {
-        var before = NewHireData.Tasks(Hire(1, new DateOnly(2025, 6, 30)), jobInfoApplies: true);
+        var before = NewHireData.Tasks(Hire(1, new DateOnly(2025, 6, 30)), "ON", jobInfoApplies: true);
         Assert.Equal([NewHireSteps.EsaPoster], before.Tasks.Select(t => t.StepCode));
-        var since = NewHireData.Tasks(Hire(2, new DateOnly(2025, 7, 1)), jobInfoApplies: true);
+        var since = NewHireData.Tasks(Hire(2, new DateOnly(2025, 7, 1)), "ON", jobInfoApplies: true);
         Assert.Equal([NewHireSteps.JobInfo, NewHireSteps.EsaPoster], since.Tasks.Select(t => t.StepCode));
     }
 
@@ -46,7 +46,7 @@ public class NewHireTaskTests
     public void A_step_done_is_never_late_and_all_steps_done_completes_the_hire()
     {
         var started = Today.AddDays(-60);
-        var status = NewHireData.Tasks(Hire(1, started, poster: started.AddDays(3), jobInfo: started.AddDays(-2)), jobInfoApplies: true);
+        var status = NewHireData.Tasks(Hire(1, started, poster: started.AddDays(3), jobInfo: started.AddDays(-2)), "ON", jobInfoApplies: true);
         Assert.All(status.Tasks, t => Assert.False(t.IsOverdue(Today)));
         Assert.True(status.IsComplete);
         Assert.Empty(status.Open);
@@ -55,14 +55,26 @@ public class NewHireTaskTests
     [Fact]
     public void The_reminder_lists_each_open_step_soonest_first()
     {
-        var late = NewHireData.Tasks(Hire(1, Today.AddDays(-40)), jobInfoApplies: false);
-        var soon = NewHireData.Tasks(Hire(2, Today.AddDays(-5)), jobInfoApplies: true);
+        var late = NewHireData.Tasks(Hire(1, Today.AddDays(-40)), "ON", jobInfoApplies: false);
+        var soon = NewHireData.Tasks(Hire(2, Today.AddDays(-5)), "ON", jobInfoApplies: true);
 
         var digest = ReminderDigest.Build([], [], Today, newHires: [soon, late]);
 
         Assert.Equal<(int, string)>([(1, NewHireSteps.EsaPoster), (2, NewHireSteps.JobInfo), (2, NewHireSteps.EsaPoster)],
             digest.NewHires.Select(a => (a.EmployeeId, a.StepCode)).ToList());
         Assert.Equal(3, digest.ItemCount);
+    }
+
+    [Fact]
+    public void In_Quebec_the_only_step_is_the_health_and_safety_information_by_the_first_day()   // roadmap #30
+    {
+        var started = Today.AddDays(-2);
+        var status = NewHireData.Tasks(Hire(1, started), "QC", jobInfoApplies: true);
+        var step = Assert.Single(status.Tasks);
+        Assert.Equal((NewHireSteps.SafetyInfo, started, true), (step.StepCode, step.DueOn, step.IsOverdue(Today)));
+
+        var done = NewHireData.Tasks(Hire(1, started) with { SafetyInfoOn = started.ToDateTime(TimeOnly.MinValue) }, "QC", jobInfoApplies: false);
+        Assert.True(done.IsComplete);
     }
 }
 
@@ -203,7 +215,25 @@ public class NewHireDataTests : IAsyncLifetime
 
         var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
         Assert.Equal((Today.AddDays(-4), Today), (DateOnly.FromDateTime(hire.JobInfoOn!.Value), DateOnly.FromDateTime(hire.EsaPosterOn!.Value)));
-        Assert.Empty(await _newHires.OpenAsync(_tenantId, jobInfoApplies: true));
+        Assert.Empty(await _newHires.OpenAsync(_tenantId, "ON", jobInfoApplies: true));
+    }
+
+    [Fact]
+    public async Task A_Quebec_pack_gives_no_Ontario_poster_and_the_safety_information_is_recorded_by_hand()   // roadmap #30
+    {
+        await using (var connection = await Connections.OpenForTenantAsync(_tenantId))
+            await connection.ExecuteAsync("UPDATE tenant.Tenant SET JurisdictionCode = 'QC' WHERE TenantId = @TenantId", new { TenantId = _tenantId });
+        var ann = await HireAsync("Ann");
+        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+
+        var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
+        Assert.Equal(Today, DateOnly.FromDateTime(hire.PackSentOn!.Value));
+        Assert.Null(hire.EsaPosterOn);
+        Assert.Equal(NewHireSteps.SafetyInfo, Assert.Single(Assert.Single(await _newHires.OpenAsync(_tenantId, "QC", jobInfoApplies: false)).Open).StepCode);
+
+        Assert.True(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.SafetyInfo, Today));
+        Assert.Equal(Today, DateOnly.FromDateTime(Assert.Single(await _newHires.ListAsync(_tenantId, ann)).SafetyInfoOn!.Value));
+        Assert.Empty(await _newHires.OpenAsync(_tenantId, "QC", jobInfoApplies: false));
     }
 
     [Fact]

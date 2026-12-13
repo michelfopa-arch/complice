@@ -277,6 +277,34 @@ step('Québec: adopt the harassment policy and the prevention program', async ()
   }
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Roadmap #30: Québec posters and training, and a Québec new hire: no Ontario poster, the CNESST rights page instead.
+step('Québec: posters, first aid training and a new hire', async () => {
+  const posters = await (await open(quebecOwner.context, '/fr/app/posters')).locator('main').innerText();
+  check(posters.includes('Nom des secouristes') && posters.includes('équité salariale'), 'the Québec posters page does not list the Québec posters');
+  check(!posters.includes('CSPAAT') && !posters.includes('Loi sur la santé et la sécurité au travail'), 'the Québec posters page lists Ontario posters');
+  const training = await (await open(quebecOwner.context, '/fr/app/training')).locator('main').innerText();
+  check(training.includes('Certificat de secourisme en milieu de travail'), 'the Québec training page does not list the first aid certificate');
+
+  const hire = { name: `Léa ${suffix}`, email: `e2e-check-qc-lea-${suffix}@example.com` };
+  const page = await open(quebecOwner.context, '/fr/app/employees');
+  const form = 'form[action*="handler=Add"]';
+  await page.fill(`${form} #FullName`, hire.name);
+  await page.fill(`${form} #Email`, hire.email);
+  await page.selectOption(`${form} #Language`, 'fr');
+  await page.fill(`${form} #StartedOn`, daysAgo(1));
+  await submit(page, `${form} button[type=submit]`);
+  check(/\/app\/employee\/\d+/.test(page.url()), `adding the Québec employee went to ${page.url()}`);
+  const text = await page.locator('main').innerText();
+  check(text.includes('Information en santé et en sécurité') && !text.includes('normes d’emploi'), 'the Québec new-hire steps are not the Québec ones');
+
+  const before = Date.now();
+  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
+  await expectAlert(page, 'info');
+  const mail = await mailTo(hire.email, before, /cnesst\.gouv\.qc\.ca\/fr\/droits-obligations-travailleuses-travailleurs/);
+  check(!mail.includes('ontario.ca'), 'the Québec pack links to Ontario');
+  linkIn(mail, '/fr/sign/');
+}, ['Québec: adopt the harassment policy and the prevention program']);
+
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);

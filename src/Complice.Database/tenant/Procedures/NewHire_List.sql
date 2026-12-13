@@ -10,7 +10,8 @@ BEGIN
     SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[StartedOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_sent') AS [PackSentOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster') AS [EsaPosterOn],
-           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn]
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn],
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'safety_info') AS [SafetyInfoOn]
     FROM [tenant].[Employee] e
     WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0 AND e.[StartedOn] IS NOT NULL
       AND (@EmployeeId IS NULL OR e.[EmployeeId] = @EmployeeId)

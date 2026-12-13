@@ -7,38 +7,48 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Signing;
 
-/// <summary>The welcome email of the new-hire pack, in the employee's language: the employment standards poster and the policies to sign.</summary>
+/// <summary>
+/// The welcome email of the new-hire pack, in the employee's language: the employment standards poster (Ontario) or
+/// the CNESST page on workers' rights (Québec), and the policies to sign. The texts follow the business's province,
+/// not the address the owner is on, so the Québec text has its own key rather than a "__QC" one.
+/// </summary>
 public static class NewHirePackEmail
 {
     /// <summary>Where Ontario publishes the latest employment standards poster (the short address the ministry gives).</summary>
     public const string EsaPosterUrl = "https://www.ontario.ca/ESAposter";
 
+    /// <summary>The CNESST page on workers' rights and obligations (French only: the English address sends there).</summary>
+    public const string QuebecRightsUrl = "https://www.cnesst.gouv.qc.ca/fr/droits-obligations-travailleuses-travailleurs";
+
+    public static string RightsUrl(string jurisdictionCode) => jurisdictionCode == "QC" ? QuebecRightsUrl : EsaPosterUrl;
+
     public static (string Subject, string Html, string Text) Build(
-        IStringLocalizer<SharedResource> t, string language, string businessName, string employeeName,
+        IStringLocalizer<SharedResource> t, string language, string jurisdictionCode, string businessName, string employeeName,
         IReadOnlyList<(string Title, string Link)> policies)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
+        var posterUrl = RightsUrl(jurisdictionCode);
         try
         {
             var subject = t["PackEmailSubject", businessName].Value;
             var hello = t["PackEmailHello", employeeName].Value;
-            var intro = t["PackEmailIntro", businessName].Value;
+            var intro = t[jurisdictionCode == "QC" ? "PackEmailIntroQuebec" : "PackEmailIntro", businessName].Value;
             var posterTitle = t["PackEmailPosterTitle"].Value;
-            var posterText = t["PackEmailPosterText"].Value;
+            var posterText = t[jurisdictionCode == "QC" ? "PackEmailRightsTextQuebec" : "PackEmailPosterText"].Value;
             var policiesTitle = t["PackEmailPoliciesTitle"].Value;
             var expires = t["PackEmailExpires"].Value;
             var footer = t["SignEmailFooter", businessName].Value;
 
             var text = new StringBuilder()
                 .Append(hello).Append("\n\n").Append(intro).Append("\n\n")
-                .Append(posterTitle).Append('\n').Append(posterText).Append('\n').Append(EsaPosterUrl).Append("\n\n");
+                .Append(posterTitle).Append('\n').Append(posterText).Append('\n').Append(posterUrl).Append("\n\n");
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
                 .Append("<p>").Append(Encode(hello)).Append("</p><p>").Append(Encode(intro)).Append("</p>")
                 .Append("<h3 style='font-size:15px;margin:18px 0 6px'>1. ").Append(Encode(posterTitle)).Append("</h3>")
-                .Append("<p>").Append(Encode(posterText)).Append("<br><a style='color:#0f6e6a' href='").Append(Encode(EsaPosterUrl)).Append("'>")
-                .Append(Encode(EsaPosterUrl)).Append("</a></p>");
+                .Append("<p>").Append(Encode(posterText)).Append("<br><a style='color:#0f6e6a' href='").Append(Encode(posterUrl)).Append("'>")
+                .Append(Encode(posterUrl)).Append("</a></p>");
 
             if (policies.Count > 0)
             {

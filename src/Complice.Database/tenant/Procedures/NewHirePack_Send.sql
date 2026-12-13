@@ -1,6 +1,8 @@
--- Emails a new employee their pack in one message: the link to the employment standards poster and a
--- signing link for each policy in force they have not signed (AD-9). Records 'pack_sent' and 'esa_poster'
--- for today. @LinksJson: [{"adoptedPolicyId":1,"tokenHash":"<64 hex>"}], the tokens behind the links in the
+-- Emails a new employee their pack in one message: the link to the employment standards poster (Ontario) or to
+-- workers' rights (Québec), and a
+-- signing link for each policy in force they have not signed (AD-9). Records 'pack_sent' for today, and
+-- 'esa_poster' too for an Ontario business (the Québec pack links to the CNESST page on workers' rights, which
+-- is not a required step). @LinksJson: [{"adoptedPolicyId":1,"tokenHash":"<64 hex>"}], the tokens behind the links in the
 -- email. Links for policies no longer in force or already signed are skipped; earlier unused links of the
 -- same employee and policy stop working. Returns the number of signing links created.
 -- Errors: 50073 NEW_HIRE_INVALID (unknown or archived employee, or no email), 50060 PLAN_REQUIRED.
@@ -53,8 +55,10 @@ BEGIN
     VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
 
     INSERT INTO [tenant].[NewHireStep] ([TenantId], [EmployeeId], [StepCode], [DoneOn], [RecordedByUserId])
-    VALUES (@TenantId, @EmployeeId, 'pack_sent', @Today, @ActorUserId),
-           (@TenantId, @EmployeeId, 'esa_poster', @Today, @ActorUserId);
+    SELECT @TenantId, @EmployeeId, s.[StepCode], @Today, @ActorUserId
+    FROM (VALUES ('pack_sent'), ('esa_poster')) s ([StepCode])
+    WHERE s.[StepCode] = 'pack_sent'
+       OR EXISTS (SELECT 1 FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [JurisdictionCode] = 'ON');
 
     COMMIT TRANSACTION;
 

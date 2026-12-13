@@ -101,6 +101,25 @@ public class QuebecRulesTests
     }
 
     [Fact]
+    public async Task Quebec_posters_and_training_belong_to_Quebec_obligations()   // roadmap #30
+    {
+        var posters = await new Complice.Core.Posters.PosterData(Connections, _obligations).PostersAsync("QC");
+        Assert.Equal(["first_aiders", "first_aid_signs", "harassment_policy_available", "pay_equity_results"], posters.Select(p => p.PosterCode));
+        var courses = await new Complice.Core.Training.TrainingData(Connections).CoursesAsync("QC");
+        var firstAid = Assert.Single(courses);
+        Assert.Equal(("first_aid", 36), (firstAid.TrainingCode, firstAid.ValidMonths));
+
+        await using var connection = await Connections.OpenAsync();
+        var known = (await connection.QueryAsync<string>("SELECT ObligationCode FROM rules.Obligation WHERE JurisdictionCode = 'QC'")).ToHashSet();
+        Assert.All(posters.Select(p => p.ObligationCode).Concat(courses.Select(c => c.ObligationCode)), code => Assert.Contains(code, known));
+
+        // A small shop: the first aid posters and the policy, no pay equity results (that starts at 10 employees).
+        var small = (await _obligations.ForAnswersAsync("QC", Answers(headcount: "n1_5"))).Select(o => o.ObligationCode).ToHashSet();
+        Assert.Equal(["first_aiders", "first_aid_signs", "harassment_policy_available"],
+            posters.Where(p => small.Contains(p.ObligationCode)).Select(p => p.PosterCode));
+    }
+
+    [Fact]
     public async Task Quebec_is_open_with_its_own_questions()
     {
         var questions = await new BusinessData(Connections).ListQuestionsAsync("QC");

@@ -80,7 +80,7 @@ public sealed class ReminderService(
             .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel)).ToList();
         var courses = await training.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var posterSnapshot = await posters.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
-        var hires = await newHires.OpenAsync(tenantId, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
+        var hires = await newHires.OpenAsync(tenantId, jurisdictionCode, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing, hires)
             with { Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken) };
     }

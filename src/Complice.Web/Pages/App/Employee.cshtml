@@ -63,7 +63,7 @@
                 }
             </ul>
             <h3 class="h6">@T["NewHirePackTitle"]</h3>
-            <p class="small text-muted mb-2">@T["NewHirePackHint", Model.ToSign.Count]</p>
+            <p class="small text-muted mb-2">@T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count]</p>
             @if (Model.Current.Email is null)
             {
                 <p class="small text-danger mb-0">@T["NewHireNoEmail"]</p>

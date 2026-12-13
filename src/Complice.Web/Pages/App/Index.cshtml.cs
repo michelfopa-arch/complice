@@ -76,7 +76,7 @@ public class IndexModel(
             OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
-            NewHires = await newHires.OpenAsync(tenantId, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
+            NewHires = await newHires.OpenAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         }
 
         OpenComplaints = (await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(c => c.IsOpen).ToList();

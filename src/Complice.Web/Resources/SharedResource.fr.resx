@@ -1929,6 +1929,24 @@
   <data name="DashNewHiresTitle" xml:space="preserve">
     <value>Nouveaux employés : étapes à terminer</value>
   </data>
+  <data name="NewHireStep_safety_info" xml:space="preserve">
+    <value>Information en santé et en sécurité</value>
+  </data>
+  <data name="NewHireStepHint_safety_info" xml:space="preserve">
+    <value>Dès la première journée, avant le début du travail : informez la personne des risques liés à son travail et de la façon de le faire en sécurité, puis assurez la formation et la supervision nécessaires.</value>
+  </data>
+  <data name="NewHirePackHintQuebec" xml:space="preserve">
+    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique qu’elle n’a pas encore signée ({0}).</value>
+  </data>
+  <data name="NewHirePackSentQuebec" xml:space="preserve">
+    <value>Trousse envoyée.</value>
+  </data>
+  <data name="PackEmailIntroQuebec" xml:space="preserve">
+    <value>Bienvenue chez {0}. Voici de l’information pour vos premiers jours et nos politiques à lire.</value>
+  </data>
+  <data name="PackEmailRightsTextQuebec" xml:space="preserve">
+    <value>La CNESST explique vos droits et vos obligations au travail, notamment en santé et en sécurité :</value>
+  </data>
   <data name="NavTeam" xml:space="preserve">
     <value>Équipe</value>
   </data>

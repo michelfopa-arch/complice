@@ -17,16 +17,21 @@ public sealed record NewHire
     public DateTime? PackSentOn { get; init; }
     public DateTime? EsaPosterOn { get; init; }
     public DateTime? JobInfoOn { get; init; }
+    public DateTime? SafetyInfoOn { get; init; }
 }
 
 public static class NewHireSteps
 {
     public const string EsaPoster = "esa_poster";
     public const string JobInfo = "job_info";
+    public const string SafetyInfo = "safety_info";
+
+    /// <summary>The steps an owner may record by hand.</summary>
+    public static bool IsRecordable(string? step) => step is EsaPoster or JobInfo or SafetyInfo;
 }
 
 /// <summary>Something the law asks the owner to give a new employee by a date.</summary>
-/// <param name="StepCode"><see cref="NewHireSteps.EsaPoster"/> or <see cref="NewHireSteps.JobInfo"/>.</param>
+/// <param name="StepCode">A <see cref="NewHireSteps"/> code.</param>
 public sealed record NewHireTask(string StepCode, DateOnly DueOn, DateOnly? DoneOn)
 {
     public bool IsDone => DoneOn is not null;
@@ -58,13 +63,17 @@ public sealed class NewHireData(SqlConnectionFactory connections)
     private const int InvalidError = 50073;
 
     /// <summary>
-    /// What to give a new employee: the employment standards poster within 30 days of starting, and, when the
-    /// business has 25 or more employees (<paramref name="jobInfoApplies"/>), the written job information before
-    /// the first day, for people who started on or after <see cref="JobInfoSince"/>.
+    /// What to give a new employee. In Ontario: the employment standards poster within 30 days of starting, and,
+    /// when the business has 25 or more employees (<paramref name="jobInfoApplies"/>), the written job information
+    /// before the first day, for people who started on or after <see cref="JobInfoSince"/>. In Québec: the
+    /// information on the risks of their work and how to work safely (LSST s. 51), by the first day.
     /// </summary>
-    public static NewHireStatus Tasks(NewHire hire, bool jobInfoApplies)
+    public static NewHireStatus Tasks(NewHire hire, string jurisdictionCode, bool jobInfoApplies)
     {
         var started = DateOnly.FromDateTime(hire.StartedOn);
+        if (jurisdictionCode == "QC")
+            return new NewHireStatus(hire, [new NewHireTask(NewHireSteps.SafetyInfo, started, ToDate(hire.SafetyInfoOn))]);
+
         var tasks = new List<NewHireTask>();
         if (jobInfoApplies && started >= JobInfoSince)
             tasks.Add(new NewHireTask(NewHireSteps.JobInfo, started, ToDate(hire.JobInfoOn)));
@@ -80,9 +89,9 @@ public sealed class NewHireData(SqlConnectionFactory connections)
     }
 
     /// <summary>The new employees with something still to give them, soonest deadline first.</summary>
-    public async Task<IReadOnlyList<NewHireStatus>> OpenAsync(int tenantId, bool jobInfoApplies, CancellationToken cancellationToken = default) =>
+    public async Task<IReadOnlyList<NewHireStatus>> OpenAsync(int tenantId, string jurisdictionCode, bool jobInfoApplies, CancellationToken cancellationToken = default) =>
         (await ListAsync(tenantId, null, cancellationToken))
-            .Select(h => Tasks(h, jobInfoApplies))
+            .Select(h => Tasks(h, jurisdictionCode, jobInfoApplies))
             .Where(s => !s.IsComplete)
             .OrderBy(s => s.Open.Min(t => t.DueOn))
             .ToList();
