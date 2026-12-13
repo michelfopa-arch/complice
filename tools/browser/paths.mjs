@@ -210,6 +210,22 @@ step('Contact form', async () => {
   await expectAlert(page);
 });
 
+// Roadmap #43: the footer's "Report a problem" link opens the contact form with the page filled in, and on a rule
+// page with the "rule looks wrong" topic; a reference code from the error page travels with the message.
+step('Report a problem from any page', async () => {
+  const page = await open(visitor, '/en/obligations');
+  await Promise.all([page.waitForURL(/\/en\/help/), page.click('footer a[href*="topic=rule"]')]);
+  check(new URL(page.url()).pathname === '/en/help', `the report link went to ${page.url()}`);
+  check(await page.locator('select[name=Topic]').inputValue() === 'rule', 'the topic is not "rule"');
+  check(await page.locator('input[name=PagePath]').inputValue() === '/en/obligations', 'the page was not kept');
+  await open(visitor, '/en/help?topic=bug&page=%2Fen%2Ftools&reference=e-7f3a2c#contact');
+  check(await page.locator('input[name=Reference]').inputValue() === 'E-7F3A2C', 'the reference was not kept');
+  await page.fill('form:has(textarea[name=Message]) input[name=Email]', `e2e-check-report-${suffix}@example.com`);
+  await page.fill('textarea[name=Message]', 'E2E check: a reported problem from the release check; it can be ignored.');
+  await submit(page, 'form:has(textarea[name=Message]) button[type=submit]');
+  await expectAlert(page);
+});
+
 step('Suggest a question', async () => {
   const page = await open(visitor, '/fr/suggest-a-question');
   await page.fill('#suggest-question', `${business}: est-ce que la vérification fonctionne de bout en bout ?`);

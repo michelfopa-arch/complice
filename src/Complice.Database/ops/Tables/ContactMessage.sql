@@ -13,12 +13,14 @@ CREATE TABLE [ops].[ContactMessage]
     -- Set when the sender was signed in, so the reply can look at their account.
     [UserId]           INT            NULL,
     [TenantId]         INT            NULL,
+    -- The error page's reference code when the person came from it (roadmap #43), to find the error in ops.AppError.
+    [Reference]        CHAR(8)        NULL,
     -- N new, A answered, C closed without answer (spam).
     [Status]           CHAR(1)        NOT NULL CONSTRAINT [DF_ContactMessage_Status] DEFAULT ('N'),
     [CreatedUtc]       DATETIME2(0)   NOT NULL CONSTRAINT [DF_ContactMessage_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT [PK_ContactMessage] PRIMARY KEY CLUSTERED ([ContactMessageId]),
     CONSTRAINT [CK_ContactMessage_Culture] CHECK ([Culture] IN ('en', 'fr')),
-    CONSTRAINT [CK_ContactMessage_Topic] CHECK ([Topic] IN ('account', 'billing', 'policies', 'bug', 'privacy', 'other')),
+    CONSTRAINT [CK_ContactMessage_Topic] CHECK ([Topic] IN ('account', 'billing', 'policies', 'bug', 'rule', 'privacy', 'other')),
     CONSTRAINT [CK_ContactMessage_Status] CHECK ([Status] IN ('N', 'A', 'C'))
 );
 GO

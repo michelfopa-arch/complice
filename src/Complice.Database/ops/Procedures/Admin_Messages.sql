@@ -6,7 +6,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT TOP (@Top) [ContactMessageId], [JurisdictionCode], [Culture], [Topic], [Email], [Name], [Message], [PagePath],
-           [UserId], [TenantId], [Status], [CreatedUtc]
+           [UserId], [TenantId], [Reference], [Status], [CreatedUtc]
     FROM [ops].[ContactMessage]
     ORDER BY CASE WHEN [Status] = 'N' THEN 0 ELSE 1 END, [CreatedUtc] DESC, [ContactMessageId] DESC;
 END;

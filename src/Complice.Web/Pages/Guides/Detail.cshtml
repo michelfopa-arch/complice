@@ -5,6 +5,7 @@
     var guide = Model.Guide!;
     var text = guide.Text(culture);
     ViewData["Title"] = text.Title;
+    ViewData["ReportTopic"] = "rule";
     ViewData["Description"] = text.Description;
     ViewData["AlternatePath"] = $"/{(culture == "fr" ? "en" : "fr")}/guides/{guide.SlugFor(culture == "fr" ? "en" : "fr")}";
 }

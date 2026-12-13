@@ -4136,4 +4136,16 @@
   <data name="TrialFooter" xml:space="preserve">
     <value>Vous recevez ce courriel parce que {0} a commencé un essai gratuit de Complice. Il y a trois courriels de ce type, puis ils s'arrêtent.</value>
   </data>
+  <data name="ContactTopic_rule" xml:space="preserve">
+    <value>Une règle ou un guide semble faux ou pas à jour</value>
+  </data>
+  <data name="ReportProblemLink" xml:space="preserve">
+    <value>Signaler un problème</value>
+  </data>
+  <data name="ErrorReportLink" xml:space="preserve">
+    <value>Signaler ce problème</value>
+  </data>
+  <data name="ContactReferenceNote" xml:space="preserve">
+    <value>La référence {0} et la page où vous étiez seront envoyées avec votre message.</value>
+  </data>
 </root>

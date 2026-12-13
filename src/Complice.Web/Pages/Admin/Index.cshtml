@@ -145,6 +145,14 @@
                     {
                         <span class="text-muted">· @T["AdminFromBusiness", tenant]</span>
                     }
+                    @if (m.Reference is { } reference)
+                    {
+                        <span>· <a asp-page="/Admin/Index" asp-route-culture="@culture" asp-route-search="@reference" asp-fragment="errors"><code>@reference</code></a></span>
+                    }
+                    @if (m.PagePath is { } pagePath)
+                    {
+                        <span class="text-muted">· <code>@pagePath</code></span>
+                    }
                 </div>
                 <span class="text-muted">@When(m.CreatedUtc)</span>
             </div>
@@ -223,6 +231,10 @@
                 <div>
                     <span class="badge @(e.IsOpen ? "text-bg-danger" : "text-bg-light border")">@T[e.IsOpen ? "AdminErrorOpen" : "AdminErrorFixed"]</span>
                     <code>@(e.ExceptionType ?? "—")</code> · @e.Source
+                    @if (e.Reference is { } reference)
+                    {
+                        <span>· <code>@reference</code></span>
+                    }
                 </div>
                 <span class="text-muted">@T["AdminErrorSeen", e.Count, When(e.FirstSeenUtc), When(e.LastSeenUtc)]</span>
             </div>

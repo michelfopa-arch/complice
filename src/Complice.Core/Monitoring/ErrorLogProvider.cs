@@ -63,7 +63,7 @@ public static class ErrorLogEntry
         var message = formatted;
         if (root is not null && !string.IsNullOrWhiteSpace(root.Message) && !formatted.Contains(root.Message, StringComparison.Ordinal))
             message = $"{formatted} {root.Message}";
-        var site = root?.TargetSite is { } method ? $"{method.DeclaringType?.FullName}.{method.Name}" : null;
+        var site = root is null ? null : ErrorReference.Site(root);
 
         return new ErrorEntry(
             Source: Cut(category, 200)!,

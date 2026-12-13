@@ -4,6 +4,7 @@
     var obligation = Model.Obligation!;
     var culture = Model.Culture;
     ViewData["Title"] = obligation.Title(culture);
+    ViewData["ReportTopic"] = "rule";
 }
 
 <p><a asp-page="/App/Index" asp-route-culture="@culture">← @T["BackToDashboard"]</a></p>

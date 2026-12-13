@@ -11,6 +11,7 @@ CREATE PROCEDURE [ops].[ContactMessage_Create]
     @PagePath            NVARCHAR(200) = NULL,
     @UserId              INT = NULL,
     @TenantId            INT = NULL,
+    @Reference           CHAR(8) = NULL,
     @NotifyTo            NVARCHAR(256) = NULL,
     @Subject             NVARCHAR(400) = NULL,
     @HtmlBody            NVARCHAR(MAX) = NULL,
@@ -37,8 +38,8 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    INSERT INTO [ops].[ContactMessage] ([JurisdictionCode], [Culture], [Topic], [Email], [Name], [Message], [PagePath], [UserId], [TenantId])
-    VALUES (@JurisdictionCode, @Culture, @Topic, @Email, @Name, @Message, @PagePath, @UserId, @TenantId);
+    INSERT INTO [ops].[ContactMessage] ([JurisdictionCode], [Culture], [Topic], [Email], [Name], [Message], [PagePath], [UserId], [TenantId], [Reference])
+    VALUES (@JurisdictionCode, @Culture, @Topic, @Email, @Name, @Message, @PagePath, @UserId, @TenantId, @Reference);
 
     IF @NotifyTo IS NOT NULL
         INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [JurisdictionCode])

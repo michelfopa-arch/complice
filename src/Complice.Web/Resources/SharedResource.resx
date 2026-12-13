@@ -4136,4 +4136,16 @@
   <data name="TrialFooter" xml:space="preserve">
     <value>You get this email because {0} started a free trial of Complice. There are three of these emails, then they stop.</value>
   </data>
+  <data name="ContactTopic_rule" xml:space="preserve">
+    <value>A rule or guide looks wrong or out of date</value>
+  </data>
+  <data name="ReportProblemLink" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="ErrorReportLink" xml:space="preserve">
+    <value>Report this problem</value>
+  </data>
+  <data name="ContactReferenceNote" xml:space="preserve">
+    <value>The reference {0} and the page you were on will be sent with your message.</value>
+  </data>
 </root>

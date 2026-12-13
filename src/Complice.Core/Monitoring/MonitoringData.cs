@@ -16,6 +16,7 @@ public sealed record AppErrorRow
     public string Message { get; init; } = "";
     public string? Detail { get; init; }
     public string? RequestPath { get; init; }
+    public string? Reference { get; init; }
     public int Count { get; init; }
     public DateTime FirstSeenUtc { get; init; }
     public DateTime LastSeenUtc { get; init; }
@@ -46,7 +47,7 @@ public sealed class MonitoringData(SqlConnectionFactory connections)
         if (entries.Count == 0) return;
         var json = JsonSerializer.Serialize(entries.Select(e => new
         {
-            f = e.Fingerprint, s = e.Source, x = e.ExceptionType, m = e.Message, d = e.Detail, p = e.RequestPath, n = 1,
+            f = e.Fingerprint, s = e.Source, x = e.ExceptionType, m = e.Message, d = e.Detail, p = e.RequestPath, r = e.Reference, n = 1,
             at = e.SeenUtc.ToString("yyyy-MM-ddTHH:mm:ss"),
         }));
         await using var connection = await connections.OpenAsync(cancellationToken);
@@ -79,10 +80,11 @@ public sealed class MonitoringData(SqlConnectionFactory connections)
         return (await connection.QueryAsync<UsageRow>(Proc("ops.Admin_Usage", null, cancellationToken))).AsList();
     }
 
-    public async Task<IReadOnlyList<AppErrorRow>> ErrorsAsync(int top = 50, CancellationToken cancellationToken = default)
+    /// <param name="reference">Only the errors with this reference code (roadmap #43).</param>
+    public async Task<IReadOnlyList<AppErrorRow>> ErrorsAsync(int top = 50, CancellationToken cancellationToken = default, string? reference = null)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
-        return (await connection.QueryAsync<AppErrorRow>(Proc("ops.Admin_Errors", new { Top = top }, cancellationToken))).AsList();
+        return (await connection.QueryAsync<AppErrorRow>(Proc("ops.Admin_Errors", new { Top = top, Reference = reference }, cancellationToken))).AsList();
     }
 
     public async Task<bool> ResolveErrorAsync(int appErrorId, CancellationToken cancellationToken = default)

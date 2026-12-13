@@ -10,7 +10,7 @@ public enum ContactOutcome { Saved, Limited, Busy }
 /// <summary>A message from the help page's contact form, as it is stored.</summary>
 public sealed record ContactMessage(
     string JurisdictionCode, string Culture, string Topic, string Email, string? Name, string Message,
-    string? PagePath = null, int? UserId = null, int? TenantId = null);
+    string? PagePath = null, int? UserId = null, int? TenantId = null, string? Reference = null);
 
 /// <summary>The support address that receives contact-form notices. Empty: messages are stored only.</summary>
 public sealed class SupportOptions
@@ -27,8 +27,8 @@ public sealed class ContactData(SqlConnectionFactory connections)
     public const int MaxLength = 4000;
     public const int MaxNameLength = 100;
 
-    /// <summary>The topics of the form, in the order it shows them.</summary>
-    public static readonly string[] Topics = ["account", "billing", "policies", "bug", "privacy", "other"];
+    /// <summary>The topics of the form, in the order it shows them. "rule": an error in a rule or a guide (roadmap #43), for the legal review list.</summary>
+    public static readonly string[] Topics = ["account", "billing", "policies", "bug", "rule", "privacy", "other"];
 
     /// <summary>Trims each line and drops runs of blank lines; false when too short or too long.</summary>
     public static bool TryCleanMessage(string? input, out string message)
@@ -61,6 +61,7 @@ public sealed class ContactData(SqlConnectionFactory connections)
             PagePath = Suggestions.SuggestionData.CleanPath(message.PagePath),
             message.UserId,
             message.TenantId,
+            Reference = Monitoring.ErrorReference.Normalize(message.Reference),
             NotifyTo = notice?.To,
             notice?.Subject,
             notice?.HtmlBody,

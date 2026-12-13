@@ -28,14 +28,20 @@ public class HelpModel(ContactData contact, SupportOptions support, OutboxSignal
     [BindProperty] public string Topic { get; set; } = "other";
     [BindProperty] public string? Message { get; set; }
     [BindProperty] public string? PagePath { get; set; }
+    /// <summary>The error page's reference code, when the person came from it (roadmap #43).</summary>
+    [BindProperty] public string? Reference { get; set; }
 
     /// <summary>Hidden from people; a value means a bot filled in the form.</summary>
     [BindProperty] public string? Website { get; set; }
 
-    public void OnGet(bool sent = false, string? topic = null)
+    /// <param name="page">The page the "Report a problem" link was on (roadmap #43).</param>
+    /// <param name="reference">The error page's reference code.</param>
+    public void OnGet(bool sent = false, string? topic = null, string? page = null, string? reference = null)
     {
         Sent = sent;
         if (topic is not null && ContactData.Topics.Contains(topic)) Topic = topic;
+        PagePath = Complice.Core.Suggestions.SuggestionData.CleanPath(page);
+        Reference = Complice.Core.Monitoring.ErrorReference.Normalize(reference);
         Email = User.FindFirstValue(ClaimTypes.Email);
     }
 
@@ -50,7 +56,8 @@ public class HelpModel(ContactData contact, SupportOptions support, OutboxSignal
         var signedIn = User.Identity?.IsAuthenticated == true;
         var entry = new ContactMessage(
             RequestJurisdiction.Get(HttpContext), Culture, Topic, email, ContactData.CleanName(Name), message, PagePath,
-            signedIn ? UserClaims.UserId(User) : null, signedIn ? UserClaims.TenantId(User) : null);
+            signedIn ? UserClaims.UserId(User) : null, signedIn ? UserClaims.TenantId(User) : null,
+            Complice.Core.Monitoring.ErrorReference.Normalize(Reference));
         var notice = string.IsNullOrWhiteSpace(support.Email) ? null : Notice(support.Email, entry);
 
         var outcome = await contact.CreateAsync(entry, notice, cancellationToken);
@@ -81,11 +88,11 @@ public class HelpModel(ContactData contact, SupportOptions support, OutboxSignal
         var who = m.Name is null ? m.Email : $"{m.Name} <{m.Email}>";
         var account = m.UserId is null ? "not signed in" : $"user {m.UserId}, business {m.TenantId?.ToString() ?? "none"}";
         var subject = $"[Complice {m.JurisdictionCode}] {m.Topic}: message from {m.Email}";
-        var text = $"From: {who}\nTopic: {m.Topic}\nLanguage: {m.Culture}\nAccount: {account}\nPage: {m.PagePath ?? "-"}\n\n{m.Message}\n\nReply to {m.Email}.\n";
+        var text = $"From: {who}\nTopic: {m.Topic}\nLanguage: {m.Culture}\nAccount: {account}\nPage: {m.PagePath ?? "-"}\nReference: {m.Reference ?? "-"}\n\n{m.Message}\n\nReply to {m.Email}.\n";
         var html = $"""
             <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:620px">
               <p><b>From:</b> {WebUtility.HtmlEncode(who)}<br><b>Topic:</b> {WebUtility.HtmlEncode(m.Topic)}<br><b>Language:</b> {m.Culture}<br>
-              <b>Account:</b> {WebUtility.HtmlEncode(account)}<br><b>Page:</b> {WebUtility.HtmlEncode(m.PagePath ?? "-")}</p>
+              <b>Account:</b> {WebUtility.HtmlEncode(account)}<br><b>Page:</b> {WebUtility.HtmlEncode(m.PagePath ?? "-")}<br><b>Reference:</b> {WebUtility.HtmlEncode(m.Reference ?? "-")}</p>
               <p style="white-space:pre-wrap;border-left:3px solid #0f6e6a;padding-left:12px">{WebUtility.HtmlEncode(m.Message)}</p>
               <p>Reply to <a href="mailto:{WebUtility.HtmlEncode(m.Email)}">{WebUtility.HtmlEncode(m.Email)}</a>.</p>
             </div>

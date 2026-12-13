@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -14,7 +13,10 @@ namespace Complice.Web.Pages;
 [IgnoreAntiforgeryToken]
 public class ErrorModel : PageModel
 {
-    public string? RequestId { get; private set; }
+    /// <summary>The short code of the crash (E-XXXXXX), the same one the error log keeps (roadmap #43).</summary>
+    public string? Reference { get; private set; }
+    /// <summary>The address that failed, for the "Report this problem" link.</summary>
+    public string? FailedPath { get; private set; }
     public int StatusCode { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -28,7 +30,6 @@ public class ErrorModel : PageModel
 
     private void Prepare()
     {
-        RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
         StatusCode = Response.StatusCode is >= 400 and < 600 ? Response.StatusCode : 500;
         // Opened directly (/en/error): nothing went wrong, but say "not found" rather than "error".
         if (HttpContext.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodeReExecuteFeature>() is null
@@ -37,5 +38,9 @@ public class ErrorModel : PageModel
             StatusCode = 404;
             Response.StatusCode = 404;
         }
+        var crash = HttpContext.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerPathFeature>();
+        if (StatusCode >= 500 && crash?.Error is not null) Reference = Complice.Core.Monitoring.ErrorReference.Of(crash.Error);
+        FailedPath = crash?.Path
+            ?? HttpContext.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodeReExecuteFeature>()?.OriginalPath;
     }
 }

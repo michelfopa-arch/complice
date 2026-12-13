@@ -51,6 +51,7 @@ public sealed record AdminMessage
     public string? PagePath { get; init; }
     public int? UserId { get; init; }
     public int? TenantId { get; init; }
+    public string? Reference { get; init; }
     public string Status { get; init; } = "N";
     public DateTime CreatedUtc { get; init; }
 }

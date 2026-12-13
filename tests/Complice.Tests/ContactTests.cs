@@ -67,6 +67,17 @@ public class ContactTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Keeps_a_valid_error_reference_and_the_rule_topic()
+    {
+        await _contact.CreateAsync(Message("rule") with { Reference = " e-7f3a2c " }, null);
+        await _contact.CreateAsync(Message() with { Reference = "not a code" }, null);
+        await using var connection = await Connections.OpenAsync();
+        var rows = (await connection.QueryAsync<(string Topic, string? Reference)>(
+            "SELECT Topic, Reference FROM ops.ContactMessage WHERE Email = @Email ORDER BY ContactMessageId", new { Email = _email })).ToList();
+        Assert.Equal([("rule", "E-7F3A2C"), ("billing", null)], rows);
+    }
+
+    [Fact]
     public async Task Messages_older_than_a_year_are_purged()
     {
         await _contact.CreateAsync(Message(), null);

@@ -289,6 +289,58 @@ public class MonitoringTests
     private static IReadOnlyList<KeyValuePair<string, object?>> Values(string template, params (string Key, object? Value)[] values) =>
         [.. values.Select(v => new KeyValuePair<string, object?>(v.Key, v.Value)), new("{OriginalFormat}", template)];
 
+    [Fact]
+    public void The_reference_is_short_stable_and_names_the_innermost_exception()
+    {
+        Exception thrown;
+        try { throw new InvalidOperationException("outer", new TimeoutException("inner")); }
+        catch (Exception ex) { thrown = ex; }
+
+        var code = ErrorReference.Of(thrown);
+        Assert.Matches("^E-[0-9A-F]{6}$", code);
+        Assert.Equal(code, ErrorReference.Of(thrown));
+        Assert.Equal(code, ErrorReference.Of(thrown.InnerException));
+        Assert.NotEqual(code, ErrorReference.Code("System.TimeoutException", "Other.Place"));
+        Assert.Null(ErrorReference.Of(null));
+
+        // The error page and the error log give the same code for one crash.
+        var entry = ErrorLogEntry.From("Complice.Web.X", Values("Page failed"), thrown, "Page failed", "/en/app", DateTime.UtcNow);
+        Assert.Equal(code, entry.Reference);
+    }
+
+    [Theory]
+    [InlineData(" e-7f3a2c ", "E-7F3A2C")]
+    [InlineData("E-7F3A2C", "E-7F3A2C")]
+    [InlineData("E-7F3A2", null)]
+    [InlineData("X-7F3A2C", null)]
+    [InlineData("E-7G3A2C", null)]
+    [InlineData(null, null)]
+    public void A_typed_reference_is_cleaned_or_dropped(string? input, string? expected) =>
+        Assert.Equal(expected, ErrorReference.Normalize(input));
+
+    [Fact]
+    public async Task The_admin_page_finds_an_error_by_its_reference()
+    {
+        var data = new MonitoringData(Connections);
+        var source = $"Complice.Test.Ref.{_suffix}";
+        Exception thrown;
+        try { throw new FormatException($"bad {_suffix}"); }
+        catch (Exception ex) { thrown = ex; }
+        var entry = ErrorLogEntry.From(source, Values("Bad input"), thrown, "Bad input", "/en/app", DateTime.UtcNow);
+        try
+        {
+            await data.RecordErrorsAsync([entry]);
+            var found = await data.ErrorsAsync(500, default, entry.Reference);
+            Assert.Contains(found, e => e.Source == source && e.Reference == entry.Reference);
+            Assert.All(found, e => Assert.Equal(entry.Reference, e.Reference));
+            Assert.DoesNotContain(await data.ErrorsAsync(500, default, "E-000000"), e => e.Source == source);
+        }
+        finally
+        {
+            await ExecAsync("DELETE FROM ops.AppError WHERE Source = @Source", 0, new { Source = source });
+        }
+    }
+
     private static Task ExecAsync(string sql, int id) => ExecAsync(sql, id, new { Id = id });
 
     private static async Task ExecAsync(string sql, int _, object parameters)

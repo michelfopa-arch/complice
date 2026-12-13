@@ -45,7 +45,8 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
         Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
         FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
         Usage = await monitoring.UsageAsync(cancellationToken);
-        Errors = await monitoring.ErrorsAsync(cancellationToken: cancellationToken);
+        // A reference code from the error page (roadmap #43) in the search box shows only that error.
+        Errors = await monitoring.ErrorsAsync(cancellationToken: cancellationToken, reference: Complice.Core.Monitoring.ErrorReference.Normalize(Search));
     }
 
     public async Task<IActionResult> OnPostRetryAsync(int id, CancellationToken cancellationToken)

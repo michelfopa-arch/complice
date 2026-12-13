@@ -21,6 +21,9 @@ public sealed record ErrorEntry(string Source, string? ExceptionType, string Mes
         }
     }
 
+    /// <summary>The code the error page showed for this error (roadmap #43); null when no exception was logged.</summary>
+    public string? Reference => ErrorReference.Code(ExceptionType, Site);
+
     private static readonly Regex DigitsPattern = new(@"\d+", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static Regex Digits() => DigitsPattern;
