@@ -39,7 +39,8 @@ If the sign-in has several subscriptions, check the right one is active: `az acc
 ./scripts/azure-provision.ps1 -AlertEmail <alert address>
 #    optional, when known: -OperatorName "<legal name>" -MailingAddress "<postal address, one line>" -SupportEmail <address>
 
-# b. After .\scripts\release-check.ps1 says "Ready to release" and the commit is pushed:
+# b. After .\scripts\release-check.ps1 says "Ready to release" and the commit is pushed
+#    (automatic once 2b is set up: a green CI run on main deploys):
 ./scripts/azure-deploy.ps1            # tests, database (no test data), database access, app, waits for /health
 
 # c. Payments (test mode): webhook for the Azure site, both secrets in Key Vault, Key Vault references in the app
@@ -50,6 +51,45 @@ If the sign-in has several subscriptions, check the right one is active: `az acc
 ```
 
 Then the smoke test in section 7 on the `azurewebsites.net` address.
+
+### 2b. Automatic releases (GitHub Actions)
+
+Once `scripts/azure-github-oidc.ps1` has run, step b. is done by GitHub; `azure-deploy.ps1` stays for a deploy or a
+rollback from the laptop.
+
+- **CI** (`.github/workflows/ci.yml`): every push and pull request to main runs `scripts/release-check.ps1` on Linux
+  (database with test data in a SQL Server 2022 container, tests, vulnerable packages, build, every main path, every
+  page): about 20 to 25 minutes. The step table is on the run's page; on failure the artifact
+  `release-check-reports` holds `paths-report.json`, `report.json`, the failure screenshots and the app's log.
+  Not covered there: Stripe Checkout (no Stripe key on GitHub, the billing path stops at "payments not set up"),
+  and Windows itself (laptop paths, `.\SQLEXPRESS`): the local release check still covers those and stays available.
+- **Deploy** (`.github/workflows/deploy.yml`), set by the repository variable `DEPLOY_MODE`:
+  - `auto` (now, and the default when the variable is missing): every push to main whose CI run is green deploys that
+    same commit. A CI run that finishes after a newer commit reached main deploys nothing (the newer one deploys).
+  - `release`: only a published GitHub release with a tag `v*` deploys (its commit must have a green CI run).
+    Switch with `gh variable set DEPLOY_MODE --body release` (or Settings > Secrets and variables > Actions).
+  - By hand, in either mode: Actions > Deploy > Run workflow, with a branch, tag or commit (green CI required unless
+    "force" is ticked). Deploying an older commit this way is also a rollback.
+- **What a deploy does:** builds the DACPAC and the package; signs in to Azure with OpenID Connect (no password or key
+  in GitHub: the variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` are identifiers); lets the
+  runner's IP through the SQL firewall (rule `github-<run>`), publishes the database with `SeedTestData=0` and the same
+  never-drop options as `azure-deploy.ps1`, then always removes the rule; deploys the package and waits for
+  `/health` = `Healthy`. If it does not come up, the package of the last successful deploy (artifact
+  `webapp-package`, kept 90 days) is deployed again and the run fails. The database is not rolled back; the run's
+  summary shows the restore point. Deploys never overlap (concurrency group `deploy-production`) and run in the
+  GitHub environment `production`, where an approval rule can be added.
+- **Its rights** (`complice-github-deploy`): Website Contributor on the web app, the custom role
+  "Complice SQL firewall (deploy)" on the SQL server, and `db_owner` in the database (a DACPAC publish changes the
+  schema). It does not grant the web app's database access: that stays with provision and `azure-deploy.ps1`, and
+  the publish never removes it.
+
+One-time setup, by the team (az and gh signed in as the owner, who is SQL admin):
+
+```powershell
+az login
+gh auth login
+./scripts/azure-github-oidc.ps1     # app registration, federated credentials, rights, database user, repo variables
+```
 
 ### 3. Domains (when bought; site still private)
 
@@ -111,7 +151,9 @@ highlighted "to be completed" marker, which is a no-go item for launch, not for 
 - **Row-Level Security** depends only on `SESSION_CONTEXT` (`TenantId`, `Operator`), never on who is signed in, so it
   works the same for the managed identity as for the laptop. Pooled connections are reset between uses.
 - **Firewall:** SQL lets in the web app's outbound addresses only (not "all Azure services"); a script run adds this
-  laptop's address and removes it at the end, even on failure.
+  laptop's address and removes it at the end, even on failure. A GitHub deploy does the same with its runner's
+  address (rule `github-<run id>-<attempt>`); if a run is cancelled at the wrong second, delete any leftover
+  `github-*` rule in the portal (SQL server > Networking).
 - **Background workers run once:** one App Service instance (B1 cannot scale out; provision pins `--number-of-workers 1`),
   Always On so they never sleep. Do not add instances or deployment slots without first moving the workers' "list
   due, then record" steps to a database lock. A restart can overlap old and new process for a few seconds; the email
@@ -128,6 +170,7 @@ highlighted "to be completed" marker, which is a no-go item for launch, not for 
 - **App:** `./scripts/azure-deploy.ps1 -Rollback` redeploys the package before the newest (the last 10 are kept in
   `%LOCALAPPDATA%\Complice\deploys`), or `-Package <zip>` for a given one. Takes about 2 minutes. Every deploy is a
   commit (the script refuses uncommitted changes), so `git checkout <commit>` and a normal deploy also work.
+  From GitHub: a failed deploy rolls itself back; otherwise Actions > Deploy > Run workflow with the earlier commit.
 - **Database schema:** changes are additive (no data-loss publish), so the previous app runs on the newer schema.
 - **Data:** the deploy prints the UTC time just before the database publish. To go back to it, see "Restore for real".
 

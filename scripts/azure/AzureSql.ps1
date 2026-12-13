@@ -9,10 +9,11 @@ function Invoke-AzChecked {
 
 # Lets this laptop's public IP address through the SQL firewall, for the length of one script run.
 # Returns the rule name; pass it to Close-SqlFirewallForMe in a finally block so the rule never stays open.
-function Open-SqlFirewallForMe([string]$Server, [string]$ResourceGroup) {
+# -Rule names the rule (the GitHub deploy uses one per run); by default it is named after this computer.
+function Open-SqlFirewallForMe([string]$Server, [string]$ResourceGroup, [string]$Rule) {
     $ip = (Invoke-RestMethod "https://api.ipify.org" -TimeoutSec 20).Trim()
     if ($ip -notmatch '^\d{1,3}(\.\d{1,3}){3}$') { throw "Could not find this laptop's public IP address." }
-    $rule = "laptop-$($env:COMPUTERNAME.ToLowerInvariant())"
+    $rule = if ($Rule) { $Rule } else { "laptop-$([Environment]::MachineName.ToLowerInvariant())" }
     Invoke-AzChecked sql server firewall-rule create --server $Server --resource-group $ResourceGroup --name $rule `
         --start-ip-address $ip --end-ip-address $ip | Out-Null
     return $rule

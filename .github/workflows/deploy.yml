@@ -1,0 +1,269 @@
+# Deploys Complice to Azure (resource group rg-complice-on): the database, then the web app.
+#
+# When it runs, set by the repository variable DEPLOY_MODE (Settings > Secrets and variables > Actions > Variables):
+#   auto     (the default, also when the variable is missing) every push to main whose CI run is green deploys,
+#            the same commit CI checked;
+#   release  only a published GitHub release whose tag starts with "v" (v1.0.0 ...) deploys, after the CI run of
+#            that commit was green.
+# A manual run (Actions > Deploy > Run workflow) deploys any branch, tag or commit whose CI run was green, in either
+# mode; "force" skips that check (for an emergency: the code is then deployed unchecked).
+#
+# Sign-in to Azure is OpenID Connect: no password or key is stored in GitHub. The repository variables
+# AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID and the Azure rights are set once by
+# scripts/azure-github-oidc.ps1. The job runs in the GitHub environment "production" (an approval rule can be added there).
+#
+# Steps (as scripts/azure-deploy.ps1 does from a laptop): build the DACPAC and the web app package; sign in; let this
+# runner through the SQL firewall for the publish only (the rule is always removed); publish the database without
+# test data, never dropping data, users, role members or permissions; deploy the package; wait for /health = Healthy.
+# If the new package does not come up, the package of the last successful deploy is deployed again (it is kept as
+# this workflow's artifact "webapp-package", 90 days). The database is not rolled back: the schema only grows, and
+# the restore point printed by the database step is the time to restore to (scripts/azure-restore-drill.ps1).
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to deploy
+        required: true
+        default: main
+      force:
+        description: Deploy even if CI has not passed on this commit
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read      # find the CI run of the commit and the package of the last deploy
+  id-token: write    # OpenID Connect sign-in to Azure
+
+# Two deploys never overlap: a second one waits; a newer waiting one replaces an older waiting one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+jobs:
+  deploy:
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event == 'push' && (vars.DEPLOY_MODE || 'auto') == 'auto')
+      || (github.event_name == 'release' && vars.DEPLOY_MODE == 'release' && startsWith(github.event.release.tag_name, 'v'))
+      || github.event_name == 'workflow_dispatch'
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Choose the commit
+        id: commit
+        env:
+          REF: ${{ inputs.ref }}   # through the environment, never pasted into the script
+        run: |
+          case "${{ github.event_name }}" in
+            workflow_run) sha="${{ github.event.workflow_run.head_sha }}" ;;
+            release)      sha="${{ github.sha }}" ;;
+            *)            sha=$(gh api "repos/${{ github.repository }}/commits/$REF" --jq .sha) ;;
+          esac
+          [ -n "$sha" ] || { echo "::error::Could not find the commit to deploy."; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Deploying commit $sha (${{ github.event_name }})."
+
+      - name: Check that it is still the newest commit on main
+        id: newest
+        if: github.event_name == 'workflow_run'
+        run: |
+          # CI runs can finish out of order: an older green commit must not replace a newer one already deployed.
+          tip=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha)
+          if [ "$tip" != "${{ steps.commit.outputs.sha }}" ]; then
+            echo "::notice::main has moved on to $tip: that commit's own CI run deploys it. Nothing deployed."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check that CI passed on this commit
+        if: github.event_name != 'workflow_run' && !inputs.force
+        run: |
+          runs=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ steps.commit.outputs.sha }}&status=success" --jq .total_count)
+          if [ "$runs" = "0" ]; then
+            echo "::error::No green CI run for ${{ steps.commit.outputs.sha }}. Push it to main (or open a pull request) and wait for CI, or run this with force."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.newest.outputs.skip != 'true'
+        with:
+          ref: ${{ steps.commit.outputs.sha }}
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.newest.outputs.skip != 'true'
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache NuGet packages
+        if: steps.newest.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.sqlproj', '**/Directory.*.props', '**/global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      # Everything is built before signing in to Azure: the sign-in can only fetch new tokens for a few minutes.
+      - name: Build the database package (DACPAC) and the web app package
+        if: steps.newest.outputs.skip != 'true'
+        run: |
+          dotnet tool install -g microsoft.sqlpackage --version 170.4.83
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          dotnet build src/Complice.Database/Complice.Database.sqlproj -c Release --nologo -v quiet
+          dotnet publish src/Complice.Web -c Release -r linux-x64 --self-contained false -o "$RUNNER_TEMP/publish" --nologo -v quiet
+          mkdir -p "$RUNNER_TEMP/package"
+          (cd "$RUNNER_TEMP/publish" && zip -q -r "$RUNNER_TEMP/package/webapp.zip" .)
+          echo "${{ steps.commit.outputs.sha }}" > "$RUNNER_TEMP/package/commit.txt"
+
+      - name: Fetch the package that is live now (for a rollback)
+        id: previous
+        if: steps.newest.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          # The newest "webapp-package" artifact: only a deploy that answered Healthy uploads one.
+          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=webapp-package&per_page=20" \
+                 --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | reverse | .[0].id // empty')
+          if [ -z "$id" ]; then echo "::warning::No earlier successful deploy kept: no package to roll back to."; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/previous"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/previous.zip"
+          unzip -q -o "$RUNNER_TEMP/previous.zip" -d "$RUNNER_TEMP/previous"
+          [ -f "$RUNNER_TEMP/previous/webapp.zip" ] || { echo "::warning::The kept package is incomplete: no rollback possible."; exit 0; }
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "Rollback package: commit $(cat "$RUNNER_TEMP/previous/commit.txt")."
+
+      - name: Sign in to Azure (OpenID Connect)
+        if: steps.newest.outputs.skip != 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Azure resource names
+        id: names
+        if: steps.newest.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          . ./scripts/azure/AzureNames.ps1
+          $n = Get-CompliceAzureNames
+          "webapp=$($n.WebApp)", "rg=$($n.ResourceGroup)", "sqlserver=$($n.SqlServer)", "database=$($n.Database)" |
+            Add-Content -Path $env:GITHUB_OUTPUT
+          Write-Host "Web app $($n.WebApp), SQL server $($n.SqlServer), database $($n.Database)."
+
+      - name: Let this runner through the SQL firewall
+        id: firewall
+        if: steps.newest.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          . ./scripts/azure/AzureNames.ps1
+          . ./scripts/azure/AzureSql.ps1
+          $rule = "github-${{ github.run_id }}-${{ github.run_attempt }}"
+          "rule=$rule" | Add-Content -Path $env:GITHUB_OUTPUT   # written first: the clean-up step removes it whatever happens next
+          Open-SqlFirewallForMe '${{ steps.names.outputs.sqlserver }}' '${{ steps.names.outputs.rg }}' $rule | Out-Null
+
+      - name: Publish the database (no test data, nothing dropped)
+        id: database
+        if: steps.newest.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          . ./scripts/azure/AzureNames.ps1
+          . ./scripts/azure/AzureSql.ps1
+          $sqlHost = '${{ steps.names.outputs.sqlserver }}.database.windows.net'
+          $exists = Invoke-AzQuiet sql db show --server '${{ steps.names.outputs.sqlserver }}' --resource-group '${{ steps.names.outputs.rg }}' --name '${{ steps.names.outputs.database }}' --query name -o tsv --only-show-errors
+          if (-not $exists) { throw "Database ${{ steps.names.outputs.database }} not found. Run ./scripts/azure-provision.ps1 first." }
+          $token = Get-SqlAccessToken
+          Write-Host "::add-mask::$token"
+          $restorePoint = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+          sqlpackage /Action:Publish /SourceFile:"src/Complice.Database/bin/Release/Complice.Database.dacpac" `
+            /TargetServerName:$sqlHost /TargetDatabaseName:'${{ steps.names.outputs.database }}' `
+            /AccessToken:$token /Variables:SeedTestData=0 /p:BlockOnPossibleDataLoss=True `
+            /p:DropObjectsNotInSource=False /p:DropRoleMembersNotInSource=False /p:DropPermissionsNotInSource=False
+          if ($LASTEXITCODE -ne 0) { throw 'Database publish failed. The web app was not changed.' }
+          Write-Host "Restore point before this publish (UTC): $restorePoint"
+          "### Database published`n`nRestore point before this publish (UTC): $restorePoint" | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+
+      # A fresh sign-in, so the rule is removed even when the first one's tokens have run out.
+      - name: Sign in to Azure again (firewall clean-up)
+        if: always() && steps.firewall.outputs.rule != ''
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Remove the SQL firewall rule
+        if: always() && steps.firewall.outputs.rule != ''
+        shell: pwsh
+        run: |
+          az sql server firewall-rule delete --server '${{ steps.names.outputs.sqlserver }}' --resource-group '${{ steps.names.outputs.rg }}' --name '${{ steps.firewall.outputs.rule }}' --only-show-errors
+          $left = az sql server firewall-rule list --server '${{ steps.names.outputs.sqlserver }}' --resource-group '${{ steps.names.outputs.rg }}' --query "[?name=='${{ steps.firewall.outputs.rule }}'] | length(@)" -o tsv
+          if ($left -ne '0') { throw "The firewall rule ${{ steps.firewall.outputs.rule }} is still there: remove it in the Azure portal (SQL server > Networking)." }
+
+      - name: Deploy the web app
+        id: deploy
+        if: steps.newest.outputs.skip != 'true'
+        run: |
+          az webapp deploy --name "${{ steps.names.outputs.webapp }}" --resource-group "${{ steps.names.outputs.rg }}" \
+            --src-path "$RUNNER_TEMP/package/webapp.zip" --type zip --clean true --restart true --only-show-errors > /dev/null
+
+      - name: Wait for /health = Healthy
+        id: health
+        if: steps.newest.outputs.skip != 'true'
+        run: |
+          url="https://${{ steps.names.outputs.webapp }}.azurewebsites.net/health"
+          for i in $(seq 1 60); do
+            if [ "$(curl -s --max-time 20 "$url")" = "Healthy" ]; then echo "Healthy: $url"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::$url did not answer Healthy within 5 minutes."
+          exit 1
+
+      - name: Keep this package for the next rollback
+        if: steps.newest.outputs.skip != 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webapp-package
+          path: ${{ runner.temp }}/package/
+          retention-days: 90
+
+      - name: Summary
+        if: steps.newest.outputs.skip != 'true' && success()
+        run: echo "### Deployed ${{ steps.commit.outputs.sha }} to https://${{ steps.names.outputs.webapp }}.azurewebsites.net" >> "$GITHUB_STEP_SUMMARY"
+
+      # The new package did not come up: the last package that did is deployed again. The database stays as published.
+      - name: Roll back the web app
+        if: failure() && (steps.deploy.outcome == 'failure' || steps.health.outcome == 'failure')
+        run: |
+          if [ "${{ steps.previous.outputs.found }}" != "true" ]; then
+            echo "::error::No earlier package to roll back to. Deploy an older commit: Actions > Deploy > Run workflow."
+            exit 1
+          fi
+          az account show --only-show-errors > /dev/null || { echo "::error::The Azure sign-in has run out: run Deploy by hand on the previous commit."; exit 1; }
+          az webapp deploy --name "${{ steps.names.outputs.webapp }}" --resource-group "${{ steps.names.outputs.rg }}" \
+            --src-path "$RUNNER_TEMP/previous/webapp.zip" --type zip --clean true --restart true --only-show-errors > /dev/null
+          url="https://${{ steps.names.outputs.webapp }}.azurewebsites.net/health"
+          for i in $(seq 1 60); do
+            if [ "$(curl -s --max-time 20 "$url")" = "Healthy" ]; then
+              echo "::warning::Rolled back to commit $(cat "$RUNNER_TEMP/previous/commit.txt"). The new commit did not come up: see the steps above."
+              echo "### Rolled back to $(cat "$RUNNER_TEMP/previous/commit.txt")" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::The rollback did not answer Healthy either. Look at the log: az webapp log tail --name ${{ steps.names.outputs.webapp }} --resource-group ${{ steps.names.outputs.rg }}"
+          exit 1

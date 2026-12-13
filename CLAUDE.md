@@ -42,8 +42,12 @@ a commit that passed the release check is deployed. The site stays private until
 ## Every finished feature
 
 1. Build, add tests (`dotnet test tests/Complice.Tests`), add a browser path step when the feature has a page.
-2. Run `.\scripts\release-check.ps1` (about 17 minutes). Only push when it says "Ready to release".
-3. Commit, push to main, update docs/roadmap.html and republish the roadmap artifact.
+2. The release check runs on GitHub for every push and pull request to main (`.github/workflows/ci.yml`, the same
+   `scripts/release-check.ps1` on Linux). The local `.\scripts\release-check.ps1` (about 17 minutes) stays available
+   and is the way to check before pushing when a change is risky or Windows-specific.
+3. Commit, push to main, update docs/roadmap.html and republish the roadmap artifact. While the repository variable
+   `DEPLOY_MODE` is `auto`, a push to main whose CI run is green deploys to Azure (`.github/workflows/deploy.yml`):
+   push only what may go live; a red CI run deploys nothing.
 4. Note anything a lawyer must check in docs/legal-review.md, with the sources used and what came from memory.
 
 ## Rules that always apply

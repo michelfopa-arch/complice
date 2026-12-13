@@ -1,0 +1,128 @@
+# The release check (scripts/release-check.ps1) on GitHub, for every push and pull request to main.
+#
+# The same script as on a laptop, on Linux: SQL Server 2022 runs in a service container instead of .\SQLEXPRESS,
+# signed in with a SQL login (COMPLICE_SQL_USER / COMPLICE_SQL_PASSWORD) instead of Windows sign-in; the app's
+# mail and files go to folders under the runner's temp folder. Steps: database (with test data), tests, packages,
+# build, every main path, every page. A green run on main starts .github/workflows/deploy.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push to a pull request replaces the older run; every run on main finishes (deploy.yml needs it).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  # The laptops are in Toronto: dates "today" in the app, the tests and SQL Server agree with them.
+  TZ: America/Toronto
+
+jobs:
+  release-check:
+    name: Release check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          # A throwaway container that lives for this run only; not a secret worth keeping.
+          MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-Sql!
+          MSSQL_PID: Developer
+          TZ: America/Toronto
+        ports:
+          - 1433:1433
+    env:
+      COMPLICE_SQL_USER: sa
+      COMPLICE_SQL_PASSWORD: Ci-${{ github.run_id }}-Sql!
+      COMPLICE_TEST_DB: Server=localhost,1433;Database=Complice;User ID=sa;Password=Ci-${{ github.run_id }}-Sql!;TrustServerCertificate=True
+      # Read by the app the release check starts (environment variables override appsettings.Development.json);
+      # its mail, file and log folders are set in a step below (the runner context is not available here).
+      ConnectionStrings__Complice: Server=localhost,1433;Database=Complice;User ID=sa;Password=Ci-${{ github.run_id }}-Sql!;TrustServerCertificate=True
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.sqlproj', '**/Directory.*.props', '**/global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/browser/package-lock.json
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tools/browser/package-lock.json') }}
+
+      - name: Install the browser tools (Playwright, axe-core)
+        working-directory: tools/browser
+        run: |
+          npm ci --no-audit --no-fund
+          # The checks use the runner's Google Chrome first; Playwright's Chromium is the fallback.
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then npx playwright install chromium; fi
+
+      - name: Install sqlcmd and SqlPackage
+        run: |
+          if ! command -v sqlcmd >/dev/null; then
+            if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then echo /opt/mssql-tools18/bin >> "$GITHUB_PATH"
+            else sudo apt-get update -q && sudo apt-get install -y -q sqlcmd; fi
+          fi
+          dotnet tool install -g microsoft.sqlpackage --version 170.4.83
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Prepare the app's host names, HTTPS certificate and folders
+        run: |
+          # The Québec site of the app runs on quebec.dev.localhost (Chrome resolves *.localhost; curl and others need this).
+          echo "127.0.0.1 quebec.dev.localhost" | sudo tee -a /etc/hosts
+          dotnet dev-certs https
+          run="$RUNNER_TEMP/complice-run"
+          mkdir -p "$run/mail" "$run/files" "$run/app-logs"
+          { echo "Email__FileFolder=$run/mail"; echo "Storage__LocalRoot=$run/files"; echo "COMPLICE_TEST_APP_LOGS=$run/app-logs"; } >> "$GITHUB_ENV"
+
+      - name: Wait for SQL Server
+        run: |
+          for i in $(seq 1 60); do
+            if SQLCMDPASSWORD="$COMPLICE_SQL_PASSWORD" sqlcmd -S localhost -U sa -C -Q "SELECT 1" >/dev/null 2>&1; then echo "SQL Server is up."; exit 0; fi
+            sleep 2
+          done
+          echo "SQL Server did not start." && exit 1
+
+      - name: Release check (database, tests, packages, build, paths, pages)
+        shell: pwsh
+        run: ./scripts/release-check.ps1 -Server localhost -Database Complice
+
+      - name: Upload the check reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-check-reports
+          path: |
+            tools/browser/paths-report.json
+            tools/browser/report.json
+            tools/browser/failures/
+            ${{ runner.temp }}/complice-run/app-logs/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -50,8 +50,13 @@ function Invoke-Step([string]$Name, [scriptblock]$Run) {
 }
 
 # Runs a script in its own PowerShell so its exit code and "exit" do not end this one.
+# Windows PowerShell on a laptop; pwsh on Linux (the GitHub Actions run, .github/workflows/ci.yml).
 function Invoke-Script([string]$Script, [string[]]$Arguments) {
-    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $Script) @Arguments | ForEach-Object { Write-Host $_ }
+    $file = Join-Path $PSScriptRoot $Script
+    if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $file @Arguments | ForEach-Object { Write-Host $_ }
+    }
+    else { & pwsh -NoProfile -File $file @Arguments | ForEach-Object { Write-Host $_ } }
     if ($LASTEXITCODE -ne 0) { throw "$Script exited with $LASTEXITCODE." }
 }
 
@@ -104,6 +109,11 @@ Write-Host ($results | Format-Table -AutoSize | Out-String).TrimEnd()
 if ($SkipPages) { Write-Host 'The page scan was skipped (-SkipPages): run it before the release.' -ForegroundColor Yellow }
 if ($dirty) { Write-Host "$dirty file(s) not committed: commit them and run again before releasing." -ForegroundColor Yellow }
 $failed = @($results | Where-Object Result -ne 'passed').Count
+if ($env:GITHUB_STEP_SUMMARY) {   # the GitHub Actions run (.github/workflows/ci.yml): the table on the run's page
+    $summary = @("### Release check of $commit", '', '| Step | Result | Minutes | Note |', '|---|---|---|---|')
+    $summary += $results | ForEach-Object { "| $($_.Step) | $($_.Result) | $($_.Minutes) | $(($_.Note -replace '[\r\n|]+', ' ').Trim()) |" }
+    Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $summary -Encoding utf8
+}
 if ($failed -eq 0 -and -not $SkipPages -and -not $dirty) { Write-Host 'Ready to release.' -ForegroundColor Green }
 elseif ($failed -eq 0) { Write-Host 'Everything that ran passed.' -ForegroundColor Green }
 else { Write-Host "$failed step(s) failed: not ready to release." -ForegroundColor Red }

@@ -5,6 +5,8 @@
 .DESCRIPTION
   Creates the database the first time, then upgrades it in place (local data is kept).
   Works the same on every laptop whose SQL Server instance is named SQLEXPRESS (AD-13).
+  Signs in with Windows, unless the environment variables COMPLICE_SQL_USER and COMPLICE_SQL_PASSWORD name a SQL
+  login (the GitHub Actions run, .github/workflows/ci.yml, publishes to a SQL Server container that way).
 
 .EXAMPLE
   ./scripts/db-publish.ps1                 # publish with test data
@@ -31,10 +33,11 @@ Write-Host "Building the database project..." -ForegroundColor Cyan
 dotnet build $project -c Debug --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw "Database project build failed." }
 
+$auth = if ($env:COMPLICE_SQL_USER) { "User ID=$($env:COMPLICE_SQL_USER);Password=$($env:COMPLICE_SQL_PASSWORD)" } else { "Trusted_Connection=True" }
 Write-Host "Publishing to $Server, database $Database (SeedTestData=$SeedTestData)..." -ForegroundColor Cyan
 sqlpackage /Action:Publish `
     /SourceFile:"$dacpac" `
-    /TargetConnectionString:"Server=$Server;Database=$Database;Trusted_Connection=True;TrustServerCertificate=True" `
+    /TargetConnectionString:"Server=$Server;Database=$Database;$auth;TrustServerCertificate=True" `
     /Variables:SeedTestData=$SeedTestData `
     /p:AllowIncompatiblePlatform=True `
     /p:BlockOnPossibleDataLoss=True
