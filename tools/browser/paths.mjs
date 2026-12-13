@@ -242,7 +242,9 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
   const count = await rules.locator('main a[href*="/obligations/"]').count();
   check(count >= 10, `the Québec rules page lists ${count} rules`);
   check(/équité salariale/i.test(await rules.locator('main').innerText()), 'the Québec rules page does not list pay equity');
+  const before = Date.now();
   const page = await signIn(quebecOwner, 'fr');
+  await mailTo(quebecOwner.email, before, /^From: no-reply@quebec\.complice\.local\s*$/m);   // AD-34: sent from the Québec domain
   check(page.url().includes('/app/business'), `a new Québec user landed on ${page.url()}`);
   check(await page.locator('input[name="Answers[payroll_2m]"]').count() > 0, 'the Québec set-up does not ask about the $2M payroll');
   await setUpBusiness(page, quebecBusiness, 'fr');

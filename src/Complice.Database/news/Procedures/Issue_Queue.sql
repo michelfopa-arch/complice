@@ -29,12 +29,13 @@ BEGIN
         RETURN;
     END;
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl])
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], [JurisdictionCode])
     SELECT s.[Email],
            CASE s.[Culture] WHEN 'fr' THEN @SubjectFr ELSE @SubjectEn END,
            REPLACE(CASE s.[Culture] WHEN 'fr' THEN @HtmlFr ELSE @HtmlEn END, @Placeholder, s.[UnsubscribeToken]),
            REPLACE(CASE s.[Culture] WHEN 'fr' THEN @TextFr ELSE @TextEn END, @Placeholder, s.[UnsubscribeToken]),
-           REPLACE(CASE s.[Culture] WHEN 'fr' THEN @UnsubscribeUrlFr ELSE @UnsubscribeUrlEn END, @Placeholder, s.[UnsubscribeToken])
+           REPLACE(CASE s.[Culture] WHEN 'fr' THEN @UnsubscribeUrlFr ELSE @UnsubscribeUrlEn END, @Placeholder, s.[UnsubscribeToken]),
+           @JurisdictionCode
     FROM [news].[Subscriber] s
     WHERE s.[JurisdictionCode] = @JurisdictionCode AND s.[Status] = 'C' AND s.[UnsubscribeToken] IS NOT NULL;
 

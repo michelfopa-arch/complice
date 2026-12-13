@@ -67,7 +67,7 @@ public class AccountModel(
         var token = LoginCodes.GenerateLinkToken();
         var link = Url.Page("/Account/ChangeEmail", pageHandler: null, values: new { culture = Culture, token }, protocol: Request.Scheme)!;
         var message = AccountEmails.ConfirmChange(t, Culture, email, link);
-        var status = await account.RequestEmailChangeAsync(UserClaims.UserId(User), email, token, Culture, message, cancellationToken);
+        var status = await account.RequestEmailChangeAsync(UserClaims.UserId(User), email, token, Culture, message, cancellationToken, RequestJurisdiction.Get(HttpContext));
         if (status == EmailChangeRequestStatus.Sent) outbox.Notify();
         TempData[MessageKey] = status switch
         {

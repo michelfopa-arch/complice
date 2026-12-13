@@ -22,7 +22,7 @@ public sealed class FileEmailSender : IEmailSender
     {
         var boundary = "complice-" + Guid.NewGuid().ToString("N");
         var eml = new StringBuilder()
-            .AppendLine($"From: {_from}")
+            .AppendLine($"From: {message.From ?? _from}")
             .AppendLine($"To: {message.To}")
             .AppendLine($"Subject: =?utf-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(message.Subject))}?=")
             .AppendLine($"Date: {DateTimeOffset.UtcNow:R}")

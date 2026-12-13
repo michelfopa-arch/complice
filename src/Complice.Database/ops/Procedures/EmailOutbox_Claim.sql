@@ -21,5 +21,5 @@ BEGIN
     UPDATE [due]
     SET [Status] = 'C', [ClaimedUtc] = @Now
     OUTPUT [inserted].[EmailOutboxId], [inserted].[ToAddress], [inserted].[Subject],
-           [inserted].[HtmlBody], [inserted].[TextBody], [inserted].[ListUnsubscribeUrl];
+           [inserted].[HtmlBody], [inserted].[TextBody], [inserted].[ListUnsubscribeUrl], [inserted].[JurisdictionCode];
 END;

@@ -35,8 +35,8 @@ BEGIN
     WHERE EXISTS (SELECT 1 FROM [auth].[AppUser] u WHERE u.[TenantId] = @TenantId AND u.[Email] = e.[to]
                   AND u.[DeletedUtc] IS NULL AND (u.[WeeklyReminders] = 1 OR @IsTest = 1));
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl])
-    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl] FROM @Email;
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], [JurisdictionCode])
+    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId) FROM @Email;
 
     DECLARE @Queued INT = @@ROWCOUNT;
 

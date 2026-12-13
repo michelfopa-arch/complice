@@ -18,6 +18,8 @@ CREATE TABLE [ops].[EmailOutbox]
     [LastError]      NVARCHAR(1000) NULL,
     -- Newsletter emails only: the one-click unsubscribe address, sent as the List-Unsubscribe header (RFC 8058).
     [ListUnsubscribeUrl] NVARCHAR(400) NULL,
+    -- The province the email belongs to: it is sent from that province's domain (Email:FromAddresses, AD-34). NULL: Email:FromAddress.
+    [JurisdictionCode] CHAR(2) NULL,
     CONSTRAINT [PK_EmailOutbox] PRIMARY KEY CLUSTERED ([EmailOutboxId]),
     CONSTRAINT [CK_EmailOutbox_Status] CHECK ([Status] IN ('P', 'C', 'S', 'F'))
 );

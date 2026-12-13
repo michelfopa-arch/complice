@@ -41,8 +41,8 @@ BEGIN
     INSERT INTO [ops].[ToolEmail] ([EmailHash], [ToolCode], [JurisdictionCode], [Culture], [CreatedUtc])
     VALUES (@EmailHash, @ToolCode, @JurisdictionCode, @Culture, @Now);
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive])
-    VALUES (@ToAddress, @Subject, @HtmlBody, @TextBody, 1);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
+    VALUES (@ToAddress, @Subject, @HtmlBody, @TextBody, 1, @JurisdictionCode);
 
     COMMIT TRANSACTION;
     SELECT 'queued' AS [Outcome];

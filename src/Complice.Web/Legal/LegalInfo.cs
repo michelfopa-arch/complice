@@ -15,12 +15,15 @@ public sealed class LegalOptions
     /// <summary>Where privacy questions and requests go, for example privacy@compliceontario.ca.</summary>
     public string? PrivacyEmail { get; set; }
 
+    /// <summary>Privacy address per province, for example "QC" → "confidentialite@complicequebec.ca": each province has its own domain (AD-34). Falls back to <see cref="PrivacyEmail"/>.</summary>
+    public Dictionary<string, string> PrivacyEmails { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>True once a lawyer has reviewed the texts: removes the "draft" notice.</summary>
     public bool Reviewed { get; set; }
 }
 
 /// <summary>The values the legal pages show. A missing value shows as a highlighted "to be completed" marker.</summary>
-public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter)
+public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter, IHttpContextAccessor accessor)
 {
     /// <summary>Date of the current texts. Change it with every change to the terms or the privacy policy.</summary>
     public static readonly DateOnly Updated = new(2026, 12, 12);
@@ -29,9 +32,15 @@ public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter)
 
     public IHtmlContent OperatorName(string culture) => Value(legal.OperatorName, culture, "legal name of the operator", "nom légal de l'exploitant");
 
-    public IHtmlContent PrivacyEmail(string culture) => legal.PrivacyEmail is { Length: > 0 } email
+    public IHtmlContent PrivacyEmail(string culture) => PrivacyAddress() is { Length: > 0 } email
         ? new HtmlString($"<a href=\"mailto:{WebUtility.HtmlEncode(email)}\">{WebUtility.HtmlEncode(email)}</a>")
         : Value(null, culture, "privacy email address", "adresse courriel pour la vie privée");
+
+    /// <summary>The privacy address of the province of this request (its own domain), or the shared one.</summary>
+    private string? PrivacyAddress() =>
+        accessor.HttpContext is { } context && legal.PrivacyEmails.TryGetValue(RequestJurisdiction.Get(context), out var own) && !string.IsNullOrWhiteSpace(own)
+            ? own
+            : legal.PrivacyEmail;
 
     public IHtmlContent MailingAddress(string culture) => Value(newsletter.MailingAddress, culture, "mailing address", "adresse postale");
 

@@ -37,7 +37,7 @@ public class SignInModel(
         var token = LoginCodes.GenerateLinkToken();
         var link = Url.Page("/Account/Confirm", pageHandler: null, values: new { culture = language, token }, protocol: Request.Scheme)!;
 
-        var result = await auth.CreateLoginCodeAsync(email, code, token, language, SignInEmail.Build(t, email, code, link), cancellationToken);
+        var result = await auth.CreateLoginCodeAsync(email, code, token, language, SignInEmail.Build(t, email, code, link), cancellationToken, RequestJurisdiction.Get(HttpContext));
         if (result == CreateCodeResult.RateLimited)
         {
             ModelState.AddModelError(nameof(Email), t["RateLimited"]);

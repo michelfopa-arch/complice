@@ -41,8 +41,8 @@ BEGIN
     VALUES (@JurisdictionCode, @Culture, @Topic, @Email, @Name, @Message, @PagePath, @UserId, @TenantId);
 
     IF @NotifyTo IS NOT NULL
-        INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody])
-        VALUES (@NotifyTo, @Subject, @HtmlBody, @TextBody);
+        INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [JurisdictionCode])
+        VALUES (@NotifyTo, @Subject, @HtmlBody, @TextBody, @JurisdictionCode);
 
     COMMIT TRANSACTION;
     SELECT 'saved' AS [Outcome];

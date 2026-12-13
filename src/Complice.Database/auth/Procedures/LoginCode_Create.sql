@@ -11,7 +11,8 @@ CREATE PROCEDURE [auth].[LoginCode_Create]
     @HtmlBody      NVARCHAR(MAX),
     @TextBody      NVARCHAR(MAX),
     @ValidMinutes  INT = 10,
-    @MaxPerHour    INT = 5
+    @MaxPerHour    INT = 5,
+    @JurisdictionCode CHAR(2) = NULL   -- the site the person is on: the code comes from that province's domain
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -35,8 +36,8 @@ BEGIN
     INSERT INTO [auth].[LoginCode] ([Email], [CodeHash], [LinkTokenHash], [Culture], [CreatedUtc], [ExpiresUtc])
     VALUES (@Email, @CodeHash, @LinkTokenHash, @Culture, @Now, DATEADD(MINUTE, @ValidMinutes, @Now));
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive])
-    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
+    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, @JurisdictionCode);
 
     COMMIT TRANSACTION;
 END;

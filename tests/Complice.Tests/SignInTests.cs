@@ -155,3 +155,51 @@ public class SignInDatabaseTests : IAsyncLifetime
         Assert.Equal(LoginCodes.HashCode(_email, code), storedHash);
     }
 }
+
+/// <summary>AD-34: each province has its own domain, and its emails come from it.</summary>
+public class ProvinceSenderTests : IAsyncLifetime
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private readonly string _email = $"test-{Guid.NewGuid():N}@test.complice.local";
+
+    public Task InitializeAsync() => Task.CompletedTask;
+
+    public async Task DisposeAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        await connection.ExecuteAsync("""
+            DELETE FROM ops.EmailOutbox WHERE ToAddress = @Email;
+            DELETE FROM auth.LoginCode WHERE Email = @Email;
+            """, new { Email = _email });
+    }
+
+    private static readonly EmailOptions Options = new()
+    {
+        FromAddress = "noreply@compliceontario.ca",
+        FromAddresses = new(StringComparer.OrdinalIgnoreCase) { ["QC"] = "noreply@complicequebec.ca" },
+    };
+
+    [Theory]
+    [InlineData("QC", "noreply@complicequebec.ca")]
+    [InlineData("qc", "noreply@complicequebec.ca")]
+    [InlineData("ON", "noreply@compliceontario.ca")]   // no Ontario entry: the default sender
+    [InlineData(null, "noreply@compliceontario.ca")]   // operator emails
+    public void Picks_the_sender_of_the_province(string? jurisdiction, string expected) =>
+        Assert.Equal(expected, Options.FromFor(jurisdiction));
+
+    [Fact]
+    public async Task A_sign_in_code_on_the_Quebec_site_is_queued_for_Quebec()
+    {
+        var auth = new AuthData(Connections);
+        var message = new EmailMessage(_email, "Test code", "<p>test</p>", "test");
+        Assert.Equal(CreateCodeResult.Created, await auth.CreateLoginCodeAsync(
+            _email, LoginCodes.GenerateCode(), LoginCodes.GenerateLinkToken(), "fr", message, jurisdictionCode: "QC"));
+
+        await using var connection = await Connections.OpenAsync();
+        Assert.Equal("QC", await connection.QuerySingleAsync<string?>(
+            "SELECT TOP (1) JurisdictionCode FROM ops.EmailOutbox WHERE ToAddress = @Email ORDER BY EmailOutboxId DESC", new { Email = _email }));
+    }
+}

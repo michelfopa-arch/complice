@@ -6,7 +6,8 @@ CREATE PROCEDURE [auth].[EmailChange_Confirm]
     @TokenHash BINARY(32),
     @Subject   NVARCHAR(400),
     @HtmlBody  NVARCHAR(MAX),
-    @TextBody  NVARCHAR(MAX)
+    @TextBody  NVARCHAR(MAX),
+    @JurisdictionCode CHAR(2) = NULL   -- the site the person is on (AD-34)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -45,8 +46,8 @@ BEGIN
     WHERE [UserId] = @UserId AND [ConfirmedUtc] IS NULL AND [CancelledUtc] IS NULL;
     UPDATE [auth].[LoginCode] SET [ExpiresUtc] = @Now WHERE [Email] = @OldEmail AND [ConsumedUtc] IS NULL AND [ExpiresUtc] > @Now;
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody])
-    VALUES (@OldEmail, @Subject, @HtmlBody, @TextBody);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [JurisdictionCode])
+    VALUES (@OldEmail, @Subject, @HtmlBody, @TextBody, @JurisdictionCode);
 
     COMMIT TRANSACTION;
     SELECT 'changed' AS [Status], @UserId AS [UserId];

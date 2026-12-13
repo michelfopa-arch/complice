@@ -70,8 +70,8 @@ BEGIN
         WHERE [Email] = @Email AND [JurisdictionCode] = @JurisdictionCode;
     END;
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody])
-    VALUES (@Email, @Subject, @HtmlBody, @TextBody);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [JurisdictionCode])
+    VALUES (@Email, @Subject, @HtmlBody, @TextBody, @JurisdictionCode);
 
     COMMIT TRANSACTION;
     SELECT 'queued' AS [Outcome];

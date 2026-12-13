@@ -11,7 +11,8 @@ CREATE PROCEDURE [auth].[EmailChange_Request]
     @HtmlBody     NVARCHAR(MAX),
     @TextBody     NVARCHAR(MAX),
     @ValidMinutes INT = 60,
-    @MaxPerHour   INT = 3
+    @MaxPerHour   INT = 3,
+    @JurisdictionCode CHAR(2) = NULL   -- the site the person is on (AD-34)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -43,8 +44,8 @@ BEGIN
     INSERT INTO [auth].[EmailChange] ([UserId], [NewEmail], [TokenHash], [Culture], [ExpiresUtc])
     VALUES (@UserId, @NewEmail, @TokenHash, @Culture, DATEADD(MINUTE, @ValidMinutes, @Now));
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive])
-    VALUES (@NewEmail, @Subject, @HtmlBody, @TextBody, 1);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
+    VALUES (@NewEmail, @Subject, @HtmlBody, @TextBody, 1, @JurisdictionCode);
 
     COMMIT TRANSACTION;
     SELECT 'sent' AS [Status];

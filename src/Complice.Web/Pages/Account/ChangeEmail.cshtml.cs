@@ -36,7 +36,7 @@ public class ChangeEmailModel(AccountData account, AuthData auth, Complice.Core.
         }
 
         var notice = AccountEmails.ChangedNotice(t, change.Culture, change.OldEmail, change.NewEmail);
-        var (status, userId) = await account.ConfirmEmailChangeAsync(Token, notice, cancellationToken);
+        var (status, userId) = await account.ConfirmEmailChangeAsync(Token, notice, cancellationToken, RequestJurisdiction.Get(HttpContext));
         Result = status;
         Change = change;
         if (status != EmailChangeConfirmStatus.Changed) return Page();

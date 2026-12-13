@@ -7,7 +7,7 @@ namespace Complice.Web.Background;
 /// and at least once a minute for retries and other emails.
 /// </summary>
 public sealed class EmailOutboxWorker(
-    OutboxData outbox, OutboxSignal signal, IEmailSender sender, ILogger<EmailOutboxWorker> logger) : BackgroundService
+    OutboxData outbox, OutboxSignal signal, IEmailSender sender, EmailOptions options, ILogger<EmailOutboxWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromMinutes(1);
 
@@ -46,7 +46,7 @@ public sealed class EmailOutboxWorker(
             {
                 try
                 {
-                    await sender.SendAsync(new EmailMessage(email.ToAddress, email.Subject, email.HtmlBody ?? "", email.TextBody ?? "", email.ListUnsubscribeUrl), cancellationToken);
+                    await sender.SendAsync(new EmailMessage(email.ToAddress, email.Subject, email.HtmlBody ?? "", email.TextBody ?? "", email.ListUnsubscribeUrl, options.FromFor(email.JurisdictionCode)), cancellationToken);
                     await outbox.MarkSentAsync(email.EmailOutboxId, cancellationToken);
                 }
                 catch (Exception ex) when (!cancellationToken.IsCancellationRequested)

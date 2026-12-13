@@ -81,8 +81,8 @@ BEGIN
     VALUES (@TenantId, @Email, @Culture, @TokenHash, DATEADD(DAY, @ValidDays, @Now), @ActorUserId, @Kind);
     DECLARE @InvitationId INT = SCOPE_IDENTITY();
 
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive])
-    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1);
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
+    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
     COMMIT TRANSACTION;
 
     SELECT @InvitationId AS [InvitationId];

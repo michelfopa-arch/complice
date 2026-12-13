@@ -52,7 +52,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
     private const int RemoveClientsFirstError = 50097;
 
     public async Task<EmailChangeRequestStatus> RequestEmailChangeAsync(
-        int userId, string newEmail, string token, string culture, EmailMessage message, CancellationToken cancellationToken = default)
+        int userId, string newEmail, string token, string culture, EmailMessage message, CancellationToken cancellationToken = default, string? jurisdictionCode = null)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         var status = await connection.QuerySingleAsync<string>(new CommandDefinition("auth.EmailChange_Request", new
@@ -65,6 +65,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
             message.HtmlBody,
             message.TextBody,
             ValidMinutes = EmailChangeValidMinutes,
+            JurisdictionCode = jurisdictionCode,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         return status switch
         {
@@ -84,7 +85,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
 
     /// <param name="notice">The email to the old address, telling it the change happened.</param>
     public async Task<(EmailChangeConfirmStatus Status, int? UserId)> ConfirmEmailChangeAsync(
-        string token, EmailMessage notice, CancellationToken cancellationToken = default)
+        string token, EmailMessage notice, CancellationToken cancellationToken = default, string? jurisdictionCode = null)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         var row = await connection.QuerySingleAsync<(string Status, int? UserId)>(new CommandDefinition("auth.EmailChange_Confirm", new
@@ -93,6 +94,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
             notice.Subject,
             notice.HtmlBody,
             notice.TextBody,
+            JurisdictionCode = jurisdictionCode,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         return (row.Status switch
         {

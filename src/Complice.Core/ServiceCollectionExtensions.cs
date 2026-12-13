@@ -77,6 +77,7 @@ public static class ServiceCollectionExtensions
         });
 
         var email = configuration.GetSection(EmailOptions.SectionName).Get<EmailOptions>() ?? new();
+        services.AddSingleton(email);
         services.AddSingleton<IEmailSender>(sp => email.Provider switch
         {
             "File" => new FileEmailSender(email.FileFolder, email.FromAddress, sp.GetRequiredService<ILogger<FileEmailSender>>()),

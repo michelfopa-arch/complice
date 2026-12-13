@@ -12,7 +12,7 @@ public sealed class SmtpEmailSender(SmtpOptions options, string from) : IEmailSe
 {
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
-        using var mail = new MailMessage(from, message.To) { Subject = message.Subject, Body = message.TextBody };
+        using var mail = new MailMessage(message.From ?? from, message.To) { Subject = message.Subject, Body = message.TextBody };
         mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, null, MediaTypeNames.Text.Html));
         if (message.ListUnsubscribeUrl is not null)
         {

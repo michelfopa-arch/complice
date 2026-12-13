@@ -13,7 +13,9 @@
      records to the zone, waits for Azure to verify them, creates the sender noreply@<domain> and
      links the domain to the Communication Services resource.
   4. Inbound email (optional): MX records you pass, for a forwarding service now or Microsoft 365 later.
-  5. Web app settings: the site address and the sender address switch to the domain.
+  5. Web app settings: the site address of that province and its sender address switch to the domain.
+     Each province has its own domain and sends from it (Email__FromAddresses__<province>, AD-34); the
+     Ontario run also sets the default sender, used for operator emails such as error alerts.
 
   The zone belongs to this script: records it manages are replaced on each run. Add any other record
   to this script rather than in the portal, so a rerun never removes it.
@@ -21,13 +23,13 @@
 .EXAMPLE
   ./scripts/azure-domain.ps1
   ./scripts/azure-domain.ps1 -MailExchangers "10 mx1.improvmx.com","20 mx2.improvmx.com"
-  ./scripts/azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC -DisplayName "Complice Quebec"
+  ./scripts/azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC
 #>
 param(
     [string]$Prefix = "complice-on",
     [string]$Domain = "compliceontario.ca",
     [string]$Jurisdiction = "ON",
-    [string]$DisplayName = "Complice Ontario",
+    [string]$DisplayName = "",   # the sender name; default "Complice Ontario" or "Complice Québec"
     [string[]]$MailExchangers = @(),
     [switch]$SkipWeb,
     [switch]$SkipEmail,
@@ -35,6 +37,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $DisplayName) { $DisplayName = if ($Jurisdiction -eq "QC") { "Complice Qu$([char]0xE9)bec" } else { "Complice Ontario" } }
 . (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
 
 function Invoke-Az {
@@ -212,9 +215,10 @@ if (-not $SkipEmail) {
         if ($linked -notcontains $emailDomain.id) {
             Invoke-Az communication update --name $n.Communication --resource-group $rg --linked-domains @($linked + $emailDomain.id) | Out-Null
         }
-        $settings.Add("Email__FromAddress=noreply@$Domain")
+        $settings.Add("Email__FromAddresses__$Jurisdiction=noreply@$Domain")
+        if ($Jurisdiction -eq "ON") { $settings.Add("Email__FromAddress=noreply@$Domain") }
         $emailReady = $true
-        Write-Host "  emails now come from noreply@$Domain" -ForegroundColor Green
+        Write-Host "  $Jurisdiction emails now come from noreply@$Domain" -ForegroundColor Green
     }
 }
 

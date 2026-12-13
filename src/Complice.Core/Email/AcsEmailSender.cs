@@ -12,7 +12,7 @@ public sealed class AcsEmailSender(Uri endpoint, string from) : IEmailSender
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
         var content = new EmailContent(message.Subject) { Html = message.HtmlBody, PlainText = message.TextBody };
-        var email = new Azure.Communication.Email.EmailMessage(from, message.To, content);
+        var email = new Azure.Communication.Email.EmailMessage(message.From ?? from, message.To, content);
         if (message.ListUnsubscribeUrl is not null)
         {
             email.Headers.Add("List-Unsubscribe", $"<{message.ListUnsubscribeUrl}>");

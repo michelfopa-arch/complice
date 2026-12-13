@@ -39,7 +39,7 @@ public sealed class AuthData(SqlConnectionFactory connections)
     private const int InvalidError = 50012;
 
     public async Task<CreateCodeResult> CreateLoginCodeAsync(
-        string email, string code, string linkToken, string culture, EmailMessage message, CancellationToken cancellationToken = default)
+        string email, string code, string linkToken, string culture, EmailMessage message, CancellationToken cancellationToken = default, string? jurisdictionCode = null)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         try
@@ -53,6 +53,7 @@ public sealed class AuthData(SqlConnectionFactory connections)
                 message.Subject,
                 message.HtmlBody,
                 message.TextBody,
+                JurisdictionCode = jurisdictionCode,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return CreateCodeResult.Created;
         }

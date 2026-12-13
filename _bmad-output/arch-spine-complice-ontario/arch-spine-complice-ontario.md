@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-33
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-34
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -393,6 +393,17 @@ flowchart LR
   - **Ontario-only pages stay Ontario-only:** the pay calculators, job posting checker, guides and news answer 404 or are hidden on Québec until their Québec versions exist (roadmap #29 to #32). The rules quiz and the rules pages work for both.
   - **Prices (owner decision, 2026-12-12):** Québec prices equal Ontario prices, under their own lookup keys `complice_qc_<plan>_<interval>`. The business portal for Québec is `audience=business-qc`; the practice portal covers both provinces.
 - **Why:** roadmap item #28 (2026-12-12).
+
+### AD-34 — Each province has its own domain, and its emails and contact addresses use it `[ADOPTED]`
+- **Binds:** `ops.EmailOutbox.JurisdictionCode`, `ops.EmailOutbox_Claim`, every procedure that queues an email, `EmailOptions.FromAddresses`, `EmailOptions.FromFor`, `EmailMessage.From`, `EmailOutboxWorker`, `LegalOptions.PrivacyEmails`, `LegalInfo`, `scripts/azure-domain.ps1`
+- **Prevents:** a Québec customer getting emails from compliceontario.ca, or reading an Ontario privacy address on the Québec site; the second domain's setup silently moving every province's sender.
+- **Rule (owner decision, 2026-12-12):**
+  - Ontario is compliceontario.ca, Québec is complicequebec.ca; one app answers both (AD-5). Links in emails already use `Jurisdictions:BaseUrls:<province>`.
+  - Every queued email records its province: business emails take the business's, newsletter, tool and contact emails the one they were sent from, sign-in and email-change emails the site the person is on. Operator emails (error alerts) have none.
+  - The outbox worker sends each email from `Email:FromAddresses:<province>`, or `Email:FromAddress` when the province has none.
+  - The privacy address on the legal pages is `Legal:PrivacyEmails:<province>`, or `Legal:PrivacyEmail`. `Support:Email` stays one inbox: it is the operator's, never shown.
+  - `azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC` sets only Québec's site address and sender (sender name "Complice Québec"); the Ontario run also sets the default sender.
+- **Why:** the owner's reminder that Québec uses its own domain (2026-12-12).
 
 ## Consistency conventions
 
