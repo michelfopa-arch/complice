@@ -28,6 +28,8 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
     public IReadOnlyList<AdminFailedEmail> FailedEmails { get; private set; } = [];
     public IReadOnlyList<UsageRow> Usage { get; private set; } = [];
     public IReadOnlyList<AppErrorRow> Errors { get; private set; } = [];
+    public IReadOnlyList<AdminActivity> Activity { get; private set; } = [];
+    public AdminFunnel Funnel { get; private set; } = new([], []);
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -44,6 +46,8 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
         Messages = await admin.MessagesAsync(cancellationToken: cancellationToken);
         Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
         FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
+        Activity = await admin.ActivityAsync(cancellationToken: cancellationToken);
+        Funnel = await admin.FunnelAsync(cancellationToken: cancellationToken);
         Usage = await monitoring.UsageAsync(cancellationToken);
         // A reference code from the error page (roadmap #43) in the search box shows only that error.
         Errors = await monitoring.ErrorsAsync(cancellationToken: cancellationToken, reference: Complice.Core.Monitoring.ErrorReference.Normalize(Search));
@@ -66,6 +70,19 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
     {
         if (!AdminData.SuggestionStatuses.Contains(status)) return BadRequest();
         return Back(await admin.SetSuggestionStatusAsync(id, status, publishedPath, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "suggestions");
+    }
+
+    /// <summary>Extends a business's trial (roadmap #56), recorded in the activity under the operator's sign-in email.</summary>
+    public async Task<IActionResult> OnPostExtendTrialAsync(int id, int days, CancellationToken cancellationToken)
+    {
+        var result = await admin.ExtendTrialAsync(id, days, User.FindFirstValue(ClaimTypes.Email) ?? "", cancellationToken);
+        return Back(result.Status switch
+        {
+            ExtendTrialStatus.Extended => "AdminTrialExtended",
+            ExtendTrialStatus.BadDays => "AdminTrialBadDays",
+            ExtendTrialStatus.AlreadyPaid => "AdminTrialAlreadyPaid",
+            _ => "AdminNothingChanged",
+        }, "businesses");
     }
 
     public async Task<IActionResult> OnPostResolveErrorAsync(int id, CancellationToken cancellationToken) =>

@@ -16,7 +16,12 @@ CREATE TABLE [tenant].[Tenant]
     -- the employees' signing pages and the binder. NULL when there is none.
     [LogoFileKey]      NVARCHAR(200)    NULL,
     [LogoContentType]  VARCHAR(20)      NULL,
+    -- "How did you hear about Complice?" at sign-up (roadmap #57): optional, one code of a short fixed list. Business
+    -- data, not personal; the admin page counts sign-ups, activation and paid plans by it.
+    [HeardFrom]        VARCHAR(20)      NULL,
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
+    CONSTRAINT [CK_Tenant_HeardFrom] CHECK ([HeardFrom] IS NULL OR [HeardFrom] IN
+        ('search', 'ai_assistant', 'accountant', 'word_of_mouth', 'social', 'association', 'other')),
     CONSTRAINT [UQ_Tenant_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [FK_Tenant_Jurisdiction] FOREIGN KEY ([JurisdictionCode]) REFERENCES [rules].[Jurisdiction] ([JurisdictionCode]),
     CONSTRAINT [CK_Tenant_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr')),

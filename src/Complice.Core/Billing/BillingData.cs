@@ -103,10 +103,11 @@ public sealed record PlanInfo
     public const int TrialDays = 14;
 
     /// <summary>
-    /// Whole days left in the trial, counting today (0 when it has ended). Never more than 14: the database
-    /// rounds CreatedUtc to the second, so right after sign-up it can be a fraction of a second in the future.
+    /// Whole days left in the trial, counting today (0 when it has ended): 14 right after sign-up, more when the
+    /// operator extended the trial (roadmap #56). The database rounds CreatedUtc to the second, so right after sign-up
+    /// the end can be a fraction of a second more than 14 days away: a second of slack keeps that at 14.
     /// </summary>
-    public int TrialDaysLeft(DateTime nowUtc) => Math.Clamp((int)Math.Ceiling((TrialEndsUtc - nowUtc).TotalDays), 0, TrialDays);
+    public int TrialDaysLeft(DateTime nowUtc) => Math.Max(0, (int)Math.Ceiling((TrialEndsUtc - nowUtc).TotalSeconds / 86400 - 1.0 / 86400));
 }
 
 /// <summary>A verified Stripe subscription event, reduced to what billing.Subscription mirrors.</summary>

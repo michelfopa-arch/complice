@@ -4199,4 +4199,88 @@
   <data name="PosterPackHint" xml:space="preserve">
     <value>Une page à imprimer par affiche, avec le lien vers la version officielle.</value>
   </data>
+  <data name="Optional" xml:space="preserve">
+    <value>(facultatif)</value>
+  </data>
+  <data name="HeardFromQuestion" xml:space="preserve">
+    <value>Comment avez-vous connu Complice?</value>
+  </data>
+  <data name="HeardFromWhy" xml:space="preserve">
+    <value>Pour savoir quels moyens de découvrir Complice fonctionnent. La réponse est liée à votre entreprise et n&apos;est jamais partagée.</value>
+  </data>
+  <data name="HeardFrom_search" xml:space="preserve">
+    <value>Un moteur de recherche (Google, Bing…)</value>
+  </data>
+  <data name="HeardFrom_ai_assistant" xml:space="preserve">
+    <value>Un assistant d&apos;IA (ChatGPT, Claude…)</value>
+  </data>
+  <data name="HeardFrom_accountant" xml:space="preserve">
+    <value>Notre comptable ou notre service de tenue de livres</value>
+  </data>
+  <data name="HeardFrom_word_of_mouth" xml:space="preserve">
+    <value>Le bouche-à-oreille (une autre entreprise, l&apos;entourage, une connaissance)</value>
+  </data>
+  <data name="HeardFrom_social" xml:space="preserve">
+    <value>Les réseaux sociaux ou YouTube</value>
+  </data>
+  <data name="HeardFrom_association" xml:space="preserve">
+    <value>Une association d&apos;entreprises ou une chambre de commerce</value>
+  </data>
+  <data name="HeardFrom_other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="AdminHeardFromNone" xml:space="preserve">
+    <value>Sans réponse</value>
+  </data>
+  <data name="AdminColExtendTrial" xml:space="preserve">
+    <value>Essai</value>
+  </data>
+  <data name="AdminExtendDays" xml:space="preserve">
+    <value>Jours à ajouter à l&apos;essai de {0}</value>
+  </data>
+  <data name="AdminDays" xml:space="preserve">
+    <value>{0} jours</value>
+  </data>
+  <data name="AdminExtend" xml:space="preserve">
+    <value>Prolonger l&apos;essai</value>
+  </data>
+  <data name="AdminTrialExtended" xml:space="preserve">
+    <value>Essai prolongé.</value>
+  </data>
+  <data name="AdminTrialBadDays" xml:space="preserve">
+    <value>Choisissez de 1 à 90 jours.</value>
+  </data>
+  <data name="AdminTrialAlreadyPaid" xml:space="preserve">
+    <value>Cette entreprise paie déjà : il n&apos;y a pas d&apos;essai à prolonger.</value>
+  </data>
+  <data name="AdminActivityTitle" xml:space="preserve">
+    <value>Activité</value>
+  </data>
+  <data name="AdminActivityTrialExtended" xml:space="preserve">
+    <value>{0} a prolongé l&apos;essai de {1} (no {2}) de {3} jours : du {4} au {5}.</value>
+  </data>
+  <data name="AdminFunnelTitle" xml:space="preserve">
+    <value>D&apos;où vient la clientèle</value>
+  </data>
+  <data name="AdminFunnelHelp" xml:space="preserve">
+    <value>Entreprises inscrites elles-mêmes dans les 12 derniers mois (sans les entreprises clientes créées par un cabinet comptable). Activées : une première politique adoptée avant la fin de l&apos;essai. Payantes : un abonnement pris, même s&apos;il a été annulé depuis.</value>
+  </data>
+  <data name="AdminColMonth" xml:space="preserve">
+    <value>Mois</value>
+  </data>
+  <data name="AdminColSignUps" xml:space="preserve">
+    <value>Inscriptions</value>
+  </data>
+  <data name="AdminColActivated" xml:space="preserve">
+    <value>Activées</value>
+  </data>
+  <data name="AdminColPaid" xml:space="preserve">
+    <value>Payantes</value>
+  </data>
+  <data name="AdminColHeardFrom" xml:space="preserve">
+    <value>Provenance</value>
+  </data>
+  <data name="AdminRate" xml:space="preserve">
+    <value>{0} ({1} %)</value>
+  </data>
 </root>
