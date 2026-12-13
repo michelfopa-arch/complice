@@ -34,13 +34,13 @@ public class HelpModel(ContactData contact, SupportOptions support, OutboxSignal
     /// <summary>Hidden from people; a value means a bot filled in the form.</summary>
     [BindProperty] public string? Website { get; set; }
 
-    /// <param name="page">The page the "Report a problem" link was on (roadmap #43).</param>
+    /// <param name="from">The page the "Report a problem" link was on (roadmap #43).</param>
     /// <param name="reference">The error page's reference code.</param>
-    public void OnGet(bool sent = false, string? topic = null, string? page = null, string? reference = null)
+    public void OnGet(bool sent = false, string? topic = null, string? from = null, string? reference = null)
     {
         Sent = sent;
         if (topic is not null && ContactData.Topics.Contains(topic)) Topic = topic;
-        PagePath = Complice.Core.Suggestions.SuggestionData.CleanPath(page);
+        PagePath = Complice.Core.Suggestions.SuggestionData.CleanPath(from);
         Reference = Complice.Core.Monitoring.ErrorReference.Normalize(reference);
         Email = User.FindFirstValue(ClaimTypes.Email);
     }

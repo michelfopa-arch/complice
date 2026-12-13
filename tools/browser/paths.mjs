@@ -218,7 +218,7 @@ step('Report a problem from any page', async () => {
   check(new URL(page.url()).pathname === '/en/help', `the report link went to ${page.url()}`);
   check(await page.locator('select[name=Topic]').inputValue() === 'rule', 'the topic is not "rule"');
   check(await page.locator('input[name=PagePath]').inputValue() === '/en/obligations', 'the page was not kept');
-  await open(visitor, '/en/help?topic=bug&page=%2Fen%2Ftools&reference=e-7f3a2c#contact');
+  await open(visitor, '/en/help?topic=bug&from=%2Fen%2Ftools&reference=e-7f3a2c#contact');
   check(await page.locator('input[name=Reference]').inputValue() === 'E-7F3A2C', 'the reference was not kept');
   await page.fill('form:has(textarea[name=Message]) input[name=Email]', `e2e-check-report-${suffix}@example.com`);
   await page.fill('textarea[name=Message]', 'E2E check: a reported problem from the release check; it can be ignored.');

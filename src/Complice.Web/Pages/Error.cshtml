@@ -20,5 +20,5 @@
         <p class="small text-muted">@T["ErrorReference", Model.Reference]</p>
     }
     <p><a class="btn btn-outline-secondary btn-sm" asp-page="/Help" asp-route-culture="@language" asp-route-topic="bug"
-          asp-route-page="@Model.FailedPath" asp-route-reference="@Model.Reference" asp-fragment="contact">@T["ErrorReportLink"]</a></p>
+          asp-route-from="@Model.FailedPath" asp-route-reference="@Model.Reference" asp-fragment="contact">@T["ErrorReportLink"]</a></p>
 }
