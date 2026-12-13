@@ -42,7 +42,9 @@ if (-not $DisplayName) { $DisplayName = if ($Jurisdiction -eq "QC") { "Complice 
 . (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
 
 function Invoke-Az {
-    $output = az @args --only-show-errors 2>&1
+    # Windows PowerShell turns az warnings on stderr into errors under "Stop": read them as text instead.
+    $ErrorActionPreference = "Continue"
+    $output = az @args --only-show-errors 2>&1 | ForEach-Object { "$_" }
     if ($LASTEXITCODE -ne 0) { throw "az $($args -join ' ') failed:`n$output" }
     return ($output | Out-String).Trim()
 }
@@ -149,10 +151,17 @@ if (-not $SkipWeb) {
         if (-not $bound) {
             Invoke-Retry { Invoke-Az webapp config hostname add --webapp-name $app --resource-group $rg --hostname $hostName | Out-Null }
         }
-        $thumbprint = Invoke-AzQuiet webapp config ssl list --resource-group $rg --query "[?subjectName=='$hostName'].thumbprint | [0]" -o tsv --only-show-errors
+        # A managed certificate carries the host name in canonicalName; subjectName is often empty.
+        $certQuery = "[?canonicalName=='$hostName' || subjectName=='$hostName'].thumbprint | [0]"
+        $thumbprint = Invoke-AzQuiet webapp config ssl list --resource-group $rg --query $certQuery -o tsv --only-show-errors
         if (-not $thumbprint) {
             Write-Host "  certificate for $hostName (a few minutes)" -ForegroundColor DarkGray
-            $thumbprint = Invoke-Retry { Invoke-Az webapp config ssl create --name $app --resource-group $rg --hostname $hostName --query thumbprint -o tsv }
+            Invoke-Retry { Invoke-Az webapp config ssl create --name $app --resource-group $rg --hostname $hostName | Out-Null }
+            $thumbprint = Invoke-Retry {
+                $found = Invoke-AzQuiet webapp config ssl list --resource-group $rg --query $certQuery -o tsv --only-show-errors
+                if (-not $found) { throw "certificate for $hostName not listed yet" }
+                $found
+            } 20 15
         }
         Invoke-Az webapp config ssl bind --name $app --resource-group $rg --certificate-thumbprint $thumbprint --ssl-type SNI --hostname $hostName | Out-Null
         Write-Host "  https://$hostName ready" -ForegroundColor Green
