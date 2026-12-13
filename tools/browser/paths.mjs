@@ -573,8 +573,13 @@ step('Download the poster pack', async () => {
     const page = await open(context, path);
     const link = page.locator('a#poster-pack');
     check(await link.count() === 1, `no poster pack button on ${path}`);
-    const body = await (await fetchAs(context, await link.getAttribute('href'), 'application/pdf')).body();
-    check(body.subarray(0, 5).toString() === '%PDF-' && body.length > 5000, `the poster pack from ${path} is ${body.length} bytes`);
+    // Fetched from inside the page: Node cannot resolve quebec.dev.localhost, the browser can.
+    const [type, length, head] = await page.evaluate(async href => {
+      const response = await fetch(href);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      return [response.headers.get('content-type'), bytes.length, String.fromCharCode(...bytes.slice(0, 5))];
+    }, await link.getAttribute('href'));
+    check(type?.startsWith('application/pdf') && head === '%PDF-' && length > 5000, `the poster pack from ${path} is ${type}, ${length} bytes`);
   }
 }, ['Record a poster with a photo', 'Québec: posters, first aid training and a new hire']);
 
