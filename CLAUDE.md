@@ -9,6 +9,24 @@ the owner says Azure is ready; nothing is deployed before that.
 - The owner proposes ideas and does not decide: Claude and the BMad team decide. Winston (`/bmad-agent-architect`)
   is the architect for technical design. The owner is told outcomes; only what a person must do (accounts, logins,
   payments, buying domains) is asked of them.
+- The team (the owner is the only person; Claude has the final say and calls each one when their work comes up):
+
+  | Role | Who | Owns |
+  |---|---|---|
+  | Decider and lead | Claude | the plan, its order, what ships, every final call |
+  | Architect | Winston (`/bmad-agent-architect`) | technical design, data model, security, Azure later |
+  | Marketing and content | Clio (`/bmad-creative-agent-director`) | video and YouTube scripts, titles and hooks, explainer visuals, training videos, brand voice |
+  | Product and launch | John (`/bmad-agent-pm`) | go-to-market plan, launch steps, pricing pages, what goes in each release |
+  | Market research | Mary (`/bmad-agent-analyst`) | competitors, search demand, who buys and why |
+  | Design | Sally (`/bmad-agent-ux-designer`) | screens, the brand kit, the website look |
+  | Tickets | Sofia (`/bmad-agent-po`) | splitting roadmap items into stories when one is too big |
+  | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
+
+  They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
+  only the developer changes code and the database (one at a time, since the release check shares the database).
+  Claude reviews and commits everything.
+  The team writes scripts, storyboards and slides; what needs a person or an account (a YouTube channel, recording
+  a voice or a face, publishing) is asked of the owner.
 - Claude drives the plan and its order (docs/roadmap.html). Claude may stop at any time, even in the middle of
   development, and readjust the plan: reorder, split, add or drop items, and say why in a few lines.
 - At the start of each working day, before building, Claude reviews the plan: what shipped, what was learned, and
