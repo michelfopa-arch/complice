@@ -11,8 +11,16 @@
         ("/Tools/VacationPay", T["VacTitle"].Value, T["VacIntro"].Value),
         ("/Tools/HolidayPay", T["HolTitle"].Value, T["HolIntro"].Value),
     };
-    // Québec (roadmap #28): only the rules quiz until the Québec calculators are built (roadmap #31).
-    if (RequestJurisdiction.Get(ViewContext.HttpContext) != "ON") tools = tools[..1];
+    // Québec (roadmap #31): the rules quiz and the Québec calculators; the job posting checker is Ontario's law.
+    if (RequestJurisdiction.Get(ViewContext.HttpContext) == "QC")
+        tools =
+        [
+            tools[0],
+            ("/Tools/QuebecTerminationNotice", T["QcNoticeTitle"].Value, T["QcNoticeIntro"].Value),
+            ("/Tools/QuebecVacationPay", T["QcVacTitle"].Value, T["QcVacIntro"].Value),
+            ("/Tools/QuebecHolidayPay", T["QcHolTitle"].Value, T["QcHolIntro"].Value),
+        ];
+    else if (RequestJurisdiction.Get(ViewContext.HttpContext) != "ON") tools = tools[..1];
 }
 
 <div class="row justify-content-center">

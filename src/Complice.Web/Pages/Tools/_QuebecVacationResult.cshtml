@@ -1,0 +1,12 @@
+@* The result of the tool, shown on the page and sent by "Email me this result" (ViewData["ForEmail"]). *@
+@model Complice.Web.Pages.Tools.QuebecVacationPayModel
+@{
+    var result = Model.Result!;
+    var percent = (result.Rate * 100).ToString("0");
+}
+<p class="fs-5 fw-semibold mb-1">@(result.Days is { } days ? T["QcVacResultDays", days, percent] : T["QcVacResultWeeks", result.Weeks, percent])</p>
+@if (result.Pay is { } pay)
+{
+    <p class="mb-1">@T["QcVacPayAmount", pay.ToString("C2"), percent, Model.GrossWages!.Value.ToString("C2")]</p>
+}
+<p class="small mb-0">@T["QcVacHowToPay"]</p>

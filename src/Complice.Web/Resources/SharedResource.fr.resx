@@ -3504,7 +3504,7 @@
     <value>Outils gratuits pour les employeurs du Québec</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s’appliquent à vous. Les calculateurs de paie pour le Québec s’en viennent.</value>
+    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s’appliquent à vous, et calculez l’avis de cessation d’emploi, l’indemnité de vacances et l’indemnité pour jour férié.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>Langue française</value>
@@ -3517,5 +3517,224 @@
   </data>
   <data name="CategoryHeading_privacy" xml:space="preserve">
     <value>Renseignements personnels</value>
+  </data>
+  <data name="QcVacTitle" xml:space="preserve">
+    <value>Calculateur d’indemnité de vacances au Québec</value>
+  </data>
+  <data name="QcVacDescription" xml:space="preserve">
+    <value>Calculateur gratuit pour le Québec : les vacances minimales et l’indemnité de vacances (4 % ou 6 %) selon la Loi sur les normes du travail.</value>
+  </data>
+  <data name="QcVacIntro" xml:space="preserve">
+    <value>Les vacances minimales et l’indemnité de vacances d’une personne salariée au Québec, selon son service continu et son salaire brut.</value>
+  </data>
+  <data name="QcVacServiceQuestion" xml:space="preserve">
+    <value>Service continu à la fin de l’année de référence</value>
+  </data>
+  <data name="QcVacServiceHint" xml:space="preserve">
+    <value>L’année de référence va habituellement du 1er mai au 30 avril.</value>
+  </data>
+  <data name="QcVacUnder1" xml:space="preserve">
+    <value>Moins de 1 an</value>
+  </data>
+  <data name="QcVac1To3" xml:space="preserve">
+    <value>De 1 an à moins de 3 ans</value>
+  </data>
+  <data name="QcVac3Plus" xml:space="preserve">
+    <value>3 ans ou plus</value>
+  </data>
+  <data name="QcVacMonthsLabel" xml:space="preserve">
+    <value>Si moins de 1 an : mois complets de service (0 à 11)</value>
+  </data>
+  <data name="QcVacMonthsInvalid" xml:space="preserve">
+    <value>Entrez les mois complets de service, de 0 à 11.</value>
+  </data>
+  <data name="QcVacWagesLabel" xml:space="preserve">
+    <value>Salaire brut gagné pendant l’année de référence (facultatif)</value>
+  </data>
+  <data name="QcVacWagesHint" xml:space="preserve">
+    <value>Pour voir l’indemnité en dollars.</value>
+  </data>
+  <data name="QcVacRulesTitle" xml:space="preserve">
+    <value>Les règles</value>
+  </data>
+  <data name="QcVacRuleTable" xml:space="preserve">
+    <value>Moins de 1 an de service continu : 1 jour par mois complet, jusqu’à 2 semaines, et 4 %. À partir de 1 an : 2 semaines et 4 %. À partir de 3 ans : 3 semaines et 6 %.</value>
+  </data>
+  <data name="QcVacRuleYear" xml:space="preserve">
+    <value>Le service se compte à la fin de l’année de référence, habituellement le 30 avril.</value>
+  </data>
+  <data name="QcVacRuleTake" xml:space="preserve">
+    <value>Les vacances se prennent dans les 12 mois suivant l’année de référence. L’employeur fixe les dates et donne un avis d’au moins 4 semaines.</value>
+  </data>
+  <data name="QcVacRulePay" xml:space="preserve">
+    <value>L’indemnité se verse en un seul versement avant les vacances, ou avec la paie habituelle qui les couvre. Elle ne peut pas remplacer les vacances, sauf dans les cas prévus par la Loi.</value>
+  </data>
+  <data name="QcVacSource" xml:space="preserve">
+    <value>CNESST : Vacances annuelles</value>
+  </data>
+  <data name="QcVacResultDays" xml:space="preserve">
+    <value>{0} jour(s) de vacances, et une indemnité de vacances de {1} % du salaire brut.</value>
+  </data>
+  <data name="QcVacResultWeeks" xml:space="preserve">
+    <value>{0} semaines de vacances continues, et une indemnité de vacances de {1} % du salaire brut.</value>
+  </data>
+  <data name="QcVacPayAmount" xml:space="preserve">
+    <value>Indemnité de vacances : {0} ({1} % de {2}).</value>
+  </data>
+  <data name="QcVacHowToPay" xml:space="preserve">
+    <value>Versez-la en un seul versement avant le début des vacances, ou avec la paie habituelle qui couvre les vacances.</value>
+  </data>
+  <data name="QcNoticeTitle" xml:space="preserve">
+    <value>Calculateur d’avis de cessation d’emploi au Québec</value>
+  </data>
+  <data name="QcNoticeDescription" xml:space="preserve">
+    <value>Calculateur gratuit pour le Québec : les semaines d’avis écrit avant de mettre fin à un emploi, et l’indemnité si l’avis n’est pas donné.</value>
+  </data>
+  <data name="QcNoticeIntro" xml:space="preserve">
+    <value>L’avis écrit minimal avant de mettre fin à l’emploi d’une personne salariée au Québec, et l’indemnité due sans cet avis.</value>
+  </data>
+  <data name="QcNoticeWagesHint" xml:space="preserve">
+    <value>Pour voir l’indemnité en dollars. Salaire habituel, sans les heures supplémentaires. Par exemple : 40 heures × 20 $ = 800.</value>
+  </data>
+  <data name="QcNoticeRulesTitle" xml:space="preserve">
+    <value>Les règles</value>
+  </data>
+  <data name="QcNoticeRuleTable" xml:space="preserve">
+    <value>Service continu de 3 mois à moins de 1 an : 1 semaine. De 1 an à moins de 5 ans : 2 semaines. De 5 ans à moins de 10 ans : 4 semaines. 10 ans ou plus : 8 semaines.</value>
+  </data>
+  <data name="QcNoticeRuleExceptions" xml:space="preserve">
+    <value>Aucun avis n’est dû sous 3 mois de service, à la fin d’un contrat à durée déterminée ou d’une tâche, après une faute grave ou en cas de force majeure.</value>
+  </data>
+  <data name="QcNoticeRuleIndemnity" xml:space="preserve">
+    <value>Sans avis suffisant, l’employeur verse le salaire habituel des semaines manquantes, sans les heures supplémentaires. Les vacances ne peuvent pas faire partie de l’avis.</value>
+  </data>
+  <data name="QcNoticeRuleNoSeverance" xml:space="preserve">
+    <value>Les normes du travail du Québec ne prévoient pas d’indemnité de licenciement. Un licenciement collectif (10 personnes ou plus en 2 mois) a son propre avis.</value>
+  </data>
+  <data name="QcNoticeSource" xml:space="preserve">
+    <value>CNESST : Avis de cessation d’emploi et indemnité</value>
+  </data>
+  <data name="QcNoticeNone" xml:space="preserve">
+    <value>Aucun avis n’est dû : moins de 3 mois de service continu.</value>
+  </data>
+  <data name="QcNoticeWeeks" xml:space="preserve">
+    <value>{0} semaine(s) d’avis écrit.</value>
+  </data>
+  <data name="QcNoticeHow" xml:space="preserve">
+    <value>Donnez-le par écrit avant le dernier jour, ou versez une indemnité pour les semaines manquantes.</value>
+  </data>
+  <data name="QcNoticeIndemnity" xml:space="preserve">
+    <value>Indemnité sans avis : {0} ({1} semaine(s) × {2}).</value>
+  </data>
+  <data name="QcNoticeRecourse" xml:space="preserve">
+    <value>Avec 2 ans ou plus de service continu, la personne peut aussi porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.</value>
+  </data>
+  <data name="QcHolTitle" xml:space="preserve">
+    <value>Calculateur d’indemnité pour jour férié au Québec</value>
+  </data>
+  <data name="QcHolDescription" xml:space="preserve">
+    <value>Calculateur gratuit pour le Québec : l’indemnité pour jour férié (1/20 du salaire de 4 semaines) et quoi payer si la personne travaille ce jour-là.</value>
+  </data>
+  <data name="QcHolIntro" xml:space="preserve">
+    <value>L’indemnité pour l’un des 8 jours fériés du Québec, et la paie si la personne travaille ce jour-là.</value>
+  </data>
+  <data name="QcHolPickHoliday" xml:space="preserve">
+    <value>Choisissez un jour férié du Québec dans la liste.</value>
+  </data>
+  <data name="QcHolHolidayLabel" xml:space="preserve">
+    <value>Jour férié</value>
+  </data>
+  <data name="QcHolWagesLabel" xml:space="preserve">
+    <value>Salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé</value>
+  </data>
+  <data name="QcHolWagesHint" xml:space="preserve">
+    <value>Sans les heures supplémentaires. Les pourboires comptent.</value>
+  </data>
+  <data name="QcHolWeekStartLabel" xml:space="preserve">
+    <value>Votre semaine de paie commence le</value>
+  </data>
+  <data name="QcHolWorkedHint" xml:space="preserve">
+    <value>Les heures et le taux habituel donnent la paie pour le travail de ce jour-là.</value>
+  </data>
+  <data name="QcHolRulesTitle" xml:space="preserve">
+    <value>Les règles</value>
+  </data>
+  <data name="QcHolRuleList" xml:space="preserve">
+    <value>Les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (au choix de l’employeur); lundi précédant le 25 mai; 24 juin; 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.</value>
+  </data>
+  <data name="QcHolRuleFormula" xml:space="preserve">
+    <value>L’indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires.</value>
+  </data>
+  <data name="QcHolRuleEligibility" xml:space="preserve">
+    <value>Les personnes à temps plein et à temps partiel y ont droit, sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>
+  </data>
+  <data name="QcHolRuleWorked" xml:space="preserve">
+    <value>Si la personne travaille ce jour-là : le salaire habituel des heures travaillées, plus l’indemnité ou un congé payé dans les 3 semaines avant ou après le jour férié.</value>
+  </data>
+  <data name="QcHolRuleNational" xml:space="preserve">
+    <value>Le 24 juin a ses propres règles : il suffit d’être à l’emploi ce jour-là, et s’il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.</value>
+  </data>
+  <data name="QcHolSource" xml:space="preserve">
+    <value>CNESST : Jours fériés, chômés et payés</value>
+  </data>
+  <data name="QcHolResult" xml:space="preserve">
+    <value>Indemnité pour jour férié : {0} pour {1}, {2}.</value>
+  </data>
+  <data name="QcHolResultPeriod" xml:space="preserve">
+    <value>Selon les 4 semaines complètes de paie du {0} au {1}.</value>
+  </data>
+  <data name="QcHolOptionPay" xml:space="preserve">
+    <value>Payer les heures travaillées ({0}) plus l’indemnité ({1}) : {2} en tout.</value>
+  </data>
+  <data name="QcHolOptionDayOff" xml:space="preserve">
+    <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, pris dans les 3 semaines avant ou après le jour férié.</value>
+  </data>
+  <data name="QcHolOptionDayOffNational" xml:space="preserve">
+    <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, la veille ou le lendemain du 24 juin.</value>
+  </data>
+  <data name="QcHolResultEligibility" xml:space="preserve">
+    <value>La personne y a droit sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>
+  </data>
+  <data name="QcHolResultEligibilityNational" xml:space="preserve">
+    <value>Pour le 24 juin, il suffit d’être à l’emploi ce jour-là.</value>
+  </data>
+  <data name="QcHoliday_new_year" xml:space="preserve">
+    <value>Jour de l’An</value>
+  </data>
+  <data name="QcHoliday_good_friday" xml:space="preserve">
+    <value>Vendredi saint (ou lundi de Pâques)</value>
+  </data>
+  <data name="QcHoliday_easter_monday" xml:space="preserve">
+    <value>Lundi de Pâques (ou Vendredi saint)</value>
+  </data>
+  <data name="QcHoliday_patriots_day" xml:space="preserve">
+    <value>Journée nationale des patriotes</value>
+  </data>
+  <data name="QcHoliday_national_holiday" xml:space="preserve">
+    <value>Fête nationale du Québec</value>
+  </data>
+  <data name="QcHoliday_canada_day" xml:space="preserve">
+    <value>Fête du Canada</value>
+  </data>
+  <data name="QcHoliday_labour_day" xml:space="preserve">
+    <value>Fête du Travail</value>
+  </data>
+  <data name="QcHoliday_thanksgiving" xml:space="preserve">
+    <value>Action de grâces</value>
+  </data>
+  <data name="QcHoliday_christmas" xml:space="preserve">
+    <value>Noël</value>
+  </data>
+  <data name="CalcDisclaimer__QC" xml:space="preserve">
+    <value>Ce sont les minimums de la Loi sur les normes du travail du Québec. Un contrat de travail, une convention collective ou un décret peut prévoir plus. Information, pas un avis juridique.</value>
+  </data>
+  <data name="GuidesTitle__QC" xml:space="preserve">
+    <value>Guides pour les employeurs du Québec</value>
+  </data>
+  <data name="GuidesDescription__QC" xml:space="preserve">
+    <value>Des réponses claires aux questions courantes des employeurs du Québec : vacances, jours fériés, avis de cessation d’emploi, politique contre le harcèlement, prévention et équité salariale. Gratuit, en français et en anglais.</value>
+  </data>
+  <data name="GuidesIntro__QC" xml:space="preserve">
+    <value>Des réponses courtes aux questions que les employeurs du Québec posent le plus, chacune avec la source officielle et un outil ou un modèle gratuit pour passer à l’action.</value>
   </data>
 </root>

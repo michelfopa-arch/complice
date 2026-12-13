@@ -1,0 +1,23 @@
+@* The result of the tool, shown on the page and sent by "Email me this result" (ViewData["ForEmail"]). *@
+@model Complice.Web.Pages.Tools.QuebecTerminationNoticeModel
+@{
+    var result = Model.Result!;
+}
+<p class="mb-3">@T["TermService", result.Service.Years, result.Service.Months]</p>
+@if (result.Weeks == 0)
+{
+    <p class="fs-5 fw-semibold mb-1">@T["QcNoticeNone"]</p>
+}
+else
+{
+    <p class="fs-5 fw-semibold mb-1">@T["QcNoticeWeeks", result.Weeks]</p>
+    <p class="mb-1">@T["QcNoticeHow"]</p>
+    @if (result.Indemnity is { } indemnity)
+    {
+        <p class="mb-1">@T["QcNoticeIndemnity", indemnity.ToString("C2"), result.Weeks, Model.WeeklyWages!.Value.ToString("C2")]</p>
+    }
+}
+@if (result.DismissalRecourse)
+{
+    <p class="small mt-2 mb-0">@T["QcNoticeRecourse"]</p>
+}

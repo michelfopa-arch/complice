@@ -6,7 +6,7 @@ using Complice.Core.Rules;
 
 namespace Complice.Tests;
 
-/// <summary>The 20 public answer pages: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 20 for Ontario and 6 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -19,11 +19,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_20_guides_of_the_content_plan()
+    public void Loads_the_20_Ontario_guides_and_the_6_Quebec_guides()
     {
-        Assert.Equal(20, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 20), Library.All.Select(g => g.Order).Order());
-        Assert.Equal(40, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(26, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 20), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 6), Library.For("QC").Select(g => g.Order).Order());
+        Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
+        Assert.Equal(52, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -76,9 +78,15 @@ public partial class GuideTests
         Assert.Equal("vacation-pay", Library.Find("paie-de-vacances")?.Slug);
         Assert.Equal("paie-de-vacances", Library.Find("vacation-pay")!.SlugFor("fr"));
         Assert.Null(Library.Find("nothing-here"));
-        var harassment = Library.ForObligation("harassment_policy").Select(g => g.Slug).ToList();
+        var harassment = Library.ForObligation("ON", "harassment_policy").Select(g => g.Slug).ToList();
         Assert.Contains("workplace-harassment-policy", harassment);
         Assert.Contains("harassment-complaint-next-steps", harassment);
+        Assert.Equal(["quebec-harassment-policy"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
+
+        // Each province's site finds only its own guides.
+        Assert.NotNull(Library.Find("jours-feries-quebec", "QC"));
+        Assert.Null(Library.Find("jours-feries-quebec", "ON"));
+        Assert.Null(Library.Find("vacation-pay", "QC"));
     }
 
     [Fact]
@@ -87,14 +95,14 @@ public partial class GuideTests
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(20, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(26, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
     private static partial Regex SlugPattern();
 }
 
-/// <summary>Guides against the Ontario rules in the database.</summary>
+/// <summary>Guides against the rules of their province in the database.</summary>
 public class GuideRuleTests
 {
     private static readonly SqlConnectionFactory Connections = new(
@@ -102,11 +110,11 @@ public class GuideRuleTests
         ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
 
     [Fact]
-    public async Task Every_rule_a_guide_names_exists_in_ontario()
+    public async Task Every_rule_a_guide_names_exists_in_its_province()
     {
-        var rules = (await new ObligationData(Connections).PublicListAsync("ON")).ToDictionary(o => o.ObligationCode, o => o.Slug);
         foreach (var guide in new GuideLibrary().All)
         {
+            var rules = (await new ObligationData(Connections).PublicListAsync(guide.Jurisdiction)).ToDictionary(o => o.ObligationCode, o => o.Slug);
             Assert.All(guide.Obligations, code => Assert.True(rules.ContainsKey(code), $"{guide.Slug}: unknown rule {code}"));
             if (guide.Next.Slug is { } slug) Assert.Contains(slug, rules.Values);
         }

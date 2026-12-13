@@ -13,8 +13,9 @@ public class IndexModel(GuideLibrary library) : PageModel
 
     public IActionResult OnGet()
     {
-        if (RequestJurisdiction.Get(HttpContext) != "ON") return NotFound();
-        Groups = library.All.GroupBy(g => g.Group).ToList();
+        var guides = library.For(RequestJurisdiction.Get(HttpContext));
+        if (guides.Count == 0) return NotFound();
+        Groups = guides.GroupBy(g => g.Group).ToList();
         return Page();
     }
 }

@@ -1,0 +1,54 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-vacation-pay",
+  "slugFr": "indemnite-de-vacances-quebec",
+  "group": "pay",
+  "order": 1,
+  "updated": "2026-12-13",
+  "next": { "page": "/Tools/QuebecVacationPay" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Annual vacation", "fr": "CNESST : Vacances annuelles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles" },
+    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Vacation pay in Québec: 4% or 6%?",
+    "description": "In Québec, vacation is 2 weeks at 4% of gross wages under 3 years of continuous service, and 3 weeks at 6% from 3 years. Under 1 year, 1 day per full month.",
+    "answer": "At the end of the reference year (usually April 30), an employee with less than 1 year of continuous service gets 1 day per full month of service, up to 2 weeks, and 4% of gross wages. From 1 year it is 2 weeks and 4%; from 3 years, 3 weeks and 6%.",
+    "who": [
+      "Full-time and part-time employees covered by the Act respecting labour standards.",
+      "The years count as continuous service at the end of the reference year, which runs from May 1 to April 30 in most cases."
+    ],
+    "steps": [
+      "Find each employee's continuous service on the last day of the reference year: under 1 year, 1 to under 3 years, or 3 years and more.",
+      "Apply 4% or 6% to the gross wages earned during the reference year.",
+      "Set the vacation dates and tell the employee at least 4 weeks before; the vacation is taken within 12 months after the end of the reference year.",
+      "Pay the vacation indemnity in one payment before the vacation starts, or with the regular pay that covers the vacation period."
+    ],
+    "notes": [
+      "The vacation cannot be replaced by money, except in the cases the Act allows, such as a collective agreement or decree."
+    ],
+    "nextText": "The free calculator gives the vacation and the indemnity from the gross wages.",
+    "nextButton": "Calculate vacation pay"
+  },
+  "fr": {
+    "title": "Indemnité de vacances au Québec : 4 % ou 6 %?",
+    "description": "Au Québec, les vacances sont de 2 semaines à 4 % du salaire brut sous 3 ans de service continu, et de 3 semaines à 6 % à partir de 3 ans. Sous 1 an, 1 jour par mois complet.",
+    "answer": "À la fin de l'année de référence (habituellement le 30 avril), une personne qui a moins de 1 an de service continu a droit à 1 jour par mois complet de service, jusqu'à 2 semaines, et à 4 % du salaire brut. À partir de 1 an, c'est 2 semaines et 4 %; à partir de 3 ans, 3 semaines et 6 %.",
+    "who": [
+      "Les personnes salariées à temps plein et à temps partiel visées par la Loi sur les normes du travail.",
+      "Les années se comptent en service continu à la fin de l'année de référence, qui va du 1er mai au 30 avril dans la plupart des cas."
+    ],
+    "steps": [
+      "Établissez le service continu de chaque personne le dernier jour de l'année de référence : moins de 1 an, de 1 an à moins de 3 ans, ou 3 ans et plus.",
+      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence.",
+      "Fixez les dates de vacances et avisez la personne au moins 4 semaines à l'avance; les vacances se prennent dans les 12 mois suivant la fin de l'année de référence.",
+      "Versez l'indemnité de vacances en un seul versement avant le début des vacances, ou avec la paie habituelle qui couvre la période de vacances."
+    ],
+    "notes": [
+      "Les vacances ne peuvent pas être remplacées par de l'argent, sauf dans les cas prévus par la Loi, comme une convention collective ou un décret."
+    ],
+    "nextText": "Le calculateur gratuit donne les vacances et l'indemnité à partir du salaire brut.",
+    "nextButton": "Calculer l'indemnité de vacances"
+  }
+}

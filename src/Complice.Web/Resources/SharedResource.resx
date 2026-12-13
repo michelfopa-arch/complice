@@ -3504,7 +3504,7 @@
     <value>Free tools for Québec employers</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Free tools for Québec employers: find which workplace rules apply to you. Pay calculators for Québec are coming.</value>
+    <value>Free tools for Québec employers: find which workplace rules apply to you, and calculate the notice of termination, vacation pay and statutory holiday pay.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>French language</value>
@@ -3517,5 +3517,224 @@
   </data>
   <data name="CategoryHeading_privacy" xml:space="preserve">
     <value>Personal information</value>
+  </data>
+  <data name="QcVacTitle" xml:space="preserve">
+    <value>Québec vacation pay calculator</value>
+  </data>
+  <data name="QcVacDescription" xml:space="preserve">
+    <value>Free Québec calculator: the minimum vacation and vacation indemnity (4% or 6%) under the Act respecting labour standards.</value>
+  </data>
+  <data name="QcVacIntro" xml:space="preserve">
+    <value>The minimum vacation and the vacation indemnity of a Québec employee, from their continuous service and gross wages.</value>
+  </data>
+  <data name="QcVacServiceQuestion" xml:space="preserve">
+    <value>Continuous service at the end of the reference year</value>
+  </data>
+  <data name="QcVacServiceHint" xml:space="preserve">
+    <value>The reference year usually runs from May 1 to April 30.</value>
+  </data>
+  <data name="QcVacUnder1" xml:space="preserve">
+    <value>Less than 1 year</value>
+  </data>
+  <data name="QcVac1To3" xml:space="preserve">
+    <value>1 year to less than 3 years</value>
+  </data>
+  <data name="QcVac3Plus" xml:space="preserve">
+    <value>3 years or more</value>
+  </data>
+  <data name="QcVacMonthsLabel" xml:space="preserve">
+    <value>If less than 1 year: full months of service (0 to 11)</value>
+  </data>
+  <data name="QcVacMonthsInvalid" xml:space="preserve">
+    <value>Enter the full months of service, from 0 to 11.</value>
+  </data>
+  <data name="QcVacWagesLabel" xml:space="preserve">
+    <value>Gross wages earned in the reference year (optional)</value>
+  </data>
+  <data name="QcVacWagesHint" xml:space="preserve">
+    <value>To see the indemnity in dollars.</value>
+  </data>
+  <data name="QcVacRulesTitle" xml:space="preserve">
+    <value>The rules</value>
+  </data>
+  <data name="QcVacRuleTable" xml:space="preserve">
+    <value>Under 1 year of continuous service: 1 day per full month, up to 2 weeks, and 4%. From 1 year: 2 weeks and 4%. From 3 years: 3 weeks and 6%.</value>
+  </data>
+  <data name="QcVacRuleYear" xml:space="preserve">
+    <value>Service is counted at the end of the reference year, usually April 30.</value>
+  </data>
+  <data name="QcVacRuleTake" xml:space="preserve">
+    <value>The vacation is taken within 12 months after the reference year. The employer sets the dates and gives at least 4 weeks’ notice.</value>
+  </data>
+  <data name="QcVacRulePay" xml:space="preserve">
+    <value>The indemnity is paid in one payment before the vacation, or with the regular pay that covers it. It cannot replace the vacation, except in the cases the Act allows.</value>
+  </data>
+  <data name="QcVacSource" xml:space="preserve">
+    <value>CNESST: Annual vacation</value>
+  </data>
+  <data name="QcVacResultDays" xml:space="preserve">
+    <value>{0} day(s) of vacation, and a vacation indemnity of {1}% of gross wages.</value>
+  </data>
+  <data name="QcVacResultWeeks" xml:space="preserve">
+    <value>{0} weeks of vacation in a row, and a vacation indemnity of {1}% of gross wages.</value>
+  </data>
+  <data name="QcVacPayAmount" xml:space="preserve">
+    <value>Vacation indemnity: {0} ({1}% of {2}).</value>
+  </data>
+  <data name="QcVacHowToPay" xml:space="preserve">
+    <value>Pay it in one payment before the vacation starts, or with the regular pay that covers the vacation.</value>
+  </data>
+  <data name="QcNoticeTitle" xml:space="preserve">
+    <value>Québec notice of termination calculator</value>
+  </data>
+  <data name="QcNoticeDescription" xml:space="preserve">
+    <value>Free Québec calculator: the weeks of written notice before ending employment, and the indemnity when notice is not given.</value>
+  </data>
+  <data name="QcNoticeIntro" xml:space="preserve">
+    <value>The minimum written notice before ending the employment of a Québec employee, and the indemnity owed without it.</value>
+  </data>
+  <data name="QcNoticeWagesHint" xml:space="preserve">
+    <value>To see the indemnity in dollars. Regular wages, without overtime. For example: 40 hours × $20 = 800.</value>
+  </data>
+  <data name="QcNoticeRulesTitle" xml:space="preserve">
+    <value>The rules</value>
+  </data>
+  <data name="QcNoticeRuleTable" xml:space="preserve">
+    <value>Continuous service of 3 months to under 1 year: 1 week. 1 to under 5 years: 2 weeks. 5 to under 10 years: 4 weeks. 10 years or more: 8 weeks.</value>
+  </data>
+  <data name="QcNoticeRuleExceptions" xml:space="preserve">
+    <value>No notice is owed under 3 months of service, at the end of a fixed-term contract or task, after a serious fault, or in a case of force majeure.</value>
+  </data>
+  <data name="QcNoticeRuleIndemnity" xml:space="preserve">
+    <value>Without enough notice, the employer pays the regular wages for the missing weeks, without overtime. Vacation cannot be part of the notice.</value>
+  </data>
+  <data name="QcNoticeRuleNoSeverance" xml:space="preserve">
+    <value>Québec labour standards have no severance pay. A collective dismissal (10 or more employees in 2 months) has its own notice.</value>
+  </data>
+  <data name="QcNoticeSource" xml:space="preserve">
+    <value>CNESST: Notice of termination of employment and indemnity</value>
+  </data>
+  <data name="QcNoticeNone" xml:space="preserve">
+    <value>No notice is owed: under 3 months of continuous service.</value>
+  </data>
+  <data name="QcNoticeWeeks" xml:space="preserve">
+    <value>{0} week(s) of written notice.</value>
+  </data>
+  <data name="QcNoticeHow" xml:space="preserve">
+    <value>Give it in writing before the last day, or pay an indemnity for the missing weeks.</value>
+  </data>
+  <data name="QcNoticeIndemnity" xml:space="preserve">
+    <value>Indemnity without notice: {0} ({1} week(s) × {2}).</value>
+  </data>
+  <data name="QcNoticeRecourse" xml:space="preserve">
+    <value>With 2 years or more of continuous service, the employee can also complain to the CNESST about a dismissal made without good and sufficient cause.</value>
+  </data>
+  <data name="QcHolTitle" xml:space="preserve">
+    <value>Québec statutory holiday pay calculator</value>
+  </data>
+  <data name="QcHolDescription" xml:space="preserve">
+    <value>Free Québec calculator: the statutory holiday indemnity (1/20 of 4 weeks of wages) and what to pay when the employee works that day.</value>
+  </data>
+  <data name="QcHolIntro" xml:space="preserve">
+    <value>The indemnity for one of the 8 Québec statutory holidays, and the pay when the employee works that day.</value>
+  </data>
+  <data name="QcHolPickHoliday" xml:space="preserve">
+    <value>Choose a Québec statutory holiday from the list.</value>
+  </data>
+  <data name="QcHolHolidayLabel" xml:space="preserve">
+    <value>Statutory holiday</value>
+  </data>
+  <data name="QcHolWagesLabel" xml:space="preserve">
+    <value>Wages earned in the 4 complete pay weeks before the week of the holiday</value>
+  </data>
+  <data name="QcHolWagesHint" xml:space="preserve">
+    <value>Without overtime. Tips count.</value>
+  </data>
+  <data name="QcHolWeekStartLabel" xml:space="preserve">
+    <value>Your pay week starts on</value>
+  </data>
+  <data name="QcHolWorkedHint" xml:space="preserve">
+    <value>The hours and the regular rate show the pay for working that day.</value>
+  </data>
+  <data name="QcHolRulesTitle" xml:space="preserve">
+    <value>The rules</value>
+  </data>
+  <data name="QcHolRuleList" xml:space="preserve">
+    <value>The 8 holidays: January 1; Good Friday or Easter Monday (the employer’s choice); the Monday before May 25; June 24; July 1 (July 2 if July 1 is a Sunday); Labour Day; Thanksgiving; December 25.</value>
+  </data>
+  <data name="QcHolRuleFormula" xml:space="preserve">
+    <value>The indemnity is 1/20 of the wages earned in the 4 complete pay weeks before the week of the holiday, overtime excluded.</value>
+  </data>
+  <data name="QcHolRuleEligibility" xml:space="preserve">
+    <value>Full-time and part-time employees are entitled, unless absent without a valid reason or permission on the working day before or after the holiday.</value>
+  </data>
+  <data name="QcHolRuleWorked" xml:space="preserve">
+    <value>If the employee works that day: the regular pay for the hours worked, plus the indemnity or a paid day off within 3 weeks before or after the holiday.</value>
+  </data>
+  <data name="QcHolRuleNational" xml:space="preserve">
+    <value>June 24 has its own rules: being employed that day is enough, and when it falls on a Sunday the day off moves to June 25 for those who do not usually work on Sundays.</value>
+  </data>
+  <data name="QcHolSource" xml:space="preserve">
+    <value>CNESST: Statutory holidays</value>
+  </data>
+  <data name="QcHolResult" xml:space="preserve">
+    <value>Holiday indemnity: {0} for {1}, {2}.</value>
+  </data>
+  <data name="QcHolResultPeriod" xml:space="preserve">
+    <value>Based on the 4 complete pay weeks from {0} to {1}.</value>
+  </data>
+  <data name="QcHolOptionPay" xml:space="preserve">
+    <value>Pay the hours worked ({0}) plus the indemnity ({1}): {2} in all.</value>
+  </data>
+  <data name="QcHolOptionDayOff" xml:space="preserve">
+    <value>Or pay the hours worked ({0}) and give a day off paid {1}, taken within 3 weeks before or after the holiday.</value>
+  </data>
+  <data name="QcHolOptionDayOffNational" xml:space="preserve">
+    <value>Or pay the hours worked ({0}) and give a day off paid {1}, on the day before or after June 24.</value>
+  </data>
+  <data name="QcHolResultEligibility" xml:space="preserve">
+    <value>The employee is entitled unless absent without a valid reason or permission on the working day before or after the holiday.</value>
+  </data>
+  <data name="QcHolResultEligibilityNational" xml:space="preserve">
+    <value>For June 24, being employed that day is enough.</value>
+  </data>
+  <data name="QcHoliday_new_year" xml:space="preserve">
+    <value>New Year’s Day</value>
+  </data>
+  <data name="QcHoliday_good_friday" xml:space="preserve">
+    <value>Good Friday (or Easter Monday)</value>
+  </data>
+  <data name="QcHoliday_easter_monday" xml:space="preserve">
+    <value>Easter Monday (or Good Friday)</value>
+  </data>
+  <data name="QcHoliday_patriots_day" xml:space="preserve">
+    <value>National Patriots’ Day</value>
+  </data>
+  <data name="QcHoliday_national_holiday" xml:space="preserve">
+    <value>National Holiday (Fête nationale)</value>
+  </data>
+  <data name="QcHoliday_canada_day" xml:space="preserve">
+    <value>Canada Day</value>
+  </data>
+  <data name="QcHoliday_labour_day" xml:space="preserve">
+    <value>Labour Day</value>
+  </data>
+  <data name="QcHoliday_thanksgiving" xml:space="preserve">
+    <value>Thanksgiving</value>
+  </data>
+  <data name="QcHoliday_christmas" xml:space="preserve">
+    <value>Christmas Day</value>
+  </data>
+  <data name="CalcDisclaimer__QC" xml:space="preserve">
+    <value>These are the minimums of Québec’s Act respecting labour standards. An employment contract, a collective agreement or a decree can give more. Information, not legal advice.</value>
+  </data>
+  <data name="GuidesTitle__QC" xml:space="preserve">
+    <value>Québec employer guides</value>
+  </data>
+  <data name="GuidesDescription__QC" xml:space="preserve">
+    <value>Plain answers to common Québec employer questions: vacation, statutory holidays, notice of termination, harassment policy, prevention and pay equity. Free, in French and English.</value>
+  </data>
+  <data name="GuidesIntro__QC" xml:space="preserve">
+    <value>Short answers to the questions Québec employers ask most, each with the official source and a free tool or template to act on it.</value>
   </data>
 </root>

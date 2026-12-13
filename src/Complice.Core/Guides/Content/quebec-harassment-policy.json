@@ -1,0 +1,54 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-harassment-policy",
+  "slugFr": "politique-harcelement-quebec",
+  "group": "policies",
+  "order": 4,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
+  "obligations": ["harassment_policy"],
+  "sources": [
+    { "en": "Act respecting labour standards, sections 81.18 to 81.20 and 123.7", "fr": "Loi sur les normes du travail, articles 81.18 à 81.20 et 123.7", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "CNESST: Psychological harassment prevention and complaint policy", "fr": "CNESST : Politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement" }
+  ],
+  "en": {
+    "title": "Do I need a harassment policy in Québec?",
+    "description": "Yes: every Québec employer must adopt a policy to prevent psychological harassment and deal with complaints, with a part on sexual conduct, and make it available to employees.",
+    "answer": "Yes. Every Québec employer, from the first employee, must adopt and make available a policy to prevent psychological harassment and deal with complaints, including a part on behaviour of a sexual nature. Since October 1, 2025, it is part of the prevention program or action plan.",
+    "who": [
+      "Every employer covered by the Act respecting labour standards, whatever its size.",
+      "Psychological harassment includes sexual harassment, and harassment by customers, suppliers or co-workers."
+    ],
+    "steps": [
+      "Write the policy with the parts the Act now requires: how risks are found and controlled, training, who receives complaints, how to complain, how complaints are handled and investigated, protection of the people involved and confidentiality.",
+      "Name the people who receive complaints and make sure they can act.",
+      "Make the policy available to every employee, for example posted and in a shared folder.",
+      "Add it to your prevention program or action plan, and review it with them."
+    ],
+    "notes": [
+      "An employee can complain to the CNESST within 2 years of the last incident of harassment."
+    ],
+    "nextText": "Complice gives you a Québec policy with every required part, in French and English, for your employees to sign.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Faut-il une politique contre le harcèlement au Québec?",
+    "description": "Oui : tout employeur québécois doit adopter une politique de prévention et de prise en charge du harcèlement psychologique, avec un volet sur les conduites à caractère sexuel, et la rendre disponible.",
+    "answer": "Oui. Tout employeur québécois, dès la première personne salariée, doit adopter et rendre disponible une politique de prévention et de prise en charge des situations de harcèlement psychologique, avec un volet sur les conduites à caractère sexuel. Depuis le 1er octobre 2025, elle fait partie du programme de prévention ou du plan d'action.",
+    "who": [
+      "Tout employeur visé par la Loi sur les normes du travail, quelle que soit sa taille.",
+      "Le harcèlement psychologique comprend le harcèlement sexuel, et celui venant de la clientèle, des fournisseurs ou des collègues."
+    ],
+    "steps": [
+      "Rédigez la politique avec les éléments que la Loi exige maintenant : repérage et contrôle des risques, formation, personnes qui reçoivent les plaintes, façon de porter plainte, prise en charge et enquête, protection des personnes concernées et confidentialité.",
+      "Désignez les personnes qui reçoivent les plaintes et assurez-vous qu'elles peuvent agir.",
+      "Rendez la politique disponible pour tout le personnel, par exemple affichée et dans un dossier partagé.",
+      "Intégrez-la à votre programme de prévention ou plan d'action, et révisez-la avec eux."
+    ],
+    "notes": [
+      "Une personne salariée peut porter plainte à la CNESST dans les 2 ans suivant la dernière manifestation de harcèlement."
+    ],
+    "nextText": "Complice vous donne une politique québécoise avec tous les éléments requis, en français et en anglais, à faire signer par votre personnel.",
+    "nextButton": "Voir la règle"
+  }
+}

@@ -16,6 +16,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [base, ownerEmail, signToken, mailFolder, outFile] = process.argv.slice(2);
+// The Québec site (roadmap #28): the same app on its own host, same port.
+const quebecBase = (() => { const url = new URL(base); url.hostname = 'quebec.dev.localhost'; return url.origin; })();
 const langs = ['en', 'fr'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const notPages = /\/account\/sign-?out|\.ics$|\/binder|\/download|\/file|\/export|\/feed\//i;
@@ -46,15 +48,15 @@ function axeFindings(axe) {
   }));
 }
 
-async function checkPage(context, url, area) {
+async function checkPage(context, url, area, site = base) {
   const page = await context.newPage();
-  const entry = { url, area, status: 0, axe: [], overflow: [], print: null, skipLink: null, security: [] };
+  const entry = { url: site === base ? url : `[QC] ${url}`, area, status: 0, axe: [], overflow: [], print: null, skipLink: null, security: [] };
   // Anything the content security policy refuses (roadmap #21): the browser says so in the console.
   page.on('console', m => { if (/Content Security Policy/i.test(m.text())) entry.security.push(m.text().slice(0, 200)); });
   let links = [];
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
-    const response = await page.goto(base + url, { waitUntil: 'load' });
+    const response = await page.goto(site + url, { waitUntil: 'load' });
     entry.status = response?.status() ?? 0;
     const headers = response?.headers() ?? {};
     for (const name of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy'])
@@ -103,18 +105,18 @@ async function checkPage(context, url, area) {
   return links;
 }
 
-async function crawl(context, seeds, area, max) {
+async function crawl(context, seeds, area, max, site = base) {
   const seen = new Set();
   const queue = [...seeds];
   while (queue.length && seen.size < max) {
     const url = queue.shift().split('#')[0];
     if (seen.has(url)) continue;
     seen.add(url);
-    for (const href of await checkPage(context, url, area)) {
+    for (const href of await checkPage(context, url, area, site)) {
       if (!href || /^(#|mailto:|tel:)/.test(href)) continue;
       let u;
-      try { u = new URL(href, base + url); } catch { continue; }
-      if (u.origin !== new URL(base).origin || !/^\/(en|fr)(\/|$)/.test(u.pathname) || notPages.test(u.pathname)) continue;
+      try { u = new URL(href, site + url); } catch { continue; }
+      if (u.origin !== new URL(site).origin || !/^\/(en|fr)(\/|$)/.test(u.pathname) || notPages.test(u.pathname)) continue;
       if (area === 'public' && /^\/(en|fr)\/(app|admin)/.test(u.pathname)) continue;
       const next = u.pathname + (u.search && !/returnUrl|handler/i.test(u.search) ? u.search : '');
       if (!seen.has(next) && !queue.includes(next)) queue.push(next);
@@ -132,6 +134,14 @@ await crawl(anonymous, langs.flatMap(l => [
   `/${l}/tools/which-rules-apply?Answers[all_in_province]=yes&Answers[headcount]=n25_49&Answers[sector]=retail&Answers[unionized]=no&Answers[ai_hiring]=yes&Answers[vehicles_equipment]=no`,
   `/${l}/sign/${signToken}`, `/${l}/page-that-does-not-exist`,
 ]), 'public', 200);
+
+// The Québec site's public pages and calculator results (roadmaps #28 and #31).
+await crawl(anonymous, langs.flatMap(l => [
+  `/${l}`, `/${l}/obligations`, `/${l}/tools`, `/${l}/guides`,
+  `/${l}/tools/quebec-termination-notice-calculator?Start=2020-03-01&End=2026-03-01&Wages=800`,
+  `/${l}/tools/quebec-vacation-pay-calculator?Service=under1&Months=7&Wages=20000`,
+  `/${l}/tools/quebec-statutory-holiday-pay-calculator?Holiday=2026-12-25&Wages=4000&WeekStart=0&Worked=yes&Hours=8&Rate=25`,
+]), 'public', 120, quebecBase);
 
 // The job posting checker shows its result after a form post.
 for (const l of langs) {

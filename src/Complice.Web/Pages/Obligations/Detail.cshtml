@@ -71,7 +71,7 @@
             </section>
         }
 
-        @{ var guides = Model.JurisdictionCode == "ON" ? Guides.ForObligation(obligation.ObligationCode) : []; }
+        @{ var guides = Guides.ForObligation(Model.JurisdictionCode, obligation.ObligationCode); }
         @if (guides.Count > 0)
         {
             <section class="mt-4">

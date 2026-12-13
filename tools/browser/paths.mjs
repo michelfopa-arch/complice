@@ -305,6 +305,31 @@ step('Québec: posters, first aid training and a new hire', async () => {
   linkIn(mail, '/fr/sign/');
 }, ['Québec: adopt the harassment policy and the prevention program']);
 
+// Roadmap #31: the Québec site has its own calculators and guides; Ontario's calculators are not there.
+step('Québec: free calculators and guides', async () => {
+  const tools = await (await open(quebecOwner.context, '/fr/tools')).locator('main').innerText();
+  check(tools.includes('avis de cessation d’emploi') && tools.includes('jour férié') && !tools.includes('affichage de poste'),
+    'the Québec tools page does not list the Québec calculators only');
+  const notice = await open(quebecOwner.context, '/fr/tools/quebec-termination-notice-calculator');
+  await notice.fill('input[name=Start]', '2020-03-01');
+  await notice.fill('input[name=End]', '2026-03-01');
+  await notice.fill('input[name=Wages]', '800');
+  await submit(notice, 'main form button[type=submit]');
+  const result = squash(await notice.locator('#result').innerText());
+  check(result.includes('4 semaine(s)') && /3\s?200,00/.test(result), `the Québec notice for 6 years at $800 is not 4 weeks and $3,200: ${result}`);
+  const holiday = await open(quebecOwner.context, '/en/tools/quebec-statutory-holiday-pay-calculator');
+  check(await holiday.locator('#holiday option', { hasText: 'National Patriots' }).count() > 0, 'the Québec holiday list has no National Patriots’ Day');
+  const ontario = await quebecOwner.context.request.get('/fr/tools/vacation-pay-calculator');
+  check(ontario.status() === 404, `the Ontario vacation calculator answered ${ontario.status()} on the Québec site`);
+
+  const guides = await open(quebecOwner.context, '/fr/guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 6, 'the Québec guides page does not list the 6 Québec guides');
+  const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
+  const guide = await guidePage.locator('main').innerText();
+  check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
+  check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);

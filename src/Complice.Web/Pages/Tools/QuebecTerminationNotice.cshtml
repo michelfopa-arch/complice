@@ -1,0 +1,70 @@
+@page "/tools/quebec-termination-notice-calculator"
+@model Complice.Web.Pages.Tools.QuebecTerminationNoticeModel
+@using Complice.Web.Tools
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["QcNoticeTitle"];
+    ViewData["Description"] = T["QcNoticeDescription"];
+    if (Model.Submitted) ViewData["NoIndex"] = true;
+    var result = Model.Result;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["QcNoticeTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["QcNoticeIntro"]</p>
+        <p class="small text-muted">@T["CalcPrivacy"]</p>
+
+        @if (result is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <partial name="_QuebecNoticeResult" model="Model" />
+                <partial name="_EmailResult" />
+            </section>
+        }
+
+        <form method="get" action="#result" class="my-4">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label for="start" class="form-label fw-semibold">@T["TermStartLabel"]</label>
+                    <input type="date" id="start" name="Start" value="@Model.Start" class="form-control" required />
+                    <span asp-validation-for="Start" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label for="end" class="form-label fw-semibold">@T["TermEndLabel"]</label>
+                    <input type="date" id="end" name="End" value="@Model.End" class="form-control" required aria-describedby="end-hint" />
+                    <div id="end-hint" class="form-text">@T["TermEndHint"]</div>
+                    <span asp-validation-for="End" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label for="wages" class="form-label fw-semibold">@T["TermWagesLabel"]</label>
+                    <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" aria-describedby="wages-hint" />
+                    <div id="wages-hint" class="form-text">@T["QcNoticeWagesHint"]</div>
+                    <span asp-validation-for="Wages" class="text-danger small"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-lg text-white bg-brand mt-3">@T["CalcButton"]</button>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["QcNoticeRulesTitle"]</h2>
+            <ul>
+                <li>@T["QcNoticeRuleTable"]</li>
+                <li>@T["QcNoticeRuleExceptions"]</li>
+                <li>@T["QcNoticeRuleIndemnity"]</li>
+                <li>@T["QcNoticeRuleNoSeverance"]</li>
+            </ul>
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="@QuebecSources.Link(QuebecSources.Notice, culture)" target="_blank" rel="noopener">@T["QcNoticeSource"]</a>
+            </p>
+            <p class="small text-muted">@T["CalcDisclaimer"]</p>
+        </section>
+
+        <section class="mt-4 p-4 rounded bg-brand-soft">
+            <h2 class="h5">@T["PublicCtaTitle"]</h2>
+            <p>@T["PublicCtaText"]</p>
+            <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+        </section>
+    </div>
+</div>

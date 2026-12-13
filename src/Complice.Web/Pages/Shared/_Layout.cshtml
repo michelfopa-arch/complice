@@ -68,9 +68,12 @@
                     {
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/Obligations/Index")" asp-page="/Obligations/Index" asp-route-culture="@language">@T["NavRules"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/Tools/Index")" asp-page="/Tools/Index" asp-route-culture="@language">@T["NavTools"]</a></li>
-                        @if (RequestJurisdiction.Get(Context) == "ON")
+                        @if (RequestJurisdiction.Get(Context) is "ON" or "QC")
                         {
                             <li class="nav-item"><a class="nav-link" aria-current="@Current("/Guides/Index")" asp-page="/Guides/Index" asp-route-culture="@language">@T["NavGuides"]</a></li>
+                        }
+                        @if (RequestJurisdiction.Get(Context) == "ON")
+                        {
                             <li class="nav-item"><a class="nav-link" aria-current="@Current("/News/Index")" asp-page="/News/Index" asp-route-culture="@language">@T["NavNews"]</a></li>
                         }
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/Account/SignIn")" asp-page="/Account/SignIn" asp-route-culture="@language">@T["NavSignIn"]</a></li>

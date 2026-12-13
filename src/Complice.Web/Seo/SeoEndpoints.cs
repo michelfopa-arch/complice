@@ -34,12 +34,13 @@ public static class SeoEndpoints
             var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply", "/terms", "/privacy", "/disclaimer", "/help" };
             if (jurisdiction == "ON")
                 paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator", "/tools/public-holiday-pay-calculator", "/guides"]);
+            else if (jurisdiction == "QC")
+                paths.AddRange(["/tools", "/tools/quebec-termination-notice-calculator", "/tools/quebec-vacation-pay-calculator", "/tools/quebec-statutory-holiday-pay-calculator", "/guides"]);
             paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
 
             // Each page as its path per language: the same for most pages, a slug per language for guides (AD-15).
             var pages = paths.Select(p => (Func<string, string>)(_ => p)).ToList();
-            if (jurisdiction == "ON")
-                pages.AddRange(guides.All.Select(g => (Func<string, string>)(language => "/guides/" + g.SlugFor(language))));
+            pages.AddRange(guides.For(jurisdiction).Select(g => (Func<string, string>)(language => "/guides/" + g.SlugFor(language))));
             var items = news.For(jurisdiction);
             if (items.Count > 0)
             {

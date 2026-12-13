@@ -21,10 +21,12 @@ public sealed record GuideNext(string Page, string? Slug);
 /// <summary>
 /// A public answer page (content plan): a direct answer, who it applies to, what to do, the official sources and the
 /// next step in Complice. Each language has its own slug (AD-15): /en/guides/vacation-pay, /fr/guides/paie-de-vacances.
+/// Jurisdiction: the province's site that shows it ("ON" when the file does not say; roadmap #31). Slugs are unique
+/// across provinces.
 /// </summary>
 public sealed record Guide(
     string Slug, string SlugFr, string Group, int Order, DateOnly Updated, GuideNext Next, IReadOnlyList<string> Obligations,
-    IReadOnlyList<GuideSource> Sources, GuideText En, GuideText Fr)
+    IReadOnlyList<GuideSource> Sources, GuideText En, GuideText Fr, string Jurisdiction = "ON")
 {
     public GuideText Text(string culture) => culture == "fr" ? Fr : En;
 
@@ -40,6 +42,7 @@ public sealed class GuideLibrary
     public static readonly string[] NextPages =
     [
         "/Tools/JobPostingChecker", "/Tools/TerminationPay", "/Tools/VacationPay", "/Tools/HolidayPay", "/Tools/WhichRules",
+        "/Tools/QuebecTerminationNotice", "/Tools/QuebecVacationPay", "/Tools/QuebecHolidayPay",
         "/Obligations/Detail", "/Account/SignIn",
     ];
 
@@ -65,9 +68,15 @@ public sealed class GuideLibrary
     /// <summary>By its English or French slug, any case.</summary>
     public Guide? Find(string slug) => bySlug.GetValueOrDefault(slug);
 
+    /// <summary>By its slug, only when it belongs to that province's site.</summary>
+    public Guide? Find(string slug, string jurisdiction) => Find(slug) is { } guide && guide.Jurisdiction == jurisdiction ? guide : null;
+
+    /// <summary>The guides of a province's site.</summary>
+    public IReadOnlyList<Guide> For(string jurisdiction) => All.Where(g => g.Jurisdiction == jurisdiction).ToList();
+
     /// <summary>Guides that explain an obligation, for links from its public rule page.</summary>
-    public IReadOnlyList<Guide> ForObligation(string obligationCode) =>
-        All.Where(g => g.Obligations.Contains(obligationCode)).ToList();
+    public IReadOnlyList<Guide> ForObligation(string jurisdiction, string obligationCode) =>
+        All.Where(g => g.Jurisdiction == jurisdiction && g.Obligations.Contains(obligationCode)).ToList();
 
     public static IReadOnlyList<Guide> Load()
     {

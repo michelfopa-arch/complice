@@ -1,0 +1,109 @@
+@page "/tools/quebec-statutory-holiday-pay-calculator"
+@using System.Globalization
+@using Complice.Web.Tools
+@model Complice.Web.Pages.Tools.QuebecHolidayPayModel
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["QcHolTitle"];
+    ViewData["Description"] = T["QcHolDescription"];
+    if (Model.Holiday is not null || Model.Wages is not null) ViewData["NoIndex"] = true;
+    var result = Model.Result;
+    var selected = Model.Holiday ?? Model.DefaultHoliday;
+    var dayNames = CultureInfo.CurrentCulture.DateTimeFormat.DayNames;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["QcHolTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["QcHolIntro"]</p>
+        <p class="small text-muted">@T["CalcPrivacy"]</p>
+
+        @if (result is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <partial name="_QuebecHolidayResult" model="Model" />
+                <partial name="_EmailResult" />
+            </section>
+        }
+
+        <form method="get" action="#result" class="my-4">
+            <div class="mb-3 col-sm-8 px-0">
+                <label for="holiday" class="form-label fw-semibold">@T["QcHolHolidayLabel"]</label>
+                <select id="holiday" name="Holiday" class="form-select">
+                    @foreach (var year in Model.Choices.GroupBy(h => h.Date.Year))
+                    {
+                        <optgroup label="@year.Key">
+                            @foreach (var h in year)
+                            {
+                                var value = h.Date.ToString("yyyy-MM-dd");
+                                <option value="@value" selected="@(value == selected)">@T["QcHoliday_" + h.Code] — @h.Date.ToLongText()</option>
+                            }
+                        </optgroup>
+                    }
+                </select>
+                <span asp-validation-for="Holiday" class="text-danger small"></span>
+            </div>
+            <div class="mb-3 col-sm-8 px-0">
+                <label for="wages" class="form-label fw-semibold">@T["QcHolWagesLabel"]</label>
+                <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" required aria-describedby="wages-hint" />
+                <div id="wages-hint" class="form-text">@T["QcHolWagesHint"]</div>
+                <span asp-validation-for="Wages" class="text-danger small"></span>
+            </div>
+            <div class="mb-3 col-sm-8 px-0">
+                <label for="weekstart" class="form-label fw-semibold">@T["QcHolWeekStartLabel"]</label>
+                <select id="weekstart" name="WeekStart" class="form-select w-auto">
+                    @for (var d = 0; d < 7; d++)
+                    {
+                        <option value="@d" selected="@(Model.WeekStart == d)">@dayNames[d]</option>
+                    }
+                </select>
+            </div>
+            <fieldset class="mb-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["HolWorkedQuestion"]</legend>
+                @foreach (var (value, label) in new[] { ("no", T["HolNo"].Value), ("yes", T["HolYes"].Value) })
+                {
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Worked" id="worked-@value" value="@value" checked="@((Model.Worked ?? "no") == value)" />
+                        <label class="form-check-label" for="worked-@value">@label</label>
+                    </div>
+                }
+                <div class="row g-2 mt-1">
+                    <div class="col-sm-4">
+                        <label for="hours" class="form-label small">@T["HolHoursLabel"]</label>
+                        <input type="text" inputmode="decimal" id="hours" name="Hours" value="@Model.Hours" class="form-control" maxlength="5" />
+                        <span asp-validation-for="Hours" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="rate" class="form-label small">@T["HolRateLabel"]</label>
+                        <input type="text" inputmode="decimal" id="rate" name="Rate" value="@Model.Rate" class="form-control" maxlength="10" />
+                        <span asp-validation-for="Rate" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="form-text">@T["QcHolWorkedHint"]</div>
+            </fieldset>
+            <button type="submit" class="btn btn-lg text-white bg-brand">@T["CalcButton"]</button>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["QcHolRulesTitle"]</h2>
+            <ul>
+                <li>@T["QcHolRuleList"]</li>
+                <li>@T["QcHolRuleFormula"]</li>
+                <li>@T["QcHolRuleEligibility"]</li>
+                <li>@T["QcHolRuleWorked"]</li>
+                <li>@T["QcHolRuleNational"]</li>
+            </ul>
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="@QuebecSources.Link(QuebecSources.Holidays, culture)" target="_blank" rel="noopener">@T["QcHolSource"]</a>
+            </p>
+            <p class="small text-muted">@T["CalcDisclaimer"]</p>
+        </section>
+
+        <section class="mt-4 p-4 rounded bg-brand-soft">
+            <h2 class="h5">@T["PublicCtaTitle"]</h2>
+            <p>@T["PublicCtaText"]</p>
+            <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+        </section>
+    </div>
+</div>

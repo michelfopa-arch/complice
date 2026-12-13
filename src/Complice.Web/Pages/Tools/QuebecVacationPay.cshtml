@@ -1,0 +1,74 @@
+@page "/tools/quebec-vacation-pay-calculator"
+@model Complice.Web.Pages.Tools.QuebecVacationPayModel
+@using Complice.Web.Tools
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["QcVacTitle"];
+    ViewData["Description"] = T["QcVacDescription"];
+    if (Model.Service is not null || Model.Wages is not null) ViewData["NoIndex"] = true;
+    var result = Model.Result;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["QcVacTitle"]</h1>
+        <p class="lead fs-6 mb-1">@T["QcVacIntro"]</p>
+        <p class="small text-muted">@T["CalcPrivacy"]</p>
+
+        @if (result is not null)
+        {
+            <section id="result" class="border rounded p-3 my-4" aria-live="polite">
+                <partial name="_QuebecVacationResult" model="Model" />
+                <partial name="_EmailResult" />
+            </section>
+        }
+
+        <form method="get" action="#result" class="my-4">
+            <fieldset class="mb-3 p-3 border rounded">
+                <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["QcVacServiceQuestion"]</legend>
+                <p class="text-muted small mb-2">@T["QcVacServiceHint"]</p>
+                @foreach (var (value, label) in new[] { ("under1", T["QcVacUnder1"].Value), ("1to3", T["QcVac1To3"].Value), ("3plus", T["QcVac3Plus"].Value) })
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="Service" id="service-@value" value="@value" checked="@(Model.Service == value)" required />
+                        <label class="form-check-label" for="service-@value">@label</label>
+                    </div>
+                }
+                <span asp-validation-for="Service" class="text-danger small"></span>
+                <div class="mt-2 col-sm-6 px-0">
+                    <label for="months" class="form-label small">@T["QcVacMonthsLabel"]</label>
+                    <input type="number" id="months" name="Months" value="@Model.Months" class="form-control" min="0" max="11" step="1" />
+                    <span asp-validation-for="Months" class="text-danger small"></span>
+                </div>
+            </fieldset>
+            <div class="mb-3 col-sm-6 px-0">
+                <label for="wages" class="form-label fw-semibold">@T["QcVacWagesLabel"]</label>
+                <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" aria-describedby="wages-hint" />
+                <div id="wages-hint" class="form-text">@T["QcVacWagesHint"]</div>
+                <span asp-validation-for="Wages" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-lg text-white bg-brand">@T["CalcButton"]</button>
+        </form>
+
+        <section class="mt-5">
+            <h2 class="h5">@T["QcVacRulesTitle"]</h2>
+            <ul>
+                <li>@T["QcVacRuleTable"]</li>
+                <li>@T["QcVacRuleYear"]</li>
+                <li>@T["QcVacRuleTake"]</li>
+                <li>@T["QcVacRulePay"]</li>
+            </ul>
+            <p class="small">
+                <span class="text-muted">@T["SourcesLabel"]</span>
+                <a href="@QuebecSources.Link(QuebecSources.Vacation, culture)" target="_blank" rel="noopener">@T["QcVacSource"]</a>
+            </p>
+            <p class="small text-muted">@T["CalcDisclaimer"]</p>
+        </section>
+
+        <section class="mt-4 p-4 rounded bg-brand-soft">
+            <h2 class="h5">@T["PublicCtaTitle"]</h2>
+            <p>@T["PublicCtaText"]</p>
+            <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
+        </section>
+    </div>
+</div>

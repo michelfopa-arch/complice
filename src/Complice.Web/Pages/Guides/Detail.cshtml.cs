@@ -16,8 +16,8 @@ public class DetailModel(GuideLibrary library, ObligationData obligations) : Pag
 
     public async Task<IActionResult> OnGetAsync(string slug, CancellationToken cancellationToken)
     {
-        if (RequestJurisdiction.Get(HttpContext) != "ON") return NotFound();
-        Guide = library.Find(slug);
+        var jurisdiction = RequestJurisdiction.Get(HttpContext);
+        Guide = library.Find(slug, jurisdiction);
         if (Guide is null) return NotFound();
 
         // One address per guide and language: "/fr/guides/vacation-pay" goes to "/fr/guides/paie-de-vacances".
@@ -26,10 +26,10 @@ public class DetailModel(GuideLibrary library, ObligationData obligations) : Pag
 
         if (Guide.Obligations.Count > 0)
         {
-            var all = await obligations.PublicListAsync("ON", cancellationToken: cancellationToken);
+            var all = await obligations.PublicListAsync(jurisdiction, cancellationToken: cancellationToken);
             Rules = Guide.Obligations.Select(code => all.FirstOrDefault(o => o.ObligationCode == code)).OfType<PublicObligation>().ToList();
         }
-        Related = library.All.Where(g => g.Group == Guide.Group && g.Slug != Guide.Slug).ToList();
+        Related = library.For(jurisdiction).Where(g => g.Group == Guide.Group && g.Slug != Guide.Slug).ToList();
         return Page();
     }
 }
