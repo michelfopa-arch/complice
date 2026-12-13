@@ -121,13 +121,16 @@ Invoke-Az storage account management-policy create --account-name $n.Storage --r
 Remove-Item $policyFile
 $storageScope = Invoke-Az storage account show --name $n.Storage --resource-group $rg --query id -o tsv
 Grant-Role $principalId "ServicePrincipal" "Storage Blob Data Contributor" $storageScope
-foreach ($container in "files", "dataprotection") {
+# "media": marketing videos, recordings and print files (not used by the app; Git keeps only small files).
+foreach ($container in "files", "dataprotection", "media") {
     # Through Azure (management plane): no storage key is read or printed.
     $has = (Invoke-Az storage container-rm exists --name $container --storage-account $n.Storage --resource-group $rg -o json | ConvertFrom-Json).exists
     if (-not $has) {
         Invoke-Az storage container-rm create --name $container --storage-account $n.Storage --resource-group $rg --public-access off | Out-Null
     }
 }
+# The signed-in person (the team, through az login) uploads and reads marketing media; the app never sees it.
+Grant-Role $me.id "User" "Storage Blob Data Contributor" "$storageScope/blobServices/default/containers/media"
 
 Write-Step "Key Vault $($n.KeyVault)"
 $vaultExists = Invoke-AzQuiet keyvault show --name $n.KeyVault --resource-group $rg --query name -o tsv --only-show-errors

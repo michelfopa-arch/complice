@@ -39,6 +39,15 @@ a commit that passed the release check is deployed. The site stays private until
 - At the start of each working day, before building, Claude reviews the plan: what shipped, what was learned, and
   whether the order still holds. Changes go into the roadmap with the reason.
 
+## Where things are kept
+
+- Marketing documents (plans, video scripts, flyer text, messages) and small brand files: Git, docs/marketing/.
+- Large media (recordings, narration, finished MP4, thumbnails, print PDFs): Azure Storage, private container
+  `media` (created by azure-provision.ps1); never in Git. The laptop folder Videos\Complice is only a work area.
+- Published marketing videos: YouTube. In the app they load from youtube-nocookie.com only after a click.
+- Training courses (#39): text in Git and the database as published, unchanging versions; course media in the app's
+  own storage, served by the app. Never YouTube for training: what an employee saw must stay exactly as it was.
+
 ## Every finished feature
 
 1. Build, add tests (`dotnet test tests/Complice.Tests`), add a browser path step when the feature has a page.
