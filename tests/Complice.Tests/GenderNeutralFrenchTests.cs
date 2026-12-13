@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Complice.Core.Data;
+using Dapper;
 
 namespace Complice.Tests;
 
@@ -63,6 +65,50 @@ public class GenderNeutralFrenchTests
         Assert.True(problems.Count == 0, "Gendered French:\n" + string.Join("\n", problems));
     }
 
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    /// <summary>
+    /// The French of the policy templates in force today (seed and law changes, as published to the test database):
+    /// title, text, and every field label and hint. Earlier versions stay as published (they are insert-only).
+    /// </summary>
+    [Fact]
+    public async Task Current_policy_templates_are_gender_neutral_in_French()
+    {
+        await using var connection = await Connections.OpenAsync();
+        var texts = (await connection.QueryAsync<(string Key, string? Text)>("""
+            DECLARE @Today DATE = CAST(SYSDATETIME() AS DATE);
+            SELECT CONCAT(t.JurisdictionCode, '/', t.TemplateCode, ' ', v.VersionLabel, ' title'), t.TitleFr
+            FROM rules.fn_CurrentTemplateVersion(@Today) c
+            JOIN rules.Template t ON t.TemplateId = c.TemplateId
+            JOIN rules.TemplateVersion v ON v.TemplateVersionId = c.TemplateVersionId
+            UNION ALL
+            SELECT CONCAT(t.JurisdictionCode, '/', t.TemplateCode, ' ', v.VersionLabel, ' body'), v.BodyFr
+            FROM rules.fn_CurrentTemplateVersion(@Today) c
+            JOIN rules.Template t ON t.TemplateId = c.TemplateId
+            JOIN rules.TemplateVersion v ON v.TemplateVersionId = c.TemplateVersionId
+            UNION ALL
+            SELECT CONCAT(t.JurisdictionCode, '/', t.TemplateCode, ' ', v.VersionLabel, ' ', f.FieldCode, ' label'), f.LabelFr
+            FROM rules.fn_CurrentTemplateVersion(@Today) c
+            JOIN rules.Template t ON t.TemplateId = c.TemplateId
+            JOIN rules.TemplateVersion v ON v.TemplateVersionId = c.TemplateVersionId
+            JOIN rules.TemplateField f ON f.TemplateVersionId = c.TemplateVersionId
+            UNION ALL
+            SELECT CONCAT(t.JurisdictionCode, '/', t.TemplateCode, ' ', v.VersionLabel, ' ', f.FieldCode, ' hint'), f.HintFr
+            FROM rules.fn_CurrentTemplateVersion(@Today) c
+            JOIN rules.Template t ON t.TemplateId = c.TemplateId
+            JOIN rules.TemplateVersion v ON v.TemplateVersionId = c.TemplateVersionId
+            JOIN rules.TemplateField f ON f.TemplateVersionId = c.TemplateVersionId
+            WHERE f.HintFr IS NOT NULL
+            """)).ToList();
+
+        Assert.Contains(texts, t => t.Key.StartsWith("ON/", StringComparison.Ordinal));
+        Assert.Contains(texts, t => t.Key.StartsWith("QC/", StringComparison.Ordinal));
+        var problems = texts.SelectMany(t => Problems(t.Key, t.Text ?? "")).ToList();
+        Assert.True(problems.Count == 0, "Gendered French in a policy template:\n" + string.Join("\n", problems));
+    }
+
     [Theory]
     [InlineData("Ajouter un employé")]
     [InlineData("Envoyer un lien de signature à 3 employé(s)")]
@@ -73,6 +119,8 @@ public class GenderNeutralFrenchTests
     [InlineData("Inviter le comptable")]
     [InlineData("Un inspecteur peut le demander.")]
     [InlineData("Les employé·es signent.")]
+    [InlineData("Chaque travailleur a le droit de refuser.")]
+    [InlineData("Les superviseurs veilleront à la sécurité.")]
     public void Gendered_forms_are_caught(string text) => Assert.NotEmpty(Problems("test", text));
 
     [Theory]
@@ -85,5 +133,7 @@ public class GenderNeutralFrenchTests
     [InlineData("Plus de 5 travailleuses et travailleurs")]
     [InlineData("Avec un agent de liaison en santé et en sécurité")]
     [InlineData("Les employeurs de l'Ontario")]
+    [InlineData("contre une travailleuse ou un travailleur, dans un lieu de travail")]
+    [InlineData("Les personnes nouvellement embauchées en reçoivent une copie.")]
     public void Neutral_forms_and_legal_titles_pass(string text) => Assert.Empty(Problems("test", text));
 }

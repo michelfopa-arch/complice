@@ -1,0 +1,134 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Wording only, roadmap #54 follow-up: the French text and field labels use gender-neutral terms (membre du personnel, personne employée, personne qui supervise, personne propriétaire), without point médian. No law changed; the English text, the blanks and the obligations are the same as version 2026.1. Official titles kept as in the law.",
+  "template": "prevention_program",
+  "versionLabel": "2026.2",
+  "publishedOn": "2026-12-13",
+  "changeSummaryEn": "Wording only: the French text now uses gender-neutral terms. The English text and your obligations do not change.",
+  "changeSummaryFr": "Formulation seulement : le texte français utilise maintenant des termes neutres. Le texte anglais et vos obligations ne changent pas.",
+  "fields": [
+    {
+      "code": "committee",
+      "sortOrder": 10,
+      "labelEn": "Health and safety committee and representative",
+      "labelFr": "Comité de santé et de sécurité et personne représentante",
+      "hintEn": "Who sits on the committee, and the health and safety representative. For example: Alex Roy (employer), Sam Côté and Dana Lee (workers).",
+      "hintFr": "Qui siège au comité, et la personne représentante en santé et en sécurité. Par exemple : Alex Roy (employeur), Sam Côté et Dana Lee (personnel).",
+      "required": true,
+      "maxLength": 300,
+      "translatable": false
+    },
+    {
+      "code": "risks",
+      "sortOrder": 20,
+      "labelEn": "Risks identified",
+      "labelFr": "Risques identifiés",
+      "hintEn": "One risk a line; start a line with \"- \" for a bullet. Think of falls, cuts, lifting, machines, chemicals, heat, and psychosocial risks: workload, working alone, aggressive customers.",
+      "hintFr": "Un risque par ligne; commencez par « - » pour une puce. Pensez aux chutes, coupures, charges, machines, produits chimiques, chaleur, et aux risques psychosociaux : charge de travail, travail seul, clientèle agressive.",
+      "required": true,
+      "maxLength": 2000,
+      "translatable": true
+    },
+    {
+      "code": "measures",
+      "sortOrder": 30,
+      "labelEn": "Prevention measures, priorities and deadlines",
+      "labelFr": "Mesures de prévention, priorités et échéances",
+      "hintEn": "One line a measure: the risk, what you do, the priority and the deadline. For example: - Slippery floor in the kitchen: anti-slip mats, high priority, by March 31.",
+      "hintFr": "Une ligne par mesure : le risque, ce que vous faites, la priorité et l'échéance. Par exemple : - Plancher glissant en cuisine : tapis antidérapants, priorité haute, d'ici le 31 mars.",
+      "required": true,
+      "maxLength": 2000,
+      "translatable": true
+    },
+    {
+      "code": "controls",
+      "sortOrder": 40,
+      "labelEn": "Who checks the measures, and how often",
+      "labelFr": "Qui vérifie les mesures, et à quelle fréquence",
+      "hintEn": "Who checks each measure, and how often. For example: - Fire extinguishers inspected every month: Alex Roy, manager.",
+      "hintFr": "Qui vérifie chaque mesure, et à quelle fréquence. Par exemple : - Inspection mensuelle des extincteurs : Alex Roy, gérance.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "ppe",
+      "sortOrder": 50,
+      "labelEn": "Personal protective equipment",
+      "labelFr": "Équipements de protection individuelle",
+      "hintEn": "For example: - Cut-resistant gloves for the slicer. If none is needed, write: No personal protective equipment is needed for our work.",
+      "hintFr": "Par exemple : - Gants anti-coupures pour la trancheuse. Si aucun n'est requis, écrivez : Aucun équipement de protection individuelle n'est requis pour notre travail.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "training",
+      "sortOrder": 60,
+      "labelEn": "Training",
+      "labelFr": "Formation",
+      "hintEn": "The training each job needs and when it is given. For example: - Safe use of the forklift, before first use and every 3 years.",
+      "hintFr": "La formation que chaque poste exige et quand elle est donnée. Par exemple : - Utilisation sécuritaire du chariot élévateur, avant la première utilisation et aux 3 ans.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "health_exams",
+      "sortOrder": 70,
+      "labelEn": "Health examinations",
+      "labelFr": "Examens de santé",
+      "hintEn": "Pre-employment or periodic exams a regulation requires for your work. If none, write: No health examination is required for our jobs.",
+      "hintFr": "Les examens avant l'embauche ou en cours d'emploi qu'un règlement exige pour votre travail. Sinon, écrivez : Aucun examen de santé n'est exigé pour nos postes.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "hazardous_products",
+      "sortOrder": 80,
+      "labelEn": "Hazardous materials used or kept",
+      "labelFr": "Matières dangereuses utilisées ou entreposées",
+      "hintEn": "One product a line, for example: - Degreaser (cleaning). If none, write: None.",
+      "hintFr": "Un produit par ligne, par exemple : - Dégraissant (entretien). Sinon, écrivez : Aucune.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "first_aid",
+      "sortOrder": 90,
+      "labelEn": "First aid: first aiders and kits",
+      "labelFr": "Premiers secours : secouristes et trousses",
+      "hintEn": "Who the trained first aiders are, by shift, and where the kits are.",
+      "hintFr": "Qui sont les secouristes ayant reçu la formation, par quart de travail, et où se trouvent les trousses.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 100,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adopté par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 110,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}
