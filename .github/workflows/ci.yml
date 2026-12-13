@@ -88,7 +88,11 @@ jobs:
         run: |
           if ! command -v sqlcmd >/dev/null; then
             if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then echo /opt/mssql-tools18/bin >> "$GITHUB_PATH"
-            else sudo apt-get update -q && sudo apt-get install -y -q sqlcmd; fi
+            else
+              # The Microsoft repository has no "sqlcmd" package for Ubuntu 24.04: install mssql-tools18 instead.
+              sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q mssql-tools18 unixodbc-dev
+              echo /opt/mssql-tools18/bin >> "$GITHUB_PATH"
+            fi
           fi
           dotnet tool install -g microsoft.sqlpackage --version 170.4.83
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
