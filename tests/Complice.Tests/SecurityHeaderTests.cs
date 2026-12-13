@@ -27,6 +27,15 @@ public class SecurityHeaderTests
         Assert.Equal("same-origin", headers["Referrer-Policy"]);
     }
 
+    [Fact]
+    public void A_private_site_asks_search_engines_not_to_list_any_page()
+    {
+        Assert.False(SecurityHeaders.ForEveryResponse().ContainsKey("X-Robots-Tag"));
+        var headers = SecurityHeaders.ForEveryResponse(noIndex: true);
+        Assert.Equal("noindex, nofollow", headers["X-Robots-Tag"]);
+        Assert.Equal("DENY", headers["X-Frame-Options"]);
+    }
+
     [Theory]
     [InlineData("/en/sign/abc", false, false, true)]
     [InlineData("/fr/email-preferences/abc", false, false, true)]

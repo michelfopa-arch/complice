@@ -36,7 +36,7 @@ az login
 
 `azure-domain.ps1` puts the site on `https://compliceontario.ca` (and `www`) with free certificates, and moves emails to `noreply@compliceontario.ca` once Azure has verified the domain's SPF, DKIM and DMARC records. To receive email at the domain, pass the mail servers of a forwarding service or Microsoft 365, for example `-MailExchangers "10 mx1.improvmx.com","20 mx2.improvmx.com"`. The DNS zone belongs to the script: add any new record there, not in the portal.
 
-Deploy again after each change with `./scripts/azure-deploy.ps1`.
+Deploy again after each change with `./scripts/azure-deploy.ps1` (`-Rollback` puts the previous package back). Run `./scripts/azure-restore-drill.ps1` once a month. The full go-live runbook, with the private-first rule, costs, alerts and the go/no-go list, is [docs/ops/azure-go-live.md](ops/azure-go-live.md).
 
 **Error alerts.** `-AlertEmail` receives three kinds of alert: the app's own email when a new error is logged (at most once an hour per kind of error, details on the admin page), and two Azure alerts that work even when the app or its database is down: more than 5 server errors in 15 minutes, and the `/health` check failing. The same address can open the admin page once signed in.
 

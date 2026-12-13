@@ -25,7 +25,16 @@ public static class SecurityHeaders
         "upgrade-insecure-requests");
 
     /// <summary>The headers every response carries, with their values.</summary>
-    public static IReadOnlyDictionary<string, string> ForEveryResponse(bool development = false) => new Dictionary<string, string>
+    /// <param name="noIndex">Setting Seo:NoIndex: the site is private (on Azure before launch), so search engines must not
+    /// list any page. scripts/azure-provision.ps1 sets it until it runs with -Public.</param>
+    public static IReadOnlyDictionary<string, string> ForEveryResponse(bool development = false, bool noIndex = false)
+    {
+        var headers = Base(development);
+        if (noIndex) headers["X-Robots-Tag"] = "noindex, nofollow";
+        return headers;
+    }
+
+    private static Dictionary<string, string> Base(bool development) => new()
     {
         ["Content-Security-Policy"] = ContentSecurityPolicy(development),
         ["X-Content-Type-Options"] = "nosniff",
