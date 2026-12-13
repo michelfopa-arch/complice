@@ -84,6 +84,9 @@ public partial class NewsTests
 }
 
 /// <summary>Newsletter procedures against the local database. Uses Quebec, which has no real subscribers, and its own addresses.</summary>
+// news.Subscriber_Request deletes every unconfirmed request older than 30 days, as ops.Retention_Purge does: run in
+// parallel, it took RetentionTests' old request before that test's purge could count it.
+[Collection(RetentionPurge.Collection)]
 public class NewsletterDatabaseTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(
