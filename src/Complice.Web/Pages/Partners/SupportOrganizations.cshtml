@@ -66,7 +66,9 @@
                 var id = "blurb-" + language;
                 <div class="mb-3">
                     <label class="form-label small fw-semibold" for="@id">@T[language == "fr" ? "SnInFrench" : "SnInEnglish"]</label>
-                    <textarea id="@id" class="form-control" rows="5" readonly lang="@language">@InLanguage(language, "SnBlurb")</textarea>
+                    <textarea id="@id" class="form-control d-print-none" rows="5" readonly lang="@language">@InLanguage(language, "SnBlurb")</textarea>
+                    @* Printed: the same text as a paragraph, since a form field is left out of the printed page. *@
+                    <p class="d-none d-print-block" lang="@language">@InLanguage(language, "SnBlurb")</p>
                 </div>
             }
 
