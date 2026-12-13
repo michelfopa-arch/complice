@@ -50,9 +50,15 @@ public sealed record SigningPage
     public string? LogoFileKey { get; init; }
     public string? LogoContentType { get; init; }
     public string TemplateCode { get; init; } = "";
-    public int TemplateVersionId { get; init; }
+    public int? TemplateVersionId { get; init; }
     public string ValuesJson { get; init; } = "{}";
     public DateTime AdoptedOn { get; init; }
+    /// <summary>Set for a policy the business wrote itself (roadmap #40), with its text below.</summary>
+    public int? OwnPolicyId { get; init; }
+    public string? TitleEn { get; init; }
+    public string? TitleFr { get; init; }
+    public string? BodyEn { get; init; }
+    public string? BodyFr { get; init; }
     public DateTime? SignedUtc { get; init; }
     public string LinkStatus { get; init; } = "ok";
     /// <summary>False when the business has adopted the policy again since the link was sent.</summary>

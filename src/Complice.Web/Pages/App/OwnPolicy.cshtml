@@ -1,0 +1,78 @@
+@page "{id:int?}"
+@model Complice.Web.Pages.App.OwnPolicyModel
+@{
+    var culture = Model.Culture;
+    var title = Model.Latest is { } latest ? Complice.Core.Policies.OwnPolicies.InLanguage(latest.TitleEn, latest.TitleFr, culture) : T["OwnPolicyNewTitle"].Value;
+    ViewData["Title"] = title;
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+
+<h1 class="h3 mb-1">@title</h1>
+@if (Model.Latest is { } adopted)
+{
+    <p class="text-muted small">@T["LastAdoptedOn", adopted.AdoptedOn.ToLongText()]</p>
+}
+<p class="text-muted">@T["OwnPolicyIntro"]</p>
+
+<form method="post" id="own-policy-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+    <p class="small text-muted mb-3">@(Model.IsQuebec ? T["OwnPolicyFrenchRequired"] : T["OwnPolicyOneLanguage"]) @T["OwnPolicyFormatHint"]</p>
+    <div class="row g-4">
+        @foreach (var language in Model.Languages)
+        {
+            var titleName = language == "fr" ? nameof(Model.TitleFr) : nameof(Model.TitleEn);
+            var bodyName = language == "fr" ? nameof(Model.BodyFr) : nameof(Model.BodyEn);
+            <fieldset class="col-lg-6" lang="@language">
+                <legend class="h6">@T[$"OwnPolicyLanguage_{language}"]</legend>
+                <div class="mb-2">
+                    <label for="@titleName" class="form-label small fw-semibold">@T["OwnPolicyTitleLabel"]</label>
+                    <input id="@titleName" name="@titleName" class="form-control" maxlength="@Complice.Core.Policies.OwnPolicies.MaxTitleLength"
+                           value="@(language == "fr" ? Model.TitleFr : Model.TitleEn)" />
+                </div>
+                <div class="mb-2">
+                    <label for="@bodyName" class="form-label small fw-semibold">@T["OwnPolicyBodyLabel"]</label>
+                    <textarea id="@bodyName" name="@bodyName" class="form-control font-monospace small" rows="16"
+                              maxlength="@Complice.Core.Policies.OwnPolicies.MaxBodyLength">@(language == "fr" ? Model.BodyFr : Model.BodyEn)</textarea>
+                </div>
+            </fieldset>
+        }
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-6">
+            <label asp-for="ObligationCode" class="form-label small fw-semibold">@T["OwnPolicyObligationLabel"]</label>
+            <select asp-for="ObligationCode" class="form-select">
+                <option value="">@T["OwnPolicyObligationNone"]</option>
+                @foreach (var template in Model.Templates)
+                {
+                    <option value="@template.ObligationCode">@template.Title</option>
+                }
+            </select>
+            <div class="form-text">@T["OwnPolicyObligationHint"]</div>
+            <div class="form-check mt-2">
+                <input asp-for="Attest" class="form-check-input" />
+                <label asp-for="Attest" class="form-check-label small">@T["OwnPolicyAttest"]</label>
+            </div>
+            <span asp-validation-for="Attest" class="text-danger small"></span>
+        </div>
+        <div class="col-lg-3">
+            <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>
+            <input asp-for="AdoptedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn text-white bg-brand mt-3">@T["OwnPolicySave"]</button>
+</form>
+
+@if (Model.Id is not null)
+{
+    <section class="mt-5 border-top pt-3">
+        <h2 class="h6">@T["OwnPolicyRemoveTitle"]</h2>
+        <p class="small text-muted">@T["OwnPolicyRemoveIntro"]</p>
+        <form method="post" asp-page-handler="Remove">
+            <button type="submit" class="btn btn-sm btn-outline-danger">@T["OwnPolicyRemoveButton"]</button>
+        </form>
+    </section>
+}

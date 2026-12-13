@@ -3920,4 +3920,100 @@
   <data name="LogoWrongType" xml:space="preserve">
     <value>The logo must be a PNG or JPEG image.</value>
   </data>
+  <data name="OwnPoliciesTitle" xml:space="preserve">
+    <value>Your own policies</value>
+  </data>
+  <data name="OwnPoliciesIntro" xml:space="preserve">
+    <value>Already have a policy of your own? Add it here. Employees sign it by link like the others, and it goes in your binder and the new-hire pack.</value>
+  </data>
+  <data name="OwnPoliciesNone" xml:space="preserve">
+    <value>You have not added a policy of your own.</value>
+  </data>
+  <data name="OwnPolicyAdd" xml:space="preserve">
+    <value>Add your own policy</value>
+  </data>
+  <data name="OwnPolicyNewTitle" xml:space="preserve">
+    <value>Your own policy</value>
+  </data>
+  <data name="OwnPolicyEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="OwnPolicyIntro" xml:space="preserve">
+    <value>Paste or type your policy. Each save is a new adoption, kept in your records; employees who signed the same wording keep their signature.</value>
+  </data>
+  <data name="OwnPolicyFormatHint" xml:space="preserve">
+    <value>Start a line with ## for a heading, and with - for a list item.</value>
+  </data>
+  <data name="OwnPolicyLanguage_en" xml:space="preserve">
+    <value>In English</value>
+  </data>
+  <data name="OwnPolicyLanguage_fr" xml:space="preserve">
+    <value>In French</value>
+  </data>
+  <data name="OwnPolicyTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="OwnPolicyBodyLabel" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="OwnPolicyOneLanguage" xml:space="preserve">
+    <value>One language is enough: employees who read the other language see this one.</value>
+  </data>
+  <data name="OwnPolicyFrenchRequired" xml:space="preserve">
+    <value>In Québec, give at least the French version: the Charter of the French language asks for written communications to staff in French.</value>
+  </data>
+  <data name="OwnPolicyTextMissing" xml:space="preserve">
+    <value>Give a title and a text in the same language.</value>
+  </data>
+  <data name="OwnPolicyFrenchMissing" xml:space="preserve">
+    <value>Give the title and the text in French.</value>
+  </data>
+  <data name="OwnPolicyTooLong" xml:space="preserve">
+    <value>The text is too long: {0} characters at most.</value>
+  </data>
+  <data name="OwnPolicyObligationLabel" xml:space="preserve">
+    <value>Does it replace one of our templates? (optional)</value>
+  </data>
+  <data name="OwnPolicyObligationNone" xml:space="preserve">
+    <value>No, it is another policy</value>
+  </data>
+  <data name="OwnPolicyObligationHint" xml:space="preserve">
+    <value>If it does, compare it with what the rule asks for before you confirm.</value>
+  </data>
+  <data name="OwnPolicyAttest" xml:space="preserve">
+    <value>I checked that my policy covers everything the rule asks for. The obligation is then marked done.</value>
+  </data>
+  <data name="OwnPolicyAttestRequired" xml:space="preserve">
+    <value>Confirm that your policy covers what the rule asks for, or choose "No, it is another policy".</value>
+  </data>
+  <data name="OwnPolicySave" xml:space="preserve">
+    <value>Save and adopt</value>
+  </data>
+  <data name="OwnPolicyRemoveTitle" xml:space="preserve">
+    <value>Remove this policy</value>
+  </data>
+  <data name="OwnPolicyRemoveIntro" xml:space="preserve">
+    <value>It leaves your policies in force, your binder and the new-hire pack. Past signatures stay in your records.</value>
+  </data>
+  <data name="OwnPolicyRemoveButton" xml:space="preserve">
+    <value>Remove the policy</value>
+  </data>
+  <data name="OwnPolicyRemoved" xml:space="preserve">
+    <value>The policy was removed.</value>
+  </data>
+  <data name="OwnPolicyAdoptedBy" xml:space="preserve">
+    <value>Your own policy · adopted on {0} by {1}</value>
+  </data>
+  <data name="OwnPolicyDisclaimer" xml:space="preserve">
+    <value>Written by your business: Complice did not review its content.</value>
+  </data>
+  <data name="OwnPolicyBadge" xml:space="preserve">
+    <value>Your own</value>
+  </data>
+  <data name="OwnPolicyAdoptedOn" xml:space="preserve">
+    <value>Adopted on {0}</value>
+  </data>
+  <data name="PlanRequiredOwnPolicy" xml:space="preserve">
+    <value>Adding your own policies is part of the paid plans.</value>
+  </data>
 </root>

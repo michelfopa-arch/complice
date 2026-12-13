@@ -57,11 +57,11 @@ public class BinderModel(
         }
 
         var inForce = new List<BinderPolicy>();
-        foreach (var summary in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        foreach (var summary in await policies.InForceAsync(tenantId, cancellationToken))
         {
             var adopted = await policies.GetLatestAdoptionAsync(tenantId, summary.TemplateCode, cancellationToken);
             if (adopted is null) continue;
-            var version = await policies.GetVersionAsync(profile.JurisdictionCode, summary.TemplateCode, adopted.TemplateVersionId, cancellationToken);
+            var version = await policies.VersionOfAsync(profile.JurisdictionCode, summary.TemplateCode, adopted, cancellationToken);
             if (version is null) continue;
 
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
@@ -72,7 +72,7 @@ public class BinderModel(
 
             inForce.Add(new BinderPolicy(
                 version.Title(culture),
-                t["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy],
+                PolicyText.AdoptedByLine(t, version, adopted),
                 PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture),
                 signatures));
         }

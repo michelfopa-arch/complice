@@ -8,13 +8,12 @@ BEGIN
 
     SELECT
         t.[ChecklistHiddenUtc],
-        (SELECT COUNT(DISTINCT m.[TemplateCode])
-         FROM [tenant].[AdoptedPolicy] p JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = p.[TemplateVersionId] JOIN [rules].[Template] m ON m.[TemplateId] = v.[TemplateId]
-         WHERE p.[TenantId] = @TenantId) AS [PoliciesAdopted],
-        (SELECT TOP (1) m.[TemplateCode]
-         FROM [tenant].[AdoptedPolicy] p JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = p.[TemplateVersionId] JOIN [rules].[Template] m ON m.[TemplateId] = v.[TemplateId]
-         WHERE p.[TenantId] = @TenantId
-         ORDER BY p.[AdoptedPolicyId]) AS [FirstTemplateCode],
+        -- Templates and own policies (roadmap #40) in force; the link goes to the earliest of them.
+        (SELECT COUNT(*) FROM [tenant].[fn_PoliciesInForce](@TenantId)) AS [PoliciesAdopted],
+        (SELECT TOP (1) COALESCE(m.[TemplateCode], 'own-' + CAST(f.[OwnPolicyId] AS VARCHAR(20)))
+         FROM [tenant].[fn_PoliciesInForce](@TenantId) f
+         LEFT JOIN [rules].[Template] m ON m.[TemplateId] = f.[TemplateId]
+         ORDER BY f.[AdoptedPolicyId]) AS [FirstTemplateCode],
         (SELECT COUNT(*) FROM [tenant].[Employee] WHERE [TenantId] = @TenantId AND [IsArchived] = 0) AS [Employees],
         (SELECT COUNT(*) FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId) AS [SignatureRequests]
     FROM [tenant].[Tenant] t

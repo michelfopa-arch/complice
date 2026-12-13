@@ -35,6 +35,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
+        if (Complice.Core.Policies.OwnPolicies.IdOf(Code) is { } ownPolicyId)
+            return RedirectToPage("/App/OwnPolicy", new { culture = Culture, id = ownPolicyId });
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
 
         var previous = Latest?.Values ?? [];

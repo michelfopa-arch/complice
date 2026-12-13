@@ -5,7 +5,8 @@
 --   account.created       ''
 --   policy.adopted        template code: the business's first adoption of that template
 --   policy.updated        template code: a new adoption of a template the business already had
---   ack.signed            template code
+--                         ('own' for a policy the business wrote: adopted when created, updated when saved again)
+--   ack.signed            template code, or 'own' for a policy the business wrote (roadmap #40)
 --   subscription.started  plan code: Stripe says active or trialing after any other state
 --   subscription.canceled plan code
 -- The procedures that make these changes count them in the same transaction; tool use is counted by the web app.

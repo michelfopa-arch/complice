@@ -92,12 +92,18 @@ public class PolicyDocumentModel(
         LogoDataUrl = await Complice.Core.Storage.LogoFile.DataUrlAsync(files, profile.LogoFileKey, profile.LogoContentType, cancellationToken);
 
         Adopted = await policies.GetLatestAdoptionAsync(tenantId, Code, cancellationToken);
-        if (Adopted is null) return RedirectToPage("/App/Policy", new { culture = Culture, code = Code });
+        if (Adopted is null)
+            return OwnPolicies.IdOf(Code) is null
+                ? RedirectToPage("/App/Policy", new { culture = Culture, code = Code })
+                : RedirectToPage("/App/Policies", new { culture = Culture });
 
-        Version = await policies.GetVersionAsync(profile.JurisdictionCode, Code, Adopted.TemplateVersionId, cancellationToken);
-        var current = await policies.GetVersionAsync(profile.JurisdictionCode, Code, cancellationToken: cancellationToken);
+        Version = await policies.VersionOfAsync(profile.JurisdictionCode, Code, Adopted, cancellationToken);
         if (Version is null) return NotFound();
-        IsOutdated = current is not null && current.TemplateVersionId != Version.TemplateVersionId;
+        if (!Version.IsOwn)
+        {
+            var current = await policies.GetVersionAsync(profile.JurisdictionCode, Code, cancellationToken: cancellationToken);
+            IsOutdated = current is not null && current.TemplateVersionId != Version.TemplateVersionId;
+        }
 
         Document = PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, Culture);
         Signatures = (await employees.SignaturesForPolicyAsync(tenantId, Code, cancellationToken)).Employees;

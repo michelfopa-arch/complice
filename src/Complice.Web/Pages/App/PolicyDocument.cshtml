@@ -30,9 +30,16 @@
         </div>
     }
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <span class="small text-muted">@T["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]</span>
+        <span class="small text-muted">@Complice.Web.Signing.PolicyText.AdoptedByLine(T, version, adopted)</span>
         <span class="d-flex gap-2">
-            <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
+            @if (adopted.OwnPolicyId is { } ownPolicyId)
+            {
+                <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" asp-route-id="@ownPolicyId" class="btn btn-sm btn-outline-secondary">@T["OwnPolicyEdit"]</a>
+            }
+            else
+            {
+                <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
+            }
             <button type="button" class="btn btn-sm text-white bg-brand" data-print>@T["PrintButton"]</button>
         </span>
     </div>
@@ -45,7 +52,7 @@
     }
     <partial name="_PolicyDocument" model="Model.Document" />
 </div>
-<p class="small text-muted mt-2">@T["TemplateVersionLabel", version.VersionLabel] · @T["PolicyDisclaimer"]</p>
+<p class="small text-muted mt-2">@(version.IsOwn ? T["OwnPolicyDisclaimer"].Value : $"{T["TemplateVersionLabel", version.VersionLabel]} · {T["PolicyDisclaimer"]}")</p>
 
 <section class="d-print-none mt-4">
     <h2 class="h5">@T["SignaturesTitle"]</h2>

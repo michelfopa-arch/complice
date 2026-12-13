@@ -409,6 +409,37 @@ step('Add employees', async () => {
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
 }, ['Sign up and set up the business']);
 
+step('Your own policy: add, sign list, binder, edit, remove', async () => {
+  const list = await open(owner.context, '/en/app/policies');
+  await list.click('#own a.btn');
+  await list.waitForURL(/\/app\/ownpolicy/);
+  await list.fill('#TitleEn', 'Dress code');
+  await submit(list, '#own-policy-form button[type=submit]');
+  check((await list.locator('.validation-summary-errors li').count()) > 0, 'a title without a text was saved');
+  await list.fill('#BodyEn', '## Rules\n- Closed shoes in the kitchen');
+  await submit(list, '#own-policy-form button[type=submit]');
+  const code = list.url().match(/\/app\/policydocument\/(own-\d+)/)?.[1];
+  check(code, `saving the own policy went to ${list.url()}`);
+  const shown = await list.locator('main').innerText();
+  check(shown.includes('Your own policy') && shown.includes('Closed shoes in the kitchen'), 'the own policy page does not show its text');
+  check((await list.locator('form[action*="handler=RequestSignatures"]').count()) === 1, 'the own policy offers no signing links');
+  const french = await open(owner.context, `/fr/app/policydocument/${code}`);
+  check((await french.locator('main').innerText()).includes('Closed shoes in the kitchen'), 'the French page does not fall back to the English text');
+  const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
+  check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with an own policy is not a PDF');
+  const edit = await open(owner.context, `/en/app/ownpolicy/${code.slice(4)}`);
+  check((await edit.inputValue('#TitleEn')) === 'Dress code', 'the edit page is not filled in');
+  await edit.fill('#TitleFr', 'Code vestimentaire');
+  await edit.fill('#BodyFr', '- Souliers fermés en cuisine');
+  await submit(edit, '#own-policy-form button[type=submit]');
+  const frenchAgain = await open(owner.context, `/fr/app/policydocument/${code}`);
+  check((await frenchAgain.locator('main').innerText()).includes('Souliers fermés en cuisine'), 'the French text was not saved');
+  const remove = await open(owner.context, `/en/app/ownpolicy/${code.slice(4)}`);
+  await submit(remove, 'form[action*="handler=Remove"] button[type=submit]');
+  await expectAlert(remove);
+  check(!(await remove.locator('#own').innerText()).includes('Dress code'), 'the removed policy is still listed');
+}, ['Add employees']);
+
 step('Ask for signatures; the employee signs in French', async () => {
   // The owner's page lists each quiz question with its right answer; read them in French, the employee's language.
   const french = await open(owner.context, '/fr/app/policydocument/harassment_policy');

@@ -1,11 +1,13 @@
 -- A business adopted a template version with its own answers (AD-6, AD-7). Insert-only:
 -- adopting again, after a change or a new version, adds a row. The latest row is the policy in force.
 -- The exact text can always be rebuilt from the immutable version and ValuesJson.
+-- A policy the business wrote itself (tenant.OwnPolicy, roadmap #40) has OwnPolicyId instead of TemplateVersionId,
+-- and its text in TitleEn/TitleFr/BodyEn/BodyFr (one language may be empty: the other one is shown).
 CREATE TABLE [tenant].[AdoptedPolicy]
 (
     [AdoptedPolicyId]   INT            IDENTITY (1, 1) NOT NULL,
     [TenantId]          INT            NOT NULL,
-    [TemplateVersionId] INT            NOT NULL,
+    [TemplateVersionId] INT            NULL,
     [ValuesJson]        NVARCHAR(MAX)  NOT NULL,
     [AdoptedOn]         DATE           NOT NULL,
     [AdoptedUtc]        DATETIME2(0)   NOT NULL CONSTRAINT [DF_AdoptedPolicy_AdoptedUtc] DEFAULT (SYSUTCDATETIME()),
@@ -15,12 +17,26 @@ CREATE TABLE [tenant].[AdoptedPolicy]
     -- earlier adoption in that language still counts (tenant.fn_SignaturesInForce). NULL before 2026-12-11.
     [ContentHashEn]     BINARY(32)     NULL,
     [ContentHashFr]     BINARY(32)     NULL,
+    [OwnPolicyId]       INT            NULL,
+    [TitleEn]           NVARCHAR(200)  NULL,
+    [TitleFr]           NVARCHAR(200)  NULL,
+    [BodyEn]            NVARCHAR(MAX)  NULL,
+    [BodyFr]            NVARCHAR(MAX)  NULL,
     CONSTRAINT [PK_AdoptedPolicy] PRIMARY KEY CLUSTERED ([AdoptedPolicyId]),
     CONSTRAINT [FK_AdoptedPolicy_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_AdoptedPolicy_TemplateVersion] FOREIGN KEY ([TemplateVersionId]) REFERENCES [rules].[TemplateVersion] ([TemplateVersionId]),
+    CONSTRAINT [FK_AdoptedPolicy_OwnPolicy] FOREIGN KEY ([OwnPolicyId]) REFERENCES [tenant].[OwnPolicy] ([OwnPolicyId]),
     CONSTRAINT [FK_AdoptedPolicy_AppUser] FOREIGN KEY ([AdoptedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
-    CONSTRAINT [CK_AdoptedPolicy_ValuesJson] CHECK (ISJSON([ValuesJson]) = 1)
+    CONSTRAINT [CK_AdoptedPolicy_ValuesJson] CHECK (ISJSON([ValuesJson]) = 1),
+    -- Either a template version, or the business's own text with a title and a body in at least one language.
+    CONSTRAINT [CK_AdoptedPolicy_Kind] CHECK (
+        ([TemplateVersionId] IS NOT NULL AND [OwnPolicyId] IS NULL)
+        OR ([TemplateVersionId] IS NULL AND [OwnPolicyId] IS NOT NULL
+            AND (([TitleEn] IS NOT NULL AND [BodyEn] IS NOT NULL) OR ([TitleFr] IS NOT NULL AND [BodyFr] IS NOT NULL))))
 );
 GO
 
 CREATE NONCLUSTERED INDEX [IX_AdoptedPolicy_Tenant] ON [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [AdoptedPolicyId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_AdoptedPolicy_OwnPolicy] ON [tenant].[AdoptedPolicy] ([TenantId], [OwnPolicyId], [AdoptedPolicyId]) WHERE [OwnPolicyId] IS NOT NULL;

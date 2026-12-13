@@ -133,7 +133,7 @@ public class EmployeeModel(
         }
 
         var toSign = new List<PolicySummary>();
-        foreach (var policy in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+        foreach (var policy in await policies.InForceAsync(tenantId, cancellationToken))
         {
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
             if (signatures.Any(s => s.EmployeeId == Id && s.SignedUtc is null)) toSign.Add(policy);

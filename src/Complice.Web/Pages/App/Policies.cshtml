@@ -7,6 +7,10 @@
 
 <h1 class="h3">@T["PoliciesTitle"]</h1>
 <p class="text-muted">@T["PoliciesIntro"]</p>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success">@message</div>
+}
 
 <div class="list-group">
     @foreach (var policy in Model.Policies)
@@ -72,3 +76,41 @@
         </div>
     }
 </div>
+
+<section class="mt-4" id="own">
+    <h2 class="h5">@T["OwnPoliciesTitle"]</h2>
+    <p class="text-muted small">@T["OwnPoliciesIntro"]</p>
+    @if (Model.OwnPolicies.Count == 0)
+    {
+        <p class="small">@T["OwnPoliciesNone"]</p>
+    }
+    else
+    {
+        <div class="list-group mb-3">
+            @foreach (var own in Model.OwnPolicies)
+            {
+                <div class="list-group-item py-3 d-flex flex-wrap justify-content-between gap-2">
+                    <div>
+                        <div class="fw-semibold">@own.Title(culture)</div>
+                        <div class="small mt-1">
+                            <span class="badge text-bg-success">@T["OwnPolicyAdoptedOn", own.AdoptedOn.ToLongText()]</span>
+                            <span class="badge text-bg-light border ms-1">@T["OwnPolicyBadge"]</span>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column align-items-end gap-1">
+                        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" asp-route-id="@own.OwnPolicyId" class="btn btn-sm btn-outline-secondary">@T["OwnPolicyEdit"]</a>
+                        <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@own.Code" class="small">@T["PolicyView"]</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    @if (Model.HasPaidFeatures)
+    {
+        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" class="btn btn-sm text-white bg-brand">@T["OwnPolicyAdd"]</a>
+    }
+    else
+    {
+        <p class="small">@T["PlanRequiredOwnPolicy"] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a></p>
+    }
+</section>

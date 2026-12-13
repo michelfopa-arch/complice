@@ -28,6 +28,12 @@ public static class PolicyText
             TemplateRenderer.ToPlainText(Render(version, values, legalName, adoptedOnText: "", culture, missing: null)));
     }
 
+    /// <summary>"Version 2026.1 · adopted on … by …", or for a policy the business wrote itself, "Your own policy · adopted on … by …".</summary>
+    public static string AdoptedByLine(Microsoft.Extensions.Localization.IStringLocalizer t, TemplateVersion version, AdoptedPolicy adopted) =>
+        version.IsOwn
+            ? t["OwnPolicyAdoptedBy", adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]
+            : t["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy];
+
     private static IReadOnlyList<DocumentBlock> Render(
         TemplateVersion version, IReadOnlyDictionary<string, string?> values, string legalName, string adoptedOnText, string culture,
         Func<string, string>? missing)

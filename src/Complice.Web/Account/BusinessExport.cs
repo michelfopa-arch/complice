@@ -52,11 +52,11 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
                 Write(zip, $"data/{table.Name}.csv", Csv(table));
             }
 
-            foreach (var summary in (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null))
+            foreach (var summary in await policies.InForceAsync(tenantId, cancellationToken))
             {
                 var adopted = await policies.GetLatestAdoptionAsync(tenantId, summary.TemplateCode, cancellationToken);
                 if (adopted is null) continue;
-                var version = await policies.GetVersionAsync(profile.JurisdictionCode, summary.TemplateCode, adopted.TemplateVersionId, cancellationToken);
+                var version = await policies.VersionOfAsync(profile.JurisdictionCode, summary.TemplateCode, adopted, cancellationToken);
                 if (version is null) continue;
                 foreach (var culture in new[] { "en", "fr" })
                 {

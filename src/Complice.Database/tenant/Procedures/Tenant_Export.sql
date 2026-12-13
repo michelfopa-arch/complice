@@ -28,4 +28,5 @@ BEGIN
     SELECT [Reference], [OccurredOn], [DiscoveredOn], [Circumstances], [InformationKinds], [PeopleCount], [SeriousRisk],
            [CaiNotifiedOn], [PeopleNotifiedOn], [Measures], [CreatedUtc]
     FROM [tenant].[PrivacyIncident] WHERE [TenantId] = @TenantId ORDER BY [PrivacyIncidentId];
+    SELECT * FROM [tenant].[OwnPolicy] WHERE [TenantId] = @TenantId ORDER BY [OwnPolicyId];
 END;

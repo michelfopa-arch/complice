@@ -77,7 +77,9 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
         if (Link is null) return;
 
         SignedUtc = Link.SignedUtc;
-        Version = await policies.GetVersionAsync(Link.JurisdictionCode, Link.TemplateCode, Link.TemplateVersionId, cancellationToken);
+        Version = Link.OwnPolicyId is { } ownPolicyId
+            ? OwnPolicies.AsVersion(ownPolicyId, null, Link.TitleEn, Link.TitleFr, Link.BodyEn, Link.BodyFr, Link.AdoptedOn)
+            : await policies.GetVersionAsync(Link.JurisdictionCode, Link.TemplateCode, Link.TemplateVersionId, cancellationToken);
         if (Version is not null && SignedUtc is null && Link.IsInForce)
         {
             Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);

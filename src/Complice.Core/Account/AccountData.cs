@@ -43,7 +43,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
     [
         "business", "business-answers", "team", "employees", "policies-adopted", "signatures",
         "obligation-records", "training", "posters", "new-hire-steps", "subscription", "policy-purchases", "complaint-cases",
-        "privacy-incidents",
+        "privacy-incidents", "own-policies",
     ];
 
     private const int OwnerRequiredError = 50080;

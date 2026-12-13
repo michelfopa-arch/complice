@@ -3920,4 +3920,100 @@
   <data name="LogoWrongType" xml:space="preserve">
     <value>Le logo doit être une image PNG ou JPEG.</value>
   </data>
+  <data name="OwnPoliciesTitle" xml:space="preserve">
+    <value>Vos propres politiques</value>
+  </data>
+  <data name="OwnPoliciesIntro" xml:space="preserve">
+    <value>Vous avez déjà votre propre politique? Ajoutez-la ici. Le personnel la signe par lien comme les autres, et elle s'ajoute à votre cartable et à la trousse d'accueil.</value>
+  </data>
+  <data name="OwnPoliciesNone" xml:space="preserve">
+    <value>Vous n'avez pas encore ajouté de politique à vous.</value>
+  </data>
+  <data name="OwnPolicyAdd" xml:space="preserve">
+    <value>Ajouter votre propre politique</value>
+  </data>
+  <data name="OwnPolicyNewTitle" xml:space="preserve">
+    <value>Votre propre politique</value>
+  </data>
+  <data name="OwnPolicyEdit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="OwnPolicyIntro" xml:space="preserve">
+    <value>Collez ou tapez votre politique. Chaque enregistrement est une nouvelle adoption, conservée dans vos dossiers; les personnes qui ont signé le même texte gardent leur signature.</value>
+  </data>
+  <data name="OwnPolicyFormatHint" xml:space="preserve">
+    <value>Commencez une ligne par ## pour un titre, et par - pour un élément de liste.</value>
+  </data>
+  <data name="OwnPolicyLanguage_en" xml:space="preserve">
+    <value>En anglais</value>
+  </data>
+  <data name="OwnPolicyLanguage_fr" xml:space="preserve">
+    <value>En français</value>
+  </data>
+  <data name="OwnPolicyTitleLabel" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="OwnPolicyBodyLabel" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="OwnPolicyOneLanguage" xml:space="preserve">
+    <value>Une seule langue suffit : le personnel qui lit l'autre langue voit celle-ci.</value>
+  </data>
+  <data name="OwnPolicyFrenchRequired" xml:space="preserve">
+    <value>Au Québec, donnez au moins la version française : la Charte de la langue française demande que les communications écrites au personnel soient en français.</value>
+  </data>
+  <data name="OwnPolicyTextMissing" xml:space="preserve">
+    <value>Donnez un titre et un texte dans la même langue.</value>
+  </data>
+  <data name="OwnPolicyFrenchMissing" xml:space="preserve">
+    <value>Donnez le titre et le texte en français.</value>
+  </data>
+  <data name="OwnPolicyTooLong" xml:space="preserve">
+    <value>Le texte est trop long : {0} caractères au maximum.</value>
+  </data>
+  <data name="OwnPolicyObligationLabel" xml:space="preserve">
+    <value>Remplace-t-elle l'un de nos modèles? (facultatif)</value>
+  </data>
+  <data name="OwnPolicyObligationNone" xml:space="preserve">
+    <value>Non, c'est une autre politique</value>
+  </data>
+  <data name="OwnPolicyObligationHint" xml:space="preserve">
+    <value>Si oui, comparez-la à ce que la règle demande avant de confirmer.</value>
+  </data>
+  <data name="OwnPolicyAttest" xml:space="preserve">
+    <value>J'ai vérifié que ma politique couvre tout ce que la règle demande. L'obligation est alors marquée comme faite.</value>
+  </data>
+  <data name="OwnPolicyAttestRequired" xml:space="preserve">
+    <value>Confirmez que votre politique couvre ce que la règle demande, ou choisissez « Non, c'est une autre politique ».</value>
+  </data>
+  <data name="OwnPolicySave" xml:space="preserve">
+    <value>Enregistrer et adopter</value>
+  </data>
+  <data name="OwnPolicyRemoveTitle" xml:space="preserve">
+    <value>Retirer cette politique</value>
+  </data>
+  <data name="OwnPolicyRemoveIntro" xml:space="preserve">
+    <value>Elle sort de vos politiques en vigueur, de votre cartable et de la trousse d'accueil. Les signatures passées restent dans vos dossiers.</value>
+  </data>
+  <data name="OwnPolicyRemoveButton" xml:space="preserve">
+    <value>Retirer la politique</value>
+  </data>
+  <data name="OwnPolicyRemoved" xml:space="preserve">
+    <value>La politique a été retirée.</value>
+  </data>
+  <data name="OwnPolicyAdoptedBy" xml:space="preserve">
+    <value>Votre propre politique · adoptée le {0} par {1}</value>
+  </data>
+  <data name="OwnPolicyDisclaimer" xml:space="preserve">
+    <value>Rédigée par votre entreprise : Complice n'en a pas vérifié le contenu.</value>
+  </data>
+  <data name="OwnPolicyBadge" xml:space="preserve">
+    <value>La vôtre</value>
+  </data>
+  <data name="OwnPolicyAdoptedOn" xml:space="preserve">
+    <value>Adoptée le {0}</value>
+  </data>
+  <data name="PlanRequiredOwnPolicy" xml:space="preserve">
+    <value>L'ajout de vos propres politiques fait partie des forfaits payants.</value>
+  </data>
 </root>

@@ -41,11 +41,13 @@ BEGIN
         THROW 50053, N'SIGNING_LINK_INVALID', 1;
     END;
 
+    -- An own policy (roadmap #40) has no template, so no quiz: @TemplateCode stays NULL.
     DECLARE @JurisdictionCode CHAR(2), @TemplateCode VARCHAR(60);
-    SELECT @JurisdictionCode = t.[JurisdictionCode], @TemplateCode = t.[TemplateCode]
+    SELECT @JurisdictionCode = tn.[JurisdictionCode], @TemplateCode = t.[TemplateCode]
     FROM [tenant].[AdoptedPolicy] ap
-    JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
-    JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+    JOIN [tenant].[Tenant] tn ON tn.[TenantId] = ap.[TenantId]
+    LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+    LEFT JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
     WHERE ap.[TenantId] = @TenantId AND ap.[AdoptedPolicyId] = @AdoptedPolicyId;
 
     DECLARE @Given TABLE ([QuestionCode] NVARCHAR(4000), [ChoiceCode] NVARCHAR(4000));
@@ -75,12 +77,14 @@ BEGIN
          ORDER BY q.[SortOrder]
          FOR JSON PATH);
 
+    DECLARE @UsageDetail VARCHAR(60) = ISNULL(@TemplateCode, 'own');
+
     INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson])
     VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson);
 
     UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
 
-    EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @TemplateCode;
+    EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @UsageDetail;
 
     COMMIT TRANSACTION;
 END;

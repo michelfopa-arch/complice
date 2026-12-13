@@ -27,6 +27,8 @@ public sealed record PolicySummary
     public DateTime? BoughtUpdatesUntil { get; init; }
     /// <summary>Adopting the current version now passes the plan check (always true on a paid plan or the trial).</summary>
     public bool CanAdopt { get; init; } = true;
+    /// <summary>A policy the business wrote itself (roadmap #40): TemplateCode is "own-{id}", there is no version.</summary>
+    public bool IsOwn { get; init; }
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
@@ -56,6 +58,8 @@ public sealed record TemplateVersion
     public string? ChangeSummaryEn { get; init; }
     public string? ChangeSummaryFr { get; init; }
     public IReadOnlyList<TemplateField> Fields { get; init; } = [];
+    /// <summary>The text of a policy the business wrote itself (roadmap #40), not a Complice template: no version, no blanks.</summary>
+    public bool IsOwn { get; init; }
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string Body(string culture) => culture == "fr" ? BodyFr : BodyEn;
@@ -78,12 +82,19 @@ public sealed record TemplateVersionInfo
 public sealed record AdoptedPolicy
 {
     public int AdoptedPolicyId { get; init; }
-    public int TemplateVersionId { get; init; }
+    /// <summary>Null for a policy the business wrote itself: its text is in TitleEn, TitleFr, BodyEn and BodyFr.</summary>
+    public int? TemplateVersionId { get; init; }
     public string ValuesJson { get; init; } = "{}";
     public DateTime AdoptedOn { get; init; }
     public DateTime AdoptedUtc { get; init; }
     public string AdoptedBy { get; init; } = "";
     public string LegalName { get; init; } = "";
+    public int? OwnPolicyId { get; init; }
+    public string? ObligationCode { get; init; }
+    public string? TitleEn { get; init; }
+    public string? TitleFr { get; init; }
+    public string? BodyEn { get; init; }
+    public string? BodyFr { get; init; }
 
     public Dictionary<string, string?> Values =>
         JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
@@ -204,7 +215,7 @@ public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null
 public sealed record ContentHashes(byte[] En, byte[] Fr);
 
 /// <summary>Calls the template and adoption procedures (AD-3, AD-6, AD-7).</summary>
-public sealed class PolicyData(SqlConnectionFactory connections)
+public sealed partial class PolicyData(SqlConnectionFactory connections)
 {
     private const int InvalidDateError = 50031;
     private const int FieldsMissingError = 50040;
