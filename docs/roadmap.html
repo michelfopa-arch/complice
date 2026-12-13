@@ -48,6 +48,7 @@ li .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-item
 .s-done{background:var(--done);color:var(--bg)}
 .s-now{background:var(--accent);color:#16232b}
 .s-todo{background:var(--card);color:var(--soft)}
+.s-proposed{background:var(--card);color:var(--soft);border:1px dashed var(--soft)}
 li.done .t{color:var(--soft)}
 li.now{background:light-dark(#fff8e1,#2a2410);margin:0 -10px;padding:12px 10px;border-radius:8px}
 .launch{background:var(--card);border-radius:12px;padding:18px 20px}
@@ -90,6 +91,7 @@ const phases = [
   { id: "C", name: "Must-haves before real customers", goal: "Legal pages, privacy rights and support." },
   { id: "D", name: "Running it alone", goal: "Tools so one person can operate it safely." },
   { id: "E", name: "After launch", goal: "Built when customers ask, not before.", afterLaunch: true },
+  { id: "F", name: "Proposed improvements", goal: "Proposed to the team; each one is accepted or rejected before it is built.", afterLaunch: true },
 ];
 const items = [
   { n: 1, p: "A", t: "Ask only employees whose own text changed to sign again", w: "Adding a French answer should not make English readers sign again.", s: "S", status: "done", done: "2026-12-11" },
@@ -123,6 +125,13 @@ const items = [
   { n: 30, p: "E", t: "Québec posters, training and new hires", w: "Québec businesses see their own list of what to post: the names of the first aiders, signs to the first aid kits, the harassment policy and the pay equity results for 60 days. First aid certificates are tracked and renewed every 3 years. Each new employee has one step, the health and safety information by the first day, and their welcome email links to the CNESST page on workers' rights instead of the Ontario poster.", s: "M", status: "done", done: "2026-12-13" },
   { n: 31, p: "E", t: "Québec free tools and guides", w: "Three free calculators on the Québec site under the Act respecting labour standards: notice of termination (1 to 8 weeks and the indemnity), vacation pay (a day a month, then 2 weeks at 4%, then 3 weeks at 6% from 3 years) and statutory holiday pay (the 8 holidays, 1/20 of 4 pay weeks). Six Québec guides in French and English: vacation, holidays, notice, harassment policy, prevention program or action plan, and pay equity. The Québec sitemap, menu and page scan include them.", s: "L", status: "done", done: "2026-12-13" },
   { n: 32, p: "E", t: "Law 25 and the Charter of the French language", w: "On the Québec site, the terms, privacy policy and disclaimer follow Québec law: Law 25 rights (portability, complaints to the CAI), our own incident register, and the French version prevails. Québec owners keep a confidentiality incident register, free on every plan, that flags serious incidents still to notify, and adopt a personal information protection policy naming the person in charge. Two new guides: Law 25 for a small business and French at work.", s: "M", status: "done", done: "2026-12-13" },
+  { n: 33, p: "F", t: "Business logo on documents", w: "The business's logo on its policies, the compliance binder, the new-hire email and the signing pages.", s: "S", status: "proposed" },
+  { n: 34, p: "F", t: "Modern look: icons, light and dark theme, a colour per province", w: "Self-hosted icons; light and dark theme following the computer, with a switch remembered by the server; Québec gets its own colour, never one that looks like the government's. The page check runs in both themes.", s: "M", status: "proposed" },
+  { n: 35, p: "F", t: "Drawn signature, as an option", w: "Employees and the owner may draw their signature; typing the name stays available for accessibility. The owner's drawn signature can go on every adopted policy.", s: "S", status: "proposed" },
+  { n: 36, p: "F", t: "Printable poster pack", w: "One PDF with every poster the business must display, ready to print.", s: "S", status: "proposed" },
+  { n: 37, p: "F", t: "Posters printed and mailed", w: "Order the posters printed (laminated) and mailed through a Canadian print-and-mail service. First check the right to resell government posters, the Law 25 assessment for sending addresses, and sales tax on goods. After launch, if customers ask.", s: "M", status: "proposed" },
+  { n: 38, p: "F", t: "Accounts for people with several roles", w: "One person, one email: owner of one business, manager of another, employee elsewhere, or a job applicant. A membership per business replaces the single business and role of an account; the person picks the business after signing in. Needed before employees or applicants sign in.", s: "M", status: "proposed" },
+  { n: 39, p: "F", t: "Training employees take in the app", w: "Courses in English and French, stored as JSON with media in Azure Blob; each completion records the exact course version. To discuss with the team.", s: "L", status: "proposed" },
 ];
 const launch = { done: false, steps: [
   "Buy compliceontario.ca and complicequebec.ca (Québec has its own domain)",
@@ -182,7 +191,8 @@ const steps = [{ id: "built", name: "Already built", fill: 100, label: `${built.
     return { id: "phase-" + p.id, name: `${p.id}. ${p.name}`, fill: Math.round(100 * pts(d) / pts(list)), label: `${d.length} of ${list.length}`, here: list.some(i => i.status === "now") };
   }))
   .concat([{ id: "launch", name: "Launch", fill: launch.done ? 100 : 0, label: launch.done ? "online" : "scripts ready" },
-           { id: "phase-E", name: "E. After launch", fill: 0, label: "when customers ask" }]);
+           { id: "phase-E", name: "E. After launch", fill: 0, label: "when customers ask" },
+           { id: "phase-F", name: "F. Proposed", fill: 0, label: "team decides" }]);
 document.getElementById("track").innerHTML = steps.map(s =>
   `<a class="step ${s.here ? "here" : ""}" href="#${s.id}" style="color:inherit;text-decoration:none"><small>${esc(s.label)}</small><strong>${esc(s.name)}</strong><div class="bar"><i style="width:${s.fill}%"></i></div></a>`).join("");
 
@@ -194,7 +204,7 @@ document.getElementById("links").innerHTML = phases.map(p => `<a href="#phase-${
   .concat(['<a href="#launch">Launch</a>', '<a href="#built">Already built</a>']).join("");
 
 const row = i => `<li class="${i.status}"><span class="n">${i.n}</span><div><div class="t">${esc(i.t)}</div><div class="w">${esc(i.w)}</div></div>
-  <div class="tags"><span class="pill size">${i.s}</span><span class="pill s-${i.status}">${i.status === "done" ? "Done " + esc(fmt(i.done)) : i.status === "now" ? "Building now" : "To do"}</span></div></li>`;
+  <div class="tags"><span class="pill size">${i.s}</span><span class="pill s-${i.status}">${i.status === "done" ? "Done " + esc(fmt(i.done)) : i.status === "now" ? "Building now" : i.status === "proposed" ? "Proposed" : "To do"}</span></div></li>`;
 const section = p => {
   const list = items.filter(i => i.p === p.id);
   const fill = Math.round(100 * pts(list.filter(i => i.status === "done")) / pts(list));
