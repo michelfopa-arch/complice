@@ -4016,4 +4016,88 @@
   <data name="PlanRequiredOwnPolicy" xml:space="preserve">
     <value>L'ajout de vos propres politiques fait partie des forfaits payants.</value>
   </data>
+  <data name="ImportTitle" xml:space="preserve">
+    <value>Importer le personnel d'une feuille de calcul</value>
+  </data>
+  <data name="ImportLink" xml:space="preserve">
+    <value>Vous avez une liste? Importez le personnel d'une feuille de calcul (CSV ou Excel)</value>
+  </data>
+  <data name="ImportIntro" xml:space="preserve">
+    <value>Téléversez votre liste : vous verrez qui sera ajouté et qui sera ignoré, et pourquoi, avant tout enregistrement.</value>
+  </data>
+  <data name="ImportHelpColumns" xml:space="preserve">
+    <value>La première ligne nomme les colonnes : nom (ou prénom et nom), courriel, langue (fr ou en), poste, date d'embauche. Seul le nom est obligatoire.</value>
+  </data>
+  <data name="ImportHelpExcel" xml:space="preserve">
+    <value>Un fichier Excel (.xlsx) est lu à partir de sa première feuille. Un fichier CSV peut utiliser des virgules ou des points-virgules.</value>
+  </data>
+  <data name="ImportHelpDates" xml:space="preserve">
+    <value>Écrivez les dates sous la forme 2025-03-14 (année, mois, jour). Dans Excel, les cellules de date fonctionnent telles quelles.</value>
+  </data>
+  <data name="ImportTemplateLink" xml:space="preserve">
+    <value>Télécharger un fichier de départ</value>
+  </data>
+  <data name="ImportFileLabel" xml:space="preserve">
+    <value>Votre fichier (CSV ou Excel, 1 Mo au maximum)</value>
+  </data>
+  <data name="ImportPreviewButton" xml:space="preserve">
+    <value>Voir qui sera ajouté</value>
+  </data>
+  <data name="ImportFileMissing" xml:space="preserve">
+    <value>Choisissez un fichier.</value>
+  </data>
+  <data name="ImportFileTooBig" xml:space="preserve">
+    <value>Le fichier dépasse 1 Mo.</value>
+  </data>
+  <data name="ImportFile_Empty" xml:space="preserve">
+    <value>Le fichier est vide.</value>
+  </data>
+  <data name="ImportFile_Unreadable" xml:space="preserve">
+    <value>Ce fichier ne peut pas être lu. Enregistrez-le en CSV ou en classeur Excel (.xlsx) et réessayez.</value>
+  </data>
+  <data name="ImportFile_NoNameColumn" xml:space="preserve">
+    <value>Aucune colonne de nom n'a été trouvée. La première ligne doit nommer les colonnes, par exemple Nom, Courriel, Langue.</value>
+  </data>
+  <data name="ImportFile_TooManyRows" xml:space="preserve">
+    <value>Le fichier compte plus de {0} personnes. Divisez-le en fichiers plus petits.</value>
+  </data>
+  <data name="ImportPreviewIntro" xml:space="preserve">
+    <value>À ajouter : {0}. Ignorées : {1}. Rien n'est enregistré avant votre confirmation.</value>
+  </data>
+  <data name="ImportToAdd" xml:space="preserve">
+    <value>À ajouter ({0})</value>
+  </data>
+  <data name="ImportColumnLine" xml:space="preserve">
+    <value>Ligne</value>
+  </data>
+  <data name="ImportConfirm" xml:space="preserve">
+    <value>Confirmer et ajouter ({0})</value>
+  </data>
+  <data name="ImportAnotherFile" xml:space="preserve">
+    <value>Choisir un autre fichier</value>
+  </data>
+  <data name="ImportSkipped" xml:space="preserve">
+    <value>Ignorées ({0})</value>
+  </data>
+  <data name="ImportSkippedRow" xml:space="preserve">
+    <value>Ligne {0}, {1} : {2}</value>
+  </data>
+  <data name="ImportSkip_NameMissing" xml:space="preserve">
+    <value>aucun nom.</value>
+  </data>
+  <data name="ImportSkip_EmailInvalid" xml:space="preserve">
+    <value>l'adresse courriel n'est pas valide.</value>
+  </data>
+  <data name="ImportSkip_EmailRepeated" xml:space="preserve">
+    <value>cette adresse courriel figure déjà sur une ligne précédente.</value>
+  </data>
+  <data name="ImportSkip_EmailTaken" xml:space="preserve">
+    <value>une personne du personnel a déjà cette adresse courriel.</value>
+  </data>
+  <data name="ImportSkip_DateInvalid" xml:space="preserve">
+    <value>la date d'embauche n'est pas une date entre 1950 et dans un an (écrivez-la sous la forme 2025-03-14).</value>
+  </data>
+  <data name="ImportDone" xml:space="preserve">
+    <value>Personnes ajoutées : {0}.</value>
+  </data>
 </root>

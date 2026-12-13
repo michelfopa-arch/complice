@@ -19,6 +19,7 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
+    public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
@@ -27,6 +28,7 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
         Language = Culture;
         StartedOn = OntarioClock.Today;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
+        Message = TempData[EmployeeImportModel.MessageKey] as string;
         return Page();
     }
 

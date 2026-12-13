@@ -1,0 +1,81 @@
+@page
+@model Complice.Web.Pages.App.EmployeeImportModel
+@{
+    ViewData["Title"] = T["ImportTitle"];
+    var culture = Model.Culture;
+}
+
+<p><a asp-page="/App/Employees" asp-route-culture="@culture">← @T["EmployeesTitle"]</a></p>
+<h1 class="h3">@T["ImportTitle"]</h1>
+
+@if (Model.Preview is { } preview)
+{
+    var toAdd = preview.ToAdd.ToList();
+    var skipped = preview.Skipped.ToList();
+    <p>@T["ImportPreviewIntro", toAdd.Count, skipped.Count]</p>
+
+    @if (toAdd.Count > 0)
+    {
+        <h2 class="h6 mt-3">@T["ImportToAdd", toAdd.Count]</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle" id="import-add">
+                <thead>
+                    <tr><th scope="col">@T["ImportColumnLine"]</th><th scope="col">@T["FullNameLabel"]</th><th scope="col">@T["EmployeeEmailLabel"]</th><th scope="col">@T["LanguageLabel"]</th><th scope="col">@T["JobTitleLabel"]</th><th scope="col">@T["StartedOnLabel"]</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in toAdd)
+                    {
+                        <tr>
+                            <td>@row.Line</td>
+                            <td>@row.FullName</td>
+                            <td>@(row.Email ?? "—")</td>
+                            <td>@(row.Culture == "fr" ? T["LanguageFrench"] : T["LanguageEnglish"])</td>
+                            <td>@(row.JobTitle ?? "—")</td>
+                            <td>@(row.StartedOn?.ToLongText() ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <form method="post" asp-page-handler="Import" class="mb-4">
+            <input type="hidden" asp-for="Rows" />
+            <button type="submit" class="btn text-white bg-brand">@T["ImportConfirm", toAdd.Count]</button>
+            <a asp-page="/App/EmployeeImport" asp-route-culture="@culture" class="btn btn-link">@T["ImportAnotherFile"]</a>
+        </form>
+    }
+    else
+    {
+        <p><a asp-page="/App/EmployeeImport" asp-route-culture="@culture">@T["ImportAnotherFile"]</a></p>
+    }
+
+    @if (skipped.Count > 0)
+    {
+        <h2 class="h6 mt-3">@T["ImportSkipped", skipped.Count]</h2>
+        <ul class="small" id="import-skipped">
+            @foreach (var row in skipped)
+            {
+                <li>@T["ImportSkippedRow", row.Line, row.FullName.Length > 0 ? row.FullName : "—", T[$"ImportSkip_{row.Problem}"]]</li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <p class="text-muted">@T["ImportIntro"]</p>
+    <ul class="small">
+        <li>@T["ImportHelpColumns"]</li>
+        <li>@T["ImportHelpExcel"]</li>
+        <li>@T["ImportHelpDates"]</li>
+    </ul>
+    <p class="small"><a asp-page="/App/EmployeeImport" asp-page-handler="Template" asp-route-culture="@culture">@T["ImportTemplateLink"]</a></p>
+
+    <form method="post" asp-page-handler="Preview" enctype="multipart/form-data" class="border rounded p-3">
+        <label asp-for="Upload" class="form-label small fw-semibold">@T["ImportFileLabel"]</label>
+        <input asp-for="Upload" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="form-control mb-2" />
+        @if (Model.FileError is { } error)
+        {
+            <div class="text-danger small mb-2" id="import-error">@error</div>
+        }
+        <button type="submit" class="btn text-white bg-brand">@T["ImportPreviewButton"]</button>
+    </form>
+}

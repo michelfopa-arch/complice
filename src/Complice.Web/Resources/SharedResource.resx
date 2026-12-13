@@ -4016,4 +4016,88 @@
   <data name="PlanRequiredOwnPolicy" xml:space="preserve">
     <value>Adding your own policies is part of the paid plans.</value>
   </data>
+  <data name="ImportTitle" xml:space="preserve">
+    <value>Import employees from a spreadsheet</value>
+  </data>
+  <data name="ImportLink" xml:space="preserve">
+    <value>Have a list? Import employees from a spreadsheet (CSV or Excel)</value>
+  </data>
+  <data name="ImportIntro" xml:space="preserve">
+    <value>Upload your list: you will see who will be added and who will be skipped, and why, before anything is saved.</value>
+  </data>
+  <data name="ImportHelpColumns" xml:space="preserve">
+    <value>The first row names the columns: name (or first name and last name), email, language (en or fr), job title, start date. Only the name is required.</value>
+  </data>
+  <data name="ImportHelpExcel" xml:space="preserve">
+    <value>An Excel file (.xlsx) is read from its first sheet. A CSV file can use commas or semicolons.</value>
+  </data>
+  <data name="ImportHelpDates" xml:space="preserve">
+    <value>Write dates as 2025-03-14 (year, month, day). In Excel, date cells work as they are.</value>
+  </data>
+  <data name="ImportTemplateLink" xml:space="preserve">
+    <value>Download a file to start from</value>
+  </data>
+  <data name="ImportFileLabel" xml:space="preserve">
+    <value>Your file (CSV or Excel, 1 MB at most)</value>
+  </data>
+  <data name="ImportPreviewButton" xml:space="preserve">
+    <value>See who will be added</value>
+  </data>
+  <data name="ImportFileMissing" xml:space="preserve">
+    <value>Choose a file.</value>
+  </data>
+  <data name="ImportFileTooBig" xml:space="preserve">
+    <value>The file is larger than 1 MB.</value>
+  </data>
+  <data name="ImportFile_Empty" xml:space="preserve">
+    <value>The file is empty.</value>
+  </data>
+  <data name="ImportFile_Unreadable" xml:space="preserve">
+    <value>This file cannot be read. Save it as CSV or as an Excel workbook (.xlsx) and try again.</value>
+  </data>
+  <data name="ImportFile_NoNameColumn" xml:space="preserve">
+    <value>No name column was found. The first row must name the columns, for example Name, Email, Language.</value>
+  </data>
+  <data name="ImportFile_TooManyRows" xml:space="preserve">
+    <value>The file has more than {0} people. Split it into smaller files.</value>
+  </data>
+  <data name="ImportPreviewIntro" xml:space="preserve">
+    <value>To add: {0}. Skipped: {1}. Nothing is saved until you confirm.</value>
+  </data>
+  <data name="ImportToAdd" xml:space="preserve">
+    <value>To add ({0})</value>
+  </data>
+  <data name="ImportColumnLine" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="ImportConfirm" xml:space="preserve">
+    <value>Confirm and add ({0})</value>
+  </data>
+  <data name="ImportAnotherFile" xml:space="preserve">
+    <value>Choose another file</value>
+  </data>
+  <data name="ImportSkipped" xml:space="preserve">
+    <value>Skipped ({0})</value>
+  </data>
+  <data name="ImportSkippedRow" xml:space="preserve">
+    <value>Row {0}, {1}: {2}</value>
+  </data>
+  <data name="ImportSkip_NameMissing" xml:space="preserve">
+    <value>no name.</value>
+  </data>
+  <data name="ImportSkip_EmailInvalid" xml:space="preserve">
+    <value>the email address is not valid.</value>
+  </data>
+  <data name="ImportSkip_EmailRepeated" xml:space="preserve">
+    <value>this email address is already on an earlier row.</value>
+  </data>
+  <data name="ImportSkip_EmailTaken" xml:space="preserve">
+    <value>an employee already has this email address.</value>
+  </data>
+  <data name="ImportSkip_DateInvalid" xml:space="preserve">
+    <value>the start date is not a date between 1950 and a year from now (write it as 2025-03-14).</value>
+  </data>
+  <data name="ImportDone" xml:space="preserve">
+    <value>Employees added: {0}.</value>
+  </data>
 </root>

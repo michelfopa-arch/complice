@@ -90,3 +90,4 @@ In development, set them with user-secrets. In production, set them as app setti
 - **Data separation:** each business's data is separated in the database by row-level security.
 - **Newsletter:** sign-up uses double opt-in and keeps a record of consent. Every email has an unsubscribe link and the one-click unsubscribe headers.
 - **Sign-in page:** it states that continuing means accepting the terms and the privacy policy.
+- **Employee import (roadmap #42):** the uploaded spreadsheet is read in memory and never stored; only the people the owner confirms are saved, with the same fields as the add form.

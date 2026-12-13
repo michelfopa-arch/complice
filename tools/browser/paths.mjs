@@ -684,6 +684,21 @@ step('Dashboard in French', async () => {
   check((await page.locator('main').innerText()).includes(business), 'the French dashboard does not show the business');
 }, ['Sign up and set up the business']);
 
+step('Import employees from a spreadsheet', async () => {
+  await fetchAs(owner.context, '/en/app/employeeimport?handler=Template', 'text/csv');
+  const page = await open(owner.context, '/en/app/employees');
+  await page.click('#import-link');
+  await page.waitForURL(/\/app\/employeeimport/);
+  const csv = `Prénom;Nom;Courriel;Langue\nRémi;Gagnon;e2e-check-remi-${suffix}@example.com;fr\nDana;Again;${dana.email};en\n`;
+  await page.setInputFiles('#Upload', { name: 'personnel.csv', mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8') });
+  await submit(page, 'form[action*="handler=Preview"] button[type=submit]');
+  check((await page.locator('#import-add tbody tr').count()) === 1, 'the preview does not list one person to add');
+  check((await page.locator('#import-skipped li').count()) === 1, 'the preview does not skip the email already used');
+  await submit(page, 'form[action*="handler=Import"] button[type=submit]');
+  await expectAlert(page);
+  check((await page.locator('main').innerText()).includes('Rémi Gagnon'), 'the imported employee is not listed');
+}, ['Add employees']);
+
 step('Export the business data', async () => {
   const page = await open(owner.context, '/en/app/account');
   const response = await fetchAs(owner.context, await page.locator('a[href*="handler=Export"]').getAttribute('href'));
