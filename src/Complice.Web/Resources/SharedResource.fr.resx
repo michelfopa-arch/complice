@@ -4148,4 +4148,55 @@
   <data name="ContactReferenceNote" xml:space="preserve">
     <value>La référence {0} et la page où vous étiez seront envoyées avec votre message.</value>
   </data>
+  <data name="PosterPackTitle" xml:space="preserve">
+    <value>Trousse d'affichage</value>
+  </data>
+  <data name="PosterPackHowTo" xml:space="preserve">
+    <value>Comment utiliser cette trousse</value>
+  </data>
+  <data name="PosterPackStep1" xml:space="preserve">
+    <value>Chaque page qui suit présente une affiche ou un document que votre entreprise doit afficher, selon votre province et vos réponses dans Complice.</value>
+  </data>
+  <data name="PosterPackStep2" xml:space="preserve">
+    <value>Balayez le code QR ou tapez le lien pour télécharger la version officielle à jour, puis imprimez-la.</value>
+  </data>
+  <data name="PosterPackStep3" xml:space="preserve">
+    <value>Pour un document que votre entreprise prépare, comme une politique, imprimez la version que vous avez adoptée. Affichez chacun à l'endroit indiqué sur sa page.</value>
+  </data>
+  <data name="PosterPackStep4" xml:space="preserve">
+    <value>Notez-le sur la page Affiches de Complice, avec la date et l'endroit, et une photo si vous le souhaitez : une inspection peut le demander.</value>
+  </data>
+  <data name="PosterPackNotCopies" xml:space="preserve">
+    <value>Cette trousse ne contient pas les affiches gouvernementales elles-mêmes : téléchargez toujours la version officielle à jour à partir du lien. Information générale, pas un avis juridique.</value>
+  </data>
+  <data name="PosterPackContents" xml:space="preserve">
+    <value>Ce qu'il faut afficher</value>
+  </data>
+  <data name="PosterPackWhy" xml:space="preserve">
+    <value>Pourquoi c'est obligatoire</value>
+  </data>
+  <data name="PosterPackWhere" xml:space="preserve">
+    <value>Où et comment l'afficher</value>
+  </data>
+  <data name="PosterPackGet" xml:space="preserve">
+    <value>Page officielle : téléchargement ou instructions</value>
+  </data>
+  <data name="PosterPackOfficialSource" xml:space="preserve">
+    <value>Source officielle</value>
+  </data>
+  <data name="PosterPackOwnDocument" xml:space="preserve">
+    <value>Il n'y a pas d'affiche gouvernementale à télécharger : c'est un document que votre entreprise prépare et affiche. La source officielle explique la règle.</value>
+  </data>
+  <data name="PosterPackSources" xml:space="preserve">
+    <value>Sources officielles</value>
+  </data>
+  <data name="PosterPackStatus" xml:space="preserve">
+    <value>Votre statut dans Complice :</value>
+  </data>
+  <data name="PosterPackDownload" xml:space="preserve">
+    <value>Télécharger la trousse d'affichage (PDF)</value>
+  </data>
+  <data name="PosterPackHint" xml:space="preserve">
+    <value>Une page à imprimer par affiche, avec le lien vers la version officielle.</value>
+  </data>
 </root>

@@ -4148,4 +4148,55 @@
   <data name="ContactReferenceNote" xml:space="preserve">
     <value>The reference {0} and the page you were on will be sent with your message.</value>
   </data>
+  <data name="PosterPackTitle" xml:space="preserve">
+    <value>Poster pack</value>
+  </data>
+  <data name="PosterPackHowTo" xml:space="preserve">
+    <value>How to use this pack</value>
+  </data>
+  <data name="PosterPackStep1" xml:space="preserve">
+    <value>Each page that follows is one poster or document your business must display, based on your province and your answers in Complice.</value>
+  </data>
+  <data name="PosterPackStep2" xml:space="preserve">
+    <value>Scan the QR code or type the link to download the current official version, then print it.</value>
+  </data>
+  <data name="PosterPackStep3" xml:space="preserve">
+    <value>For a document your business prepares, such as a policy, print the version you adopted. Display each one where its page says.</value>
+  </data>
+  <data name="PosterPackStep4" xml:space="preserve">
+    <value>Record it on the Posters page in Complice, with the date and place, and a photo if you like: an inspector can ask.</value>
+  </data>
+  <data name="PosterPackNotCopies" xml:space="preserve">
+    <value>This pack does not contain the government posters themselves: always download the current official version from the link. General information, not legal advice.</value>
+  </data>
+  <data name="PosterPackContents" xml:space="preserve">
+    <value>What to display</value>
+  </data>
+  <data name="PosterPackWhy" xml:space="preserve">
+    <value>Why it is required</value>
+  </data>
+  <data name="PosterPackWhere" xml:space="preserve">
+    <value>Where and how to display it</value>
+  </data>
+  <data name="PosterPackGet" xml:space="preserve">
+    <value>Official page: download or instructions</value>
+  </data>
+  <data name="PosterPackOfficialSource" xml:space="preserve">
+    <value>Official source</value>
+  </data>
+  <data name="PosterPackOwnDocument" xml:space="preserve">
+    <value>There is no government poster to download: this is a document your business prepares and displays. The official source explains the rule.</value>
+  </data>
+  <data name="PosterPackSources" xml:space="preserve">
+    <value>Official sources</value>
+  </data>
+  <data name="PosterPackStatus" xml:space="preserve">
+    <value>Your status in Complice:</value>
+  </data>
+  <data name="PosterPackDownload" xml:space="preserve">
+    <value>Download the poster pack (PDF)</value>
+  </data>
+  <data name="PosterPackHint" xml:space="preserve">
+    <value>One printable page per poster, with the link to the official version.</value>
+  </data>
 </root>
