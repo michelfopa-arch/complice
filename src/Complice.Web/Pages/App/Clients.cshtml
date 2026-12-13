@@ -99,7 +99,7 @@ else
             <h2 id="clients-title" class="h5 mb-0">@T["ClientsListTitle", practice.ClientCount, Practices.MaxClients]</h2>
             @if (!practice.IsFull)
             {
-                <a class="btn btn-sm text-white bg-brand" asp-page="/App/Business" asp-route-culture="@culture" asp-route-client="true">@T["ClientsAdd"]</a>
+                <a class="btn btn-sm text-white bg-brand" asp-page="/App/Business" asp-route-culture="@culture" asp-route-client="true"><icon name="plus-lg" />@T["ClientsAdd"]</a>
             }
         </div>
         @if (practice.IsFull)

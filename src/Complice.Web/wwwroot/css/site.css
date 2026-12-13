@@ -61,8 +61,8 @@ a:focus-visible, summary:focus-visible, .nav-link:focus-visible {
   z-index: 1100;
   padding: 0.5rem 1rem;
   background: #fff;
-  color: #0f6e6a;
-  border: 2px solid #0f6e6a;
+  color: var(--brand);
+  border: 2px solid var(--brand);
   border-radius: 0.375rem;
   font-weight: 600;
 }
@@ -102,7 +102,7 @@ main li + li {
 }
 
 .policy-document .policy-field {
-  background: #e6f2f1;
+  background: var(--brand-soft);
   border-radius: 3px;
   padding: 0 2px;
 }
@@ -112,16 +112,48 @@ main li + li {
   color: #7a5a00;
 }
 
+/* One brand colour per province (roadmap #34), picked by data-province on <html> in the layout. Neither looks
+   like a government colour (no Quebec government blue #095797, no Ontario government look). Contrast checked (WCAG AA 4.5:1):
+   Ontario teal #0f6e6a: white text on it and as text on white 6.07:1, on its soft tint 5.35:1; hover #0b5653 8.50:1.
+   Quebec terracotta #a4461f: white text on it and as text on white 6.04:1, on its soft tint #fbeee8 5.32:1,
+   on its panel #fdf6f2 5.65:1; hover #843513 8.40:1. */
+:root {
+  --brand: #0f6e6a;
+  --brand-dark: #0b5653;
+  --brand-soft: #e6f2f1;
+  --brand-panel: #f5f8f7;
+}
+
+:root[data-province="qc"] {
+  --brand: #a4461f;
+  --brand-dark: #843513;
+  --brand-soft: #fbeee8;
+  --brand-panel: #fdf6f2;
+}
+
+/* Icons from the self-hosted sprite (wwwroot/lib/bootstrap-icons/icons.svg), drawn in the text colour. */
+.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.nav-link .bi, .btn .bi { margin-right: 0.35em; }
+.card-icon { font-size: 1.25rem; color: var(--brand); }
+
 /* Brand colours and small layout helpers. Pages use these classes, never style="...", so the content security
    policy can refuse inline styles (roadmap #21). */
-.bg-brand { background: #0f6e6a; }
-.btn.bg-brand { color: #fff; border-color: #0f6e6a; }
-.btn.bg-brand:hover, .btn.bg-brand:focus-visible, .btn.bg-brand:active, .btn.bg-brand.active { background: #0b5653; border-color: #0b5653; color: #fff; }
-.bg-brand-soft { background: #e6f2f1; }
-.bg-panel { background: #f5f8f7; }
-.text-brand { color: #0f6e6a; }
+.bg-brand { background: var(--brand); }
+.btn.bg-brand { color: #fff; border-color: var(--brand); }
+.btn.bg-brand:hover, .btn.bg-brand:focus-visible, .btn.bg-brand:active, .btn.bg-brand.active { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.bg-brand-soft { background: var(--brand-soft); }
+.bg-panel { background: var(--brand-panel); }
+.text-brand { color: var(--brand); }
 .text-pending { color: #8a959c; }
-.border-brand { border-color: #0f6e6a !important; }
+.border-brand { border-color: var(--brand) !important; }
 .pre-wrap { white-space: pre-wrap; }
 .scroll-box { max-height: 20rem; overflow: auto; }
 .date-col { min-width: 7.5rem; }

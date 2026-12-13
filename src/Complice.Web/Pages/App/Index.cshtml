@@ -75,7 +75,7 @@ else
     @if (Model.OutdatedPolicies.Count > 0)
     {
         <div class="alert alert-warning">
-            <div class="fw-semibold mb-1">@T["DashNewVersionsTitle"]</div>
+            <div class="fw-semibold mb-1"><icon name="arrow-repeat" class="me-1" />@T["DashNewVersionsTitle"]</div>
             <ul class="mb-0">
                 @foreach (var policy in Model.OutdatedPolicies)
                 {
@@ -92,7 +92,7 @@ else
         var training = Model.Training;
         <div class="alert @(training.Expired + training.Missing > 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
-                <div class="fw-semibold">@T["DashTrainingTitle"]</div>
+                <div class="fw-semibold"><icon name="mortarboard" class="me-1" />@T["DashTrainingTitle"]</div>
                 <div class="small">
                     @if (training.Expired > 0) { <span class="me-2">@T["TrainingExpiredCount", training.Expired]</span> }
                     @if (training.Missing > 0) { <span class="me-2">@T["TrainingMissingCount", training.Missing]</span> }
@@ -105,7 +105,7 @@ else
     @if (Model.NewHires.Count > 0)
     {
         <div class="alert alert-warning">
-            <div class="fw-semibold mb-1">@T["DashNewHiresTitle"]</div>
+            <div class="fw-semibold mb-1"><icon name="person-plus" class="me-1" />@T["DashNewHiresTitle"]</div>
             <ul class="small mb-0 ps-3">
                 @foreach (var hire in Model.NewHires)
                 {
@@ -123,7 +123,7 @@ else
     {
         <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
-                <div class="fw-semibold">@T["DashPostersTitle"]</div>
+                <div class="fw-semibold"><icon name="pin-angle" class="me-1" />@T["DashPostersTitle"]</div>
                 <div class="small">@T["PostersProgress", Model.Posters.Posted, Model.Posters.Rows.Count]</div>
             </div>
             <a asp-page="/App/Posters" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashPostersOpen"]</a>
@@ -132,7 +132,7 @@ else
     <div class="row g-3 mb-4">
         <div class="col-md-4">
             <div class="border rounded p-3 h-100">
-                <div class="text-muted small">@T["ProgressLabel"]</div>
+                <div class="text-muted small"><icon name="check2-circle" class="card-icon me-1" />@T["ProgressLabel"]</div>
                 <div class="fs-3 fw-bold">@Model.DoneCount / @Model.Obligations.Count</div>
                 <div class="progress progress-8" role="progressbar" aria-label="@T["ProgressLabel"]" aria-valuenow="@Model.PercentDone" aria-valuemin="0" aria-valuemax="100">
                     <div class="progress-bar bg-brand" data-progress="@Model.PercentDone"></div>
@@ -142,7 +142,7 @@ else
         </div>
         <div class="col-md-4">
             <div class="border rounded p-3 h-100">
-                <div class="text-muted small">@T["NextReviewLabel"]</div>
+                <div class="text-muted small"><icon name="calendar-event" class="card-icon me-1" />@T["NextReviewLabel"]</div>
                 @if (Model.NextReview is { } next)
                 {
                     <div class="fs-3 fw-bold">@next.NextReviewOn!.Value.ToLongText()</div>
@@ -157,7 +157,7 @@ else
         </div>
         <div class="col-md-4">
             <div class="border rounded p-3 h-100">
-                <div class="text-muted small">@T["SignaturesKpi"]</div>
+                <div class="text-muted small"><icon name="pen" class="card-icon me-1" />@T["SignaturesKpi"]</div>
                 @if (Model.Signatures.Expected > 0)
                 {
                     <div class="fs-3 fw-bold">@Model.Signatures.Signed / @Model.Signatures.Expected</div>
@@ -173,14 +173,16 @@ else
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+        <icon name="folder2-open" class="card-icon" />
         <div class="flex-grow-1">
             <div class="fw-semibold">@T["BinderDownload"]</div>
             <div class="small text-muted">@T["BinderHint"]</div>
         </div>
-        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white bg-brand">@T["BinderOpen"]</a>
+        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white bg-brand"><icon name="folder2-open" />@T["BinderOpen"]</a>
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+        <icon name="chat-left-text" class="card-icon" />
         <div class="flex-grow-1">
             <div class="fw-semibold">@T["DashComplaintsTitle"]</div>
             <div class="small @(Model.OpenComplaints.Any(c => c.IsLate(OntarioClock.Today)) ? "text-danger fw-semibold" : "text-muted")">@(Model.OpenComplaints.Count > 0 ? T["DashComplaintsOpen", Model.OpenComplaints.Count] : T["DashComplaintsHint"])</div>
@@ -191,6 +193,7 @@ else
     @if (business.JurisdictionCode == "QC")
     {
         <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+            <icon name="exclamation-triangle" class="card-icon" />
             <div class="flex-grow-1">
                 <div class="fw-semibold">@T["DashIncidentsTitle"]</div>
                 <div class="small @(Model.IncidentsToHandle > 0 ? "text-danger fw-semibold" : "text-muted")">@(Model.IncidentsToHandle > 0 ? T["DashIncidentsToHandle", Model.IncidentsToHandle] : T["DashIncidentsHint"])</div>
@@ -200,6 +203,7 @@ else
     }
 
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+        <icon name="bell" class="card-icon" />
         <div class="flex-grow-1">
             <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>
             <div class="small text-muted">@T["RemindersHint"]</div>
