@@ -40,6 +40,7 @@ function Start-TestApp([int]$Port, [string[]]$Operators = @()) {
     $env:ASPNETCORE_URLS = "https://localhost:$Port"
     $env:Jurisdictions__BaseUrls__ON = "https://localhost:$Port"   # links in reminder and newsletter emails
     $env:Jurisdictions__BaseUrls__QC = "https://quebec.dev.localhost:$Port"
+    $env:RateLimits__RequestsPerMinute = '10000'   # every path and page check comes from this one address
     for ($i = 0; $i -lt $Operators.Count; $i++) { Set-Item "env:Operator__Emails__$i" $Operators[$i] }
     $app = Start-Process (Join-Path $script:TestBuild 'Complice.Web.exe') -WorkingDirectory $script:TestBuild -PassThru -WindowStyle Hidden
     for ($i = 0; $i -lt 120; $i++) {
@@ -55,6 +56,7 @@ function Stop-TestApp($App) {
     if ($App) { Stop-Process -Id $App.Id -Force -ErrorAction SilentlyContinue }
     Remove-Item env:Jurisdictions__BaseUrls__ON -ErrorAction SilentlyContinue
     Remove-Item env:Jurisdictions__BaseUrls__QC -ErrorAction SilentlyContinue
+    Remove-Item env:RateLimits__RequestsPerMinute -ErrorAction SilentlyContinue
     Get-ChildItem env:Operator__Emails__* -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item "env:$($_.Name)" }
 }
 
