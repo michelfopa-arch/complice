@@ -1,4 +1,5 @@
 using Complice.Core.Auth;
+using Complice.Core.Storage;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
@@ -12,12 +13,19 @@ namespace Complice.Web.Pages.App;
 /// Business setup after the first sign-in, and later the place to change the answers (AD-16).
 /// A user without a business creates one here; a user with one edits it.
 /// </summary>
-public class BusinessModel(BusinessData business, AuthData auth, IStringLocalizer<SharedResource> t) : PageModel
+public class BusinessModel(BusinessData business, AuthData auth, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string SavedKey = "BusinessSaved";
+    public const string LogoMessageKey = "BusinessLogoMessage";
 
     [BindProperty] public string? LegalName { get; set; }
     [BindProperty] public Dictionary<string, string?> Answers { get; set; } = new();
+    [BindProperty] public IFormFile? Logo { get; set; }
+
+    /// <summary>The current logo (roadmap #33) as a data: URL, for the preview.</summary>
+    public string? LogoDataUrl { get; private set; }
+    public string? LogoMessage { get; private set; }
+    public string? LogoError { get; private set; }
 
     /// <summary>An accountant sets up a new client of their practice (roadmap #24), even while another business is open.</summary>
     [BindProperty(SupportsGet = true)] public bool Client { get; set; }
@@ -36,6 +44,8 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
             LegalName = profile.LegalName;
             Answers = profile.Answers.ToDictionary(a => a.Key, a => (string?)a.Value);
             Questions = await business.ListQuestionsAsync(profile.JurisdictionCode, cancellationToken);
+            LogoDataUrl = await LogoFile.DataUrlAsync(files, profile.LogoFileKey, profile.LogoContentType, cancellationToken);
+            LogoMessage = TempData[LogoMessageKey] as string;
         }
         else
         {
@@ -117,6 +127,49 @@ public class BusinessModel(BusinessData business, AuthData auth, IStringLocalize
                 ModelState.AddModelError("", t["AnswerRequired"]);
                 return Page();
         }
+    }
+
+    /// <summary>Uploads or replaces the logo (roadmap #33): a PNG or JPEG of at most 1 MB, checked from its first bytes.</summary>
+    public async Task<IActionResult> OnPostLogoAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId || await business.GetAsync(tenantId, cancellationToken) is not { } profile)
+            return RedirectToPage(new { culture = Culture });
+        var error = "LogoMissing";
+        if (Logo is { Length: > 0 } upload)
+        {
+            var header = new byte[8];
+            await using (var peek = upload.OpenReadStream())
+                await peek.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false, cancellationToken);
+            var (check, extension, contentType) = LogoFile.Inspect(upload.Length, header);
+            error = check switch { LogoCheck.Ok => "", LogoCheck.TooLarge => "LogoTooLarge", _ => "LogoWrongType" };
+            if (check == LogoCheck.Ok)
+            {
+                var key = ProofFile.NewKey(profile.PublicId, LogoFile.Folder, extension!);
+                await using (var content = upload.OpenReadStream())
+                    await files.SaveAsync(key, content, contentType!, cancellationToken);
+                var (saved, oldKey) = await business.SaveLogoAsync(tenantId, UserClaims.UserId(User), key, contentType, cancellationToken);
+                if (!saved)
+                {
+                    await files.DeleteAsync(key, cancellationToken);
+                    return NotFound();
+                }
+                if (oldKey is not null) await files.DeleteAsync(oldKey, cancellationToken);
+                TempData[LogoMessageKey] = t["LogoSaved"].Value;
+                return RedirectToPage(null, null, new { culture = Culture }, "logo");
+            }
+        }
+        LogoError = t[error].Value;
+        return await OnGetAsync(cancellationToken);
+    }
+
+    public async Task<IActionResult> OnPostRemoveLogoAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage(new { culture = Culture });
+        var (saved, oldKey) = await business.SaveLogoAsync(tenantId, UserClaims.UserId(User), null, null, cancellationToken);
+        if (!saved) return NotFound();
+        if (oldKey is not null) await files.DeleteAsync(oldKey, cancellationToken);
+        TempData[LogoMessageKey] = t["LogoRemoved"].Value;
+        return RedirectToPage(null, null, new { culture = Culture }, "logo");
     }
 
     private IActionResult RedirectToDashboard() => RedirectToPage("/App/Index", new { culture = Culture });

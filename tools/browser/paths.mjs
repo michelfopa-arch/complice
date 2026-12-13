@@ -376,6 +376,21 @@ step('Adopt the harassment policy', async () => {
   if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
 }, ['Sign up and set up the business']);
 
+// Roadmap #33: the owner uploads a logo; it shows on the policy and is refused when it is not an image.
+step('Business logo on the policy', async () => {
+  const page = await open(owner.context, '/en/app/business');
+  await page.setInputFiles('#Logo', { name: 'notes.txt', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await submit(page, 'form[action*="handler=Logo"] button[type=submit]');
+  check((await page.locator('#logo .alert-danger').count()) > 0, 'a text file renamed as a PNG was accepted as a logo');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await page.setInputFiles('#Logo', { name: 'logo.png', mimeType: 'image/png', buffer: png });
+  await submit(page, 'form[action*="handler=Logo"] button[type=submit]');
+  check((await page.locator('#logo img.business-logo').count()) === 1, 'the saved logo is not shown on the business page');
+  const policy = await open(owner.context, '/en/app/policydocument/harassment_policy');
+  const src = await policy.locator('img.business-logo').getAttribute('src');
+  check(src?.startsWith('data:image/png;base64,'), `the policy does not show the logo: ${src?.slice(0, 40)}`);
+}, ['Adopt the harassment policy']);
+
 step('Add employees', async () => {
   for (const [person, language, started] of [[dana, 'fr', '2024-05-01'], [sam, 'en', daysAgo(3)]]) {
     const page = await open(owner.context, '/en/app/employees');

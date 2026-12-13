@@ -9,7 +9,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT e.[FullName], e.[PreferredCulture], tn.[LegalName], tn.[JurisdictionCode], t.[TemplateCode],
+    SELECT e.[FullName], e.[PreferredCulture], tn.[LegalName], tn.[JurisdictionCode], tn.[LogoFileKey], tn.[LogoContentType], t.[TemplateCode],
            a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn],
            CAST(CASE WHEN EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) f
                                   WHERE f.[AdoptedPolicyId] = a.[AdoptedPolicyId]) THEN 1 ELSE 0 END AS BIT) AS [IsInForce],

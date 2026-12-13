@@ -39,6 +39,20 @@ public class LocalFileStoreTests : IDisposable
     }
 
     [Fact]
+    public async Task Deletes_one_file_and_ignores_a_missing_one()   // roadmap #33: a replaced logo
+    {
+        var store = new LocalFileStore(_root);
+        await store.SaveAsync("tenants/t1/logo/a.png", new MemoryStream([1, 2, 3]), "image/png");
+        await store.SaveAsync("tenants/t1/logo/b.png", new MemoryStream([4, 5, 6]), "image/png");
+
+        await store.DeleteAsync("tenants/t1/logo/a.png");
+        await store.DeleteAsync("tenants/t1/logo/a.png");
+
+        Assert.False(await store.ExistsAsync("tenants/t1/logo/a.png"));
+        Assert.True(await store.ExistsAsync("tenants/t1/logo/b.png"));
+    }
+
+    [Fact]
     public async Task Returns_null_for_a_missing_file()
     {
         var store = new LocalFileStore(_root);

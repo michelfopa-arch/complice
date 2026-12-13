@@ -19,7 +19,7 @@ public sealed record UntranslatedAnswers(string Culture, int Employees, IReadOnl
 /// Also shows who signed it and sends signing links to the others.</summary>
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
-    IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
 
@@ -31,6 +31,9 @@ public class PolicyDocumentModel(
     public bool JustAdopted { get; private set; }
     public int? JustRequested { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
+    /// <summary>The business's logo (roadmap #33), printed above the policy.</summary>
+    public string? LogoDataUrl { get; private set; }
+    public string LegalName { get; private set; } = "";
     public IReadOnlyList<PolicySignature> Signatures { get; private set; } = [];
     /// <summary>The questions employees answer before signing; empty when the policy has none.</summary>
     public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
@@ -85,6 +88,8 @@ public class PolicyDocumentModel(
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         var profile = await business.GetAsync(tenantId, cancellationToken);
         if (profile is null) return NotFound();
+        LegalName = profile.LegalName;
+        LogoDataUrl = await Complice.Core.Storage.LogoFile.DataUrlAsync(files, profile.LogoFileKey, profile.LogoContentType, cancellationToken);
 
         Adopted = await policies.GetLatestAdoptionAsync(tenantId, Code, cancellationToken);
         if (Adopted is null) return RedirectToPage("/App/Policy", new { culture = Culture, code = Code });

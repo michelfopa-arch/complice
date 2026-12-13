@@ -3884,4 +3884,40 @@
   <data name="DashIncidentsButton" xml:space="preserve">
     <value>Open the register</value>
   </data>
+  <data name="LogoTitle" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="LogoHint" xml:space="preserve">
+    <value>Your logo appears at the top of your policies, on the pages where employees sign, and on the cover of your binder. A PNG or JPEG file of at most {0} MB.</value>
+  </data>
+  <data name="LogoAlt" xml:space="preserve">
+    <value>Logo of {0}</value>
+  </data>
+  <data name="LogoChoose" xml:space="preserve">
+    <value>Choose your logo</value>
+  </data>
+  <data name="LogoReplace" xml:space="preserve">
+    <value>Replace the logo</value>
+  </data>
+  <data name="LogoUpload" xml:space="preserve">
+    <value>Save the logo</value>
+  </data>
+  <data name="LogoRemove" xml:space="preserve">
+    <value>Remove the logo</value>
+  </data>
+  <data name="LogoSaved" xml:space="preserve">
+    <value>Your logo is saved.</value>
+  </data>
+  <data name="LogoRemoved" xml:space="preserve">
+    <value>The logo is removed.</value>
+  </data>
+  <data name="LogoMissing" xml:space="preserve">
+    <value>Choose a file first.</value>
+  </data>
+  <data name="LogoTooLarge" xml:space="preserve">
+    <value>The logo is too large: at most 1 MB.</value>
+  </data>
+  <data name="LogoWrongType" xml:space="preserve">
+    <value>The logo must be a PNG or JPEG image.</value>
+  </data>
 </root>

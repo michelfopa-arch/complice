@@ -31,11 +31,13 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
 
             foreach (var table in tables)
             {
-                var fileKey = IndexOf(table, "FileKey");
+                // FileKey (training, posters) and LogoFileKey (the business, roadmap #33).
+                var fileKeys = Enumerable.Range(0, table.Columns.Count).Where(i => table.Columns[i].EndsWith("FileKey", StringComparison.Ordinal)).ToList();
                 foreach (var row in table.Rows)
+                foreach (var fileKey in fileKeys)
                 {
                     // Copy the uploaded file and point the CSV at its place in the ZIP.
-                    if (fileKey >= 0 && row[fileKey] is string key && key.StartsWith(prefix, StringComparison.Ordinal))
+                    if (row[fileKey] is string key && key.StartsWith(prefix, StringComparison.Ordinal))
                     {
                         var entry = "files/" + key[prefix.Length..];
                         await using var content = await files.OpenReadAsync(key, cancellationToken);
@@ -76,9 +78,6 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
         }
         return buffer.ToArray();
     }
-
-    private static int IndexOf(ExportTable table, string column) =>
-        table.Columns.ToList().FindIndex(c => string.Equals(c, column, StringComparison.OrdinalIgnoreCase));
 
     private static void Write(ZipArchive zip, string name, string text)
     {
@@ -122,7 +121,7 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
                     business, business-answers, team, employees, policies-adopted, signatures,
                     obligation-records, training, posters, new-hire-steps, subscription.
         policies/   The text of each policy in force, in English (-en) and French (-fr).
-        files/      The proof files you uploaded (training certificates, poster photos).
+        files/      The proof files you uploaded (training certificates, poster photos) and your logo.
                     The FileKey column of training.csv and posters.csv gives each file's place here.
 
         ---
@@ -131,7 +130,7 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
 
         data/       Un fichier CSV par type de données (UTF-8, séparé par des virgules). Heures en UTC.
         policies/   Le texte de chaque politique en vigueur, en anglais (-en) et en français (-fr).
-        files/      Les preuves téléversées (attestations de formation, photos d'affiches).
+        files/      Les preuves téléversées (attestations de formation, photos d'affiches) et votre logo.
                     La colonne FileKey de training.csv et de posters.csv indique où trouver chaque fichier.
 
         """;

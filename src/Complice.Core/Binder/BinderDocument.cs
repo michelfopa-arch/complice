@@ -63,7 +63,8 @@ public sealed record BinderContent(
     IReadOnlyList<BinderObligationRow> Obligations,
     IReadOnlyList<BinderPolicy> Policies,
     IReadOnlyList<BinderTraining>? Training = null,
-    IReadOnlyList<BinderPosterRow>? Posters = null);
+    IReadOnlyList<BinderPosterRow>? Posters = null,
+    byte[]? Logo = null);
 
 /// <summary>
 /// The inspection binder: one PDF with the business's obligations and their status,
@@ -151,7 +152,16 @@ public static class BinderDocument
     private static void Cover(ColumnDescriptor column, BinderContent content)
     {
         var labels = content.Labels;
-        column.Item().PaddingTop(140).Text(labels.Title).FontSize(26).Bold();
+        // The business's logo (roadmap #33), PNG or JPEG, scaled to fit a 200 x 70 point box.
+        if (content.Logo is { } logo)
+        {
+            column.Item().PaddingTop(60).Height(70).Width(200).AlignLeft().Image(logo).FitArea();
+            column.Item().PaddingTop(10).Text(labels.Title).FontSize(26).Bold();
+        }
+        else
+        {
+            column.Item().PaddingTop(140).Text(labels.Title).FontSize(26).Bold();
+        }
         column.Item().PaddingTop(8).Text(content.BusinessName).FontSize(16);
         column.Item().Text(content.Jurisdiction).FontSize(12).FontColor(Muted);
         column.Item().PaddingTop(4).Text(labels.PreparedOn).FontSize(12).FontColor(Muted);

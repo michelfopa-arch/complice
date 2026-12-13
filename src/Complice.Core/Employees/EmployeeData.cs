@@ -46,6 +46,9 @@ public sealed record SigningPage
     public string PreferredCulture { get; init; } = "en";
     public string LegalName { get; init; } = "";
     public string JurisdictionCode { get; init; } = "";
+    /// <summary>The business's logo (roadmap #33), shown above the policy.</summary>
+    public string? LogoFileKey { get; init; }
+    public string? LogoContentType { get; init; }
     public string TemplateCode { get; init; } = "";
     public int TemplateVersionId { get; init; }
     public string ValuesJson { get; init; } = "{}";

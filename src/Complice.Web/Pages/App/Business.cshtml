@@ -73,5 +73,38 @@
                 }
             </form>
         }
+
+        @if (!Model.IsNew && !Model.Client)
+        {
+            <section id="logo" class="border rounded p-4 bg-white mt-5" aria-labelledby="logo-title">
+                <h2 id="logo-title" class="h5">@T["LogoTitle"]</h2>
+                <p class="small text-muted">@T["LogoHint", Complice.Core.Storage.LogoFile.MaxBytes / 1024 / 1024]</p>
+                @if (Model.LogoMessage is { } logoMessage)
+                {
+                    <div class="alert alert-success small" role="status">@logoMessage</div>
+                }
+                @if (Model.LogoError is { } logoError)
+                {
+                    <div class="alert alert-danger small" role="alert">@logoError</div>
+                }
+                @if (Model.LogoDataUrl is { } logo)
+                {
+                    <img src="@logo" alt="@T["LogoAlt", Model.LegalName ?? ""]" class="business-logo mb-3" />
+                }
+                <form method="post" asp-page-handler="Logo" asp-route-culture="@culture" enctype="multipart/form-data" class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="Logo" class="form-label small">@(Model.LogoDataUrl is null ? T["LogoChoose"] : T["LogoReplace"])</label>
+                        <input type="file" id="Logo" name="Logo" class="form-control" accept="@Complice.Core.Storage.LogoFile.Accept" required />
+                    </div>
+                    <button type="submit" class="btn text-white bg-brand">@T["LogoUpload"]</button>
+                </form>
+                @if (Model.LogoDataUrl is not null)
+                {
+                    <form method="post" asp-page-handler="RemoveLogo" asp-route-culture="@culture" class="mt-3">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">@T["LogoRemove"]</button>
+                    </form>
+                }
+            </section>
+        }
     </div>
 </div>

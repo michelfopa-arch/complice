@@ -18,7 +18,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>The inspection binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing, TrainingOverview training, PosterData posters,
-    IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
 
@@ -128,7 +128,8 @@ public class BinderModel(
             ColLocation = t["PosterLocationColumn"],
         };
 
-        var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce, trainingSections, posterRows));
+        var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce, trainingSections, posterRows,
+            await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken)));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";

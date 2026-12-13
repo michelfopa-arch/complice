@@ -29,6 +29,13 @@ public sealed class LocalFileStore : IFileStore
     public Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default) =>
         Task.FromResult(File.Exists(PathFor(key)));
 
+    public Task DeleteAsync(string key, CancellationToken cancellationToken = default)
+    {
+        var path = PathFor(key);
+        if (File.Exists(path)) File.Delete(path);
+        return Task.CompletedTask;
+    }
+
     public Task DeleteFolderAsync(string prefix, CancellationToken cancellationToken = default)
     {
         var path = PathFor(prefix);

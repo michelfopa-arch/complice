@@ -13,6 +13,9 @@ public interface IFileStore
 
     Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default);
 
+    /// <summary>Deletes one file. No error when it does not exist.</summary>
+    Task DeleteAsync(string key, CancellationToken cancellationToken = default);
+
     /// <summary>Deletes every file whose key starts with "<paramref name="prefix"/>/" (a closed business's folder). No error when there is none.</summary>
     Task DeleteFolderAsync(string prefix, CancellationToken cancellationToken = default);
 }

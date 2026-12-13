@@ -3884,4 +3884,40 @@
   <data name="DashIncidentsButton" xml:space="preserve">
     <value>Ouvrir le registre</value>
   </data>
+  <data name="LogoTitle" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="LogoHint" xml:space="preserve">
+    <value>Votre logo paraît en haut de vos politiques, sur les pages où le personnel signe et sur la couverture de votre cartable. Un fichier PNG ou JPEG d'au plus {0} Mo.</value>
+  </data>
+  <data name="LogoAlt" xml:space="preserve">
+    <value>Logo de {0}</value>
+  </data>
+  <data name="LogoChoose" xml:space="preserve">
+    <value>Choisissez votre logo</value>
+  </data>
+  <data name="LogoReplace" xml:space="preserve">
+    <value>Remplacer le logo</value>
+  </data>
+  <data name="LogoUpload" xml:space="preserve">
+    <value>Enregistrer le logo</value>
+  </data>
+  <data name="LogoRemove" xml:space="preserve">
+    <value>Retirer le logo</value>
+  </data>
+  <data name="LogoSaved" xml:space="preserve">
+    <value>Votre logo est enregistré.</value>
+  </data>
+  <data name="LogoRemoved" xml:space="preserve">
+    <value>Le logo est retiré.</value>
+  </data>
+  <data name="LogoMissing" xml:space="preserve">
+    <value>Choisissez d'abord un fichier.</value>
+  </data>
+  <data name="LogoTooLarge" xml:space="preserve">
+    <value>Le logo est trop lourd : au plus 1 Mo.</value>
+  </data>
+  <data name="LogoWrongType" xml:space="preserve">
+    <value>Le logo doit être une image PNG ou JPEG.</value>
+  </data>
 </root>

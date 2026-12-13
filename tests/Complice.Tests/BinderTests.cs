@@ -44,6 +44,16 @@ public class BinderTests
     }
 
     [Fact]
+    public void Prints_the_business_logo_on_the_cover()   // roadmap #33
+    {
+        var png = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==");
+        var pdf = BinderDocument.Generate(new BinderContent("Bistro Lumière inc.", "Ontario", Labels, Rows, [], Logo: png));
+
+        Assert.Equal(2, PageCount(pdf));
+        Assert.Contains("/Image", System.Text.Encoding.Latin1.GetString(pdf));
+    }
+
+    [Fact]
     public void Prints_a_binder_with_no_policy_yet()
     {
         var pdf = BinderDocument.Generate(new BinderContent("Bistro Lumière inc.", "Ontario", Labels, Rows, []));

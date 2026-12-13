@@ -33,6 +33,10 @@
             <p class="text-muted">@T["SignIntro", link.LegalName]</p>
 
             <div class="border rounded p-3 p-md-4 bg-white mb-3">
+                @if (Model.LogoDataUrl is { } logo)
+                {
+                    <img src="@logo" alt="@T["LogoAlt", link.LegalName]" class="business-logo mb-3" />
+                }
                 <partial name="_PolicyDocument" model="Model.Document" />
             </div>
 

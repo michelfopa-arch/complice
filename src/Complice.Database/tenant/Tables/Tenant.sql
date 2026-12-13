@@ -12,8 +12,14 @@ CREATE TABLE [tenant].[Tenant]
     [RemindersEnabled] BIT              NOT NULL CONSTRAINT [DF_Tenant_RemindersEnabled] DEFAULT (1),
     -- Set when someone hides the first-run checklist on the dashboard (roadmap #16).
     [ChecklistHiddenUtc] DATETIME2(0)   NULL,
+    -- The business's logo (roadmap #33): a PNG or JPEG in the business's file folder (AD-8), shown on its policies,
+    -- the employees' signing pages and the binder. NULL when there is none.
+    [LogoFileKey]      NVARCHAR(200)    NULL,
+    [LogoContentType]  VARCHAR(20)      NULL,
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
     CONSTRAINT [UQ_Tenant_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [FK_Tenant_Jurisdiction] FOREIGN KEY ([JurisdictionCode]) REFERENCES [rules].[Jurisdiction] ([JurisdictionCode]),
-    CONSTRAINT [CK_Tenant_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr'))
+    CONSTRAINT [CK_Tenant_PreferredCulture] CHECK ([PreferredCulture] IN ('en', 'fr')),
+    CONSTRAINT [CK_Tenant_Logo] CHECK (([LogoFileKey] IS NULL AND [LogoContentType] IS NULL)
+                                    OR ([LogoFileKey] IS NOT NULL AND [LogoContentType] IN ('image/png', 'image/jpeg')))
 );

@@ -1,5 +1,6 @@
 using Complice.Core.Employees;
 using Complice.Core.Policies;
+using Complice.Core.Storage;
 using Complice.Web.Localization;
 using Complice.Web.Signing;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +15,7 @@ namespace Complice.Web.Pages;
 /// No account: the link's token is the only key, and it works once.
 /// </summary>
 [EnableRateLimiting("signing")]
-public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IStringLocalizer<SharedResource> t) : PageModel
+public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
     [BindProperty] public bool Confirmed { get; set; }
@@ -25,6 +26,7 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
     public SigningPage? Link { get; private set; }
     public TemplateVersion? Version { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
+    public string? LogoDataUrl { get; private set; }
     public DateTime? SignedUtc { get; private set; }
     public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
     /// <summary>Questions answered wrongly on the last try: their explanation is shown.</summary>
@@ -80,6 +82,7 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
         {
             Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);
             Questions = await quiz.ForTemplateAsync(Link.JurisdictionCode, Link.TemplateCode, cancellationToken);
+            LogoDataUrl = await LogoFile.DataUrlAsync(files, Link.LogoFileKey, Link.LogoContentType, cancellationToken);
         }
     }
 }

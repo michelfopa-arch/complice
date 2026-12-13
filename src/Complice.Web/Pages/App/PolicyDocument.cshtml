@@ -39,6 +39,10 @@
 </div>
 
 <div class="border rounded p-4 bg-white">
+    @if (Model.LogoDataUrl is { } logo)
+    {
+        <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
+    }
     <partial name="_PolicyDocument" model="Model.Document" />
 </div>
 <p class="small text-muted mt-2">@T["TemplateVersionLabel", version.VersionLabel] · @T["PolicyDisclaimer"]</p>

@@ -26,7 +26,8 @@ public sealed record ProfileQuestion(
 /// <summary>A business and its setup answers (question code → option code).</summary>
 public sealed record BusinessProfile(
     int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
-    string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default)
+    string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default,
+    string? LogoFileKey = null, string? LogoContentType = null)
 {
     public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
 
@@ -122,6 +123,27 @@ public sealed class BusinessData(SqlConnectionFactory connections)
         var answers = (await results.ReadAsync<(string QuestionCode, string OptionCode)>())
             .ToDictionary(a => a.QuestionCode, a => a.OptionCode);
         return profile is null ? null : profile with { Answers = answers };
+    }
+
+    /// <summary>
+    /// Sets the business's logo (roadmap #33) or removes it (<paramref name="fileKey"/> null). Returns false when the
+    /// user does not open this business; otherwise the key of the file it replaced, for the caller to delete.
+    /// </summary>
+    public async Task<(bool Saved, string? OldFileKey)> SaveLogoAsync(
+        int tenantId, int actorUserId, string? fileKey, string? contentType, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var old = await connection.QuerySingleOrDefaultAsync<string?>(new CommandDefinition(
+                "tenant.TenantLogo_Save", new { TenantId = tenantId, ActorUserId = actorUserId, FileKey = fileKey, ContentType = contentType },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return (true, old);
+        }
+        catch (SqlException ex) when (ex.Number == NotFoundError)
+        {
+            return (false, null);
+        }
     }
 
     public async Task<SaveBusinessStatus> SaveAsync(
