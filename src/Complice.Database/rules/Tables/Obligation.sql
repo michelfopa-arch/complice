@@ -24,5 +24,5 @@ CREATE TABLE [rules].[Obligation]
     CONSTRAINT [CK_Obligation_Dates] CHECK ([EffectiveTo] IS NULL OR [EffectiveTo] > [EffectiveFrom]),
     CONSTRAINT [CK_Obligation_DueOn] CHECK ([DueOn] IS NULL OR ([DueOn] >= [EffectiveFrom] AND ([EffectiveTo] IS NULL OR [DueOn] < [EffectiveTo]))),
     CONSTRAINT [CK_Obligation_Category] CHECK ([Category] IN
-        ('policy', 'posting', 'training', 'committee', 'safety', 'registration', 'pay', 'accessibility', 'hiring'))
+        ('policy', 'posting', 'training', 'committee', 'safety', 'registration', 'pay', 'accessibility', 'hiring', 'language', 'privacy'))
 );

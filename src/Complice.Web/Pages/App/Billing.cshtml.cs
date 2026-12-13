@@ -104,7 +104,7 @@ public class BillingModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         if (!PaymentsReady || Plan.StripeCustomerId is not { } customerId) return RedirectToPage(new { culture = Culture });
-        return Redirect(await stripe.PortalUrlAsync(customerId, ReturnUrl(), cancellationToken));
+        return Redirect(await stripe.PortalUrlAsync(customerId, ReturnUrl(), cancellationToken, jurisdictionCode: Business!.JurisdictionCode));
     }
 
     private string ReturnUrl() => $"{Request.Scheme}://{Request.Host}/{Culture}/app/billing";

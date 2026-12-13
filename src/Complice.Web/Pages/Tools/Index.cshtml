@@ -11,6 +11,8 @@
         ("/Tools/VacationPay", T["VacTitle"].Value, T["VacIntro"].Value),
         ("/Tools/HolidayPay", T["HolTitle"].Value, T["HolIntro"].Value),
     };
+    // Québec (roadmap #28): only the rules quiz until the Québec calculators are built (roadmap #31).
+    if (RequestJurisdiction.Get(ViewContext.HttpContext) != "ON") tools = tools[..1];
 }
 
 <div class="row justify-content-center">

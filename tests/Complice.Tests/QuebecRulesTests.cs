@@ -1,0 +1,93 @@
+using Complice.Core.Data;
+using Complice.Core.Rules;
+using Complice.Core.Tenants;
+
+namespace Complice.Tests;
+
+/// <summary>The Québec rules (roadmap #28) against the local database: which obligations apply to which answers.</summary>
+public class QuebecRulesTests
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private readonly ObligationData _obligations = new(Connections);
+
+    private static Dictionary<string, string> Answers(
+        string headcount = "n6_9", string sector = "retail", string payroll = "no", string allInProvince = "yes") => new()
+    {
+        ["all_in_province"] = allInProvince,
+        ["headcount"] = headcount,
+        ["sector"] = sector,
+        ["unionized"] = "no",
+        ["payroll_2m"] = payroll,
+    };
+
+    private async Task<HashSet<string>> CodesAsync(Dictionary<string, string> answers, DateOnly? asOf = null) =>
+        (await _obligations.ForAnswersAsync("QC", answers, asOf)).Select(o => o.ObligationCode).ToHashSet();
+
+    [Fact]
+    public async Task Every_employer_has_the_harassment_policy_cnesst_registration_first_aid_french_and_privacy()
+    {
+        var codes = await CodesAsync(Answers(headcount: "n1_5"));
+        Assert.Superset(new HashSet<string> { "harassment_policy", "cnesst_registration", "first_aid", "french_at_work", "privacy_officer" }, codes);
+        Assert.DoesNotContain("pay_equity", codes);
+        Assert.DoesNotContain("francization", codes);
+    }
+
+    [Theory]
+    [InlineData("n6_9", new[] { "prevention_action_plan", "hs_liaison_officer" }, new[] { "prevention_program", "hs_committee", "pay_equity" })]
+    [InlineData("n10_19", new[] { "prevention_action_plan", "pay_equity" }, new[] { "prevention_program", "francization" })]
+    [InlineData("n20_24", new[] { "prevention_program", "hs_committee", "pay_equity" }, new[] { "prevention_action_plan", "hs_liaison_officer", "francization" })]
+    [InlineData("n25_49", new[] { "prevention_program", "francization" }, new[] { "prevention_action_plan" })]
+    public async Task Prevention_pay_equity_and_francization_follow_the_number_of_employees(string headcount, string[] expected, string[] absent)
+    {
+        var codes = await CodesAsync(Answers(headcount: headcount));
+        Assert.Superset(expected.ToHashSet(), codes);
+        Assert.All(absent, code => Assert.DoesNotContain(code, codes));
+    }
+
+    [Fact]
+    public async Task The_one_percent_training_rule_needs_a_payroll_over_two_million()
+    {
+        Assert.Contains("training_1pct", await CodesAsync(Answers(payroll: "yes")));
+        Assert.DoesNotContain("training_1pct", await CodesAsync(Answers(payroll: "no")));
+    }
+
+    [Fact]
+    public async Task The_prevention_mechanisms_start_on_October_1_2025()
+    {
+        Assert.DoesNotContain("prevention_action_plan", await CodesAsync(Answers(), new DateOnly(2025, 9, 30)));
+        Assert.Contains("prevention_action_plan", await CodesAsync(Answers(), new DateOnly(2025, 10, 1)));
+    }
+
+    [Fact]
+    public async Task Employees_outside_Quebec_get_no_list()
+    {
+        Assert.Empty(await CodesAsync(Answers(headcount: "n50_99", allInProvince: "no")));
+    }
+
+    [Fact]
+    public async Task Every_obligation_has_french_text_and_an_official_source()
+    {
+        var all = await _obligations.ForAnswersAsync("QC", Answers(headcount: "n25_49", sector: "construction", payroll: "yes"));
+
+        Assert.Equal(10, all.Count);   // 12 rules, less the action plan and liaison officer (under 20 only)
+        Assert.All(all, o =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(o.TitleFr));
+            Assert.False(string.IsNullOrWhiteSpace(o.SummaryFr));
+            Assert.NotEmpty(o.Sources);
+            Assert.All(o.Sources, s => Assert.Matches(
+                @"^https://(www\.legisquebec\.gouv\.qc\.ca|www\.cnesst\.gouv\.qc\.ca|www\.quebec\.ca|www\.revenuquebec\.ca|educaloi\.qc\.ca|www\.cai\.gouv\.qc\.ca)/", s.UrlEn));
+        });
+    }
+
+    [Fact]
+    public async Task Quebec_is_open_with_its_own_questions()
+    {
+        var questions = await new BusinessData(Connections).ListQuestionsAsync("QC");
+        Assert.Equal(["all_in_province", "headcount", "sector", "unionized", "payroll_2m"], questions.Select(q => q.QuestionCode));
+        Assert.All(questions, q => Assert.False(string.IsNullOrWhiteSpace(q.TextFr)));
+    }
+}

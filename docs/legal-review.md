@@ -45,6 +45,7 @@ These were written from memory and have not been checked against a source.
 - **Logs:** the draft says 30 days. Make it match the logging setting when hosting is chosen.
 - **CASL:** the draft treats "Email me this result" as an email the visitor asked for, not a commercial message. Ask the lawyer to confirm this.
 - **Harassment complaint kit:** the forms and the timeline page say the law requires an appropriate investigation and written results (OHSA s. 32.0.7), and present the 90-day and 10-day times as the Code of Practice's guidance. Ask the lawyer to check the wording of the forms, especially the results letters. Complaint cases hold only a reference and dates (AD-31).
+- **Québec (roadmap #28):** the Québec site uses the same terms, privacy policy and disclaimer, which name Ontario law and PIPEDA. Before Québec customers sign up for real, these need Québec versions: Québec law and courts, French as the version that prevails (Charter of the French language), and Law 25 (person in charge of personal information, incident register, privacy impact assessment for data sent outside Québec). This is planned in roadmap #32. Ask the lawyer to check the 12 Québec obligations as well: who each applies to (number of employees, $2M payroll), the dates in force (prevention mechanisms 2025-10-01, OQLF registration at 25 employees 2025-06-01) and the official sources listed for each.
 - **Disclaimer:** check that the wording "general information, not legal advice" is enough, for example for the termination and vacation pay calculators.
 
 ## 3. Settings to fill in

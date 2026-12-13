@@ -174,20 +174,21 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
     /// The Stripe Customer Portal: change card, see invoices, switch between monthly and yearly, cancel. A practice
     /// (<paramref name="practice"/>) gets its own settings, so it can only switch between the accountant prices.
     /// </summary>
-    public async Task<string> PortalUrlAsync(string customerId, string returnUrl, CancellationToken cancellationToken, bool practice = false)
+    public async Task<string> PortalUrlAsync(string customerId, string returnUrl, CancellationToken cancellationToken, bool practice = false, string jurisdictionCode = "ON")
     {
         var session = await new Stripe.BillingPortal.SessionService(Client).CreateAsync(new Stripe.BillingPortal.SessionCreateOptions
         {
             Customer = customerId,
             ReturnUrl = returnUrl,
-            Configuration = await PortalConfigurationIdAsync(practice ? "practice" : "business", cancellationToken),
+            Configuration = await PortalConfigurationIdAsync(practice ? "practice" : jurisdictionCode == "ON" ? "business" : $"business-{jurisdictionCode.ToLowerInvariant()}", cancellationToken),
         }, cancellationToken: cancellationToken);
         return session.Url;
     }
 
     /// <summary>
     /// The portal settings made by scripts/stripe-setup.ps1 (metadata app=complice, audience=business or practice).
-    /// A business falls back to settings with no audience (made before roadmap #26), then to Stripe's default.
+    /// Audiences: business (Ontario), business-qc (Québec, roadmap #28), practice. The Ontario business setting falls
+    /// back to the one with no audience (made before roadmap #26); otherwise Stripe's default.
     /// </summary>
     private async Task<string?> PortalConfigurationIdAsync(string audience, CancellationToken cancellationToken)
     {

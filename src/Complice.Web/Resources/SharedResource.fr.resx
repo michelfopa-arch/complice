@@ -3443,4 +3443,61 @@
   <data name="ClientsSubscribeButton" xml:space="preserve">
     <value>S’abonner</value>
   </data>
+  <data name="Tagline__QC" xml:space="preserve">
+    <value>Votre complice en conformité pour les employeurs du {0}.</value>
+  </data>
+  <data name="HomeRules__QC" xml:space="preserve">
+    <value>Voir les règles du travail pour les employeurs du {0}</value>
+  </data>
+  <data name="PublicAppliesAll__QC" xml:space="preserve">
+    <value>Tout employeur dont le personnel travaille au {0}.</value>
+  </data>
+  <data name="PublicRulesBack__QC" xml:space="preserve">
+    <value>Toutes les règles du travail pour les employeurs du {0}</value>
+  </data>
+  <data name="PublicRulesTitle__QC" xml:space="preserve">
+    <value>Règles du travail pour les employeurs du {0}</value>
+  </data>
+  <data name="PublicRulesDescription__QC" xml:space="preserve">
+    <value>Les règles de normes du travail, de santé et de sécurité, d’équité salariale, de langue française et de protection des renseignements personnels pour les employeurs du {0}, en langage clair, avec à qui chacune s’applique et sa source officielle.</value>
+  </data>
+  <data name="PublicRulesIntro__QC" xml:space="preserve">
+    <value>Les règles qui peuvent s’appliquer à une entreprise ayant du personnel au {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
+  </data>
+  <data name="QuizDescription__QC" xml:space="preserve">
+    <value>Répondez à quelques questions sur votre entreprise au Québec et obtenez la liste des règles de normes du travail, de santé et de sécurité, d’équité salariale, de langue française et de protection des renseignements personnels qui s’appliquent à vous, avec les sources officielles. Gratuit, sans compte.</value>
+  </data>
+  <data name="QuizOutsideProvince__QC" xml:space="preserve">
+    <value>Complice vise les entreprises dont tout le personnel travaille au Québec. Si une partie du personnel travaille dans une autre province, les règles de cette province s’appliquent aussi, et Complice ne peut pas encore les présenter.</value>
+  </data>
+  <data name="InviteEmailIntro__QC" xml:space="preserve">
+    <value>{0} vous invite à aider {1} à respecter les règles du travail du Québec sur Complice.</value>
+  </data>
+  <data name="InviteEmailIntroOwner__QC" xml:space="preserve">
+    <value>{0}, votre comptable, a créé {1} sur Complice pour l’aider à respecter les règles du travail du Québec. L’entreprise est prête pour vous.</value>
+  </data>
+  <data name="LegalTermsDescription__QC" xml:space="preserve">
+    <value>Les conditions d’utilisation de Complice pour les employeurs du Québec : forfaits, essai, paiement, vos données, limites du service.</value>
+  </data>
+  <data name="LegalDisclaimerDescription__QC" xml:space="preserve">
+    <value>Complice donne de l’information générale sur les règles du travail au Québec, pas des conseils juridiques.</value>
+  </data>
+  <data name="ToolsTitle__QC" xml:space="preserve">
+    <value>Outils gratuits pour les employeurs du Québec</value>
+  </data>
+  <data name="ToolsDescription__QC" xml:space="preserve">
+    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s’appliquent à vous. Les calculateurs de paie pour le Québec s’en viennent.</value>
+  </data>
+  <data name="Category_language" xml:space="preserve">
+    <value>Langue française</value>
+  </data>
+  <data name="Category_privacy" xml:space="preserve">
+    <value>Renseignements personnels</value>
+  </data>
+  <data name="CategoryHeading_language" xml:space="preserve">
+    <value>Langue française</value>
+  </data>
+  <data name="CategoryHeading_privacy" xml:space="preserve">
+    <value>Renseignements personnels</value>
+  </data>
 </root>

@@ -23,6 +23,9 @@ const sam = { name: 'Sam Lee', email: `e2e-check-sam-${suffix}@example.com` };  
 const accountant = { email: `e2e-check-cpa-${suffix}@example.com` };            // roadmap #24
 const clientOwner = { email: `e2e-check-client-${suffix}@example.com` };
 const client = `E2E check ${suffix} Client Bakery`;
+const quebecOwner = { email: `e2e-check-qc-${suffix}@example.com` };   // roadmap #28
+const quebecBusiness = `E2E check ${suffix} Dépanneur`;
+const quebecBase = (() => { const url = new URL(base); url.hostname = 'quebec.dev.localhost'; return url.origin; })();
 const failDir = path.join(path.dirname(outFile), 'failures');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
@@ -42,6 +45,7 @@ owner.context = await newContext();
 member.context = await newContext();
 accountant.context = await newContext();
 clientOwner.context = await newContext();
+quebecOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase, locale: 'en-CA' });
 const employeeBrowser = await newContext();
 
 class PathError extends Error {}
@@ -214,9 +218,9 @@ step('Suggest a question', async () => {
 });
 
 // Fills the business set-up questions and submits; lands on the dashboard.
-async function setUpBusiness(page, legalName) {
+async function setUpBusiness(page, legalName, language = 'en') {
   await page.fill('input[name=LegalName]', legalName);
-  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
+  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no' };
   const questions = [...new Set(await page.$$eval('form input[type=radio]', inputs => inputs.map(i => i.name)))];
   check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
   for (const name of questions) {
@@ -225,8 +229,27 @@ async function setUpBusiness(page, legalName) {
     await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
   }
   await submit(page, 'main form button[type=submit]');
-  check(new URL(page.url()).pathname === '/en/app', `set-up went to ${page.url()}`);
+  check(new URL(page.url()).pathname === `/${language}/app`, `set-up went to ${page.url()}`);
 }
+
+// Roadmap #28: the Québec site is the same app on another host. It opens in French even for an English browser,
+// lists Québec's rules, and a Québec business is set up with Québec's questions.
+step('Québec site: French first, Québec rules and sign-up', async () => {
+  const home = await open(quebecOwner.context, '/');
+  check(new URL(home.url()).pathname.replace(/\/$/, '') === '/fr', `/ on the Québec site went to ${home.url()}`);
+  check((await home.locator('body').innerText()).includes('Québec'), 'the Québec home page does not name Québec');
+  const rules = await open(quebecOwner.context, '/fr/obligations');
+  const count = await rules.locator('main a[href*="/obligations/"]').count();
+  check(count >= 10, `the Québec rules page lists ${count} rules`);
+  check(/équité salariale/i.test(await rules.locator('main').innerText()), 'the Québec rules page does not list pay equity');
+  const page = await signIn(quebecOwner, 'fr');
+  check(page.url().includes('/app/business'), `a new Québec user landed on ${page.url()}`);
+  check(await page.locator('input[name="Answers[payroll_2m]"]').count() > 0, 'the Québec set-up does not ask about the $2M payroll');
+  await setUpBusiness(page, quebecBusiness, 'fr');
+  const dashboard = await page.locator('main').innerText();
+  check(dashboard.includes(quebecBusiness), 'the Québec dashboard does not show the business name');
+  check(await page.locator('main a[href*="/app/obligation/francization"]').count() > 0, 'the Québec dashboard (25-49 employees) does not list francization');
+});
 
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);

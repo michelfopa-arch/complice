@@ -65,7 +65,7 @@ public class BusinessDatabaseTests : IAsyncLifetime
 
     [Fact]
     public async Task A_province_that_is_not_open_has_no_questions() =>
-        Assert.Empty(await _business.ListQuestionsAsync("QC"));
+        Assert.Empty(await _business.ListQuestionsAsync("BC"));
 
     [Fact]
     public async Task Creating_a_business_links_the_user_and_saves_the_answers()
@@ -104,7 +104,7 @@ public class BusinessDatabaseTests : IAsyncLifetime
         Assert.Equal(CreateBusinessStatus.Incomplete, (await _business.CreateAsync(_userId, "ON", "Test", "en", invalid)).Status);
 
         Assert.Equal(CreateBusinessStatus.NameRequired, (await _business.CreateAsync(_userId, "ON", "   ", "en", AllAnswers)).Status);
-        Assert.Equal(CreateBusinessStatus.JurisdictionNotOpen, (await _business.CreateAsync(_userId, "QC", "Test", "en", AllAnswers)).Status);
+        Assert.Equal(CreateBusinessStatus.JurisdictionNotOpen, (await _business.CreateAsync(_userId, "BC", "Test", "en", AllAnswers)).Status);
 
         await using var connection = await Connections.OpenAsync();
         Assert.Null(await connection.QuerySingleAsync<int?>("SELECT TenantId FROM auth.AppUser WHERE UserId = @UserId", new { UserId = _userId }));

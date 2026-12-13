@@ -3443,4 +3443,61 @@
   <data name="ClientsSubscribeButton" xml:space="preserve">
     <value>Subscribe</value>
   </data>
+  <data name="Tagline__QC" xml:space="preserve">
+    <value>Your workplace compliance sidekick for {0} employers.</value>
+  </data>
+  <data name="HomeRules__QC" xml:space="preserve">
+    <value>See the workplace rules for {0} employers</value>
+  </data>
+  <data name="PublicAppliesAll__QC" xml:space="preserve">
+    <value>Every employer whose employees work in {0}.</value>
+  </data>
+  <data name="PublicRulesBack__QC" xml:space="preserve">
+    <value>All workplace rules for {0} employers</value>
+  </data>
+  <data name="PublicRulesTitle__QC" xml:space="preserve">
+    <value>Workplace rules for {0} employers</value>
+  </data>
+  <data name="PublicRulesDescription__QC" xml:space="preserve">
+    <value>Labour standards, health and safety, pay equity, French language and privacy rules for {0} employers, in plain language, with who each one applies to and its official source.</value>
+  </data>
+  <data name="PublicRulesIntro__QC" xml:space="preserve">
+    <value>The rules that can apply to a business with employees in {0}, in plain language, with the official source of each. Which ones apply to you depends on your size and your work.</value>
+  </data>
+  <data name="QuizDescription__QC" xml:space="preserve">
+    <value>Answer a few questions about your Québec business and get the list of labour standards, health and safety, pay equity, French language and privacy rules that apply to you, with official sources. Free, no account needed.</value>
+  </data>
+  <data name="QuizOutsideProvince__QC" xml:space="preserve">
+    <value>Complice covers businesses whose employees all work in Québec. With employees in another province, the rules of that province also apply to them, and Complice can’t list them yet.</value>
+  </data>
+  <data name="InviteEmailIntro__QC" xml:space="preserve">
+    <value>{0} invites you to help keep {1} compliant with Québec workplace rules on Complice.</value>
+  </data>
+  <data name="InviteEmailIntroOwner__QC" xml:space="preserve">
+    <value>{0}, your accountant, set up {1} on Complice to keep it compliant with Québec workplace rules. It is ready for you to take over.</value>
+  </data>
+  <data name="LegalTermsDescription__QC" xml:space="preserve">
+    <value>The terms of use of Complice for Québec employers: plans, trial, payment, your data, limits of the service.</value>
+  </data>
+  <data name="LegalDisclaimerDescription__QC" xml:space="preserve">
+    <value>Complice gives general information about Québec workplace rules, not legal advice.</value>
+  </data>
+  <data name="ToolsTitle__QC" xml:space="preserve">
+    <value>Free tools for Québec employers</value>
+  </data>
+  <data name="ToolsDescription__QC" xml:space="preserve">
+    <value>Free tools for Québec employers: find which workplace rules apply to you. Pay calculators for Québec are coming.</value>
+  </data>
+  <data name="Category_language" xml:space="preserve">
+    <value>French language</value>
+  </data>
+  <data name="Category_privacy" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
+  <data name="CategoryHeading_language" xml:space="preserve">
+    <value>French language</value>
+  </data>
+  <data name="CategoryHeading_privacy" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
 </root>

@@ -30,10 +30,13 @@ public static class Cultures
         return $"/{other}{rest}{context.Request.QueryString}";
     }
 
-    /// <summary>Language for a visitor arriving at "/": saved choice, then browser language, then the province default.</summary>
+    /// <summary>Language for a visitor arriving at "/": saved choice, then (outside Québec) browser language, then the province default.</summary>
     public static string ForVisitor(HttpContext context, string jurisdictionCode)
     {
         if (context.Request.Cookies.TryGetValue(CookieName, out var saved) && IsSupported(saved)) return saved!;
+
+        // Québec is French first (roadmap #28): the browser language does not switch the first visit to English.
+        if (jurisdictionCode == "QC") return "fr";
 
         var browser = context.Request.GetTypedHeaders().AcceptLanguage
             .OrderByDescending(l => l.Quality ?? 1)

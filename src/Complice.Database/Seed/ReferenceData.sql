@@ -2,7 +2,7 @@
 MERGE [rules].[Jurisdiction] AS [target]
 USING (VALUES
     ('ON', N'Ontario', N'Ontario', 1),
-    ('QC', N'Quebec',  N'Québec',  0)   -- Québec comes later: inactive for now.
+    ('QC', N'Quebec',  N'Québec',  1)   -- Open since roadmap #28.
 ) AS [source] ([JurisdictionCode], [NameEn], [NameFr], [IsActive])
 ON [target].[JurisdictionCode] = [source].[JurisdictionCode]
 WHEN MATCHED THEN
@@ -51,7 +51,39 @@ USING (VALUES
         N'Vos travailleurs conduisent-ils des véhicules de l''entreprise ou utilisent-ils des machines ou de l''équipement?',
         NULL, NULL,
         N'This can require extra training and safety records.',
-        N'Cela peut exiger de la formation et des registres de sécurité supplémentaires.')
+        N'Cela peut exiger de la formation et des registres de sécurité supplémentaires.'),
+    -- Québec (roadmap #28). French first: the French text is the reference.
+    ('QC', 'all_in_province', 10,
+        N'Do all your employees work in Québec?',
+        N'Toutes les personnes que vous employez travaillent-elles au Québec?',
+        NULL, NULL,
+        N'Complice covers businesses whose employees all work in one province. Employees in other provinces follow different rules.',
+        N'Complice s''adresse aux entreprises dont tout le personnel travaille dans une seule province. Le personnel des autres provinces suit d''autres règles.'),
+    ('QC', 'headcount', 20,
+        N'How many people work for your business in Québec?',
+        N'Combien de personnes travaillent pour votre entreprise au Québec?',
+        N'Count full-time, part-time and seasonal employees. If you have several establishments, count the largest one for health and safety.',
+        N'Comptez le personnel à temps plein, à temps partiel et saisonnier. Si vous avez plusieurs établissements, comptez le plus grand pour la santé et la sécurité.',
+        N'Several Québec obligations start at a given number of employees: 10 for pay equity, 20 for the prevention program, 25 for francization.',
+        N'Plusieurs obligations au Québec commencent à partir d''un certain nombre de personnes : 10 pour l''équité salariale, 20 pour le programme de prévention, 25 pour la francisation.'),
+    ('QC', 'sector', 30,
+        N'What does your business mainly do?',
+        N'Quelle est l''activité principale de votre entreprise?',
+        NULL, NULL,
+        N'Some sectors, such as construction, have their own health and safety rules.',
+        N'Certains secteurs, comme la construction, ont leurs propres règles de santé et de sécurité.'),
+    ('QC', 'unionized', 40,
+        N'Are any of your employees unionized?',
+        N'Une partie de votre personnel est-elle syndiquée?',
+        NULL, NULL,
+        N'A collective agreement can add to or change some obligations.',
+        N'Une convention collective peut ajouter ou modifier certaines obligations.'),
+    ('QC', 'payroll_2m', 50,
+        N'Is your total payroll for the year over $2 million?',
+        N'Votre masse salariale de l''année dépasse-t-elle 2 millions de dollars?',
+        NULL, NULL,
+        N'Above $2 million, Québec asks you to invest at least 1% of payroll in training.',
+        N'Au-delà de 2 millions de dollars, le Québec vous demande de consacrer au moins 1 % de la masse salariale à la formation.')
 ) AS [source] ([JurisdictionCode], [QuestionCode], [SortOrder], [TextEn], [TextFr], [HintEn], [HintFr], [WhyEn], [WhyFr])
 ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
 WHEN MATCHED THEN
@@ -86,7 +118,27 @@ USING (VALUES
     ('ON', 'ai_hiring',          'yes',          10, N'Yes', N'Oui'),
     ('ON', 'ai_hiring',          'no',           20, N'No',  N'Non'),
     ('ON', 'vehicles_equipment', 'yes',          10, N'Yes', N'Oui'),
-    ('ON', 'vehicles_equipment', 'no',           20, N'No',  N'Non')
+    ('ON', 'vehicles_equipment', 'no',           20, N'No',  N'Non'),
+    ('QC', 'all_in_province',    'yes',          10, N'Yes', N'Oui'),
+    ('QC', 'all_in_province',    'no',           20, N'No, some work in another province', N'Non, certaines personnes travaillent dans une autre province'),
+    ('QC', 'headcount',          'n1_5',         10, N'1 to 5',       N'1 à 5'),
+    ('QC', 'headcount',          'n6_9',         20, N'6 to 9',       N'6 à 9'),
+    ('QC', 'headcount',          'n10_19',       25, N'10 to 19',     N'10 à 19'),
+    ('QC', 'headcount',          'n20_24',       30, N'20 to 24',     N'20 à 24'),
+    ('QC', 'headcount',          'n25_49',       40, N'25 to 49',     N'25 à 49'),
+    ('QC', 'headcount',          'n50_99',       50, N'50 to 99',     N'50 à 99'),
+    ('QC', 'headcount',          'n100_plus',    60, N'100 or more',  N'100 ou plus'),
+    ('QC', 'sector',             'food',         10, N'Restaurant, café or catering', N'Restaurant, café ou traiteur'),
+    ('QC', 'sector',             'retail',       20, N'Retail store', N'Commerce de détail'),
+    ('QC', 'sector',             'health',       30, N'Health care or clinic', N'Soins de santé ou clinique'),
+    ('QC', 'sector',             'construction', 40, N'Construction or renovation', N'Construction ou rénovation'),
+    ('QC', 'sector',             'industrial',   50, N'Manufacturing, warehouse or other industrial work', N'Fabrication, entrepôt ou autre travail industriel'),
+    ('QC', 'sector',             'office',       60, N'Office or professional services', N'Bureau ou services professionnels'),
+    ('QC', 'sector',             'other',        70, N'Other', N'Autre'),
+    ('QC', 'unionized',          'yes',          10, N'Yes', N'Oui'),
+    ('QC', 'unionized',          'no',           20, N'No',  N'Non'),
+    ('QC', 'payroll_2m',         'yes',          10, N'Yes', N'Oui'),
+    ('QC', 'payroll_2m',         'no',           20, N'No or not sure', N'Non ou je ne sais pas')
 ) AS [source] ([JurisdictionCode], [QuestionCode], [OptionCode], [SortOrder], [LabelEn], [LabelFr])
 ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
    AND [target].[OptionCode] = [source].[OptionCode]

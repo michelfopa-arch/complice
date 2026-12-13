@@ -15,11 +15,11 @@ public class DatabaseTests
         ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
 
     [Fact]
-    public async Task Jurisdiction_List_returns_Ontario_as_active()
+    public async Task Jurisdiction_List_returns_Ontario_and_Quebec_as_active()
     {
         var all = await new JurisdictionData(Connections).ListAsync(activeOnly: true);
         Assert.Contains(all, j => j.JurisdictionCode == "ON" && j.IsActive);
-        Assert.DoesNotContain(all, j => j.JurisdictionCode == "QC");
+        Assert.Contains(all, j => j.JurisdictionCode == "QC" && j.IsActive);   // open since roadmap #28
     }
 
     [Fact]

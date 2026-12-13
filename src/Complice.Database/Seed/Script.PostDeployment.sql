@@ -5,6 +5,7 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 */
 :r .\ReferenceData.sql
 :r .\ObligationsOntario.sql
+:r .\ObligationsQuebec.sql
 :r .\TemplatesOntario.sql
 :r .\TrainingOntario.sql
 :r .\PolicyQuestionsOntario.sql

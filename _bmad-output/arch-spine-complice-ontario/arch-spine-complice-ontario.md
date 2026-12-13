@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-32
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-33
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -382,6 +382,17 @@ flowchart LR
   - **Two portal settings:** `audience=business` lets a business move between Essentials and Plus, monthly and yearly; `audience=practice` lets a practice move between its two prices only.
   - **Tax:** every price is tax-exclusive. While the operator is a small supplier nothing is collected. Once registered, `stripe-setup.ps1 -RegisterGstHst` sets up Stripe Tax (head office Ontario, Canadian GST/HST registration) and `Stripe:CollectTax=true` makes Checkout ask for the billing address, accept a tax number and add the tax.
 - **Why:** roadmap item #26 (2026-12-12).
+
+### AD-33 — Québec opens on its own host with its own rules, wording and prices `[ADOPTED]`
+- **Binds:** `rules.Jurisdiction` (QC `IsActive=1`), `Seed/ObligationsQuebec.sql`, `CK_Obligation_Category`, `ProvinceLocalizer`, `Cultures.ForVisitor`, `Jurisdictions:Hosts`, `Jurisdictions:BaseUrls`, `Pages/Tools/Index`, `StripeBilling.PortalConfigurationIdAsync`, `scripts/stripe-setup.ps1`
+- **Prevents:** Ontario wording or Ontario-only tools shown to a Québec visitor; a second copy of each page for Québec; a Québec business moved onto Ontario prices in the portal.
+- **Rule:**
+  - **Host picks the province (AD-5):** complicequebec.ca (dev: `quebec.dev.localhost:7180`, covered by the dev certificate) is Québec. Same app, same database; Québec is rows: questions (incl. `payroll_2m`), 12 obligations with conditions and official sources, categories `language` and `privacy`.
+  - **Wording:** `ProvinceLocalizer` stands in for `IStringLocalizer<SharedResource>`. On a non-Ontario request it first looks for `Key__QC`, then the plain key; texts that differ by province get an override, the rest is shared.
+  - **French first:** a Québec visitor with no saved language gets French, whatever the browser says.
+  - **Ontario-only pages stay Ontario-only:** the pay calculators, job posting checker, guides and news answer 404 or are hidden on Québec until their Québec versions exist (roadmap #29 to #32). The rules quiz and the rules pages work for both.
+  - **Prices (owner decision, 2026-12-12):** Québec prices equal Ontario prices, under their own lookup keys `complice_qc_<plan>_<interval>`. The business portal for Québec is `audience=business-qc`; the practice portal covers both provinces.
+- **Why:** roadmap item #28 (2026-12-12).
 
 ## Consistency conventions
 

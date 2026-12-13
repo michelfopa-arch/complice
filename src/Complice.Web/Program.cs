@@ -63,6 +63,9 @@ builder.Services.AddSingleton<Complice.Web.Calendar.CalendarFile>();
 // French and English (AD-15). Accented letters are written as-is in the HTML, not as &#xE9; codes.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddHttpContextAccessor();
+// Québec texts where the wording differs (roadmap #28): "Key__QC" first on a Québec request.
+builder.Services.AddTransient<Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>, ProvinceLocalizer>();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddRazorPages(options =>
 {
