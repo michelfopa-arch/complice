@@ -2,22 +2,36 @@
     Shared by the browser checks (a11y-check.ps1, e2e-check.ps1, release-check.ps1): builds the web app into a
     temporary folder (so a running dev app does not get in the way), starts and stops it on a spare port, runs SQL
     against the local database and deletes what a check created. Dot-source it: . "$PSScriptRoot/lib/TestApp.ps1"
+
+    On a laptop nothing needs setting: Windows sign-in to .\SQLEXPRESS, mail and files under %LOCALAPPDATA%.
+    Elsewhere (the GitHub Actions run on Linux, .github/workflows/ci.yml) these environment variables apply:
+      COMPLICE_SQL_USER, COMPLICE_SQL_PASSWORD   a SQL login instead of Windows sign-in (sqlcmd, db-publish.ps1);
+      Email__FileFolder, Storage__LocalRoot      where the app writes its emails and files (the app reads them too);
+      COMPLICE_TEST_APP_LOGS                     a folder for the app's console output (Linux has no hidden window).
 #>
 
-$script:TestBuild = Join-Path $env:TEMP 'complice-check-build'
+$script:OnWindows = [Environment]::OSVersion.Platform -eq 'Win32NT'
+$script:TestBuild = Join-Path ([IO.Path]::GetTempPath()) 'complice-check-build'
 $script:BrowserTools = Resolve-Path (Join-Path $PSScriptRoot '../../tools/browser')
-$script:MailFolder = Join-Path $env:LOCALAPPDATA 'Complice\mail'
-$script:FileRoot = Join-Path $env:LOCALAPPDATA 'Complice\files'
+$script:MailFolder = if ($env:Email__FileFolder) { $env:Email__FileFolder } else { Join-Path $env:LOCALAPPDATA 'Complice\mail' }
+$script:FileRoot = if ($env:Storage__LocalRoot) { $env:Storage__LocalRoot } else { Join-Path $env:LOCALAPPDATA 'Complice\files' }
 
 function Invoke-TestSql([string]$Server, [string]$Database, [string]$Query) {
-    $file = Join-Path $env:TEMP "complice-check-$([guid]::NewGuid().ToString('N')).sql"
+    $file = Join-Path ([IO.Path]::GetTempPath()) "complice-check-$([guid]::NewGuid().ToString('N')).sql"
     [IO.File]::WriteAllText($file, "SET NOCOUNT ON;`r`n$Query", (New-Object Text.UTF8Encoding($true)))
+    # Windows sign-in on a laptop; elsewhere a SQL login, its password passed in SQLCMDPASSWORD, never on the command line.
+    $auth = if ($env:COMPLICE_SQL_USER) { @('-U', $env:COMPLICE_SQL_USER, '-C') } else { @('-E') }
+    $savedPassword = $env:SQLCMDPASSWORD
+    if ($env:COMPLICE_SQL_USER) { $env:SQLCMDPASSWORD = $env:COMPLICE_SQL_PASSWORD }
     try {
-        $out = (sqlcmd -S $Server -d $Database -E -I -h -1 -W -b -i $file | Out-String).Trim()
+        $out = (sqlcmd -S $Server -d $Database @auth -I -h -1 -W -b -i $file | Out-String).Trim()
         if ($LASTEXITCODE -ne 0) { throw "SQL failed: $out" }
         $out
     }
-    finally { Remove-Item $file -ErrorAction SilentlyContinue }
+    finally {
+        $env:SQLCMDPASSWORD = $savedPassword
+        Remove-Item $file -ErrorAction SilentlyContinue
+    }
 }
 
 function Install-BrowserTools {
@@ -42,9 +56,22 @@ function Start-TestApp([int]$Port, [string[]]$Operators = @()) {
     $env:Jurisdictions__BaseUrls__QC = "https://quebec.dev.localhost:$Port"
     $env:RateLimits__RequestsPerMinute = '10000'   # every path and page check comes from this one address
     for ($i = 0; $i -lt $Operators.Count; $i++) { Set-Item "env:Operator__Emails__$i" $Operators[$i] }
-    $app = Start-Process (Join-Path $script:TestBuild 'Complice.Web.exe') -WorkingDirectory $script:TestBuild -PassThru -WindowStyle Hidden
+    $start = @{ WorkingDirectory = $script:TestBuild; PassThru = $true }
+    if ($script:OnWindows) {
+        $start.FilePath = Join-Path $script:TestBuild 'Complice.Web.exe'
+        $start.WindowStyle = 'Hidden'
+    }
+    else { $start.FilePath = Join-Path $script:TestBuild 'Complice.Web' }
+    if ($env:COMPLICE_TEST_APP_LOGS) {
+        New-Item -ItemType Directory -Force -Path $env:COMPLICE_TEST_APP_LOGS | Out-Null
+        $log = Join-Path $env:COMPLICE_TEST_APP_LOGS "app-$Port-$(Get-Date -Format 'HHmmss')"
+        $start.RedirectStandardOutput = "$log.out.txt"
+        $start.RedirectStandardError = "$log.err.txt"
+    }
+    $app = Start-Process @start
+    $curl = if ($script:OnWindows) { 'curl.exe' } else { 'curl' }
     for ($i = 0; $i -lt 120; $i++) {
-        if (curl.exe -sk "https://localhost:$Port/health") { return $app }
+        if (& $curl -sk "https://localhost:$Port/health") { return $app }
         if ($app.HasExited) { throw "The app stopped while starting (exit code $($app.ExitCode))." }
         Start-Sleep -Milliseconds 500
     }
@@ -77,7 +104,7 @@ EXEC sp_set_session_context N'TenantId', $id;
 EXEC tenant.Tenant_Purge @TenantId = $id;
 DELETE FROM ops.TenantClosure WHERE TenantId = $id;
 "@ | Out-Null
-        $folder = Join-Path $script:FileRoot "tenants\$($publicId.Replace('-', '').ToLowerInvariant())"
+        $folder = Join-Path (Join-Path $script:FileRoot 'tenants') $publicId.Replace('-', '').ToLowerInvariant()
         if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
     }
     Invoke-TestSql $Server $Database @"
