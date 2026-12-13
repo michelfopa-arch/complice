@@ -20,7 +20,7 @@ function Invoke-TestSql([string]$Server, [string]$Database, [string]$Query) {
     $file = Join-Path ([IO.Path]::GetTempPath()) "complice-check-$([guid]::NewGuid().ToString('N')).sql"
     [IO.File]::WriteAllText($file, "SET NOCOUNT ON;`r`n$Query", (New-Object Text.UTF8Encoding($true)))
     # Windows sign-in on a laptop; elsewhere a SQL login, its password passed in SQLCMDPASSWORD, never on the command line.
-    $auth = if ($env:COMPLICE_SQL_USER) { @('-U', $env:COMPLICE_SQL_USER, '-C') } else { @('-E') }
+    $auth = @(if ($env:COMPLICE_SQL_USER) { '-U', $env:COMPLICE_SQL_USER, '-C' } else { '-E' })
     $savedPassword = $env:SQLCMDPASSWORD
     if ($env:COMPLICE_SQL_USER) { $env:SQLCMDPASSWORD = $env:COMPLICE_SQL_PASSWORD }
     try {
