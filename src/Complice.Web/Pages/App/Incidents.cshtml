@@ -1,0 +1,117 @@
+@page
+@model Complice.Web.Pages.App.IncidentsModel
+@using Complice.Core.Privacy
+@{
+    ViewData["Title"] = T["IncidentsTitle"];
+    var culture = Model.Culture;
+    // A refused new entry comes back with what was typed.
+    var draft = new PrivacyIncident
+    {
+        Reference = Model.IncidentId is null ? Model.Reference ?? "" : "",
+        OccurredOn = Model.IncidentId is null ? Model.OccurredOn?.ToDateTime(TimeOnly.MinValue) : null,
+        DiscoveredOn = (Model.IncidentId is null ? Model.DiscoveredOn : null)?.ToDateTime(TimeOnly.MinValue) ?? Model.Today.ToDateTime(TimeOnly.MinValue),
+        Circumstances = Model.IncidentId is null ? Model.Circumstances ?? "" : "",
+        InformationKinds = Model.IncidentId is null ? Model.InformationKinds ?? "" : "",
+        PeopleCount = Model.IncidentId is null ? Model.PeopleCount : null,
+        SeriousRisk = Model.IncidentId is null ? IncidentsModel.ParseRisk(Model.SeriousRisk) : null,
+        CaiNotifiedOn = Model.IncidentId is null ? Model.CaiNotifiedOn?.ToDateTime(TimeOnly.MinValue) : null,
+        PeopleNotifiedOn = Model.IncidentId is null ? Model.PeopleNotifiedOn?.ToDateTime(TimeOnly.MinValue) : null,
+        Measures = Model.IncidentId is null ? Model.Measures : null,
+    };
+}
+
+<h1 class="h3">@T["IncidentsTitle"]</h1>
+<p class="text-muted">@(Model.IsQuebec ? T["IncidentsIntroQuebec"] : T["IncidentsIntro"])</p>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+@if (Model.Error is { } error)
+{
+    <div class="alert alert-danger small" role="alert">@error</div>
+}
+
+<section class="border rounded p-4 bg-white mb-4" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="h5">@T["IncidentsStepsTitle"]</h2>
+    <ol class="mb-2">
+        <li>@T["IncidentsStep1"]</li>
+        <li>@T["IncidentsStep2"]</li>
+        <li>@(Model.IsQuebec ? T["IncidentsStep3Quebec"] : T["IncidentsStep3"])</li>
+        <li>@T["IncidentsStep4", Incidents.KeepYears]</li>
+    </ol>
+    @if (Model.IsQuebec)
+    {
+        <p class="small text-muted mb-0">@T["IncidentsSourceQuebec"] <a href="https://www.cai.gouv.qc.ca/" rel="noopener" target="_blank">cai.gouv.qc.ca</a></p>
+    }
+</section>
+
+<section class="mb-4" aria-labelledby="register-title">
+    <h2 id="register-title" class="h5">@T["IncidentsRegisterTitle"]</h2>
+    @if (!Model.IsOwner)
+    {
+        <p class="text-muted">@T["IncidentOwnerOnly"]</p>
+    }
+    else
+    {
+        <p class="small text-muted">@T["IncidentsRegisterHint"]</p>
+        @if (Model.Incidents.Count == 0)
+        {
+            <p class="text-muted">@T["IncidentsNone"]</p>
+        }
+        else
+        {
+            <ul class="list-group mb-3">
+                @foreach (var i in Model.Incidents)
+                {
+                    <li class="list-group-item" id="incident-@i.PrivacyIncidentId">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <div>
+                                <div class="fw-semibold">@i.Reference</div>
+                                <div class="small text-muted">@T["IncidentDiscovered", i.DiscoveredOn.ToLongText()] · @T["IncidentKeepUntil", i.KeepUntil.ToLongText()]</div>
+                            </div>
+                            <div class="small text-end">
+                                @if (i.NotificationsMissing)
+                                {
+                                    <span class="text-danger fw-semibold">@T["IncidentNotifyNow"]</span>
+                                }
+                                else if (i.RiskToAssess)
+                                {
+                                    <span class="text-warning-emphasis fw-semibold">@T["IncidentAssessRisk"]</span>
+                                }
+                                else
+                                {
+                                    <span class="text-success">@T[i.SeriousRisk == true ? "IncidentNotified" : "IncidentNoSeriousRisk"]</span>
+                                }
+                            </div>
+                        </div>
+                        <details class="mt-2 small">
+                            <summary>@T["CaseUpdate"]<span class="visually-hidden"> @i.Reference</span></summary>
+                            <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2 mt-1">
+                                <input type="hidden" name="IncidentId" value="@i.PrivacyIncidentId" />
+                                <partial name="_IncidentFields" model="@((i, Model.Today))" />
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-sm text-white bg-brand">@T["CaseSave"]</button>
+                                </div>
+                            </form>
+                            <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="mt-2">
+                                <input type="hidden" name="incidentId" value="@i.PrivacyIncidentId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["IncidentDelete"]</button>
+                            </form>
+                        </details>
+                    </li>
+                }
+            </ul>
+        }
+
+        <div class="border rounded p-3">
+            <h3 class="h6">@T["IncidentRecordTitle"]</h3>
+            <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2">
+                <partial name="_IncidentFields" model="@((draft, Model.Today))" />
+                <div class="col-12">
+                    <button type="submit" class="btn text-white bg-brand">@T["IncidentRecordButton"]</button>
+                </div>
+            </form>
+        </div>
+    }
+</section>

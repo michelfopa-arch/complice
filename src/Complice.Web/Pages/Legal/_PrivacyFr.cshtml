@@ -1,11 +1,16 @@
 @inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* The Québec site (roadmap #32): Law 25 and the Commission d'accès à l'information *@
 @* Politique de confidentialité, français. Rédigée pour la révision d'un avocat (voir docs/legal-review.md).
    À garder en phase avec _PrivacyEn et avec ce que l'application fait vraiment. *@
 
-<p>Cette politique explique quels renseignements personnels Complice recueille, pourquoi, qui y a accès, combien de temps nous les conservons et comment nous joindre. Elle suit la loi fédérale canadienne sur la protection des renseignements personnels dans le secteur privé (LPRPDE).</p>
+<p>Cette politique explique quels renseignements personnels Complice recueille, pourquoi, qui y a accès, combien de temps nous les conservons et comment nous joindre. @(qc ? "Elle suit la Loi sur la protection des renseignements personnels dans le secteur privé du Québec, modifiée par la Loi 25, et la loi fédérale canadienne (LPRPDE) lorsqu'elle s'applique." : "Elle suit la loi fédérale canadienne sur la protection des renseignements personnels dans le secteur privé (LPRPDE).")</p>
 
 <h2 class="h5">1. Qui est responsable</h2>
 <p>@Legal.OperatorName("fr") exploite Complice et est responsable des renseignements personnels décrits ici. Notre responsable de la protection des renseignements personnels répond aux questions et aux demandes à @Legal.PrivacyEmail("fr"), ou par la poste au @Legal.MailingAddress("fr").</p>
+@if (qc)
+{
+    <p>Comme le prévoit la loi québécoise, la personne responsable de la protection des renseignements personnels est la personne ayant la plus haute autorité chez @Legal.OperatorName("fr"). Elle peut être jointe à la même adresse.</p>
+}
 <p>Lorsqu'une entreprise inscrit des renseignements sur son personnel, c'est elle qui décide pourquoi ils sont recueillis; nous les conservons et les traitons pour son compte, comme fournisseur de services. Les employés qui ont des questions sur leurs renseignements devraient d'abord s'adresser à leur employeur; ils peuvent aussi nous écrire.</p>
 
 <h2 class="h5">2. Ce que nous recueillons</h2>
@@ -45,7 +50,7 @@
 
 <h2 class="h5">5. Qui les traite pour nous, et où</h2>
 <ul>
-    <li><strong>Microsoft Azure</strong> héberge l'application, la base de données, les fichiers et le service d'envoi de courriels, dans sa région Canada Central (Toronto), avec des copies de sauvegarde au Canada.</li>
+    <li><strong>Microsoft Azure</strong> héberge l'application, la base de données, les fichiers et le service d'envoi de courriels, dans sa région Canada Central (Toronto), avec des copies de sauvegarde au Canada.@(qc ? " C'est hors du Québec : avant de communiquer des renseignements personnels à l'extérieur du Québec, nous évaluons s'ils y bénéficieront d'une protection adéquate, comme l'exige la loi." : "")</li>
     <li><strong>Stripe</strong> traite les paiements. Stripe peut conserver et traiter des renseignements à l'extérieur du Canada, notamment aux États-Unis, où ils peuvent être accessibles aux autorités en vertu des lois locales.</li>
 </ul>
 <p>Ces fournisseurs agissent selon nos instructions et doivent protéger les renseignements. Nous ne communiquons de renseignements personnels à personne d'autre, sauf si la loi l'exige.</p>
@@ -66,10 +71,17 @@
 </table>
 
 <h2 class="h5">7. Comment nous les protégeons</h2>
-<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe, et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.</p>
+<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe, et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. @(qc ? "Nous tenons un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, nous avisons avec diligence la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi." : "Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.")</p>
 
 <h2 class="h5">8. Vos droits</h2>
-<p>Vous pouvez demander à voir les renseignements personnels que nous détenons à votre sujet, les faire corriger ou retirer un consentement. Écrivez à @Legal.PrivacyEmail("fr"); nous répondons dans les 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez porter plainte au <a href="https://www.priv.gc.ca/fr/" target="_blank" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>.</p>
+@if (qc)
+{
+    <p>Vous pouvez demander à voir les renseignements personnels que nous détenons à votre sujet, les faire corriger, les recevoir dans un format structuré et couramment utilisé, ou retirer un consentement. Écrivez à @Legal.PrivacyEmail("fr"); nous répondons dans les 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez porter plainte à la <a href="https://www.cai.gouv.qc.ca/" target="_blank" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+}
+else
+{
+    <p>Vous pouvez demander à voir les renseignements personnels que nous détenons à votre sujet, les faire corriger ou retirer un consentement. Écrivez à @Legal.PrivacyEmail("fr"); nous répondons dans les 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez porter plainte au <a href="https://www.priv.gc.ca/fr/" target="_blank" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>.</p>
+}
 <p>Après la connexion, la page <strong>Mon compte</strong> vous permet de changer votre adresse de connexion, de télécharger vos données et de supprimer votre compte ou de fermer votre entreprise vous-même. Les dossiers et fichiers d'une entreprise fermée sont supprimés 30 jours plus tard.</p>
 
 <h2 class="h5">9. Modifications de cette politique</h2>

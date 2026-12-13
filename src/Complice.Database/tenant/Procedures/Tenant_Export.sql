@@ -25,4 +25,7 @@ BEGIN
     WHERE p.[TenantId] = @TenantId ORDER BY p.[PolicyPurchaseId];
     SELECT [Reference], [ReceivedOn], [InvestigatorKind], [InvestigationStartedOn], [InvestigationEndedOn], [ResultsSentOn], [CreatedUtc]
     FROM [tenant].[ComplaintCase] WHERE [TenantId] = @TenantId ORDER BY [ComplaintCaseId];
+    SELECT [Reference], [OccurredOn], [DiscoveredOn], [Circumstances], [InformationKinds], [PeopleCount], [SeriousRisk],
+           [CaiNotifiedOn], [PeopleNotifiedOn], [Measures], [CreatedUtc]
+    FROM [tenant].[PrivacyIncident] WHERE [TenantId] = @TenantId ORDER BY [PrivacyIncidentId];
 END;

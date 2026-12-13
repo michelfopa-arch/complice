@@ -1,11 +1,12 @@
 @inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* The Québec site (roadmap #32) *@
 @* Terms of use, English. Drafted for a lawyer's review (see docs/legal-review.md). Keep in step with _TermsFr. *@
 
 <h2 class="h5">1. Who we are and what these terms cover</h2>
-<p>Complice is operated by @Legal.OperatorName("en") (“Complice”, “we”, “us”), @Legal.MailingAddress("en"). These terms apply to the Complice website and app for Ontario employers, including the free tools, the guides and the paid plans. By creating an account or using the service, you accept these terms on behalf of yourself and the business you represent. If you do not accept them, do not use the service.</p>
+<p>Complice is operated by @Legal.OperatorName("en") (“Complice”, “we”, “us”), @Legal.MailingAddress("en"). These terms apply to the Complice website and app for @(qc ? "Québec" : "Ontario") employers, including the free tools, the guides and the paid plans. By creating an account or using the service, you accept these terms on behalf of yourself and the business you represent. If you do not accept them, do not use the service.</p>
 
 <h2 class="h5">2. What Complice does, and what it does not do</h2>
-<p>Complice helps employers keep track of Ontario workplace rules: it lists the rules that may apply to a business, offers policy templates, collects employee signatures and keeps records. It gives general information, not legal advice. It does not replace a lawyer or the official government sources, and no lawyer-client relationship is created. Read our <a asp-page="/Legal/Disclaimer" asp-route-culture="en">disclaimer</a>.</p>
+<p>Complice helps employers keep track of @(qc ? "Québec" : "Ontario") workplace rules: it lists the rules that may apply to a business, offers policy templates, collects employee signatures and keeps records. It gives general information, not legal advice. It does not replace a lawyer or the official government sources, and no lawyer-client relationship is created. Read our <a asp-page="/Legal/Disclaimer" asp-route-culture="en">disclaimer</a>.</p>
 <p>You remain responsible for your business's compliance: for checking that each rule applies to you, for adapting templates to your workplace, and for the documents you adopt and give to employees.</p>
 
 <h2 class="h5">3. Your account</h2>
@@ -36,7 +37,7 @@
 <p>Do not use Complice to: break the law or someone else's rights; send email to people who have no work relationship with your business; upload harmful software or content that is not yours to share; try to reach another business's information; or overload, copy or take apart the service, including by automated means beyond normal use of the free tools.</p>
 
 <h2 class="h5">7. Templates, guides and tools</h2>
-<p>Templates are starting points written for Ontario workplaces. We update them when the law changes and tell you when a new version is available, but we do not guarantee that every template fits your situation or is up to date on the day you use it. The free tools give estimates of legal minimums based on the answers you give; contracts and other laws may require more.</p>
+<p>Templates are starting points written for @(qc ? "Québec" : "Ontario") workplaces. We update them when the law changes and tell you when a new version is available, but we do not guarantee that every template fits your situation or is up to date on the day you use it. The free tools give estimates of legal minimums based on the answers you give; contracts and other laws may require more.</p>
 <p>The website, the templates, the guides and the software belong to Complice. You may use, adapt and print the templates for your own business. You may not resell them or publish them as your own templates.</p>
 
 <h2 class="h5">8. Availability and changes to the service</h2>
@@ -52,7 +53,15 @@
 <p>We may update these terms. The date at the top shows the current version. For important changes, we will email account owners at least 30 days ahead. Continuing to use the service after that date means you accept the new terms.</p>
 
 <h2 class="h5">12. Governing law</h2>
-<p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. The courts of Ontario have jurisdiction.</p>
+@if (qc)
+{
+    <p>These terms are governed by the laws of Québec and the federal laws of Canada that apply there. The courts of Québec have jurisdiction.</p>
+    <p>These terms were first given to you in French, and the French version prevails. This English version is provided at your request.</p>
+}
+else
+{
+    <p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. The courts of Ontario have jurisdiction.</p>
+}
 
 <h2 class="h5">13. Language</h2>
 <p>These terms are available in English and French. Both versions have the same value.</p>

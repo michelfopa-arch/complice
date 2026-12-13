@@ -1,11 +1,12 @@
 @inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* The Québec site (roadmap #32) *@
 @* Conditions d'utilisation, français. Rédigées pour la révision d'un avocat (voir docs/legal-review.md). À garder en phase avec _TermsEn. *@
 
 <h2 class="h5">1. Qui nous sommes et ce que couvrent ces conditions</h2>
-<p>Complice est exploité par @Legal.OperatorName("fr") (« Complice », « nous »), @Legal.MailingAddress("fr"). Ces conditions s'appliquent au site et à l'application Complice pour les employeurs de l'Ontario, y compris les outils gratuits, les guides et les forfaits payants. En créant un compte ou en utilisant le service, vous acceptez ces conditions pour vous-même et pour l'entreprise que vous représentez. Si vous ne les acceptez pas, n'utilisez pas le service.</p>
+<p>Complice est exploité par @Legal.OperatorName("fr") (« Complice », « nous »), @Legal.MailingAddress("fr"). Ces conditions s'appliquent au site et à l'application Complice pour les employeurs @(qc ? "du Québec" : "de l'Ontario"), y compris les outils gratuits, les guides et les forfaits payants. En créant un compte ou en utilisant le service, vous acceptez ces conditions pour vous-même et pour l'entreprise que vous représentez. Si vous ne les acceptez pas, n'utilisez pas le service.</p>
 
 <h2 class="h5">2. Ce que Complice fait, et ce qu'il ne fait pas</h2>
-<p>Complice aide les employeurs à suivre les règles du travail de l'Ontario : il dresse la liste des règles qui peuvent s'appliquer à une entreprise, propose des modèles de politiques, recueille les signatures du personnel et conserve des registres. Il donne de l'information générale, pas des conseils juridiques. Il ne remplace ni un avocat ni les sources officielles du gouvernement, et aucune relation avocat-client n'est créée. Lisez notre <a asp-page="/Legal/Disclaimer" asp-route-culture="fr">avis de non-responsabilité</a>.</p>
+<p>Complice aide les employeurs à suivre les règles du travail @(qc ? "du Québec" : "de l'Ontario") : il dresse la liste des règles qui peuvent s'appliquer à une entreprise, propose des modèles de politiques, recueille les signatures du personnel et conserve des registres. Il donne de l'information générale, pas des conseils juridiques. Il ne remplace ni un avocat ni les sources officielles du gouvernement, et aucune relation avocat-client n'est créée. Lisez notre <a asp-page="/Legal/Disclaimer" asp-route-culture="fr">avis de non-responsabilité</a>.</p>
 <p>Vous demeurez responsable de la conformité de votre entreprise : vérifier que chaque règle s'applique à vous, adapter les modèles à votre milieu de travail, et choisir les documents que vous adoptez et remettez à votre personnel.</p>
 
 <h2 class="h5">3. Votre compte</h2>
@@ -36,7 +37,7 @@
 <p>N'utilisez pas Complice pour : enfreindre la loi ou les droits d'autrui; envoyer des courriels à des personnes qui n'ont pas de lien de travail avec votre entreprise; téléverser des logiciels nuisibles ou du contenu que vous n'avez pas le droit de partager; tenter d'accéder aux renseignements d'une autre entreprise; ou surcharger, copier ou démonter le service, y compris par des moyens automatisés au-delà d'une utilisation normale des outils gratuits.</p>
 
 <h2 class="h5">7. Modèles, guides et outils</h2>
-<p>Les modèles sont des points de départ rédigés pour les milieux de travail de l'Ontario. Nous les mettons à jour quand la loi change et vous avisons lorsqu'une nouvelle version est offerte, mais nous ne garantissons pas que chaque modèle convient à votre situation ou est à jour le jour où vous l'utilisez. Les outils gratuits donnent une estimation des minimums prévus par la loi à partir de vos réponses; les contrats et d'autres lois peuvent exiger davantage.</p>
+<p>Les modèles sont des points de départ rédigés pour les milieux de travail @(qc ? "du Québec" : "de l'Ontario"). Nous les mettons à jour quand la loi change et vous avisons lorsqu'une nouvelle version est offerte, mais nous ne garantissons pas que chaque modèle convient à votre situation ou est à jour le jour où vous l'utilisez. Les outils gratuits donnent une estimation des minimums prévus par la loi à partir de vos réponses; les contrats et d'autres lois peuvent exiger davantage.</p>
 <p>Le site, les modèles, les guides et le logiciel appartiennent à Complice. Vous pouvez utiliser, adapter et imprimer les modèles pour votre propre entreprise. Vous ne pouvez pas les revendre ni les publier comme vos propres modèles.</p>
 
 <h2 class="h5">8. Disponibilité et changements au service</h2>
@@ -52,7 +53,15 @@
 <p>Nous pouvons mettre ces conditions à jour. La date en haut de la page indique la version en vigueur. Pour les changements importants, nous aviserons par courriel les personnes propriétaires de comptes au moins 30 jours à l'avance. Continuer d'utiliser le service après cette date signifie que vous acceptez les nouvelles conditions.</p>
 
 <h2 class="h5">12. Droit applicable</h2>
-<p>Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Les tribunaux de l'Ontario sont compétents.</p>
+@if (qc)
+{
+    <p>Ces conditions sont régies par les lois du Québec et les lois fédérales du Canada qui s'y appliquent. Les tribunaux du Québec sont compétents.</p>
+    <p>Ces conditions sont rédigées en français, et la version française prévaut. Une version anglaise est offerte aux personnes qui la demandent.</p>
+}
+else
+{
+    <p>Ces conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Les tribunaux de l'Ontario sont compétents.</p>
+}
 
 <h2 class="h5">13. Langue</h2>
 <p>Ces conditions sont offertes en français et en anglais. Les deux versions ont la même valeur.</p>

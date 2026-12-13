@@ -6,7 +6,7 @@ using Complice.Core.Rules;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 20 for Ontario and 6 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 20 for Ontario and 8 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -19,13 +19,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_20_Ontario_guides_and_the_6_Quebec_guides()
+    public void Loads_the_20_Ontario_guides_and_the_8_Quebec_guides()
     {
-        Assert.Equal(26, Library.All.Count);
+        Assert.Equal(28, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 20), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 6), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 8), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(52, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(56, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -95,7 +95,7 @@ public partial class GuideTests
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(26, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(28, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

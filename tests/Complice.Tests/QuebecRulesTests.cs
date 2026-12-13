@@ -94,7 +94,7 @@ public class QuebecRulesTests
             FROM rules.Template t WHERE t.JurisdictionCode = 'QC' ORDER BY t.SortOrder
             """)).ToList();
 
-        Assert.Equal(["harassment_policy", "prevention_action_plan", "prevention_program"], templates.Select(t => t.TemplateCode));
+        Assert.Equal(["harassment_policy", "prevention_action_plan", "prevention_program", "privacy_policy"], templates.Select(t => t.TemplateCode));
         Assert.All(templates, t => Assert.True(t.HasObligation, t.TemplateCode));
         Assert.Equal(4, await connection.QuerySingleAsync<int>(
             "SELECT COUNT(*) FROM rules.PolicyQuestion WHERE JurisdictionCode = 'QC' AND TemplateCode = 'harassment_policy'"));

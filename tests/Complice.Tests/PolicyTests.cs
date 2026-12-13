@@ -106,6 +106,7 @@ public class PolicyDatabaseTests : IAsyncLifetime
     [InlineData("QC", "harassment_policy")]          // roadmap #29
     [InlineData("QC", "prevention_action_plan")]
     [InlineData("QC", "prevention_program")]
+    [InlineData("QC", "privacy_policy")]            // roadmap #32
     public async Task Every_blank_of_both_languages_is_a_field_or_filled_by_the_app(string jurisdiction, string code)
     {
         var template = await _policies.GetVersionAsync(jurisdiction, code);

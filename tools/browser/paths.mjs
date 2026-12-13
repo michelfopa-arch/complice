@@ -323,11 +323,38 @@ step('Québec: free calculators and guides', async () => {
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 6, 'the Québec guides page does not list the 6 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 8, 'the Québec guides page does not list the 8 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
   check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
+// Roadmap #32: Law 25 and the French language. The Québec site's terms follow Québec law with French prevailing; a
+// Québec owner keeps the confidentiality incident register, sees a serious incident still to notify, and finds the
+// privacy policy template and the Law 25 guide.
+step('Québec: Law 25 register, privacy policy and legal pages', async () => {
+  const terms = await (await open(quebecOwner.context, '/en/terms')).locator('main').innerText();
+  check(terms.includes('courts of Québec') && terms.includes('French version prevails'), 'the Québec terms do not follow Québec law with French prevailing');
+  const privacy = await (await open(quebecOwner.context, '/fr/privacy')).locator('main').innerText();
+  check(privacy.includes('Commission d’accès à l’information') || privacy.includes("Commission d'accès à l'information"), 'the Québec privacy page does not name the CAI');
+
+  const page = await open(quebecOwner.context, '/fr/app/incidents');
+  const form = 'form[action*="handler=Save"]:has(#incident0-ref)';
+  await page.fill(`${form} #incident0-ref`, `Portable perdu ${suffix}`);
+  await page.fill(`${form} #incident0-what`, 'Portable oublié dans l’autobus');
+  await page.fill(`${form} #incident0-kinds`, 'Noms et adresses du personnel');
+  await page.check(`${form} #incident0-risk-yes`);
+  await submit(page, `${form} button[type=submit]`);
+  await expectAlert(page, 'info');
+  check((await page.locator('main').innerText()).includes('Risque sérieux : avis à envoyer'), 'a serious incident without notices is not flagged');
+  const dashboard = await (await open(quebecOwner.context, '/fr/app')).locator('main').innerText();
+  check(dashboard.includes('1 incident(s) à évaluer ou à aviser'), 'the Québec dashboard does not count the incident to notify');
+
+  const template = await (await open(quebecOwner.context, '/fr/app/policy/privacy_policy')).locator('main').innerText();
+  check(template.includes('Politique de protection des renseignements personnels'), 'the Québec privacy policy template does not open');
+  const guide = await (await open(quebecOwner.context, '/fr/guides/loi-25-renseignements-personnels-quebec')).locator('main').innerText();
+  check(guide.includes('registre des incidents'), 'the Law 25 guide does not mention the incident register');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
 step('Sign up and set up the business', async () => {

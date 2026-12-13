@@ -1,0 +1,63 @@
+@using Complice.Core.Privacy
+@model (PrivacyIncident Incident, DateOnly Today)
+@{
+    // The fields of a confidentiality incident (roadmap #32). Ids carry the entry so several forms on one page stay distinct.
+    var i = Model.Incident;
+    var p = $"incident{i.PrivacyIncidentId}-";
+    var max = Model.Today.ToString("yyyy-MM-dd");
+    string? D(DateTime? d) => d?.ToString("yyyy-MM-dd");
+    var discovered = i.PrivacyIncidentId == 0 && i.DiscoveredOn == default ? null : D(i.DiscoveredOn);
+}
+<div class="col-sm-6">
+    <label class="form-label small" for="@(p)ref">@T["CaseReference"]</label>
+    <input class="form-control" id="@(p)ref" name="Reference" value="@i.Reference" maxlength="40" required autocomplete="off" aria-describedby="@(p)ref-hint" />
+    <div class="form-text" id="@(p)ref-hint">@T["IncidentReferenceHint"]</div>
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)occurred">@T["IncidentOccurredOn"]</label>
+    <input class="form-control" type="date" id="@(p)occurred" name="OccurredOn" value="@D(i.OccurredOn)" max="@max" />
+</div>
+<div class="col-sm-6 col-lg-3">
+    <label class="form-label small" for="@(p)discovered">@T["IncidentDiscoveredOn"]</label>
+    <input class="form-control" type="date" id="@(p)discovered" name="DiscoveredOn" value="@(discovered ?? max)" max="@max" required />
+</div>
+<div class="col-12">
+    <label class="form-label small" for="@(p)what">@T["IncidentCircumstances"]</label>
+    <textarea class="form-control" id="@(p)what" name="Circumstances" rows="3" maxlength="1000" required aria-describedby="@(p)what-hint">@i.Circumstances</textarea>
+    <div class="form-text" id="@(p)what-hint">@T["IncidentCircumstancesHint"]</div>
+</div>
+<div class="col-sm-8">
+    <label class="form-label small" for="@(p)kinds">@T["IncidentInformationKinds"]</label>
+    <input class="form-control" id="@(p)kinds" name="InformationKinds" value="@i.InformationKinds" maxlength="500" required aria-describedby="@(p)kinds-hint" />
+    <div class="form-text" id="@(p)kinds-hint">@T["IncidentInformationKindsHint"]</div>
+</div>
+<div class="col-sm-4">
+    <label class="form-label small" for="@(p)count">@T["IncidentPeopleCount"]</label>
+    <input class="form-control" type="number" min="0" id="@(p)count" name="PeopleCount" value="@i.PeopleCount" />
+</div>
+<div class="col-12">
+    <fieldset>
+        <legend class="form-label small mb-1">@T["IncidentSeriousRisk"]</legend>
+        <div class="form-text mt-0 mb-1">@T["IncidentSeriousRiskHint"]</div>
+        @foreach (var (value, key) in new[] { ("", "IncidentRiskUnknown"), ("yes", "IncidentRiskYes"), ("no", "IncidentRiskNo") })
+        {
+            var selected = (value == "yes" && i.SeriousRisk == true) || (value == "no" && i.SeriousRisk == false) || (value == "" && i.SeriousRisk is null);
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="SeriousRisk" id="@(p)risk-@(value == "" ? "unknown" : value)" value="@value" checked="@selected" />
+                <label class="form-check-label small" for="@(p)risk-@(value == "" ? "unknown" : value)">@T[key]</label>
+            </div>
+        }
+    </fieldset>
+</div>
+<div class="col-sm-6">
+    <label class="form-label small" for="@(p)cai">@T["IncidentCaiNotifiedOn"]</label>
+    <input class="form-control" type="date" id="@(p)cai" name="CaiNotifiedOn" value="@D(i.CaiNotifiedOn)" max="@max" />
+</div>
+<div class="col-sm-6">
+    <label class="form-label small" for="@(p)people">@T["IncidentPeopleNotifiedOn"]</label>
+    <input class="form-control" type="date" id="@(p)people" name="PeopleNotifiedOn" value="@D(i.PeopleNotifiedOn)" max="@max" />
+</div>
+<div class="col-12">
+    <label class="form-label small" for="@(p)measures">@T["IncidentMeasures"]</label>
+    <textarea class="form-control" id="@(p)measures" name="Measures" rows="2" maxlength="1000">@i.Measures</textarea>
+</div>

@@ -28,6 +28,7 @@ BEGIN
     DELETE FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId;
     DELETE FROM [billing].[PolicyPurchase] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[ComplaintCase] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[PrivacyIncident] WHERE [TenantId] = @TenantId;
     DELETE FROM [billing].[Subscription] WHERE [TenantId] = @TenantId;
     DELETE FROM [billing].[StripeEvent] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ContactMessage] WHERE [TenantId] = @TenantId;

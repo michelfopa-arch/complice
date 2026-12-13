@@ -188,6 +188,17 @@ else
         <a asp-page="/App/Complaints" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashComplaintsButton"]</a>
     </div>
 
+    @if (business.JurisdictionCode == "QC")
+    {
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["DashIncidentsTitle"]</div>
+                <div class="small @(Model.IncidentsToHandle > 0 ? "text-danger fw-semibold" : "text-muted")">@(Model.IncidentsToHandle > 0 ? T["DashIncidentsToHandle", Model.IncidentsToHandle] : T["DashIncidentsHint"])</div>
+            </div>
+            <a asp-page="/App/Incidents" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashIncidentsButton"]</a>
+        </div>
+    }
+
     <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
         <div class="flex-grow-1">
             <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>

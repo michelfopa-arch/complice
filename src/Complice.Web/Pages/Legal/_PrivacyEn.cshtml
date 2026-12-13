@@ -1,11 +1,16 @@
 @inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* The Québec site (roadmap #32): Law 25 and the Commission d'accès à l'information *@
 @* Privacy policy, English. Drafted for a lawyer's review (see docs/legal-review.md). Keep in step with _PrivacyFr
    and with what the app really does: retention periods match ops.Retention_Purge and the newsletter and tool rules. *@
 
-<p>This policy explains what personal information Complice collects, why, who sees it, how long we keep it and how to reach us. It follows Canada's federal privacy law for businesses (PIPEDA).</p>
+<p>This policy explains what personal information Complice collects, why, who sees it, how long we keep it and how to reach us. @(qc ? "It follows Québec's Act respecting the protection of personal information in the private sector, as amended by Law 25, and Canada's federal privacy law (PIPEDA) where it applies." : "It follows Canada's federal privacy law for businesses (PIPEDA).")</p>
 
 <h2 class="h5">1. Who is responsible</h2>
 <p>@Legal.OperatorName("en") operates Complice and is responsible for the personal information described here. Our privacy contact answers questions and requests at @Legal.PrivacyEmail("en"), or by mail at @Legal.MailingAddress("en").</p>
+@if (qc)
+{
+    <p>As the Québec law provides, the person in charge of the protection of personal information is the person with the highest authority at @Legal.OperatorName("en"). They can be reached at the same address.</p>
+}
 <p>When a business enters information about its employees, the business decides why it is collected; we keep and process it on the business's behalf, as its service provider. Employees with questions about their information should ask their employer first; they can also write to us.</p>
 
 <h2 class="h5">2. What we collect</h2>
@@ -45,7 +50,7 @@
 
 <h2 class="h5">5. Who processes it for us, and where</h2>
 <ul>
-    <li><strong>Microsoft Azure</strong> hosts the app, the database, the files and the email sending service, in its Canada Central region (Toronto), with backup copies in Canada.</li>
+    <li><strong>Microsoft Azure</strong> hosts the app, the database, the files and the email sending service, in its Canada Central region (Toronto), with backup copies in Canada.@(qc ? " This is outside Québec: before personal information is communicated outside Québec, we assess whether it will be adequately protected, as the law requires." : "")</li>
     <li><strong>Stripe</strong> processes payments. Stripe may store and process information outside Canada, including in the United States, where it may be accessible to authorities under local law.</li>
 </ul>
 <p>These providers act on our instructions and must protect the information. We share personal information with no one else, unless the law requires it.</p>
@@ -66,10 +71,17 @@
 </table>
 
 <h2 class="h5">7. How we protect it</h2>
-<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords, and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.</p>
+<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords, and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. @(qc ? "We keep a register of confidentiality incidents. If an incident presents a risk of serious injury, we promptly notify the Commission d'accès à l'information and the people affected, as the law requires." : "If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.")</p>
 
 <h2 class="h5">8. Your rights</h2>
-<p>You can ask to see the personal information we hold about you, have it corrected, or withdraw a consent. Write to @Legal.PrivacyEmail("en"); we answer within 30 days. If you are not satisfied, you can complain to the <a href="https://www.priv.gc.ca/en/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+@if (qc)
+{
+    <p>You can ask to see the personal information we hold about you, have it corrected, receive it in a structured and commonly used format, or withdraw a consent. Write to @Legal.PrivacyEmail("en"); we answer within 30 days. If you are not satisfied, you can complain to the <a href="https://www.cai.gouv.qc.ca/" target="_blank" rel="noopener">Commission d'accès à l'information du Québec</a>.</p>
+}
+else
+{
+    <p>You can ask to see the personal information we hold about you, have it corrected, or withdraw a consent. Write to @Legal.PrivacyEmail("en"); we answer within 30 days. If you are not satisfied, you can complain to the <a href="https://www.priv.gc.ca/en/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+}
 <p>Signed in, the <strong>My account</strong> page lets you change your sign-in email, download your data, and delete your account or close your business yourself. A closed business's records and files are deleted 30 days later.</p>
 
 <h2 class="h5">9. Changes to this policy</h2>

@@ -19,7 +19,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
     BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
+    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.IncidentData incidents, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -36,6 +36,8 @@ public class IndexModel(
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
     /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
     public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> OpenComplaints { get; private set; } = [];
+    /// <summary>Confidentiality incidents whose risk is not assessed or whose notifications are missing (roadmap #32).</summary>
+    public int IncidentsToHandle { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     public const string ReminderMessageKey = "ReminderMessage";
@@ -80,6 +82,8 @@ public class IndexModel(
         }
 
         OpenComplaints = (await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(c => c.IsOpen).ToList();
+        if (Business.JurisdictionCode == "QC")
+            IncidentsToHandle = (await incidents.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Count(i => i.NotificationsMissing || i.RiskToAssess);
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
         JustSaved = TempData[BusinessModel.SavedKey] is true;

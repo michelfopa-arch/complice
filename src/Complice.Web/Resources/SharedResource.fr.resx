@@ -3737,4 +3737,151 @@
   <data name="GuidesIntro__QC" xml:space="preserve">
     <value>Des réponses courtes aux questions que les employeurs du Québec posent le plus, chacune avec la source officielle et un outil ou un modèle gratuit pour passer à l’action.</value>
   </data>
+  <data name="IncidentsTitle" xml:space="preserve">
+    <value>Registre des incidents de confidentialité</value>
+  </data>
+  <data name="IncidentsIntro" xml:space="preserve">
+    <value>Notez chaque fois que des renseignements personnels sur votre personnel ou votre clientèle sont perdus, ou consultés, utilisés ou communiqués sans autorisation. C'est une bonne pratique, et c'est obligatoire pour les entreprises du Québec.</value>
+  </data>
+  <data name="IncidentsIntroQuebec" xml:space="preserve">
+    <value>La loi sur la protection des renseignements personnels dans le secteur privé, modifiée par la Loi 25, demande à chaque entreprise de tenir un registre des incidents de confidentialité : tout accès, toute utilisation ou toute communication de renseignements personnels que la loi n'autorise pas, et toute perte de ces renseignements. Notez ici chaque incident, même mineur.</value>
+  </data>
+  <data name="IncidentsStepsTitle" xml:space="preserve">
+    <value>Quoi faire quand ça arrive</value>
+  </data>
+  <data name="IncidentsStep1" xml:space="preserve">
+    <value>Agissez tout de suite pour diminuer le risque de préjudice et éviter que ça se reproduise : récupérez les renseignements, changez les mots de passe, coupez les accès.</value>
+  </data>
+  <data name="IncidentsStep2" xml:space="preserve">
+    <value>Évaluez le risque : la sensibilité des renseignements, ce qu'on pourrait en faire et la probabilité qu'ils soient mal utilisés.</value>
+  </data>
+  <data name="IncidentsStep3" xml:space="preserve">
+    <value>Si le risque de préjudice sérieux est réel, avisez rapidement les personnes concernées et vérifiez quelle autorité de protection des renseignements personnels vous devez aviser.</value>
+  </data>
+  <data name="IncidentsStep3Quebec" xml:space="preserve">
+    <value>S'il y a un risque de préjudice sérieux, avisez avec diligence la Commission d'accès à l'information et les personnes concernées, avec le formulaire de la Commission.</value>
+  </data>
+  <data name="IncidentsStep4" xml:space="preserve">
+    <value>Notez l'incident ici et gardez-le au moins {0} ans après en avoir pris connaissance. La Commission peut demander à voir le registre.</value>
+  </data>
+  <data name="IncidentsSourceQuebec" xml:space="preserve">
+    <value>Formulaires et explications de la Commission d'accès à l'information :</value>
+  </data>
+  <data name="IncidentsRegisterTitle" xml:space="preserve">
+    <value>Votre registre</value>
+  </data>
+  <data name="IncidentOwnerOnly" xml:space="preserve">
+    <value>Seule la personne propriétaire de l'entreprise peut voir et tenir le registre.</value>
+  </data>
+  <data name="IncidentsRegisterHint" xml:space="preserve">
+    <value>Utilisez une référence, pas de noms. Décrivez l'incident sans recopier les renseignements personnels eux-mêmes.</value>
+  </data>
+  <data name="IncidentsNone" xml:space="preserve">
+    <value>Aucun incident noté.</value>
+  </data>
+  <data name="IncidentDiscovered" xml:space="preserve">
+    <value>Pris connaissance le {0}</value>
+  </data>
+  <data name="IncidentKeepUntil" xml:space="preserve">
+    <value>à garder jusqu'au {0}</value>
+  </data>
+  <data name="IncidentNotifyNow" xml:space="preserve">
+    <value>Risque sérieux : avis à envoyer</value>
+  </data>
+  <data name="IncidentAssessRisk" xml:space="preserve">
+    <value>Risque à évaluer</value>
+  </data>
+  <data name="IncidentNotified" xml:space="preserve">
+    <value>Avis envoyés</value>
+  </data>
+  <data name="IncidentNoSeriousRisk" xml:space="preserve">
+    <value>Aucun risque de préjudice sérieux</value>
+  </data>
+  <data name="IncidentDelete" xml:space="preserve">
+    <value>Supprimer cet incident</value>
+  </data>
+  <data name="IncidentRecordTitle" xml:space="preserve">
+    <value>Noter un incident</value>
+  </data>
+  <data name="IncidentRecordButton" xml:space="preserve">
+    <value>Noter l'incident</value>
+  </data>
+  <data name="IncidentReferenceHint" xml:space="preserve">
+    <value>Par exemple : « Portable perdu, mars ». Aucun nom.</value>
+  </data>
+  <data name="IncidentOccurredOn" xml:space="preserve">
+    <value>Date de l'incident (si connue)</value>
+  </data>
+  <data name="IncidentDiscoveredOn" xml:space="preserve">
+    <value>Date où vous l'avez appris</value>
+  </data>
+  <data name="IncidentCircumstances" xml:space="preserve">
+    <value>Ce qui s'est passé</value>
+  </data>
+  <data name="IncidentCircumstancesHint" xml:space="preserve">
+    <value>Les circonstances, et comment vous l'avez appris.</value>
+  </data>
+  <data name="IncidentInformationKinds" xml:space="preserve">
+    <value>Types de renseignements touchés</value>
+  </data>
+  <data name="IncidentInformationKindsHint" xml:space="preserve">
+    <value>Par exemple : adresses, numéros d'assurance sociale, renseignements bancaires.</value>
+  </data>
+  <data name="IncidentPeopleCount" xml:space="preserve">
+    <value>Nombre de personnes concernées</value>
+  </data>
+  <data name="IncidentSeriousRisk" xml:space="preserve">
+    <value>Y a-t-il un risque de préjudice sérieux?</value>
+  </data>
+  <data name="IncidentSeriousRiskHint" xml:space="preserve">
+    <value>Pensez à la sensibilité des renseignements, à ce qu'on pourrait en faire et à la probabilité d'une mauvaise utilisation.</value>
+  </data>
+  <data name="IncidentRiskUnknown" xml:space="preserve">
+    <value>Pas encore évalué</value>
+  </data>
+  <data name="IncidentRiskYes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="IncidentRiskNo" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="IncidentCaiNotifiedOn" xml:space="preserve">
+    <value>Date de l'avis à la Commission</value>
+  </data>
+  <data name="IncidentPeopleNotifiedOn" xml:space="preserve">
+    <value>Date de l'avis aux personnes concernées</value>
+  </data>
+  <data name="IncidentMeasures" xml:space="preserve">
+    <value>Mesures prises</value>
+  </data>
+  <data name="IncidentDatesInvalid" xml:space="preserve">
+    <value>Vérifiez les dates : aucune dans le futur, l'incident au plus tard le jour où vous l'avez appris, et les avis à partir de ce jour.</value>
+  </data>
+  <data name="IncidentDetailsRequired" xml:space="preserve">
+    <value>Décrivez ce qui s'est passé et les types de renseignements touchés.</value>
+  </data>
+  <data name="IncidentNotFound" xml:space="preserve">
+    <value>Cet incident n'est plus dans le registre.</value>
+  </data>
+  <data name="IncidentRecorded" xml:space="preserve">
+    <value>Incident « {0} » noté.</value>
+  </data>
+  <data name="IncidentSaved" xml:space="preserve">
+    <value>Incident « {0} » enregistré.</value>
+  </data>
+  <data name="IncidentDeleted" xml:space="preserve">
+    <value>Incident supprimé.</value>
+  </data>
+  <data name="DashIncidentsTitle" xml:space="preserve">
+    <value>Incidents de confidentialité (Loi 25)</value>
+  </data>
+  <data name="DashIncidentsToHandle" xml:space="preserve">
+    <value>{0} incident(s) à évaluer ou à aviser.</value>
+  </data>
+  <data name="DashIncidentsHint" xml:space="preserve">
+    <value>Tenez un registre de chaque incident touchant des renseignements personnels, même mineur.</value>
+  </data>
+  <data name="DashIncidentsButton" xml:space="preserve">
+    <value>Ouvrir le registre</value>
+  </data>
 </root>

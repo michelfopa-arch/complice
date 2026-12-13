@@ -1,5 +1,6 @@
 -- Québec policy templates (AD-6, roadmap #29), French first. Written from the Act respecting labour standards
--- (s. 81.18 and 81.19, as listed by the CNESST), the Act respecting occupational health and safety and the
+-- (s. 81.18 and 81.19, as listed by the CNESST), the Act respecting occupational health and safety, the private-sector
+-- privacy act as amended by Law 25 (s. 3.1 to 3.8, 8, 27, 28.1, 17 and 32; roadmap #32) and the
 -- CNESST pages on the prevention program and the action plan, December 2026. Information and tools, not legal advice.
 -- No GO statements: this file is included by :r. Safe to run again. Its variables are prefixed Qc so they never
 -- clash with the Ontario file in the same batch.
@@ -13,7 +14,8 @@ DECLARE @QcTemplate TABLE ([Code] VARCHAR(60), [ObligationCode] VARCHAR(60), [So
 INSERT INTO @QcTemplate VALUES
     ('harassment_policy',      'harassment_policy',      10, N'Psychological and sexual harassment prevention policy', N'Politique de prévention et de prise en charge du harcèlement psychologique'),
     ('prevention_action_plan', 'prevention_action_plan', 20, N'Health and safety action plan',                         N'Plan d''action en santé et en sécurité du travail'),
-    ('prevention_program',     'prevention_program',     30, N'Prevention program',                                    N'Programme de prévention');
+    ('prevention_program',     'prevention_program',     30, N'Prevention program',                                    N'Programme de prévention'),
+    ('privacy_policy',         'privacy_officer',        40, N'Personal information protection policy',                N'Politique de protection des renseignements personnels');
 
 MERGE [rules].[Template] AS [target]
 USING @QcTemplate AS [source]
@@ -234,7 +236,73 @@ Le service de premiers secours respecte le Règlement sur les normes minimales d
 Notre politique de prévention et de prise en charge des situations de harcèlement psychologique fait partie intégrante de ce programme de prévention.
 ## Mise à jour
 Ce programme est tenu à jour avec le comité de santé et de sécurité et révisé au moins une fois par année.
-Adopté par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.');
+Adopté par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.'),
+('privacy_policy', '2026.1', '2026-12-13',
+N'## Personal Information Protection Policy
+{{business_name}} collects and uses personal information about its staff, job applicants and customers. This policy sets out how we protect it, as the Act respecting the protection of personal information in the private sector requires. It applies to everyone who works for the business.
+## Person in charge
+{{officer_name}}, {{officer_title}}, is in charge of protecting personal information at {{business_name}}. You can reach this person at: {{officer_contact}}. They see that this policy is followed, answer requests and complaints, keep the confidentiality incident register, and assess the privacy risks of new projects that involve personal information.
+## Information we collect
+{{information_collected}}
+## Why we collect it
+{{purposes}}
+We collect only the information we need for these purposes, and we say why when we collect it. We use and share it only for these purposes, unless the person concerned consents or the law allows it.
+## Who can see it
+- Only staff who need the information to do their work can see it.
+- Paper files are kept locked; computer files are protected by passwords and access rights.
+- Service providers who handle information for us sign a written contract that protects it.
+## Information outside Québec
+{{outside_quebec}}
+Before personal information is communicated outside Québec, we assess whether it will be adequately protected there, and the protection is set out in a written agreement.
+## How long we keep it
+{{retention}}
+When we no longer need information, we destroy it securely or anonymize it.
+## Your rights
+- You can ask to see the personal information we hold about you, and to have it corrected.
+- You can ask us to stop distributing your information, or to remove a link to it, in the cases the law provides.
+- You can ask for the computerized information you gave us in a structured, commonly used technological format.
+- You can withdraw your consent, subject to the law.
+Send your request in writing to the person in charge. We answer within 30 days.
+## Confidentiality incidents
+Anyone who learns that personal information has been lost, or accessed, used or shared without authorization, tells the person in charge right away. We take reasonable measures to reduce the risk of injury and record every incident in our register. If there is a risk of serious injury, we notify the Commission d''accès à l''information and the people concerned promptly.
+## Complaints
+Send a complaint about how we handle personal information to the person in charge, who answers promptly. If you are not satisfied, you can contact the Commission d''accès à l''information.
+## Publication and review
+This policy is published on our website, if we have one, in clear and simple terms, and given to staff. It is reviewed at least once a year.
+Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.',
+N'## Politique de protection des renseignements personnels
+{{business_name}} recueille et utilise des renseignements personnels sur son personnel, les personnes candidates et sa clientèle. Cette politique explique comment nous les protégeons, comme l''exige la Loi sur la protection des renseignements personnels dans le secteur privé. Elle s''applique à toutes les personnes qui travaillent pour l''entreprise.
+## Personne responsable
+{{officer_name}}, {{officer_title}}, est la personne responsable de la protection des renseignements personnels de {{business_name}}. Vous pouvez la joindre à : {{officer_contact}}. Elle veille au respect de cette politique, répond aux demandes et aux plaintes, tient le registre des incidents de confidentialité et évalue les facteurs relatifs à la vie privée des nouveaux projets qui touchent des renseignements personnels.
+## Renseignements que nous recueillons
+{{information_collected}}
+## Pourquoi nous les recueillons
+{{purposes}}
+Nous recueillons seulement les renseignements nécessaires à ces fins, et nous disons pourquoi au moment de les recueillir. Nous les utilisons et les communiquons seulement à ces fins, sauf si la personne concernée y consent ou si la loi le permet.
+## Qui peut les consulter
+- Seules les personnes qui ont besoin des renseignements pour leur travail peuvent les consulter.
+- Les dossiers papier sont gardés sous clé; les dossiers informatiques sont protégés par des mots de passe et des droits d''accès.
+- Les fournisseurs qui traitent des renseignements pour nous signent un contrat écrit qui les protège.
+## Renseignements à l''extérieur du Québec
+{{outside_quebec}}
+Avant de communiquer des renseignements personnels à l''extérieur du Québec, nous évaluons s''ils y bénéficieront d''une protection adéquate, et cette protection est prévue dans une entente écrite.
+## Combien de temps nous les conservons
+{{retention}}
+Quand nous n''avons plus besoin des renseignements, nous les détruisons de façon sécuritaire ou les anonymisons.
+## Vos droits
+- Vous pouvez demander à consulter les renseignements personnels que nous détenons sur vous et à les faire corriger.
+- Vous pouvez demander que nous cessions de diffuser vos renseignements, ou que nous désindexions un lien qui y mène, dans les cas prévus par la loi.
+- Vous pouvez demander les renseignements informatisés que vous nous avez fournis dans un format technologique structuré et couramment utilisé.
+- Vous pouvez retirer votre consentement, sous réserve de la loi.
+Envoyez votre demande par écrit à la personne responsable. Nous répondons dans un délai de 30 jours.
+## Incidents de confidentialité
+Toute personne qui apprend que des renseignements personnels ont été perdus, ou consultés, utilisés ou communiqués sans autorisation, avise immédiatement la personne responsable. Nous prenons les mesures raisonnables pour diminuer le risque de préjudice et notons chaque incident dans notre registre. S''il y a un risque de préjudice sérieux, nous avisons avec diligence la Commission d''accès à l''information et les personnes concernées.
+## Plaintes
+Adressez toute plainte sur notre façon de traiter les renseignements personnels à la personne responsable, qui y répond avec diligence. Si la réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d''accès à l''information.
+## Publication et révision
+Cette politique est publiée sur notre site Web, si nous en avons un, en termes simples et clairs, et remise au personnel. Elle est révisée au moins une fois par année.
+Adoptée par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.')
+;
 
 -- Insert-only: a version that exists is never changed.
 INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr])
@@ -290,7 +358,18 @@ INSERT INTO @QcTemplateField VALUES
     ('prevention_program', '2026.1', 'hazardous_products', 80, N'Hazardous materials used or kept', N'Matières dangereuses utilisées ou entreposées', N'One product a line, for example: - Degreaser (cleaning). If none, write: None.', N'Un produit par ligne, par exemple : - Dégraissant (entretien). Sinon, écrivez : Aucune.', 1, 1000, NULL),
     ('prevention_program', '2026.1', 'first_aid',          90, N'First aid: first aiders and kits', N'Premiers secours : secouristes et trousses', N'Who the trained first aiders are, by shift, and where the kits are.', N'Qui sont les secouristes formés, par quart de travail, et où se trouvent les trousses.', 1, 800, NULL),
     ('prevention_program', '2026.1', 'signed_by_name',    100, N'Adopted by (name)', N'Adopté par (nom)', @QcSignedByHintEn, @QcSignedByHintFr, 1, 100, NULL),
-    ('prevention_program', '2026.1', 'signed_by_title',   110, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL);
+    ('prevention_program', '2026.1', 'signed_by_title',   110, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+
+    ('privacy_policy', '2026.1', 'officer_name',          10, N'Person in charge of personal information (name)', N'Personne responsable de la protection des renseignements personnels (nom)', N'By default the person with the highest authority, for example the owner. They may delegate the role, in writing, to someone else.', N'Par défaut la personne ayant la plus haute autorité, par exemple la personne propriétaire. Elle peut déléguer cette fonction par écrit à une autre personne.', 1, 100, NULL),
+    ('privacy_policy', '2026.1', 'officer_title',         20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL),
+    ('privacy_policy', '2026.1', 'officer_contact',       30, N'How to reach them', N'Comment la joindre', N'An email address or a phone number. It will be published with the policy.', N'Une adresse courriel ou un numéro de téléphone. Il sera publié avec la politique.', 1, 200, NULL),
+    ('privacy_policy', '2026.1', 'information_collected', 40, N'Personal information you collect', N'Renseignements personnels que vous recueillez', N'One kind a line, for example: - Staff: name, address, social insurance number, banking details for pay. - Customers: name, phone number, order history.', N'Un type par ligne, par exemple : - Personnel : nom, adresse, numéro d''assurance sociale, coordonnées bancaires pour la paie. - Clientèle : nom, téléphone, historique des commandes.', 1, 1500, NULL),
+    ('privacy_policy', '2026.1', 'purposes',              50, N'Why you collect it', N'Pourquoi vous les recueillez', N'One purpose a line, for example: - Paying staff and making government remittances. - Delivering orders and answering customers.', N'Une fin par ligne, par exemple : - Payer le personnel et faire les remises gouvernementales. - Livrer les commandes et répondre à la clientèle.', 1, 1500, NULL),
+    ('privacy_policy', '2026.1', 'outside_quebec',        60, N'Information kept or shared outside Québec', N'Renseignements conservés ou communiqués hors du Québec', N'The services that keep information outside Québec, for example payroll, accounting or cloud storage. If none, write: We do not communicate personal information outside Québec.', N'Les services qui conservent des renseignements hors du Québec, par exemple la paie, la comptabilité ou le stockage infonuagique. Sinon, écrivez : Nous ne communiquons aucun renseignement personnel à l''extérieur du Québec.', 1, 1000, NULL),
+    ('privacy_policy', '2026.1', 'retention',             70, N'How long you keep it', N'Combien de temps vous les conservez', N'One kind a line, for example: - Payroll records: 6 years after the year they relate to. - Unsuccessful job applications: 1 year.', N'Un type par ligne, par exemple : - Dossiers de paie : 6 ans après l''année visée. - Candidatures non retenues : 1 an.', 1, 1000, NULL),
+    ('privacy_policy', '2026.1', 'signed_by_name',        80, N'Adopted by (name)', N'Adoptée par (nom)', @QcSignedByHintEn, @QcSignedByHintFr, 1, 100, NULL),
+    ('privacy_policy', '2026.1', 'signed_by_title',       90, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL);
+
 
 INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue])
 SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue]
@@ -303,7 +382,8 @@ WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersi
 DECLARE @QcTranslatable TABLE ([FieldCode] VARCHAR(40) PRIMARY KEY);
 INSERT INTO @QcTranslatable VALUES
     ('signed_by_title'), ('report_to_title'), ('alternate_title'),
-    ('risks'), ('measures'), ('controls'), ('ppe'), ('training'), ('health_exams'), ('hazardous_products'), ('first_aid');
+    ('risks'), ('measures'), ('controls'), ('ppe'), ('training'), ('health_exams'), ('hazardous_products'), ('first_aid'),
+    ('officer_title'), ('information_collected'), ('purposes'), ('retention'), ('outside_quebec');
 
 UPDATE f SET [IsTranslatable] = CASE WHEN x.[FieldCode] IS NULL THEN 0 ELSE 1 END
 FROM [rules].[TemplateField] f

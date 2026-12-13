@@ -1,0 +1,56 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-law-25-personal-information",
+  "slugFr": "loi-25-renseignements-personnels-quebec",
+  "group": "policies",
+  "order": 7,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "privacy-officer" },
+  "obligations": ["privacy_officer"],
+  "sources": [
+    { "en": "Act respecting the protection of personal information in the private sector", "fr": "Loi sur la protection des renseignements personnels dans le secteur privé", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1" },
+    { "en": "Commission d'accès à l'information", "fr": "Commission d'accès à l'information", "url": "https://www.cai.gouv.qc.ca/" }
+  ],
+  "en": {
+    "title": "Law 25 for a small business in Québec: what do I have to do?",
+    "description": "Every Québec business that holds personal information, even about its own staff, needs a person in charge, published rules, a confidentiality incident register and a way to answer people's requests.",
+    "answer": "Every business in Québec that holds personal information, including its employees' files, must name a person in charge of protecting it, adopt and publish rules on how it handles that information, keep a register of confidentiality incidents, and answer people who ask to see or correct their information.",
+    "who": [
+      "Every business in Québec, whatever its size, that collects personal information about its staff, job applicants or customers.",
+      "By default the person with the highest authority, often the owner, is the person in charge. They may delegate the role in writing."
+    ],
+    "steps": [
+      "Confirm who is in charge of protecting personal information, and publish their title and contact details on your website.",
+      "Adopt a personal information protection policy: what you collect, why, who can see it, how long you keep it, and how to make a request or a complaint. Publish it in clear terms.",
+      "Keep a register of every confidentiality incident. If one presents a risk of serious injury, notify the Commission d'accès à l'information and the people concerned promptly.",
+      "Before a new system that handles personal information, or before sending information outside Québec, assess the privacy risks.",
+      "Answer requests to see, correct or get a copy of information within 30 days, and destroy or anonymize information once you no longer need it."
+    ],
+    "notes": [
+      "Complice gives you a policy template and an incident register; they are information and tools, not legal advice."
+    ],
+    "nextText": "Complice helps you write the policy and keep the incident register.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Loi 25 pour une petite entreprise au Québec : qu'est-ce que je dois faire?",
+    "description": "Toute entreprise québécoise qui détient des renseignements personnels, même sur son propre personnel, doit avoir une personne responsable, des règles publiées, un registre des incidents de confidentialité et une façon de répondre aux demandes.",
+    "answer": "Toute entreprise au Québec qui détient des renseignements personnels, y compris les dossiers de son personnel, doit désigner une personne responsable de leur protection, adopter et publier des règles sur la façon de les traiter, tenir un registre des incidents de confidentialité et répondre aux personnes qui demandent à consulter ou à corriger leurs renseignements.",
+    "who": [
+      "Toute entreprise au Québec, peu importe sa taille, qui recueille des renseignements personnels sur son personnel, des personnes candidates ou sa clientèle.",
+      "Par défaut, la personne ayant la plus haute autorité, souvent la personne propriétaire, est la personne responsable. Elle peut déléguer cette fonction par écrit."
+    ],
+    "steps": [
+      "Confirmez qui est responsable de la protection des renseignements personnels, et publiez son titre et ses coordonnées sur votre site Web.",
+      "Adoptez une politique de protection des renseignements personnels : ce que vous recueillez, pourquoi, qui peut y accéder, combien de temps vous les gardez et comment faire une demande ou une plainte. Publiez-la en termes simples et clairs.",
+      "Tenez un registre de tous les incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, avisez avec diligence la Commission d'accès à l'information et les personnes concernées.",
+      "Avant un nouveau système qui traite des renseignements personnels, ou avant de communiquer des renseignements hors du Québec, évaluez les facteurs relatifs à la vie privée.",
+      "Répondez dans les 30 jours aux demandes de consultation, de correction ou de copie, et détruisez ou anonymisez les renseignements dont vous n'avez plus besoin."
+    ],
+    "notes": [
+      "Complice vous offre un modèle de politique et un registre des incidents; ce sont de l'information et des outils, pas des conseils juridiques."
+    ],
+    "nextText": "Complice vous aide à rédiger la politique et à tenir le registre des incidents.",
+    "nextButton": "Voir la règle"
+  }
+}

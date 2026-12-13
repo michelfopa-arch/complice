@@ -1,0 +1,56 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-french-at-work",
+  "slugFr": "francais-au-travail-quebec",
+  "group": "hiring",
+  "order": 8,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "french-at-work" },
+  "obligations": ["french_at_work", "francization"],
+  "sources": [
+    { "en": "Charter of the French language", "fr": "Charte de la langue française", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" },
+    { "en": "Office québécois de la langue française", "fr": "Office québécois de la langue française", "url": "https://www.oqlf.gouv.qc.ca/" }
+  ],
+  "en": {
+    "title": "French at work in Québec: which documents must be in French?",
+    "description": "Under the Charter of the French language, a Québec employer gives its staff their written communications, job offers, contracts and work documents in French. From 25 employees, the business also registers with the OQLF.",
+    "answer": "Your employees have the right to work in French. Written communications to your staff, job postings, offers of employment, employment contracts and the documents they need for their work must be available in French. You may also use another language, but not instead of French.",
+    "who": [
+      "Every employer with staff in Québec, whatever its size.",
+      "A business that employs 25 or more people in Québec over 6 months must also register with the Office québécois de la langue française and follow the francization process."
+    ],
+    "steps": [
+      "Write your notices, schedules, policies, forms and training documents for staff in French; add another language if you wish.",
+      "Publish your job postings in French. If you also publish one in another language, publish the French version at the same time and with comparable reach.",
+      "Give offers of employment and employment contracts in French first. A contract may be in another language only if the person asks for it after seeing the French version.",
+      "Do not require knowledge of a language other than French for a job unless the work truly needs it and you have taken reasonable steps to avoid it.",
+      "From 25 employees, register with the OQLF and follow its francization steps."
+    ],
+    "notes": [
+      "The rules have exceptions, for example for some contracts and for staff outside Québec; check with the OQLF if in doubt."
+    ],
+    "nextText": "Complice prepares your policies in French first, with an English version alongside.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Le français au travail au Québec : quels documents doivent être en français?",
+    "description": "Selon la Charte de la langue française, l'employeur québécois remet au personnel ses communications écrites, offres d'emploi, contrats et documents de travail en français. À partir de 25 personnes, l'entreprise s'inscrit aussi à l'OQLF.",
+    "answer": "Votre personnel a le droit de travailler en français. Les communications écrites au personnel, les offres d'emploi, les contrats de travail et les documents dont il a besoin pour son travail doivent être offerts en français. Vous pouvez aussi utiliser une autre langue, mais pas à la place du français.",
+    "who": [
+      "Tout employeur qui a du personnel au Québec, peu importe sa taille.",
+      "Une entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois doit aussi s'inscrire auprès de l'Office québécois de la langue française et suivre la démarche de francisation."
+    ],
+    "steps": [
+      "Rédigez en français vos avis, horaires, politiques, formulaires et documents de formation destinés au personnel; ajoutez une autre langue si vous le souhaitez.",
+      "Publiez vos offres d'emploi en français. Si vous en publiez aussi une version dans une autre langue, publiez la version française en même temps et avec une diffusion comparable.",
+      "Remettez d'abord en français les offres d'emploi et les contrats de travail. Un contrat peut être dans une autre langue seulement si la personne le demande après avoir vu la version française.",
+      "N'exigez pas la connaissance d'une autre langue que le français pour un poste, sauf si le travail le nécessite vraiment et que vous avez pris les moyens raisonnables pour l'éviter.",
+      "À partir de 25 personnes, inscrivez-vous à l'OQLF et suivez ses étapes de francisation."
+    ],
+    "notes": [
+      "Les règles comportent des exceptions, par exemple pour certains contrats et pour le personnel hors du Québec; en cas de doute, vérifiez auprès de l'OQLF."
+    ],
+    "nextText": "Complice prépare vos politiques en français d'abord, avec une version anglaise à côté.",
+    "nextButton": "Voir la règle"
+  }
+}
