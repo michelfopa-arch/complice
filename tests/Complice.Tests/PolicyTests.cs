@@ -30,6 +30,24 @@ public class TemplateRendererTests
     }
 
     [Fact]
+    public void A_blank_alone_on_its_line_prints_each_line_of_a_long_answer()
+    {
+        var values = new Dictionary<string, string?> { ["risks"] = "- Wet floor\n## Not a heading\n\n  - Heavy boxes  ", ["who"] = "Alex\nRoy" };
+        var blocks = TemplateRenderer.Render("## Risks\n{{risks}}\nAsk {{who}}.", values, f => $"[{f}]");
+
+        Assert.Equal([BlockKind.Heading, BlockKind.ListItem, BlockKind.Paragraph, BlockKind.ListItem, BlockKind.Paragraph], blocks.Select(b => b.Kind));
+        Assert.Equal(["Risks", "Wet floor", "## Not a heading", "Heavy boxes", "Ask Alex\nRoy."], blocks.Select(b => b.PlainText));
+        Assert.All(blocks.Skip(1).Take(3), b => Assert.True(Assert.Single(b.Segments).IsField));
+    }
+
+    [Theory]
+    [InlineData(800, "- Wet floor \r\n\r\n  -  Heavy   boxes", "- Wet floor\n- Heavy boxes")]
+    [InlineData(100, "Alex\r\n  Roy", "Alex Roy")]
+    [InlineData(800, "  one line  ", "one line")]
+    public void A_big_box_keeps_its_lines_and_a_small_one_does_not(int maxLength, string typed, string saved) =>
+        Assert.Equal(saved, PolicyValues.Clean(typed, maxLength));
+
+    [Fact]
     public void Lists_the_fields_a_body_uses() =>
         Assert.Equal(["a", "b"], TemplateRenderer.FieldsUsed("{{a}} and {{b}} and {{a}}"));
 }
@@ -80,14 +98,17 @@ public class PolicyDatabaseTests : IAsyncLifetime
         template.Fields.ToDictionary(f => f.FieldCode, f => $"Value for {f.FieldCode}");
 
     [Theory]
-    [InlineData("ohs_policy")]
-    [InlineData("violence_policy")]
-    [InlineData("harassment_policy")]
-    [InlineData("disconnect_policy")]
-    [InlineData("monitoring_policy")]
-    public async Task Every_blank_of_both_languages_is_a_field_or_filled_by_the_app(string code)
+    [InlineData("ON", "ohs_policy")]
+    [InlineData("ON", "violence_policy")]
+    [InlineData("ON", "harassment_policy")]
+    [InlineData("ON", "disconnect_policy")]
+    [InlineData("ON", "monitoring_policy")]
+    [InlineData("QC", "harassment_policy")]          // roadmap #29
+    [InlineData("QC", "prevention_action_plan")]
+    [InlineData("QC", "prevention_program")]
+    public async Task Every_blank_of_both_languages_is_a_field_or_filled_by_the_app(string jurisdiction, string code)
     {
-        var template = await _policies.GetVersionAsync("ON", code);
+        var template = await _policies.GetVersionAsync(jurisdiction, code);
         Assert.NotNull(template);
 
         var known = template!.Fields.Select(f => f.FieldCode)

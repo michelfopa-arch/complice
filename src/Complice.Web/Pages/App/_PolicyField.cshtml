@@ -24,7 +24,7 @@
             {
                 <span class="input-group-text small" title="@(language == "fr" ? "Français" : "English")">@language.ToUpperInvariant()</span>
             }
-            @if (field.MaxLength > 200)
+            @if (field.MaxLength > Complice.Core.Policies.PolicyValues.MultiLineFrom)
             {
                 <textarea id="@Id(box.Key)" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@required"
                           lang="@box.Language" aria-label="@(box.Language is null ? null : $"{field.Label(culture)} ({(box.Language == "fr" ? "Français" : "English")})")">@value</textarea>

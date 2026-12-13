@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-34
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-35
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -404,6 +404,15 @@ flowchart LR
   - The privacy address on the legal pages is `Legal:PrivacyEmails:<province>`, or `Legal:PrivacyEmail`. `Support:Email` stays one inbox: it is the operator's, never shown.
   - `azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC` sets only Québec's site address and sender (sender name "Complice Québec"); the Ontario run also sets the default sender.
 - **Why:** the owner's reminder that Québec uses its own domain (2026-12-12).
+
+### AD-35 — Québec templates are rows; a long answer prints one line per line `[ADOPTED]`
+- **Binds:** `Seed/TemplatesQuebec.sql`, `Seed/PolicyQuestionsQuebec.sql`, `PolicyValues.Clean`, `PolicyValues.MultiLineFrom`, `TemplateRenderer.Render`, `_PolicyField`
+- **Prevents:** a Québec page or code path for policies; a risk list or a list of measures printed as one run-on paragraph.
+- **Rule:**
+  - Québec's templates use the same tables, codes and pages as Ontario's (AD-6), keyed by province: the harassment policy (the 9 elements of LNT s. 81.19 as the CNESST lists them), the action plan (under 20 workers) and the prevention program (20 or more), each tied to its Québec obligation. French is written first; English follows the French.
+  - An answer in a big box (over `PolicyValues.MultiLineFrom` = 200 characters, a text area) keeps its line breaks. A blank alone on its line prints one block per answer line: "- " makes a list item, anything else a paragraph; an answer never makes a heading. Small boxes and blanks inside a sentence stay one line, so no Ontario text or signature hash changes.
+  - Answers that are words (risks, measures, training) are translatable (two boxes); names are not.
+- **Why:** roadmap item #29 (2026-12-12).
 
 ## Consistency conventions
 

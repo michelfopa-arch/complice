@@ -29,6 +29,9 @@ public static partial class TemplateRenderer
     [GeneratedRegex(@"\{\{([a-z0-9_]+)\}\}")]
     private static partial Regex Placeholder();
 
+    [GeneratedRegex(@"^\{\{([a-z0-9_]+)\}\}$")]
+    private static partial Regex SoleBlank();
+
     /// <param name="missing">Text shown for an empty blank, from its field code (for example the field's label).</param>
     public static IReadOnlyList<DocumentBlock> Render(
         string body, IReadOnlyDictionary<string, string?> values, Func<string, string> missing)
@@ -38,6 +41,20 @@ public static partial class TemplateRenderer
         {
             var line = raw.TrimEnd('\r').Trim();
             if (line.Length == 0) continue;
+
+            // A blank alone on its line whose answer has several lines (a list of risks, of measures) gives one block
+            // a line: "- " starts a list item, anything else is a paragraph. An answer never makes a heading.
+            if (SoleBlank().Match(line) is { Success: true } sole
+                && values.GetValueOrDefault(sole.Groups[1].Value)?.Trim() is { } answer && answer.Contains('\n'))
+            {
+                foreach (var part in answer.Split('\n').Select(p => p.TrimEnd('\r').Trim()).Where(p => p.Length > 0))
+                {
+                    blocks.Add(part.StartsWith("- ", StringComparison.Ordinal)
+                        ? new DocumentBlock(BlockKind.ListItem, [new TextSegment(part[2..].Trim(), IsField: true)])
+                        : new DocumentBlock(BlockKind.Paragraph, [new TextSegment(part, IsField: true)]));
+                }
+                continue;
+            }
 
             var (kind, text) = line switch
             {

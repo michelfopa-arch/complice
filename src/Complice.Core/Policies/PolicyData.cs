@@ -106,10 +106,17 @@ public static class PolicyValues
         return (previous is null ? adoptedOn : DateOnly.FromDateTime(previous.AdoptedOn)).ToString("yyyy-MM-dd");
     }
 
-    /// <summary>An answer as one line of text, cut to the field's length: line breaks typed in a box become spaces.</summary>
+    /// <summary>Boxes longer than this are text areas and keep line breaks.</summary>
+    public const int MultiLineFrom = 200;
+
+    /// <summary>Spaces collapsed and the length capped. A big box (over 200 characters, shown as a text area) keeps its
+    /// line breaks, one per line of the answer, so a list of risks or measures prints one item a line (TemplateRenderer).</summary>
     public static string Clean(string? value, int maxLength)
     {
-        var text = System.Text.RegularExpressions.Regex.Replace(value ?? "", @"\s+", " ").Trim();
+        static string Line(string line) => System.Text.RegularExpressions.Regex.Replace(line, @"\s+", " ").Trim();
+        var text = maxLength > MultiLineFrom
+            ? string.Join("\n", (value ?? "").Split('\n').Select(Line).Where(l => l.Length > 0))
+            : Line(value ?? "");
         return text.Length > maxLength ? text[..maxLength] : text;
     }
 

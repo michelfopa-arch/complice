@@ -7,8 +7,10 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 :r .\ObligationsOntario.sql
 :r .\ObligationsQuebec.sql
 :r .\TemplatesOntario.sql
+:r .\TemplatesQuebec.sql
 :r .\TrainingOntario.sql
 :r .\PolicyQuestionsOntario.sql
+:r .\PolicyQuestionsQuebec.sql
 :r .\PostersOntario.sql
 -- Law changes made with scripts/law-change.ps1 (generated): after the files above, which they extend.
 :r .\LawChanges.sql

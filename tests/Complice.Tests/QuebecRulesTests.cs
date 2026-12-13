@@ -1,6 +1,7 @@
 using Complice.Core.Data;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
+using Dapper;
 
 namespace Complice.Tests;
 
@@ -81,6 +82,22 @@ public class QuebecRulesTests
             Assert.All(o.Sources, s => Assert.Matches(
                 @"^https://(www\.legisquebec\.gouv\.qc\.ca|www\.cnesst\.gouv\.qc\.ca|www\.quebec\.ca|www\.revenuquebec\.ca|educaloi\.qc\.ca|www\.cai\.gouv\.qc\.ca)/", s.UrlEn));
         });
+    }
+
+    [Fact]
+    public async Task Each_Quebec_policy_template_meets_a_Quebec_obligation()   // roadmap #29
+    {
+        await using var connection = await Connections.OpenAsync();
+        var templates = (await connection.QueryAsync<(string TemplateCode, bool HasObligation)>("""
+            SELECT t.TemplateCode,
+                   CAST(CASE WHEN EXISTS (SELECT 1 FROM rules.Obligation o WHERE o.JurisdictionCode = 'QC' AND o.ObligationCode = t.ObligationCode) THEN 1 ELSE 0 END AS BIT)
+            FROM rules.Template t WHERE t.JurisdictionCode = 'QC' ORDER BY t.SortOrder
+            """)).ToList();
+
+        Assert.Equal(["harassment_policy", "prevention_action_plan", "prevention_program"], templates.Select(t => t.TemplateCode));
+        Assert.All(templates, t => Assert.True(t.HasObligation, t.TemplateCode));
+        Assert.Equal(4, await connection.QuerySingleAsync<int>(
+            "SELECT COUNT(*) FROM rules.PolicyQuestion WHERE JurisdictionCode = 'QC' AND TemplateCode = 'harassment_policy'"));
     }
 
     [Fact]

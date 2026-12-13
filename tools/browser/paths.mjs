@@ -253,6 +253,30 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
   check(await page.locator('main a[href*="/app/obligation/francization"]').count() > 0, 'the Québec dashboard (25-49 employees) does not list francization');
 });
 
+// Roadmap #29: a Québec business adopts Québec's harassment policy and, at 25-49 employees, the prevention program.
+// A list typed one item a line in a big box prints one item a line.
+step('Québec: adopt the harassment policy and the prevention program', async () => {
+  for (const code of ['harassment_policy', 'prevention_program']) {
+    const page = await open(quebecOwner.context, `/fr/app/policy/${code}`);
+    check((await page.locator('main').innerText()).includes(code === 'harassment_policy' ? 'conduites à caractère sexuel' : 'Programme de prévention'),
+      `the Québec ${code} form does not show the Québec text`);
+    for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all()) {
+      if (await box.inputValue()) continue;
+      const french = (await box.getAttribute('lang')) === 'fr';
+      const multi = await box.evaluate(b => b.tagName === 'TEXTAREA');
+      await box.fill(multi ? (french ? '- Plancher glissant\n- Charges lourdes' : '- Wet floor\n- Heavy boxes') : (french ? 'Valeur de test' : 'Test value'));
+    }
+    await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+    check(page.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${page.url()}`);
+    await expectAlert(page);
+    if (code === 'prevention_program') {
+      const items = await page.locator('main li').allInnerTexts();
+      check(items.some(t => t.trim() === 'Plancher glissant') && items.some(t => t.trim() === 'Charges lourdes'),
+        'the risks typed one a line do not print one a line');
+    }
+  }
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
