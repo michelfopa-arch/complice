@@ -48,7 +48,7 @@ $live = Invoke-Az sql db show --server $n.SqlServer --resource-group $rg --name 
 $earliest = ([DateTime]$live.earliestRestoreDate).ToUniversalTime()
 Write-Host "  Earliest restore point (UTC): $($earliest.ToString('yyyy-MM-dd HH:mm'))"
 Write-Host "  Backup copies: $($live.currentBackupStorageRedundancy) (Geo = also in the paired region, Canada East)"
-$ltr = Invoke-Az sql db ltr-policy show --server $n.SqlServer --resource-group $rg --database $n.Database -o json | ConvertFrom-Json
+$ltr = Invoke-Az sql db ltr-policy show --server $n.SqlServer --resource-group $rg --name $n.Database -o json | ConvertFrom-Json
 Write-Host "  Long-term: weekly $($ltr.weeklyRetention), monthly $($ltr.monthlyRetention), yearly $($ltr.yearlyRetention)"
 
 if ($PointInTime) { $when = ([DateTime]::Parse($PointInTime, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AdjustToUniversal)) }
@@ -57,7 +57,7 @@ if ($when -lt $earliest) { throw "$($when.ToString('u')) is before the earliest 
 $whenText = $when.ToString("yyyy-MM-ddTHH:mm:ssZ")
 
 Write-Step "Restore $($n.Database) at $whenText -> $drill"
-$old = az sql db show --server $n.SqlServer --resource-group $rg --name $drill --query name -o tsv --only-show-errors 2>$null
+$old = Invoke-AzQuiet sql db show --server $n.SqlServer --resource-group $rg --name $drill --query name -o tsv --only-show-errors
 if ($old) {
     Write-Host "  deleting the drill database left by an earlier run" -ForegroundColor DarkGray
     Invoke-Az sql db delete --server $n.SqlServer --resource-group $rg --name $drill --yes | Out-Null

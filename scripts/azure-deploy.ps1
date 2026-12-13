@@ -95,7 +95,7 @@ if (-not $SkipTests) {
 
 Write-Step "Database: $sqlHost / $($n.Database)"
 # The database must exist with its tier (Basic) before the publish; sqlpackage would otherwise create a costly default one.
-$dbExists = az sql db show --server $n.SqlServer --resource-group $rg --name $n.Database --query name -o tsv --only-show-errors 2>$null
+$dbExists = Invoke-AzQuiet sql db show --server $n.SqlServer --resource-group $rg --name $n.Database --query name -o tsv --only-show-errors
 if (-not $dbExists) { throw "Database $($n.Database) not found. Run ./scripts/azure-provision.ps1 first." }
 
 dotnet build (Join-Path $root "src/Complice.Database/Complice.Database.sqlproj") -c Release --nologo -v quiet
@@ -151,7 +151,7 @@ Publish-Zip $zip
 Wait-Healthy $url
 
 # While the site is private (Seo__NoIndex=true), every page must ask search engines not to list it.
-$noIndex = az webapp config appsettings list --name $n.WebApp --resource-group $rg --query "[?name=='Seo__NoIndex'].value | [0]" -o tsv --only-show-errors 2>$null
+$noIndex = Invoke-AzQuiet webapp config appsettings list --name $n.WebApp --resource-group $rg --query "[?name=='Seo__NoIndex'].value | [0]" -o tsv --only-show-errors
 if ($noIndex -eq "true") {
     $robots = (Invoke-WebRequest "$url/en" -UseBasicParsing -TimeoutSec 30).Headers["X-Robots-Tag"]
     if ($robots -notlike "*noindex*") { Write-Warning "The site is meant to be private but pages do not carry X-Robots-Tag: noindex." }

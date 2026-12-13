@@ -81,7 +81,7 @@ $app = $n.WebApp
 
 # ---- Record helpers: each one replaces the whole record set, so a rerun gives the same zone.
 function Remove-RecordSet([string]$type, [string]$name) {
-    az network dns record-set $type delete --resource-group $rg --zone-name $Domain --name $name --yes --only-show-errors 2>$null | Out-Null
+    Invoke-AzQuiet network dns record-set $type delete --resource-group $rg --zone-name $Domain --name $name --yes --only-show-errors | Out-Null
 }
 function Set-TxtRecord([string]$name, [string[]]$values) {
     Remove-RecordSet txt $name
@@ -145,11 +145,11 @@ if (-not $SkipWeb) {
     Set-TxtRecord "asuid.www" @($verificationId)
 
     foreach ($hostName in @($Domain, "www.$Domain")) {
-        $bound = az webapp config hostname list --webapp-name $app --resource-group $rg --query "[?name=='$hostName'].name" -o tsv --only-show-errors 2>$null
+        $bound = Invoke-AzQuiet webapp config hostname list --webapp-name $app --resource-group $rg --query "[?name=='$hostName'].name" -o tsv --only-show-errors
         if (-not $bound) {
             Invoke-Retry { Invoke-Az webapp config hostname add --webapp-name $app --resource-group $rg --hostname $hostName | Out-Null }
         }
-        $thumbprint = az webapp config ssl list --resource-group $rg --query "[?subjectName=='$hostName'].thumbprint | [0]" -o tsv --only-show-errors 2>$null
+        $thumbprint = Invoke-AzQuiet webapp config ssl list --resource-group $rg --query "[?subjectName=='$hostName'].thumbprint | [0]" -o tsv --only-show-errors
         if (-not $thumbprint) {
             Write-Host "  certificate for $hostName (a few minutes)" -ForegroundColor DarkGray
             $thumbprint = Invoke-Retry { Invoke-Az webapp config ssl create --name $app --resource-group $rg --hostname $hostName --query thumbprint -o tsv }
@@ -175,7 +175,7 @@ $emailReady = $false
 if (-not $SkipEmail) {
     Write-Step "Email: $Domain in Communication Services"
     $emailArgs = @("--domain-name", $Domain, "--email-service-name", $n.EmailService, "--resource-group", $rg)
-    $exists = az communication email domain show @emailArgs --query name -o tsv --only-show-errors 2>$null
+    $exists = Invoke-AzQuiet communication email domain show @emailArgs --query name -o tsv --only-show-errors
     if (-not $exists) {
         Invoke-Az communication email domain create @emailArgs --location global --domain-management CustomerManaged | Out-Null
     }
@@ -221,7 +221,7 @@ if (-not $SkipEmail) {
         Write-Warning "Email checks not verified yet ($($pending -join ', ')). Emails keep coming from the Azure address. Run this script again later."
     }
     else {
-        $sender = az communication email domain sender-username show @emailArgs --sender-username noreply --query name -o tsv --only-show-errors 2>$null
+        $sender = Invoke-AzQuiet communication email domain sender-username show @emailArgs --sender-username noreply --query name -o tsv --only-show-errors
         if (-not $sender) {
             Invoke-Az communication email domain sender-username create @emailArgs --sender-username noreply --username noreply --display-name $DisplayName | Out-Null
         }

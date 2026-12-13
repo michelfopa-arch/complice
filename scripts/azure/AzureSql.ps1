@@ -20,7 +20,7 @@ function Open-SqlFirewallForMe([string]$Server, [string]$ResourceGroup) {
 
 function Close-SqlFirewallForMe([string]$Server, [string]$ResourceGroup, [string]$Rule) {
     if (-not $Rule) { return }
-    az sql server firewall-rule delete --server $Server --resource-group $ResourceGroup --name $Rule --only-show-errors 2>$null | Out-Null
+    Invoke-AzQuiet sql server firewall-rule delete --server $Server --resource-group $ResourceGroup --name $Rule --only-show-errors | Out-Null
 }
 
 # An access token for Azure SQL from the az sign-in. Never printed.

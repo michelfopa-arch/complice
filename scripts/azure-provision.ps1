@@ -74,12 +74,12 @@ $workspaceId = Invoke-Az monitor log-analytics workspace create --resource-group
 $insights = Invoke-Az monitor app-insights component create --app $n.AppInsights --resource-group $rg --location $n.Location --workspace $workspaceId --application-type web --query connectionString -o tsv
 
 Write-Step "App Service plan and web app (one instance)"
-$planExists = az appservice plan show --name $n.Plan --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$planExists = Invoke-AzQuiet appservice plan show --name $n.Plan --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $planExists) {
     Invoke-Az appservice plan create --name $n.Plan --resource-group $rg --location $n.Location --is-linux --sku B1 --number-of-workers 1 | Out-Null
 }
 Invoke-Az appservice plan update --name $n.Plan --resource-group $rg --number-of-workers 1 | Out-Null
-$exists = az webapp show --name $n.WebApp --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$exists = Invoke-AzQuiet webapp show --name $n.WebApp --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $exists) {
     Invoke-Az webapp create --name $n.WebApp --resource-group $rg --plan $n.Plan --runtime "DOTNETCORE:10.0" | Out-Null
 }
@@ -92,12 +92,12 @@ Invoke-Az resource update --ids "$webScope/config/web" --set properties.healthCh
 Invoke-Az webapp log config --name $n.WebApp --resource-group $rg --docker-container-logging filesystem | Out-Null
 
 function Grant-Role([string]$assignee, [string]$type, [string]$role, [string]$scope) {
-    $has = az role assignment list --assignee $assignee --role $role --scope $scope --query "[0].id" -o tsv --only-show-errors 2>$null
+    $has = Invoke-AzQuiet role assignment list --assignee $assignee --role $role --scope $scope --query "[0].id" -o tsv --only-show-errors
     if (-not $has) { Invoke-Az role assignment create --assignee-object-id $assignee --assignee-principal-type $type --role $role --scope $scope | Out-Null }
 }
 
 Write-Step "Storage account $($n.Storage)"
-$storageExists = az storage account show --name $n.Storage --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$storageExists = Invoke-AzQuiet storage account show --name $n.Storage --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $storageExists) {
     Invoke-Az storage account create --name $n.Storage --resource-group $rg --location $n.Location --sku Standard_GRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false --https-only true | Out-Null
 }
@@ -130,7 +130,7 @@ foreach ($container in "files", "dataprotection") {
 }
 
 Write-Step "Key Vault $($n.KeyVault)"
-$vaultExists = az keyvault show --name $n.KeyVault --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$vaultExists = Invoke-AzQuiet keyvault show --name $n.KeyVault --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $vaultExists) {
     Invoke-Az keyvault create --name $n.KeyVault --resource-group $rg --location $n.Location --enable-rbac-authorization true --retention-days 90 --enable-purge-protection true | Out-Null
 }
@@ -139,26 +139,26 @@ Grant-Role $me.id "User" "Key Vault Secrets Officer" $vaultScope
 Grant-Role $principalId "ServicePrincipal" "Key Vault Secrets User" $vaultScope
 
 Write-Step "Azure SQL $($n.SqlServer) / $($n.Database)"
-$sqlExists = az sql server show --name $n.SqlServer --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$sqlExists = Invoke-AzQuiet sql server show --name $n.SqlServer --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $sqlExists) {
-    Invoke-Az sql server create --name $n.SqlServer --resource-group $rg --location $n.Location --enable-ad-only-auth `
+    Invoke-Az sql server create --name $n.SqlServer --resource-group $rg --location $n.SqlLocation --enable-ad-only-auth `
         --external-admin-principal-type User --external-admin-name $me.upn --external-admin-sid $me.id --minimal-tls-version 1.2 | Out-Null
 }
-$dbExists = az sql db show --server $n.SqlServer --resource-group $rg --name $n.Database --query name -o tsv --only-show-errors 2>$null
+$dbExists = Invoke-AzQuiet sql db show --server $n.SqlServer --resource-group $rg --name $n.Database --query name -o tsv --only-show-errors
 if (-not $dbExists) {
     Invoke-Az sql db create --server $n.SqlServer --resource-group $rg --name $n.Database --edition Basic --capacity 5 --backup-storage-redundancy Geo | Out-Null
 }
 # Point-in-time restore: 7 days (the most Basic allows). Long-term backups: weekly 5 weeks, monthly 12 months,
 # yearly 7 years, as the privacy policy says ("up to 7 years").
 Invoke-Az sql db str-policy set --server $n.SqlServer --resource-group $rg --name $n.Database --retention-days 7 | Out-Null
-Invoke-Az sql db ltr-policy set --server $n.SqlServer --resource-group $rg --database $n.Database --weekly-retention P5W --monthly-retention P12M --yearly-retention P7Y --week-of-year 1 | Out-Null
+Invoke-Az sql db ltr-policy set --server $n.SqlServer --resource-group $rg --name $n.Database --weekly-retention P5W --monthly-retention P12M --yearly-retention P7Y --week-of-year 1 | Out-Null
 
 # Firewall: the web app's outbound addresses only, not "all Azure services" (which lets in any Azure customer's
 # resources). The list changes only if the plan changes tier: run this script again after such a change.
 $outbound = @((Invoke-Az webapp show --name $n.WebApp --resource-group $rg --query possibleOutboundIpAddresses -o tsv) -split ',' |
     ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique)
 if ($outbound.Count -eq 0) { throw "Could not read the web app's outbound addresses." }
-$rules = @(Invoke-Az sql server firewall-rule list --server $n.SqlServer --resource-group $rg -o json | ConvertFrom-Json)
+$rules = @(Invoke-Az sql server firewall-rule list --server $n.SqlServer --resource-group $rg -o json | ConvertFrom-AzJsonList)
 foreach ($rule in $rules) {
     $stale = ($rule.name -like "webapp-out-*" -and $outbound -notcontains $rule.startIpAddress) -or $rule.name -eq "AllowAzureServices"
     if ($stale) { Invoke-Az sql server firewall-rule delete --server $n.SqlServer --resource-group $rg --name $rule.name | Out-Null }
@@ -171,16 +171,16 @@ foreach ($ip in $outbound) {
 }
 
 Write-Step "Email (Communication Services, Azure-managed domain)"
-$emailExists = az communication email show --name $n.EmailService --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$emailExists = Invoke-AzQuiet communication email show --name $n.EmailService --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $emailExists) {
     Invoke-Az communication email create --name $n.EmailService --resource-group $rg --location global --data-location Canada | Out-Null
 }
-$domainExists = az communication email domain show --domain-name AzureManagedDomain --email-service-name $n.EmailService --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$domainExists = Invoke-AzQuiet communication email domain show --domain-name AzureManagedDomain --email-service-name $n.EmailService --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $domainExists) {
     Invoke-Az communication email domain create --domain-name AzureManagedDomain --email-service-name $n.EmailService --resource-group $rg --location global --domain-management AzureManaged | Out-Null
 }
 $domain = Invoke-Az communication email domain show --domain-name AzureManagedDomain --email-service-name $n.EmailService --resource-group $rg -o json | ConvertFrom-Json
-$acsExists = az communication show --name $n.Communication --resource-group $rg --query name -o tsv --only-show-errors 2>$null
+$acsExists = Invoke-AzQuiet communication show --name $n.Communication --resource-group $rg --query name -o tsv --only-show-errors
 if (-not $acsExists) {
     Invoke-Az communication create --name $n.Communication --resource-group $rg --location global --data-location Canada --linked-domains $domain.id | Out-Null
 }
@@ -191,7 +191,7 @@ $azureSender = "DoNotReply@$($domain.mailFromSenderDomain)"
 Write-Step "Web app settings"
 # Values that azure-domain.ps1 or an earlier run set are kept: the site address and sender of each province once on
 # its own domain, the legal and support settings, and whether the site is public.
-$current = @(az webapp config appsettings list --name $n.WebApp --resource-group $rg -o json --only-show-errors 2>$null | ConvertFrom-Json)
+$current = @(Invoke-AzQuiet webapp config appsettings list --name $n.WebApp --resource-group $rg -o json --only-show-errors | ConvertFrom-AzJsonList)
 function Get-Current([string]$name) { ($current | Where-Object name -eq $name | Select-Object -First 1).value }
 function Get-Sender([string]$name) {
     $value = Get-Current $name
@@ -230,7 +230,7 @@ if ($LegalReviewed) { $settings += "Legal__Reviewed=true" }
 
 # Stripe: Key Vault references only once scripts/stripe-setup.ps1 -Target Azure has stored the secrets. A reference
 # to a missing secret would reach the app as the literal text "@Microsoft.KeyVault(...)", which looks like a key.
-$secrets = @(az keyvault secret list --vault-name $n.KeyVault --query "[].name" -o tsv --only-show-errors 2>$null)
+$secrets = @(Invoke-AzQuiet keyvault secret list --vault-name $n.KeyVault --query "[].name" -o tsv --only-show-errors)
 if ($secrets -contains "StripeSecretKey" -and $secrets -contains "StripeWebhookSecret") {
     $settings += "Stripe__SecretKey=@Microsoft.KeyVault(VaultName=$($n.KeyVault);SecretName=StripeSecretKey)"
     $settings += "Stripe__WebhookSecret=@Microsoft.KeyVault(VaultName=$($n.KeyVault);SecretName=StripeWebhookSecret)"
