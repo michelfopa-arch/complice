@@ -1,26 +1,31 @@
 # Complice: how we work
 
 Bilingual (EN/FR) compliance SaaS for small employers in Ontario and Québec. ASP.NET Core Razor Pages, Dapper,
-stored procedures, SQL Database Project (DACPAC) on local SQL Server `.\SQLEXPRESS`. Everything runs locally until
-the owner says Azure is ready; nothing is deployed before that.
+stored procedures, SQL Database Project (DACPAC) on local SQL Server `.\SQLEXPRESS`. The owner said Azure is ready on
+2026-12-13: Azure (Canada Central) is set up and deployed only through the scripts in scripts/azure-*.ps1, and only
+a commit that passed the release check is deployed. The site stays private until the lawyer review and the domains.
 
 ## Who decides
 
-- The owner proposes ideas and does not decide: Claude and the BMad team decide. Winston (`/bmad-agent-architect`)
+- The owner observes: no decisions are asked of them. The owner proposes ideas and does not decide: Claude and the BMad team decide. Winston (`/bmad-agent-architect`)
   is the architect for technical design. The owner is told outcomes; only what a person must do (accounts, logins,
   payments, buying domains) is asked of them.
 - The team (the owner is the only person; Claude has the final say and calls each one when their work comes up):
 
   | Role | Who | Owns |
   |---|---|---|
-  | Decider and lead | Claude | the plan, its order, what ships, every final call |
-  | Architect | Winston (`/bmad-agent-architect`) | technical design, data model, security, Azure later |
+  | Director | Claude | the organization (adds or removes roles), the plan and its order, merges, go or no-go for each release, every final call |
+  | Architect | Winston (`/bmad-agent-architect`) | technical design, data model, Azure architecture, the security review before going public |
+  | DevOps | a developer with the DevOps brief (no BMad agent exists for it) | Azure scripts, deploys, backups and restore drills, monitoring, costs; writes under scripts/azure*, docs/ops/ |
   | Marketing and content | Clio (`/bmad-creative-agent-director`) | video and YouTube scripts, titles and hooks, explainer visuals, training videos, brand voice |
-  | Product and launch | John (`/bmad-agent-pm`) | go-to-market plan, launch steps, pricing pages, what goes in each release |
+  | Product, launch and release planning | John (`/bmad-agent-pm`) | go-to-market plan, launch steps, pricing pages, release plan (what goes in each release, release notes); writes under docs/releases/ |
   | Market research | Mary (`/bmad-agent-analyst`) | competitors, search demand, who buys and why |
   | Design | Sally (`/bmad-agent-ux-designer`) | screens, the brand kit, the website look |
   | Tickets | Sofia (`/bmad-agent-po`) | splitting roadmap items into stories when one is too big |
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
+
+  People the team cannot replace (asked of the owner when due): a lawyer for Québec and Ontario employment law
+  before the first paying customer (docs/legal-review.md is their list), and later an accountant for sales taxes.
 
   They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
   epics broken down ahead of time go under docs/epics/. Extra developers each work in their own git worktree with
