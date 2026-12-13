@@ -9,7 +9,7 @@ using Dapper;
 
 namespace Complice.Tests;
 
-/// <summary>The "What changed in Ontario law" items: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The "What changed in Ontario/Québec law" items: complete in both languages and pointing at things that exist.</summary>
 public partial class NewsTests
 {
     private static readonly NewsLibrary Library = new();
@@ -32,7 +32,7 @@ public partial class NewsTests
             Assert.Matches(SlugPattern(), item.SlugFr);
             Assert.True(item.Slug.Length <= 100, item.Slug);  // news.Issue.Slug
             Assert.Contains(item.Kind, NewsLibrary.Kinds);
-            Assert.Equal("ON", item.Jurisdiction);
+            Assert.Contains(item.Jurisdiction, new[] { "ON", "QC" });
             Assert.NotEmpty(item.Sources);
             Assert.All(item.Sources, s => Assert.StartsWith("https://", s.Url));
             foreach (var text in new[] { item.En, item.Fr })
@@ -77,6 +77,38 @@ public partial class NewsTests
         Assert.False(new NewsletterOptions().IsReady);
         Assert.False(new NewsletterOptions { MailingAddress = "  " }.IsReady);
         Assert.True(new NewsletterOptions { MailingAddress = "PO Box 1, Toronto ON" }.IsReady);
+    }
+
+    [Fact]
+    public void Linked_guides_are_from_the_same_province() =>
+        Assert.All(Library.All, item => Assert.All(item.Guides, slug => Assert.Equal(item.Jurisdiction, Guides.Find(slug)!.Jurisdiction)));
+
+    // Roadmap #65: Québec items on the Québec site, each from an official Québec source; never Ontario content.
+    [Fact]
+    public void Quebec_has_its_own_items_from_official_quebec_sources()
+    {
+        var quebec = Library.For("QC");
+        Assert.True(quebec.Count >= 3, "fewer than 3 Québec news items");
+        string[] official = ["www.legisquebec.gouv.qc.ca", "www.cnesst.gouv.qc.ca", "www.quebec.ca", "cdn-contenu.quebec.ca", "www.publicationsduquebec.gouv.qc.ca", "www.oqlf.gouv.qc.ca"];
+        foreach (var item in quebec)
+        {
+            Assert.All(item.Sources, s =>
+            {
+                Assert.Contains(new Uri(s.Url).Host, official);
+                if (s.UrlFr is not null) Assert.Contains(new Uri(s.UrlFr).Host, official);
+            });
+            foreach (var text in new[] { item.En, item.Fr })
+                Assert.DoesNotContain("Ontario", string.Join(" ", [text.Title, text.Summary, .. text.Body, .. text.Steps]));
+        }
+        Assert.All(Library.For("ON"), item => Assert.DoesNotContain("Québec", item.Fr.Title + item.Fr.Summary + string.Join(" ", item.Fr.Body)));
+    }
+
+    [Fact]
+    public void French_news_is_gender_neutral()
+    {
+        var problems = Library.All.SelectMany(i => new[] { i.Fr.Title, i.Fr.Summary }.Concat(i.Fr.Body).Concat(i.Fr.Steps)
+            .SelectMany(text => GenderNeutralFrenchTests.Problems(i.SlugFr, text))).ToList();
+        Assert.True(problems.Count == 0, "Gendered French in the news:\n" + string.Join("\n", problems));
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
@@ -224,7 +256,11 @@ public class NewsletterDatabaseTests : IAsyncLifetime
     public async Task Every_rule_a_news_item_names_exists()
     {
         var obligations = new ObligationData(Connections);
-        var codes = (await obligations.PublicListAsync("ON")).Select(o => o.ObligationCode).ToHashSet();
-        Assert.All(new NewsLibrary().All.SelectMany(i => i.Obligations), code => Assert.Contains(code, codes));
+        foreach (var jurisdiction in new[] { "ON", "QC" })
+        {
+            // Each item names rules of its own province: the news page lists them from that province only.
+            var codes = (await obligations.PublicListAsync(jurisdiction)).Select(o => o.ObligationCode).ToHashSet();
+            Assert.All(new NewsLibrary().For(jurisdiction).SelectMany(i => i.Obligations), code => Assert.Contains(code, codes));
+        }
     }
 }

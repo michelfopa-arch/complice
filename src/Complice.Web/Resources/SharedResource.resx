@@ -4283,4 +4283,190 @@
   <data name="AdminRate" xml:space="preserve">
     <value>{0} ({1}%)</value>
   </data>
+  <data name="NewsTitle__QC" xml:space="preserve">
+    <value>What changed in Québec law</value>
+  </data>
+  <data name="NewsDescription__QC" xml:space="preserve">
+    <value>Recent and upcoming changes to the rules for Québec employers, with what to do. Free, in French and English.</value>
+  </data>
+  <data name="NewsIntro__QC" xml:space="preserve">
+    <value>Rules that took effect and deadlines coming up for Québec employers, in plain language, with what to do.</value>
+  </data>
+  <data name="NlConsent__QC" xml:space="preserve">
+    <value>Complice will email you when a rule for Québec employers changes or a deadline is coming. A few emails a year, no ads. Unsubscribe at any time with the link in each email.</value>
+  </data>
+  <data name="NlConfirmPageText__QC" xml:space="preserve">
+    <value>Press the button to start receiving Québec law updates by email.</value>
+  </data>
+  <data name="NlConfirmedText__QC" xml:space="preserve">
+    <value>You are subscribed. You will get an email when a rule for Québec employers changes or a deadline is coming.</value>
+  </data>
+  <data name="NlConfirmSubject__QC" xml:space="preserve">
+    <value>Confirm your subscription to Québec law updates</value>
+  </data>
+  <data name="NlConfirmIntro__QC" xml:space="preserve">
+    <value>You asked to receive emails from Complice when a rule for Québec employers changes or a deadline is coming.</value>
+  </data>
+  <data name="NlWhy__QC" xml:space="preserve">
+    <value>You receive this email because you subscribed to Québec law updates from Complice.</value>
+  </data>
+  <data name="NlUnsubTitle__QC" xml:space="preserve">
+    <value>Unsubscribe from Québec law updates</value>
+  </data>
+  <data name="NlUnsubText__QC" xml:space="preserve">
+    <value>Stop the Québec law update emails to {0}?</value>
+  </data>
+  <data name="NlUnsubDone__QC" xml:space="preserve">
+    <value>Done: {0} will not receive Québec law updates anymore.</value>
+  </data>
+  <data name="AccountNewsletterLabel__QC" xml:space="preserve">
+    <value>Newsletter: what changed in Québec law</value>
+  </data>
+  <data name="SuggestIntro__QC" xml:space="preserve">
+    <value>Ask it here. The questions Québec employers ask most become new free pages.</value>
+  </data>
+  <data name="SnTitle" xml:space="preserve">
+    <value>For business support organizations</value>
+  </data>
+  <data name="SnDescription" xml:space="preserve">
+    <value>Free tools and guides on Ontario&apos;s employment standards and health and safety rules that Small Business Enterprise Centres, new-business programmes and chambers of commerce can share with entrepreneurs who hire. In English and French.</value>
+  </data>
+  <data name="SnDescription__QC" xml:space="preserve">
+    <value>Free tools and guides on Québec&apos;s labour standards and health and safety rules that entrepreneur support services, local economic development offices, SADCs and chambers of commerce can share with entrepreneurs who hire. In French and English.</value>
+  </data>
+  <data name="SnIntro" xml:space="preserve">
+    <value>The entrepreneurs you coach soon hire their first employees, and then have rules to follow. Complice gives them free tools and guides on Ontario&apos;s employment standards and health and safety rules, in plain English and French, each with its official source. Link to them freely: no fee, nothing to sign, and no account needed to use them.</value>
+  </data>
+  <data name="SnIntro__QC" xml:space="preserve">
+    <value>The entrepreneurs you coach soon hire their first employees, and then have rules to follow. Complice gives them free tools and guides on Québec&apos;s labour standards, health and safety and French-at-work rules, in plain French and English, each with its official source. Link to them freely: no fee, nothing to sign, and no account needed to use them.</value>
+  </data>
+  <data name="SnFreeTitle" xml:space="preserve">
+    <value>What is free, without an account</value>
+  </data>
+  <data name="SnRulesIntro" xml:space="preserve">
+    <value>The rules that can apply to a business with employees, in plain language, each with its official source.</value>
+  </data>
+  <data name="SnCopyTitle" xml:space="preserve">
+    <value>A description you can copy</value>
+  </data>
+  <data name="SnCopyIntro" xml:space="preserve">
+    <value>For your resource page or your newsletter, in French and in English. Shorten or change it as you like.</value>
+  </data>
+  <data name="SnBlurb" xml:space="preserve">
+    <value>Complice: free tools for Ontario employers. Find which employment standards and health and safety rules apply to your business, calculate termination, vacation and public holiday pay, check a job posting, and read plain-language guides, each with its official source. Free, in English and French, no account needed. Information, not legal advice.</value>
+  </data>
+  <data name="SnBlurb__QC" xml:space="preserve">
+    <value>Complice: free tools for Québec employers. Find which labour standards, health and safety and French-at-work rules apply to your business, calculate the notice of termination, vacation pay and statutory holiday pay, and read plain-language guides, each with its official source. Free, in French and English, no account needed. Information, not legal advice.</value>
+  </data>
+  <data name="SnInFrench" xml:space="preserve">
+    <value>In French</value>
+  </data>
+  <data name="SnInEnglish" xml:space="preserve">
+    <value>In English</value>
+  </data>
+  <data name="SnLinksTitle" xml:space="preserve">
+    <value>Addresses to link to</value>
+  </data>
+  <data name="SnLinkHome" xml:space="preserve">
+    <value>Home page</value>
+  </data>
+  <data name="SnPaidTitle" xml:space="preserve">
+    <value>What is paid</value>
+  </data>
+  <data name="SnPaid" xml:space="preserve">
+    <value>Complice also has paid plans for businesses that want their policies, staff signatures and reminders in one place, with a 14-day trial without a card. The rules list and one adopted policy stay free, with no time limit. Nothing you link to above needs a paid plan.</value>
+  </data>
+  <data name="SnGoodToKnowTitle" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="SnLimitInfo" xml:space="preserve">
+    <value>Complice gives general information with the official source of each rule. It is not legal advice and does not replace a lawyer.</value>
+  </data>
+  <data name="SnLimitPartner" xml:space="preserve">
+    <value>Linking to Complice does not make your organization a partner. We never say an organization recommends Complice without its written agreement.</value>
+  </data>
+  <data name="SnContact" xml:space="preserve">
+    <value>A question, a correction, or a topic your entrepreneurs often ask about? Write to us: we answer in French or English.</value>
+  </data>
+  <data name="SnContactLink" xml:space="preserve">
+    <value>Write to us</value>
+  </data>
+  <data name="AccTitle" xml:space="preserve">
+    <value>For accountants and advisors</value>
+  </data>
+  <data name="AccDescription" xml:space="preserve">
+    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your clients follow Ontario&apos;s workplace rules.</value>
+  </data>
+  <data name="AccDescription__QC" xml:space="preserve">
+    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your clients follow Québec&apos;s workplace rules.</value>
+  </data>
+  <data name="AccIntro" xml:space="preserve">
+    <value>Your clients ask you about their duties as employers: the policies they need, the posters, what changes when they reach 25 employees. Complice gives them one place to see the rules that apply, adopt the required policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
+  </data>
+  <data name="AccIntro__QC" xml:space="preserve">
+    <value>Your clients ask you about the CNESST, the harassment policy, the prevention plan and Law 25. Complice gives them one place to see the rules that apply, adopt the required policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
+  </data>
+  <data name="AccWhatTitle" xml:space="preserve">
+    <value>What Complice does for your clients</value>
+  </data>
+  <data name="AccWhat1" xml:space="preserve">
+    <value>The list of employment standards and health and safety rules that apply to each business, by its size and its work, with the official source.</value>
+  </data>
+  <data name="AccWhat1__QC" xml:space="preserve">
+    <value>The list of labour standards, health and safety and French-at-work rules that apply to each business, by its size and its work, with the official source.</value>
+  </data>
+  <data name="AccWhat2" xml:space="preserve">
+    <value>Templates of the required policies, such as workplace harassment, workplace violence, disconnecting from work and electronic monitoring, to fill in, adopt and have signed by staff.</value>
+  </data>
+  <data name="AccWhat2__QC" xml:space="preserve">
+    <value>Templates of the required policies, such as the psychological harassment prevention policy and the privacy policy, to fill in, adopt and have signed by staff.</value>
+  </data>
+  <data name="AccWhat3" xml:space="preserve">
+    <value>The required posters, reminders before each deadline, and a binder to show during an inspection.</value>
+  </data>
+  <data name="AccWhat3__QC" xml:space="preserve">
+    <value>The confidentiality incident register, the required posters, reminders before each deadline, and a binder to show during an inspection.</value>
+  </data>
+  <data name="AccPlanTitle" xml:space="preserve">
+    <value>The accountant plan</value>
+  </data>
+  <data name="AccPlanPrice" xml:space="preserve">
+    <value>{0} or {1}, for up to {2} client businesses.</value>
+  </data>
+  <data name="AccPlanOwner" xml:space="preserve">
+    <value>The business decides who works in its account: its owner can remove the practice at any time from the Team page. If the practice&apos;s plan ends or the practice is removed, the business goes back to its own trial or the free plan. Nothing is deleted.</value>
+  </data>
+  <data name="AccPlanBilling" xml:space="preserve">
+    <value>Prices in Canadian dollars, billed in advance by the month or by the year; a year costs ten times the monthly price. Cancel at any time from the billing page.</value>
+  </data>
+  <data name="AccStartTitle" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="AccStartText" xml:space="preserve">
+    <value>Sign in with your work email (one email is one account), then name your practice on the Clients page. You can add a first client before you subscribe.</value>
+  </data>
+  <data name="AccShareTitle" xml:space="preserve">
+    <value>A link to send to a client</value>
+  </data>
+  <data name="AccShareText" xml:space="preserve">
+    <value>The free quiz shows a business which rules apply to it, with the official sources, without an account. It is a good first step before talking about a plan.</value>
+  </data>
+  <data name="AccLimitsTitle" xml:space="preserve">
+    <value>Limits</value>
+  </data>
+  <data name="AccLimitInfo" xml:space="preserve">
+    <value>Complice gives general information with the official source of each rule, not legal advice. It does not replace a lawyer, and each business stays responsible for the policies it adopts.</value>
+  </data>
+  <data name="AccLimitReferral" xml:space="preserve">
+    <value>Complice pays no commission, fee or reward for recommending it.</value>
+  </data>
+  <data name="AccPrint" xml:space="preserve">
+    <value>To hand this page out, print it from your browser: the menus are left out.</value>
+  </data>
+  <data name="FooterAccountants" xml:space="preserve">
+    <value>For accountants</value>
+  </data>
+  <data name="FooterSupportNetworks" xml:space="preserve">
+    <value>For business support organizations</value>
+  </data>
 </root>

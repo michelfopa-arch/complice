@@ -351,6 +351,32 @@ step('Québec: free calculators and guides', async () => {
   check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
+// with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
+step('Partner pages and Québec law updates', async () => {
+  for (const [context, site, other] of [[quebecOwner.context, 'Québec', 'Ontario'], [visitor, 'Ontario', 'Québec']]) {
+    for (const language of ['fr', 'en']) {
+      const support = await (await open(context, `/${language}/for-business-support`)).locator('main').innerText();
+      check(support.includes(site) && !support.includes(other), `the ${site} support page (${language}) does not name ${site} only`);
+      const blurbs = await lastPage.locator('main textarea[readonly]').count();
+      check(blurbs === 2, `the ${site} support page (${language}) has ${blurbs} descriptions to copy, not 2 (FR and EN)`);
+      const accountants = await (await open(context, `/${language}/for-accountants`)).locator('main').innerText();
+      check(/149/.test(accountants) && accountants.includes('25'), `the ${site} accountants page (${language}) does not give the $149 plan for 25 clients`);
+      check(!accountants.includes(other), `the ${site} accountants page (${language}) names ${other}`);
+      check(await lastPage.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} accountants page has no start link`);
+    }
+  }
+  const news = await open(quebecOwner.context, '/fr/news');
+  const list = await news.locator('main').innerText();
+  check(list.includes('droit québécois') && !list.includes('Ontario'), 'the Québec news page is not about Québec law');
+  check(await news.locator('main a[href*="/fr/news/"]').count() >= 3, 'the Québec news page lists fewer than 3 items');
+  const item = await open(quebecOwner.context, '/fr/news/salaire-minimum-quebec-1er-mai-2026');
+  check((await item.locator('main').innerText()).includes('16,60'), 'the Québec minimum wage item does not give $16.60');
+  check(await item.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec minimum wage item does not link to the CNESST');
+  const ontarioItem = await item.goto('/fr/news/renseignements-nouveaux-employes-2025');   // an Ontario item, through the browser
+  check(ontarioItem?.status() === 404, `an Ontario news item answered ${ontarioItem?.status()} on the Québec site`);
+});
+
 // Roadmap #32: Law 25 and the French language. The Québec site's terms follow Québec law with French prevailing; a
 // Québec owner keeps the confidentiality incident register, sees a serious incident still to notify, and finds the
 // privacy policy template and the Law 25 guide.

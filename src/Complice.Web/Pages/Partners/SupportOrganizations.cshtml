@@ -1,0 +1,103 @@
+@page "/for-business-support"
+@using System.Globalization
+@inject Complice.Core.Guides.GuideLibrary GuideLibrary
+@inject Complice.Core.News.NewsLibrary NewsLibrary
+@{
+    // Roadmap #59: one page that new-business programmes, support organizations and chambers of commerce can link to.
+    // Every text is the province's own (ProvinceLocalizer): the Québec site never shows Ontario content, and the reverse.
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var jurisdiction = RequestJurisdiction.Get(ViewContext.HttpContext);
+    ViewData["Title"] = T["SnTitle"];
+    ViewData["Description"] = T["SnDescription"];
+    var hasGuides = GuideLibrary.For(jurisdiction).Count > 0;
+    var hasNews = NewsLibrary.For(jurisdiction).Count > 0;
+
+    var free = new List<(string Page, string Title, string Intro)>
+    {
+        ("/Tools/WhichRules", T["QuizTitle"].Value, T["QuizIntro"].Value),
+        ("/Obligations/Index", T["NavRules"].Value, T["SnRulesIntro"].Value),
+        ("/Tools/Index", T["ToolsTitle"].Value, T["ToolsIntro"].Value),
+    };
+    if (hasGuides) free.Add(("/Guides/Index", T["GuidesTitle"].Value, T["GuidesIntro"].Value));
+    if (hasNews) free.Add(("/News/Index", T["NewsTitle"].Value, T["NewsIntro"].Value));
+
+    // French first on the Québec site, English first elsewhere; both are shown, as support organizations publish in both.
+    var languages = jurisdiction == "QC" ? new[] { "fr", "en" } : new[] { "en", "fr" };
+    var linkPages = new List<string> { "/Index", "/Tools/WhichRules", "/Tools/Index" };
+    if (hasGuides) linkPages.Add("/Guides/Index");
+}
+@functions {
+    /// <summary>A text in another language than the page's, with the same province's wording.</summary>
+    private string InLanguage(string language, string key)
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
+            return T[key].Value;
+        }
+        finally { CultureInfo.CurrentUICulture = previous; }
+    }
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["SnTitle"]</h1>
+        <p class="lead fs-6">@T["SnIntro"]</p>
+
+        <section class="mt-4" aria-labelledby="free-title">
+            <h2 id="free-title" class="h5">@T["SnFreeTitle"]</h2>
+            <ul class="list-unstyled">
+                @foreach (var (target, title, intro) in free)
+                {
+                    <li class="mb-3">
+                        <a class="fw-semibold text-brand" asp-page="@target" asp-route-culture="@culture">@title</a>
+                        <div class="small text-muted">@intro</div>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="mt-4" aria-labelledby="copy-title">
+            <h2 id="copy-title" class="h5">@T["SnCopyTitle"]</h2>
+            <p class="small">@T["SnCopyIntro"]</p>
+            @foreach (var language in languages)
+            {
+                var id = "blurb-" + language;
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold" for="@id">@T[language == "fr" ? "SnInFrench" : "SnInEnglish"]</label>
+                    <textarea id="@id" class="form-control" rows="5" readonly lang="@language">@InLanguage(language, "SnBlurb")</textarea>
+                </div>
+            }
+
+            <h3 class="h6 mt-3">@T["SnLinksTitle"]</h3>
+            <ul class="small list-unstyled">
+                @foreach (var target in linkPages)
+                {
+                    <li class="mb-2">
+                        <span class="d-block">@(target == "/Index" ? T["SnLinkHome"].Value : target == "/Tools/WhichRules" ? T["QuizTitle"].Value : target == "/Tools/Index" ? T["ToolsTitle"].Value : T["GuidesTitle"].Value)</span>
+                        @foreach (var language in languages)
+                        {
+                            var url = Url.Page(target, null, new { culture = language }, ViewContext.HttpContext.Request.Scheme);
+                            <code class="d-block text-break" lang="@language">@url</code>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="mt-4" aria-labelledby="paid-title">
+            <h2 id="paid-title" class="h5">@T["SnPaidTitle"]</h2>
+            <p class="small">@T["SnPaid"]</p>
+        </section>
+
+        <section class="mt-4" aria-labelledby="know-title">
+            <h2 id="know-title" class="h5">@T["SnGoodToKnowTitle"]</h2>
+            <ul class="small">
+                <li>@T["SnLimitInfo"]</li>
+                <li>@T["SnLimitPartner"]</li>
+            </ul>
+            <p class="small">@T["SnContact"] <a asp-page="/Help" asp-route-culture="@culture" asp-route-topic="other" asp-fragment="contact">@T["SnContactLink"]</a></p>
+        </section>
+    </div>
+</div>

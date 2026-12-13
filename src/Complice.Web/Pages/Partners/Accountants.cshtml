@@ -1,0 +1,59 @@
+@page "/for-accountants"
+@using Complice.Core.Auth
+@{
+    // Roadmap #63: what the accountant plan (#24) gives a practice and its clients, so accountants find and recommend
+    // Complice. The plan's wording follows the terms (section 4). No referral reward until #49 and the ethics check.
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    ViewData["Title"] = T["AccTitle"];
+    ViewData["Description"] = T["AccDescription", T["PriceAccountant"]].Value;
+    var start = Url.Page("/App/Clients", new { culture });
+    var quiz = Url.Page("/Tools/WhichRules", null, new { culture }, ViewContext.HttpContext.Request.Scheme);
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["AccTitle"]</h1>
+        <p class="lead fs-6">@T["AccIntro"]</p>
+
+        <section class="mt-4" aria-labelledby="what-title">
+            <h2 id="what-title" class="h5">@T["AccWhatTitle"]</h2>
+            <ul>
+                <li>@T["AccWhat1"]</li>
+                <li>@T["AccWhat2"]</li>
+                <li>@T["AccWhat3"]</li>
+            </ul>
+        </section>
+
+        <section class="mt-4 border rounded p-4 bg-white" aria-labelledby="plan-title">
+            <h2 id="plan-title" class="h5">@T["AccPlanTitle"]</h2>
+            <p class="fw-semibold">@T["AccPlanPrice", T["PriceAccountant"], T["PriceAccountantYearly"], Practices.MaxClients]</p>
+            <ul>
+                <li>@T["PracticeFeatureOneSignIn", Practices.MaxClients]</li>
+                <li>@T["PracticeFeatureClientsPay"]</li>
+                <li>@T["PracticeFeatureBothWays"]</li>
+            </ul>
+            <p class="small">@T["AccPlanOwner"]</p>
+            <p class="small text-muted">@T["AccPlanBilling"]</p>
+
+            <h3 class="h6 mt-3">@T["AccStartTitle"]</h3>
+            <p class="small">@T["AccStartText"]</p>
+            <a class="btn btn-primary d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start">@T["PracticeStartButton"]</a>
+        </section>
+
+        <section class="mt-4" aria-labelledby="share-title">
+            <h2 id="share-title" class="h5">@T["AccShareTitle"]</h2>
+            <p class="small">@T["AccShareText"]</p>
+            <p><a class="fw-semibold text-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["QuizTitle"]</a></p>
+            <code class="d-block text-break small">@quiz</code>
+        </section>
+
+        <section class="mt-4" aria-labelledby="limits-title">
+            <h2 id="limits-title" class="h5">@T["AccLimitsTitle"]</h2>
+            <ul class="small">
+                <li>@T["AccLimitInfo"]</li>
+                <li>@T["AccLimitReferral"]</li>
+            </ul>
+            <p class="small text-muted d-print-none">@T["AccPrint"]</p>
+        </section>
+    </div>
+</div>
