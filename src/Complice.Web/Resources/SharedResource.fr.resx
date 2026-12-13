@@ -2422,7 +2422,7 @@
     <value>Dernière mise à jour : {0}</value>
   </data>
   <data name="LegalDraft" xml:space="preserve">
-    <value>Version provisoire en attente de révision juridique. Ce texte peut changer avant l&apos;ouverture de Complice au public.</value>
+    <value>Nos conditions et politiques sont en cours de finalisation avec une ou un avocat. Si quelque chose change, nous vous en informerons par courriel 30 jours avant son entrée en vigueur, et vous pouvez annuler à tout moment.</value>
   </data>
   <data name="SignInLegal" xml:space="preserve">
     <value>En continuant, vous acceptez les {0} et la {1}.</value>

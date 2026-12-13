@@ -132,6 +132,7 @@ body {
 }
 
 body > .container {
+  min-width: 0;
   flex: 1 0 auto;
 }
 
@@ -588,7 +589,10 @@ fieldset.border > legend + * { clear: both; }
 .table > :not(caption) > * > * { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 .table-sm > :not(caption) > * > * { padding: 0.45rem 0.5rem; }
 
+/* position: relative keeps visually hidden column labels inside the scrolling box, not off the side of the page. */
 .table-responsive {
+  position: relative;
+  max-width: 100%;
   border-radius: var(--radius-lg);
 }
 
