@@ -162,6 +162,16 @@ public class ReminderDataTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task The_reminder_goes_out_from_the_address_of_the_business_province()
+    {
+        // The reminder connection has no tenant, so the procedure cannot read the province itself: the service passes it.
+        await _reminders.RecordAsync(_tenantId, [To(_email)], nowUtc: Start, jurisdictionCode: "QC");
+
+        await using var connection = await Connections.OpenAsync();
+        Assert.Equal("QC", await connection.ExecuteScalarAsync<string>("SELECT JurisdictionCode FROM ops.EmailOutbox WHERE ToAddress = @Email", new { Email = _email }));
+    }
+
+    [Fact]
     public async Task Reminders_are_on_until_the_owner_turns_them_off()
     {
         Assert.True((await _business.GetAsync(_tenantId))!.RemindersEnabled);

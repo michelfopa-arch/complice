@@ -59,7 +59,7 @@ public sealed class ReminderService(
             })
             .ToList();
 
-        var result = await reminders.RecordAsync(tenantId, emails, isTest, cancellationToken: cancellationToken);
+        var result = await reminders.RecordAsync(tenantId, emails, isTest, cancellationToken: cancellationToken, jurisdictionCode: profile.JurisdictionCode);
         if (!result.Recorded) return new ReminderRun(ReminderOutcome.AlreadyHandled);
         if (result.Queued > 0) outbox.Notify();
         return new ReminderRun(ReminderOutcome.Queued, result.Queued);

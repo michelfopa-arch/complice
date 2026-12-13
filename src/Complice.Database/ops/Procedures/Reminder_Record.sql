@@ -9,7 +9,8 @@ CREATE PROCEDURE [ops].[Reminder_Record]
     @TenantId   INT,
     @EmailsJson NVARCHAR(MAX),
     @IsTest     BIT = 0,
-    @Now        DATETIME2(0) = NULL
+    @Now        DATETIME2(0) = NULL,
+    @JurisdictionCode CHAR(2) = NULL  -- the business's province: picks the sender address (the connection has no tenant, so tenant.Tenant is hidden)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -36,7 +37,7 @@ BEGIN
                   AND u.[DeletedUtc] IS NULL AND (u.[WeeklyReminders] = 1 OR @IsTest = 1));
 
     INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], [JurisdictionCode])
-    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId) FROM @Email;
+    SELECT [ToAddress], [Subject], [HtmlBody], [TextBody], [ListUnsubscribeUrl], @JurisdictionCode FROM @Email;
 
     DECLARE @Queued INT = @@ROWCOUNT;
 

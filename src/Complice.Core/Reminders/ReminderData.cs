@@ -36,15 +36,16 @@ public sealed class ReminderData(SqlConnectionFactory connections)
     }
 
     /// <summary>Records the check and queues the emails (none when there is nothing to say).
-    /// A test run always records and does not count towards the weekly limit.</summary>
+    /// A test run always records and does not count towards the weekly limit.
+    /// <paramref name="jurisdictionCode"/> picks the sender address of the business's province.</summary>
     public async Task<ReminderRecordResult> RecordAsync(
         int tenantId, IReadOnlyList<ReminderEmail> emails, bool isTest = false, DateTime? nowUtc = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, string? jurisdictionCode = null)
     {
         var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody, unsubscribe = e.UnsubscribeUrl }));
         await using var connection = await connections.OpenAsync(cancellationToken);
         return await connection.QuerySingleAsync<ReminderRecordResult>(new CommandDefinition(
-            "ops.Reminder_Record", new { TenantId = tenantId, EmailsJson = json, IsTest = isTest, Now = nowUtc },
+            "ops.Reminder_Record", new { TenantId = tenantId, EmailsJson = json, IsTest = isTest, Now = nowUtc, JurisdictionCode = jurisdictionCode },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 }
