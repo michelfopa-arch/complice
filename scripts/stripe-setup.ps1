@@ -240,6 +240,12 @@ if ($endpoint -and $hasSecret) {
     Write-Host "Webhook endpoint created: $url" -ForegroundColor Green
 }
 az keyvault secret set --vault-name $names.KeyVault --name StripeSecretKey --value $SecretKey --only-show-errors | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Could not store the Stripe key in Key Vault $($names.KeyVault). A new role can take a few minutes to apply: run this script again." }
+# The app reads both secrets through Key Vault references (azure-provision.ps1 adds them only once the secrets exist).
+az webapp config appsettings set --name $names.WebApp --resource-group $names.ResourceGroup --only-show-errors --settings `
+    "Stripe__SecretKey=@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeSecretKey)" `
+    "Stripe__WebhookSecret=@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeWebhookSecret)" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Could not set the Stripe settings of web app $($names.WebApp)." }
 if ($RegisterGstHst) {
     az webapp config appsettings set --name $names.WebApp --resource-group $names.ResourceGroup --settings "Stripe__CollectTax=true" --only-show-errors | Out-Null
 }

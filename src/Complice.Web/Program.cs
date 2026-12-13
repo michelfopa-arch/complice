@@ -142,7 +142,9 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 // Security headers on every response, error pages included (roadmap #21, AD-27).
-var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(app.Environment.IsDevelopment());
+// Seo:NoIndex keeps the whole site out of search engines while it is private (scripts/azure-provision.ps1).
+var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(
+    app.Environment.IsDevelopment(), app.Configuration.GetValue("Seo:NoIndex", false));
 app.Use(async (context, next) =>
 {
     context.Response.OnStarting(() =>

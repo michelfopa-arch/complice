@@ -28,9 +28,10 @@
 param(
     [string]$Prefix = "complice-on",
     [string]$Domain = "compliceontario.ca",
-    [string]$Jurisdiction = "ON",
+    [ValidateSet("ON", "QC")] [string]$Jurisdiction = "ON",
     [string]$DisplayName = "",   # the sender name; default "Complice Ontario" or "Complice Québec"
     [string[]]$MailExchangers = @(),
+    [string]$PrivacyAddress = "", # Legal:PrivacyEmails:<province>, an address at this domain (needs -MailExchangers to be read)
     [switch]$SkipWeb,
     [switch]$SkipEmail,
     [int]$VerifyMinutes = 30
@@ -60,6 +61,20 @@ function Invoke-Retry([scriptblock]$action, [int]$tries = 20, [int]$seconds = 30
 }
 
 $Domain = $Domain.Trim().TrimEnd('.').ToLowerInvariant()
+
+# The app picks the province from the host name with Jurisdictions:Hosts in src/Complice.Web/appsettings.json. That
+# list cannot be set as an app setting on Linux (a host name has dots, which app setting names cannot carry), so the
+# domain and www must already be there, with this province: a Québec domain must never show the Ontario site.
+$appSettingsFile = Join-Path (Split-Path -Parent $PSScriptRoot) "src/Complice.Web/appsettings.json"
+$hosts = (Get-Content $appSettingsFile -Raw | ConvertFrom-Json).Jurisdictions.Hosts
+foreach ($hostName in @($Domain, "www.$Domain")) {
+    $mapped = $hosts.$hostName
+    if ($mapped -ne $Jurisdiction) {
+        throw "$hostName is mapped to '$mapped', not $Jurisdiction, in Jurisdictions:Hosts of src/Complice.Web/appsettings.json. Add it there, deploy, then run this script."
+    }
+}
+if ($PrivacyAddress -and $PrivacyAddress -notlike "*@$Domain") { throw "-PrivacyAddress must be an address at $Domain." }
+
 $n = Get-CompliceAzureNames -Prefix $Prefix
 $rg = $n.ResourceGroup
 $app = $n.WebApp
@@ -221,6 +236,8 @@ if (-not $SkipEmail) {
         Write-Host "  $Jurisdiction emails now come from noreply@$Domain" -ForegroundColor Green
     }
 }
+
+if ($PrivacyAddress) { $settings.Add("Legal__PrivacyEmails__$Jurisdiction=$PrivacyAddress") }
 
 if ($settings.Count -gt 0) {
     Write-Step "Web app settings"
