@@ -10,11 +10,13 @@ CREATE PROCEDURE [billing].[PracticeStripeEvent_Apply]
     @StripeSubscriptionId VARCHAR(100) = NULL,
     @Status               VARCHAR(30)  = NULL,
     @CurrentPeriodEndUtc  DATETIME2(0) = NULL,
-    @CancelAtPeriodEnd    BIT          = 0
+    @CancelAtPeriodEnd    BIT          = 0,
+    @BillingInterval      VARCHAR(5)   = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+    IF @BillingInterval NOT IN ('month', 'year') SET @BillingInterval = NULL;
     BEGIN TRANSACTION;
     IF EXISTS (SELECT 1 FROM [billing].[StripeEvent] WITH (UPDLOCK, HOLDLOCK) WHERE [EventId] = @EventId)
     BEGIN
@@ -36,13 +38,13 @@ BEGIN
             IF @HasRow = 1
                 UPDATE [billing].[PracticeSubscription]
                 SET [StripeCustomerId] = @StripeCustomerId, [StripeSubscriptionId] = @StripeSubscriptionId, [Status] = @Status,
-                    [CurrentPeriodEndUtc] = @CurrentPeriodEndUtc, [CancelAtPeriodEnd] = @CancelAtPeriodEnd,
+                    [CurrentPeriodEndUtc] = @CurrentPeriodEndUtc, [CancelAtPeriodEnd] = @CancelAtPeriodEnd, [BillingInterval] = ISNULL(@BillingInterval, [BillingInterval]),
                     [LastEventUtc] = @EventCreatedUtc, [UpdatedUtc] = SYSUTCDATETIME()
                 WHERE [PracticeId] = @PracticeId;
             ELSE
                 INSERT INTO [billing].[PracticeSubscription]
-                    ([PracticeId], [StripeCustomerId], [StripeSubscriptionId], [Status], [CurrentPeriodEndUtc], [CancelAtPeriodEnd], [LastEventUtc])
-                VALUES (@PracticeId, @StripeCustomerId, @StripeSubscriptionId, @Status, @CurrentPeriodEndUtc, @CancelAtPeriodEnd, @EventCreatedUtc);
+                    ([PracticeId], [StripeCustomerId], [StripeSubscriptionId], [Status], [CurrentPeriodEndUtc], [CancelAtPeriodEnd], [BillingInterval], [LastEventUtc])
+                VALUES (@PracticeId, @StripeCustomerId, @StripeSubscriptionId, @Status, @CurrentPeriodEndUtc, @CancelAtPeriodEnd, @BillingInterval, @EventCreatedUtc);
             SET @Applied = 1;
         END;
     END;

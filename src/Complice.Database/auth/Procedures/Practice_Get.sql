@@ -6,7 +6,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SELECT p.[PracticeId], p.[Name], s.[StripeCustomerId], s.[Status], s.[CurrentPeriodEndUtc],
-           COALESCE(s.[CancelAtPeriodEnd], 0) AS [CancelAtPeriodEnd],
+           COALESCE(s.[CancelAtPeriodEnd], 0) AS [CancelAtPeriodEnd], s.[BillingInterval],
            (SELECT COUNT(*) FROM [auth].[PracticeClient] pc WHERE pc.[PracticeId] = p.[PracticeId] AND pc.[RemovedUtc] IS NULL) AS [ClientCount],
            CAST(CASE WHEN u.[TenantId] IS NOT NULL THEN 1 ELSE 0 END AS BIT) AS [HasOwnBusiness]
     FROM [auth].[Practice] p

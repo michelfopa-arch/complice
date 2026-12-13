@@ -187,7 +187,13 @@ public class PracticeTests : IAsyncLifetime
         Assert.False(await _practices.ApplyEventAsync(Event("1", "active", DateTime.UtcNow.AddMinutes(-2), practice.PracticeId)));  // once
         var plan = (await _billing.GetPlanAsync(tenantId))!;
         Assert.Equal((Access.Paid, "Tremblay CPA"), (plan.Access, plan.CoveredBy));
+        Assert.Null((await _practices.GetAsync(_accountantId))!.BillingInterval);
         Assert.True((await _practices.GetAsync(_accountantId))!.IsSubscribed);
+
+        // Switched to yearly in the portal (roadmap #26); an event that does not name the interval keeps it.
+        Assert.True(await _practices.ApplyEventAsync(Event("1y", "active", DateTime.UtcNow.AddMinutes(-1), practice.PracticeId) with { BillingInterval = BillingIntervals.Year }));
+        Assert.True(await _practices.ApplyEventAsync(Event("1z", "active", DateTime.UtcNow.AddSeconds(-30), practice.PracticeId)));
+        Assert.Equal(BillingIntervals.Year, (await _practices.GetAsync(_accountantId))!.BillingInterval);
 
         // Another customer's event changes nothing; an older one neither.
         Assert.False(await _practices.ApplyEventAsync(Event("2", "canceled", DateTime.UtcNow, practice.PracticeId) with { CustomerId = "cus_other" }));

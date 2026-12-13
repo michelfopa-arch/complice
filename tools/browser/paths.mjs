@@ -471,6 +471,22 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
   const toSubscribe = await stripeRedirect(page, subscribe, 'Checkout');
   check(toSubscribe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${toSubscribe}, not Stripe Checkout`);
 
+  // Roadmap #26: paid by the year, ten months' price, and Stripe Checkout charges that amount yearly.
+  await open(owner.context, '/en/app/billing');
+  const yearly = (await page.locator('label[for=interval-year]').innerText()).match(/\$(\d+)\/year/);
+  check(yearly && ['290', '590'].includes(yearly[1]), `the yearly choice reads "${yearly?.[0]}", not $290 or $590 a year`);
+  await page.check('#interval-year');
+  const toYearly = await stripeRedirect(page, subscribe, 'Checkout');
+  check(toYearly?.startsWith('https://checkout.stripe.com/'), `the yearly subscribe button led to ${toYearly}, not Stripe Checkout`);
+  const checkout = await owner.context.newPage();
+  try {
+    await checkout.goto(toYearly, { waitUntil: 'domcontentloaded' });
+    await checkout.getByText(new RegExp(`${yearly[1]}\\.00`)).first().waitFor({ timeout: 30000 });
+    check(/year|an\b/i.test(await checkout.locator('body').innerText()), 'Stripe Checkout does not say the price is per year');
+  } finally {
+    await checkout.close();
+  }
+
   // Roadmap #23: one policy ($49) or every policy ($99), paid once.
   await open(owner.context, '/en/app/billing');
   const buyOne = '#once form:has(input[name=code]) button[type=submit]';

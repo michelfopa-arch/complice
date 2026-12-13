@@ -7,7 +7,7 @@ BEGIN
     SET NOCOUNT ON;
     SELECT a.[Access], a.[TrialEndsUtc], a.[RecommendedPlan],
            s.[PlanCode], s.[Status], s.[CurrentPeriodEndUtc], COALESCE(s.[CancelAtPeriodEnd], 0) AS [CancelAtPeriodEnd],
-           s.[StripeCustomerId],
+           s.[StripeCustomerId], s.[BillingInterval],
            (SELECT TOP (1) p.[Name]
             FROM [auth].[PracticeClient] pc
             JOIN [auth].[Practice] p ON p.[PracticeId] = pc.[PracticeId]

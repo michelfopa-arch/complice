@@ -1,6 +1,7 @@
 @page
 @model Complice.Web.Pages.App.ClientsModel
 @using Complice.Core.Auth
+@using Complice.Core.Billing
 @{
     ViewData["Title"] = T["ClientsTitle"];
     var culture = Model.Culture;
@@ -50,7 +51,7 @@ else
         <h2 id="plan-title" class="h5">@practice.Name</h2>
         @if (practice.IsSubscribed)
         {
-            <p class="mb-2">@T["ClientsPlanActive", T["PriceAccountant"]]
+            <p class="mb-2">@T["ClientsPlanActive", T[practice.BillingInterval == BillingIntervals.Year ? "PriceAccountantYearly" : "PriceAccountant"]]
                 @if (practice.CancelAtPeriodEnd && practice.CurrentPeriodEndUtc is { } ends)
                 {
                     <span>· @T["BillingEndsOn", OntarioClock.FromUtc(ends).ToLongText()]</span>
@@ -77,7 +78,12 @@ else
             @if (Model.PaymentsReady)
             {
                 <form method="post" asp-page-handler="Subscribe" asp-route-culture="@culture">
-                    <button type="submit" class="btn text-white bg-brand">@T["ClientsSubscribe", T["PriceAccountant"]]</button>
+                    <fieldset class="mb-3">
+                        <legend class="small fw-semibold mb-1">@T["BillingIntervalLegend"]</legend>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-month" value="month" checked /><label class="form-check-label" for="interval-month">@T["BillingMonthly", T["PriceAccountant"]]</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-year" value="year" /><label class="form-check-label" for="interval-year">@T["BillingYearly", T["PriceAccountantYearly"]]</label></div>
+                    </fieldset>
+                    <button type="submit" class="btn text-white bg-brand">@T["ClientsSubscribeButton"]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>
             }

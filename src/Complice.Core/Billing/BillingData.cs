@@ -21,7 +21,26 @@ public static class Plans
 
     public static bool IsKnown(string? plan) => plan is Essentials or Plus;
 
-    public static string LookupKey(string jurisdictionCode, string plan) => $"complice_{jurisdictionCode.ToLowerInvariant()}_{plan}_monthly";
+    /// <summary>"complice_on_plus_monthly" or, paid by the year (roadmap #26), "complice_on_plus_yearly".</summary>
+    public static string LookupKey(string jurisdictionCode, string plan, string interval = BillingIntervals.Month) =>
+        $"complice_{jurisdictionCode.ToLowerInvariant()}_{plan}_{(interval == BillingIntervals.Year ? "yearly" : "monthly")}";
+}
+
+/// <summary>
+/// How often a plan is paid (roadmap #26, decided 2026-12-12): every plan monthly or yearly, a year costing ten months.
+/// </summary>
+public static class BillingIntervals
+{
+    public const string Month = "month";
+    public const string Year = "year";
+
+    /// <summary>A year costs this many months.</summary>
+    public const int MonthsPaidPerYear = 10;
+
+    public static bool IsKnown(string? interval) => interval is Month or Year;
+
+    /// <summary>The yearly price of a monthly amount.</summary>
+    public static int YearlyCents(int monthlyCents) => monthlyCents * MonthsPaidPerYear;
 }
 
 /// <summary>
@@ -74,6 +93,8 @@ public sealed record PlanInfo
     public DateTime? CurrentPeriodEndUtc { get; init; }
     public bool CancelAtPeriodEnd { get; init; }
     public string? StripeCustomerId { get; init; }
+    /// <summary>"month" or "year" (roadmap #26); null before Stripe has said.</summary>
+    public string? BillingInterval { get; init; }
 
     /// <summary>Paid features: unlimited policies, signatures, the binder, reminders.</summary>
     public bool HasPaidFeatures => Access != Billing.Access.Free;
@@ -91,7 +112,8 @@ public sealed record PlanInfo
 /// <summary>A verified Stripe subscription event, reduced to what billing.Subscription mirrors.</summary>
 public sealed record StripeSubscriptionEvent(
     string EventId, string EventType, DateTime CreatedUtc, int? TenantId,
-    string? CustomerId, string? SubscriptionId, string? PlanCode, string? Status, DateTime? CurrentPeriodEndUtc, bool CancelAtPeriodEnd);
+    string? CustomerId, string? SubscriptionId, string? PlanCode, string? Status, DateTime? CurrentPeriodEndUtc, bool CancelAtPeriodEnd,
+    string? BillingInterval = null);
 
 /// <summary>Thrown when a free-plan business tries a paid feature (THROW 50060 PLAN_REQUIRED).</summary>
 public sealed class PlanRequiredException() : Exception("This feature needs a paid plan or the trial.");
@@ -127,7 +149,7 @@ public sealed class BillingData(SqlConnectionFactory connections)
         {
             e.EventId, e.EventType, EventCreatedUtc = e.CreatedUtc, e.TenantId,
             StripeCustomerId = e.CustomerId, StripeSubscriptionId = e.SubscriptionId, e.PlanCode, e.Status,
-            e.CurrentPeriodEndUtc, e.CancelAtPeriodEnd,
+            e.CurrentPeriodEndUtc, e.CancelAtPeriodEnd, e.BillingInterval,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 

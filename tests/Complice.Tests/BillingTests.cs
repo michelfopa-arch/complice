@@ -112,6 +112,9 @@ public class BillingTests : IAsyncLifetime
         Assert.True(await _billing.ApplyEventAsync(Event("1", t0, "active")));
         var plan = (await _billing.GetPlanAsync(_tenantId))!;
         Assert.Equal((Access.Paid, Plans.Plus, "cus_test"), (plan.Access, plan.PlanCode, plan.StripeCustomerId));
+        Assert.Null(plan.BillingInterval);
+        Assert.True(await _billing.ApplyEventAsync(Event("1y", t0.AddSeconds(30), "active") with { BillingInterval = BillingIntervals.Year }));
+        Assert.Equal(BillingIntervals.Year, (await _billing.GetPlanAsync(_tenantId))!.BillingInterval);  // switched to yearly (roadmap #26)
 
         Assert.False(await _billing.ApplyEventAsync(Event("1", t0.AddMinutes(1), "canceled")));                  // same event again
         Assert.False(await _billing.ApplyEventAsync(Event("0", t0.AddMinutes(-1), "canceled")));                 // older, arrived late
@@ -210,5 +213,19 @@ public class BillingTests : IAsyncLifetime
     {
         Assert.Equal("complice_on_policy_once", Purchases.LookupKey("ON", "violence_policy"));
         Assert.Equal("complice_on_policies_all_once", Purchases.LookupKey("ON", null));
+    }
+}
+
+/// <summary>Monthly or yearly (roadmap #26, decided 2026-12-12). No database.</summary>
+public class BillingIntervalTests
+{
+    [Fact]
+    public void A_year_costs_ten_months_and_has_its_own_lookup_key()
+    {
+        Assert.Equal([29000, 59000, 149000], new[] { 2900, 5900, 14900 }.Select(BillingIntervals.YearlyCents));
+        Assert.Equal("complice_on_plus_monthly", Plans.LookupKey("ON", Plans.Plus));
+        Assert.Equal("complice_on_plus_yearly", Plans.LookupKey("ON", Plans.Plus, BillingIntervals.Year));
+        Assert.Equal("complice_on_accountant_yearly", Plans.LookupKey("ON", Practices.PlanCode, BillingIntervals.Year));
+        Assert.False(BillingIntervals.IsKnown("week"));
     }
 }

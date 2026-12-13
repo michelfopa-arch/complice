@@ -3113,9 +3113,6 @@
   <data name="ClientsPlanNone" xml:space="preserve">
     <value>Pas encore de forfait. Avec le forfait comptable ({0}), jusqu’à {1} clients ont toutes les fonctions. Sans lui, chaque client a l’essai de 14 jours, puis le forfait gratuit.</value>
   </data>
-  <data name="ClientsSubscribe" xml:space="preserve">
-    <value>S’abonner, {0}</value>
-  </data>
   <data name="ClientsListTitle" xml:space="preserve">
     <value>Clients ({0} sur {1})</value>
   </data>
@@ -3424,5 +3421,26 @@
   </data>
   <data name="DashComplaintsButton" xml:space="preserve">
     <value>Ouvrir la trousse</value>
+  </data>
+  <data name="PriceEssentialsYearly" xml:space="preserve">
+    <value>290 $/an</value>
+  </data>
+  <data name="PricePlusYearly" xml:space="preserve">
+    <value>590 $/an</value>
+  </data>
+  <data name="PriceAccountantYearly" xml:space="preserve">
+    <value>1 490 $/an</value>
+  </data>
+  <data name="BillingIntervalLegend" xml:space="preserve">
+    <value>Paiement</value>
+  </data>
+  <data name="BillingMonthly" xml:space="preserve">
+    <value>Au mois, {0}</value>
+  </data>
+  <data name="BillingYearly" xml:space="preserve">
+    <value>À l’année, {0} : deux mois gratuits</value>
+  </data>
+  <data name="ClientsSubscribeButton" xml:space="preserve">
+    <value>S’abonner</value>
   </data>
 </root>

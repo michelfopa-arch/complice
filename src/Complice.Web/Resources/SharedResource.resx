@@ -3113,9 +3113,6 @@
   <data name="ClientsPlanNone" xml:space="preserve">
     <value>No plan yet. With the accountant plan ({0}), up to {1} clients get every feature. Without it, each client has the 14-day trial and then the free plan.</value>
   </data>
-  <data name="ClientsSubscribe" xml:space="preserve">
-    <value>Subscribe, {0}</value>
-  </data>
   <data name="ClientsListTitle" xml:space="preserve">
     <value>Clients ({0} of {1})</value>
   </data>
@@ -3424,5 +3421,26 @@
   </data>
   <data name="DashComplaintsButton" xml:space="preserve">
     <value>Open the kit</value>
+  </data>
+  <data name="PriceEssentialsYearly" xml:space="preserve">
+    <value>$290/year</value>
+  </data>
+  <data name="PricePlusYearly" xml:space="preserve">
+    <value>$590/year</value>
+  </data>
+  <data name="PriceAccountantYearly" xml:space="preserve">
+    <value>$1,490/year</value>
+  </data>
+  <data name="BillingIntervalLegend" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="BillingMonthly" xml:space="preserve">
+    <value>Monthly, {0}</value>
+  </data>
+  <data name="BillingYearly" xml:space="preserve">
+    <value>Yearly, {0}: two months free</value>
+  </data>
+  <data name="ClientsSubscribeButton" xml:space="preserve">
+    <value>Subscribe</value>
   </data>
 </root>

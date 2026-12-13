@@ -17,6 +17,13 @@ public sealed class StripeOptions
     /// <summary>whsec_...: from "stripe listen" on a laptop, from the webhook endpoint on Azure (scripts/stripe-setup.ps1).</summary>
     public string? WebhookSecret { get; set; }
 
+    /// <summary>
+    /// Collect GST/HST with Stripe Tax (roadmap #26). Off until the operator registers for GST/HST (a small supplier
+    /// does not collect it); then run scripts/stripe-setup.ps1 -GstHstNumber ... and set Stripe:CollectTax to true.
+    /// Prices are tax-exclusive, so the amounts shown stay the same and the tax is added at checkout.
+    /// </summary>
+    public bool CollectTax { get; set; }
+
     public bool IsConfigured => !string.IsNullOrWhiteSpace(SecretKey);
 }
 
@@ -27,7 +34,7 @@ public sealed class StripeOptions
 public sealed class StripeBilling(StripeOptions options, BillingData billing, PracticeData practices)
 {
     private readonly ConcurrentDictionary<string, string> _priceIds = new();
-    private string? _portalConfigurationId;
+    private readonly ConcurrentDictionary<string, string> _portalConfigurationIds = new();
     private readonly StripeClient? _client = options.IsConfigured ? new StripeClient(options.SecretKey) : null;
 
     public bool IsConfigured => _client is not null;
@@ -35,18 +42,18 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
     private StripeClient Client => _client ?? throw new InvalidOperationException(
         "Stripe:SecretKey is not set. Run scripts/stripe-setup.ps1 (laptop) or scripts/azure-provision.ps1 (Azure).");
 
-    /// <summary>Starts a Stripe Checkout for the plan; returns the page to send the owner to.</summary>
+    /// <summary>Starts a Stripe Checkout for the plan, paid monthly or yearly; returns the page to send the owner to.</summary>
     public async Task<string> CheckoutUrlAsync(
-        int tenantId, PlanInfo plan, string jurisdictionCode, string planCode, string legalName, string email,
+        int tenantId, PlanInfo plan, string jurisdictionCode, string planCode, string interval, string legalName, string email,
         string language, string returnUrl, CancellationToken cancellationToken)
     {
         var customerId = plan.StripeCustomerId ?? await CreateCustomerAsync(tenantId, legalName, email, language, cancellationToken);
-        var session = await new SessionService(Client).CreateAsync(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
         {
             Mode = "subscription",
             Customer = customerId,
             ClientReferenceId = tenantId.ToString(),
-            LineItems = [new SessionLineItemOptions { Price = await PriceIdAsync(jurisdictionCode, planCode, cancellationToken), Quantity = 1 }],
+            LineItems = [new SessionLineItemOptions { Price = await PriceIdByKeyAsync(Plans.LookupKey(jurisdictionCode, planCode, interval), cancellationToken), Quantity = 1 }],
             SubscriptionData = new SessionSubscriptionDataOptions
             {
                 Metadata = new Dictionary<string, string> { ["tenant_id"] = tenantId.ToString(), ["plan"] = planCode },
@@ -55,21 +62,21 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             Locale = language == "fr" ? "fr-CA" : "en",
             SuccessUrl = returnUrl + "?done=true",   // "1" does not bind to a bool parameter
             CancelUrl = returnUrl,
-        }, cancellationToken: cancellationToken);
+        }), cancellationToken: cancellationToken);
         return session.Url;
     }
 
-    /// <summary>Starts a Stripe Checkout for an accountant practice's $149 plan (roadmap #24); returns the page to send them to.</summary>
+    /// <summary>Starts a Stripe Checkout for an accountant practice's plan (roadmap #24), monthly or yearly; returns the page to send them to.</summary>
     public async Task<string> PracticeCheckoutUrlAsync(
-        Practice practice, string jurisdictionCode, string email, string language, string returnUrl, CancellationToken cancellationToken)
+        Practice practice, string jurisdictionCode, string interval, string email, string language, string returnUrl, CancellationToken cancellationToken)
     {
         var customerId = practice.StripeCustomerId ?? await CreatePracticeCustomerAsync(practice, email, language, cancellationToken);
-        var session = await new SessionService(Client).CreateAsync(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
         {
             Mode = "subscription",
             Customer = customerId,
             ClientReferenceId = $"practice-{practice.PracticeId}",
-            LineItems = [new SessionLineItemOptions { Price = await PriceIdAsync(jurisdictionCode, Practices.PlanCode, cancellationToken), Quantity = 1 }],
+            LineItems = [new SessionLineItemOptions { Price = await PriceIdByKeyAsync(Plans.LookupKey(jurisdictionCode, Practices.PlanCode, interval), cancellationToken), Quantity = 1 }],
             SubscriptionData = new SessionSubscriptionDataOptions
             {
                 Metadata = new Dictionary<string, string> { ["practice_id"] = practice.PracticeId.ToString(), ["plan"] = Practices.PlanCode },
@@ -78,9 +85,27 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             Locale = language == "fr" ? "fr-CA" : "en",
             SuccessUrl = returnUrl + "?done=true",   // "1" does not bind to a bool parameter
             CancelUrl = returnUrl,
-        }, cancellationToken: cancellationToken);
+        }), cancellationToken: cancellationToken);
         return session.Url;
     }
+
+    /// <summary>
+    /// With <see cref="StripeOptions.CollectTax"/> on, Stripe Tax adds GST/HST from the customer's billing address,
+    /// which Checkout then asks for and saves on the customer; a business may enter its own tax number.
+    /// </summary>
+    private SessionCreateOptions WithTax(SessionCreateOptions session)
+    {
+        if (!options.CollectTax) return session;
+        session.AutomaticTax = new SessionAutomaticTaxOptions { Enabled = true };
+        session.BillingAddressCollection = "required";
+        session.CustomerUpdate = new SessionCustomerUpdateOptions { Address = "auto", Name = "auto" };
+        session.TaxIdCollection = new SessionTaxIdCollectionOptions { Enabled = true };
+        return session;
+    }
+
+    /// <summary>"month" or "year" from the subscription's price.</summary>
+    internal static string? IntervalOf(Subscription subscription) =>
+        subscription.Items?.Data.FirstOrDefault()?.Price?.Recurring?.Interval is { } interval && BillingIntervals.IsKnown(interval) ? interval : null;
 
     /// <summary>Like <see cref="SyncAsync"/>, for a practice coming back from Checkout.</summary>
     public async Task SyncPracticeAsync(int practiceId, string customerId, CancellationToken cancellationToken)
@@ -105,7 +130,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         {
             ["tenant_id"] = tenantId.ToString(), ["purchase"] = templateCode ?? Purchases.AllPolicies,
         };
-        var session = await new SessionService(Client).CreateAsync(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
         {
             Mode = "payment",
             Customer = customerId,
@@ -118,7 +143,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             Locale = language == "fr" ? "fr-CA" : "en",
             SuccessUrl = returnUrl + "?purchase={CHECKOUT_SESSION_ID}",
             CancelUrl = returnUrl,
-        }, cancellationToken: cancellationToken);
+        }), cancellationToken: cancellationToken);
         return session.Url;
     }
 
@@ -145,25 +170,35 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             session.Id, session.PaymentIntentId, session.Created);
     }
 
-    /// <summary>The Stripe Customer Portal: change card, see invoices, cancel.</summary>
-    public async Task<string> PortalUrlAsync(string customerId, string returnUrl, CancellationToken cancellationToken)
+    /// <summary>
+    /// The Stripe Customer Portal: change card, see invoices, switch between monthly and yearly, cancel. A practice
+    /// (<paramref name="practice"/>) gets its own settings, so it can only switch between the accountant prices.
+    /// </summary>
+    public async Task<string> PortalUrlAsync(string customerId, string returnUrl, CancellationToken cancellationToken, bool practice = false)
     {
         var session = await new Stripe.BillingPortal.SessionService(Client).CreateAsync(new Stripe.BillingPortal.SessionCreateOptions
         {
             Customer = customerId,
             ReturnUrl = returnUrl,
-            Configuration = await PortalConfigurationIdAsync(cancellationToken),
+            Configuration = await PortalConfigurationIdAsync(practice ? "practice" : "business", cancellationToken),
         }, cancellationToken: cancellationToken);
         return session.Url;
     }
 
-    /// <summary>The portal settings made by scripts/stripe-setup.ps1 (metadata app=complice), else Stripe's default.</summary>
-    private async Task<string?> PortalConfigurationIdAsync(CancellationToken cancellationToken)
+    /// <summary>
+    /// The portal settings made by scripts/stripe-setup.ps1 (metadata app=complice, audience=business or practice).
+    /// A business falls back to settings with no audience (made before roadmap #26), then to Stripe's default.
+    /// </summary>
+    private async Task<string?> PortalConfigurationIdAsync(string audience, CancellationToken cancellationToken)
     {
-        if (_portalConfigurationId is not null) return _portalConfigurationId;
+        if (_portalConfigurationIds.TryGetValue(audience, out var cached)) return cached;
         var list = await new Stripe.BillingPortal.ConfigurationService(Client).ListAsync(
             new Stripe.BillingPortal.ConfigurationListOptions { Active = true, Limit = 100 }, cancellationToken: cancellationToken);
-        return _portalConfigurationId = list.Data.FirstOrDefault(c => c.Metadata.TryGetValue("app", out var app) && app == "complice")?.Id;
+        var ours = list.Data.Where(c => c.Metadata.TryGetValue("app", out var app) && app == "complice").ToList();
+        var id = ours.FirstOrDefault(c => c.Metadata.TryGetValue("audience", out var a) && a == audience)?.Id
+            ?? (audience == "business" ? ours.FirstOrDefault(c => !c.Metadata.ContainsKey("audience"))?.Id : null);
+        if (id is not null) _portalConfigurationIds[audience] = id;
+        return id;
     }
 
     /// <summary>
@@ -254,13 +289,14 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             PlanFromLookupKey(item?.Price?.LookupKey) ?? (subscription.Metadata.TryGetValue("plan", out var plan) && Plans.IsKnown(plan) ? plan : null),
             type == "customer.subscription.deleted" ? "canceled" : subscription.Status,
             item?.CurrentPeriodEnd,
-            subscription.CancelAtPeriodEnd);
+            subscription.CancelAtPeriodEnd,
+            IntervalOf(subscription));
     }
 
     private static PracticeSubscriptionEvent ToPracticeEvent(string id, string type, DateTime createdUtc, Subscription subscription, int practiceId) =>
         new(id, type, createdUtc, practiceId, subscription.CustomerId, subscription.Id,
             type == "customer.subscription.deleted" ? "canceled" : subscription.Status,
-            subscription.Items?.Data.FirstOrDefault()?.CurrentPeriodEnd, subscription.CancelAtPeriodEnd);
+            subscription.Items?.Data.FirstOrDefault()?.CurrentPeriodEnd, subscription.CancelAtPeriodEnd, IntervalOf(subscription));
 
     /// <summary>"complice_on_plus_monthly" → "plus". Follows plan changes made in the portal.</summary>
     internal static string? PlanFromLookupKey(string? lookupKey) =>
@@ -291,9 +327,6 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         await practices.SetCustomerAsync(practice.PracticeId, customer.Id, cancellationToken);
         return customer.Id;
     }
-
-    private Task<string> PriceIdAsync(string jurisdictionCode, string planCode, CancellationToken cancellationToken) =>
-        PriceIdByKeyAsync(Plans.LookupKey(jurisdictionCode, planCode), cancellationToken);
 
     private async Task<string> PriceIdByKeyAsync(string key, CancellationToken cancellationToken)
     {

@@ -18,7 +18,7 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): brief, success targets, owner decisions
 - [Design paradigm and boundaries](#design-paradigm-and-boundaries): modular monolith, layers, tenancy
-- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-31
+- [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-32
 - [Consistency conventions](#consistency-conventions): naming, procedures, IDs, dates, errors
 - [Stack](#stack): versions to pin
 - [Structural seed and operations](#structural-seed-and-operations): solution layout, data model, local dev, Azure
@@ -373,6 +373,15 @@ flowchart LR
   - **Timeline:** OHSA s. 32.0.7 requires an investigation appropriate in the circumstances and written results to both people. The 90-day and 10-day targets (`Complaints.InvestigationDays`, `ResultsDays`) come from the Ministry's Code of Practice and are shown as guidance.
   - **Row-Level Security:** the table is under the tenant policy; the export includes cases, and purge deletes them.
 - **Why:** roadmap item #25 (2026-12-12).
+
+### AD-32 — Every plan is paid monthly or yearly; GST/HST waits behind one switch `[ADOPTED]`
+- **Binds:** `Plans.LookupKey`, `BillingIntervals`, `billing.Subscription.BillingInterval`, `billing.PracticeSubscription.BillingInterval`, `billing.StripeEvent_Apply`, `billing.PracticeStripeEvent_Apply`, `billing.Plan_Get`, `auth.Practice_Get`, `StripeBilling`, `StripeOptions.CollectTax`, `Pages/App/Billing`, `Pages/App/Clients`, `scripts/stripe-setup.ps1`
+- **Prevents:** a second price list kept by hand; a business switching itself onto the accountant plan in the portal; tax charged before the operator is registered, or prices that change when it starts.
+- **Rule:**
+  - **Yearly (owner decision, 2026-12-12):** Essentials, Plus and the accountant plan each have a yearly price, ten times the monthly one (lookup keys `complice_on_<plan>_yearly`). The owner or the accountant picks monthly or yearly before Checkout. The interval stored is read from the Stripe price, so a switch made in the portal shows on the next event.
+  - **Two portal settings:** `audience=business` lets a business move between Essentials and Plus, monthly and yearly; `audience=practice` lets a practice move between its two prices only.
+  - **Tax:** every price is tax-exclusive. While the operator is a small supplier nothing is collected. Once registered, `stripe-setup.ps1 -RegisterGstHst` sets up Stripe Tax (head office Ontario, Canadian GST/HST registration) and `Stripe:CollectTax=true` makes Checkout ask for the billing address, accept a tax number and add the tax.
+- **Why:** roadmap item #26 (2026-12-12).
 
 ## Consistency conventions
 

@@ -12,7 +12,10 @@ CREATE TABLE [billing].[Subscription]
     [CancelAtPeriodEnd]    BIT           NOT NULL CONSTRAINT [DF_Subscription_CancelAtPeriodEnd] DEFAULT (0),
     [LastEventUtc]         DATETIME2(0)  NULL,
     [UpdatedUtc]           DATETIME2(0)  NOT NULL CONSTRAINT [DF_Subscription_UpdatedUtc] DEFAULT (SYSUTCDATETIME()),
+    -- 'month' or 'year' (roadmap #26), from the Stripe price; NULL before the first event that names it.
+    [BillingInterval]      VARCHAR(5)    NULL,
     CONSTRAINT [PK_Subscription] PRIMARY KEY CLUSTERED ([TenantId]),
+    CONSTRAINT [CK_Subscription_BillingInterval] CHECK ([BillingInterval] IS NULL OR [BillingInterval] IN ('month', 'year')),
     CONSTRAINT [FK_Subscription_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [CK_Subscription_PlanCode] CHECK ([PlanCode] IS NULL OR [PlanCode] IN ('essentials', 'plus'))
 );

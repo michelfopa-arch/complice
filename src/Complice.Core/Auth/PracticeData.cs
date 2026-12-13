@@ -38,6 +38,8 @@ public sealed record Practice
     public string? Status { get; init; }
     public DateTime? CurrentPeriodEndUtc { get; init; }
     public bool CancelAtPeriodEnd { get; init; }
+    /// <summary>"month" or "year" (roadmap #26).</summary>
+    public string? BillingInterval { get; init; }
     public int ClientCount { get; init; }
     public bool HasOwnBusiness { get; init; }
 
@@ -66,7 +68,8 @@ public enum RemoveClientStatus { Removed, Closed, NotAClient, NameMismatch }
 /// <summary>A verified Stripe subscription event for a practice.</summary>
 public sealed record PracticeSubscriptionEvent(
     string EventId, string EventType, DateTime CreatedUtc, int PracticeId,
-    string? CustomerId, string? SubscriptionId, string? Status, DateTime? CurrentPeriodEndUtc, bool CancelAtPeriodEnd);
+    string? CustomerId, string? SubscriptionId, string? Status, DateTime? CurrentPeriodEndUtc, bool CancelAtPeriodEnd,
+    string? BillingInterval = null);
 
 /// <summary>Calls the accountant practice procedures (roadmap #24).</summary>
 public sealed class PracticeData(SqlConnectionFactory connections)
@@ -146,7 +149,7 @@ public sealed class PracticeData(SqlConnectionFactory connections)
         return await connection.QuerySingleAsync<bool>(new CommandDefinition("billing.PracticeStripeEvent_Apply", new
         {
             e.EventId, e.EventType, EventCreatedUtc = e.CreatedUtc, e.PracticeId,
-            StripeCustomerId = e.CustomerId, StripeSubscriptionId = e.SubscriptionId, e.Status, e.CurrentPeriodEndUtc, e.CancelAtPeriodEnd,
+            StripeCustomerId = e.CustomerId, StripeSubscriptionId = e.SubscriptionId, e.Status, e.CurrentPeriodEndUtc, e.CancelAtPeriodEnd, e.BillingInterval,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 }

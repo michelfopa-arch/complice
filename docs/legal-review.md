@@ -19,9 +19,9 @@ These are business choices written into the terms. Change any of them before rev
 | Topic | What the draft says | Where |
 |---|---|---|
 | Free trial | 14 days, no card needed | Terms §4 |
-| Billing | Monthly, in Canadian dollars, through Stripe; no sales tax charged for now | Terms §4 |
-| Cancelling | Any time; takes effect at the end of the paid month | Terms §4 |
-| Refunds | No refund for a month already started | Terms §4 |
+| Billing | Monthly or yearly (a year costs ten months), in Canadian dollars, through Stripe; no sales tax charged for now, prices exclude tax | Terms §4 |
+| Cancelling | Any time; takes effect at the end of the paid month or year | Terms §4 |
+| Refunds | No refund for a month or year already started | Terms §4 |
 | One-time purchases | $49 a policy or $99 for every policy; new versions for 12 months; not refunded once paid | Terms §4 |
 | Accountant plan | $149 a month for up to 25 client businesses, which pay nothing; the business owner can remove the accountant at any time; the business then goes back to its own trial or free plan | Terms §4 |
 | Price changes | 30 days' notice by email | Terms §4 |

@@ -11,11 +11,13 @@ CREATE PROCEDURE [billing].[StripeEvent_Apply]
     @PlanCode             VARCHAR(20)  = NULL,
     @Status               VARCHAR(30)  = NULL,
     @CurrentPeriodEndUtc  DATETIME2(0) = NULL,
-    @CancelAtPeriodEnd    BIT          = 0
+    @CancelAtPeriodEnd    BIT          = 0,
+    @BillingInterval      VARCHAR(5)   = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+    IF @BillingInterval NOT IN ('month', 'year') SET @BillingInterval = NULL;
 
     BEGIN TRANSACTION;
 
@@ -50,12 +52,12 @@ BEGIN
                 UPDATE [billing].[Subscription]
                 SET [StripeCustomerId] = @StripeCustomerId, [StripeSubscriptionId] = @StripeSubscriptionId,
                     [PlanCode] = @PlanCode, [Status] = @Status, [CurrentPeriodEndUtc] = @CurrentPeriodEndUtc,
-                    [CancelAtPeriodEnd] = @CancelAtPeriodEnd, [LastEventUtc] = @EventCreatedUtc, [UpdatedUtc] = SYSUTCDATETIME()
+                    [CancelAtPeriodEnd] = @CancelAtPeriodEnd, [BillingInterval] = ISNULL(@BillingInterval, [BillingInterval]), [LastEventUtc] = @EventCreatedUtc, [UpdatedUtc] = SYSUTCDATETIME()
                 WHERE [TenantId] = @TenantId;
             ELSE
                 INSERT INTO [billing].[Subscription]
-                    ([TenantId], [StripeCustomerId], [StripeSubscriptionId], [PlanCode], [Status], [CurrentPeriodEndUtc], [CancelAtPeriodEnd], [LastEventUtc])
-                VALUES (@TenantId, @StripeCustomerId, @StripeSubscriptionId, @PlanCode, @Status, @CurrentPeriodEndUtc, @CancelAtPeriodEnd, @EventCreatedUtc);
+                    ([TenantId], [StripeCustomerId], [StripeSubscriptionId], [PlanCode], [Status], [CurrentPeriodEndUtc], [CancelAtPeriodEnd], [BillingInterval], [LastEventUtc])
+                VALUES (@TenantId, @StripeCustomerId, @StripeSubscriptionId, @PlanCode, @Status, @CurrentPeriodEndUtc, @CancelAtPeriodEnd, @BillingInterval, @EventCreatedUtc);
             SET @Applied = 1;
         END;
     END;

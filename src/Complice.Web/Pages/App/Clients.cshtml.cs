@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Complice.Core.Account;
 using Complice.Core.Auth;
+using Complice.Core.Billing;
 using Complice.Web.Auth;
 using Complice.Web.Billing;
 using Complice.Web.Localization;
@@ -96,13 +97,13 @@ public class ClientsModel(
         });
     }
 
-    public async Task<IActionResult> OnPostSubscribeAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostSubscribeAsync(string? interval, CancellationToken cancellationToken)
     {
         await LoadAsync(cancellationToken);
         if (Practice is null || !PaymentsReady) return RedirectToPage(new { culture = Culture });
         if (Practice.IsSubscribed) return await OnPostPortalAsync(cancellationToken);
         var url = await stripe.PracticeCheckoutUrlAsync(
-            Practice, RequestJurisdiction.Get(HttpContext), User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
+            Practice, RequestJurisdiction.Get(HttpContext), BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month, User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
         return Redirect(url);
     }
 
@@ -110,7 +111,7 @@ public class ClientsModel(
     {
         var practice = await practices.GetAsync(UserClaims.UserId(User), cancellationToken);
         if (!PaymentsReady || practice?.StripeCustomerId is not { } customerId) return RedirectToPage(new { culture = Culture });
-        return Redirect(await stripe.PortalUrlAsync(customerId, ReturnUrl(), cancellationToken));
+        return Redirect(await stripe.PortalUrlAsync(customerId, ReturnUrl(), cancellationToken, practice: true));
     }
 
     private string ReturnUrl() => $"{Request.Scheme}://{Request.Host}/{Culture}/app/clients";

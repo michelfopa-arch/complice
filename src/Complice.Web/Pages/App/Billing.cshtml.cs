@@ -74,14 +74,14 @@ public class BillingModel(
         return Page();
     }
 
-    public async Task<IActionResult> OnPostCheckoutAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostCheckoutAsync(string? interval, CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         if (!PaymentsReady) return RedirectToPage(new { culture = Culture });
         if (Plan.Access == Access.Paid && Plan.StripeCustomerId is not null) return await OnPostPortalAsync(cancellationToken);
 
         var url = await stripe.CheckoutUrlAsync(
-            Business!.TenantId, Plan, Business.JurisdictionCode, PlanToOffer, Business.LegalName,
+            Business!.TenantId, Plan, Business.JurisdictionCode, PlanToOffer, BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month, Business.LegalName,
             User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
         return Redirect(url);
     }
@@ -127,5 +127,7 @@ public class BillingModel(
     }
 
     /// <summary>"$29/month" or "29 $/mois", from the plan code (prices are set in scripts/stripe-setup.ps1).</summary>
-    public string Price(string plan) => t[plan == Plans.Plus ? "PricePlus" : "PriceEssentials"];
+    /// <summary>"$29/month", or with <paramref name="interval"/> "year" "$290/year".</summary>
+    public string Price(string plan, string? interval = null) =>
+        t[(plan == Plans.Plus ? "PricePlus" : "PriceEssentials") + (interval == BillingIntervals.Year ? "Yearly" : "")];
 }
