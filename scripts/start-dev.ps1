@@ -23,8 +23,12 @@ Set-Location $root
 
 function Write-Step([string]$text) { Write-Host "`n== $text" -ForegroundColor Cyan }
 
-# 1. Stop a copy that is still running (it would lock the build output and the port).
-Get-Process Complice.Web -ErrorAction SilentlyContinue | Stop-Process -Force
+# 1. Stop a copy that is still running (it would lock the build output and the port). Only the copy built in this
+#    repository: the release check runs its own copy from the temp folder, and stopping it fails the check.
+$devBuild = Join-Path $root 'src\Complice.Web\bin'
+Get-Process Complice.Web -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -and $_.Path.StartsWith($devBuild, [StringComparison]::OrdinalIgnoreCase) } |
+    Stop-Process -Force
 
 # 2. Build everything.
 Write-Step "Building the solution"
