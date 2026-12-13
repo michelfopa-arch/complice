@@ -19,6 +19,7 @@ BEGIN
     DELETE FROM [auth].[CalendarFeed] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ReminderLog] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[TrialEmail] WHERE [TenantId] = @TenantId;
+    DELETE FROM [ops].[TrialExtension] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;

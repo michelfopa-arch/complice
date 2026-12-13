@@ -60,6 +60,22 @@
                     </fieldset>
                 }
 
+                @if (Model.IsNew && !Model.Client)
+                {
+                    @* Roadmap #57: optional, so no "required"; the business's answer, not a question about the person. *@
+                    <fieldset class="mb-4 p-3 border rounded" id="heard-from">
+                        <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["HeardFromQuestion"] <span class="text-muted fw-normal">@T["Optional"]</span></legend>
+                        @foreach (var code in Complice.Core.Tenants.HeardFrom.Codes)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="HeardFrom" id="heard-@code" value="@code" checked="@(Model.HeardFrom == code)" />
+                                <label class="form-check-label" for="heard-@code">@T["HeardFrom_" + code]</label>
+                            </div>
+                        }
+                        <p class="small mt-2 mb-0 text-brand"><b>@T["WhyWeAsk"]</b> @T["HeardFromWhy"]</p>
+                    </fieldset>
+                }
+
                 <button type="submit" class="btn btn-lg text-white bg-brand">
                     @(Model.IsNew ? T["BusinessCreateButton"] : T["BusinessSaveButton"])
                 </button>

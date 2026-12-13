@@ -1,7 +1,8 @@
 -- What a business may use right now:
 --   paid  = a Stripe subscription that is active, trialing or past due (Stripe is still retrying the card), its own or
 --           its accountant practice's (roadmap #24: the $149 plan covers up to 25 client businesses);
---   trial = no paid subscription, created less than 14 days ago (every new business, no card asked);
+--   trial = no paid subscription, before TrialEndsUtc: 14 days after the business was created (every new business,
+--           no card asked), or later when the operator extended the trial (ops.TrialExtension, roadmap #56);
 --   free  = otherwise: the obligations list and one adopted policy.
 -- RecommendedPlan follows the headcount answer: Plus from 25 employees, else Essentials.
 CREATE FUNCTION [billing].[fn_Access] (@TenantId INT, @Now DATETIME2(0))
@@ -15,12 +16,17 @@ RETURN
                          JOIN [billing].[PracticeSubscription] ps ON ps.[PracticeId] = pc.[PracticeId]
                          WHERE pc.[TenantId] = t.[TenantId] AND pc.[RemovedUtc] IS NULL
                            AND ps.[Status] IN ('active', 'trialing', 'past_due')) THEN 'paid'
-            WHEN t.[CreatedUtc] > DATEADD(DAY, -14, @Now) THEN 'trial'
+            WHEN e.[TrialEndsUtc] > @Now THEN 'trial'
             ELSE 'free'
         END AS [Access],
-        DATEADD(DAY, 14, t.[CreatedUtc]) AS [TrialEndsUtc],
+        e.[TrialEndsUtc],
         CASE WHEN a.[OptionCode] IN ('n25_49', 'n50_99', 'n100_plus') THEN 'plus' ELSE 'essentials' END AS [RecommendedPlan]
     FROM [tenant].[Tenant] t
+    CROSS APPLY (
+        SELECT CASE WHEN x.[ExtendedUtc] > DATEADD(DAY, 14, t.[CreatedUtc]) THEN x.[ExtendedUtc]
+                    ELSE DATEADD(DAY, 14, t.[CreatedUtc]) END AS [TrialEndsUtc]
+        FROM (SELECT MAX(te.[TrialEndsUtc]) AS [ExtendedUtc] FROM [ops].[TrialExtension] te WHERE te.[TenantId] = t.[TenantId]) x
+    ) e
     LEFT JOIN [billing].[Subscription] s ON s.[TenantId] = t.[TenantId]
     LEFT JOIN [tenant].[TenantProfileAnswer] a ON a.[TenantId] = t.[TenantId] AND a.[QuestionCode] = 'headcount'
     WHERE t.[TenantId] = @TenantId;

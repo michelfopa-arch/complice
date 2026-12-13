@@ -22,6 +22,9 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
     [BindProperty] public Dictionary<string, string?> Answers { get; set; } = new();
     [BindProperty] public IFormFile? Logo { get; set; }
 
+    /// <summary>Optional "How did you hear about Complice?" at sign-up (roadmap #57), one of <see cref="Complice.Core.Tenants.HeardFrom.Codes"/>.</summary>
+    [BindProperty] public string? HeardFrom { get; set; }
+
     /// <summary>The current logo (roadmap #33) as a data: URL, for the preview.</summary>
     public string? LogoDataUrl { get; private set; }
     public string? LogoMessage { get; private set; }
@@ -105,7 +108,8 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
             return RedirectToDashboard();
         }
 
-        var created = await business.CreateAsync(userId, jurisdiction, name, Culture, answers, cancellationToken, asClient: Client);
+        var created = await business.CreateAsync(userId, jurisdiction, name, Culture, answers, cancellationToken, asClient: Client,
+            heardFrom: Client ? null : Complice.Core.Tenants.HeardFrom.Clean(HeardFrom));
         switch (created.Status)
         {
             case CreateBusinessStatus.Created:

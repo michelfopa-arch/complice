@@ -233,16 +233,21 @@ step('Suggest a question', async () => {
   check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
 });
 
-// Fills the business set-up questions and submits; lands on the dashboard.
-async function setUpBusiness(page, legalName, language = 'en') {
+// Fills the business set-up questions and submits; lands on the dashboard. `heardFrom` answers the optional
+// "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
+async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
   await page.fill('input[name=LegalName]', legalName);
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no' };
-  const questions = [...new Set(await page.$$eval('form input[type=radio]', inputs => inputs.map(i => i.name)))];
+  const questions = [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))];
   check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
   for (const name of questions) {
     const code = name.match(/\[(.+)\]/)[1];
     const preferred = page.locator(`input[name="${name}"][value="${picks[code]}"]`);
     await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
+  }
+  if (heardFrom) {
+    check(await page.locator('#heard-from input[name=HeardFrom]').count() >= 5, 'the set-up does not ask how the business heard about Complice');
+    await page.check(`#heard-from input[value="${heardFrom}"]`);
   }
   await submit(page, 'main form button[type=submit]');
   check(new URL(page.url()).pathname === `/${language}/app`, `set-up went to ${page.url()}`);
@@ -376,7 +381,7 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
-  await setUpBusiness(page, business);
+  await setUpBusiness(page, business, 'en', 'search');
   check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
 });
@@ -708,7 +713,23 @@ step('Admin page for an operator', async () => {
   check(await page.locator('h1').count() > 0, 'the admin page has no heading');
   const outsider = await member.context.request.get('/en/admin', { maxRedirects: 0 });
   check(outsider.status() !== 200, 'a non-operator can open the admin page');
+  // Roadmap #57: the sign-up answer counts in "Where customers come from".
+  check((await page.locator('#funnel-sources').innerText()).includes('A search engine'), 'the admin page does not count the search engine sign-up');
 }, ['Sign up and set up the business']);
+
+// Roadmap #56: the operator extends the business's trial by 4 weeks; the activity says so.
+step('Admin: extend a trial', async () => {
+  const page = await open(owner.context, `/en/admin?search=${encodeURIComponent(business)}`);
+  const form = page.locator('#businesses form.extend-trial').first();
+  check(await form.count() === 1, 'the admin page offers no trial extension for the business');
+  await form.locator('select[name=days]').selectOption('28');
+  await submit(page, '#businesses form.extend-trial button[type=submit]');
+  check((await page.locator('.alert-info').innerText()).includes('Trial extended'), 'no "trial extended" message');
+  const activity = await page.locator('#activity').innerText();
+  check(activity.includes(business) && activity.includes('28 days'), 'the activity does not record the extension');
+  const billing = await (await open(owner.context, '/en/app/billing')).locator('main').innerText();
+  check(/\b4[0-2] day/.test(billing), 'the billing page does not show the longer trial');
+}, ['Admin page for an operator']);
 
 step('Dashboard in French', async () => {
   const page = await open(owner.context, '/fr/app');
