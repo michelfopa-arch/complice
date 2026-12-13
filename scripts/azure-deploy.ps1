@@ -141,10 +141,20 @@ $zip = Join-Path $deploys ("{0}-{1}.zip" -f (Get-Date -Format "yyyyMMdd-HHmm"), 
 Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
 dotnet publish (Join-Path $root "src/Complice.Web") -c Release -o $out --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw "Web app publish failed." }
-# ZipFile writes "/" in entry names; Compress-Archive in Windows PowerShell 5.1 writes "\\", which breaks on Linux.
+# Entry names must use "/": Linux (App Service) cannot read "\\". In Windows PowerShell 5.1 both Compress-Archive and
+# ZipFile.CreateFromDirectory write "\\" (the first deploy failed on it), so each file is added with its own name.
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Remove-Item $zip -Force -ErrorAction SilentlyContinue
-[IO.Compression.ZipFile]::CreateFromDirectory($out, $zip)
+$base = (Resolve-Path $out).Path.TrimEnd('\', '/')
+$archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Create)
+try {
+    foreach ($file in Get-ChildItem $base -Recurse -File) {
+        $entry = $file.FullName.Substring($base.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $entry, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+}
+finally { $archive.Dispose() }
 Get-ChildItem $deploys -Filter *.zip | Sort-Object Name -Descending | Select-Object -Skip 10 | Remove-Item -Force
 
 Publish-Zip $zip
