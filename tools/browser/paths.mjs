@@ -551,6 +551,17 @@ step('Download the compliance binder', async () => {
   check(body.subarray(0, 5).toString() === '%PDF-' && body.length > 5000, `the binder is ${body.length} bytes`);
 }, ['Sign up and set up the business']);
 
+// Roadmap #36: the printable poster pack, from the button on the posters page, in both languages and both provinces.
+step('Download the poster pack', async () => {
+  for (const [context, path] of [[owner.context, '/en/app/posters'], [owner.context, '/fr/app/posters'], [quebecOwner.context, '/fr/app/posters'], [quebecOwner.context, '/en/app/posters']]) {
+    const page = await open(context, path);
+    const link = page.locator('a#poster-pack');
+    check(await link.count() === 1, `no poster pack button on ${path}`);
+    const body = await (await fetchAs(context, await link.getAttribute('href'), 'application/pdf')).body();
+    check(body.subarray(0, 5).toString() === '%PDF-' && body.length > 5000, `the poster pack from ${path} is ${body.length} bytes`);
+  }
+}, ['Record a poster with a photo', 'Québec: posters, first aid training and a new hire']);
+
 step('Invite a team member who joins, then remove them', async () => {
   const before = Date.now();
   const page = await open(owner.context, '/en/app/team');
