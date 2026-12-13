@@ -8,6 +8,10 @@
     <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureV12DatabaseSchemaProvider</DSP>
     <ModelCollation>1033, CI</ModelCollation>
     <ProjectGuid>8F1C2B7E-4D7A-4E1B-9C3A-2E5D6F7A8B90</ProjectGuid>
+    <!-- Readers see the last committed row instead of waiting for writers, as Azure SQL Database does by default.
+         Without it, a read that scans another business's uncommitted row (RLS filters after the lock) waits on it, and
+         two such sessions deadlock: one of them, often tenant.Policy_Adopt counting usage, gets error 1205. -->
+    <ReadCommittedSnapshot>True</ReadCommittedSnapshot>
   </PropertyGroup>
 
   <ItemGroup>
