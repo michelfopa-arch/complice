@@ -23,8 +23,10 @@ the owner says Azure is ready; nothing is deployed before that.
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
 
   They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
-  only the developer changes code and the database (one at a time, since the release check shares the database).
-  Claude reviews and commits everything.
+  epics broken down ahead of time go under docs/epics/. Extra developers each work in their own git worktree with
+  their own database (`db-publish.ps1 -Database Complice_DevN`, tests with COMPLICE_TEST_DB) and their own build
+  folder; they commit on their branch and never push. Claude merges one branch at a time into main and runs the
+  release check, which stays one at a time on the database Complice.
   The team writes scripts, storyboards and slides; what needs a person or an account (a YouTube channel, recording
   a voice or a face, publishing) is asked of the owner.
 - Claude drives the plan and its order (docs/roadmap.html). Claude may stop at any time, even in the middle of
