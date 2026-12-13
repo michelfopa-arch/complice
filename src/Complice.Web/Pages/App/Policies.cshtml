@@ -107,7 +107,7 @@
     }
     @if (Model.HasPaidFeatures)
     {
-        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" class="btn btn-sm text-white bg-brand">@T["OwnPolicyAdd"]</a>
+        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" class="btn btn-sm text-white bg-brand"><icon name="plus-lg" />@T["OwnPolicyAdd"]</a>
     }
     else
     {

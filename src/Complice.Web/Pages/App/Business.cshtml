@@ -96,7 +96,7 @@
                         <label for="Logo" class="form-label small">@(Model.LogoDataUrl is null ? T["LogoChoose"] : T["LogoReplace"])</label>
                         <input type="file" id="Logo" name="Logo" class="form-control" accept="@Complice.Core.Storage.LogoFile.Accept" required />
                     </div>
-                    <button type="submit" class="btn text-white bg-brand">@T["LogoUpload"]</button>
+                    <button type="submit" class="btn text-white bg-brand"><icon name="upload" />@T["LogoUpload"]</button>
                 </form>
                 @if (Model.LogoDataUrl is not null)
                 {

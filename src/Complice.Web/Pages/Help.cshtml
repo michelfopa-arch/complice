@@ -62,7 +62,7 @@
                             <input type="hidden" name="Reference" value="@Model.Reference" />
                             <p class="small text-muted mt-2 mb-0">@T["ContactReferenceNote", Model.Reference]</p>
                         }
-                        <button type="submit" class="btn text-white mt-3 bg-brand">@T["ContactSend"]</button>
+                        <button type="submit" class="btn text-white mt-3 bg-brand"><icon name="send" />@T["ContactSend"]</button>
                         <p class="small text-muted mt-2 mb-0">@T["ContactPrivacy"] <a asp-page="/Legal/Privacy" asp-route-culture="@Model.Culture">@T["LegalPrivacyTitle"]</a></p>
                     </form>
                 }
