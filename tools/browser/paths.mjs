@@ -319,8 +319,8 @@ step('Québec: free calculators and guides', async () => {
   check(result.includes('4 semaine(s)') && /3\s?200,00/.test(result), `the Québec notice for 6 years at $800 is not 4 weeks and $3,200: ${result}`);
   const holiday = await open(quebecOwner.context, '/en/tools/quebec-statutory-holiday-pay-calculator');
   check(await holiday.locator('#holiday option', { hasText: 'National Patriots' }).count() > 0, 'the Québec holiday list has no National Patriots’ Day');
-  const ontario = await quebecOwner.context.request.get('/fr/tools/vacation-pay-calculator');
-  check(ontario.status() === 404, `the Ontario vacation calculator answered ${ontario.status()} on the Québec site`);
+  const ontario = await holiday.goto('/fr/tools/vacation-pay-calculator');   // through the browser: Node does not resolve *.localhost
+  check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
   check(await guides.locator('main a[href*="/fr/guides/"]').count() === 6, 'the Québec guides page does not list the 6 Québec guides');
