@@ -267,7 +267,8 @@ domains would miss a broken domain. Options, by cost:
 | `... -IncludeHomePages` (adds `/fr` of each domain) | 23,040 | 12.90 USD |
 | `... -FrequencySeconds 300` (every 5 min) | 34,560 | 19.40 USD |
 
-Suggested at launch: 3 sites (alert at 2), about 10 USD a month. Classic URL ping tests are free but deprecated
+Director decision 2026-12-14: 2 sites until launch; on launch day switch to 3 sites (alert at 2), about 10 USD a
+month, and confirm once that an alert email reaches support@ (stop the app 15 minutes). Classic URL ping tests are free but deprecated
 (removed 2028-09-30), so they are not used.
 
 ## 10. Monthly cost estimate
