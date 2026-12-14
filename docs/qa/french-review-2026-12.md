@@ -38,7 +38,7 @@ jour férié ».
 | `SharedResource.fr.resx` | 106 values reworded (98, then 8 more after merging main: pricing page and policy badges); non-breaking spaces in 289 values |
 | French Razor pages | 9 files: help, the two "talk to a person" pages, terms, privacy, disclaimer (language only), the two complaint form sets |
 | Emails | 8 text-email builders use the French colon; their texts come from the resx |
-| Guides and news (JSON) | 59 rewordings in 26 files; non-breaking spaces in 46 files |
+| Guides and news (JSON) | 67 rewordings in 30 files (including the 4 guides of batch 1 merged from main); non-breaking spaces in 50 files |
 | Seed data | 9 obligation titles and summaries, 8 quiz questions and answers; non-breaking spaces in 7 seed files. Template and policy bodies unchanged |
 
 ## Recurring fixes
