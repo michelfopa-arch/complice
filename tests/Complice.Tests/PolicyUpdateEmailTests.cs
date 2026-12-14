@@ -11,6 +11,8 @@ namespace Complice.Tests;
 /// on earlier versions (test rows dated 2001, so the current version stays the same for every other test); "today"
 /// is the day the later of the two current versions was published, so both are new enough to announce.
 /// </summary>
+// Same collection as PolicyUpdateDatabaseTests: both add a 2001 version of the Ontario violence_policy template.
+[Collection("PolicyUpdate")]
 public class PolicyUpdateEmailTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

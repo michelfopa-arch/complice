@@ -20,6 +20,7 @@
   - Alerts by email to -AlertEmail: server errors, the /health check, database load; plus the app's own error email
     (Operator:Emails opens the admin page to that sign-in address only: -OperatorEmail, else the current setting,
     else -AlertEmail; so changing the alert address never changes who can open the admin page)
+  - Uptime checks from US test sites on each province's domain (scripts/azure-monitoring.ps1), alerting the same address
   The web app reaches SQL, storage, email and Key Vault with its managed identity: no passwords anywhere.
 
   The site stays private: Seo__NoIndex=true makes every page ask search engines not to list it. Run again with
@@ -272,6 +273,11 @@ $dbScope = Invoke-Az sql db show --server $n.SqlServer --resource-group $rg --na
 Invoke-Az monitor metrics alert create --name "complice-database-load" --resource-group $rg --scopes $dbScope `
     --condition "avg dtu_consumption_percent > 90" --window-size 30m --evaluation-frequency 15m --severity 3 --action $actionGroup `
     --description "The database (Basic, 5 DTU) was above 90% for 30 minutes: pages get slow. Consider Standard S0." | Out-Null
+
+Write-Step "Uptime checks from outside (scripts/azure-monitoring.ps1)"
+# Availability tests on each province's domain once it is bound, alerting the same action group. Run that script
+# alone to change sites or frequency; its defaults are kept here so both runs give the same result.
+& (Join-Path $PSScriptRoot "azure-monitoring.ps1") -Prefix $Prefix
 
 Write-Step "Monthly budget alert ($MonthlyBudget in the subscription's currency)"
 $start = (Get-Date -Day 1).ToString("yyyy-MM-01")
