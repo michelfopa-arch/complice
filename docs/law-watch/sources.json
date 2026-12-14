@@ -386,34 +386,6 @@
       }
     },
     {
-      "id": "on-ontario-esaposter",
-      "province": "ON",
-      "kind": "guidance",
-      "title": null,
-      "url": "https://www.ontario.ca/ESAposter",
-      "dependsOn": {
-        "pages": [
-          "src/Complice.Web/Signing/NewHirePackEmail.cs"
-        ]
-      },
-      "extract": {
-        "type": "html",
-        "select": [
-          "main",
-          "#main-content",
-          "body"
-        ],
-        "drop": [
-          "nav",
-          "header",
-          "footer",
-          "aside",
-          "form",
-          ".ontario-page__date"
-        ]
-      }
-    },
-    {
       "id": "on-ontario-filing-workplace-health-and-safety-complaint",
       "province": "ON",
       "kind": "guidance",
@@ -549,6 +521,9 @@
           "ON/ohs_policy",
           "ON/ohs_poster"
         ],
+        "pages": [
+          "src/Complice.Web/Signing/NewHirePackEmail.cs"
+        ],
         "posters": [
           "ON/ohs_poster"
         ],
@@ -679,7 +654,9 @@
       "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail",
       "dependsOn": {
         "guides": [
-          "ontario-overtime-pay"
+          "ontario-eating-periods-and-rest",
+          "ontario-overtime-pay",
+          "ontario-probation-period"
         ]
       },
       "extract": {
@@ -707,7 +684,8 @@
       "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees",
       "dependsOn": {
         "guides": [
-          "new-employee-written-information"
+          "new-employee-written-information",
+          "required-workplace-posters"
         ],
         "news": [
           "new-hire-written-information-2025"
@@ -740,12 +718,37 @@
       "title": "Your guide to the Employment Standards Act: Mandatory poster and information sheets",
       "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets",
       "dependsOn": {
-        "guides": [
-          "new-employee-written-information",
-          "required-workplace-posters"
-        ],
         "obligations": [
           "ON/esa_poster"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-minimum-wage",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Minimum wage",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/salaire-minimum",
+      "dependsOn": {
+        "guides": [
+          "ontario-minimum-wage"
         ]
       },
       "extract": {
@@ -930,10 +933,12 @@
       "id": "on-ontario-your-guide-employment-standards-act-0-termination-employment",
       "province": "ON",
       "kind": "guidance",
-      "title": "Your guide to the Employment Standards Act: Termination of employment",
+      "title": "Ontario: Your guide to the Employment Standards Act, Termination of employment",
       "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/licenciement",
       "dependsOn": {
         "guides": [
+          "ontario-probation-period",
           "termination-pay"
         ],
         "pages": [
@@ -1229,11 +1234,11 @@
       }
     },
     {
-      "id": "on-wsib-registration-and-coverage-registration-faqs",
+      "id": "on-wsib-registration-and-coverage-questions-and-answers-registration",
       "province": "ON",
       "kind": "guidance",
       "title": "WSIB: Registration questions and answers",
-      "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs",
+      "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/questions-and-answers-registration",
       "dependsOn": {
         "guides": [
           "hiring-your-first-employee"
@@ -1267,7 +1272,10 @@
       "dependsOn": {
         "guides": [
           "electronic-monitoring-policy",
+          "ontario-eating-periods-and-rest",
+          "ontario-minimum-wage",
           "ontario-overtime-pay",
+          "ontario-probation-period",
           "ontario-sick-days",
           "public-holiday-pay",
           "right-to-disconnect-policy",
@@ -1506,7 +1514,7 @@
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST: Paying the premium owed by another employer (in French)",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/paiement-cotisation-due-autre-employeur",
       "dependsOn": {
         "guides": [
           "quebec-hiring-subcontractors"
@@ -1734,6 +1742,34 @@
       }
     },
     {
+      "id": "qc-cnesst-division-ix-effect-labour-standards-section-93-97-section-93",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 93",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-ix-effect-labour-standards-section-93-97/section-93",
+      "dependsOn": {
+        "guides": [
+          "quebec-probation-period"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-791",
       "province": "QC",
       "kind": "guidance",
@@ -1770,6 +1806,62 @@
       "dependsOn": {
         "guides": [
           "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-82",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 82",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-82",
+      "dependsOn": {
+        "guides": [
+          "quebec-probation-period"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-821",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 82.1",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-821",
+      "dependsOn": {
+        "guides": [
+          "quebec-probation-period"
         ]
       },
       "extract": {
@@ -1879,11 +1971,11 @@
       }
     },
     {
-      "id": "qc-cnesst-droits-obligations-employeurs",
+      "id": "qc-cnesst-droits-obligations-pour-tous-en-matiere-travail-droits-obligations-emp",
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST: Employer rights and obligations",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/droits-obligations-employeurs",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs",
       "dependsOn": {
         "obligations": [
           "QC/cnesst_registration"
@@ -2054,11 +2146,11 @@
       }
     },
     {
-      "id": "qc-cnesst-faire-un-programme-prevention-programme-prevention",
+      "id": "qc-cnesst-faire-programme-prevention-programme-prevention-etablissement",
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST: Prevention program for an establishment",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-programme-prevention/programme-prevention-etablissement",
       "dependsOn": {
         "guides": [
           "quebec-prevention-program-or-action-plan"
@@ -2184,14 +2276,46 @@
       }
     },
     {
+      "id": "qc-cnesst-horaire-travail-presence-au-travail-pauses-repos-hebdomadaire",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Time worked, breaks and 3-hour indemnity",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/presence-au-travail-pauses-repos-hebdomadaire",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/presence-work-breaks-and-weekly-rest-period",
+      "dependsOn": {
+        "guides": [
+          "quebec-meal-breaks",
+          "quebec-probation-period"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-labour-standards-complaints-complaint-concerning-prohibited-practice",
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST: Complaint concerning a prohibited practice (reprisals, 45 days)",
-      "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-pratique-interdite",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice",
       "dependsOn": {
         "guides": [
-          "quebec-harassment-complaint"
+          "quebec-harassment-complaint",
+          "quebec-probation-period"
         ]
       },
       "extract": {
@@ -2269,18 +2393,51 @@
       }
     },
     {
-      "id": "qc-cnesst-node-3196",
+      "id": "qc-cnesst-mesures-specifiques-etablissements-mecanismes-prevention-participation",
       "province": "QC",
       "kind": "guidance",
-      "title": "Names of the first aiders",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/node/3196/",
-      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training",
+      "title": "CNESST: Prevention and participation mechanisms in establishments",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/mecanismes-prevention-participation-etablissement",
       "dependsOn": {
-        "obligations": [
-          "QC/first_aid"
+        "guides": [
+          "quebec-prevention-program-or-action-plan"
         ],
-        "posters": [
-          "QC/first_aiders"
+        "obligations": [
+          "QC/hs_committee",
+          "QC/hs_liaison_officer",
+          "QC/prevention_action_plan"
+        ],
+        "templates": [
+          "QC/prevention_action_plan"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-plaintes-en-normes-travail-plainte-pour-congediement-sans-une-cause-ju",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Complaint concerning dismissal without just and sufficient cause",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-congediement-sans-une-cause-juste",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-dismissal-without-just-and",
+      "dependsOn": {
+        "guides": [
+          "quebec-probation-period"
         ]
       },
       "extract": {
@@ -2373,42 +2530,6 @@
       }
     },
     {
-      "id": "qc-cnesst-regimeinterimaire",
-      "province": "QC",
-      "kind": "guidance",
-      "title": "CNESST: Prevention and participation mechanisms in establishments",
-      "url": "https://www.cnesst.gouv.qc.ca/RegimeInterimaire",
-      "dependsOn": {
-        "guides": [
-          "quebec-prevention-program-or-action-plan"
-        ],
-        "obligations": [
-          "QC/hs_committee",
-          "QC/hs_liaison_officer",
-          "QC/prevention_action_plan"
-        ],
-        "templates": [
-          "QC/prevention_action_plan"
-        ]
-      },
-      "extract": {
-        "type": "html",
-        "select": [
-          "main",
-          "body"
-        ],
-        "drop": [
-          "nav",
-          "header",
-          "footer",
-          "aside",
-          "form",
-          ".breadcrumb",
-          ".region-header"
-        ]
-      }
-    },
-    {
       "id": "qc-cnesst-salaire-heures-supplementaires",
       "province": "QC",
       "kind": "guidance",
@@ -2441,10 +2562,13 @@
       "id": "qc-cnesst-salaire-salaire-minimum",
       "province": "QC",
       "kind": "guidance",
-      "title": "CNESST: Minimum wage in Québec",
+      "title": "CNESST: Minimum wage",
       "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-minimum",
       "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage",
       "dependsOn": {
+        "guides": [
+          "quebec-minimum-wage"
+        ],
         "news": [
           "quebec-minimum-wage-may-1-2026"
         ]
@@ -2467,11 +2591,43 @@
       }
     },
     {
-      "id": "qc-cnesst-secourisme-materiel-premiers-secours",
+      "id": "qc-cnesst-secourisme-en-milieu-travail-formation-secourisme-en-milieu-travail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Names of the first aiders",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/formation-secourisme-en-milieu-travail",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training",
+      "dependsOn": {
+        "obligations": [
+          "QC/first_aid"
+        ],
+        "posters": [
+          "QC/first_aiders"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-secourisme-en-milieu-travail-materiel-premiers-secours",
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST: First aid equipment",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/materiel-premiers-secours",
       "dependsOn": {
         "guides": [
           "quebec-first-aid"
@@ -2498,12 +2654,74 @@
       }
     },
     {
+      "id": "qc-cnesst-section-v-repos-art-78-79-article-78",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 78",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-v-repos-art-78-79/article-78",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v-rest-periods-section-78-79/section-78",
+      "dependsOn": {
+        "guides": [
+          "quebec-meal-breaks"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-section-v-repos-art-78-79-article-79",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 79",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-v-repos-art-78-79/article-79",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v-rest-periods-section-78-79/section-79",
+      "dependsOn": {
+        "guides": [
+          "quebec-meal-breaks"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-wages-wages-employees-receiving-tips",
       "province": "QC",
       "kind": "guidance",
-      "title": "CNESST: Wages of employees receiving tips",
-      "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips",
+      "title": "CNESST: Wages, employees receiving tips",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-au-pourboire",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips",
       "dependsOn": {
+        "guides": [
+          "quebec-minimum-wage"
+        ],
         "news": [
           "quebec-minimum-wage-may-1-2026"
         ]
@@ -2538,34 +2756,6 @@
       },
       "extract": {
         "type": "hash"
-      }
-    },
-    {
-      "id": "qc-educaloi-actualites-juridiques-droits-linguistiques-de-nouvelles-regles-pour",
-      "province": "QC",
-      "kind": "guidance",
-      "title": "Éducaloi: Language rights, new rules for enterprises",
-      "url": "https://educaloi.qc.ca/actualites-juridiques/droits-linguistiques-de-nouvelles-regles-pour-les-entreprises/",
-      "urlAlt": "https://educaloi.qc.ca/en/legal-news/language-rights-new-rules-for-enterprises-in-quebec/",
-      "dependsOn": {
-        "obligations": [
-          "QC/french_at_work"
-        ]
-      },
-      "extract": {
-        "type": "html",
-        "select": [
-          "main",
-          "article",
-          "body"
-        ],
-        "drop": [
-          "nav",
-          "header",
-          "footer",
-          "aside",
-          "form"
-        ]
       }
     },
     {
@@ -2607,6 +2797,33 @@
         ],
         "obligations": [
           "QC/francization"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-details-hausse-du-salaire-minimum-des-aujourdhui-le-taux-general-du-sa",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec government news, May 1, 2026: the general minimum wage is $16.60 an hour (in French)",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/hausse-du-salaire-minimum-des-aujourdhui-le-taux-general-du-salaire-minimum-setablit-a-1660-lheure-70097",
+      "dependsOn": {
+        "guides": [
+          "quebec-minimum-wage"
         ]
       },
       "extract": {
@@ -2702,6 +2919,9 @@
         ],
         "news": [
           "quebec-francization-25-employees-2025"
+        ],
+        "obligations": [
+          "QC/french_at_work"
         ]
       },
       "extract": {
@@ -2785,31 +3005,7 @@
       "dependsOn": {
         "guides": [
           "quebec-1-percent-training-rule"
-        ]
-      },
-      "extract": {
-        "type": "html",
-        "select": [
-          "main",
-          "article",
-          "body"
         ],
-        "drop": [
-          "nav",
-          "header",
-          "footer",
-          "aside",
-          "form"
-        ]
-      }
-    },
-    {
-      "id": "qc-revenuquebec-calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur",
-      "province": "QC",
-      "kind": "guidance",
-      "title": "Revenu Québec: Contribution to the Workforce Skills Development and Recognition Fund",
-      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/",
-      "dependsOn": {
         "obligations": [
           "QC/training_1pct"
         ]
@@ -3048,8 +3244,11 @@
           "quebec-harassment-complaint",
           "quebec-harassment-policy",
           "quebec-hiring-your-first-employee",
+          "quebec-meal-breaks",
+          "quebec-minimum-wage",
           "quebec-notice-of-termination",
           "quebec-overtime-pay",
+          "quebec-probation-period",
           "quebec-sick-days",
           "quebec-vacation-pay"
         ],

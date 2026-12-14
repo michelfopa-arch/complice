@@ -80,7 +80,7 @@ public class QuebecRulesTests
             Assert.False(string.IsNullOrWhiteSpace(o.SummaryFr));
             Assert.NotEmpty(o.Sources);
             Assert.All(o.Sources, s => Assert.Matches(
-                @"^https://(www\.legisquebec\.gouv\.qc\.ca|www\.cnesst\.gouv\.qc\.ca|www\.quebec\.ca|www\.revenuquebec\.ca|educaloi\.qc\.ca|www\.cai\.gouv\.qc\.ca)/", s.UrlEn));
+                @"^https://(www\.legisquebec\.gouv\.qc\.ca|www\.cnesst\.gouv\.qc\.ca|www\.quebec\.ca|www\.revenuquebec\.ca|www\.cai\.gouv\.qc\.ca)/", s.UrlEn));
         });
     }
 

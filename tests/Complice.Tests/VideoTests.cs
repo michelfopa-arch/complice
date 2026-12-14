@@ -1,0 +1,92 @@
+using System.Text.RegularExpressions;
+using Complice.Core.Guides;
+using Complice.Core.Security;
+
+namespace Complice.Tests;
+
+/// <summary>
+/// The guide videos (roadmap #64): the published YouTube ids, the right language, the Québec site only, and nothing
+/// from YouTube before the visitor clicks. No database.
+/// </summary>
+public partial class VideoTests
+{
+    private static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+    private static readonly string WebRoot = Path.Combine(Root, "src", "Complice.Web");
+
+    [Fact]
+    public void Video_01_is_the_published_French_and_English_upload()
+    {
+        var video = Videos.QuebecEmployerObligations;
+        Assert.Equal("OA6iy1bn8rs", video.YouTubeId("fr"));
+        Assert.Equal("pVp08VS7SMw", video.YouTubeId("en"));
+        Assert.Equal("https://www.youtube-nocookie.com/embed/OA6iy1bn8rs?autoplay=1&rel=0", video.EmbedUrl("fr"));
+        Assert.Equal("https://www.youtube-nocookie.com/embed/pVp08VS7SMw?autoplay=1&rel=0", video.EmbedUrl("en"));
+        Assert.Equal("https://www.youtube.com/watch?v=OA6iy1bn8rs", video.WatchUrl("fr"));
+        Assert.Contains("Québec", video.Title("fr"));
+        Assert.Contains("Québec", video.Title("en"));
+
+        // Every id shown in the app is in the "Published" table of the channel plan, in its language.
+        var readme = File.ReadAllText(Path.Combine(Root, "docs", "marketing", "videos", "README.md"));
+        foreach (var v in Videos.All)
+        {
+            Assert.Matches($@"\|\s*FR\s*\|\s*{v.YouTubeIdFr}\s*\|", readme);
+            Assert.Matches($@"\|\s*EN\s*\|\s*{v.YouTubeIdEn}\s*\|", readme);
+        }
+    }
+
+    [Fact]
+    public void Videos_show_on_the_Quebec_site_only()
+    {
+        Assert.All(Videos.All, v => Assert.Equal("QC", v.Jurisdiction));
+        Assert.Same(Videos.QuebecEmployerObligations, Videos.ForGuides("QC"));
+        Assert.Null(Videos.ForGuides("ON"));
+
+        // The guide pages take the video of the guide's own province, never of the request alone.
+        var detail = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Guides", "Detail.cshtml"));
+        Assert.Contains("Videos.ForGuides(guide.Jurisdiction)", detail);
+        var index = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Guides", "Index.cshtml.cs"));
+        Assert.Contains("Videos.ForGuides(RequestJurisdiction.Get(HttpContext))", index);
+    }
+
+    [Fact]
+    public void Nothing_comes_from_YouTube_before_a_click()
+    {
+        // No page has a frame or a YouTube image: the player is created by page.js, in the click handler only.
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(WebRoot, "Pages"), "*.cshtml", SearchOption.AllDirectories))
+        {
+            var text = File.ReadAllText(file);
+            Assert.DoesNotMatch(@"<iframe", text);
+            Assert.DoesNotMatch(@"ytimg\.com|img\.youtube\.com", text);
+        }
+
+        var partial = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Shared", "_GuideVideo.cshtml"));
+        Assert.Contains("data-video=\"@video.EmbedUrl(culture)\"", partial);
+        Assert.Contains("href=\"@video.WatchUrl(culture)\"", partial);
+        Assert.DoesNotMatch(@"<img|src=", partial);
+
+        var script = File.ReadAllText(Path.Combine(WebRoot, "wwwroot", "js", "page.js"));
+        var handler = ClickHandler().Match(script);
+        Assert.True(handler.Success, "page.js has no click handler for a[data-video]");
+        Assert.Contains("createElement(\"iframe\")", handler.Value);
+        Assert.Single(Regex.Matches(script, "createElement\\(\"iframe\"\\)"));
+
+        // The content security policy lets in the youtube-nocookie.com player and no other frame.
+        var csp = SecurityHeaders.ContentSecurityPolicy();
+        Assert.Contains("frame-src https://www.youtube-nocookie.com;", csp);
+        Assert.DoesNotContain("youtube.com", csp.Replace("https://www.youtube-nocookie.com", ""));
+    }
+
+    [Fact]
+    public void The_Quebec_privacy_policy_names_YouTube_after_a_click()
+    {
+        foreach (var name in new[] { "_PrivacyEn.cshtml", "_PrivacyFr.cshtml" })
+        {
+            var text = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Legal", name));
+            Assert.Matches(@"@if \(qc\)\s*\{\s*<li><strong>YouTube</strong>", text);
+            Assert.Contains("youtube-nocookie.com", text);
+        }
+    }
+
+    [GeneratedRegex(@"querySelectorAll\(""a\[data-video\]""\)\.forEach\(link => link\.addEventListener\(""click"", event => \{.*?\}\)\);", RegexOptions.Singleline)]
+    private static partial Regex ClickHandler();
+}

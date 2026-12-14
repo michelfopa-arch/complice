@@ -184,7 +184,7 @@ INSERT INTO @Source VALUES
     ('jhsc', 2, N'Ontario: Guide for health and safety committees and representatives', N'Ontario : guide sur les comités et délégués à la santé et à la sécurité', @Committees, NULL),
     ('first_aid', 1, N'R.R.O. 1990, Reg. 1101: First Aid Requirements', N'R.R.O. 1990, Règl. 1101 : exigences en matière de premiers soins', N'https://www.ontario.ca/laws/regulation/901101', N'https://www.ontario.ca/fr/lois/reglement/901101'),
     ('first_aid', 2, N'WSIB: First aid program', N'CSPAAT : programme de premiers soins', N'https://www.wsib.ca/en/firstaid', NULL),
-    ('wsib_registration', 1, N'WSIB: Registration questions and answers', N'CSPAAT : questions et réponses sur l''inscription', N'https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs', NULL),
+    ('wsib_registration', 1, N'WSIB: Registration questions and answers', N'CSPAAT : questions et réponses sur l''inscription', N'https://www.wsib.ca/en/businesses/registration-and-coverage/questions-and-answers-registration', NULL),
     ('esa_poster', 1, N'Your guide to the Employment Standards Act: Mandatory poster and information sheets', N'Guide de la Loi sur les normes d''emploi : affiche et fiches d''information obligatoires', @EsaGuide + N'mandatory-poster-and-information-sheets', NULL),
     ('pay_equity', 1, N'Pay Equity Act', N'Loi sur l''équité salariale', N'https://www.ontario.ca/laws/statute/90p07', N'https://www.ontario.ca/fr/lois/loi/90p07'),
     ('pay_equity', 2, N'Pay Equity Office: I hire in Ontario', N'Bureau de l''équité salariale : j''embauche en Ontario', N'https://payequity.gov.on.ca/i-hire-in-ontario/', NULL),

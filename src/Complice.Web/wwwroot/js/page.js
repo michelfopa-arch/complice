@@ -74,3 +74,18 @@ document.querySelectorAll("[data-copy]").forEach(button => button.addEventListen
         if (status) status.textContent = status.dataset.copiedText ?? "";
     } catch { /* clipboard blocked: the text is selected */ }
 }));
+
+// Guide videos (roadmap #64): the page only has a link to the video on YouTube. On click, the youtube-nocookie.com
+// player takes its place, so nothing is requested from YouTube before the visitor asks for it. The frame sends only
+// this site's address as referrer (the YouTube player refuses to play without one); the guide pages hold no secret.
+document.querySelectorAll("a[data-video]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = link.dataset.video;
+    frame.title = link.dataset.videoTitle ?? "";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    link.replaceWith(frame);
+    frame.focus();
+}));

@@ -16,16 +16,16 @@ source officielle de chacune : celles qui s'appliquent dès la première personn
 Sources officielles :
 - Loi sur les normes du travail (politique contre le harcèlement, article 81.19) : https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1
 - CNESST : Politique de prévention et de prise en charge du harcèlement psychologique : https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
-- CNESST : Droits et obligations des employeurs : https://www.cnesst.gouv.qc.ca/fr/droits-obligations-employeurs
+- CNESST : Droits et obligations des employeurs : https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs
 - Loi sur les accidents du travail et les maladies professionnelles, article 290 : https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001
 - Règlement sur les normes minimales de premiers secours et de premiers soins : https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010
-- CNESST : Formation en secourisme en milieu de travail : https://www.cnesst.gouv.qc.ca/fr/node/3196/
+- CNESST : Formation en secourisme en milieu de travail : https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/formation-secourisme-en-milieu-travail
 - Charte de la langue française : https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11
 - Loi sur la protection des renseignements personnels dans le secteur privé, articles 3.1 à 3.8 : https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1
-- CNESST : Mécanismes de prévention et de participation en établissement : https://www.cnesst.gouv.qc.ca/RegimeInterimaire
+- CNESST : Mécanismes de prévention et de participation en établissement : https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/mecanismes-prevention-participation-etablissement
 - Loi sur la santé et la sécurité du travail : https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1
 - Loi sur l'équité salariale : https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-12.001
-- Revenu Québec : Fonds de développement et de reconnaissance des compétences de la main-d'œuvre : https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/
+- Revenu Québec : Fonds de développement et de reconnaissance des compétences de la main-d'œuvre : https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/
 - Loi favorisant le développement et la reconnaissance des compétences de la main-d'œuvre : https://www.legisquebec.gouv.qc.ca/fr/document/lc/D-8.3
 
 Outil gratuit, sans compte : [ADRESSE DU SITE QUÉBEC]/fr/tools/which-rules-apply
