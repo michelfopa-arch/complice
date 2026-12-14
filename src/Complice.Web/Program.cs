@@ -8,6 +8,7 @@ using Complice.Web.Auth;
 using Complice.Web.Background;
 using Complice.Web.Billing;
 using Complice.Web.Localization;
+using Complice.Web.Monitoring;
 using Complice.Web.Seo;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
@@ -29,14 +30,21 @@ builder.Services.AddCompliceCore(builder.Configuration);
 
 // On Azure: sign-in keys kept in Blob storage so sessions survive restarts and deployments,
 // and Application Insights when its connection string is set (scripts/azure-provision.ps1).
+// With DataProtection:KeyVaultKeyUri (an RSA key in the app's Key Vault) each new key is stored wrapped by that key.
+// Keys saved before stay readable as they are, so nobody is signed out by the switch.
 if (builder.Configuration["DataProtection:BlobUri"] is { Length: > 0 } keysBlob)
 {
-    builder.Services.AddDataProtection()
+    var credential = new Azure.Identity.DefaultAzureCredential();
+    var dataProtection = builder.Services.AddDataProtection()
         .SetApplicationName("Complice")
-        .PersistKeysToAzureBlobStorage(new Uri(keysBlob), new Azure.Identity.DefaultAzureCredential());
+        .PersistKeysToAzureBlobStorage(new Uri(keysBlob), credential);
+    if (builder.Configuration["DataProtection:KeyVaultKeyUri"] is { Length: > 0 } wrappingKey)
+        dataProtection.ProtectKeysWithAzureKeyVault(new Uri(wrappingKey), credential);
 }
 if (builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"] is { Length: > 0 })
 {
+    // First, so link tokens in addresses are masked before the exporter reads them.
+    builder.Services.AddTokenMaskingTelemetry();
     builder.Services.AddOpenTelemetry().UseAzureMonitor();
 }
 builder.Services.AddHostedService<EmailOutboxWorker>();
