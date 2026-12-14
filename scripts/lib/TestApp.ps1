@@ -108,6 +108,9 @@ DELETE FROM ops.TenantClosure WHERE TenantId = $id;
         if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
     }
     Invoke-TestSql $Server $Database @"
+-- Purchase acceptances of an accountant plan have no business: only the operator sees them (RLS).
+EXEC sp_set_session_context N'Operator', 1;
+DELETE FROM billing.PurchaseAcceptance WHERE UserId IN (SELECT UserId FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%');
 DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE '$EmailPrefix%';
 DELETE FROM auth.LoginCode WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM news.Subscriber WHERE Email LIKE '$EmailPrefix%';
