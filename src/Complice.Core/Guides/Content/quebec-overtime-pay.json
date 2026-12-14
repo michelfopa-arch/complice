@@ -1,0 +1,61 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-overtime-pay",
+  "slugFr": "heures-supplementaires-quebec",
+  "group": "pay",
+  "order": 19,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Overtime", "fr": "CNESST : Heures supplémentaires", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/overtime", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/heures-supplementaires" },
+    { "en": "CNESST: Right to refuse to work overtime", "fr": "CNESST : Droit de refuser de faire des heures supplémentaires", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/right-refuse-work/right-refuse-work-overtime", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/droit-refus/droit-refuser-faire-heures-supplementaires" },
+    { "en": "CNESST: Staggered work hours", "fr": "CNESST : Étalement des heures de travail", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/staggered-work-hours", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/etalement-heures-travail" },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 55", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 55 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-ii-hours-work-section-52-5901/section-55", "urlFr": null },
+    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Overtime in Québec: after 40 hours, at time and a half",
+    "description": "In Québec, most employees are paid time and a half for each hour worked beyond 40 in a week. Here is how to count the hours, when banked time is allowed and when an employee may refuse.",
+    "answer": "For most employees, each hour worked beyond 40 hours in a week is overtime, paid at the regular hourly rate plus 50% (time and a half). Overtime is counted week by week: you cannot average hours over several weeks unless there is a written staggering agreement or a CNESST authorization. Paid time off instead of overtime pay is possible only at the employee's request (or under a collective agreement or decree), and it equals 1.5 hours of leave for each hour of overtime.",
+    "who": [
+      "Employees covered by the Act respecting labour standards, whether paid by the hour or by a fixed salary.",
+      "The CNESST lists employees not entitled to overtime pay, among them managerial personnel, employees working outside the establishment whose hours cannot be controlled, and farm workers. Some sectors have their own regular work week set by regulation."
+    ],
+    "steps": [
+      "Count the hours worked each week. The CNESST says annual vacation and a statutory holiday that falls on a normal workday count as hours worked in that week.",
+      "Pay every hour beyond 40 at 1.5 times the regular hourly rate. Shift premiums, such as night premiums, are not included in the rate. For a fixed salary, divide the wage by the regular hours to get the hourly rate.",
+      "If an employee asks to bank the overtime, you decide whether to accept. Give 1.5 hours of paid leave per hour of overtime, taken within 12 months; leave not taken by then is paid, and it is paid with the final pay if the job ends first.",
+      "To average hours over up to 4 weeks without a CNESST authorization, sign a written staggering agreement with the employee. No week may exceed the regular week by more than 10 hours, the employee must agree freely, and either side may end it with 2 weeks' notice.",
+      "Respect the right to refuse: the CNESST says an employee may refuse to work more than 2 hours beyond their usual daily hours, more than 14 hours in 24 hours, or more than 50 hours in a week (unless hours are staggered). The right does not apply when refusing would endanger someone's life, health or safety, risk serious damage to property, in any other case of force majeure, or if it goes against a professional code of ethics."
+    ],
+    "notes": [
+      "The CNESST says it must show the hours were worked at your request or with your knowledge. Keep a record of the hours each employee works.",
+      "The CNESST pages are general information: they say the Act prevails."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Heures supplémentaires au Québec : après 40 heures, à taux et demi",
+    "description": "Au Québec, la plupart des personnes salariées sont payées à taux et demi pour chaque heure travaillée au-delà de 40 heures par semaine. Voici comment compter les heures, quand une banque de temps est permise et quand une personne peut refuser.",
+    "answer": "Pour la plupart des personnes salariées, chaque heure travaillée au-delà de 40 heures dans une semaine est une heure supplémentaire, payée au taux horaire habituel majoré de 50 % (taux et demi). Le calcul se fait semaine par semaine : vous ne pouvez pas faire la moyenne des heures sur plusieurs semaines sans entente écrite d'étalement ou autorisation de la CNESST. Un congé payé au lieu du paiement est possible seulement à la demande de la personne (ou selon une convention collective ou un décret), et il équivaut à 1,5 heure de congé par heure supplémentaire.",
+    "who": [
+      "Les personnes salariées visées par la Loi sur les normes du travail, payées à l'heure ou à salaire fixe.",
+      "La CNESST énumère les personnes qui n'ont pas droit au paiement des heures supplémentaires, entre autres le personnel d'encadrement, les personnes qui travaillent hors de l'établissement et dont les heures ne peuvent pas être contrôlées, et le personnel agricole. Certains secteurs ont leur propre semaine normale fixée par règlement."
+    ],
+    "steps": [
+      "Comptez les heures travaillées chaque semaine. Selon la CNESST, les vacances annuelles et un jour férié qui tombe un jour normalement travaillé comptent comme des heures travaillées dans cette semaine.",
+      "Payez chaque heure au-delà de 40 à 1,5 fois le taux horaire habituel. Les primes, comme une prime de nuit, ne sont pas incluses dans le taux. Pour un salaire fixe, divisez le salaire par les heures habituelles pour obtenir le taux horaire.",
+      "Si une personne demande de mettre ses heures en banque, c'est vous qui décidez d'accepter. Accordez 1,5 heure de congé payé par heure supplémentaire, à prendre dans les 12 mois; un congé non pris à la fin de cette période est payé, et il est payé avec la dernière paie si l'emploi se termine avant.",
+      "Pour faire la moyenne des heures sur 4 semaines au plus sans autorisation de la CNESST, signez une entente écrite d'étalement avec la personne. Aucune semaine ne peut dépasser la semaine normale de plus de 10 heures, la personne doit être d'accord librement, et chaque partie peut y mettre fin avec un avis de 2 semaines.",
+      "Respectez le droit de refus : selon la CNESST, une personne peut refuser de travailler plus de 2 heures au-delà de ses heures habituelles par jour, plus de 14 heures par période de 24 heures ou plus de 50 heures par semaine (sauf étalement). Ce droit ne s'applique pas si le refus met en danger la vie, la santé ou la sécurité d'autres personnes, s'il y a risque de dommages graves à des biens, dans tout autre cas de force majeure, ou si le refus va contre un code de déontologie."
+    ],
+    "notes": [
+      "Selon la CNESST, elle doit démontrer que les heures ont été faites à votre demande ou à votre connaissance. Tenez un registre des heures travaillées par chaque personne.",
+      "Les pages de la CNESST sont de l'information générale : elles précisent que la loi a préséance."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
