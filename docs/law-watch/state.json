@@ -221,197 +221,314 @@
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-accidents-maladies-maladie-accident-non-lie-au-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-communiques-nouveau-reglement-prevention": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conformite-paiement-cotisation-due-autre-employeur": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conformite-services-verification-conformite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conges-jours-feries": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conges-vacances-annuelles": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-declaration-salaires-obligation-declarer-salaires": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-declaration-salaires-production-transmission": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-ii-hours-work-section-52-5901-section-55": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-ii-recourse-against-psychological-section-1237": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-791": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-792": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-dc-100-543-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-etablissements-19-travailleurs-ou-moins-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-etablissements-20-travailleurs-plus-0-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-feuillet-conformite-employeur-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-droit-refus-droit-refuser-faire-heures-supplementaires": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-droits-obligations-employeurs": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-droits-obligations-travailleuses-travailleurs": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-employeurs-demarche-lemployeur-lors-dun-accident-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-employeurs-inscription-cnesst": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-entrevues-declaration-employeur-equite-salariale": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-equite-salariale-votre-droit-lequite-salariale": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-faire-un-programme-prevention-programme-prevention": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-fin-demploi-avis-cessation-demploi-indemnite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-harcelement-au-travail-politique-prevention-prise-en-charge-harcelemen": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-horaire-travail-etalement-heures-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-labour-standards-complaints-complaint-concerning-prohibited-practice": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-lies-famille-obligations-parentales-familiales": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-mecanismes-participation-agent-liaison-sante-securite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-node-3196": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-plaintes-en-normes-travail-plainte-pour-harcelement-psychologique-sexu": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-politique-prevention-prise-en-charge-harcelement-aide-redaction-politi": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-publications-registre-accidents-incidents-et-premiers-secours-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-regimeinterimaire": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-salaire-heures-supplementaires": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-salaire-salaire-minimum": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-secourisme-materiel-premiers-secours": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-wages-wages-employees-receiving-tips": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
@@ -429,7 +546,10 @@
       "lastChanged": null
     },
     "qc-feed-cnesst-communiques": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
@@ -516,17 +636,26 @@
       "lastChanged": "2026-12-14"
     },
     "qc-quebec-details-demarche-de-francisation-les-entreprises-employant-de-25-a-49": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-quebec-details-le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1e": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-quebec-details-loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-u": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
@@ -546,27 +675,42 @@
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-calcul-des-retenues-et-des-cotisations-fonds-de-developpement-et": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-contrats-autorisation-et-permis-necessitant-lattestation-contrat": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-embauche-dun-e": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-inscription-au": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-14",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     }
