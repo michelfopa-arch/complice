@@ -199,7 +199,8 @@ highlighted "to be completed" marker, which is a no-go item for launch, not for 
 **Drill** (monthly, and after any change to the database tier): `./scripts/azure-restore-drill.ps1` restores the
 database as it was 15 minutes ago into `Complice-drill-<yyyyMMddHHmm>`, compares row counts with production, checks
 Row-Level Security, the AppExecutor role and the app's user, runs `ops.Health_Check`, deletes the copy, and restores
-a deleted test file. Note the minutes it took: that is the real restore time. Details and results:
+a deleted test file. Note the minutes it took: that is the real restore time. With `-ProveRpo` it also writes a
+marker row 5 minutes before restoring to just after it and checks the copy holds it (how much data a restore loses). Details and results:
 [restore-drill.md](restore-drill.md) (first drill 2026-12-14: PASS, database restored in 1 min 55 s).
 
 **Restore for real** (a bad data change; step 1 tested, the rest from memory, check each with `--help` first):
@@ -224,11 +225,51 @@ This is accepted for a small business tool; a hot standby would roughly double t
 | New error in the app (at most once an hour per kind) | the app's own email (`MonitoringWorker`), details on the admin page | each new error |
 | Server errors | Azure metric alert `complice-server-errors` | more than 5 HTTP 5xx in 15 min |
 | App or database down | Azure metric alert `complice-health` | `/health` failing over 15 min |
+| Site unreachable from outside (DNS, domain, certificate) | availability tests `avail-complicequebec-health`, `avail-compliceontario-health` and their metric alerts of the same name | both US test sites fail in a 15-min window; certificate with less than 7 days left |
 | Database too small | Azure metric alert `complice-database-load` | DTU above 90% for 30 min (move to Standard S0) |
 | Cost | budget `complice-monthly` | 80% actual, 100% forecast of `-MonthlyBudget` (default 50) |
 | Failed and waiting emails, usage | admin page | look weekly |
 
 Logs and traces: Application Insights (30 days, 0.5 GB a day cap). Live console: `az webapp log tail`.
+
+**How an alert reaches support@.** Every Azure alert above uses one action group, `ag-complice-on`, with one email
+receiver (`operator`) set to the `-AlertEmail` given to `azure-provision.ps1`; today that is
+support@complicequebec.ca. Azure sends one email when an alert fires and one when it resolves (from
+`azure-noreply@microsoft.com`: keep it out of junk mail). To change the address, run provision again with the new
+`-AlertEmail`. The app's own error emails go to `Operator:Emails`, which provision keeps separate on purpose.
+
+### Uptime monitoring (availability tests)
+
+`./scripts/azure-monitoring.ps1` (called by `azure-provision.ps1`; safe to run again) creates one Application
+Insights **standard availability test** per province's domain, only for domains already bound to the web app:
+
+| Test | Request | Passes when | Sites, frequency | Alert (same name, severity 1) |
+|---|---|---|---|---|
+| `avail-complicequebec-health` | GET https://complicequebec.ca/health | HTTP 200, text `Healthy`, TLS certificate valid 7+ days | East US (Virginia), North Central US (Chicago); every 15 min, retries on | both sites failing in a 15-min window |
+| `avail-compliceontario-health` | GET https://compliceontario.ca/health | same | same | same |
+
+Microsoft has no availability test site in Canada; these are the closest. The App Service health check
+(`complice-health`, free) already watches `/health` from inside Azure; these tests add what it cannot see: DNS, the
+custom domains and their certificates, and reachability from outside. Results: Application Insights
+`appi-complice-on`, Availability.
+
+Cost: standard tests are billed per run, **0.00056 USD a run** (Azure retail price API, meter "Standard Web Test
+Execution", Canada Central, read 2026-12-14). 2 tests x 2 sites x 2,880 runs (every 15 min, 30 days) = 11,520 runs =
+**about 6.50 USD a month** (6.70 in a 31-day month). The brief asked for every 5 minutes from 3 sites with the French
+home pages too: 4 tests x 3 sites x 8,640 runs = about 58 USD a month, so it was cut to the two `/health` tests,
+every 15 minutes (the longest allowed), from 2 sites. With 1 site, one site's hiccup would page; one test for both
+domains would miss a broken domain. Options, by cost:
+
+| Command | Runs a month | About |
+|---|---|---|
+| `./scripts/azure-monitoring.ps1` (default) | 11,520 | 6.50 USD |
+| `... -Locations us-va-ash-azr,us-il-ch1-azr,us-tx-sn1-azr` (3 sites, alert at 2) | 17,280 | 9.70 USD |
+| `... -IncludeHomePages` (adds `/fr` of each domain) | 23,040 | 12.90 USD |
+| `... -FrequencySeconds 300` (every 5 min) | 34,560 | 19.40 USD |
+
+Director decision 2026-12-14: 2 sites until launch; on launch day switch to 3 sites (alert at 2), about 10 USD a
+month, and confirm once that an alert email reaches support@ (stop the app 15 minutes). Classic URL ping tests are free but deprecated
+(removed 2028-09-30), so they are not used.
 
 ## 10. Monthly cost estimate
 
@@ -244,10 +285,11 @@ in this repo or against the Azure price calculator. Check them in the first invo
 | Key Vault | standard, few operations | under $1 |
 | Communication Services email | about $0.35 per 1,000 emails | $1 |
 | Log Analytics / Application Insights | under the free 5 GB a month | $0 (cap: at most about $40 if flooded) |
-| Metric alerts | 3 | under $1 |
+| Metric alerts | 3, plus 2 availability alerts | under $1 |
+| Availability tests | 2 standard tests, 2 sites, every 15 min (0.00056 USD a run, retail price read 2026-12-14) | about $9 (6.50 USD) |
 | DNS zones (after the domains) | 2 zones | $1.50 |
 | Managed certificates | App Service | $0 |
-| **Total** | | **about $30** (budget alert set at 50) |
+| **Total** | | **about $40** (budget alert set at 50) |
 
 Not Azure: the two `.ca` domains (about $20 a year each) and Stripe fees per payment.
 
@@ -265,7 +307,8 @@ Before **telling anyone the address** (still private, trusted testers):
 - [ ] Smoke test (section 7) passed, including the admin page 404 for a non-operator.
 - [ ] `X-Robots-Tag: noindex` is on every page.
 - [ ] A restore drill passed.
-- [ ] A test error reached the alert address (for example stop the app for 15 minutes: the health alert fires).
+- [ ] A test error reached the alert address (for example stop the app for 15 minutes: the health alert and both
+      availability alerts fire, then resolve).
 
 Before **launch** (`-Public`):
 

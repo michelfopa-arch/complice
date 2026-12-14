@@ -4754,6 +4754,267 @@
   <data name="AdminPilotTitle" xml:space="preserve">
     <value>Demandes au programme pilote</value>
   </data>
+  <data name="PrTitle" xml:space="preserve">
+    <value>Tarifs et forfaits</value>
+  </data>
+  <data name="PrDescription" xml:space="preserve">
+    <value>Complice coûte {0} pour une entreprise de moins de 25 personnes employées, sans contrat : annulez en tout temps. Une comparaison honnête avec les modèles gratuits du gouvernement, les sites de modèles, les logiciels RH et les services-conseils.</value>
+  </data>
+  <data name="PrIntro" xml:space="preserve">
+    <value>Un prix par mois ou par année, selon la taille de votre entreprise. Aucun contrat et aucuns frais d&apos;ouverture.</value>
+  </data>
+  <data name="PrPlansLabel" xml:space="preserve">
+    <value>Forfaits</value>
+  </data>
+  <data name="PrOrYearly" xml:space="preserve">
+    <value>ou {0} (le prix de dix mois)</value>
+  </data>
+  <data name="PrOnce" xml:space="preserve">
+    <value>Pas encore d&apos;abonnement? Achetez une politique une seule fois pour {0}, ou toutes les politiques pour {1} : vous la remplissez, l&apos;adoptez et l&apos;imprimez, et vous recevez ses nouvelles versions pendant {2} mois. Les signatures du personnel, les rappels et le cahier viennent avec un forfait.</value>
+  </data>
+  <data name="PrFree" xml:space="preserve">
+    <value>Sans abonnement, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
+  </data>
+  <data name="PrAccountants" xml:space="preserve">
+    <value>Pour les cabinets comptables : {0} pour un maximum de 25 entreprises clientes.</value>
+  </data>
+  <data name="PrStart" xml:space="preserve">
+    <value>Essayer gratuitement pendant {0} jours</value>
+  </data>
+  <data name="PrNoContractTitle" xml:space="preserve">
+    <value>Aucun contrat</value>
+  </data>
+  <data name="PrNoContractMonthYear" xml:space="preserve">
+    <value>Payez au mois, ou à l&apos;année pour le prix de dix mois. Il n&apos;y a aucune durée minimale.</value>
+  </data>
+  <data name="PrNoContractCancel" xml:space="preserve">
+    <value>Annulez en tout temps à partir de la page Abonnement de votre compte. Vous gardez votre forfait jusqu&apos;à la fin du mois ou de l&apos;année déjà payés; votre compte passe ensuite au forfait gratuit.</value>
+  </data>
+  <data name="PrNoContractTrial" xml:space="preserve">
+    <value>Essayez toutes les fonctions pendant {0} jours, sans carte de crédit.</value>
+  </data>
+  <data name="PrNoContractExport" xml:space="preserve">
+    <value>Vos données restent les vôtres : téléchargez-les en tout temps à partir de la page Mon compte, avant ou après l&apos;annulation.</value>
+  </data>
+  <data name="PrNoContractRefund" xml:space="preserve">
+    <value>Un mois ou une année commencés ne sont pas remboursés, sauf si la loi l&apos;exige. Un nouveau prix est annoncé par courriel au moins 30 jours avant qu&apos;il s&apos;applique, et vous pouvez annuler avant cette date.</value>
+  </data>
+  <data name="PrTermsLink" xml:space="preserve">
+    <value>Conditions d&apos;utilisation, section 4</value>
+  </data>
+  <data name="PrCompareTitle" xml:space="preserve">
+    <value>Complice et les autres types d&apos;outils</value>
+  </data>
+  <data name="PrCompareIntro" xml:space="preserve">
+    <value>Les petites entreprises choisissent habituellement entre ces types d&apos;outils. Nous comparons des types d&apos;outils, et non des produits : vérifiez les offres que vous envisagez, car chacune est différente.</value>
+  </data>
+  <data name="PrCompareCaption" xml:space="preserve">
+    <value>Fourchettes observées sur des pages de prix publiées en décembre 2026, avant taxes, en dollars canadiens. Les prix changent, et bien des entreprises ne donnent un prix que sur demande.</value>
+  </data>
+  <data name="CmpColGov" xml:space="preserve">
+    <value>Modèles gratuits du gouvernement</value>
+  </data>
+  <data name="CmpColTemplates" xml:space="preserve">
+    <value>Sites de modèles et de politiques</value>
+  </data>
+  <data name="CmpColSuites" xml:space="preserve">
+    <value>Logiciels RH et services d&apos;assistance RH</value>
+  </data>
+  <data name="CmpColConsultant" xml:space="preserve">
+    <value>Service-conseil RH ou cabinet d&apos;avocats</value>
+  </data>
+  <data name="CmpColComplice" xml:space="preserve">
+    <value>Complice</value>
+  </data>
+  <data name="CmpPrice" xml:space="preserve">
+    <value>Prix</value>
+  </data>
+  <data name="CmpContract" xml:space="preserve">
+    <value>Engagement</value>
+  </data>
+  <data name="CmpLocal" xml:space="preserve">
+    <value>Rédigé pour les règles de l&apos;Ontario</value>
+  </data>
+  <data name="CmpLocal__QC" xml:space="preserve">
+    <value>En français, rédigé pour les règles du Québec</value>
+  </data>
+  <data name="CmpUpdates" xml:space="preserve">
+    <value>Quand la loi change</value>
+  </data>
+  <data name="CmpSignatures" xml:space="preserve">
+    <value>Signatures du personnel, avec preuve</value>
+  </data>
+  <data name="CmpAdvice" xml:space="preserve">
+    <value>Conseils pour votre situation</value>
+  </data>
+  <data name="CmpReview" xml:space="preserve">
+    <value>Révision de vos documents par un cabinet d&apos;avocats ou un service-conseil</value>
+  </data>
+  <data name="CmpPriceGov" xml:space="preserve">
+    <value>Gratuit</value>
+  </data>
+  <data name="CmpPriceTemplates" xml:space="preserve">
+    <value>D&apos;un modèle gratuit à environ 1 700 $ par année pour une bibliothèque complète</value>
+  </data>
+  <data name="CmpPriceSuites" xml:space="preserve">
+    <value>Environ 6 $ à 55 $ par personne employée par mois, ou sur demande; forfaits d&apos;assistance RH à partir d&apos;environ 280 $ par mois</value>
+  </data>
+  <data name="CmpPriceConsultant" xml:space="preserve">
+    <value>À l&apos;heure ou au mandat, sur soumission</value>
+  </data>
+  <data name="CmpPriceComplice" xml:space="preserve">
+    <value>{0} (moins de 25 personnes employées) ou {1} (25 à 99); ou {2} pour une politique, une seule fois</value>
+  </data>
+  <data name="CmpContractGov" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="CmpContractTemplates" xml:space="preserve">
+    <value>Aucun pour un document; une bibliothèque est souvent un abonnement annuel</value>
+  </data>
+  <data name="CmpContractSuites" xml:space="preserve">
+    <value>Souvent annuel; certains services d&apos;assistance demandent un engagement de 1 à 5 ans</value>
+  </data>
+  <data name="CmpContractConsultant" xml:space="preserve">
+    <value>Au mandat, ou par entente de service</value>
+  </data>
+  <data name="CmpContractComplice" xml:space="preserve">
+    <value>Aucun : au mois ou à l&apos;année, annulable en tout temps</value>
+  </data>
+  <data name="CmpLocalGov" xml:space="preserve">
+    <value>Oui, officiel</value>
+  </data>
+  <data name="CmpLocalGov__QC" xml:space="preserve">
+    <value>Oui, officiel (CNESST), en français</value>
+  </data>
+  <data name="CmpLocalTemplates" xml:space="preserve">
+    <value>Variable : vérifiez qu&apos;un modèle suit la loi de l&apos;Ontario</value>
+  </data>
+  <data name="CmpLocalTemplates__QC" xml:space="preserve">
+    <value>Variable : vérifiez qu&apos;un modèle suit la loi du Québec et qu&apos;il est en français</value>
+  </data>
+  <data name="CmpLocalSuites" xml:space="preserve">
+    <value>Variable : souvent le même contenu pour tout le Canada</value>
+  </data>
+  <data name="CmpLocalSuites__QC" xml:space="preserve">
+    <value>Logiciel souvent bilingue; le contenu sur les règles du Québec varie</value>
+  </data>
+  <data name="CmpLocalConsultant" xml:space="preserve">
+    <value>Oui, d&apos;un service qui exerce en Ontario</value>
+  </data>
+  <data name="CmpLocalConsultant__QC" xml:space="preserve">
+    <value>Oui, d&apos;un service qui exerce au Québec</value>
+  </data>
+  <data name="CmpLocalComplice" xml:space="preserve">
+    <value>Oui : les règles de l&apos;Ontario seulement, chacune avec sa source officielle, en français et en anglais</value>
+  </data>
+  <data name="CmpLocalComplice__QC" xml:space="preserve">
+    <value>Oui : en français d&apos;abord, les règles du Québec seulement, chacune avec sa source officielle</value>
+  </data>
+  <data name="CmpUpdatesGov" xml:space="preserve">
+    <value>La page officielle montre la version à jour; vous surveillez les changements et refaites votre document</value>
+  </data>
+  <data name="CmpUpdatesTemplates" xml:space="preserve">
+    <value>Un document téléchargé ne change pas; un abonnement peut inclure les mises à jour</value>
+  </data>
+  <data name="CmpUpdatesSuites" xml:space="preserve">
+    <value>Souvent inclus dans les forfaits payants</value>
+  </data>
+  <data name="CmpUpdatesConsultant" xml:space="preserve">
+    <value>Quand vous refaites appel au service</value>
+  </data>
+  <data name="CmpUpdatesComplice" xml:space="preserve">
+    <value>Quand nous mettons à jour un modèle à la suite d&apos;un changement de la loi, vous recevez la nouvelle version; seule une politique dont le texte a changé est signée de nouveau</value>
+  </data>
+  <data name="CmpSignaturesGov" xml:space="preserve">
+    <value>Non : vous imprimez, faites signer et classez</value>
+  </data>
+  <data name="CmpSignaturesTemplates" xml:space="preserve">
+    <value>Rarement</value>
+  </data>
+  <data name="CmpSignaturesSuites" xml:space="preserve">
+    <value>Souvent, dans certains forfaits</value>
+  </data>
+  <data name="CmpSignaturesConsultant" xml:space="preserve">
+    <value>Habituellement non</value>
+  </data>
+  <data name="CmpSignaturesComplice" xml:space="preserve">
+    <value>Oui : par lien courriel, sans compte; la preuve va dans votre cahier</value>
+  </data>
+  <data name="CmpAdviceGov" xml:space="preserve">
+    <value>Non : de l&apos;information générale sur la loi</value>
+  </data>
+  <data name="CmpAdviceTemplates" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="CmpAdviceSuites" xml:space="preserve">
+    <value>Certains forfaits incluent une ligne d&apos;assistance RH</value>
+  </data>
+  <data name="CmpAdviceConsultant" xml:space="preserve">
+    <value>Oui : c&apos;est leur force</value>
+  </data>
+  <data name="CmpAdviceComplice" xml:space="preserve">
+    <value>Non : de l&apos;information et des outils, et non des avis juridiques</value>
+  </data>
+  <data name="CmpReviewGov" xml:space="preserve">
+    <value>À vos frais, si vous en voulez une</value>
+  </data>
+  <data name="CmpReviewTemplates" xml:space="preserve">
+    <value>À vos frais, si vous en voulez une</value>
+  </data>
+  <data name="CmpReviewSuites" xml:space="preserve">
+    <value>Incluse dans certains forfaits d&apos;assistance</value>
+  </data>
+  <data name="CmpReviewConsultant" xml:space="preserve">
+    <value>Oui : c&apos;est le service</value>
+  </data>
+  <data name="CmpReviewComplice" xml:space="preserve">
+    <value>Non incluse : à vos frais, si vous en voulez une</value>
+  </data>
+  <data name="PrBetterTitle" xml:space="preserve">
+    <value>Quand un autre choix vous convient mieux</value>
+  </data>
+  <data name="PrBetterGovTitle" xml:space="preserve">
+    <value>Les modèles gratuits du gouvernement</value>
+  </data>
+  <data name="PrBetterGov" xml:space="preserve">
+    <value>Ils sont gratuits et officiels. Si vous avez seulement besoin du texte d&apos;une politique, et pouvez vous-même faire signer le personnel et garder les registres, commencez par là :</value>
+  </data>
+  <data name="PrGovSourceOnHarassment" xml:space="preserve">
+    <value>Ontario : code de pratique sur le harcèlement au travail (exemple de politique et de programme)</value>
+  </data>
+  <data name="PrGovSourceOnTraining" xml:space="preserve">
+    <value>Ontario : guide sur la formation de base de sensibilisation à la santé et à la sécurité (les modules en ligne gratuits du ministère)</value>
+  </data>
+  <data name="PrGovSourceQcHarassment" xml:space="preserve">
+    <value>CNESST : Politique de prévention et de prise en charge du harcèlement psychologique, avec un modèle de politique (Word) et une aide à la rédaction</value>
+  </data>
+  <data name="PrGovSourceQcPrevention" xml:space="preserve">
+    <value>CNESST : Programme de prévention pour un établissement, son contenu et les guides pour identifier et analyser les risques</value>
+  </data>
+  <data name="PrBetterConsultantTitle" xml:space="preserve">
+    <value>Un service-conseil RH ou un cabinet d&apos;avocats</value>
+  </data>
+  <data name="PrBetterConsultant" xml:space="preserve">
+    <value>Ces services donnent des conseils pour votre situation, ce que Complice ne fait pas. Pour une plainte, une enquête, un congédiement ou un contrat, parlez à une personne.</value>
+  </data>
+  <data name="PrBetterCompliceTitle" xml:space="preserve">
+    <value>Quand Complice vous convient</value>
+  </data>
+  <data name="PrBetterComplice" xml:space="preserve">
+    <value>Quand vous voulez savoir quelles règles s&apos;appliquent à vous, adopter des politiques remplies à partir de vos réponses, faire signer votre personnel et garder la preuve, pour un prix mensuel et sans contrat.</value>
+  </data>
+  <data name="PrNotAdvice" xml:space="preserve">
+    <value>Complice offre de l&apos;information et des outils, et non des avis juridiques, et ne garantit pas que votre entreprise respecte la loi.</value>
+  </data>
+  <data name="HomePricing" xml:space="preserve">
+    <value>Tarifs : aucun contrat, annulable en tout temps</value>
+  </data>
+  <data name="FooterPricing" xml:space="preserve">
+    <value>Tarifs</value>
+  </data>
+  <data name="PrCompareScroll" xml:space="preserve">
+    <value>Sur un petit écran, faites défiler le tableau de côté.</value>
+  </data>
   <data name="PolicyVersionLine" xml:space="preserve">
     <value>Version {0}, publiée le {1}</value>
   </data>
