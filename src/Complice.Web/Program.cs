@@ -52,6 +52,8 @@ builder.Services.AddSingleton<Complice.Web.News.NewsletterSignup>();
 builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddHostedService<NewsletterWorker>();
 builder.Services.AddHostedService<RetentionWorker>();
+// The support agent (roadmap #80): off unless Support:Mailbox is set.
+builder.Services.AddHostedService<SupportWorker>();
 
 // Usage counts and the error log, with an email to the operator when a new error appears (roadmap #19).
 builder.Services.AddSingleton<ILoggerProvider, Complice.Core.Monitoring.ErrorLogProvider>();

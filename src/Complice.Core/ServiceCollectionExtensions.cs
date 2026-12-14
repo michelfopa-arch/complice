@@ -14,6 +14,7 @@ using Complice.Core.Tenants;
 using Complice.Core.Training;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
 namespace Complice.Core;
@@ -37,7 +38,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Complice.Core.Suggestions.SuggestionData>();
         services.AddSingleton<Complice.Core.Tools.ToolEmailData>();
         services.AddSingleton(configuration.GetSection(Complice.Core.News.NewsletterOptions.SectionName).Get<Complice.Core.News.NewsletterOptions>() ?? new());
-        services.AddSingleton(configuration.GetSection(Complice.Core.Support.SupportOptions.SectionName).Get<Complice.Core.Support.SupportOptions>() ?? new());
+        var support = configuration.GetSection(Complice.Core.Support.SupportOptions.SectionName).Get<Complice.Core.Support.SupportOptions>() ?? new();
+        services.AddSingleton(support);
+        AddSupportAgent(services, configuration, support);
         services.AddSingleton(configuration.GetSection(Complice.Core.Support.PilotOptions.SectionName).Get<Complice.Core.Support.PilotOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Admin.OperatorOptions.SectionName).Get<Complice.Core.Admin.OperatorOptions>() ?? new());
         services.AddSingleton<BusinessData>();
@@ -100,5 +103,25 @@ public static class ServiceCollectionExtensions
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
         return services;
+    }
+
+    /// <summary>
+    /// The support agent (roadmap #80). Microsoft Graph only with Support:Mailbox, Azure OpenAI only with Ai:Endpoint and
+    /// Ai:Deployment; both use the web app's managed identity. Without them nothing outside the app is called.
+    /// </summary>
+    private static void AddSupportAgent(IServiceCollection services, IConfiguration configuration, Complice.Core.Support.SupportOptions support)
+    {
+        var ai = configuration.GetSection(Complice.Core.Support.AiOptions.SectionName).Get<Complice.Core.Support.AiOptions>() ?? new();
+        services.AddSingleton(ai);
+        services.AddSingleton<Complice.Core.Support.SupportTicketData>();
+        services.TryAddSingleton<Complice.Core.Support.ISupportHelpText, Complice.Core.Support.NoSupportHelpText>();
+        var credential = new Lazy<Azure.Core.TokenCredential>(() => new Azure.Identity.DefaultAzureCredential());
+        services.AddSingleton<Complice.Core.Support.ISupportMailbox>(_ => support.AgentEnabled
+            ? new Complice.Core.Support.GraphSupportMailbox(new HttpClient { Timeout = TimeSpan.FromSeconds(60) }, credential.Value, support.Mailbox!.Trim())
+            : new Complice.Core.Support.DisabledSupportMailbox());
+        services.AddSingleton<Complice.Core.Support.ISupportDrafter>(_ => ai.Enabled
+            ? new Complice.Core.Support.AzureOpenAiDrafter(new HttpClient { Timeout = TimeSpan.FromSeconds(90) }, credential.Value, ai)
+            : new Complice.Core.Support.NoSupportDrafter());
+        services.AddSingleton<Complice.Core.Support.SupportAgent>();
     }
 }

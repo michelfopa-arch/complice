@@ -5180,4 +5180,100 @@
   <data name="HomeDescription__QC" xml:space="preserve">
     <value>Les règles du travail du Québec qui s&apos;appliquent à votre entreprise, les politiques requises et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
   </data>
+  <data name="AdminSupportTitle" xml:space="preserve">
+    <value>Assistance</value>
+  </data>
+  <data name="AdminSupportHelp" xml:space="preserve">
+    <value>Messages reçus dans la boîte d'assistance, messages du formulaire de contact et demandes au programme pilote, du plus récent au plus ancien. Les brouillons de réponse attendent dans le dossier Brouillons de la boîte : rien n'est envoyé tant qu'une personne ne l'envoie pas.</value>
+  </data>
+  <data name="AdminSupportOff" xml:space="preserve">
+    <value>L'agent d'assistance est désactivé sur ce site : Support:Mailbox n'est pas défini (scripts/azure-support-mailbox.ps1).</value>
+  </data>
+  <data name="AdminSupportAiOff" xml:space="preserve">
+    <value>Les brouillons par IA sont désactivés (Ai:Endpoint n'est pas défini) : seuls les accusés de réception sont rédigés.</value>
+  </data>
+  <data name="AdminSupportAllStatuses" xml:space="preserve">
+    <value>Tous les statuts</value>
+  </data>
+  <data name="AdminSupportAllCategories" xml:space="preserve">
+    <value>Toutes les catégories</value>
+  </data>
+  <data name="AdminSupportFilter" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="AdminSupportStatus_new" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="AdminSupportStatus_drafted" xml:space="preserve">
+    <value>Brouillon prêt</value>
+  </data>
+  <data name="AdminSupportStatus_answered" xml:space="preserve">
+    <value>Répondu</value>
+  </data>
+  <data name="AdminSupportStatus_closed" xml:space="preserve">
+    <value>Fermé</value>
+  </data>
+  <data name="AdminSupportCategory_howto" xml:space="preserve">
+    <value>Mode d'emploi</value>
+  </data>
+  <data name="AdminSupportCategory_bug" xml:space="preserve">
+    <value>Bogue</value>
+  </data>
+  <data name="AdminSupportCategory_billing" xml:space="preserve">
+    <value>Facturation</value>
+  </data>
+  <data name="AdminSupportCategory_privacy" xml:space="preserve">
+    <value>Vie privée</value>
+  </data>
+  <data name="AdminSupportCategory_complaint" xml:space="preserve">
+    <value>Plainte</value>
+  </data>
+  <data name="AdminSupportCategory_other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="AdminSupportSource_mail" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="AdminSupportSource_contact" xml:space="preserve">
+    <value>Formulaire de contact</value>
+  </data>
+  <data name="AdminSupportSource_pilot" xml:space="preserve">
+    <value>Demande au programme pilote</value>
+  </data>
+  <data name="AdminSupportUrgent" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="AdminSupportAckOnly" xml:space="preserve">
+    <value>Une personne répond : accusé de réception seulement</value>
+  </data>
+  <data name="AdminSupportOpenMessage" xml:space="preserve">
+    <value>Ouvrir dans Outlook</value>
+  </data>
+  <data name="AdminSupportOpenDraft" xml:space="preserve">
+    <value>Ouvrir le brouillon</value>
+  </data>
+  <data name="AdminSupportDraftAnswer" xml:space="preserve">
+    <value>Réponse rédigée</value>
+  </data>
+  <data name="AdminSupportDraftAck" xml:space="preserve">
+    <value>Accusé de réception rédigé</value>
+  </data>
+  <data name="AdminSupportDraftFailed" xml:space="preserve">
+    <value>Échec du brouillon ({0} essais) : {1}</value>
+  </data>
+  <data name="AdminSupportSeeMessage" xml:space="preserve">
+    <value>Voir le message</value>
+  </data>
+  <data name="AdminSupportMark_new" xml:space="preserve">
+    <value>Rouvrir</value>
+  </data>
+  <data name="AdminSupportMark_answered" xml:space="preserve">
+    <value>Marquer comme répondu</value>
+  </data>
+  <data name="AdminSupportMark_closed" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="AdminSupportBugs" xml:space="preserve">
+    <value>Bogues signalés : {0} ouverts</value>
+  </data>
 </root>

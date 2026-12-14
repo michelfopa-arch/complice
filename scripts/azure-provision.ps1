@@ -21,7 +21,9 @@
     (Operator:Emails opens the admin page to that sign-in address only: -OperatorEmail, else the current setting,
     else -AlertEmail; so changing the alert address never changes who can open the admin page)
   - Uptime checks from US test sites on each province's domain (scripts/azure-monitoring.ps1), alerting the same address
-  The web app reaches SQL, storage, email and Key Vault with its managed identity: no passwords anywhere.
+  - Azure OpenAI in Canada East for the support agent's drafts (scripts/azure-ai.ps1; roadmap #80): pay per use,
+    key-less. The mailbox side needs the owner once: scripts/azure-support-mailbox.ps1
+  The web app reaches SQL, storage, email, Key Vault and Azure OpenAI with its managed identity: no passwords anywhere.
 
   The site stays private: Seo__NoIndex=true makes every page ask search engines not to list it. Run again with
   -Public only at launch (after the lawyer's review and the domains).
@@ -278,6 +280,10 @@ Write-Step "Uptime checks from outside (scripts/azure-monitoring.ps1)"
 # Availability tests on each province's domain once it is bound, alerting the same action group. Run that script
 # alone to change sites or frequency; its defaults are kept here so both runs give the same result.
 & (Join-Path $PSScriptRoot "azure-monitoring.ps1") -Prefix $Prefix
+
+Write-Step "Azure OpenAI for the support agent's drafts (scripts/azure-ai.ps1)"
+# Canada East, regional Standard deployment, key-less (the web app's identity has a role on it). Pay per use only.
+& (Join-Path $PSScriptRoot "azure-ai.ps1") -Prefix $Prefix
 
 Write-Step "Monthly budget alert ($MonthlyBudget in the subscription's currency)"
 $start = (Get-Date -Day 1).ToString("yyyy-MM-01")

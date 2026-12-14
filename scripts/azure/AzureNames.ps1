@@ -56,5 +56,9 @@ function Get-CompliceAzureNames([string]$Prefix = "complice-on") {
         Communication  = "acs-$Prefix-$code"
         # Azure AI Speech: neural voices for the marketing videos' narration (tools/video, scripts/azure-speech.ps1).
         Speech         = "spch-$Prefix-$code"
+        # Azure OpenAI for the support agent's drafts (roadmap #80, scripts/azure-ai.ps1). Canada East: the only Canadian
+        # region with a regional Standard deployment of a GPT-4o-class model (2026-12-14), so the text is processed in Canada.
+        OpenAI         = "oai-$Prefix-$code"
+        AiLocation     = "canadaeast"
     }
 }
