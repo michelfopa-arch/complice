@@ -38,11 +38,11 @@ public class OwnPolicyTests : IAsyncLifetime
         _userId = await connection.QuerySingleAsync<int>(
             "INSERT INTO auth.AppUser (Email) OUTPUT inserted.UserId VALUES (@Email)", new { Email = Email($"owner{_created}") });
         var answers = jurisdiction == "QC"
-            ? new Dictionary<string, string> { ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no" }
+            ? new Dictionary<string, string> { ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no", ["subcontractors"] = "no" }
             : new Dictionary<string, string>
             {
                 ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-                ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+                ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
             };
         _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, jurisdiction, "Own Policy Test", "en", answers)).User!.TenantId!.Value;
     }

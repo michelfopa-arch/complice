@@ -2,6 +2,7 @@
 -- address is stored, so this needs no consent banner and is kept with no time limit.
 -- Events (EventCode, Detail):
 --   tool.used             free tool code (holiday_pay, vacation_pay, termination_pay, job_posting, which_rules)
+--   quiz.answer           question:option of the public quiz, counted only for subcontractors (roadmap #77)
 --   account.created       ''
 --   policy.adopted        template code: the business's first adoption of that template
 --   policy.updated        template code: a new adoption of a template the business already had

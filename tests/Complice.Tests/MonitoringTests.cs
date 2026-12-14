@@ -81,7 +81,7 @@ public class MonitoringTests
         int tenantId = (await connection.QuerySingleAsync("tenant.Tenant_Create", new
         {
             UserId = userId, JurisdictionCode = "ON", LegalName = "Usage Test", PreferredCulture = "en",
-            AnswersJson = """[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n6_9"},{"q":"sector","o":"retail"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"no"},{"q":"vehicles_equipment","o":"no"}]""",
+            AnswersJson = """[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n6_9"},{"q":"sector","o":"retail"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"no"},{"q":"vehicles_equipment","o":"no"},{"q":"subcontractors","o":"no"}]""",
         }, tx, commandType: CommandType.StoredProcedure)).TenantId;
         await connection.ExecuteAsync("EXEC sp_set_session_context N'TenantId', @TenantId", new { TenantId = tenantId }, tx);
 

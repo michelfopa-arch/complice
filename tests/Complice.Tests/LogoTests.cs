@@ -52,7 +52,7 @@ public class LogoDataTests : IAsyncLifetime
         var tenantId = (await _business.CreateAsync(userId, "ON", $"Logo Test {name}", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
         _tenants.Add(tenantId);
         return (userId, tenantId);

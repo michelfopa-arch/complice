@@ -131,7 +131,7 @@ await crawl(anonymous, langs.flatMap(l => [
   `/${l}/tools/vacation-pay-calculator?Service=5plus&Wages=1000`,
   `/${l}/tools/termination-pay-calculator?Start=2020-01-06&End=2026-11-27&Wages=900&Payroll=No`,
   `/${l}/tools/public-holiday-pay-calculator?Holiday=2026-12-25&Wages=4000&Vacation=0&WeekStart=0`,
-  `/${l}/tools/which-rules-apply?Answers[all_in_province]=yes&Answers[headcount]=n25_49&Answers[sector]=retail&Answers[unionized]=no&Answers[ai_hiring]=yes&Answers[vehicles_equipment]=no`,
+  `/${l}/tools/which-rules-apply?Answers[all_in_province]=yes&Answers[headcount]=n25_49&Answers[sector]=retail&Answers[unionized]=no&Answers[ai_hiring]=yes&Answers[vehicles_equipment]=no&Answers[subcontractors]=no`,
   `/${l}/sign/${signToken}`, `/${l}/page-that-does-not-exist`,
 ]), 'public', 200);
 

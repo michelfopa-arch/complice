@@ -15,6 +15,9 @@ public sealed record GuideSource(string En, string Fr, string Url, string? UrlFr
     public string Link(string culture) => culture == "fr" && UrlFr is not null ? UrlFr : Url;
 }
 
+/// <summary>An answer to a setup question (rules.ProfileOption) that points to the guide in the public quiz's result.</summary>
+public sealed record GuideQuizAnswer(string Question, string Option);
+
 /// <summary>Where the guide's "next step" button goes: a Razor page, with a rule slug for /Obligations/Detail.</summary>
 public sealed record GuideNext(string Page, string? Slug);
 
@@ -22,11 +25,12 @@ public sealed record GuideNext(string Page, string? Slug);
 /// A public answer page (content plan): a direct answer, who it applies to, what to do, the official sources and the
 /// next step in Complice. Each language has its own slug (AD-15): /en/guides/vacation-pay, /fr/guides/paie-de-vacances.
 /// Jurisdiction: the province's site that shows it ("ON" when the file does not say; roadmap #31). Slugs are unique
-/// across provinces.
+/// across provinces. QuizAnswer: the quiz answer whose result points to the guide (roadmap #77), if any.
 /// </summary>
 public sealed record Guide(
     string Slug, string SlugFr, string Group, int Order, DateOnly Updated, GuideNext Next, IReadOnlyList<string> Obligations,
-    IReadOnlyList<GuideSource> Sources, GuideText En, GuideText Fr, string Jurisdiction = "ON")
+    IReadOnlyList<GuideSource> Sources, GuideText En, GuideText Fr, string Jurisdiction = "ON",
+    GuideQuizAnswer? QuizAnswer = null)
 {
     public GuideText Text(string culture) => culture == "fr" ? Fr : En;
 
@@ -77,6 +81,10 @@ public sealed class GuideLibrary
     /// <summary>Guides that explain an obligation, for links from its public rule page.</summary>
     public IReadOnlyList<Guide> ForObligation(string jurisdiction, string obligationCode) =>
         All.Where(g => g.Jurisdiction == jurisdiction && g.Obligations.Contains(obligationCode)).ToList();
+
+    /// <summary>The guides of a province's site that these quiz answers (question code to option code) point to.</summary>
+    public IReadOnlyList<Guide> ForAnswers(string jurisdiction, IReadOnlyDictionary<string, string> answers) =>
+        All.Where(g => g.Jurisdiction == jurisdiction && g.QuizAnswer is { } a && answers.GetValueOrDefault(a.Question) == a.Option).ToList();
 
     public static IReadOnlyList<Guide> Load()
     {

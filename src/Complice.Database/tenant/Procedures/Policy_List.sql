@@ -1,6 +1,8 @@
 -- The templates of the business's jurisdiction, whether each is required by an obligation that
 -- applies to the business, and the latest adoption (if any) compared with the current version.
 -- NextVersionLabel/NextPublishedOn: the next version, when one is announced for a later date.
+-- AdoptedPublishedOn, CurrentChangeSummaryEn/Fr: the date of the version in force, and what the current version
+-- changed (roadmap #72: each adopted policy shows its version; a newer one says what changed).
 -- BoughtUpdatesUntil: bought once (roadmap #23), new versions included until then. CanAdopt: adopting the current
 -- version now passes the plan check of tenant.Policy_Adopt (always on a paid plan or the trial).
 CREATE PROCEDURE [tenant].[Policy_List]
@@ -22,12 +24,14 @@ BEGIN
     SELECT t.[TemplateCode], t.[ObligationCode], t.[TitleEn], t.[TitleFr],
            cv.[TemplateVersionId] AS [CurrentVersionId], current_version.[VersionLabel] AS [CurrentVersionLabel],
            current_version.[PublishedOn] AS [CurrentPublishedOn],
+           current_version.[ChangeSummaryEn] AS [CurrentChangeSummaryEn], current_version.[ChangeSummaryFr] AS [CurrentChangeSummaryFr],
            next_version.[VersionLabel] AS [NextVersionLabel], next_version.[PublishedOn] AS [NextPublishedOn],
            CAST(CASE WHEN EXISTS (SELECT 1
                                   FROM [rules].[fn_ObligationsForAnswers](@JurisdictionCode, @Today, @AnswersJson) f
                                   JOIN [rules].[Obligation] o ON o.[ObligationId] = f.[ObligationId]
                                   WHERE o.[ObligationCode] = t.[ObligationCode]) THEN 1 ELSE 0 END AS BIT) AS [IsRequired],
            latest.[AdoptedPolicyId], latest.[AdoptedOn], adopted_version.[VersionLabel] AS [AdoptedVersionLabel],
+           adopted_version.[PublishedOn] AS [AdoptedPublishedOn],
            CAST(CASE WHEN latest.[TemplateVersionId] <> cv.[TemplateVersionId] THEN 1 ELSE 0 END AS BIT) AS [IsOutdated],
            bought.[UpdatesUntil] AS [BoughtUpdatesUntil],
            CAST(CASE WHEN @IsFree = 0 THEN 1

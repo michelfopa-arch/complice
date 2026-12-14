@@ -108,7 +108,7 @@ public class NewHireDataTests : IAsyncLifetime
         _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, "ON", "New Hire Test", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
 
         var template = (await _policies.GetVersionAsync("ON", "harassment_policy"))!;

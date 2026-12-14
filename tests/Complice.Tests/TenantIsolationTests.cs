@@ -64,7 +64,7 @@ public class TenantIsolationTests : IAsyncLifetime
         var tenantId = (await new BusinessData(Connections).CreateAsync(userId, "ON", $"Isolation {name}", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
         return (userId, tenantId);
     }
@@ -193,6 +193,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["ops.ContactMessage"] = "operator inbox; the business is only a note",
         ["ops.ReminderLog"] = "the reminder worker runs for every business",
         ["ops.TrialEmail"] = "the reminder worker sends the trial emails for every business",
+        ["ops.PolicyUpdateEmail"] = "the reminder worker sends the policy update notices for every business (roadmap #72)",
         ["ops.TrialExtension"] = "the trial email worker reads it for every business; the admin page's activity",
         ["ops.TenantClosure"] = "outlives the business it records",
     };

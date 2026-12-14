@@ -27,6 +27,21 @@ else
         </ul>
     }
 
+    @if (Model.Guides.Count > 0)
+    {
+        <h2 class="h6 mt-4 mb-2" id="quiz-guides">@T["QuizGuidesTitle"]</h2>
+        <ul class="list-unstyled mb-0">
+            @foreach (var guide in Model.Guides)
+            {
+                var text = guide.Text(culture);
+                <li class="border-top py-2">
+                    <a class="fw-semibold" asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@text.Title</a>
+                    <div class="small text-muted">@text.Description</div>
+                </li>
+            }
+        </ul>
+    }
+
     @if (!forEmail)
     {
         <section class="mt-4 p-4 rounded bg-brand-soft">
