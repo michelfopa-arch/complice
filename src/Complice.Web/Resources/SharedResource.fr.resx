@@ -5287,6 +5287,7 @@
   </data>
   <data name="AdminSupportBugs" xml:space="preserve">
     <value>Bogues signalés : {0} ouverts</value>
+  </data>
   <data name="VideoTitle" xml:space="preserve">
     <value>En vidéo</value>
   </data>
