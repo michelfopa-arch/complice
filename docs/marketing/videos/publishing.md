@@ -6,11 +6,15 @@ Video 01 is published. Post the French and the English video of 02 on the same d
 Each video lasts about 2 to 3 minutes. The narration is a synthetic voice (Azure AI Speech); the business on screen
 ("Café Beaubien") and the people are made up.
 
+## Director decisions (2026-12-14)
+
+- Video 01 stays on YouTube as published (the test address on screen is a made-up example.com address). The newer render is kept in Azure as the archive.
+- 02 and 03: AI use answer **No**, as YouTube's help says for a synthetic voice-over of made-up businesses; each description says so.
+- The teal button in the Québec signing email is an app bug, fixed by a developer.
+
 ## Before the first upload
 
-- **The site address.** The descriptions say `[ADRESSE DU SITE QUÉBEC]` / `[QUÉBEC SITE URL]` where the Québec site
-  address goes. Replace it with the Québec address the Director gives you (not the Ontario one) before publishing.
-  The video itself shows no address: its last screen says "Lien dans la description" / "Link in the description".
+- **The site address** is https://complicequebec.ca (filled in below). The video itself shows no address: its last screen says "Lien dans la description" / "Link in the description".
 - **Where the files are.** On this laptop, `%USERPROFILE%\Videos\Complice\<video>\<fr or en>\`, and in Azure Storage
   (account `stcompliceon…`, private container `media`, folder `videos/<video>/<fr or en>/`). Three files each:
   the video (`.mp4`), the subtitles (`.srt`) and `thumbnail.png`.
@@ -74,10 +78,10 @@ Tout employeur au Québec doit adopter une politique de prévention et de prise 
 Sources officielles :
 - Loi sur les normes du travail, articles 81.18 à 81.20 : https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1
 - CNESST : Politique de prévention et de prise en charge du harcèlement psychologique : https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
-- Guide Complice : Faut-il une politique contre le harcèlement au Québec? [ADRESSE DU SITE QUÉBEC]/fr/guides/politique-harcelement-quebec
+- Guide Complice : Faut-il une politique contre le harcèlement au Québec? https://complicequebec.ca/fr/guides/politique-harcelement-quebec
 
 Le modèle est fourni à titre informatif. Adaptez-le à votre milieu de travail.
-Essayez Complice gratuitement pendant 14 jours, sans carte de crédit : [ADRESSE DU SITE QUÉBEC]
+Essayez Complice gratuitement pendant 14 jours, sans carte de crédit : https://complicequebec.ca
 
 Information, et non avis juridique. Vérifiez les sources officielles avant d'agir.
 
@@ -107,10 +111,10 @@ Official sources:
 - Act respecting labour standards, sections 81.18 to 81.20: https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1
 - CNESST: Psychological harassment prevention and complaint policy (in French): https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
 - Charter of the French language (documents for your staff in French): https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11
-- Complice guide: Do I need a harassment policy in Québec? [QUÉBEC SITE URL]/en/guides/quebec-harassment-policy
+- Complice guide: Do I need a harassment policy in Québec? https://complicequebec.ca/en/guides/quebec-harassment-policy
 
 The template is provided for information. Adapt it to your workplace.
-Try Complice free for 14 days, no card needed: [QUÉBEC SITE URL]
+Try Complice free for 14 days, no card needed: https://complicequebec.ca
 
 Information, not legal advice. Check the official sources before you act.
 
@@ -144,7 +148,7 @@ Sources officielles :
 - Loi sur les normes du travail, article 81.19 (politique disponible pour le personnel) : https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1
 - CNESST : Politique de prévention et de prise en charge du harcèlement psychologique : https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
 
-Essayez Complice gratuitement pendant 14 jours, sans carte de crédit : [ADRESSE DU SITE QUÉBEC]
+Essayez Complice gratuitement pendant 14 jours, sans carte de crédit : https://complicequebec.ca
 
 Information, et non avis juridique. Vérifiez les sources officielles avant d'agir.
 
@@ -174,7 +178,7 @@ Official sources:
 - Act respecting labour standards, section 81.19 (policy available to employees): https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1
 - CNESST: Psychological harassment prevention and complaint policy (in French): https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
 
-Try Complice free for 14 days, no card needed: [QUÉBEC SITE URL]
+Try Complice free for 14 days, no card needed: https://complicequebec.ca
 
 Information, not legal advice. Check the official sources before you act.
 
