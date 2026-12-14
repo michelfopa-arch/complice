@@ -15,6 +15,9 @@ public sealed class UsageCounter(TimeProvider clock)
 {
     public const string ToolUsed = "tool.used";
 
+    /// <summary>One answer of the public quiz, detail "question:option" (roadmap #77: demand for subcontractor documents).</summary>
+    public const string QuizAnswer = "quiz.answer";
+
     private static readonly string[] RobotWords = ["bot", "crawl", "spider", "slurp", "preview", "monitor", "headless", "curl", "wget", "python"];
 
     /// <summary>Search engines, link previews and scripts: their visits are not counted.</summary>

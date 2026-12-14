@@ -52,6 +52,14 @@ USING (VALUES
         NULL, NULL,
         N'This can require extra training and safety records.',
         N'Cela peut exiger de la formation et des registres de sécurité supplémentaires.'),
+    -- Roadmap #77: a "yes" points the quiz to the WSIB clearance guide, and its count measures demand for #76.
+    ('ON', 'subcontractors', 70,
+        N'Do you hire contractors or subcontractors to do work for your business?',
+        N'Faites-vous appel à des entreprises sous-traitantes pour faire des travaux pour votre entreprise?',
+        N'For example cleaning, snow removal, renovation, repairs or maintenance.',
+        N'Par exemple l''entretien ménager, le déneigement, la rénovation, les réparations ou l''entretien.',
+        N'A business that hires a contractor can be held liable for the contractor''s unpaid WSIB premiums. We point you to our free guide on the WSIB clearance.',
+        N'Une entreprise qui fait appel à une entreprise sous-traitante peut devoir payer les primes impayées de celle-ci à la CSPAAT. Nous vous dirigeons vers notre guide gratuit sur le certificat de décharge.'),
     -- Québec (roadmap #28). French first: the French text is the reference.
     ('QC', 'all_in_province', 10,
         N'Do all your employees work in Québec?',
@@ -83,7 +91,14 @@ USING (VALUES
         N'Votre masse salariale de l''année dépasse-t-elle 2 millions de dollars?',
         NULL, NULL,
         N'Above $2 million, Québec asks you to invest at least 1% of payroll in training.',
-        N'Au-delà de 2 millions de dollars, le Québec vous demande de consacrer au moins 1 % de la masse salariale à la formation.')
+        N'Au-delà de 2 millions de dollars, le Québec vous demande de consacrer au moins 1 % de la masse salariale à la formation.'),
+    ('QC', 'subcontractors', 60,
+        N'Do you hire other businesses (subcontractors) to do work for your business?',
+        N'Faites-vous appel à d''autres entreprises (sous-traitance) pour faire des travaux pour votre entreprise?',
+        N'For example cleaning, snow removal, renovation, repairs or maintenance.',
+        N'Par exemple l''entretien ménager, le déneigement, la rénovation, les réparations ou l''entretien.',
+        N'A business that hires another employer for a contract can be held liable for its unpaid CNESST premiums. We point you to our free guide on the CNESST attestation de conformité.',
+        N'Une entreprise qui retient les services d''un autre employeur pour un contrat peut devoir payer les cotisations que celui-ci doit à la CNESST. Nous vous dirigeons vers notre guide gratuit sur l''attestation de conformité.')
 ) AS [source] ([JurisdictionCode], [QuestionCode], [SortOrder], [TextEn], [TextFr], [HintEn], [HintFr], [WhyEn], [WhyFr])
 ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
 WHEN MATCHED THEN
@@ -138,7 +153,11 @@ USING (VALUES
     ('QC', 'unionized',          'yes',          10, N'Yes', N'Oui'),
     ('QC', 'unionized',          'no',           20, N'No',  N'Non'),
     ('QC', 'payroll_2m',         'yes',          10, N'Yes', N'Oui'),
-    ('QC', 'payroll_2m',         'no',           20, N'No or not sure', N'Non ou je ne sais pas')
+    ('QC', 'payroll_2m',         'no',           20, N'No or not sure', N'Non ou je ne sais pas'),
+    ('ON', 'subcontractors',     'yes',          10, N'Yes', N'Oui'),
+    ('ON', 'subcontractors',     'no',           20, N'No',  N'Non'),
+    ('QC', 'subcontractors',     'yes',          10, N'Yes', N'Oui'),
+    ('QC', 'subcontractors',     'no',           20, N'No',  N'Non')
 ) AS [source] ([JurisdictionCode], [QuestionCode], [OptionCode], [SortOrder], [LabelEn], [LabelFr])
 ON [target].[JurisdictionCode] = [source].[JurisdictionCode] AND [target].[QuestionCode] = [source].[QuestionCode]
    AND [target].[OptionCode] = [source].[OptionCode]

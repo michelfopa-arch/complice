@@ -167,11 +167,25 @@ step('Sign-in page without sign-in providers', async () => {
 
 step('Which rules apply to my business', async () => {
   const page = await open(visitor, '/en/tools/which-rules-apply');
-  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
+  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', subcontractors: 'yes' };
   for (const [question, answer] of Object.entries(picks)) await page.check(`input[name="Answers[${question}]"][value="${answer}"]`);
   await submit(page, 'main form button[type=submit]');
   const rules = await page.locator('#result a[href*="/obligations/"]').count();
   check(rules >= 5, `the result lists ${rules} rules`);
+
+  // Roadmap #77: "yes" to subcontractors points to the WSIB clearance guide, which leads back to the quiz.
+  const guideLink = page.locator('#result a[href="/en/guides/wsib-clearance-certificate"]');
+  check(await guideLink.count() === 1, 'a "yes" to subcontractors does not point to the WSIB clearance guide');
+  await guideLink.click();
+  await page.waitForLoadState();
+  const guide = await page.locator('main').innerText();
+  check(guide.includes('90 days') && !guide.includes('CNESST'), 'the WSIB clearance guide does not give the 90 days, or names the CNESST');
+  check(await page.locator('main a[href*="wsib.ca"]').count() > 0, 'the WSIB clearance guide does not link to the WSIB');
+  check(await page.locator('main a[href="/en/tools/which-rules-apply"]').count() > 0, 'the WSIB clearance guide gives no next step to the quiz');
+  const french = await open(visitor, '/fr/guides/certificat-decharge-cspaat');
+  check((await french.locator('main').innerText()).includes('certificat de décharge'), 'the French WSIB clearance guide is missing');
+  const quebecGuide = await french.goto('/fr/guides/sous-traitance-attestation-conformite-cnesst');
+  check(quebecGuide?.status() === 404, `the Québec subcontractor guide answered ${quebecGuide?.status()} on the Ontario site`);
 });
 
 step('Pay calculators', async () => {
@@ -259,7 +273,7 @@ step('Suggest a question', async () => {
 // "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
 async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
   await page.fill('input[name=LegalName]', legalName);
-  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no' };
+  const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no', subcontractors: 'no' };
   const questions = [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))];
   check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
   for (const name of questions) {
@@ -366,11 +380,29 @@ step('Québec: free calculators and guides', async () => {
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 16, 'the Québec guides page does not list the 16 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 17, 'the Québec guides page does not list the 17 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
   check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
+
+  // Roadmap #77: "oui" to subcontractors in the Québec quiz points to the CNESST attestation guide, not to the WSIB one.
+  const quiz = await open(quebecOwner.context, '/fr/tools/which-rules-apply');
+  const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'yes' };
+  for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
+  await submit(quiz, 'main form button[type=submit]');
+  check(await quiz.locator('#result a[href*="wsib"]').count() === 0, 'the Québec quiz points to an Ontario guide');
+  const attestationLink = quiz.locator('#result a[href="/fr/guides/sous-traitance-attestation-conformite-cnesst"]');
+  check(await attestationLink.count() === 1, 'a "oui" to subcontractors does not point to the CNESST attestation guide');
+  await attestationLink.click();
+  await quiz.waitForLoadState();
+  const attestation = await quiz.locator('main').innerText();
+  check(attestation.includes('attestation de conformité') && attestation.includes('14 jours') && !attestation.includes('CSPAAT'),
+    'the Québec subcontractor guide does not explain the attestation de conformité');
+  check(await quiz.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0 && await quiz.locator('main a[href*="rbq.gouv.qc.ca"]').count() > 0,
+    'the Québec subcontractor guide does not link to the CNESST and the RBQ');
+  const ontarioGuide = await quiz.goto('/en/guides/wsib-clearance-certificate');
+  check(ontarioGuide?.status() === 404, `the WSIB clearance guide answered ${ontarioGuide?.status()} on the Québec site`);
 }, ['Québec site: French first, Québec rules and sign-up']);
 
 // Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each

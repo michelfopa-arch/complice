@@ -1,4 +1,5 @@
 using Complice.Web.Monitoring;
+using Complice.Core.Guides;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Localization;
@@ -15,14 +16,21 @@ namespace Complice.Web.Pages.Tools;
 /// through sign-in to the business setup page, which arrives filled in.
 /// </summary>
 [EnableRateLimiting("tools")]
-public class WhichRulesModel(BusinessData business, ObligationData obligations, IStringLocalizer<SharedResource> t, Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
+public class WhichRulesModel(
+    BusinessData business, ObligationData obligations, GuideLibrary guides, IStringLocalizer<SharedResource> t,
+    Complice.Web.Tools.ToolResultEmailer emailer) : PageModel
 {
     [BindProperty(SupportsGet = true)] public Dictionary<string, string?> Answers { get; set; } = new();
 
     public IReadOnlyList<ProfileQuestion> Questions { get; private set; } = [];
     public IReadOnlyList<Obligation>? Results { get; private set; }
+
+    /// <summary>Free guides an answer points to, such as "yes" to subcontractors (roadmap #77).</summary>
+    public IReadOnlyList<Guide> Guides { get; private set; } = [];
     public bool OutsideProvince { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
+
+    private const string QuizSubcontractors = "subcontractors";
 
     /// <summary>Where "start my trial" goes after sign-in: business setup with these answers.</summary>
     public string SetupUrl => $"/{Culture}/app/business?" + string.Join("&",
@@ -48,7 +56,10 @@ public class WhichRulesModel(BusinessData business, ObligationData obligations, 
         Answers = answers.ToDictionary(a => a.Key, a => (string?)a.Value);
         OutsideProvince = answers.GetValueOrDefault("all_in_province") == "no";
         Results = await obligations.ForAnswersAsync(jurisdiction, answers, cancellationToken: cancellationToken);
+        Guides = guides.ForAnswers(jurisdiction, answers);
         HttpContext.CountTool("which_rules");
+        // How many quiz takers hire subcontractors, before building epic #76 (roadmap #77). Answers only, no person.
+        if (answers.TryGetValue(QuizSubcontractors, out var hires)) HttpContext.CountQuizAnswer(QuizSubcontractors, hires);
         return Page();
     }
 

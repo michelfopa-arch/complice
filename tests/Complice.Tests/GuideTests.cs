@@ -3,10 +3,11 @@ using Complice.Core;
 using Complice.Core.Data;
 using Complice.Core.Guides;
 using Complice.Core.Rules;
+using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 20 for Ontario and 16 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 21 for Ontario and 17 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -19,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_20_Ontario_guides_and_the_16_Quebec_guides()
+    public void Loads_the_21_Ontario_guides_and_the_17_Quebec_guides()
     {
-        Assert.Equal(36, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 20), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 16), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(38, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 21), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 17), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(72, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(76, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -102,12 +103,28 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void A_yes_to_subcontractors_in_the_quiz_points_to_the_province_guide()
+    {
+        var yes = new Dictionary<string, string> { ["subcontractors"] = "yes", ["headcount"] = "n6_9" };
+        Assert.Equal(["quebec-hiring-subcontractors"], Library.ForAnswers("QC", yes).Select(g => g.Slug));
+        Assert.Equal(["wsib-clearance-certificate"], Library.ForAnswers("ON", yes).Select(g => g.Slug));
+        Assert.Empty(Library.ForAnswers("QC", new Dictionary<string, string> { ["subcontractors"] = "no" }));
+        Assert.Empty(Library.ForAnswers("ON", new Dictionary<string, string>()));
+
+        // Québec content stays on the Québec site, Ontario content on the Ontario site.
+        Assert.Null(Library.Find("wsib-clearance-certificate", "QC"));
+        Assert.Null(Library.Find("sous-traitance-attestation-conformite-cnesst", "ON"));
+        Assert.DoesNotContain("WSIB", Library.Find("quebec-hiring-subcontractors")!.Fr.Answer);
+        Assert.DoesNotContain("CNESST", Library.Find("wsib-clearance-certificate")!.En.Answer);
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(36, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(38, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
@@ -129,6 +146,20 @@ public class GuideRuleTests
             var rules = (await new ObligationData(Connections).PublicListAsync(guide.Jurisdiction)).ToDictionary(o => o.ObligationCode, o => o.Slug);
             Assert.All(guide.Obligations, code => Assert.True(rules.ContainsKey(code), $"{guide.Slug}: unknown rule {code}"));
             if (guide.Next.Slug is { } slug) Assert.Contains(slug, rules.Values);
+        }
+    }
+
+    [Fact]
+    public async Task Every_quiz_answer_a_guide_names_is_a_question_and_option_of_its_province()
+    {
+        var guides = new GuideLibrary().All.Where(g => g.QuizAnswer is not null).ToList();
+        Assert.NotEmpty(guides);
+        foreach (var guide in guides)
+        {
+            var questions = await new BusinessData(Connections).ListQuestionsAsync(guide.Jurisdiction);
+            var answer = guide.QuizAnswer!;
+            Assert.True(questions.Any(q => q.QuestionCode == answer.Question && q.Options.Any(o => o.OptionCode == answer.Option)),
+                $"{guide.Slug}: unknown quiz answer {answer.Question}={answer.Option}");
         }
     }
 }

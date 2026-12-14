@@ -41,7 +41,7 @@ $tenantId = Invoke-TestSql $Server $Database @"
 DECLARE @u INT; INSERT auth.AppUser (Email) VALUES ('$email'); SET @u = SCOPE_IDENTITY();
 DECLARE @r TABLE (UserId INT, PublicId UNIQUEIDENTIFIER, Email NVARCHAR(256), DisplayName NVARCHAR(200), TenantId INT, PreferredCulture CHAR(2), Role VARCHAR(20), ClientName NVARCHAR(200), HasPractice BIT);
 INSERT @r EXEC tenant.Tenant_Create @UserId = @u, @JurisdictionCode = 'ON', @LegalName = N'A11y check — Café Accès', @PreferredCulture = 'en',
-  @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n25_49"},{"q":"sector","o":"food"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"yes"},{"q":"vehicles_equipment","o":"no"}]';
+  @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n25_49"},{"q":"sector","o":"food"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"yes"},{"q":"vehicles_equipment","o":"no"},{"q":"subcontractors","o":"no"}]';
 DECLARE @t INT = (SELECT TenantId FROM auth.AppUser WHERE UserId = @u);
 EXEC sp_set_session_context N'TenantId', @t;
 DECLARE @e TABLE (EmployeeId INT);
@@ -64,7 +64,7 @@ EXEC sp_set_session_context N'TenantId', NULL;
 INSERT auth.Practice (OwnerUserId, Name) VALUES (@u, N'A11y check — Cabinet Comptable');
 DELETE @r;
 INSERT @r EXEC tenant.Tenant_Create @UserId = @u, @JurisdictionCode = 'ON', @LegalName = N'A11y check — Client Boulangerie', @PreferredCulture = 'fr', @AsClient = 1,
-  @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n6_9"},{"q":"sector","o":"retail"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"no"},{"q":"vehicles_equipment","o":"no"}]';
+  @AnswersJson = N'[{"q":"all_in_province","o":"yes"},{"q":"headcount","o":"n6_9"},{"q":"sector","o":"retail"},{"q":"unionized","o":"no"},{"q":"ai_hiring","o":"no"},{"q":"vehicles_equipment","o":"no"},{"q":"subcontractors","o":"no"}]';
 UPDATE auth.AppUser SET CurrentClientTenantId = NULL WHERE UserId = @u;
 SELECT @t;
 "@

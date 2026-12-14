@@ -130,7 +130,7 @@ public class PolicyUpdateDatabaseTests : IAsyncLifetime
         _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, "ON", "Update Test", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "office",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
 
         _oldVersionId = await connection.QuerySingleAsync<int>("""
