@@ -59,6 +59,30 @@ public static class Purchases
         $"complice_{jurisdictionCode.ToLowerInvariant()}_{(templateCode is null ? "policies_all" : "policy")}_once";
 }
 
+/// <summary>What was bought when the purchase terms were accepted (billing.PurchaseAcceptance.Kind).</summary>
+public static class PurchaseKinds
+{
+    public const string Subscription = "subscription";
+    public const string PolicyOnce = "policy_once";
+    public const string AllPoliciesOnce = "all_policies_once";
+    public const string AccountantPlan = "accountant_plan";
+
+    public static bool IsKnown(string? kind) => kind is Subscription or PolicyOnce or AllPoliciesOnce or AccountantPlan;
+}
+
+/// <summary>The purchase terms accepted before a Stripe Checkout (billing.PurchaseAcceptance_List).</summary>
+public sealed record PurchaseAcceptance
+{
+    public int PurchaseAcceptanceId { get; init; }
+    public int UserId { get; init; }
+    public string Email { get; init; } = "";
+    public string Kind { get; init; } = "";
+    public string? Item { get; init; }
+    public string TermsVersion { get; init; } = "";
+    public string Culture { get; init; } = "en";
+    public DateTime AcceptedUtc { get; init; }
+}
+
 /// <summary>A one-time purchase (billing.PolicyPurchase_List). TemplateCode NULL: every policy.</summary>
 public sealed record PolicyPurchase
 {
@@ -178,6 +202,48 @@ public sealed class BillingData(SqlConnectionFactory connections)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         return (await connection.QueryAsync<PolicyPurchase>(new CommandDefinition("billing.PolicyPurchase_List",
+            new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
+    }
+
+    /// <summary>
+    /// Records that the person accepted the purchase terms before a business's Stripe Checkout starts (director decision
+    /// 2026-12-13). False, and nothing recorded, when the box was not ticked: no Checkout may start then.
+    /// </summary>
+    public async Task<bool> AcceptPurchaseTermsAsync(
+        int tenantId, int userId, bool accepted, string kind, string? item, string termsVersion, string culture, CancellationToken cancellationToken = default)
+    {
+        if (!accepted) return false;
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        await RecordAcceptanceAsync(connection, tenantId, null, userId, kind, item, termsVersion, culture, cancellationToken);
+        return true;
+    }
+
+    /// <summary>Like <see cref="AcceptPurchaseTermsAsync"/>, for the accountant plan of a practice (not a business).</summary>
+    public async Task<bool> AcceptPracticeTermsAsync(
+        int practiceId, int userId, bool accepted, string? item, string termsVersion, string culture, CancellationToken cancellationToken = default)
+    {
+        if (!accepted) return false;
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        await RecordAcceptanceAsync(connection, null, practiceId, userId, PurchaseKinds.AccountantPlan, item, termsVersion, culture, cancellationToken);
+        return true;
+    }
+
+    private static Task RecordAcceptanceAsync(
+        SqlConnection connection, int? tenantId, int? practiceId, int userId, string kind, string? item, string termsVersion, string culture,
+        CancellationToken cancellationToken)
+    {
+        if (!PurchaseKinds.IsKnown(kind)) throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown purchase kind.");
+        return connection.ExecuteAsync(new CommandDefinition("billing.PurchaseAcceptance_Record", new
+        {
+            TenantId = tenantId, PracticeId = practiceId, UserId = userId, Kind = kind, Item = item,
+            TermsVersion = termsVersion, Culture = culture == "fr" ? "fr" : "en",
+        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    public async Task<IReadOnlyList<PurchaseAcceptance>> ListAcceptancesAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return (await connection.QueryAsync<PurchaseAcceptance>(new CommandDefinition("billing.PurchaseAcceptance_List",
             new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
     }
 

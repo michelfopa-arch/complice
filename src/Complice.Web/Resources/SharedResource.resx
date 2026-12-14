@@ -714,6 +714,18 @@
   <data name="BillingSecure" xml:space="preserve">
     <value>Secure payment by Stripe. Cancel any time.</value>
   </data>
+  <data name="PurchaseTermsText" xml:space="preserve">
+    <value>I understand that Complice gives information and tools, not legal advice. I check that the documents fit my business, and I accept the</value>
+  </data>
+  <data name="PurchaseTermsLink" xml:space="preserve">
+    <value>terms of service</value>
+  </data>
+  <data name="PurchaseTermsRequired" xml:space="preserve">
+    <value>Tick the box to confirm that you understand and accept the terms before paying.</value>
+  </data>
+  <data name="PurchaseTermsHint" xml:space="preserve">
+    <value>To buy a policy once below, tick this box first.</value>
+  </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Payments are not set up on this computer yet (scripts/stripe-setup.ps1).</value>
   </data>

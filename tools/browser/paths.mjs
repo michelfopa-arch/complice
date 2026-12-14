@@ -664,6 +664,7 @@ step('Accountant: set up a client and hand it to its owner', async () => {
 
   const subscribe = 'form[action*="handler=Subscribe"] button[type=submit]';
   if (await page.locator(subscribe).count()) {
+    await page.check('#terms-practice');   // the purchase terms box (director decision 2026-12-13)
     const toStripe = await stripeRedirect(page, subscribe, 'Subscribe');
     check(toStripe?.startsWith('https://checkout.stripe.com/'), `the accountant plan button led to ${toStripe}, not Stripe Checkout`);
     await open(accountant.context, '/en/app/clients');
@@ -706,6 +707,9 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
     check(await page.locator('.text-danger').count() > 0, 'no checkout button and no "payments not set up" note');
     return;   // Stripe keys not set on this computer: the page says so
   }
+  // Director decision 2026-12-13: every purchase starts with the terms box ticked; the browser refuses without it.
+  check(await page.locator('#terms-subscribe[required]').count() === 1, 'the subscribe form has no required terms box');
+  await page.check('#terms-subscribe');
   const toSubscribe = await stripeRedirect(page, subscribe, 'Checkout');
   check(toSubscribe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${toSubscribe}, not Stripe Checkout`);
 
@@ -714,6 +718,7 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
   const yearly = (await page.locator('label[for=interval-year]').innerText()).match(/\$(\d+)\/year/);
   check(yearly && ['290', '590'].includes(yearly[1]), `the yearly choice reads "${yearly?.[0]}", not $290 or $590 a year`);
   await page.check('#interval-year');
+  await page.check('#terms-subscribe');
   const toYearly = await stripeRedirect(page, subscribe, 'Checkout');
   check(toYearly?.startsWith('https://checkout.stripe.com/'), `the yearly subscribe button led to ${toYearly}, not Stripe Checkout`);
   const checkout = await owner.context.newPage();
@@ -727,9 +732,10 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
 
   // Roadmap #23: one policy ($49) or every policy ($99), paid once.
   await open(owner.context, '/en/app/billing');
-  const buyOne = '#once form:has(input[name=code]) button[type=submit]';
+  const buyOne = '#once button[name=code]';
   check(await page.locator(buyOne).count() >= 5, 'the billing page does not offer each policy once');
   check((await page.locator('#once').innerText()).includes('$99'), 'the billing page does not offer every policy for $99');
+  await page.check('#terms-once');
   const toBuy = await stripeRedirect(page, buyOne, 'Buy');
   check(toBuy?.startsWith('https://checkout.stripe.com/'), `the buy button led to ${toBuy}, not Stripe Checkout`);
 }, ['Sign up and set up the business']);

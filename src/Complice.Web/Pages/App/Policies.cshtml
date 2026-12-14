@@ -13,6 +13,15 @@
     <div class="alert alert-success">@message</div>
 }
 
+@if (Model.Policies.Any(p => !p.CanAdopt))
+{
+    @* Roadmap #23: the "buy once" buttons below belong to this form (form="buy-once"), so one terms box covers them. *@
+    <form id="buy-once" method="post" asp-page="/App/Billing" asp-page-handler="Buy" asp-route-culture="@culture" class="border rounded p-3 bg-white mb-3">
+        <partial name="_PurchaseTerms" model='new Complice.Web.Billing.PurchaseTermsBox("terms-buy-once")' />
+        <p class="small text-muted mb-0">@T["PurchaseTermsHint"]</p>
+    </form>
+}
+
 <div class="list-group">
     @foreach (var policy in Model.Policies)
     {
@@ -50,10 +59,7 @@
                     @if (!policy.CanAdopt)
                     {
                         @* Free plan, its one policy used: buy this one once (roadmap #23) or subscribe. *@
-                        <form method="post" asp-page="/App/Billing" asp-page-handler="Buy" asp-route-culture="@culture">
-                            <input type="hidden" name="code" value="@policy.TemplateCode" />
-                            <button type="submit" class="btn btn-sm text-white bg-brand">@T["PolicyBuyOnce", T["PriceOnePolicy"]]</button>
-                        </form>
+                        <button type="submit" form="buy-once" name="code" value="@policy.TemplateCode" class="btn btn-sm text-white bg-brand">@T["PolicyBuyOnce", T["PriceOnePolicy"]]</button>
                         <a asp-page="/App/Billing" asp-route-culture="@culture" class="small">@T["PolicyOrSubscribe"]</a>
                     }
                     else if (policy.IsOutdated)
