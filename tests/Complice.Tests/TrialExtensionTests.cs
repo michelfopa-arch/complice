@@ -179,7 +179,9 @@ public class TrialExtensionTests : IAsyncLifetime
         var policies = new PolicyData(Connections);
         var template = (await policies.GetVersionAsync("ON", "harassment_policy"))!;
         await policies.AdoptAsync(tenantId, userId, template.TemplateVersionId,
-            template.Fields.ToDictionary(f => f.FieldCode, f => "x"), DateOnly.FromDateTime(DateTime.UtcNow));
+            template.Fields.ToDictionary(f => f.FieldCode, f => "x"),
+            // The adoption date is a Toronto date: after 7 pm in winter the UTC date is already tomorrow, which is refused.
+            DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("America/Toronto"))));
         await using (var tenant = await Connections.OpenForTenantAsync(tenantId))
             await tenant.ExecuteAsync("INSERT billing.Subscription (TenantId, StripeSubscriptionId, PlanCode, Status) VALUES (@TenantId, 'sub_test2', 'essentials', 'canceled')",
                 new { TenantId = tenantId });

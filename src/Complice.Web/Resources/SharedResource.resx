@@ -718,7 +718,7 @@
     <value>I understand that Complice gives information and tools, not legal advice. I check that the documents fit my business, and I accept the</value>
   </data>
   <data name="PurchaseTermsLink" xml:space="preserve">
-    <value>terms of service</value>
+    <value>terms of use</value>
   </data>
   <data name="PurchaseTermsRequired" xml:space="preserve">
     <value>Tick the box to confirm that you understand and accept the terms before paying.</value>
