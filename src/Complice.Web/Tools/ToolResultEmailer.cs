@@ -61,7 +61,7 @@ public sealed partial class ToolResultEmailer(
         var reopen = site + context.Request.Path + (reopenWithInputs ? InputsQuery(context.Request.Form) : "");
 
         var resultHtml = AbsoluteLinks(await RenderAsync(page, partialPath), site);
-        var message = Build(email, culture, toolTitle, resultHtml, reopen, site);
+        var message = Build(email, culture, jurisdiction, toolTitle, resultHtml, reopen, site, newsletterOptIn);
 
         var outcome = await data.QueueAsync(toolCode, jurisdiction, culture, message, cancellationToken);
         logger.LogInformation("Tool result email for {Tool}: {Outcome}.", toolCode, outcome);
@@ -93,12 +93,14 @@ public sealed partial class ToolResultEmailer(
         return pairs.Count == 0 ? "" : "?" + string.Join('&', pairs);
     }
 
-    private EmailMessage Build(string email, string culture, string toolTitle, string resultHtml, string reopen, string site)
+    private EmailMessage Build(string email, string culture, string jurisdiction, string toolTitle, string resultHtml, string reopen, string site, bool newsletterOptIn)
     {
+        var brand = EmailBrand.Color(jurisdiction);
         var intro = t["ToolEmailIntro", toolTitle].Value;
         var open = t["ToolEmailReopen"].Value;
         var disclaimer = t["PublicDisclaimer"].Value;
-        var why = t["ToolEmailWhy"].Value;
+        // QA-015: when the box was ticked, the footer must not say "no other emails" next to the confirmation email.
+        var why = t[newsletterOptIn ? "ToolEmailWhyNewsletter" : "ToolEmailWhy"].Value;
         var sender = string.Join(" · ", new[] { options.SenderName, options.MailingAddress, $"{site}/{culture}/tools" }
             .Where(p => !string.IsNullOrWhiteSpace(p)));
         var colon = culture == "fr" ? " : " : ": ";
@@ -107,7 +109,7 @@ public sealed partial class ToolResultEmailer(
             .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
             .Append("<p>").Append(Encode(intro)).Append("</p>")
             .Append("<div style='border:1px solid #e2e8e6;border-radius:6px;padding:12px 16px'>").Append(resultHtml).Append("</div>")
-            .Append("<p style='margin-top:16px'><a style='color:#0f6e6a;font-weight:600' href='").Append(Encode(reopen)).Append("'>")
+            .Append("<p style='margin-top:16px'><a style='color:").Append(brand).Append(";font-weight:600' href='").Append(Encode(reopen)).Append("'>")
             .Append(Encode(open)).Append("</a></p>")
             .Append("<p style='color:#55646c;font-size:12px'>").Append(Encode(disclaimer)).Append("</p>")
             .Append("<p style='color:#55646c;font-size:12px;border-top:1px solid #e2e8e6;padding-top:10px'>")

@@ -104,7 +104,7 @@ else
     }
     @if (Model.NewHires.Count > 0)
     {
-        <div class="alert alert-warning">
+        <div class="alert alert-warning" id="new-hires">
             <div class="fw-semibold mb-1"><icon name="person-plus" class="me-1" />@T["DashNewHiresTitle"]</div>
             <ul class="small mb-0 ps-3">
                 @foreach (var hire in Model.NewHires)

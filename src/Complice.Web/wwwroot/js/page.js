@@ -40,3 +40,24 @@ document.querySelectorAll("[data-select-all]").forEach(input => input.addEventLi
         try { localStorage.setItem(key, "closed"); } catch { /* storage blocked: closed for this page only */ }
     });
 })();
+
+// QA-006: a required policy field with one box per language (.one-of) needs one of them. While all are empty the
+// first box is required, so the browser asks before sending; once one box has text, none is.
+document.querySelectorAll(".one-of").forEach(group => {
+    const boxes = [...group.querySelectorAll("input, textarea")];
+    const update = () => {
+        const empty = boxes.every(b => !b.value.trim());
+        boxes.forEach((b, i) => { b.required = empty && i === 0; });
+    };
+    boxes.forEach(b => b.addEventListener("input", update));
+    update();
+});
+
+// QA-012: Escape closes the open phone menu and puts the focus back on its "Menu" button.
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const menu = document.querySelector(".navbar-collapse.show");
+    if (!menu || !window.bootstrap) return;
+    bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+    document.querySelector(`[data-bs-target="#${menu.id}"]`)?.focus();
+});

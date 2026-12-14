@@ -282,7 +282,8 @@ public class MonitoringTests
         Assert.Equal("[Complice] 2 errors, latest: Slow", email.Subject);
         Assert.Contains("[New] Slow", email.TextBody);
         Assert.Contains("[Again] Back again", email.TextBody);
-        Assert.Contains("40 time(s), first 2027-01-13 14:30 UTC", email.TextBody);
+        Assert.Contains("40 times, first 2027-01-13 14:30 UTC", email.TextBody);
+        Assert.Contains("3 times, first", email.TextBody);
         Assert.DoesNotContain("Details and the stack trace", email.TextBody);
     }
 

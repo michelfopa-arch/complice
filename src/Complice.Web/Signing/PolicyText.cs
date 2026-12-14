@@ -29,10 +29,14 @@ public static class PolicyText
     }
 
     /// <summary>"Version 2026.1 · adopted on … by …", or for a policy the business wrote itself, "Your own policy · adopted on … by …".</summary>
-    public static string AdoptedByLine(Microsoft.Extensions.Localization.IStringLocalizer t, TemplateVersion version, AdoptedPolicy adopted) =>
-        version.IsOwn
-            ? t["OwnPolicyAdoptedBy", adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy]
-            : t["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), adopted.AdoptedBy];
+    /// <remarks>QA-005: "by" names the person typed in the "Adopted by (name)" box, else the account that adopted it.</remarks>
+    public static string AdoptedByLine(Microsoft.Extensions.Localization.IStringLocalizer t, TemplateVersion version, AdoptedPolicy adopted)
+    {
+        var by = PolicyValues.AdoptedByName(adopted, System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
+        return version.IsOwn
+            ? t["OwnPolicyAdoptedBy", adopted.AdoptedOn.ToLongText(), by]
+            : t["PolicyAdoptedBy", version.VersionLabel, adopted.AdoptedOn.ToLongText(), by];
+    }
 
     private static IReadOnlyList<DocumentBlock> Render(
         TemplateVersion version, IReadOnlyDictionary<string, string?> values, string legalName, string adoptedOnText, string culture,

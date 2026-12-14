@@ -613,7 +613,7 @@
     <value>Mode test sur cet ordinateur seulement.</value>
   </data>
   <data name="ReminderTestQueued" xml:space="preserve">
-    <value>Rappel test mis en file pour {0} personne(s). Vous le trouverez dans le dossier des courriels.</value>
+    <value>Rappel test mis en file pour {0} {0:plural:personne|personnes}. Vous le trouverez dans le dossier des courriels.</value>
   </data>
   <data name="ReminderTestNothing" xml:space="preserve">
     <value>Rien à vous rappeler pour l&apos;instant : aucun courriel n&apos;a été créé.</value>
@@ -649,7 +649,7 @@
     <value>{0} : signatures manquantes, {1} sur {2}</value>
   </data>
   <data name="ReminderMissing" xml:space="preserve">
-    <value>{0} obligation(s) encore à faire.</value>
+    <value>{0} {0:plural:obligation|obligations} encore à faire.</value>
   </data>
   <data name="ReminderButton" xml:space="preserve">
     <value>Ouvrir mon tableau de bord</value>
@@ -697,7 +697,7 @@
     <value>Rappels hebdomadaires avant les révisions</value>
   </data>
   <data name="BillingTrial" xml:space="preserve">
-    <value>Essai gratuit : {0} jour(s) restant(s)</value>
+    <value>Essai gratuit : {0} {0:plural:jour restant|jours restants}</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
     <value>Toutes les fonctions sont ouvertes jusqu&apos;au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
@@ -817,10 +817,10 @@
     <value>Ce que nous avons trouvé</value>
   </data>
   <data name="JobCheckSummaryFix" xml:space="preserve">
-    <value>{0} élément(s) à corriger</value>
+    <value>{0} {0:plural:élément|éléments} à corriger</value>
   </data>
   <data name="JobCheckSummaryReview" xml:space="preserve">
-    <value>{0} élément(s) à vérifier</value>
+    <value>{0} {0:plural:élément|éléments} à vérifier</value>
   </data>
   <data name="JobCheckSummaryNone" xml:space="preserve">
     <value>Nous avons trouvé les mentions que l&apos;Ontario demande. Lisez le détail ci-dessous et assurez-vous que chaque mention est exacte.</value>
@@ -1180,7 +1180,7 @@
     <value>L&apos;indemnité de cessation d&apos;emploi en dépend, pour les personnes employées qui comptent 5 ans ou plus.</value>
   </data>
   <data name="TermService" xml:space="preserve">
-    <value>Emploi : {0} an(s) et {1} mois.</value>
+    <value>Emploi : {0} {0:plural:an|ans} et {1} mois.</value>
   </data>
   <data name="TermNoticeTitle" xml:space="preserve">
     <value>Préavis de licenciement</value>
@@ -1189,7 +1189,7 @@
     <value>Aucun préavis n&apos;est requis pour une personne employée qui travaille depuis moins de 3 mois.</value>
   </data>
   <data name="TermNoticeWeeks" xml:space="preserve">
-    <value>{0} semaine(s) de préavis écrit</value>
+    <value>{0} {0:plural:semaine|semaines} de préavis écrit</value>
   </data>
   <data name="TermNoticeHow" xml:space="preserve">
     <value>Donnez ce préavis par écrit, ou versez le même nombre de semaines de salaire normal à la place (indemnité de licenciement), ou combinez les deux.</value>
@@ -1210,7 +1210,7 @@
     <value>Due seulement si votre masse salariale atteint 2,5 millions de dollars ou plus :</value>
   </data>
   <data name="TermSeveranceWeeks" xml:space="preserve">
-    <value>{0} semaine(s) de salaire normal</value>
+    <value>{0} {0:plural:semaine|semaines} de salaire normal</value>
   </data>
   <data name="TermSeveranceHow" xml:space="preserve">
     <value>Une semaine de salaire normal par année d&apos;emploi complète, plus les mois complets en fraction d&apos;année, jusqu&apos;à 26 semaines. Elle s&apos;ajoute au préavis ou à l&apos;indemnité de licenciement.</value>
@@ -1255,7 +1255,7 @@
     <value>8 ans ou plus</value>
   </data>
   <data name="TermWeeksShort" xml:space="preserve">
-    <value>{0} semaine(s)</value>
+    <value>{0} {0:plural:semaine|semaines}</value>
   </data>
   <data name="TermSeveranceRule" xml:space="preserve">
     <value>L&apos;indemnité de cessation d&apos;emploi est due, en plus du préavis, à une personne employée qui compte 5 ans d&apos;emploi ou plus lorsque la masse salariale de l&apos;employeur atteint 2,5 millions de dollars ou plus, ou lorsque 50 personnes employées ou plus perdent leur emploi en 6 mois parce que l&apos;entreprise ferme définitivement, en tout ou en partie. Elle équivaut à une semaine de salaire normal par année d&apos;emploi, jusqu&apos;à 26 semaines.</value>
@@ -1351,7 +1351,7 @@
     <value>prévue le {0}</value>
   </data>
   <data name="CalMissing" xml:space="preserve">
-    <value>{0} obligation(s) pas encore faite(s)</value>
+    <value>{0} {0:plural:obligation pas encore faite|obligations pas encore faites}</value>
   </data>
   <data name="CalUpcomingTitle" xml:space="preserve">
     <value>À venir</value>
@@ -1545,6 +1545,12 @@
   <data name="TranslateHint" xml:space="preserve">
     <value>Écrivez-la en anglais et en français pour que chaque version se lise bien. Une seule langue suffit pour adopter la politique.</value>
   </data>
+  <data name="TranslateHintRequired" xml:space="preserve">
+    <value>Obligatoire dans au moins une langue. L&apos;écrire en anglais et en français permet à chaque version de bien se lire.</value>
+  </data>
+  <data name="PolicyFormErrors" xml:space="preserve">
+    <value>Il manque des réponses. Remplissez les cases indiquées plus bas, puis adoptez de nouveau la politique.</value>
+  </data>
   <data name="PreviewInOther" xml:space="preserve">
     <value>Aperçu en anglais</value>
   </data>
@@ -1579,10 +1585,10 @@
     <value>Aucune formation ne s&apos;applique à votre entreprise selon vos réponses. Si cela change, mettez à jour le profil de l&apos;entreprise.</value>
   </data>
   <data name="TrainingExpiredCount" xml:space="preserve">
-    <value>{0} expirée(s)</value>
+    <value>{0} {0:plural:expirée|expirées}</value>
   </data>
   <data name="TrainingMissingCount" xml:space="preserve">
-    <value>{0} manquante(s)</value>
+    <value>{0} {0:plural:manquante|manquantes}</value>
   </data>
   <data name="TrainingExpiringCount" xml:space="preserve">
     <value>{0} expire(nt) bientôt</value>
@@ -1837,7 +1843,7 @@
     <value>Affiches</value>
   </data>
   <data name="ReminderPostersItem" xml:space="preserve">
-    <value>{0} affiche(s) non notée(s) comme affichée(s)</value>
+    <value>{0} {0:plural:affiche non notée comme affichée|affiches non notées comme affichées}</value>
   </data>
   <data name="BinderPosterUp" xml:space="preserve">
     <value>Affichée</value>
@@ -2397,6 +2403,9 @@
   <data name="ToolEmailNewsletter" xml:space="preserve">
     <value>M&apos;envoyer aussi les nouveautés du droit ontarien : quelques courriels par année quand une règle touchant les employeurs change. Désabonnement en tout temps.</value>
   </data>
+  <data name="ToolEmailNewsletter__QC" xml:space="preserve">
+    <value>M&apos;envoyer aussi les nouveautés du droit québécois : quelques courriels par année quand une règle touchant les employeurs change. Désabonnement en tout temps.</value>
+  </data>
   <data name="ToolEmailPrivacy" xml:space="preserve">
     <value>Nous envoyons ce seul courriel et ne gardons qu&apos;un compte, pas votre adresse. La case ci-dessus est le seul moyen d&apos;en recevoir d&apos;autres.</value>
   </data>
@@ -2426,6 +2435,9 @@
   </data>
   <data name="ToolEmailWhy" xml:space="preserve">
     <value>Vous recevez ce seul courriel parce qu&apos;il a été demandé sur notre site. Vous ne recevrez pas d&apos;autres courriels sans vous abonner.</value>
+  </data>
+  <data name="ToolEmailWhyNewsletter" xml:space="preserve">
+    <value>Vous recevez ce courriel parce qu&apos;il a été demandé sur notre site. Vous avez aussi demandé les nouveautés du droit : elles commencent seulement si vous confirmez avec le lien du courriel distinct que nous avons envoyé.</value>
   </data>
   <data name="LegalTermsTitle" xml:space="preserve">
     <value>Conditions d&apos;utilisation</value>
@@ -3642,7 +3654,7 @@
     <value>CNESST : Vacances annuelles</value>
   </data>
   <data name="QcVacResultDays" xml:space="preserve">
-    <value>{0} jour(s) de vacances, et une indemnité de vacances de {1} % du salaire brut.</value>
+    <value>{0} {0:plural:jour|jours} de vacances, et une indemnité de vacances de {1} % du salaire brut.</value>
   </data>
   <data name="QcVacResultWeeks" xml:space="preserve">
     <value>{0} semaines de vacances continues, et une indemnité de vacances de {1} % du salaire brut.</value>
@@ -3687,13 +3699,13 @@
     <value>Aucun avis n’est dû : moins de 3 mois de service continu.</value>
   </data>
   <data name="QcNoticeWeeks" xml:space="preserve">
-    <value>{0} semaine(s) d’avis écrit.</value>
+    <value>{0} {0:plural:semaine|semaines} d’avis écrit.</value>
   </data>
   <data name="QcNoticeHow" xml:space="preserve">
     <value>Donnez-le par écrit avant le dernier jour, ou versez une indemnité pour les semaines manquantes.</value>
   </data>
   <data name="QcNoticeIndemnity" xml:space="preserve">
-    <value>Indemnité sans avis : {0} ({1} semaine(s) × {2}).</value>
+    <value>Indemnité sans avis : {0} ({1} {1:plural:semaine|semaines} × {2}).</value>
   </data>
   <data name="QcNoticeRecourse" xml:space="preserve">
     <value>Avec 2 ans ou plus de service continu, la personne peut aussi porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.</value>
@@ -3945,7 +3957,7 @@
     <value>Incidents de confidentialité (Loi 25)</value>
   </data>
   <data name="DashIncidentsToHandle" xml:space="preserve">
-    <value>{0} incident(s) à évaluer ou à aviser.</value>
+    <value>{0} {0:plural:incident|incidents} à évaluer ou à aviser.</value>
   </data>
   <data name="DashIncidentsHint" xml:space="preserve">
     <value>Tenez un registre de chaque incident touchant des renseignements personnels, même mineur.</value>
@@ -4620,7 +4632,7 @@
     <value>Toutes les fonctions payantes pendant 4 semaines.</value>
   </data>
   <data name="PilotGet2" xml:space="preserve">
-    <value>Une séance de 30 minutes pour importer votre personnel et adopter votre première politique.</value>
+    <value>De l'aide pour vous installer : lors du premier appel, nous vous aidons à ajouter votre personnel et à adopter votre première politique.</value>
   </data>
   <data name="PilotGet3" xml:space="preserve">
     <value>Vos suggestions passent en premier.</value>
@@ -4632,7 +4644,7 @@
     <value>De répondre chaque semaine à 3 questions courtes par courriel.</value>
   </data>
   <data name="PilotAsk2" xml:space="preserve">
-    <value>Un appel de 15 minutes à la fin.</value>
+    <value>Deux appels d'environ 20 minutes : un au début, un à la fin.</value>
   </data>
   <data name="PilotAsk3" xml:space="preserve">
     <value>D&apos;utiliser le lien « Signaler un problème » quand quelque chose ne fonctionne pas.</value>

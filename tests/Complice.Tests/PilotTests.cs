@@ -156,6 +156,21 @@ public partial class PilotTests : IAsyncLifetime
         Assert.Contains("4", texts["PilotIntro"]);
     }
 
+    /// <summary>The page says what the pilot terms say (docs/marketing/pilot-terms.md): two calls of about 20 minutes.</summary>
+    [Theory]
+    [InlineData("SharedResource.resx", "Two calls of about 20 minutes: one at the start, one at the end.")]
+    [InlineData("SharedResource.fr.resx", "Deux appels d'environ 20 minutes : un au début, un à la fin.")]
+    public void The_page_matches_the_pilot_terms(string file, string calls)
+    {
+        var texts = Texts(file);
+        Assert.Equal(calls, texts["PilotAsk2"]);
+        Assert.Contains(calls, File.ReadAllText(Path.Combine(Root(), "docs", "marketing", "pilot-terms.md")));
+        foreach (var key in KeysUsed().Where(texts.ContainsKey))
+            Assert.DoesNotMatch(@"\b(15|30)[- ]minute", texts[key]);
+        foreach (var key in KeysUsed().Select(k => k + "__QC").Where(texts.ContainsKey))
+            Assert.DoesNotMatch(@"\b(15|30)[- ]minute", texts[key]);
+    }
+
     [Theory]
     [InlineData("SharedResource.resx", "pilot")]
     [InlineData("SharedResource.fr.resx", "programme pilote")]

@@ -50,6 +50,16 @@ public class TemplateRendererTests
     [Fact]
     public void Lists_the_fields_a_body_uses() =>
         Assert.Equal(["a", "b"], TemplateRenderer.FieldsUsed("{{a}} and {{b}} and {{a}}"));
+
+    /// <summary>QA-005: "adopted on ... by" names the person typed in the policy, not the login email.</summary>
+    [Theory]
+    [InlineData("{\"signed_by_name\":\"Nadia Côté\"}", "Nadia Côté")]
+    [InlineData("{\"signed_by_name:fr\":\"Nadia Côté\"}", "Nadia Côté")]
+    [InlineData("{\"signed_by_name\":\"  \"}", "owner@example.com")]
+    [InlineData("{}", "owner@example.com")]
+    public void Adopted_by_is_the_name_typed_else_the_account(string valuesJson, string expected) =>
+        Assert.Equal(expected, PolicyValues.AdoptedByName(
+            new AdoptedPolicy { ValuesJson = valuesJson, AdoptedBy = "owner@example.com" }, "en"));
 }
 
 /// <summary>Templates and adoption against the local database, for a new test business each time.</summary>

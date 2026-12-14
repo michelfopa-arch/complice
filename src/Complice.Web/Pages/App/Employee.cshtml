@@ -16,7 +16,8 @@
     <div class="alert alert-success small">@T["NewHireAddedBanner"]</div>
 }
 
-@if (Model.Current is { IsArchived: false })
+@* QA-003: no "new employee" section for someone who was already on staff when added (first day well before). *@
+@if (Model.Current is { IsArchived: false } && !Model.ExistingStaff)
 {
     <section class="mt-2 mb-4 border rounded p-3" id="new-hire">
         <h2 class="h5">@T["NewHireTitle"]</h2>

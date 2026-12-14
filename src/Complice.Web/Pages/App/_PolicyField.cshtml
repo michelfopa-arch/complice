@@ -12,7 +12,10 @@
         .SelectMany(key => ViewData.ModelState[$"Values[{key}]"]?.Errors ?? [])
         .Select(e => e.ErrorMessage).Distinct();
 }
-<div class="mb-3">
+@* QA-006: a required field with one box per language needs an answer in at least one of them. page.js marks the
+   first box required while both are empty (.one-of), so the browser asks before sending; the server checks too.
+   A class, not a data- attribute: Razor writes data- attributes even when their value is null. *@
+<div class="mb-3 @(field.IsRequired && field.IsTranslatable ? "one-of" : "")">
     <label for="@Id(boxes[0].Key)" class="form-label small fw-semibold">@field.Label(culture)</label>
     @foreach (var box in boxes)
     {
@@ -42,7 +45,7 @@
     }
     @if (field.IsTranslatable)
     {
-        <div class="form-text">@T["TranslateHint"]</div>
+        <div class="form-text">@T[field.IsRequired ? "TranslateHintRequired" : "TranslateHint"]</div>
     }
     @foreach (var error in errors)
     {

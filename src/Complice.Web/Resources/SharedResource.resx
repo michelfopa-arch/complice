@@ -445,10 +445,10 @@
     <value>asked on {0}</value>
   </data>
   <data name="RequestSignaturesButton" xml:space="preserve">
-    <value>Email a signing link to {0} employee(s)</value>
+    <value>Email a signing link to {0} {0:plural:employee|employees}</value>
   </data>
   <data name="SignaturesRequested" xml:space="preserve">
-    <value>{0} signing link(s) sent.</value>
+    <value>{0} signing {0:plural:link|links} sent.</value>
   </data>
   <data name="NoEmployeesYet" xml:space="preserve">
     <value>Add your employees to collect their signatures.</value>
@@ -613,7 +613,7 @@
     <value>Test mode on this computer only.</value>
   </data>
   <data name="ReminderTestQueued" xml:space="preserve">
-    <value>Test reminder queued for {0} person(s). Find it in the mail folder.</value>
+    <value>Test reminder queued for {0} {0:plural:person|people}. Find it in the mail folder.</value>
   </data>
   <data name="ReminderTestNothing" xml:space="preserve">
     <value>Nothing to remind you about right now, so no email was made.</value>
@@ -649,7 +649,7 @@
     <value>{0}: {1} of {2} employees have not signed</value>
   </data>
   <data name="ReminderMissing" xml:space="preserve">
-    <value>{0} obligation(s) are still to do.</value>
+    <value>{0} {0:plural:obligation is|obligations are} still to do.</value>
   </data>
   <data name="ReminderButton" xml:space="preserve">
     <value>Open my dashboard</value>
@@ -697,7 +697,7 @@
     <value>Weekly reminders before reviews are due</value>
   </data>
   <data name="BillingTrial" xml:space="preserve">
-    <value>Free trial: {0} day(s) left</value>
+    <value>Free trial: {0} {0:plural:day|days} left</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
     <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your obligations list and one policy.</value>
@@ -817,10 +817,10 @@
     <value>What we found</value>
   </data>
   <data name="JobCheckSummaryFix" xml:space="preserve">
-    <value>{0} item(s) to fix</value>
+    <value>{0} {0:plural:item|items} to fix</value>
   </data>
   <data name="JobCheckSummaryReview" xml:space="preserve">
-    <value>{0} item(s) to check</value>
+    <value>{0} {0:plural:item|items} to check</value>
   </data>
   <data name="JobCheckSummaryNone" xml:space="preserve">
     <value>We found the wording Ontario asks for. Read the details below and make sure each statement is true.</value>
@@ -1180,7 +1180,7 @@
     <value>Severance pay depends on it, for employees with 5 years or more.</value>
   </data>
   <data name="TermService" xml:space="preserve">
-    <value>Employment: {0} year(s) and {1} month(s).</value>
+    <value>Employment: {0} {0:plural:year|years} and {1} {1:plural:month|months}.</value>
   </data>
   <data name="TermNoticeTitle" xml:space="preserve">
     <value>Notice of termination</value>
@@ -1189,7 +1189,7 @@
     <value>No notice is required for an employee employed for less than 3 months.</value>
   </data>
   <data name="TermNoticeWeeks" xml:space="preserve">
-    <value>{0} week(s) of written notice</value>
+    <value>{0} {0:plural:week|weeks} of written notice</value>
   </data>
   <data name="TermNoticeHow" xml:space="preserve">
     <value>Give this notice in writing, or pay the same number of weeks of regular wages instead (termination pay), or combine both.</value>
@@ -1210,7 +1210,7 @@
     <value>Owed only if your payroll is $2.5 million or more:</value>
   </data>
   <data name="TermSeveranceWeeks" xml:space="preserve">
-    <value>{0} week(s) of regular wages</value>
+    <value>{0} {0:plural:week|weeks} of regular wages</value>
   </data>
   <data name="TermSeveranceHow" xml:space="preserve">
     <value>One week of regular wages per completed year of employment, plus completed months as a fraction of a year, up to 26 weeks. It is paid in addition to notice or termination pay.</value>
@@ -1255,7 +1255,7 @@
     <value>8 years or more</value>
   </data>
   <data name="TermWeeksShort" xml:space="preserve">
-    <value>{0} week(s)</value>
+    <value>{0} {0:plural:week|weeks}</value>
   </data>
   <data name="TermSeveranceRule" xml:space="preserve">
     <value>Severance pay is owed, on top of notice, to an employee with 5 or more years of employment when the employer&apos;s payroll is $2.5 million or more, or when 50 or more employees lose their jobs within 6 months because all or part of the business closes for good. It is one week of regular wages per year of employment, up to 26 weeks.</value>
@@ -1351,7 +1351,7 @@
     <value>was due {0}</value>
   </data>
   <data name="CalMissing" xml:space="preserve">
-    <value>{0} obligation(s) not done yet</value>
+    <value>{0} {0:plural:obligation|obligations} not done yet</value>
   </data>
   <data name="CalUpcomingTitle" xml:space="preserve">
     <value>Coming up</value>
@@ -1474,7 +1474,7 @@
     <value>Your other answers are kept, and the new version is adopted today.</value>
   </data>
   <data name="UpdResign" xml:space="preserve">
-    <value>{0} employee(s) signed the current version. They will need to sign the new one: you can send them the link right after.</value>
+    <value>{0} {0:plural:employee|employees} signed the current version. They will need to sign the new one: you can send them the link right after.</value>
   </data>
   <data name="UpdAdoptButton" xml:space="preserve">
     <value>Adopt version {0}</value>
@@ -1513,7 +1513,7 @@
     <value>{0}: the deadline was {1}.</value>
   </data>
   <data name="DeadlineDaysLeft" xml:space="preserve">
-    <value>{0} day(s) left.</value>
+    <value>{0} {0:plural:day|days} left.</value>
   </data>
   <data name="DeadlineToday" xml:space="preserve">
     <value>Due today.</value>
@@ -1545,6 +1545,12 @@
   <data name="TranslateHint" xml:space="preserve">
     <value>Write it in English and in French so each version reads well. One language is enough to adopt the policy.</value>
   </data>
+  <data name="TranslateHintRequired" xml:space="preserve">
+    <value>Required in at least one language. Writing it in English and in French lets each version read well.</value>
+  </data>
+  <data name="PolicyFormErrors" xml:space="preserve">
+    <value>Some answers are missing. Fill in the boxes marked below, then adopt the policy again.</value>
+  </data>
   <data name="PreviewInOther" xml:space="preserve">
     <value>Preview in French</value>
   </data>
@@ -1555,10 +1561,10 @@
     <value>French version</value>
   </data>
   <data name="Untranslated_fr" xml:space="preserve">
-    <value>{0} employee(s) read this policy in French, but some answers are not written in French yet: {1}. Until they are, the French version shows them in English.</value>
+    <value>{0} {0:plural:employee reads|employees read} this policy in French, but some answers are not written in French yet: {1}. Until they are, the French version shows them in English.</value>
   </data>
   <data name="Untranslated_en" xml:space="preserve">
-    <value>{0} employee(s) read this policy in English, but some answers are not written in English yet: {1}. Until they are, the English version shows them in French.</value>
+    <value>{0} {0:plural:employee reads|employees read} this policy in English, but some answers are not written in English yet: {1}. Until they are, the English version shows them in French.</value>
   </data>
   <data name="AddTranslation_fr" xml:space="preserve">
     <value>Add the French answers</value>
@@ -1837,7 +1843,7 @@
     <value>Posters</value>
   </data>
   <data name="ReminderPostersItem" xml:space="preserve">
-    <value>{0} poster(s) not recorded as posted</value>
+    <value>{0} {0:plural:poster|posters} not recorded as posted</value>
   </data>
   <data name="BinderPosterUp" xml:space="preserve">
     <value>Posted</value>
@@ -2397,6 +2403,9 @@
   <data name="ToolEmailNewsletter" xml:space="preserve">
     <value>Also send me Ontario law updates: a few emails a year when a rule for employers changes. Unsubscribe at any time.</value>
   </data>
+  <data name="ToolEmailNewsletter__QC" xml:space="preserve">
+    <value>Also send me Québec law updates: a few emails a year when a rule for employers changes. Unsubscribe at any time.</value>
+  </data>
   <data name="ToolEmailPrivacy" xml:space="preserve">
     <value>We send this one email and keep only a count, not your address. The box above is the only way to get more.</value>
   </data>
@@ -2426,6 +2435,9 @@
   </data>
   <data name="ToolEmailWhy" xml:space="preserve">
     <value>You receive this one email because it was requested on our site. You will not get other emails unless you subscribe.</value>
+  </data>
+  <data name="ToolEmailWhyNewsletter" xml:space="preserve">
+    <value>You receive this email because it was requested on our site. You also asked for the law updates: they start only if you confirm with the link in the separate email we sent.</value>
   </data>
   <data name="LegalTermsTitle" xml:space="preserve">
     <value>Terms of use</value>
@@ -3058,7 +3070,7 @@
     <value>Fixed</value>
   </data>
   <data name="AdminErrorSeen" xml:space="preserve">
-    <value>{0} time(s), first {1}, last {2}</value>
+    <value>{0} {0:plural:time|times}, first {1}, last {2}</value>
   </data>
   <data name="AdminErrorPage" xml:space="preserve">
     <value>Page:</value>
@@ -3642,7 +3654,7 @@
     <value>CNESST: Annual vacation</value>
   </data>
   <data name="QcVacResultDays" xml:space="preserve">
-    <value>{0} day(s) of vacation, and a vacation indemnity of {1}% of gross wages.</value>
+    <value>{0} {0:plural:day|days} of vacation, and a vacation indemnity of {1}% of gross wages.</value>
   </data>
   <data name="QcVacResultWeeks" xml:space="preserve">
     <value>{0} weeks of vacation in a row, and a vacation indemnity of {1}% of gross wages.</value>
@@ -3687,13 +3699,13 @@
     <value>No notice is owed: under 3 months of continuous service.</value>
   </data>
   <data name="QcNoticeWeeks" xml:space="preserve">
-    <value>{0} week(s) of written notice.</value>
+    <value>{0} {0:plural:week|weeks} of written notice.</value>
   </data>
   <data name="QcNoticeHow" xml:space="preserve">
     <value>Give it in writing before the last day, or pay an indemnity for the missing weeks.</value>
   </data>
   <data name="QcNoticeIndemnity" xml:space="preserve">
-    <value>Indemnity without notice: {0} ({1} week(s) × {2}).</value>
+    <value>Indemnity without notice: {0} ({1} {1:plural:week|weeks} × {2}).</value>
   </data>
   <data name="QcNoticeRecourse" xml:space="preserve">
     <value>With 2 years or more of continuous service, the employee can also complain to the CNESST about a dismissal made without good and sufficient cause.</value>
@@ -3945,7 +3957,7 @@
     <value>Confidentiality incidents (Law 25)</value>
   </data>
   <data name="DashIncidentsToHandle" xml:space="preserve">
-    <value>{0} incident(s) to assess or notify.</value>
+    <value>{0} {0:plural:incident|incidents} to assess or notify.</value>
   </data>
   <data name="DashIncidentsHint" xml:space="preserve">
     <value>Keep a register of every incident involving personal information, even a small one.</value>
@@ -4620,7 +4632,7 @@
     <value>Every paid feature for 4 weeks.</value>
   </data>
   <data name="PilotGet2" xml:space="preserve">
-    <value>A 30-minute session to import your staff and adopt your first policy.</value>
+    <value>Help setting up: at the first call we help you add your staff and adopt your first policy.</value>
   </data>
   <data name="PilotGet3" xml:space="preserve">
     <value>Your suggestions go first.</value>
@@ -4632,7 +4644,7 @@
     <value>Three short questions by email each week.</value>
   </data>
   <data name="PilotAsk2" xml:space="preserve">
-    <value>One 15-minute call at the end.</value>
+    <value>Two calls of about 20 minutes: one at the start, one at the end.</value>
   </data>
   <data name="PilotAsk3" xml:space="preserve">
     <value>To use the “Report a problem” link when something does not work.</value>
