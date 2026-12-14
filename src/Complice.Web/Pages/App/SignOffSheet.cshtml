@@ -1,0 +1,50 @@
+@page "{code}"
+@model Complice.Web.Pages.App.SignOffSheetModel
+@{
+    var version = Model.Version!;
+    var adopted = Model.Adopted!;
+    var culture = Model.Culture;
+    var title = version.Title(culture);
+    ViewData["Title"] = $"{T["SignOffSheetTitle"]} · {title}";
+}
+
+<div class="d-print-none mb-3">
+    <p><a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@Model.Code">← @title</a></p>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-sm text-white bg-brand" data-print><icon name="printer" />@T["PrintButton"]</button>
+    </div>
+    <p class="small text-muted mt-2 mb-0">@T["SignOffSheetHint"]</p>
+</div>
+
+<article class="sign-off-sheet border rounded p-4 bg-white" lang="@culture" data-sign-off-sheet>
+    @if (Model.LogoDataUrl is { } logo)
+    {
+        <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
+    }
+    <p class="text-muted small mb-1">@Model.LegalName · @T["SignOffSheetTitle"]</p>
+    <h2 class="h4">@title</h2>
+    <p class="small">@(version.IsOwn
+        ? T["SignOffSheetOwnVersion", adopted.AdoptedOn.ToLongText()]
+        : T["SignOffSheetVersion", version.VersionLabel, adopted.AdoptedOn.ToLongText()])</p>
+    <p>@T["SignOffSheetStatement", title, Model.LegalName]</p>
+    <table class="table table-bordered sign-off-table">
+        <thead>
+            <tr>
+                <th scope="col" class="w-40">@T["SignOffSheetColName"]</th>
+                <th scope="col" class="w-40">@T["SignOffSheetColSignature"]</th>
+                <th scope="col">@T["SignOffSheetColDate"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var name in Model.Names)
+            {
+                <tr><td>@name</td><td></td><td></td></tr>
+            }
+            @for (var i = 0; i < Complice.Web.Pages.App.SignOffSheetModel.BlankLines; i++)
+            {
+                <tr><td>&nbsp;</td><td></td><td></td></tr>
+            }
+        </tbody>
+    </table>
+    <p class="small text-muted mb-0">@T["SignOffSheetFooter"]</p>
+</article>

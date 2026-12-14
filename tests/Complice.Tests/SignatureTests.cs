@@ -53,6 +53,7 @@ public class SignatureTests : IAsyncLifetime
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.PaperSignature WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
@@ -264,5 +265,164 @@ public class SignatureTests : IAsyncLifetime
         await using var other = await Connections.OpenForTenantAsync(1);
         var rows = await other.QueryAsync("tenant.Employee_List", new { TenantId = _tenantId }, commandType: System.Data.CommandType.StoredProcedure);
         Assert.Empty(rows);
+    }
+
+    // --- QA-002: staff without an email address (a link to copy or scan, a signature on paper) ---
+
+    private Task<SignatureActionStatus> PaperAsync(int employeeId, DateOnly? on = null, string culture = "fr", PaperSignatureFile? file = null) =>
+        _employees.RecordPaperSignatureAsync(_tenantId, _userId, new NewPaperSignature(_adoptedPolicyId, employeeId, on ?? Today, culture, file));
+
+    [Fact]
+    public async Task A_copied_link_works_for_an_employee_without_email_and_earlier_links_keep_working()
+    {
+        var id = await AddAsync("Marc", withEmail: false);
+        var first = LoginCodes.GenerateLinkToken();
+        var second = LoginCodes.GenerateLinkToken();
+
+        var (status, expires) = await _employees.CreateSigningLinkAsync(_tenantId, _userId, _adoptedPolicyId, id, first);
+        Assert.Equal(SignatureActionStatus.Done, status);
+        Assert.InRange(expires!.Value, DateTime.UtcNow.AddDays(EmployeeData.LinkValidDays - 1), DateTime.UtcNow.AddDays(EmployeeData.LinkValidDays + 1));
+        Assert.Equal(SignatureActionStatus.Done, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, _adoptedPolicyId, id, second)).Status);
+
+        await using (var connection = await Connections.OpenAsync())
+            Assert.Equal(0, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern",
+                new { Pattern = $"%-{_suffix}@test.complice.local" }));   // nothing is emailed
+
+        var page = (await _employees.GetSigningPageAsync(first))!;
+        Assert.Equal(("ok", "Marc"), (page.LinkStatus, page.FullName));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, second, "Marc", "fr", "the text", null, null, Passed));
+
+        var signature = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single();
+        Assert.NotNull(signature.SignedUtc);
+        Assert.False(signature.IsOnPaper);
+        Assert.Equal(SignatureActionStatus.AlreadySigned, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, _adoptedPolicyId, id, LoginCodes.GenerateLinkToken())).Status);
+    }
+
+    [Fact]
+    public async Task A_paper_signature_counts_and_shows_who_recorded_it()
+    {
+        await using (var connection = await Connections.OpenAsync())
+            await connection.ExecuteAsync("UPDATE auth.AppUser SET DisplayName = N'Pat Owner' WHERE UserId = @UserId", new { UserId = _userId });
+        var marc = await AddAsync("Marc", withEmail: false);
+        var lea = await AddAsync("Lea");
+
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(marc, file: new PaperSignatureFile("tenants/x/paper-signatures/a.pdf", "sheet.pdf", "application/pdf")));
+        Assert.Equal(SignatureActionStatus.AlreadySigned, await PaperAsync(marc));
+
+        var signatures = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.ToDictionary(s => s.EmployeeId);
+        var paper = signatures[marc];
+        Assert.True(paper.IsOnPaper);
+        Assert.Equal(Today.ToDateTime(TimeOnly.MinValue), paper.PaperSignedOn);
+        Assert.Equal("Pat Owner", paper.PaperRecordedBy);
+        Assert.NotNull(paper.PaperRecordedUtc);
+        Assert.True(paper.PaperHasFile);
+        Assert.False(paper.QuizAnswered);
+        Assert.Equal("sheet.pdf", (await _employees.GetPaperSignatureFileAsync(_tenantId, paper.PaperSignatureId!.Value))!.FileName);
+        Assert.Null(signatures[lea].SignedUtc);
+
+        Assert.Equal(new SignatureSummary(2, 1), await _employees.SummaryAsync(_tenantId));
+        Assert.Equal([0, 1], (await _employees.ListAsync(_tenantId)).OrderBy(e => e.FullName).Select(e => e.SignedCount));   // Lea, Marc
+
+        // No signing link can be made for Marc any more.
+        Assert.Equal(SignatureActionStatus.AlreadySigned, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, _adoptedPolicyId, marc, LoginCodes.GenerateLinkToken())).Status);
+
+        // Lea was emailed a link, then signed on paper (in English): the paper record keeps the language and who recorded it.
+        var leaToken = (await RequestAsync(lea))[lea];
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(lea, culture: "en"));
+        Assert.Equal(0, await _employees.RequestSignaturesAsync(_tenantId, _userId, _adoptedPolicyId,
+            [new SignatureRequest(lea, LoginCodes.GenerateLinkToken(), "Sign", "<p>link</p>", "link")]));   // not asked again
+        await using (var connection = await Connections.OpenForTenantAsync(_tenantId))
+        {
+            var row = await connection.QuerySingleAsync<(string Culture, int RecordedByUserId)>(
+                "SELECT Culture, RecordedByUserId FROM tenant.PaperSignature WHERE EmployeeId = @Id", new { Id = lea });
+            Assert.Equal(("en", _userId), row);
+        }
+
+        // She then signs with the emailed link too: the electronic signature is what shows from then on.
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, leaToken, "Lea", "fr", "the text", null, null, Passed));
+        var lea2 = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single(s => s.EmployeeId == lea);
+        Assert.False(lea2.IsOnPaper);
+        Assert.Null(lea2.PaperRecordedBy);
+        Assert.True(lea2.QuizAnswered);
+
+        // The business export has both paper records, with the file's key for the ZIP.
+        var export = (await new Complice.Core.Account.AccountData(Connections).ExportBusinessAsync(_tenantId)).Single(t => t.Name == "paper-signatures");
+        Assert.Equal(2, export.Rows.Count);
+        Assert.Contains("FileKey", export.Columns);
+    }
+
+    [Fact]
+    public async Task A_paper_signature_entered_by_mistake_is_removed_and_kept_as_history()
+    {
+        var marc = await AddAsync("Marc", withEmail: false);
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(marc));
+        var id = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single().PaperSignatureId!.Value;
+
+        Assert.False(await new EmployeeData(Connections).RemovePaperSignatureAsync(1, _userId, id), "another business cannot remove it");
+        Assert.True(await _employees.RemovePaperSignatureAsync(_tenantId, _userId, id));
+        Assert.False(await _employees.RemovePaperSignatureAsync(_tenantId, _userId, id));
+
+        Assert.Null((await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single().SignedUtc);
+        await using var connection = await Connections.OpenForTenantAsync(_tenantId);
+        Assert.Equal(_userId, await connection.ExecuteScalarAsync<int?>("SELECT RemovedByUserId FROM tenant.PaperSignature WHERE PaperSignatureId = @id", new { id }));
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(marc));   // recorded again, correctly
+    }
+
+    [Fact]
+    public async Task A_paper_signature_needs_a_date_from_the_adoption_to_today_and_an_active_employee()
+    {
+        var marc = await AddAsync("Marc", withEmail: false);
+        Assert.Equal(SignatureActionStatus.InvalidDate, await PaperAsync(marc, Today.AddDays(1)));
+        Assert.Equal(SignatureActionStatus.InvalidDate, await PaperAsync(marc, Today.AddDays(-1)));   // adopted today
+
+        await _employees.SetArchivedAsync(_tenantId, marc, true);
+        Assert.Equal(SignatureActionStatus.EmployeeInvalid, await PaperAsync(marc));
+        Assert.Equal(SignatureActionStatus.EmployeeInvalid, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, _adoptedPolicyId, marc, LoginCodes.GenerateLinkToken())).Status);
+    }
+
+    [Fact]
+    public async Task A_new_wording_needs_a_new_paper_signature_in_the_language_read()
+    {
+        static byte[] Hash(string text) => EmployeeData.HashDocument(text);
+        var template = (await _policies.GetVersionAsync("ON", "harassment_policy"))!;
+        var answers = template.Fields.ToDictionary(f => f.FieldCode, f => "x");
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v1"), Hash("french v1")))).AdoptedPolicyId!.Value;
+        var anna = await AddAsync("Anna", withEmail: false);
+        var bo = await AddAsync("Bo", withEmail: false);
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(anna, culture: "en"));
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(bo, culture: "fr"));
+
+        // Same wording: both still count.
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v1"), Hash("french v1")))).AdoptedPolicyId!.Value;
+        Assert.Equal(new SignatureSummary(2, 2), await _employees.SummaryAsync(_tenantId));
+        Assert.True((await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.All(s => s.IsOnPaper));
+
+        // The English text changes: Anna, who read it in English, signs again; Bo keeps his.
+        _adoptedPolicyId = (await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, answers, Today,
+            new ContentHashes(Hash("english v2"), Hash("french v1")))).AdoptedPolicyId!.Value;
+        var signatures = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.ToDictionary(s => s.EmployeeId);
+        Assert.Null(signatures[anna].SignedUtc);
+        Assert.True(signatures[bo].IsOnPaper);
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(anna, culture: "en"));
+        Assert.Equal(new SignatureSummary(2, 2), await _employees.SummaryAsync(_tenantId));
+    }
+
+    [Fact]
+    public async Task Another_business_cannot_record_or_read_paper_signatures_of_this_one()
+    {
+        var marc = await AddAsync("Marc", withEmail: false);
+        var other = new NewPaperSignature(_adoptedPolicyId, marc, Today, "fr", null);
+        Assert.Equal(SignatureActionStatus.PolicyNotInForce, await _employees.RecordPaperSignatureAsync(1, _userId, other));
+        Assert.Equal(SignatureActionStatus.PolicyNotInForce,
+            (await _employees.CreateSigningLinkAsync(1, _userId, _adoptedPolicyId, marc, LoginCodes.GenerateLinkToken())).Status);
+
+        Assert.Equal(SignatureActionStatus.Done, await PaperAsync(marc, file: new PaperSignatureFile("tenants/x/paper-signatures/b.png", "b.png", "image/png")));
+        var id = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single().PaperSignatureId!.Value;
+        Assert.Null(await _employees.GetPaperSignatureFileAsync(1, id));
+
+        await using var connection = await Connections.OpenForTenantAsync(1);
+        Assert.Equal(0, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM tenant.PaperSignature WHERE TenantId = @TenantId", new { TenantId = _tenantId }));
     }
 }

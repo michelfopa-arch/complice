@@ -457,7 +457,7 @@
     <value>Ajouter du personnel</value>
   </data>
   <data name="SignaturesNoEmailNote" xml:space="preserve">
-    <value>Les membres du personnel sans adresse courriel ne peuvent pas recevoir de lien.</value>
+    <value>Les membres du personnel sans adresse courriel ne peuvent pas recevoir de lien par courriel : sous leur nom, « Autres façons de signer » permet de leur texter leur lien, d'afficher un code QR ou de consigner une signature sur papier.</value>
   </data>
   <data name="SignaturesKpi" xml:space="preserve">
     <value>Signatures du personnel</value>
@@ -5062,5 +5062,110 @@
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>Un courriel quand un modèle adopté change : ce qui a changé et qui doit signer de nouveau</value>
+  </data>
+  <data name="PaperSignedOn" xml:space="preserve">
+    <value>Signature sur papier le {0}</value>
+  </data>
+  <data name="PaperRecordedBy" xml:space="preserve">
+    <value>consignée par {0} le {1}</value>
+  </data>
+  <data name="PaperSheetLink" xml:space="preserve">
+    <value>Feuille signée</value>
+  </data>
+  <data name="PaperSignatureRemove" xml:space="preserve">
+    <value>Retirer (entrée par erreur)</value>
+  </data>
+  <data name="PaperSignatureRemoved" xml:space="preserve">
+    <value>La signature sur papier a été retirée. Elle ne compte plus; l'entrée reste dans l'historique.</value>
+  </data>
+  <data name="PaperSignatureSaved" xml:space="preserve">
+    <value>Signature sur papier consignée pour {0}.</value>
+  </data>
+  <data name="SigningLinkIntro" xml:space="preserve">
+    <value>Lien de signature personnel pour {0}. Envoyez-le par texto ou WhatsApp, ou montrez-lui le code à balayer avec son téléphone.</value>
+  </data>
+  <data name="SigningLinkQrAlt" xml:space="preserve">
+    <value>Code QR du lien de signature pour {0}</value>
+  </data>
+  <data name="SigningLinkLabel" xml:space="preserve">
+    <value>Lien</value>
+  </data>
+  <data name="CopyButton" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="CopiedMessage" xml:space="preserve">
+    <value>Copié.</value>
+  </data>
+  <data name="SigningLinkValid" xml:space="preserve">
+    <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il fonctionne une fois, jusqu'au {0}. Complice ne le conserve pas; créez-en un nouveau au besoin.</value>
+  </data>
+  <data name="OtherWaysToSign" xml:space="preserve">
+    <value>Autres façons de signer : texto, code QR, papier</value>
+  </data>
+  <data name="SigningLinkHint" xml:space="preserve">
+    <value>Obtenez le lien de signature de cette personne pour l'envoyer par texto, ou affichez-le en code QR.</value>
+  </data>
+  <data name="SigningLinkButton" xml:space="preserve">
+    <value>Afficher le lien et le code QR</value>
+  </data>
+  <data name="PaperSignatureHint" xml:space="preserve">
+    <value>Signature sur papier? Consignez-la ici.</value>
+  </data>
+  <data name="SignOffSheetOne" xml:space="preserve">
+    <value>Imprimer une feuille de signature pour cette personne</value>
+  </data>
+  <data name="PaperSignedOnLabel" xml:space="preserve">
+    <value>Date de la signature</value>
+  </data>
+  <data name="PaperCultureLabel" xml:space="preserve">
+    <value>Langue du texte lu</value>
+  </data>
+  <data name="PaperSheetLabel" xml:space="preserve">
+    <value>Feuille signée, numérisée ou photographiée (facultatif)</value>
+  </data>
+  <data name="PaperSignatureButton" xml:space="preserve">
+    <value>Consigner la signature sur papier</value>
+  </data>
+  <data name="PaperSignatureNote" xml:space="preserve">
+    <value>Elle compte comme signée et paraît partout comme signature sur papier consignée par vous, jamais comme signature électronique. Conservez la feuille signée.</value>
+  </data>
+  <data name="PaperSignedBeforeAdoption" xml:space="preserve">
+    <value>Entrez une date entre le {0} (adoption de cette version) et aujourd'hui.</value>
+  </data>
+  <data name="SignOffSheetAll" xml:space="preserve">
+    <value>Imprimer une feuille de signature pour les personnes qui n'ont pas signé</value>
+  </data>
+  <data name="BinderPaperSigned" xml:space="preserve">
+    <value>Sur papier, {0} · consignée par {1} le {2}</value>
+  </data>
+  <data name="SignOffSheetTitle" xml:space="preserve">
+    <value>Feuille de signature</value>
+  </data>
+  <data name="SignOffSheetVersion" xml:space="preserve">
+    <value>Version {0} · adoptée le {1}</value>
+  </data>
+  <data name="SignOffSheetOwnVersion" xml:space="preserve">
+    <value>Politique de l'entreprise · adoptée le {0}</value>
+  </data>
+  <data name="SignOffSheetStatement" xml:space="preserve">
+    <value>En signant ci-dessous, je confirme avoir reçu et lu la politique « {0} » de {1}, dans la version indiquée ci-dessus, et pouvoir poser des questions à son sujet.</value>
+  </data>
+  <data name="SignOffSheetColName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="SignOffSheetColSignature" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="SignOffSheetColDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="SignOffSheetFooter" xml:space="preserve">
+    <value>L'entreprise conserve cette feuille avec la politique.</value>
+  </data>
+  <data name="SignOffSheetHint" xml:space="preserve">
+    <value>Imprimez aussi la politique, pour que chaque personne la lise avant de signer. Consignez ensuite chaque signature à partir de la page de la politique, sous le nom de la personne.</value>
+  </data>
+  <data name="NewHireNoEmailWays" xml:space="preserve">
+    <value>Pas d'adresse courriel : ouvrez chaque politique ci-dessous pour lui texter son lien de signature, afficher un code QR ou consigner une signature sur papier.</value>
   </data>
 </root>

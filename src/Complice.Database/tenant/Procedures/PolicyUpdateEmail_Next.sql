@@ -5,7 +5,7 @@
 --           with what changed, how many active employees signed the version in force (Signed) and how many will be
 --           asked to sign the new version once it is adopted (ToSign).
 -- Result 4: who will be asked to sign, per new version: TemplateVersionId, FullName. The rule of
---           tenant.fn_SignaturesInForce: a signature keeps counting only when the text in the language it was read in
+--           tenant.fn_SignaturesInForce (electronic or on paper): a signature keeps counting only when the text in the language it was read in
 --           does not change. That text is the template's body with the same answers, so an employee keeps a
 --           signature in force when the new version's body in that language is the same as the adopted one's.
 CREATE PROCEDURE [tenant].[PolicyUpdateEmail_Next]
@@ -55,7 +55,7 @@ BEGIN
           SELECT 1
           FROM [tenant].[AdoptedPolicy] signed
           JOIN [rules].[TemplateVersion] sv ON sv.[TemplateVersionId] = signed.[TemplateVersionId] AND sv.[TemplateId] = x.[TemplateId]
-          JOIN [tenant].[Acknowledgment] k ON k.[TenantId] = @TenantId AND k.[AdoptedPolicyId] = signed.[AdoptedPolicyId] AND k.[EmployeeId] = e.[EmployeeId]
+          JOIN [tenant].[fn_SignatureEvents](@TenantId) k ON k.[AdoptedPolicyId] = signed.[AdoptedPolicyId] AND k.[EmployeeId] = e.[EmployeeId]
           WHERE signed.[TenantId] = @TenantId
             AND (signed.[AdoptedPolicyId] = cur.[AdoptedPolicyId]
                  OR (k.[Culture] = 'en' AND signed.[ContentHashEn] = cur.[ContentHashEn])

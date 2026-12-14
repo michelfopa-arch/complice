@@ -1,0 +1,12 @@
+@model Complice.Web.Pages.App.EmployeeModel
+@* QA-002: an employee without an email address signs through a link the owner texts, a QR code, or on paper,
+   from each policy's page. *@
+<div data-no-email-ways>
+    <p class="small mb-1">@T["NewHireNoEmailWays"]</p>
+    <ul class="small mb-0">
+        @foreach (var policy in Model.ToSign)
+        {
+            <li><a asp-page="/App/PolicyDocument" asp-route-culture="@Model.Culture" asp-route-code="@policy.TemplateCode" asp-fragment="employee-@Model.Id">@policy.Title(Model.Culture)</a></li>
+        }
+    </ul>
+</div>

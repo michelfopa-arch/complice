@@ -65,7 +65,11 @@ public class BinderModel(
             if (version is null) continue;
 
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
-                .Select(s => s.SignedUtc is { } signed
+                // A signature on paper (QA-002) is never printed as an electronic one: it says who recorded it and when.
+                .Select(s => s.IsOnPaper
+                    ? new BinderSignatureRow(s.FullName, true, t["BinderPaperSigned",
+                        DateOnly.FromDateTime(s.PaperSignedOn!.Value).ToLongText(), s.PaperRecordedBy ?? "", OntarioClock.FromUtc(s.PaperRecordedUtc!.Value).ToLongText()])
+                    : s.SignedUtc is { } signed
                     ? new BinderSignatureRow(s.FullName, true, s.QuizAnswered ? $"{SignedText(signed)} · {t["BinderQuizAnswered"]}" : SignedText(signed))
                     : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
                 .ToList();

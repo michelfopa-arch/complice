@@ -457,7 +457,7 @@
     <value>Add employees</value>
   </data>
   <data name="SignaturesNoEmailNote" xml:space="preserve">
-    <value>Employees without an email address cannot receive a link.</value>
+    <value>Employees without an email address cannot get a link by email: under their name, "Other ways to sign" lets you text them their link, show a QR code or record a signature on paper.</value>
   </data>
   <data name="SignaturesKpi" xml:space="preserve">
     <value>Employee signatures</value>
@@ -5062,5 +5062,110 @@
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>An email when a template you adopted changes: what changed and who must sign again</value>
+  </data>
+  <data name="PaperSignedOn" xml:space="preserve">
+    <value>Signed on paper on {0}</value>
+  </data>
+  <data name="PaperRecordedBy" xml:space="preserve">
+    <value>recorded by {0} on {1}</value>
+  </data>
+  <data name="PaperSheetLink" xml:space="preserve">
+    <value>Signed sheet</value>
+  </data>
+  <data name="PaperSignatureRemove" xml:space="preserve">
+    <value>Remove (entered by mistake)</value>
+  </data>
+  <data name="PaperSignatureRemoved" xml:space="preserve">
+    <value>The paper signature was removed. It no longer counts; the record stays in the history.</value>
+  </data>
+  <data name="PaperSignatureSaved" xml:space="preserve">
+    <value>Signature on paper recorded for {0}.</value>
+  </data>
+  <data name="SigningLinkIntro" xml:space="preserve">
+    <value>Personal signing link for {0}. Send it by text message or WhatsApp, or show them the code to scan with their phone.</value>
+  </data>
+  <data name="SigningLinkQrAlt" xml:space="preserve">
+    <value>QR code of the signing link for {0}</value>
+  </data>
+  <data name="SigningLinkLabel" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="CopyButton" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopiedMessage" xml:space="preserve">
+    <value>Copied.</value>
+  </data>
+  <data name="SigningLinkValid" xml:space="preserve">
+    <value>Send it only to this person: anyone holding the link can sign in their name. It works once, until {0}. Complice does not keep it; make a new one if you need it again.</value>
+  </data>
+  <data name="OtherWaysToSign" xml:space="preserve">
+    <value>Other ways to sign: text message, QR code, paper</value>
+  </data>
+  <data name="SigningLinkHint" xml:space="preserve">
+    <value>Get this person's signing link to send by text message, or show it as a QR code.</value>
+  </data>
+  <data name="SigningLinkButton" xml:space="preserve">
+    <value>Show the link and QR code</value>
+  </data>
+  <data name="PaperSignatureHint" xml:space="preserve">
+    <value>Signed on paper? Record it here.</value>
+  </data>
+  <data name="SignOffSheetOne" xml:space="preserve">
+    <value>Print a sign-off sheet for this person</value>
+  </data>
+  <data name="PaperSignedOnLabel" xml:space="preserve">
+    <value>Date signed</value>
+  </data>
+  <data name="PaperCultureLabel" xml:space="preserve">
+    <value>Language of the text read</value>
+  </data>
+  <data name="PaperSheetLabel" xml:space="preserve">
+    <value>Signed sheet, scanned or photographed (optional)</value>
+  </data>
+  <data name="PaperSignatureButton" xml:space="preserve">
+    <value>Record the paper signature</value>
+  </data>
+  <data name="PaperSignatureNote" xml:space="preserve">
+    <value>It counts as signed, and shows everywhere as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet.</value>
+  </data>
+  <data name="PaperSignedBeforeAdoption" xml:space="preserve">
+    <value>Enter a date between {0} (adoption of this version) and today.</value>
+  </data>
+  <data name="SignOffSheetAll" xml:space="preserve">
+    <value>Print a sign-off sheet for those who have not signed</value>
+  </data>
+  <data name="BinderPaperSigned" xml:space="preserve">
+    <value>On paper, {0} · recorded by {1} on {2}</value>
+  </data>
+  <data name="SignOffSheetTitle" xml:space="preserve">
+    <value>Sign-off sheet</value>
+  </data>
+  <data name="SignOffSheetVersion" xml:space="preserve">
+    <value>Version {0} · adopted on {1}</value>
+  </data>
+  <data name="SignOffSheetOwnVersion" xml:space="preserve">
+    <value>Your own policy · adopted on {0}</value>
+  </data>
+  <data name="SignOffSheetStatement" xml:space="preserve">
+    <value>By signing below, I confirm that I received and read the policy &quot;{0}&quot; of {1}, in the version named above, and that I can ask questions about it.</value>
+  </data>
+  <data name="SignOffSheetColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SignOffSheetColSignature" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="SignOffSheetColDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="SignOffSheetFooter" xml:space="preserve">
+    <value>The business keeps this sheet with the policy.</value>
+  </data>
+  <data name="SignOffSheetHint" xml:space="preserve">
+    <value>Print the policy too, so each person reads it before signing. Then record each signature from the policy page, under the person's name.</value>
+  </data>
+  <data name="NewHireNoEmailWays" xml:space="preserve">
+    <value>No email address: open each policy below to text them their signing link, show a QR code or record a signature on paper.</value>
   </data>
 </root>
