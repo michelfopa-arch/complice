@@ -3,7 +3,7 @@
 Bilingual (EN/FR) compliance SaaS for small employers in Ontario and Québec. ASP.NET Core Razor Pages, Dapper,
 stored procedures, SQL Database Project (DACPAC) on local SQL Server `.\SQLEXPRESS`. The owner said Azure is ready on
 2026-12-13: Azure (Canada Central) is set up and deployed only through the scripts in scripts/azure-*.ps1, and only
-a commit that passed the release check is deployed. The site stays private until the lawyer review and the domains.
+a commit that passed the release check is deployed. The site stays private (noindex) until the Director opens it at the public launch.
 
 ## Who decides
 
@@ -24,11 +24,11 @@ a commit that passed the release check is deployed. The site stays private until
   | Tickets | Sofia (`/bmad-agent-po`) | splitting roadmap items into stories when one is too big |
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
 
-  People the team cannot replace (asked of the owner when due): a lawyer for Québec and Ontario employment law
-  before the public launch, when search engines are let in (docs/legal-review.md is their list), and later an
-  accountant for sales taxes. Director decision 2026-12-13: real payments may start before that review, while the site
-  is private, because every purchase requires the buyer to acknowledge "information, not legal advice" and the terms,
-  recorded with the terms version, and the paying pages say the terms are being finalized.
+  People the team cannot replace (asked of the owner when due): later an accountant for sales taxes, and a lawyer for
+  Québec and Ontario employment law once the business is successful (owner decision 2026-12-14: no lawyer for now;
+  docs/legal-review.md stays as that lawyer's future list). Until then protection comes from strong terms and
+  disclaimer, the acknowledgement before every purchase, an official source for every legal statement, never
+  promising compliance in marketing, and professional liability (E&O) insurance, asked of the owner at first revenue.
 
   They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
   epics broken down ahead of time go under docs/epics/. Extra developers each work in their own git worktree with
@@ -60,7 +60,7 @@ a commit that passed the release check is deployed. The site stays private until
 3. Commit, push to main, update docs/roadmap.html and republish the roadmap artifact. While the repository variable
    `DEPLOY_MODE` is `auto`, a push to main whose CI run is green deploys to Azure (`.github/workflows/deploy.yml`):
    push only what may go live; a red CI run deploys nothing.
-4. Note anything a lawyer must check in docs/legal-review.md, with the sources used and what came from memory.
+4. Note anything a lawyer should check one day in docs/legal-review.md, with the sources used and what came from memory.
 
 ## Rules that always apply
 
