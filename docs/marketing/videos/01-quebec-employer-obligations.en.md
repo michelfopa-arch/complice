@@ -15,16 +15,16 @@ source for each one: the ones that apply from the first employee, and the ones t
 Official sources:
 - Act respecting labour standards (harassment policy, s. 81.19): https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1
 - CNESST: Psychological harassment prevention and complaint policy (in French): https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement
-- CNESST: Employer rights and obligations (in French): https://www.cnesst.gouv.qc.ca/fr/droits-obligations-employeurs
+- CNESST: Employer rights and obligations (in French): https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs
 - Act respecting industrial accidents and occupational diseases, s. 290: https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001
 - Regulation respecting minimum standards of first aid and first-aid services: https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010
 - CNESST: First aid training in the workplace: https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training
 - Charter of the French language: https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11
 - Act respecting the protection of personal information in the private sector, s. 3.1 to 3.8: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
-- CNESST: Prevention and participation mechanisms in establishments (in French): https://www.cnesst.gouv.qc.ca/RegimeInterimaire
+- CNESST: Prevention and participation mechanisms in establishments (in French): https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/mecanismes-prevention-participation-etablissement
 - Act respecting occupational health and safety: https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1
 - Pay Equity Act: https://www.legisquebec.gouv.qc.ca/en/document/cs/E-12.001
-- Revenu Québec: Workforce Skills Development and Recognition Fund (in French): https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/
+- Revenu Québec: Workforce Skills Development and Recognition Fund (in French): https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/
 - Act to promote workforce skills development and recognition: https://www.legisquebec.gouv.qc.ca/en/document/cs/D-8.3
 
 Free tool, no account: [QUÉBEC SITE URL]/en/tools/which-rules-apply

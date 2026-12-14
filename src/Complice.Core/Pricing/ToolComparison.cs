@@ -24,7 +24,7 @@ public static class ToolComparison
         ?
         [
             ("PrGovSourceQcHarassment", "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement"),
-            ("PrGovSourceQcPrevention", "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention"),
+            ("PrGovSourceQcPrevention", "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-programme-prevention/programme-prevention-etablissement"),
         ]
         :
         [

@@ -14,8 +14,8 @@ namespace Complice.Web.Signing;
 /// </summary>
 public static class NewHirePackEmail
 {
-    /// <summary>Where Ontario publishes the latest employment standards poster (the short address the ministry gives).</summary>
-    public const string EsaPosterUrl = "https://www.ontario.ca/ESAposter";
+    /// <summary>Where Ontario publishes the latest employment standards poster (the page its short address ontario.ca/ESAposter leads to).</summary>
+    public const string EsaPosterUrl = "https://www.ontario.ca/page/posters-required-workplace";
 
     /// <summary>The CNESST page on workers' rights and obligations (French only: the English address sends there).</summary>
     public const string QuebecRightsUrl = "https://www.cnesst.gouv.qc.ca/fr/droits-obligations-travailleuses-travailleurs";
