@@ -98,7 +98,7 @@ public static class ExternalSignIn
         }
 
         var user = await http.RequestServices.GetRequiredService<AuthData>().SignInVerifiedEmailAsync(email, culture, http.RequestAborted);
-        await UserClaims.SignInAsync(http, user);
+        await UserClaims.SignInAsync(http, user, context.Scheme.Name);   // "Google" or "Microsoft" (SignInMethods)
         context.Response.Redirect(target.RedirectTo);
     }
 

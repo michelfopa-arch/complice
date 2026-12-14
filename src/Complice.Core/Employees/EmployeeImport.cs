@@ -34,6 +34,18 @@ public static class EmployeeImport
     public const int MaxBytes = 1_000_000;
     public const int MaxRows = 500;
 
+    // Limits while reading a workbook: on rows, columns, shared texts and unpacked size. Reading stops as soon as one
+    // is passed, before anything is built, and the file is shown as unreadable.
+    /// <summary>A row past this cannot belong to a list of at most <see cref="MaxRows"/> people, blank lines included.</summary>
+    public const int MaxSheetRow = 10_000;
+    /// <summary>Column "GR": far more than a list of employees has.</summary>
+    public const int MaxColumns = 200;
+    public const int MaxSharedStrings = 50_000;
+    /// <summary>The most one part of the workbook may unpack to, as its header says and as it really reads.</summary>
+    public const long MaxEntryBytes = 5_000_000;
+    /// <summary>The most all the parts read together may unpack to.</summary>
+    public const long MaxUnpackedBytes = 10_000_000;
+
     private enum Column { FullName, FirstName, LastName, Email, Culture, JobTitle, StartedOn }
 
     // Header words, compared without accents, case, spaces or punctuation.
@@ -62,7 +74,7 @@ public static class EmployeeImport
             if (isZip) return ReadXlsx(content);
             return fileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase) ? null : ReadCsv(Decode(content));
         }
-        catch (Exception ex) when (ex is InvalidDataException or XmlException or FormatException or IOException)
+        catch (Exception ex) when (ex is InvalidDataException or XmlException or FormatException or IOException or OverflowException)
         {
             return null;
         }
@@ -211,23 +223,30 @@ public static class EmployeeImport
     private static List<string[]> ReadXlsx(byte[] content)
     {
         using var zip = new ZipArchive(new MemoryStream(content), ZipArchiveMode.Read);
+        var budget = new UnpackBudget();
         var shared = new List<string>();
         if (zip.GetEntry("xl/sharedStrings.xml") is { } sharedEntry)
         {
-            using var reader = XmlReader.Create(sharedEntry.Open(), Settings);
+            using var reader = XmlReader.Create(budget.Open(sharedEntry), Settings);
             while (reader.ReadToFollowing("si", Main))
+            {
+                if (shared.Count >= MaxSharedStrings) throw new InvalidDataException("Too many shared strings.");
                 shared.Add(Text(reader.ReadSubtree()));
+            }
         }
-        var dateStyles = DateStyles(zip);
-        var sheet = zip.GetEntry(FirstSheetPath(zip)) ?? throw new InvalidDataException("no sheet");
+        var dateStyles = DateStyles(zip, budget);
+        var sheet = zip.GetEntry(FirstSheetPath(zip, budget)) ?? throw new InvalidDataException("no sheet");
 
         var rows = new SortedDictionary<int, SortedDictionary<int, string>>();
-        using (var reader = XmlReader.Create(sheet.Open(), Settings))
+        using (var reader = XmlReader.Create(budget.Open(sheet), Settings))
         {
             var nextRow = 1;
             while (reader.ReadToFollowing("row", Main))
             {
-                var rowNumber = int.TryParse(reader.GetAttribute("r"), out var r) ? r : nextRow;
+                // A row without a number follows the one before; a number that is not one (too long, signed) is refused.
+                var rowNumber = reader.GetAttribute("r") is not { } attribute ? nextRow
+                    : int.TryParse(attribute, NumberStyles.None, CultureInfo.InvariantCulture, out var r) ? r : -1;
+                if (rowNumber is < 1 or > MaxSheetRow) throw new InvalidDataException("Row number out of range.");
                 nextRow = rowNumber + 1;
                 var cells = new SortedDictionary<int, string>();
                 using var rowReader = reader.ReadSubtree();
@@ -235,6 +254,7 @@ public static class EmployeeImport
                 while (rowReader.ReadToFollowing("c", Main))
                 {
                     var column = ColumnIndex(rowReader.GetAttribute("r")) ?? nextColumn;
+                    if (column >= MaxColumns) throw new InvalidDataException("Column out of range.");
                     nextColumn = column + 1;
                     var type = rowReader.GetAttribute("t");
                     var style = int.TryParse(rowReader.GetAttribute("s"), out var s) ? s : 0;
@@ -243,7 +263,7 @@ public static class EmployeeImport
                     if (type == "inlineStr") value = Text(cellReader);
                     else if (cellReader.ReadToFollowing("v", Main)) value = cellReader.ReadElementContentAsString();
                     if (value is null) continue;
-                    if (type == "s") value = int.TryParse(value, out var index) && index < shared.Count ? shared[index] : "";
+                    if (type == "s") value = int.TryParse(value, out var index) && index >= 0 && index < shared.Count ? shared[index] : "";
                     else if (type is null or "n" && dateStyles.Contains(style)
                              && double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var serial) && serial is > 0 and < 2958466)
                         value = DateTime.FromOADate(serial).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -264,6 +284,66 @@ public static class EmployeeImport
         return result;
     }
 
+    /// <summary>
+    /// Opens the parts of one workbook within <see cref="MaxEntryBytes"/> each and <see cref="MaxUnpackedBytes"/> in all:
+    /// the size a part's header announces is checked before it is opened, and the bytes really unpacked while it is read
+    /// (a header can lie). Past a limit, reading throws <see cref="InvalidDataException"/>: the file is unreadable.
+    /// </summary>
+    private sealed class UnpackBudget
+    {
+        private long _left = MaxUnpackedBytes;
+
+        public Stream Open(ZipArchiveEntry entry)
+        {
+            if (entry.Length > MaxEntryBytes || entry.Length > _left) throw new InvalidDataException("Workbook part too large.");
+            return new LimitedStream(entry.Open(), this);
+        }
+
+        private void Take(int count, ref long entryLeft)
+        {
+            entryLeft -= count;
+            _left -= count;
+            if (entryLeft < 0 || _left < 0) throw new InvalidDataException("Workbook unpacks too large.");
+        }
+
+        private sealed class LimitedStream(Stream inner, UnpackBudget budget) : Stream
+        {
+            private long _entryLeft = MaxEntryBytes;
+
+            public override int Read(byte[] buffer, int offset, int count) => Count(inner.Read(buffer, offset, count));
+
+            public override int Read(Span<byte> buffer) => Count(inner.Read(buffer));
+
+            public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) =>
+                Count(await inner.ReadAsync(buffer, cancellationToken));
+
+            public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+                ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+            private int Count(int read)
+            {
+                budget.Take(read, ref _entryLeft);
+                return read;
+            }
+
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => throw new NotSupportedException();
+            public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+            public override void SetLength(long value) => throw new NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing) inner.Dispose();
+                base.Dispose(disposing);
+            }
+        }
+    }
+
     private const string Main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     private static readonly XmlReaderSettings Settings = new() { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, IgnoreWhitespace = false };
 
@@ -279,27 +359,31 @@ public static class EmployeeImport
         return text.ToString();
     }
 
-    /// <summary>"C12" → 2.</summary>
+    /// <summary>"C12" → 2. Past <see cref="MaxColumns"/> it stops at <see cref="MaxColumns"/> (no overflow on "ZZZZZZZZ").</summary>
     private static int? ColumnIndex(string? reference)
     {
         if (string.IsNullOrEmpty(reference)) return null;
         var index = 0;
-        foreach (var c in reference.TakeWhile(char.IsLetter)) index = index * 26 + (char.ToUpperInvariant(c) - 'A' + 1);
+        foreach (var c in reference.TakeWhile(char.IsAsciiLetter))
+        {
+            index = index * 26 + (char.ToUpperInvariant(c) - 'A' + 1);
+            if (index > MaxColumns) return MaxColumns;
+        }
         return index == 0 ? null : index - 1;
     }
 
     /// <summary>The sheet the workbook lists first, from workbook.xml and its relationships.</summary>
-    private static string FirstSheetPath(ZipArchive zip)
+    private static string FirstSheetPath(ZipArchive zip, UnpackBudget budget)
     {
         const string fallback = "xl/worksheets/sheet1.xml";
         if (zip.GetEntry("xl/workbook.xml") is not { } workbook || zip.GetEntry("xl/_rels/workbook.xml.rels") is not { } rels) return fallback;
         string? relationId;
-        using (var reader = XmlReader.Create(workbook.Open(), Settings))
+        using (var reader = XmlReader.Create(budget.Open(workbook), Settings))
             relationId = reader.ReadToFollowing("sheet", Main)
                 ? reader.GetAttribute("id", "http://schemas.openxmlformats.org/officeDocument/2006/relationships")
                 : null;
         if (relationId is null) return fallback;
-        using (var reader = XmlReader.Create(rels.Open(), Settings))
+        using (var reader = XmlReader.Create(budget.Open(rels), Settings))
         {
             while (reader.ReadToFollowing("Relationship", "http://schemas.openxmlformats.org/package/2006/relationships"))
             {
@@ -312,13 +396,13 @@ public static class EmployeeImport
     }
 
     /// <summary>The cell styles that show a date: built-in date formats 14 to 22, or a custom format with d, m and y.</summary>
-    private static HashSet<int> DateStyles(ZipArchive zip)
+    private static HashSet<int> DateStyles(ZipArchive zip, UnpackBudget budget)
     {
         var styles = new HashSet<int>();
         if (zip.GetEntry("xl/styles.xml") is not { } entry) return styles;
         var custom = new HashSet<int>();
         var formats = new List<int>();
-        using (var reader = XmlReader.Create(entry.Open(), Settings))
+        using (var reader = XmlReader.Create(budget.Open(entry), Settings))
         {
             while (reader.Read())
             {

@@ -45,7 +45,7 @@ public class VerifyModel(AuthData auth, IStringLocalizer<SharedResource> t, IWeb
             case VerifyStatus.Success:
                 TempData.Remove(SignInModel.EmailKey);
                 TempData.Remove(SignInModel.DevCodeKey);
-                await UserClaims.SignInAsync(HttpContext, result.User!);
+                await UserClaims.SignInAsync(HttpContext, result.User!, Complice.Core.Admin.SignInMethods.Email);
                 return Url.IsLocalUrl(ReturnUrl)
                     ? LocalRedirect(ReturnUrl)
                     : RedirectToPage("/App/Index", new { culture = Cultures.Current(HttpContext) });
