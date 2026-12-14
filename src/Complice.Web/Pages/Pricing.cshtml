@@ -30,7 +30,7 @@
                         <h2 class="h5 mb-1">@T["PlanName_" + code]</h2>
                         <p class="fs-5 fw-semibold mb-0">@T[monthly]</p>
                         <p class="small text-muted">@T["PrOrYearly", T[yearly]]</p>
-                        <p class="small">@T["PlanFor_" + code]</p>
+                        <p class="small">@T["PlanFor_" + code]@if (code == "plus") { <text> @T["PlanSameFeatures"]</text> }</p>
                         <ul class="small mb-0">
                             <li>@T["PlanFeaturePolicies"]</li>
                             <li>@T["PlanFeatureSignatures"]</li>

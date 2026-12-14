@@ -17,10 +17,12 @@
     @if (toAdd.Count > 0)
     {
         <h2 class="h6 mt-3">@T["ImportToAdd", toAdd.Count]</h2>
-        <div class="table-responsive">
+        @* QA2-007: the first day decides who becomes a new hire, so it comes right after the name. On a phone each
+           person is a card with every field in view; from medium screens up, a table. *@
+        <div class="table-responsive d-none d-md-block">
             <table class="table table-sm align-middle" id="import-add">
                 <thead>
-                    <tr><th scope="col">@T["ImportColumnLine"]</th><th scope="col">@T["FullNameLabel"]</th><th scope="col">@T["EmployeeEmailLabel"]</th><th scope="col">@T["LanguageLabel"]</th><th scope="col">@T["JobTitleLabel"]</th><th scope="col">@T["StartedOnLabel"]</th></tr>
+                    <tr><th scope="col">@T["ImportColumnLine"]</th><th scope="col">@T["FullNameLabel"]</th><th scope="col">@T["StartedOnLabel"]</th><th scope="col">@T["EmployeeEmailLabel"]</th><th scope="col">@T["LanguageLabel"]</th><th scope="col">@T["JobTitleLabel"]</th></tr>
                 </thead>
                 <tbody>
                     @foreach (var row in toAdd)
@@ -28,15 +30,25 @@
                         <tr>
                             <td>@row.Line</td>
                             <td>@row.FullName</td>
+                            <td>@(row.StartedOn?.ToLongText() ?? "—")</td>
                             <td>@(row.Email ?? "—")</td>
                             <td>@(row.Culture == "fr" ? T["LanguageFrench"] : T["LanguageEnglish"])</td>
                             <td>@(row.JobTitle ?? "—")</td>
-                            <td>@(row.StartedOn?.ToLongText() ?? "—")</td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
+        <ul class="list-group mb-3 d-md-none" id="import-add-cards">
+            @foreach (var row in toAdd)
+            {
+                <li class="list-group-item small">
+                    <div class="fw-semibold">@row.FullName <span class="text-muted fw-normal">· @T["ImportColumnLine"] @row.Line</span></div>
+                    <div>@T["StartedOnLabel"]@Cultures.Colon(culture)@(row.StartedOn?.ToLongText() ?? "—")</div>
+                    <div class="text-muted text-break">@(row.Email ?? "—") · @(row.Culture == "fr" ? T["LanguageFrench"] : T["LanguageEnglish"])@(row.JobTitle is { } job ? " · " + job : "")</div>
+                </li>
+            }
+        </ul>
         <form method="post" asp-page-handler="Import" class="mb-4">
             <input type="hidden" asp-for="Rows" />
             <button type="submit" class="btn text-white bg-brand">@T["ImportConfirm", toAdd.Count]</button>

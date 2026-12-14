@@ -7,7 +7,9 @@ using System.Xml;
 namespace Complice.Core.Employees;
 
 /// <summary>Why a row of an imported list is skipped. Each has a message in the app's resources (ImportSkip_*).</summary>
-public enum ImportProblem { None, NameMissing, EmailInvalid, EmailRepeated, EmailTaken, DateInvalid }
+/// <remarks>DateFormat: the start date is written in a way that cannot be read for sure (15/03/2024 is day-month or month-day,
+/// QA2-006); DateInvalid: it is read, but before 1950 or more than a year ahead.</remarks>
+public enum ImportProblem { None, NameMissing, EmailInvalid, EmailRepeated, EmailTaken, DateInvalid, DateFormat }
 
 /// <summary>One person read from the file. <paramref name="Line"/> is the row number as the spreadsheet shows it.</summary>
 public sealed record ImportRow(
@@ -116,7 +118,8 @@ public static class EmployeeImport
                 : email is not null && !IsEmail(email) ? ImportProblem.EmailInvalid
                 : email is not null && !seen.Add(email) ? ImportProblem.EmailRepeated
                 : email is not null && takenEmails.Contains(email) ? ImportProblem.EmailTaken
-                : !dateReadable || startedOn > today.AddYears(1) ? ImportProblem.DateInvalid
+                : !dateReadable ? ImportProblem.DateFormat
+                : startedOn < new DateOnly(1950, 1, 1) || startedOn > today.AddYears(1) ? ImportProblem.DateInvalid
                 : ImportProblem.None;
             result.Add(row with { Problem = problem });
         }
@@ -158,7 +161,7 @@ public static class EmployeeImport
         if (value is null) return (null, true);
         string[] formats = ["yyyy-MM-dd", "yyyy-M-d", "yyyy/MM/dd", "yyyy/M/d", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-ddTHH:mm:ss"];
         if (DateTime.TryParseExact(value, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
-            return (DateOnly.FromDateTime(date), date.Year >= 1950);  // as tenant.Employee_Save: from 1950 to a year ahead
+            return (DateOnly.FromDateTime(date), true);  // the range (as tenant.Employee_Save: from 1950 to a year ahead) is checked in Preview
         return (null, false);
     }
 

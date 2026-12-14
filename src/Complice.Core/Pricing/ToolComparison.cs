@@ -8,8 +8,11 @@ namespace Complice.Core.Pricing;
 /// </summary>
 public static class ToolComparison
 {
-    /// <summary>The kinds of tool, in the order of the table's columns; Complice is last.</summary>
-    public static readonly string[] Columns = ["Gov", "Templates", "Suites", "Consultant", "Complice"];
+    /// <summary>
+    /// The kinds of tool, in the order of the table's columns. Complice is first (QA2-008): on a phone the table scrolls
+    /// sideways, and the column a visitor came for is in view without swiping.
+    /// </summary>
+    public static readonly string[] Columns = ["Complice", "Gov", "Templates", "Suites", "Consultant"];
 
     /// <summary>What is compared, in the order of the table's rows.</summary>
     public static readonly string[] Rows = ["Price", "Contract", "Local", "Updates", "Signatures", "Advice", "Review"];

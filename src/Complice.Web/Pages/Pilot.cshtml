@@ -5,6 +5,8 @@
     // Roadmap #58: the pilot programme, from docs/marketing/acquisition-plan.md section 4.3. Every text is the
     // province's own (ProvinceLocalizer): the Québec site never shows Ontario content, and the reverse.
     // Reachable by link and from the banner; left out of the sitemap, as the programme is only for a few weeks.
+    // QA2-010: what the page offers and asks says what docs/marketing/pilot-terms.md says (version 2026-12-14),
+    // in the same words, so the offer people apply to is the one they then agree to.
     ViewData["Title"] = T["PilotTitle"];
     ViewData["Description"] = T["PilotDescription"];
 }
@@ -42,10 +44,20 @@
                         <li>@T["PilotAsk2"]</li>
                         <li>@T["PilotAsk3"]</li>
                         <li>@T["PilotAsk4"]</li>
+                        <li>@T["PilotAsk5"]</li>
                     </ul>
                 </div>
             </section>
         </div>
+
+        <section class="mt-4" id="pilot-end" aria-labelledby="end-title">
+            <h2 id="end-title" class="h5">@T["PilotEndTitle"]</h2>
+            <ul>
+                <li>@T["PilotEnd1"]</li>
+                <li>@T["PilotEnd2"]</li>
+                <li>@T["PilotEnd3"]</li>
+            </ul>
+        </section>
 
         <p class="small mt-3">@T["PilotSelection"]</p>
         <p class="small text-muted">@T["PilotLimits"]</p>

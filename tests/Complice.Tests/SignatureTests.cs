@@ -288,6 +288,11 @@ public class SignatureTests : IAsyncLifetime
             Assert.Equal(0, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern",
                 new { Pattern = $"%-{_suffix}@test.complice.local" }));   // nothing is emailed
 
+        // QA2-009: the page says "link created", never "request sent": nothing was sent.
+        var shown = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single(s => s.EmployeeId == id);
+        Assert.Null(shown.LastRequestedUtc);
+        Assert.NotNull(shown.LastLinkUtc);
+
         var page = (await _employees.GetSigningPageAsync(first))!;
         Assert.Equal(("ok", "Marc"), (page.LinkStatus, page.FullName));
         Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, second, "Marc", "fr", "the text", null, null, Passed));
@@ -315,6 +320,10 @@ public class SignatureTests : IAsyncLifetime
         Assert.Equal(Today.ToDateTime(TimeOnly.MinValue), paper.PaperSignedOn);
         Assert.Equal("Pat Owner", paper.PaperRecordedBy);
         Assert.NotNull(paper.PaperRecordedUtc);
+        // QA2-003: with no name, no one is named; the sign-in email never shows on the page or in the binder.
+        await using (var connection = await Connections.OpenAsync())
+            await connection.ExecuteAsync("UPDATE auth.AppUser SET DisplayName = NULL WHERE UserId = @UserId", new { UserId = _userId });
+        Assert.Null((await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single(s => s.EmployeeId == marc).PaperRecordedBy);
         Assert.True(paper.PaperHasFile);
         Assert.False(paper.QuizAnswered);
         Assert.Equal("sheet.pdf", (await _employees.GetPaperSignatureFileAsync(_tenantId, paper.PaperSignatureId!.Value))!.FileName);
@@ -343,6 +352,8 @@ public class SignatureTests : IAsyncLifetime
         var lea2 = (await _employees.SignaturesForPolicyAsync(_tenantId, "harassment_policy")).Employees.Single(s => s.EmployeeId == lea);
         Assert.False(lea2.IsOnPaper);
         Assert.Null(lea2.PaperRecordedBy);
+        Assert.NotNull(lea2.LastRequestedUtc);   // she was emailed a link: "request sent"
+        Assert.Null(lea2.LastLinkUtc);
         Assert.True(lea2.QuizAnswered);
 
         // The business export has both paper records, with the file's key for the ZIP.

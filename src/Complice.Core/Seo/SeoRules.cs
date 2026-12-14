@@ -25,7 +25,7 @@ public static class SeoRules
     public static readonly string[] PrivateAreas =
     [
         "app", "admin", "account", "sign", "email-preferences", "news/subscribe", "news/confirm", "news/unsubscribe",
-        "suggest-a-question", "error",
+        "suggest-a-question", "error", "closed-download",
     ];
 
     /// <summary>
@@ -33,7 +33,7 @@ public static class SeoRules
     /// must never open a confirmation link). The others (sign-in, newsletter form, suggest a question) stay open to
     /// crawling on purpose, so search engines read their noindex instead of listing the bare address.
     /// </summary>
-    public static readonly string[] BlockedAreas = ["app", "admin", "sign", "email-preferences", "news/confirm", "news/unsubscribe"];
+    public static readonly string[] BlockedAreas = ["app", "admin", "sign", "email-preferences", "news/confirm", "news/unsubscribe", "closed-download"];
 
     /// <summary>True for an address that must never be listed, whatever the page says.</summary>
     public static bool IsPrivatePath(string? path)

@@ -86,7 +86,9 @@
                         @if (signature.IsOnPaper)
                         {
                             <span class="badge text-bg-success" data-paper-signature>@T["PaperSignedOn", DateOnly.FromDateTime(signature.PaperSignedOn!.Value).ToLongText()]</span>
-                            <span class="text-muted ms-1">@T["PaperRecordedBy", signature.PaperRecordedBy ?? "", OntarioClock.FromUtc(signature.PaperRecordedUtc!.Value).ToLongText()]</span>
+                            @* QA2-003: the recorder's name when the account has one, never the sign-in email. *@
+                            var recordedOn = OntarioClock.FromUtc(signature.PaperRecordedUtc!.Value).ToLongText();
+                            <span class="text-muted ms-1">@(signature.PaperRecordedBy is { } recorder ? T["PaperRecordedBy", recorder, recordedOn] : T["PaperRecordedOn", recordedOn])</span>
                         }
                         else if (signature.SignedUtc is { } signed)
                         {
@@ -99,9 +101,14 @@
                         else
                         {
                             <span class="badge text-bg-secondary">@T["NotSigned"]</span>
-                            @if (signature.LastRequestedUtc is { } asked)
+                            @* QA2-009: "request sent" only when Complice emailed it; a link shown to the owner says so. *@
+                            @if (signature.LastRequestedUtc is { } asked && (signature.LastLinkUtc is null || asked >= signature.LastLinkUtc))
                             {
                                 <span class="text-muted ms-1">@T["RequestedOn", OntarioClock.FromUtc(asked).ToLongText()]</span>
+                            }
+                            else if (signature.LastLinkUtc is { } linked)
+                            {
+                                <span class="text-muted ms-1" data-link-created>@T["LinkCreatedOn", OntarioClock.FromUtc(linked).ToLongText()]</span>
                             }
                         }
                     </span>
@@ -139,7 +146,7 @@
                                 </div>
                             </div>
                         }
-                        <details class="small mt-1" open="@(Model.PaperFormFor == signature.EmployeeId)">
+                        <details class="small mt-1" open="@(Model.PaperFormFor == signature.EmployeeId)" data-open-on-anchor>
                             <summary>@T["OtherWaysToSign"]</summary>
                             <div class="mt-2">
                                 <form method="post" asp-page-handler="Link" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-fragment="employee-@signature.EmployeeId" class="mb-3">
@@ -168,8 +175,8 @@
                                         <div class="col-auto">
                                             <label class="form-label" for="paper-culture-@signature.EmployeeId">@T["PaperCultureLabel"]</label>
                                             <select class="form-select form-select-sm" id="paper-culture-@signature.EmployeeId" name="PaperCulture">
-                                                <option value="en" selected="@(paperCulture == "en")">English</option>
-                                                <option value="fr" selected="@(paperCulture == "fr")">Français</option>
+                                                <option value="en" selected="@(paperCulture == "en")">@T["LanguageEnglish"]</option>
+                                                <option value="fr" selected="@(paperCulture == "fr")">@T["LanguageFrench"]</option>
                                             </select>
                                         </div>
                                         <div class="col-12 col-md">

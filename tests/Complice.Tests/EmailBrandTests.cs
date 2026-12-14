@@ -47,4 +47,47 @@ public class EmailBrandTests
             .ToList();
         Assert.True(hand.Count == 0, $"Use EmailBrand.Color(jurisdictionCode) instead of a colour in: {string.Join(", ", hand)}");
     }
+
+    /// <summary>
+    /// QA2-002: the trial emails had a green button (#0f5c4c) that matched neither province, so the test above missed it.
+    /// Any colour written in the app's code (emails are built there) must be a grey: text, borders, notes. A colour
+    /// with a hue is a brand colour and comes from EmailBrand, whatever its value.
+    /// </summary>
+    [Fact]
+    public void Email_code_writes_only_greys()
+    {
+        var coloured = Directory.GetFiles(Web(), "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_])")
+                .Select(m => (File: Path.GetFileName(f), Colour: m.Value)))
+            .Where(x => !IsGrey(x.Colour))
+            .Select(x => $"{x.File} {x.Colour}")
+            .ToList();
+        Assert.True(coloured.Count == 0, $"Use EmailBrand.Color(jurisdictionCode) or a grey instead of: {string.Join(", ", coloured)}");
+
+        // The check itself: the trial button's old green and both brand colours are caught, the text greys are not.
+        Assert.False(IsGrey("#0f5c4c"));
+        Assert.False(IsGrey(EmailBrand.Ontario));
+        Assert.False(IsGrey(EmailBrand.Quebec));
+        Assert.True(IsGrey("#1d2a33") && IsGrey("#5d6b75") && IsGrey("#fff") && IsGrey("#e2e8e6"));
+    }
+
+    /// <summary>A grey: its red, green and blue are within 40 of each other (the text colour #1d2a33 is 22 apart).</summary>
+    private static bool IsGrey(string colour)
+    {
+        var hex = colour.TrimStart('#');
+        if (hex.Length == 3) hex = string.Concat(hex.Select(c => $"{c}{c}"));
+        var channels = Enumerable.Range(0, 3).Select(i => Convert.ToInt32(hex.Substring(i * 2, 2), 16)).ToList();
+        return channels.Max() - channels.Min() <= 40;
+    }
+
+    /// <summary>QA2-002: every email that has a button or links takes the business's province for its colour.</summary>
+    [Fact]
+    public void The_trial_emails_use_the_province_colour()
+    {
+        var trial = File.ReadAllText(Path.Combine(Web(), "Reminders", "TrialEmailText.cs"));
+        Assert.Contains("EmailBrand.ButtonStyle(jurisdictionCode)", trial);
+        Assert.Contains("EmailBrand.Color(jurisdictionCode)", trial);
+        Assert.Contains("due.JurisdictionCode", File.ReadAllText(Path.Combine(Web(), "Reminders", "TrialEmailService.cs")));
+    }
 }

@@ -1,0 +1,22 @@
+@page "/closed-download/{token}"
+@model Complice.Web.Pages.Account.ClosedDownloadModel
+@{
+    ViewData["Title"] = T["ClosedDownloadTitle"];
+    ViewData["NoIndex"] = true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <h1 class="h3 mb-3">@T["ClosedDownloadTitle"]</h1>
+        @if (Model.Closed is { } closed)
+        {
+            <p>@T["ClosedDownloadText", OntarioClock.FromUtc(closed.PurgeAfterUtc).ToLongText()]</p>
+            <p><a class="btn text-white bg-brand" id="closed-download" href="/@Model.Culture/closed-download/@Model.Token?handler=File"><icon name="file-earmark-text" />@T["ClosingEmailButton"]</a></p>
+        }
+        else
+        {
+            <div class="alert alert-info" role="status">@T["ClosedDownloadGone"]</div>
+        }
+        <a asp-page="/Index" asp-route-culture="@Model.Culture">@T["ClosedHome"]</a>
+    </div>
+</div>

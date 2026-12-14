@@ -367,7 +367,7 @@
     <value>Employees</value>
   </data>
   <data name="EmployeesIntro" xml:space="preserve">
-    <value>Add the people who work for you. They sign your policies through a link sent by email, with no account to create.</value>
+    <value>Add the people who work for you. They sign your policies with a link sent by email or text message, with a QR code, or on paper, with no account to create.</value>
   </data>
   <data name="AddEmployeeTitle" xml:space="preserve">
     <value>Add an employee</value>
@@ -409,7 +409,7 @@
     <value>No employees yet.</value>
   </data>
   <data name="SignedCountLabel" xml:space="preserve">
-    <value>{0} of {1} policies signed</value>
+    <value>{0} of {1} {1:plural:policy|policies} signed</value>
   </data>
   <data name="NoEmail" xml:space="preserve">
     <value>no email</value>
@@ -446,6 +446,9 @@
   </data>
   <data name="RequestedOn" xml:space="preserve">
     <value>asked on {0}</value>
+  </data>
+  <data name="LinkCreatedOn" xml:space="preserve">
+    <value>link created on {0}</value>
   </data>
   <data name="RequestSignaturesButton" xml:space="preserve">
     <value>Email a signing link to {0} {0:plural:employee|employees}</value>
@@ -687,11 +690,14 @@
   <data name="PlanFor_plus" xml:space="preserve">
     <value>For businesses with 25 to 99 employees.</value>
   </data>
+  <data name="PlanSameFeatures" xml:space="preserve">
+    <value>The same features as Essentials, for a larger team.</value>
+  </data>
   <data name="PlanFeaturePolicies" xml:space="preserve">
     <value>Every policy template, kept up to date when the law changes</value>
   </data>
   <data name="PlanFeatureSignatures" xml:space="preserve">
-    <value>Employee signatures by email link</value>
+    <value>Employee signatures: email or text message link, QR code or paper</value>
   </data>
   <data name="PlanFeatureBinder" xml:space="preserve">
     <value>The inspection binder (PDF)</value>
@@ -1866,6 +1872,12 @@
   <data name="StartedOnInvalid" xml:space="preserve">
     <value>Enter a first day after 1950 and less than a year from now.</value>
   </data>
+  <data name="StartedOnRequired" xml:space="preserve">
+    <value>Enter the person's first day of work: it tells whether they are a new hire.</value>
+  </data>
+  <data name="StartedOnApproximate" xml:space="preserve">
+    <value>For someone on staff for a while, an approximate date is fine.</value>
+  </data>
   <data name="NewHireTitle" xml:space="preserve">
     <value>New employee</value>
   </data>
@@ -1913,6 +1925,9 @@
   </data>
   <data name="NewHirePackHint" xml:space="preserve">
     <value>One email to the employee, in their language: the employment standards poster and a link to sign each policy they have not signed ({0}).</value>
+  </data>
+  <data name="NewHirePackHintNoPolicy" xml:space="preserve">
+    <value>One email to the employee, in their language: the employment standards poster. No policy to sign yet: adopt one first.</value>
   </data>
   <data name="NewHirePackSend" xml:space="preserve">
     <value>Email the pack</value>
@@ -1979,6 +1994,9 @@
   </data>
   <data name="NewHirePackHintQuebec" xml:space="preserve">
     <value>One email to the employee, in their language: a link to the CNESST page on workers' rights and a link to sign each policy they have not signed ({0}).</value>
+  </data>
+  <data name="NewHirePackHintNoPolicyQuebec" xml:space="preserve">
+    <value>One email to the employee, in their language: a link to the CNESST page on workers' rights. No policy to sign yet: adopt one first.</value>
   </data>
   <data name="NewHirePackSentQuebec" xml:space="preserve">
     <value>Pack sent.</value>
@@ -2542,10 +2560,58 @@
     <value>Your subscription is cancelled now. The month already started is not refunded.</value>
   </data>
   <data name="AccountCloseDelete" xml:space="preserve">
-    <value>All records and files are deleted after {0} days. Until then, you can write to us for a copy.</value>
+    <value>All records and files are deleted after {0} days. Until then, the link in the closing email downloads a copy.</value>
   </data>
   <data name="AccountCloseExportFirst" xml:space="preserve">
-    <value>Download your data first: closing cannot be undone.</value>
+    <value>Download your proof first: closing cannot be undone.</value>
+  </data>
+  <data name="AccountCloseKeepTitle" xml:space="preserve">
+    <value>Before you close: keep your proof</value>
+  </data>
+  <data name="AccountCloseKeepText" xml:space="preserve">
+    <value>An inspection, or a person who worked for you, may ask you for this proof after you close. Download it now:</value>
+  </data>
+  <data name="AccountCloseBinderButton" xml:space="preserve">
+    <value>Download the binder (PDF of all proof)</value>
+  </data>
+  <data name="AccountCloseZipButton" xml:space="preserve">
+    <value>Download all records (ZIP)</value>
+  </data>
+  <data name="AccountCloseBinderPlan" xml:space="preserve">
+    <value>The binder comes with a plan; the ZIP file has every record, policy and proof file.</value>
+  </data>
+  <data name="AccountCloseEmailNote" xml:space="preserve">
+    <value>After closing, we email you a link that downloads your records until they are deleted.</value>
+  </data>
+  <data name="ClosingEmailSubject" xml:space="preserve">
+    <value>{0} is closed: download your records before {1}</value>
+  </data>
+  <data name="ClosingEmailIntro" xml:space="preserve">
+    <value>You closed {0} on Complice. Nobody can sign in to it anymore.</value>
+  </data>
+  <data name="ClosingEmailDelete" xml:space="preserve">
+    <value>All its records and files will be deleted on {0}, {1} {1:plural:day|days} after closing. After that, nothing can be recovered.</value>
+  </data>
+  <data name="ClosingEmailDownload" xml:space="preserve">
+    <value>Until then, this link downloads a copy of all your records: a ZIP file with your policies, signatures, registers and proof files.</value>
+  </data>
+  <data name="ClosingEmailButton" xml:space="preserve">
+    <value>Download my records</value>
+  </data>
+  <data name="ClosingEmailKeep" xml:space="preserve">
+    <value>Keep this email to yourself: the link opens your business's records without signing in.</value>
+  </data>
+  <data name="ClosingEmailFooter" xml:space="preserve">
+    <value>You get this email because you closed {0} on Complice.</value>
+  </data>
+  <data name="ClosedDownloadTitle" xml:space="preserve">
+    <value>Download your records</value>
+  </data>
+  <data name="ClosedDownloadText" xml:space="preserve">
+    <value>This business is closed. Its records and files will be deleted on {0}. Until then, download a copy:</value>
+  </data>
+  <data name="ClosedDownloadGone" xml:space="preserve">
+    <value>This link no longer works: the records of this business have been deleted, or the link is not valid.</value>
   </data>
   <data name="AccountCloseTypeName" xml:space="preserve">
     <value>To confirm, type the business name: {0}</value>
@@ -2629,7 +2695,7 @@
     <value>Your account is deleted</value>
   </data>
   <data name="ClosedBusinessText" xml:space="preserve">
-    <value>Nobody can sign in to it anymore. Its records and files will be deleted in {0} days.</value>
+    <value>Nobody can sign in to it anymore. Its records and files will be deleted in {0} days. Until then, the link in the email we just sent you downloads a copy.</value>
   </data>
   <data name="ClosedAccountText" xml:space="preserve">
     <value>You can no longer sign in with this account.</value>
@@ -3153,7 +3219,7 @@
     <value>Clients</value>
   </data>
   <data name="ClientBarWorkingOn" xml:space="preserve">
-    <value>You are working in your client’s business: {0}.</value>
+    <value>You are working in your client's business: {0}.</value>
   </data>
   <data name="ClientBarSwitch" xml:space="preserve">
     <value>Switch business</value>
@@ -3162,7 +3228,7 @@
     <value>Covered by {0}</value>
   </data>
   <data name="BillingCoveredHint" xml:space="preserve">
-    <value>Your accountant’s plan pays for this business: every feature is included, and there is nothing to pay.</value>
+    <value>Your accountant's plan pays for this business: every feature is included, and there is nothing to pay.</value>
   </data>
   <data name="PriceAccountant" xml:space="preserve">
     <value>$149/month</value>
@@ -3270,7 +3336,7 @@
     <value>Back to my own business</value>
   </data>
   <data name="ClientsCloseClient" xml:space="preserve">
-    <value>Leave the client’s business</value>
+    <value>Leave the client's business</value>
   </data>
   <data name="ClientsInvitedHint" xml:space="preserve">
     <value>A business that already uses Complice can invite you from its Team page. It joins your clients when you accept.</value>
@@ -3279,7 +3345,7 @@
     <value>Set up a client business</value>
   </data>
   <data name="ClientSetupIntro" xml:space="preserve">
-    <value>A few questions about your client’s business. The answers decide which obligations it sees. You can hand it to its owner afterwards.</value>
+    <value>A few questions about your client's business. The answers decide which obligations it sees. You can hand it to its owner afterwards.</value>
   </data>
   <data name="BusinessAccountantHint" xml:space="preserve">
     <value>An accountant working for several businesses?</value>
@@ -3357,7 +3423,7 @@
     <value>At no point may anyone be punished for complaining in good faith or for taking part in the investigation.</value>
   </data>
   <data name="ComplaintsTimelineSource" xml:space="preserve">
-    <value>The law (Occupational Health and Safety Act, s. 32.0.7) requires an investigation appropriate in the circumstances and the results in writing. The 90-day and 10-day times come from the Ministry’s Code of Practice to Address Workplace Harassment: guidance, not a legal deadline.</value>
+    <value>The law (Occupational Health and Safety Act, s. 32.0.7) requires an investigation appropriate in the circumstances and the results in writing. The 90-day and 10-day times come from the Ministry's Code of Practice to Address Workplace Harassment: guidance, not a legal deadline.</value>
   </data>
   <data name="ComplaintsFormsTitle" xml:space="preserve">
     <value>Printable forms</value>
@@ -3582,7 +3648,7 @@
     <value>Answer a few questions about your Québec business and get the list of labour standards, health and safety, pay equity, French language and privacy rules that apply to you, with official sources. Free, no account needed.</value>
   </data>
   <data name="QuizOutsideProvince__QC" xml:space="preserve">
-    <value>Complice covers businesses whose employees all work in Québec. With employees in another province, the rules of that province also apply to them, and Complice can’t list them yet.</value>
+    <value>Complice covers businesses whose employees all work in Québec. With employees in another province, the rules of that province also apply to them, and Complice can't list them yet.</value>
   </data>
   <data name="InviteEmailIntro__QC" xml:space="preserve">
     <value>{0} invites you to help keep {1} compliant with Québec workplace rules on Complice.</value>
@@ -3660,7 +3726,7 @@
     <value>Service is counted at the end of the reference year, usually April 30.</value>
   </data>
   <data name="QcVacRuleTake" xml:space="preserve">
-    <value>The vacation is taken within 12 months after the reference year. The employer sets the dates and gives at least 4 weeks’ notice.</value>
+    <value>The vacation is taken within 12 months after the reference year. The employer sets the dates and gives at least 4 weeks' notice.</value>
   </data>
   <data name="QcVacRulePay" xml:space="preserve">
     <value>The indemnity is paid in one payment before the vacation, or with the regular pay that covers it. It cannot replace the vacation, except in the cases the Act allows.</value>
@@ -3756,7 +3822,7 @@
     <value>The rules</value>
   </data>
   <data name="QcHolRuleList" xml:space="preserve">
-    <value>The 8 holidays: January 1; Good Friday or Easter Monday (the employer’s choice); the Monday before May 25; June 24; July 1 (July 2 if July 1 is a Sunday); Labour Day; Thanksgiving; December 25.</value>
+    <value>The 8 holidays: January 1; Good Friday or Easter Monday (the employer's choice); the Monday before May 25; June 24; July 1 (July 2 if July 1 is a Sunday); Labour Day; Thanksgiving; December 25.</value>
   </data>
   <data name="QcHolRuleFormula" xml:space="preserve">
     <value>The indemnity is 1/20 of the wages earned in the 4 complete pay weeks before the week of the holiday, overtime excluded.</value>
@@ -3795,7 +3861,7 @@
     <value>For June 24, being employed that day is enough.</value>
   </data>
   <data name="QcHoliday_new_year" xml:space="preserve">
-    <value>New Year’s Day</value>
+    <value>New Year's Day</value>
   </data>
   <data name="QcHoliday_good_friday" xml:space="preserve">
     <value>Good Friday (or Easter Monday)</value>
@@ -3804,7 +3870,7 @@
     <value>Easter Monday (or Good Friday)</value>
   </data>
   <data name="QcHoliday_patriots_day" xml:space="preserve">
-    <value>National Patriots’ Day</value>
+    <value>National Patriots' Day</value>
   </data>
   <data name="QcHoliday_national_holiday" xml:space="preserve">
     <value>National Holiday (Fête nationale)</value>
@@ -3822,7 +3888,7 @@
     <value>Christmas Day</value>
   </data>
   <data name="CalcDisclaimer__QC" xml:space="preserve">
-    <value>These are the minimums of Québec’s Act respecting labour standards. An employment contract, a collective agreement or a decree can give more. Information, not legal advice.</value>
+    <value>These are the minimums of Québec's Act respecting labour standards. An employment contract, a collective agreement or a decree can give more. Information, not legal advice.</value>
   </data>
   <data name="GuidesTitle__QC" xml:space="preserve">
     <value>Québec employer guides</value>
@@ -3837,7 +3903,7 @@
     <value>Confidentiality incident register</value>
   </data>
   <data name="IncidentsIntro" xml:space="preserve">
-    <value>Keep a record of every time personal information about your staff or customers is lost, or seen, used or shared without permission. It is good practice, and it is required of businesses in Québec.</value>
+    <value>Keep a record of every time personal information about your staff or customers is lost, or seen, used or shared without permission. It is good practice.</value>
   </data>
   <data name="IncidentsIntroQuebec" xml:space="preserve">
     <value>Québec's private-sector privacy law, as amended by Law 25, asks every business to keep a register of confidentiality incidents: any access, use or sharing of personal information that the law does not allow, and any loss of it. Keep every incident here, even a small one.</value>
@@ -4191,7 +4257,10 @@
     <value>an employee already has this email address.</value>
   </data>
   <data name="ImportSkip_DateInvalid" xml:space="preserve">
-    <value>the start date is not a date between 1950 and a year from now (write it as 2025-03-14).</value>
+    <value>the start date is not between 1950 and a year from now.</value>
+  </data>
+  <data name="ImportSkip_DateFormat" xml:space="preserve">
+    <value>the start date could not be read: write it as year-month-day, for example 2025-03-14 (a date such as 15/03/2024 can be read two ways).</value>
   </data>
   <data name="ImportDone" xml:space="preserve">
     <value>Employees added: {0}.</value>
@@ -4200,7 +4269,10 @@
     <value>Welcome to Complice, {0}</value>
   </data>
   <data name="TrialWelcomeIntro" xml:space="preserve">
-    <value>Your free trial for {0} has started: every feature is open until {1}, with no card. Three steps get you set up:</value>
+    <value>Your free trial for {0} has started: every feature is open until {1}, with no card.</value>
+  </data>
+  <data name="TrialWelcomeStepsLeft" xml:space="preserve">
+    <value>To get set up:</value>
   </data>
   <data name="TrialDay7Subject" xml:space="preserve">
     <value>Halfway through your trial: what is left for {0}</value>
@@ -4644,28 +4716,43 @@
     <value>You get</value>
   </data>
   <data name="PilotGet1" xml:space="preserve">
-    <value>Every paid feature for 4 weeks.</value>
+    <value>Complice free for 4 weeks, counted from our first call. Every paid feature is included.</value>
   </data>
   <data name="PilotGet2" xml:space="preserve">
     <value>Help setting up: at the first call we help you add your staff and adopt your first policy.</value>
   </data>
   <data name="PilotGet3" xml:space="preserve">
-    <value>Your suggestions go first.</value>
+    <value>Your reports and suggestions are read first.</value>
   </data>
   <data name="PilotAskTitle" xml:space="preserve">
     <value>We ask</value>
   </data>
   <data name="PilotAsk1" xml:space="preserve">
-    <value>Three short questions by email each week.</value>
+    <value>Three short questions by email each week. A few words are enough.</value>
   </data>
   <data name="PilotAsk2" xml:space="preserve">
     <value>Two calls of about 20 minutes: one at the start, one at the end.</value>
   </data>
   <data name="PilotAsk3" xml:space="preserve">
-    <value>To use the “Report a problem” link when something does not work.</value>
+    <value>Use the “Report a problem” link when something does not work.</value>
   </data>
   <data name="PilotAsk4" xml:space="preserve">
-    <value>If you like it, we may ask for a short testimonial; it is never required.</value>
+    <value>We may quote what you tell us without your name: nothing that identifies you. To quote you by name, we ask you separately, in writing; you can say no.</value>
+  </data>
+  <data name="PilotAsk5" xml:space="preserve">
+    <value>To improve Complice, we look at which steps your business finished and when (for example: first policy adopted). We do not use your employees' information for anything else.</value>
+  </data>
+  <data name="PilotEndTitle" xml:space="preserve">
+    <value>At the end of the 4 weeks</value>
+  </data>
+  <data name="PilotEnd1" xml:space="preserve">
+    <value>No automatic charge: we never ask for a card during the pilot, so nothing can be charged.</value>
+  </data>
+  <data name="PilotEnd2" xml:space="preserve">
+    <value>You choose: subscribe to a plan at the price shown on the billing page, or do nothing and your account moves to the free plan (nothing is deleted), or leave.</value>
+  </data>
+  <data name="PilotEnd3" xml:space="preserve">
+    <value>Either of us can end the pilot at any time, by email, at no cost.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
     <value>There are 3 places. We read every application and reply by email, whether or not your business is chosen.</value>
@@ -4965,7 +5052,7 @@
     <value>Not usually</value>
   </data>
   <data name="CmpSignaturesComplice" xml:space="preserve">
-    <value>Yes: by email link, without an account; the proof goes in your binder</value>
+    <value>Yes: by email or text message link, QR code or paper, without an account; the proof goes in your binder</value>
   </data>
   <data name="CmpAdviceGov" xml:space="preserve">
     <value>No: general information on the law</value>
@@ -5096,6 +5183,9 @@
   <data name="PaperRecordedBy" xml:space="preserve">
     <value>recorded by {0} on {1}</value>
   </data>
+  <data name="PaperRecordedOn" xml:space="preserve">
+    <value>recorded on {0}</value>
+  </data>
   <data name="PaperSheetLink" xml:space="preserve">
     <value>Signed sheet</value>
   </data>
@@ -5165,6 +5255,9 @@
   <data name="BinderPaperSigned" xml:space="preserve">
     <value>On paper, {0} · recorded by {1} on {2}</value>
   </data>
+  <data name="BinderPaperSignedNoName" xml:space="preserve">
+    <value>On paper, {0} · recorded on {1}</value>
+  </data>
   <data name="SignOffSheetTitle" xml:space="preserve">
     <value>Sign-off sheet</value>
   </data>
@@ -5175,7 +5268,7 @@
     <value>Your own policy · adopted on {0}</value>
   </data>
   <data name="SignOffSheetStatement" xml:space="preserve">
-    <value>By signing below, I confirm that I received and read the policy &quot;{0}&quot; of {1}, in the version named above, and that I can ask questions about it.</value>
+    <value>By signing below, I confirm that I received and read the document "{0}" of {1}, in the version named above, and that I can ask questions about it.</value>
   </data>
   <data name="SignOffSheetColName" xml:space="preserve">
     <value>Name</value>
@@ -5187,7 +5280,7 @@
     <value>Date</value>
   </data>
   <data name="SignOffSheetFooter" xml:space="preserve">
-    <value>The business keeps this sheet with the policy.</value>
+    <value>The business keeps this sheet with the document.</value>
   </data>
   <data name="SignOffSheetHint" xml:space="preserve">
     <value>Print the policy too, so each person reads it before signing. Then record each signature from the policy page, under the person's name.</value>
@@ -5484,7 +5577,7 @@
     <value>Add your staff</value>
   </data>
   <data name="UgStaffDescription" xml:space="preserve">
-    <value>Add the people who work for you, one by one or from a spreadsheet (CSV or Excel), so they can sign your policies by email link.</value>
+    <value>Add the people who work for you, one by one or from a spreadsheet, so they can sign your policies by link (email, text or QR code) or on paper.</value>
   </data>
   <data name="UgStaffPurpose" xml:space="preserve">
     <value>Each person you add can get your policies to sign, with no account to create.</value>

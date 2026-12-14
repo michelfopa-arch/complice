@@ -25,6 +25,7 @@ public class TokenPathTests
     [InlineData("/calendar/" + Token + ".ics?lang=fr", "/calendar/{token}.ics?lang=fr")]
     [InlineData("/en/news/confirm/" + Token, "/en/news/confirm/{token}")]
     [InlineData("/FR/News/Unsubscribe/" + Token, "/FR/News/Unsubscribe/{token}")]
+    [InlineData("/fr/closed-download/" + Token + "?handler=File", "/fr/closed-download/{token}?handler=File")]
     [InlineData("https://complicequebec.ca/fr/sign/" + Token, "https://complicequebec.ca/fr/sign/{token}")]
     [InlineData("GET /en/sign/" + Token + " failed, then /calendar/" + Token + ".ics", "GET /en/sign/{token} failed, then /calendar/{token}.ics")]
     public void The_token_of_each_link_address_is_masked(string text, string masked)

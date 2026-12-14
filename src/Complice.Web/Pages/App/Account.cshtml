@@ -88,7 +88,7 @@
             <div class="card-body">
                 <h2 class="h5">@T["AccountExportTitle"]</h2>
                 <p class="small text-muted">@(Model.OwnsBusiness ? T["AccountExportOwner"] : T["AccountExportUser"])</p>
-                <a class="btn btn-outline-primary" asp-page-handler="Export" asp-route-culture="@Model.Culture">@T["AccountExportButton"]</a>
+                <a class="btn btn-outline-primary" id="account-export" asp-page-handler="Export" asp-route-culture="@Model.Culture">@T["AccountExportButton"]</a>
             </div>
         </section>
 
@@ -104,8 +104,25 @@
                             <li>@T["AccountCloseBilling"]</li>
                         }
                         <li>@T["AccountCloseDelete", Complice.Core.Account.AccountData.ClosedKeepDays]</li>
-                        <li>@T["AccountCloseExportFirst"]</li>
+                        <li>@T["AccountCloseEmailNote"]</li>
                     </ul>
+                    @* Director decision 2026-12-14: the proof is offered, strongly, before the button that closes. *@
+                    <div class="border rounded p-3 mb-3 bg-light" id="close-keep-proof">
+                        <h3 class="h6">@T["AccountCloseKeepTitle"]</h3>
+                        <p class="small mb-2">@T["AccountCloseKeepText"]</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (Model.HasPaidFeatures)
+                            {
+                                <a class="btn text-white bg-brand" id="close-binder" asp-page="/App/Binder" asp-route-culture="@Model.Culture" target="_blank"><icon name="journal-check" />@T["AccountCloseBinderButton"]</a>
+                            }
+                            <a class="btn btn-outline-primary" id="close-export" asp-page-handler="Export" asp-route-culture="@Model.Culture"><icon name="file-earmark-text" />@T["AccountCloseZipButton"]</a>
+                        </div>
+                        @if (!Model.HasPaidFeatures)
+                        {
+                            <p class="small text-muted mt-2 mb-0">@T["AccountCloseBinderPlan"]</p>
+                        }
+                        <p class="small fw-semibold mt-2 mb-0">@T["AccountCloseExportFirst"]</p>
+                    </div>
                     <form method="post" asp-page-handler="Close" asp-route-culture="@Model.Culture">
                         <label asp-for="ConfirmName" class="form-label small">@T["AccountCloseTypeName", Model.BusinessName ?? ""]</label>
                         <input asp-for="ConfirmName" class="form-control mb-2" autocomplete="off" required />

@@ -368,6 +368,9 @@ step('Pilot programme: banner, page and application', async () => {
   // The Ontario site has its own page, in English, with no Québec content; the signed-in app has no banner.
   const ontario = squash(await (await open(visitor, '/en/pilot')).locator('main').innerText());
   check(ontario.includes('in Ontario') && !ontario.includes('Québec'), 'the Ontario pilot page is not about Ontario only');
+  // QA2-010: the page says what the pilot terms say.
+  for (const words of ['Your reports and suggestions are read first', 'counted from our first call', 'without your name', 'No automatic charge', 'free plan'])
+    check(ontario.includes(words), `the Ontario pilot page does not say "${words}" as the pilot terms do`);
   check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
 });
 
@@ -454,7 +457,7 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await submit(page, `${form} button[type=submit]`);
   check(/\/app\/employee\/\d+/.test(page.url()), `adding the Québec employee went to ${page.url()}`);
   const text = await page.locator('main').innerText();
-  check(text.includes('Information en santé et en sécurité') && !text.includes('normes d’emploi'), 'the Québec new-hire steps are not the Québec ones');
+  check(text.includes('Information en santé et en sécurité') && !text.includes("normes d'emploi"), 'the Québec new-hire steps are not the Québec ones');
 
   const before = Date.now();
   await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
@@ -468,7 +471,7 @@ step('Québec: posters, first aid training and a new hire', async () => {
 // Roadmap #31: the Québec site has its own calculators and guides; Ontario's calculators are not there.
 step('Québec: free calculators and guides', async () => {
   const tools = await (await open(quebecOwner.context, '/fr/tools')).locator('main').innerText();
-  check(tools.includes('avis de cessation d’emploi') && tools.includes('jour férié') && !tools.includes('affichage de poste'),
+  check(tools.includes("avis de cessation d'emploi") && tools.includes('jour férié') && !tools.includes('affichage de poste'),
     'the Québec tools page does not list the Québec calculators only');
   const notice = await open(quebecOwner.context, '/fr/tools/quebec-termination-notice-calculator');
   await notice.fill('input[name=Start]', '2020-03-01');
@@ -677,6 +680,12 @@ step('Partner pages, pricing and Québec law updates', async () => {
   const narrow = await browser.newPage({ viewport: { width: 360, height: 800 }, ignoreHTTPSErrors: true });
   await narrow.goto(`${base}/en/pricing`, { waitUntil: 'load' });
   const width = await narrow.evaluate(() => document.documentElement.scrollWidth);
+  // QA2-008: Complice is the first kind of tool, in view at 360 px without swiping.
+  const first = narrow.locator('#compare table thead th').first();
+  const firstText = await first.innerText();
+  check(/complice/i.test(firstText), `Complice is not the first column of the comparison (it is "${firstText}")`);  // headings show in capitals
+  const box = await first.boundingBox();
+  check(box && box.x + box.width <= 360, 'the Complice column is off-screen at 360 px');
   await narrow.close();
   check(width <= 360, `the pricing page is ${width} px wide at 360 px`);
   check(await (await open(visitor, '/en')).locator('main a[href="/en/pricing"]').count() === 1, 'the home page has no link to the pricing page');
@@ -844,7 +853,7 @@ step('User guide from the Help button on the policies page', async () => {
   try {
     const page = await open(quebec, '/fr/guide-utilisation/ajouter-votre-personnel');
     const text = await page.locator('main').innerText();
-    check(text.includes('CNESST') && !text.includes('Ontario') && !text.includes('normes d’emploi'), 'the Québec staff guide page has Ontario wording');
+    check(text.includes('CNESST') && !text.includes('Ontario') && !text.includes("normes d'emploi"), 'the Québec staff guide page has Ontario wording');
     check((await page.locator('main img.user-guide-shot').first().getAttribute('src')).startsWith('/img/guide/qc/fr/'), 'the Québec guide shows Ontario pictures');
   } finally { await quebec.close(); }
 }, ['Adopt the harassment policy']);
@@ -865,6 +874,16 @@ step('Business logo on the policy', async () => {
 }, ['Adopt the harassment policy']);
 
 step('Add employees', async () => {
+  // QA2-001: the first day is asked for, never filled in with today (which made everyone a late new hire).
+  const empty = await open(owner.context, '/en/app/employees');
+  const addForm = 'form[action*="handler=Add"]';
+  check(await empty.inputValue(`${addForm} #StartedOn`) === '', 'the first day is filled in before the owner types it');
+  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding someone');
+  await empty.fill(`${addForm} #FullName`, 'No Date Given');
+  await empty.evaluate(() => document.getElementById('StartedOn').removeAttribute('required'));   // the server checks too
+  await submit(empty, `${addForm} button[type=submit]`);
+  check(!/\/app\/employee\/\d+/.test(empty.url()) && (await empty.locator('main').innerText()).includes("first day of work"),
+    `adding someone without a first day was not refused: ${empty.url()}`);
   for (const [person, language, started] of [[dana, 'fr', '2024-05-01'], [sam, 'en', daysAgo(3)]]) {
     const page = await open(owner.context, '/en/app/employees');
     const form = 'form[action*="handler=Add"]';
@@ -990,8 +1009,18 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
   check(await box.locator('button[data-copy]').count() === 1, 'no copy button next to the link');
   const link = await box.locator('#signing-link-url').inputValue();
   check(link.includes('/fr/sign/'), `the link to copy is ${link}`);
+  // QA2-009: nothing was sent, so the line says the link was created, not that a request went out.
+  page = await open(owner.context, policyUrl);
+  const marcLine = await page.locator(`#employee-${marc.id}`).innerText();
+  check(marcLine.includes('link created on') && !marcLine.includes('asked on'), `Marc's line after showing his link: ${marcLine}`);
   const sign = await open(employeeBrowser, link);
   check(await sign.locator('input[name=TypedName]').count() === 1, 'the copied link does not open the signing form');
+
+  // QA2-017: the employee page's link to the policy opens Marc's "Other ways to sign" at once.
+  const fromEmployee = await open(owner.context, `/en/app/employee/${marc.id}`);
+  await Promise.all([fromEmployee.waitForURL(/policydocument/), fromEmployee.locator(`[data-no-email-ways] a[href*="#employee-${marc.id}"]`).first().click()]);
+  await fromEmployee.waitForLoadState('load');
+  check(await fromEmployee.locator(`#employee-${marc.id} details[open]`).count() === 1, 'the link from the employee page leaves "Other ways to sign" closed');
 
   // Paper, with the photographed sheet (Marc) and without (Lina).
   for (const [person, sheet] of [[marc, png], [lina, null]]) {
@@ -1004,7 +1033,9 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     check((await expectAlert(page)).includes(person.name), `no confirmation for ${person.name}'s paper signature`);
     const after = page.locator(`#employee-${person.id}`);
     check(await after.locator('[data-paper-signature]').count() === 1, `${person.name} is not shown as signed on paper`);
-    check((await after.innerText()).includes('recorded by'), `${person.name}'s paper signature does not say who recorded it`);
+    // QA2-003: "recorded on" the date; a name only when the account has one, never the sign-in email.
+    const recorded = await after.innerText();
+    check(/recorded (by .+ )?on /.test(recorded) && !recorded.includes('@'), `${person.name}'s paper signature does not say when it was recorded, or shows an email: ${recorded}`);
     const sheetLink = after.locator('a[href*="handler=Sheet"]');
     check(await sheetLink.count() === (sheet ? 1 : 0), `${person.name}: the signed sheet link is ${sheet ? 'missing' : 'shown without a file'}`);
     if (sheet) await fetchAs(owner.context, await sheetLink.getAttribute('href'), 'image/png');
@@ -1014,6 +1045,7 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
   const sheet = await open(owner.context, '/en/app/signoffsheet/harassment_policy');
   const text = await sheet.locator('[data-sign-off-sheet]').innerText();
   check(text.includes('By signing below') && text.includes(sam.name), 'the sign-off sheet misses its statement or the unsigned employee');
+  check(text.includes('read the document'), 'the sign-off sheet does not say "the document" (QA2-005)');
   check(!text.includes(marc.name), 'the sign-off sheet lists someone who already signed');
   const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
   check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with paper signatures is not a PDF');
@@ -1307,6 +1339,12 @@ step('Import employees from a spreadsheet', async () => {
   await page.setInputFiles('#Upload', { name: 'personnel.csv', mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8') });
   await submit(page, 'form[action*="handler=Preview"] button[type=submit]');
   check((await page.locator('#import-add tbody tr').count()) === 1, 'the preview does not list one person to add');
+  // QA2-007: on a phone each person is a card, with the first day in view.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const card = page.locator('#import-add-cards li').first();
+  check(await card.isVisible() && (await card.innerText()).includes('First day of work'), 'the phone preview does not show the first day');
+  check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'the phone preview is wider than the screen');
+  await page.setViewportSize({ width: 1280, height: 800 });
   check((await page.locator('#import-skipped li').count()) === 1, 'the preview does not skip the email already used');
   await submit(page, 'form[action*="handler=Import"] button[type=submit]');
   await expectAlert(page);
@@ -1315,7 +1353,7 @@ step('Import employees from a spreadsheet', async () => {
 
 step('Export the business data', async () => {
   const page = await open(owner.context, '/en/app/account');
-  const response = await fetchAs(owner.context, await page.locator('a[href*="handler=Export"]').getAttribute('href'));
+  const response = await fetchAs(owner.context, await page.locator('#account-export').getAttribute('href'));
   const body = await response.body();
   check(body.length > 500, `the export is ${body.length} bytes`);
 }, ['Sign up and set up the business']);
@@ -1340,13 +1378,32 @@ step('Sign out and back in', async () => {
   await signIn(owner);
 }, ['Sign up and set up the business']);
 
+// Director decision 2026-12-14: the proof is offered before closing; the closing email links to a copy of the
+// records that downloads without signing in until they are deleted.
 step('Close the business', async () => {
   const page = await open(owner.context, '/en/app/account');
+  const keep = page.locator('#close-keep-proof');
+  check(await keep.locator('a[href*="/app/binder"]').count() + await keep.locator('a[href*="handler=Export"]').count() >= 1,
+    'the close section does not offer the proof before closing');
+  const zip = await (await fetchAs(owner.context, await keep.locator('a[href*="handler=Export"]').getAttribute('href'), 'application/zip')).body();
+  check(zip.subarray(0, 2).toString() === 'PK', 'the export offered before closing is not a ZIP');
+  const before = Date.now();
   await page.fill('input[name=ConfirmName]', business);
   await submit(page, 'form[action*="handler=Close"] button[type=submit]');
   check(page.url().includes('/account/closed'), `closing went to ${page.url()}`);
   const app = await owner.context.request.get('/en/app', { maxRedirects: 0 });
   check(app.status() === 302, 'the closed business still opens');
+
+  const mail = await mailTo(owner.email, before, /closed-download/);
+  check(/deleted on/.test(mail), 'the closing email does not say when the records are deleted');
+  const link = linkIn(mail, '/en/closed-download/');
+  const download = await open(visitor, link);
+  const records = download.locator('#closed-download');
+  check(await records.count() === 1, 'the link in the closing email does not offer the download');
+  const copy = await (await fetchAs(visitor, await records.getAttribute('href'), 'application/zip')).body();
+  check(copy.subarray(0, 2).toString() === 'PK', 'the copy of the records is not a ZIP');
+  const wrong = await open(visitor, link.replace(/closed-download\/[^/?#]+/, 'closed-download/not-a-real-token'));
+  check(await wrong.locator('#closed-download').count() === 0, 'a made-up link offers a download');
 }, ['Sign up and set up the business']);
 
 // --- Run ---

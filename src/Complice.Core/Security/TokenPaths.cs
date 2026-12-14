@@ -4,7 +4,7 @@ namespace Complice.Core.Security;
 
 /// <summary>
 /// The addresses whose path carries a link token: an employee's signing link, the email preferences link, the calendar
-/// feed and the newsletter confirm and unsubscribe links. <see cref="Mask"/> replaces the token with "{token}" wherever
+/// feed, the newsletter confirm and unsubscribe links, and the closing email's download link. <see cref="Mask"/> replaces the token with "{token}" wherever
 /// such a path is kept (telemetry, the error log, the error email), so a stored address never opens anything.
 /// The same rules are in src/Complice.Database/Seed/MaskTokenPaths.sql for rows saved before.
 /// </summary>
@@ -12,10 +12,11 @@ public static partial class TokenPaths
 {
     public const string Placeholder = "{token}";
 
-    // "/{lang}/sign/…", "/{lang}/email-preferences/…", "/{lang}/news/confirm/…", "/{lang}/news/unsubscribe/…" (the
-    // language is optional, so a path without it is masked too), and "/calendar/….ics". The token ends at the next
+    // "/{lang}/sign/…", "/{lang}/email-preferences/…", "/{lang}/news/confirm/…", "/{lang}/news/unsubscribe/…" and
+    // "/{lang}/closed-download/…" (the language is optional, so a path without it is masked too), and "/calendar/….ics".
+    // MaskTokenPaths.sql does not list closed-download: no saved row predates that address. The token ends at the next
     // "/", "?", "#", space or quote; in the calendar address also at the "." of ".ics".
-    [GeneratedRegex(@"(?<prefix>/(?:[a-z]{2}/)?(?:sign|email-preferences|news/confirm|news/unsubscribe)/)(?!\{token\}(?:[/?#\s""'<>]|$))[^/?#\s""'<>]+",
+    [GeneratedRegex(@"(?<prefix>/(?:[a-z]{2}/)?(?:sign|email-preferences|news/confirm|news/unsubscribe|closed-download)/)(?!\{token\}(?:[/?#\s""'<>]|$))[^/?#\s""'<>]+",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex PageToken();
 

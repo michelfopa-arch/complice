@@ -172,6 +172,37 @@ public partial class PilotTests : IAsyncLifetime
             Assert.DoesNotMatch(@"\b(15|30)[- ]minute", texts[key]);
     }
 
+    /// <summary>
+    /// QA2-010: what the page offers and asks is what the terms say, in their words: reports and suggestions read first
+    /// (not "go first"), 4 weeks from the first call, quotes without a name, the steps we look at, and the end of the
+    /// pilot (no automatic charge, the 3 choices, either side can end it).
+    /// </summary>
+    [Theory]
+    [InlineData("SharedResource.resx", "English")]
+    [InlineData("SharedResource.fr.resx", "Français (Québec)")]
+    public void The_offer_and_the_asks_are_the_pilot_terms(string file, string section)
+    {
+        var all = File.ReadAllText(Path.Combine(Root(), "docs", "marketing", "pilot-terms.md")).Replace("\r\n", "\n");
+        var start = all.IndexOf("## " + section, StringComparison.Ordinal);
+        var end = all.IndexOf("\n## ", start + 3, StringComparison.Ordinal);
+        var terms = Plain(end < 0 ? all[start..] : all[start..end]);
+        var texts = Texts(file);
+        foreach (var key in new[] { "PilotGet1", "PilotGet2", "PilotGet3", "PilotAsk1", "PilotAsk2", "PilotAsk3", "PilotEnd2", "PilotEnd3" })
+            Assert.True(terms.Contains(Plain(texts[key]), StringComparison.Ordinal),
+                $"{file} {key} is not the terms' wording: {texts[key]}");
+        foreach (var key in new[] { "PilotAsk4", "PilotAsk5", "PilotEnd1" })
+            Assert.False(string.IsNullOrWhiteSpace(texts[key]));
+        Assert.Matches("without your name|sans votre nom", texts["PilotAsk4"]);
+        Assert.Matches("which steps|quelles étapes", texts["PilotAsk5"]);
+        Assert.Matches("No automatic charge|Aucun prélèvement automatique", texts["PilotEnd1"]);
+        Assert.DoesNotMatch("go first|passent en premier|testimonial|témoignage", string.Join(" ", KeysUsed().Where(texts.ContainsKey).Select(k => texts[k])));
+        Assert.Contains("PilotEnd3", Web("Pages", "Pilot.cshtml"));
+    }
+
+    /// <summary>The words without markdown, quotes or line breaks, with plain spaces.</summary>
+    private static string Plain(string text) =>
+        Regex.Replace(text.Replace("**", "").Replace(' ', ' ').Replace("“", "\"").Replace("”", "\""), @"\s+", " ");
+
     [Theory]
     [InlineData("SharedResource.resx", "pilot")]
     [InlineData("SharedResource.fr.resx", "programme pilote")]

@@ -367,7 +367,7 @@
     <value>Personnel</value>
   </data>
   <data name="EmployeesIntro" xml:space="preserve">
-    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent vos politiques au moyen d'un lien envoyé par courriel, sans compte à créer.</value>
+    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent vos politiques au moyen d'un lien envoyé par courriel ou par texto, d'un code QR ou sur papier, sans compte à créer.</value>
   </data>
   <data name="AddEmployeeTitle" xml:space="preserve">
     <value>Ajouter un membre du personnel</value>
@@ -436,7 +436,7 @@
     <value>Signatures du personnel</value>
   </data>
   <data name="SignaturesCount" xml:space="preserve">
-    <value>{0} sur {1} ont signé</value>
+    <value>{0} sur {1} {0:plural:a|ont} signé</value>
   </data>
   <data name="SignedOn" xml:space="preserve">
     <value>Signature reçue le {0}</value>
@@ -446,6 +446,9 @@
   </data>
   <data name="RequestedOn" xml:space="preserve">
     <value>demande envoyée le {0}</value>
+  </data>
+  <data name="LinkCreatedOn" xml:space="preserve">
+    <value>lien créé le {0}</value>
   </data>
   <data name="RequestSignaturesButton" xml:space="preserve">
     <value>Envoyer un lien de signature au personnel ({0})</value>
@@ -687,11 +690,14 @@
   <data name="PlanFor_plus" xml:space="preserve">
     <value>Pour les entreprises de 25 à 99 personnes employées.</value>
   </data>
+  <data name="PlanSameFeatures" xml:space="preserve">
+    <value>Les mêmes fonctionnalités qu'Essentiel, pour une équipe plus grande.</value>
+  </data>
   <data name="PlanFeaturePolicies" xml:space="preserve">
     <value>Tous les modèles de politiques, mis à jour quand la loi change</value>
   </data>
   <data name="PlanFeatureSignatures" xml:space="preserve">
-    <value>Signatures du personnel au moyen d'un lien envoyé par courriel</value>
+    <value>Signatures du personnel : lien par courriel ou par texto, code QR ou papier</value>
   </data>
   <data name="PlanFeatureBinder" xml:space="preserve">
     <value>Le cahier d&apos;inspection (PDF)</value>
@@ -1564,10 +1570,10 @@
     <value>version anglaise</value>
   </data>
   <data name="Untranslated_fr" xml:space="preserve">
-    <value>Membres du personnel qui lisent cette politique en français : {0}. Certaines réponses ne sont pas encore écrites en français : {1}. D’ici là, la version française les affiche en anglais.</value>
+    <value>Membres du personnel qui lisent cette politique en français : {0}. Certaines réponses ne sont pas encore écrites en français : {1}. D'ici là, la version française les affiche en anglais.</value>
   </data>
   <data name="Untranslated_en" xml:space="preserve">
-    <value>Membres du personnel qui lisent cette politique en anglais : {0}. Certaines réponses ne sont pas encore écrites en anglais : {1}. D’ici là, la version anglaise les affiche en français.</value>
+    <value>Membres du personnel qui lisent cette politique en anglais : {0}. Certaines réponses ne sont pas encore écrites en anglais : {1}. D'ici là, la version anglaise les affiche en français.</value>
   </data>
   <data name="AddTranslation_fr" xml:space="preserve">
     <value>Ajouter les réponses en français</value>
@@ -1774,7 +1780,7 @@
     <value>Aucune affiche ne s&apos;applique à votre entreprise selon vos réponses.</value>
   </data>
   <data name="PostersProgress" xml:space="preserve">
-    <value>{0} sur {1} notées comme affichées</value>
+    <value>{0} sur {1} {0:plural:notée comme affichée|notées comme affichées}</value>
   </data>
   <data name="PosterPostedOn" xml:space="preserve">
     <value>Affichée depuis le {0}</value>
@@ -1861,16 +1867,22 @@
     <value>Premier jour de travail</value>
   </data>
   <data name="StartedOnHint" xml:space="preserve">
-    <value>Sert à suivre ce qu’il faut remettre à une personne nouvellement embauchée, et pour quand.</value>
+    <value>Sert à suivre ce qu'il faut remettre à une personne nouvellement embauchée, et pour quand.</value>
   </data>
   <data name="StartedOnInvalid" xml:space="preserve">
     <value>Entrez un premier jour postérieur à 1950 et à moins d'un an d'aujourd'hui.</value>
+  </data>
+  <data name="StartedOnRequired" xml:space="preserve">
+    <value>Entrez le premier jour de travail de la personne : il indique si elle vient d'être embauchée.</value>
+  </data>
+  <data name="StartedOnApproximate" xml:space="preserve">
+    <value>Pour une personne en poste depuis un moment, une date approximative suffit.</value>
   </data>
   <data name="NewHireTitle" xml:space="preserve">
     <value>Nouvelle embauche</value>
   </data>
   <data name="NewHireNoStart" xml:space="preserve">
-    <value>Ajoutez un premier jour de travail ci-dessous pour suivre ce qu’il faut remettre à cette personne.</value>
+    <value>Ajoutez un premier jour de travail ci-dessous pour suivre ce qu'il faut remettre à cette personne.</value>
   </data>
   <data name="NewHireStarted" xml:space="preserve">
     <value>Premier jour : {0}</value>
@@ -1879,19 +1891,19 @@
     <value>trousse envoyée le {0}</value>
   </data>
   <data name="NewHireStep_esa_poster" xml:space="preserve">
-    <value>Affiche sur les normes d’emploi</value>
+    <value>Affiche sur les normes d'emploi</value>
   </data>
   <data name="NewHireStep_job_info" xml:space="preserve">
-    <value>Renseignements écrits sur l’emploi</value>
+    <value>Renseignements écrits sur l'emploi</value>
   </data>
   <data name="NewHireStepHint_esa_poster" xml:space="preserve">
-    <value>Remettez une copie de l’affiche la plus récente dans les 30 jours suivant le premier jour. Le courriel de la trousse l’inclut.</value>
+    <value>Remettez une copie de l'affiche la plus récente dans les 30 jours suivant le premier jour. Le courriel de la trousse l'inclut.</value>
   </data>
   <data name="NewHireStepHint_job_info" xml:space="preserve">
-    <value>À partir de 25 personnes employées : avant le premier jour si possible, remettez par écrit le nom et les coordonnées de l’entreprise, le salaire de départ, la période et le jour de paie, et les heures prévues.</value>
+    <value>À partir de 25 personnes employées : avant le premier jour si possible, remettez par écrit le nom et les coordonnées de l'entreprise, le salaire de départ, la période et le jour de paie, et les heures prévues.</value>
   </data>
   <data name="NewHireDueOn" xml:space="preserve">
-    <value>à faire d’ici le {0}</value>
+    <value>à faire d'ici le {0}</value>
   </data>
   <data name="NewHireOverdue" xml:space="preserve">
     <value>en retard depuis le {0}</value>
@@ -1909,10 +1921,13 @@
     <value>Changer la date</value>
   </data>
   <data name="NewHirePackTitle" xml:space="preserve">
-    <value>Trousse d’accueil</value>
+    <value>Trousse d'accueil</value>
   </data>
   <data name="NewHirePackHint" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : l’affiche sur les normes d’emploi et un lien pour signer chaque politique qu’elle n’a pas encore signée ({0}).</value>
+    <value>Un courriel à la personne, dans sa langue : l'affiche sur les normes d'emploi et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
+  </data>
+  <data name="NewHirePackHintNoPolicy" xml:space="preserve">
+    <value>Un courriel à la personne, dans sa langue : l'affiche sur les normes d'emploi. Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
   </data>
   <data name="NewHirePackSend" xml:space="preserve">
     <value>Envoyer la trousse</value>
@@ -1921,22 +1936,22 @@
     <value>Renvoyer la trousse</value>
   </data>
   <data name="NewHireAddedBanner" xml:space="preserve">
-    <value>Personne ajoutée. Envoyez-lui la trousse d’accueil ci-dessous.</value>
+    <value>Personne ajoutée. Envoyez-lui la trousse d'accueil ci-dessous.</value>
   </data>
   <data name="NewHireNoEmail" xml:space="preserve">
     <value>Ajoutez une adresse courriel pour envoyer la trousse.</value>
   </data>
   <data name="NewHirePackSent" xml:space="preserve">
-    <value>Trousse envoyée. L’affiche est notée comme remise aujourd’hui.</value>
+    <value>Trousse envoyée. L'affiche est notée comme remise aujourd'hui.</value>
   </data>
   <data name="NewHireStepSaved" xml:space="preserve">
     <value>Étape enregistrée.</value>
   </data>
   <data name="NewHireStepDateInvalid" xml:space="preserve">
-    <value>Entrez une date qui n’est pas dans le futur.</value>
+    <value>Entrez une date qui n'est pas dans le futur.</value>
   </data>
   <data name="PlanRequiredNewHire" xml:space="preserve">
-    <value>L’envoi de la trousse d’accueil fait partie du forfait payant.</value>
+    <value>L'envoi de la trousse d'accueil fait partie du forfait payant.</value>
   </data>
   <data name="PackEmailSubject" xml:space="preserve">
     <value>Bienvenue chez {0} : documents pour vos premiers jours</value>
@@ -1951,7 +1966,7 @@
     <value>Vos droits au travail</value>
   </data>
   <data name="PackEmailPosterText" xml:space="preserve">
-    <value>L’affiche du ministère du Travail de l’Ontario explique vos droits selon la Loi sur les normes d’emploi. Consultez-la ou téléchargez-la ici :</value>
+    <value>L'affiche du ministère du Travail de l'Ontario explique vos droits selon la Loi sur les normes d'emploi. Consultez-la ou téléchargez-la ici :</value>
   </data>
   <data name="PackEmailPoliciesTitle" xml:space="preserve">
     <value>Nos politiques à lire et à signer</value>
@@ -1963,7 +1978,7 @@
     <value>Nouvelles embauches</value>
   </data>
   <data name="ReminderNewHireItem" xml:space="preserve">
-    <value>{0} : {1}, à faire d’ici le {2}</value>
+    <value>{0} : {1}, à faire d'ici le {2}</value>
   </data>
   <data name="ReminderNewHireLateItem" xml:space="preserve">
     <value>{0} : {1}, en retard depuis le {2}</value>
@@ -1978,13 +1993,16 @@
     <value>Dès la première journée, avant le début du travail : informez la personne des risques liés à son travail et de la façon de le faire en sécurité, puis assurez la formation et la supervision nécessaires.</value>
   </data>
   <data name="NewHirePackHintQuebec" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique qu’elle n’a pas encore signée ({0}).</value>
+    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
+  </data>
+  <data name="NewHirePackHintNoPolicyQuebec" xml:space="preserve">
+    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail. Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
   </data>
   <data name="NewHirePackSentQuebec" xml:space="preserve">
     <value>Trousse envoyée.</value>
   </data>
   <data name="PackEmailIntroQuebec" xml:space="preserve">
-    <value>Bienvenue chez {0}. Voici de l’information pour vos premiers jours et nos politiques à lire.</value>
+    <value>Bienvenue chez {0}. Voici de l'information pour vos premiers jours et nos politiques à lire.</value>
   </data>
   <data name="PackEmailRightsTextQuebec" xml:space="preserve">
     <value>La CNESST explique vos droits et vos obligations au travail, notamment en santé et en sécurité :</value>
@@ -1996,7 +2014,7 @@
     <value>Équipe</value>
   </data>
   <data name="TeamIntro" xml:space="preserve">
-    <value>Les personnes qui se connectent pour cette entreprise. La personne propriétaire peut inviter jusqu’à {0} gestionnaires, qui peuvent tout faire sauf la facturation et la gestion de l’équipe.</value>
+    <value>Les personnes qui se connectent pour cette entreprise. La personne propriétaire peut inviter jusqu'à {0} gestionnaires, qui peuvent tout faire sauf la facturation et la gestion de l'équipe.</value>
   </data>
   <data name="TeamRoleOwner" xml:space="preserve">
     <value>Propriétaire</value>
@@ -2008,10 +2026,10 @@
     <value>vous</value>
   </data>
   <data name="TeamPending" xml:space="preserve">
-    <value>Invitation envoyée, valide jusqu’au {0}</value>
+    <value>Invitation envoyée, valide jusqu'au {0}</value>
   </data>
   <data name="TeamCancelInvite" xml:space="preserve">
-    <value>Annuler l’invitation</value>
+    <value>Annuler l'invitation</value>
   </data>
   <data name="TeamRemove" xml:space="preserve">
     <value>Retirer</value>
@@ -2032,7 +2050,7 @@
     <value>Langue du courriel</value>
   </data>
   <data name="TeamInviteButton" xml:space="preserve">
-    <value>Envoyer l’invitation</value>
+    <value>Envoyer l'invitation</value>
   </data>
   <data name="TeamInviteSent" xml:space="preserve">
     <value>Invitation envoyée à {0}.</value>
@@ -2041,7 +2059,7 @@
     <value>Invitation annulée.</value>
   </data>
   <data name="TeamRemoved" xml:space="preserve">
-    <value>Cette personne n’a plus accès à l’entreprise.</value>
+    <value>Cette personne n'a plus accès à l'entreprise.</value>
   </data>
   <data name="TeamNothingChanged" xml:space="preserve">
     <value>Rien à changer : la liste était déjà à jour.</value>
@@ -2050,19 +2068,19 @@
     <value>Cette adresse sert déjà à se connecter pour une autre entreprise. Pour l'instant, une personne ne peut appartenir qu'à une seule entreprise.</value>
   </data>
   <data name="TeamAlreadyMember" xml:space="preserve">
-    <value>Cette personne a déjà accès à l’entreprise.</value>
+    <value>Cette personne a déjà accès à l'entreprise.</value>
   </data>
   <data name="TeamUserLimit" xml:space="preserve">
-    <value>L’entreprise a atteint son nombre de gestionnaires. Retirez une personne ou annulez une invitation pour inviter quelqu’un d’autre.</value>
+    <value>L'entreprise a atteint son nombre de gestionnaires. Retirez une personne ou annulez une invitation pour inviter quelqu'un d'autre.</value>
   </data>
   <data name="OwnerOnlyTeam" xml:space="preserve">
     <value>Seule la personne propriétaire peut inviter ou retirer des personnes.</value>
   </data>
   <data name="OwnerOnlyBilling" xml:space="preserve">
-    <value>Seule la personne propriétaire de l’entreprise gère le forfait et le paiement.</value>
+    <value>Seule la personne propriétaire de l'entreprise gère le forfait et le paiement.</value>
   </data>
   <data name="PlanRequiredTeam" xml:space="preserve">
-    <value>L’invitation d’une personne gestionnaire fait partie du forfait payant.</value>
+    <value>L'invitation d'une personne gestionnaire fait partie du forfait payant.</value>
   </data>
   <data name="InviteEmailSubject" xml:space="preserve">
     <value>Joignez-vous à {0} sur Complice</value>
@@ -2071,7 +2089,7 @@
     <value>{0} vous invite à aider {1} à respecter les règles du travail de l'Ontario sur Complice.</value>
   </data>
   <data name="InviteEmailButton" xml:space="preserve">
-    <value>Rejoindre l’entreprise</value>
+    <value>Rejoindre l'entreprise</value>
   </data>
   <data name="InviteEmailExpires" xml:space="preserve">
     <value>Le lien est valide 7 jours et une seule fois. Ne transférez pas ce courriel : le lien vous connecte.</value>
@@ -2092,7 +2110,7 @@
     <value>Rejoindre et me connecter</value>
   </data>
   <data name="InviteExpired" xml:space="preserve">
-    <value>Cette invitation n’est plus valide. Elle a peut-être expiré, déjà servi ou été annulée. Demandez à la personne propriétaire de vous inviter de nouveau.</value>
+    <value>Cette invitation n'est plus valide. Elle a peut-être expiré, déjà servi ou été annulée. Demandez à la personne propriétaire de vous inviter de nouveau.</value>
   </data>
   <data name="InviteOtherBusiness" xml:space="preserve">
     <value>Cette adresse sert déjà à se connecter pour une autre entreprise. Pour l'instant, une personne ne peut appartenir qu'à une seule entreprise.</value>
@@ -2479,13 +2497,13 @@
     <value>Continuer avec Microsoft</value>
   </data>
   <data name="SignInProvidersNote" xml:space="preserve">
-    <value>Google ou Microsoft nous confirme seulement votre adresse courriel. Rien d’autre de ce compte n’est conservé.</value>
+    <value>Google ou Microsoft nous confirme seulement votre adresse courriel. Rien d'autre de ce compte n'est conservé.</value>
   </data>
   <data name="SignInExternalUnverified" xml:space="preserve">
-    <value>Ce compte ne nous a pas donné d’adresse courriel vérifiée. Utilisez plutôt le code par courriel ci-dessus.</value>
+    <value>Ce compte ne nous a pas donné d'adresse courriel vérifiée. Utilisez plutôt le code par courriel ci-dessus.</value>
   </data>
   <data name="SignInExternalFailed" xml:space="preserve">
-    <value>La connexion avec ce compte n’a pas fonctionné. Réessayez, ou utilisez le code par courriel ci-dessus.</value>
+    <value>La connexion avec ce compte n'a pas fonctionné. Réessayez, ou utilisez le code par courriel ci-dessus.</value>
   </data>
   <data name="NavAccount" xml:space="preserve">
     <value>Mon compte</value>
@@ -2542,10 +2560,58 @@
     <value>Votre abonnement est annulé maintenant. Le mois déjà commencé n&apos;est pas remboursé.</value>
   </data>
   <data name="AccountCloseDelete" xml:space="preserve">
-    <value>Tous les dossiers et fichiers sont supprimés après {0} jours. D&apos;ici là, vous pouvez nous écrire pour en obtenir une copie.</value>
+    <value>Tous les dossiers et fichiers sont supprimés après {0} jours. D'ici là, le lien du courriel de fermeture permet d'en télécharger une copie.</value>
   </data>
   <data name="AccountCloseExportFirst" xml:space="preserve">
-    <value>Téléchargez d&apos;abord vos données : la fermeture est définitive.</value>
+    <value>Téléchargez d'abord vos preuves : la fermeture est définitive.</value>
+  </data>
+  <data name="AccountCloseKeepTitle" xml:space="preserve">
+    <value>Avant de fermer : gardez vos preuves</value>
+  </data>
+  <data name="AccountCloseKeepText" xml:space="preserve">
+    <value>Lors d'une inspection, ou à la demande d'une personne qui a travaillé pour vous, vous pourriez devoir montrer ces preuves après la fermeture. Téléchargez-les maintenant :</value>
+  </data>
+  <data name="AccountCloseBinderButton" xml:space="preserve">
+    <value>Télécharger le cahier (PDF de toutes les preuves)</value>
+  </data>
+  <data name="AccountCloseZipButton" xml:space="preserve">
+    <value>Télécharger tous les dossiers (ZIP)</value>
+  </data>
+  <data name="AccountCloseBinderPlan" xml:space="preserve">
+    <value>Le cahier est inclus dans les forfaits; le fichier ZIP contient tous les dossiers, les politiques et les fichiers de preuve.</value>
+  </data>
+  <data name="AccountCloseEmailNote" xml:space="preserve">
+    <value>Après la fermeture, nous vous envoyons par courriel un lien qui permet de télécharger vos dossiers jusqu'à leur suppression.</value>
+  </data>
+  <data name="ClosingEmailSubject" xml:space="preserve">
+    <value>Fermeture de {0} : téléchargez vos dossiers avant le {1}</value>
+  </data>
+  <data name="ClosingEmailIntro" xml:space="preserve">
+    <value>Vous avez fermé {0} dans Complice. Plus personne ne peut s'y connecter.</value>
+  </data>
+  <data name="ClosingEmailDelete" xml:space="preserve">
+    <value>Tous ses dossiers et fichiers seront supprimés le {0}, {1} {1:plural:jour|jours} après la fermeture. Ensuite, rien ne pourra être récupéré.</value>
+  </data>
+  <data name="ClosingEmailDownload" xml:space="preserve">
+    <value>D'ici là, ce lien permet de télécharger une copie de tous vos dossiers : un fichier ZIP avec vos politiques, les signatures, les registres et les fichiers de preuve.</value>
+  </data>
+  <data name="ClosingEmailButton" xml:space="preserve">
+    <value>Télécharger mes dossiers</value>
+  </data>
+  <data name="ClosingEmailKeep" xml:space="preserve">
+    <value>Gardez ce courriel pour vous : le lien donne accès aux dossiers de votre entreprise sans connexion.</value>
+  </data>
+  <data name="ClosingEmailFooter" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que vous avez fermé {0} dans Complice.</value>
+  </data>
+  <data name="ClosedDownloadTitle" xml:space="preserve">
+    <value>Télécharger vos dossiers</value>
+  </data>
+  <data name="ClosedDownloadText" xml:space="preserve">
+    <value>Cette entreprise est fermée. Ses dossiers et fichiers seront supprimés le {0}. D'ici là, téléchargez-en une copie :</value>
+  </data>
+  <data name="ClosedDownloadGone" xml:space="preserve">
+    <value>Ce lien ne fonctionne plus : les dossiers de cette entreprise ont été supprimés, ou le lien n'est pas valide.</value>
   </data>
   <data name="AccountCloseTypeName" xml:space="preserve">
     <value>Pour confirmer, tapez le nom de l&apos;entreprise : {0}</value>
@@ -2629,7 +2695,7 @@
     <value>Votre compte est supprimé</value>
   </data>
   <data name="ClosedBusinessText" xml:space="preserve">
-    <value>Plus personne ne peut s&apos;y connecter. Ses dossiers et fichiers seront supprimés dans {0} jours.</value>
+    <value>Plus personne ne peut s'y connecter. Ses dossiers et fichiers seront supprimés dans {0} jours. D'ici là, le lien du courriel que nous venons de vous envoyer permet d'en télécharger une copie.</value>
   </data>
   <data name="ClosedAccountText" xml:space="preserve">
     <value>Vous ne pouvez plus vous connecter avec ce compte.</value>
@@ -2821,7 +2887,7 @@
     <value>Démarrer en 4 étapes</value>
   </data>
   <data name="ChecklistProgress" xml:space="preserve">
-    <value>{0} sur {1} terminées</value>
+    <value>{0} sur {1} {0:plural:terminée|terminées}</value>
   </data>
   <data name="ChecklistStep_answer" xml:space="preserve">
     <value>Répondre aux questions sur votre entreprise</value>
@@ -3040,7 +3106,7 @@
     <value>Événement</value>
   </data>
   <data name="AdminColToday" xml:space="preserve">
-    <value>Aujourd’hui</value>
+    <value>Aujourd'hui</value>
   </data>
   <data name="AdminCol7Days" xml:space="preserve">
     <value>7 jours</value>
@@ -3076,7 +3142,7 @@
     <value>Erreurs</value>
   </data>
   <data name="AdminErrorsHelp" xml:space="preserve">
-    <value>Erreurs enregistrées par l’application, regroupées par type. Une nouvelle erreur est envoyée par courriel aux adresses de l’exploitation, au plus une fois par heure par type. Marquez-la corrigée une fois réglée : si elle revient, elle se rouvre et un nouveau courriel est envoyé. Conservées 30 jours après la dernière occurrence.</value>
+    <value>Erreurs enregistrées par l'application, regroupées par type. Une nouvelle erreur est envoyée par courriel aux adresses de l'exploitation, au plus une fois par heure par type. Marquez-la corrigée une fois réglée : si elle revient, elle se rouvre et un nouveau courriel est envoyé. Conservées 30 jours après la dernière occurrence.</value>
   </data>
   <data name="AdminErrorOpen" xml:space="preserve">
     <value>Ouverte</value>
@@ -3124,10 +3190,10 @@
     <value>Un problème est survenu</value>
   </data>
   <data name="ErrorText" xml:space="preserve">
-    <value>La page n’a pas pu s’afficher. Le problème a été enregistré et nous allons l’examiner. Réessayez dans quelques minutes.</value>
+    <value>La page n'a pas pu s'afficher. Le problème a été enregistré et nous allons l'examiner. Réessayez dans quelques minutes.</value>
   </data>
   <data name="ErrorHome" xml:space="preserve">
-    <value>Page d’accueil</value>
+    <value>Page d'accueil</value>
   </data>
   <data name="ErrorReference" xml:space="preserve">
     <value>Référence : {0}</value>
@@ -3156,7 +3222,7 @@
     <value>Vous travaillez dans le dossier d'une entreprise cliente : {0}.</value>
   </data>
   <data name="ClientBarSwitch" xml:space="preserve">
-    <value>Changer d’entreprise</value>
+    <value>Changer d'entreprise</value>
   </data>
   <data name="BillingCoveredBy" xml:space="preserve">
     <value>Couvert par {0}</value>
@@ -3180,13 +3246,13 @@
     <value>Créer votre cabinet</value>
   </data>
   <data name="PracticeFeatureOneSignIn" xml:space="preserve">
-    <value>Une seule connexion pour un maximum de {0} entreprises clientes : passez de l’une à l’autre en un clic.</value>
+    <value>Une seule connexion pour un maximum de {0} entreprises clientes : passez de l'une à l'autre en un clic.</value>
   </data>
   <data name="PracticeFeatureClientsPay" xml:space="preserve">
     <value>Vos entreprises clientes ont accès à toutes les fonctionnalités et ne paient rien tant que votre abonnement est actif.</value>
   </data>
   <data name="PracticeFeatureBothWays" xml:space="preserve">
-    <value>Créez vous-même une entreprise cliente et remettez-la à la personne propriétaire par courriel, ou acceptez l’invitation d’une entreprise.</value>
+    <value>Créez vous-même une entreprise cliente et remettez-la à la personne propriétaire par courriel, ou acceptez l'invitation d'une entreprise.</value>
   </data>
   <data name="PracticeName" xml:space="preserve">
     <value>Nom du cabinet</value>
@@ -3213,13 +3279,13 @@
     <value>Cette entreprise ne fait pas partie de vos clients.</value>
   </data>
   <data name="PracticeRemoveNameMismatch" xml:space="preserve">
-    <value>Le nom tapé ne correspond pas à l’entreprise. Rien n’a été fermé.</value>
+    <value>Le nom tapé ne correspond pas à l'entreprise. Rien n'a été fermé.</value>
   </data>
   <data name="PracticeClientRemoved" xml:space="preserve">
-    <value>L’entreprise ne fait plus partie de vos clients. La personne propriétaire garde tout.</value>
+    <value>L'entreprise ne fait plus partie de vos clients. La personne propriétaire garde tout.</value>
   </data>
   <data name="PracticeClientClosed" xml:space="preserve">
-    <value>L’entreprise est fermée. Ses données seront supprimées dans 30 jours.</value>
+    <value>L'entreprise est fermée. Ses données seront supprimées dans 30 jours.</value>
   </data>
   <data name="ClientsPlanActive" xml:space="preserve">
     <value>Forfait comptable, {0}, actif</value>
@@ -3237,7 +3303,7 @@
     <value>Votre cabinet a {0} clients, le maximum du forfait. Retirez-en un pour en ajouter un autre.</value>
   </data>
   <data name="ClientsNone" xml:space="preserve">
-    <value>Aucun client pour l’instant. Ajoutez-en un, ou demandez à une entreprise de vous inviter depuis sa page Équipe.</value>
+    <value>Aucun client pour l'instant. Ajoutez-en un, ou demandez à une entreprise de vous inviter depuis sa page Équipe.</value>
   </data>
   <data name="ClientsOpenNow" xml:space="preserve">
     <value>Ouverte</value>
@@ -3258,10 +3324,10 @@
     <value>Retirer de mes clients</value>
   </data>
   <data name="ClientsRemoveHint" xml:space="preserve">
-    <value>{0} garde tous ses dossiers; vous ne l’ouvrirez plus, et votre forfait cessera de la couvrir.</value>
+    <value>{0} garde tous ses dossiers; vous ne l'ouvrirez plus, et votre forfait cessera de la couvrir.</value>
   </data>
   <data name="ClientsRemoveCloseHint" xml:space="preserve">
-    <value>Cette entreprise n’a pas encore de propriétaire : la retirer la ferme. Plus personne ne pourra l’ouvrir, et ses données seront supprimées dans {0} jours.</value>
+    <value>Cette entreprise n'a pas encore de propriétaire : la retirer la ferme. Plus personne ne pourra l'ouvrir, et ses données seront supprimées dans {0} jours.</value>
   </data>
   <data name="ClientsRemoveButton" xml:space="preserve">
     <value>Retirer</value>
@@ -3270,16 +3336,16 @@
     <value>Revenir à ma propre entreprise</value>
   </data>
   <data name="ClientsCloseClient" xml:space="preserve">
-    <value>Quitter l’entreprise du client</value>
+    <value>Quitter l'entreprise du client</value>
   </data>
   <data name="ClientsInvitedHint" xml:space="preserve">
-    <value>Une entreprise qui utilise déjà Complice peut vous inviter depuis sa page Équipe. Elle s’ajoute à vos clients quand vous acceptez.</value>
+    <value>Une entreprise qui utilise déjà Complice peut vous inviter depuis sa page Équipe. Elle s'ajoute à vos clients quand vous acceptez.</value>
   </data>
   <data name="ClientSetupTitle" xml:space="preserve">
     <value>Créer une entreprise cliente</value>
   </data>
   <data name="ClientSetupIntro" xml:space="preserve">
-    <value>Quelques questions sur l’entreprise de votre client. Les réponses déterminent les obligations qu’elle voit. Vous pourrez ensuite la remettre à la personne propriétaire.</value>
+    <value>Quelques questions sur l'entreprise de votre client. Les réponses déterminent les obligations qu'elle voit. Vous pourrez ensuite la remettre à la personne propriétaire.</value>
   </data>
   <data name="BusinessAccountantHint" xml:space="preserve">
     <value>Comptable au service de plusieurs entreprises?</value>
@@ -3288,7 +3354,7 @@
     <value>Créez plutôt un cabinet.</value>
   </data>
   <data name="AccountRemoveClientsFirst" xml:space="preserve">
-    <value>Votre cabinet a encore des clients. Remettez-les ou retirez-les d’abord dans la page Clients.</value>
+    <value>Votre cabinet a encore des clients. Remettez-les ou retirez-les d'abord dans la page Clients.</value>
   </data>
   <data name="TeamRoleAccountant" xml:space="preserve">
     <value>Comptable</value>
@@ -3300,10 +3366,10 @@
     <value>Cette entreprise a déjà une personne propriétaire.</value>
   </data>
   <data name="TeamHandOverTitle" xml:space="preserve">
-    <value>Remettre l’entreprise à la personne propriétaire</value>
+    <value>Remettre l'entreprise à la personne propriétaire</value>
   </data>
   <data name="TeamHandOverHint" xml:space="preserve">
-    <value>La personne propriétaire reçoit un lien par courriel. Une fois l’invitation acceptée, cette personne gère l’entreprise, son équipe et sa facturation; vous continuez d’y travailler comme comptable.</value>
+    <value>La personne propriétaire reçoit un lien par courriel. Une fois l'invitation acceptée, cette personne gère l'entreprise, son équipe et sa facturation; vous continuez d'y travailler comme comptable.</value>
   </data>
   <data name="TeamHandOverButton" xml:space="preserve">
     <value>Envoyer à la personne propriétaire</value>
@@ -3312,7 +3378,7 @@
     <value>Inviter votre comptable</value>
   </data>
   <data name="TeamAccountantHint" xml:space="preserve">
-    <value>Votre comptable pourra alors ouvrir cette entreprise avec sa propre connexion. Si son cabinet a le forfait comptable, ce forfait couvre cette entreprise et vous n’avez rien à payer.</value>
+    <value>Votre comptable pourra alors ouvrir cette entreprise avec sa propre connexion. Si son cabinet a le forfait comptable, ce forfait couvre cette entreprise et vous n'avez rien à payer.</value>
   </data>
   <data name="TeamAccountantButton" xml:space="preserve">
     <value>Inviter votre comptable</value>
@@ -3339,7 +3405,7 @@
     <value>Trousse de plainte pour harcèlement</value>
   </data>
   <data name="ComplaintsIntro" xml:space="preserve">
-    <value>Que faire quand une personne signale du harcèlement au travail : les étapes, l’échéancier, des formulaires à imprimer et un suivi privé des dates clés. Information, pas un avis juridique.</value>
+    <value>Que faire quand une personne signale du harcèlement au travail : les étapes, l'échéancier, des formulaires à imprimer et un suivi privé des dates clés. Information, pas un avis juridique.</value>
   </data>
   <data name="ComplaintsStepsTitle" xml:space="preserve">
     <value>Les étapes</value>
@@ -3348,13 +3414,13 @@
     <value>Échéancier</value>
   </data>
   <data name="ComplaintsTimelineInvestigation" xml:space="preserve">
-    <value>Terminer l’enquête dans les {0} jours civils suivant la réception de la plainte, sauf circonstances atténuantes.</value>
+    <value>Terminer l'enquête dans les {0} jours civils suivant la réception de la plainte, sauf circonstances atténuantes.</value>
   </data>
   <data name="ComplaintsTimelineResults" xml:space="preserve">
-    <value>Communiquer par écrit les résultats et toute mesure corrective aux deux personnes dans les {0} jours suivant la fin de l’enquête.</value>
+    <value>Communiquer par écrit les résultats et toute mesure corrective aux deux personnes dans les {0} jours suivant la fin de l'enquête.</value>
   </data>
   <data name="ComplaintsTimelineReprisal" xml:space="preserve">
-    <value>En aucun cas une personne ne peut être pénalisée pour avoir porté plainte de bonne foi ou participé à l’enquête.</value>
+    <value>En aucun cas une personne ne peut être pénalisée pour avoir porté plainte de bonne foi ou participé à l'enquête.</value>
   </data>
   <data name="ComplaintsTimelineSource" xml:space="preserve">
     <value>La loi (Loi sur la santé et la sécurité au travail, art. 32.0.7) exige une enquête appropriée aux circonstances et des résultats par écrit. Les délais de 90 et de 10 jours viennent du Code de pratique du ministère en matière de harcèlement au travail : des lignes directrices, pas un délai légal.</value>
@@ -3369,7 +3435,7 @@
     <value>Formulaire de plainte</value>
   </data>
   <data name="ComplaintForm_interview" xml:space="preserve">
-    <value>Notes d’entrevue</value>
+    <value>Notes d'entrevue</value>
   </data>
   <data name="ComplaintForm_results-complainant" xml:space="preserve">
     <value>Lettre de résultats à la personne qui a porté plainte</value>
@@ -3378,16 +3444,16 @@
     <value>Lettre de résultats à la personne visée par la plainte</value>
   </data>
   <data name="ComplaintForm_file-checklist" xml:space="preserve">
-    <value>Liste de contrôle du dossier d’enquête</value>
+    <value>Liste de contrôle du dossier d'enquête</value>
   </data>
   <data name="ComplaintsPaidOnly" xml:space="preserve">
-    <value>Les formulaires et le suivi des dossiers sont inclus dans les forfaits payants et l’essai gratuit.</value>
+    <value>Les formulaires et le suivi des dossiers sont inclus dans les forfaits payants et l'essai gratuit.</value>
   </data>
   <data name="ComplaintsCasesTitle" xml:space="preserve">
     <value>Dossiers</value>
   </data>
   <data name="ComplaintsOwnerOnly" xml:space="preserve">
-    <value>Seule la personne propriétaire de l’entreprise voit les dossiers de plainte.</value>
+    <value>Seule la personne propriétaire de l'entreprise voit les dossiers de plainte.</value>
   </data>
   <data name="ComplaintsCasesHint" xml:space="preserve">
     <value>Utilisez une référence sans nom, par exemple 2026-01. Complice ne garde que les dates et vous rappelle la prochaine étape.</value>
@@ -3399,13 +3465,13 @@
     <value>Reçue le {0}</value>
   </data>
   <data name="CaseNext_StartInvestigation" xml:space="preserve">
-    <value>Commencer l’enquête; viser la fin pour le {0}</value>
+    <value>Commencer l'enquête; viser la fin pour le {0}</value>
   </data>
   <data name="CaseNext_FinishInvestigation" xml:space="preserve">
-    <value>Terminer l’enquête d’ici le {0}</value>
+    <value>Terminer l'enquête d'ici le {0}</value>
   </data>
   <data name="CaseNext_SendResults" xml:space="preserve">
-    <value>Envoyer les résultats par écrit d’ici le {0}</value>
+    <value>Envoyer les résultats par écrit d'ici le {0}</value>
   </data>
   <data name="CaseLate_StartInvestigation" xml:space="preserve">
     <value>Enquête non commencée; la cible était le {0}</value>
@@ -3447,7 +3513,7 @@
     <value>À déterminer</value>
   </data>
   <data name="CaseInvestigatorInternal" xml:space="preserve">
-    <value>Une personne de l’entreprise</value>
+    <value>Une personne de l'entreprise</value>
   </data>
   <data name="CaseInvestigatorExternal" xml:space="preserve">
     <value>Une personne externe</value>
@@ -3456,10 +3522,10 @@
     <value>Plainte reçue le</value>
   </data>
   <data name="CaseStartedOn" xml:space="preserve">
-    <value>Début de l’enquête</value>
+    <value>Début de l'enquête</value>
   </data>
   <data name="CaseEndedOn" xml:space="preserve">
-    <value>Fin de l’enquête</value>
+    <value>Fin de l'enquête</value>
   </data>
   <data name="CaseSentOn" xml:space="preserve">
     <value>Résultats envoyés par écrit</value>
@@ -3492,13 +3558,13 @@
     <value>Plaintes de harcèlement</value>
   </data>
   <data name="ReminderComplaint_StartInvestigation" xml:space="preserve">
-    <value>Dossier {0} : commencer l’enquête (cible : {1})</value>
+    <value>Dossier {0} : commencer l'enquête (cible : {1})</value>
   </data>
   <data name="ReminderComplaint_FinishInvestigation" xml:space="preserve">
-    <value>Dossier {0} : terminer l’enquête d’ici le {1}</value>
+    <value>Dossier {0} : terminer l'enquête d'ici le {1}</value>
   </data>
   <data name="ReminderComplaint_SendResults" xml:space="preserve">
-    <value>Dossier {0} : envoyer les résultats par écrit d’ici le {1}</value>
+    <value>Dossier {0} : envoyer les résultats par écrit d'ici le {1}</value>
   </data>
   <data name="ReminderComplaintLate_StartInvestigation" xml:space="preserve">
     <value>Dossier {0} : enquête non commencée, la cible était le {1}</value>
@@ -3510,7 +3576,7 @@
     <value>Dossier {0} : résultats attendus le {1}</value>
   </data>
   <data name="ComplaintFormCase" xml:space="preserve">
-    <value>Remplir à partir d’un dossier</value>
+    <value>Remplir à partir d'un dossier</value>
   </data>
   <data name="ComplaintFormNoCase" xml:space="preserve">
     <value>Aucun dossier (formulaire vierge)</value>
@@ -3552,10 +3618,10 @@
     <value>Au mois, {0}</value>
   </data>
   <data name="BillingYearly" xml:space="preserve">
-    <value>À l’année, {0} : deux mois gratuits</value>
+    <value>À l'année, {0} : deux mois gratuits</value>
   </data>
   <data name="ClientsSubscribeButton" xml:space="preserve">
-    <value>S’abonner</value>
+    <value>S'abonner</value>
   </data>
   <data name="Tagline__QC" xml:space="preserve">
     <value>Votre complice en conformité pour les employeurs du {0}.</value>
@@ -3573,34 +3639,34 @@
     <value>Règles du travail pour les employeurs du {0}</value>
   </data>
   <data name="PublicRulesDescription__QC" xml:space="preserve">
-    <value>Les règles de normes du travail, de santé et de sécurité, d’équité salariale, de langue française et de protection des renseignements personnels pour les employeurs du {0}, en langage clair, avec à qui chacune s’applique et sa source officielle.</value>
+    <value>Les règles de normes du travail, de santé et de sécurité, d'équité salariale, de langue française et de protection des renseignements personnels pour les employeurs du {0}, en langage clair, avec à qui chacune s'applique et sa source officielle.</value>
   </data>
   <data name="PublicRulesIntro__QC" xml:space="preserve">
-    <value>Les règles qui peuvent s’appliquer à une entreprise ayant du personnel au {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
+    <value>Les règles qui peuvent s'appliquer à une entreprise ayant du personnel au {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
   </data>
   <data name="QuizDescription__QC" xml:space="preserve">
-    <value>Répondez à quelques questions sur votre entreprise au Québec et obtenez la liste des règles de normes du travail, de santé et de sécurité, d’équité salariale, de langue française et de protection des renseignements personnels qui s’appliquent à vous, avec les sources officielles. Gratuit, sans compte.</value>
+    <value>Répondez à quelques questions sur votre entreprise au Québec et obtenez la liste des règles de normes du travail, de santé et de sécurité, d'équité salariale, de langue française et de protection des renseignements personnels qui s'appliquent à vous, avec les sources officielles. Gratuit, sans compte.</value>
   </data>
   <data name="QuizOutsideProvince__QC" xml:space="preserve">
-    <value>Complice vise les entreprises dont tout le personnel travaille au Québec. Si une partie du personnel travaille dans une autre province, les règles de cette province s’appliquent aussi, et Complice ne peut pas encore les présenter.</value>
+    <value>Complice vise les entreprises dont tout le personnel travaille au Québec. Si une partie du personnel travaille dans une autre province, les règles de cette province s'appliquent aussi, et Complice ne peut pas encore les présenter.</value>
   </data>
   <data name="InviteEmailIntro__QC" xml:space="preserve">
     <value>{0} vous invite à aider {1} à respecter les règles du travail du Québec sur Complice.</value>
   </data>
   <data name="InviteEmailIntroOwner__QC" xml:space="preserve">
-    <value>{0}, votre comptable, a créé {1} sur Complice pour l’aider à respecter les règles du travail du Québec. L’entreprise est prête pour vous.</value>
+    <value>{0}, votre comptable, a créé {1} sur Complice pour l'aider à respecter les règles du travail du Québec. L'entreprise est prête pour vous.</value>
   </data>
   <data name="LegalTermsDescription__QC" xml:space="preserve">
-    <value>Les conditions d’utilisation de Complice pour les employeurs du Québec : forfaits, essai, paiement, vos données, limites du service.</value>
+    <value>Les conditions d'utilisation de Complice pour les employeurs du Québec : forfaits, essai, paiement, vos données, limites du service.</value>
   </data>
   <data name="LegalDisclaimerDescription__QC" xml:space="preserve">
-    <value>Complice donne de l’information générale sur les règles du travail au Québec, pas des conseils juridiques.</value>
+    <value>Complice donne de l'information générale sur les règles du travail au Québec, pas des conseils juridiques.</value>
   </data>
   <data name="ToolsTitle__QC" xml:space="preserve">
     <value>Outils gratuits pour les employeurs du Québec</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s’appliquent à vous, et calculez l’avis de cessation d’emploi, l’indemnité de vacances et l’indemnité pour jour férié.</value>
+    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s'appliquent à vous, et calculez l'avis de cessation d'emploi, l'indemnité de vacances et l'indemnité pour jour férié.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>Langue française</value>
@@ -3615,19 +3681,19 @@
     <value>Renseignements personnels</value>
   </data>
   <data name="QcVacTitle" xml:space="preserve">
-    <value>Calculateur d’indemnité de vacances au Québec</value>
+    <value>Calculateur d'indemnité de vacances au Québec</value>
   </data>
   <data name="QcVacDescription" xml:space="preserve">
-    <value>Calculateur gratuit pour le Québec : les vacances minimales et l’indemnité de vacances (4 % ou 6 %) selon la Loi sur les normes du travail.</value>
+    <value>Calculateur gratuit pour le Québec : les vacances minimales et l'indemnité de vacances (4 % ou 6 %) selon la Loi sur les normes du travail.</value>
   </data>
   <data name="QcVacIntro" xml:space="preserve">
-    <value>Les vacances minimales et l’indemnité de vacances d’une personne salariée au Québec, selon son service continu et son salaire brut.</value>
+    <value>Les vacances minimales et l'indemnité de vacances d'une personne salariée au Québec, selon son service continu et son salaire brut.</value>
   </data>
   <data name="QcVacServiceQuestion" xml:space="preserve">
-    <value>Service continu à la fin de l’année de référence</value>
+    <value>Service continu à la fin de l'année de référence</value>
   </data>
   <data name="QcVacServiceHint" xml:space="preserve">
-    <value>L’année de référence va habituellement du 1er mai au 30 avril.</value>
+    <value>L'année de référence va habituellement du 1er mai au 30 avril.</value>
   </data>
   <data name="QcVacUnder1" xml:space="preserve">
     <value>Moins de 1 an</value>
@@ -3645,25 +3711,25 @@
     <value>Entrez les mois complets de service, de 0 à 11.</value>
   </data>
   <data name="QcVacWagesLabel" xml:space="preserve">
-    <value>Salaire brut gagné pendant l’année de référence (facultatif)</value>
+    <value>Salaire brut gagné pendant l'année de référence (facultatif)</value>
   </data>
   <data name="QcVacWagesHint" xml:space="preserve">
-    <value>Pour voir l’indemnité en dollars.</value>
+    <value>Pour voir l'indemnité en dollars.</value>
   </data>
   <data name="QcVacRulesTitle" xml:space="preserve">
     <value>Les règles</value>
   </data>
   <data name="QcVacRuleTable" xml:space="preserve">
-    <value>Moins de 1 an de service continu : 1 jour par mois complet, jusqu’à 2 semaines, et 4 %. À partir de 1 an : 2 semaines et 4 %. À partir de 3 ans : 3 semaines et 6 %.</value>
+    <value>Moins de 1 an de service continu : 1 jour par mois complet, jusqu'à 2 semaines, et 4 %. À partir de 1 an : 2 semaines et 4 %. À partir de 3 ans : 3 semaines et 6 %.</value>
   </data>
   <data name="QcVacRuleYear" xml:space="preserve">
-    <value>Le service se compte à la fin de l’année de référence, habituellement le 30 avril.</value>
+    <value>Le service se compte à la fin de l'année de référence, habituellement le 30 avril.</value>
   </data>
   <data name="QcVacRuleTake" xml:space="preserve">
-    <value>Les vacances se prennent dans les 12 mois suivant l’année de référence. L’employeur fixe les dates et donne un avis d’au moins 4 semaines.</value>
+    <value>Les vacances se prennent dans les 12 mois suivant l'année de référence. L'employeur fixe les dates et donne un avis d'au moins 4 semaines.</value>
   </data>
   <data name="QcVacRulePay" xml:space="preserve">
-    <value>L’indemnité se verse en un seul versement avant les vacances, ou avec la paie habituelle qui les couvre. Elle ne peut pas remplacer les vacances, sauf dans les cas prévus par la Loi.</value>
+    <value>L'indemnité se verse en un seul versement avant les vacances, ou avec la paie habituelle qui les couvre. Elle ne peut pas remplacer les vacances, sauf dans les cas prévus par la Loi.</value>
   </data>
   <data name="QcVacSource" xml:space="preserve">
     <value>CNESST : Vacances annuelles</value>
@@ -3681,16 +3747,16 @@
     <value>Versez-la en un seul versement avant le début des vacances, ou avec la paie habituelle qui couvre les vacances.</value>
   </data>
   <data name="QcNoticeTitle" xml:space="preserve">
-    <value>Calculateur d’avis de cessation d’emploi au Québec</value>
+    <value>Calculateur d'avis de cessation d'emploi au Québec</value>
   </data>
   <data name="QcNoticeDescription" xml:space="preserve">
-    <value>Calculateur gratuit pour le Québec : les semaines d’avis écrit avant de mettre fin à un emploi, et l’indemnité si l’avis n’est pas donné.</value>
+    <value>Calculateur gratuit pour le Québec : les semaines d'avis écrit avant de mettre fin à un emploi, et l'indemnité si l'avis n'est pas donné.</value>
   </data>
   <data name="QcNoticeIntro" xml:space="preserve">
-    <value>L’avis écrit minimal avant de mettre fin à l’emploi d’une personne salariée au Québec, et l’indemnité due sans cet avis.</value>
+    <value>L'avis écrit minimal avant de mettre fin à l'emploi d'une personne salariée au Québec, et l'indemnité due sans cet avis.</value>
   </data>
   <data name="QcNoticeWagesHint" xml:space="preserve">
-    <value>Pour voir l’indemnité en dollars. Salaire habituel, sans les heures supplémentaires. Par exemple : 40 heures × 20 $ = 800.</value>
+    <value>Pour voir l'indemnité en dollars. Salaire habituel, sans les heures supplémentaires. Par exemple : 40 heures × 20 $ = 800.</value>
   </data>
   <data name="QcNoticeRulesTitle" xml:space="preserve">
     <value>Les règles</value>
@@ -3702,19 +3768,19 @@
     <value>Aucun avis n'est dû avant 3 mois de service continu, à la fin d'un contrat à durée déterminée ou d'une tâche, après une faute grave ou en cas de force majeure.</value>
   </data>
   <data name="QcNoticeRuleIndemnity" xml:space="preserve">
-    <value>Sans avis suffisant, l’employeur verse le salaire habituel des semaines manquantes, sans les heures supplémentaires. Les vacances ne peuvent pas faire partie de l’avis.</value>
+    <value>Sans avis suffisant, l'employeur verse le salaire habituel des semaines manquantes, sans les heures supplémentaires. Les vacances ne peuvent pas faire partie de l'avis.</value>
   </data>
   <data name="QcNoticeRuleNoSeverance" xml:space="preserve">
-    <value>Les normes du travail du Québec ne prévoient pas d’indemnité de licenciement. Un licenciement collectif (10 personnes ou plus en 2 mois) a son propre avis.</value>
+    <value>Les normes du travail du Québec ne prévoient pas d'indemnité de licenciement. Un licenciement collectif (10 personnes ou plus en 2 mois) a son propre avis.</value>
   </data>
   <data name="QcNoticeSource" xml:space="preserve">
-    <value>CNESST : Avis de cessation d’emploi et indemnité</value>
+    <value>CNESST : Avis de cessation d'emploi et indemnité</value>
   </data>
   <data name="QcNoticeNone" xml:space="preserve">
-    <value>Aucun avis n’est dû : moins de 3 mois de service continu.</value>
+    <value>Aucun avis n'est dû : moins de 3 mois de service continu.</value>
   </data>
   <data name="QcNoticeWeeks" xml:space="preserve">
-    <value>{0} {0:plural:semaine|semaines} d’avis écrit.</value>
+    <value>{0} {0:plural:semaine|semaines} d'avis écrit.</value>
   </data>
   <data name="QcNoticeHow" xml:space="preserve">
     <value>Donnez-le par écrit avant le dernier jour, ou versez une indemnité pour les semaines manquantes.</value>
@@ -3726,13 +3792,13 @@
     <value>Avec 2 ans ou plus de service continu, la personne peut aussi porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.</value>
   </data>
   <data name="QcHolTitle" xml:space="preserve">
-    <value>Calculateur d’indemnité pour jour férié au Québec</value>
+    <value>Calculateur d'indemnité pour jour férié au Québec</value>
   </data>
   <data name="QcHolDescription" xml:space="preserve">
     <value>Calculateur gratuit pour le Québec : l'indemnité pour jour férié (1/20 du salaire de 4 semaines) et ce qu'il faut payer si la personne travaille ce jour-là.</value>
   </data>
   <data name="QcHolIntro" xml:space="preserve">
-    <value>L’indemnité pour l’un des 8 jours fériés du Québec, et la paie si la personne travaille ce jour-là.</value>
+    <value>L'indemnité pour l'un des 8 jours fériés du Québec, et la paie si la personne travaille ce jour-là.</value>
   </data>
   <data name="QcHolPickHoliday" xml:space="preserve">
     <value>Choisissez un jour férié du Québec dans la liste.</value>
@@ -3759,16 +3825,16 @@
     <value>Les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (au choix de l'employeur); Journée nationale des patriotes (lundi précédant le 25 mai); 24 juin (fête nationale du Québec); 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.</value>
   </data>
   <data name="QcHolRuleFormula" xml:space="preserve">
-    <value>L’indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires.</value>
+    <value>L'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires.</value>
   </data>
   <data name="QcHolRuleEligibility" xml:space="preserve">
     <value>Les personnes à temps plein et à temps partiel y ont droit, sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>
   </data>
   <data name="QcHolRuleWorked" xml:space="preserve">
-    <value>Si la personne travaille ce jour-là : le salaire habituel des heures travaillées, plus l’indemnité ou un congé payé dans les 3 semaines avant ou après le jour férié.</value>
+    <value>Si la personne travaille ce jour-là : le salaire habituel des heures travaillées, plus l'indemnité ou un congé payé dans les 3 semaines avant ou après le jour férié.</value>
   </data>
   <data name="QcHolRuleNational" xml:space="preserve">
-    <value>Le 24 juin a ses propres règles : il suffit d’être à l’emploi ce jour-là, et s’il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.</value>
+    <value>Le 24 juin a ses propres règles : il suffit d'être à l'emploi ce jour-là, et s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.</value>
   </data>
   <data name="QcHolSource" xml:space="preserve">
     <value>CNESST : Jours fériés, chômés et payés</value>
@@ -3780,7 +3846,7 @@
     <value>Selon les 4 semaines complètes de paie du {0} au {1}.</value>
   </data>
   <data name="QcHolOptionPay" xml:space="preserve">
-    <value>Payer les heures travaillées ({0}) plus l’indemnité ({1}) : {2} en tout.</value>
+    <value>Payer les heures travaillées ({0}) plus l'indemnité ({1}) : {2} en tout.</value>
   </data>
   <data name="QcHolOptionDayOff" xml:space="preserve">
     <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, pris dans les 3 semaines avant ou après le jour férié.</value>
@@ -3792,10 +3858,10 @@
     <value>La personne y a droit sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>
   </data>
   <data name="QcHolResultEligibilityNational" xml:space="preserve">
-    <value>Pour le 24 juin, il suffit d’être à l’emploi ce jour-là.</value>
+    <value>Pour le 24 juin, il suffit d'être à l'emploi ce jour-là.</value>
   </data>
   <data name="QcHoliday_new_year" xml:space="preserve">
-    <value>Jour de l’An</value>
+    <value>Jour de l'An</value>
   </data>
   <data name="QcHoliday_good_friday" xml:space="preserve">
     <value>Vendredi saint (ou lundi de Pâques)</value>
@@ -3828,16 +3894,16 @@
     <value>Guides pour les employeurs du Québec</value>
   </data>
   <data name="GuidesDescription__QC" xml:space="preserve">
-    <value>Des réponses claires aux questions courantes des employeurs du Québec : vacances, jours fériés, avis de cessation d’emploi, politique contre le harcèlement, prévention et équité salariale. Gratuit, en français et en anglais.</value>
+    <value>Des réponses claires aux questions courantes des employeurs du Québec : vacances, jours fériés, avis de cessation d'emploi, politique contre le harcèlement, prévention et équité salariale. Gratuit, en français et en anglais.</value>
   </data>
   <data name="GuidesIntro__QC" xml:space="preserve">
-    <value>Des réponses courtes aux questions que les employeurs du Québec posent le plus, chacune avec la source officielle et un outil ou un modèle gratuit pour passer à l’action.</value>
+    <value>Des réponses courtes aux questions que les employeurs du Québec posent le plus, chacune avec la source officielle et un outil ou un modèle gratuit pour passer à l'action.</value>
   </data>
   <data name="IncidentsTitle" xml:space="preserve">
     <value>Registre des incidents de confidentialité</value>
   </data>
   <data name="IncidentsIntro" xml:space="preserve">
-    <value>Notez chaque fois que des renseignements personnels sur votre personnel ou votre clientèle sont perdus, ou consultés, utilisés ou communiqués sans autorisation. C'est une bonne pratique, et c'est obligatoire pour les entreprises du Québec.</value>
+    <value>Notez chaque fois que des renseignements personnels sur votre personnel ou votre clientèle sont perdus, ou consultés, utilisés ou communiqués sans autorisation. C'est une bonne pratique.</value>
   </data>
   <data name="IncidentsIntroQuebec" xml:space="preserve">
     <value>La Loi sur la protection des renseignements personnels dans le secteur privé, modifiée par la Loi 25, oblige chaque entreprise à tenir un registre des incidents de confidentialité : tout accès, toute utilisation ou toute communication de renseignements personnels que la loi n'autorise pas, et toute perte de ces renseignements. Notez ici chaque incident, même mineur.</value>
@@ -4191,7 +4257,10 @@
     <value>un membre du personnel a déjà cette adresse courriel.</value>
   </data>
   <data name="ImportSkip_DateInvalid" xml:space="preserve">
-    <value>la date d'embauche doit se situer entre 1950 et un an à partir d'aujourd'hui (écrivez-la sous la forme 2025-03-14).</value>
+    <value>la date d'embauche doit se situer entre 1950 et un an à partir d'aujourd'hui.</value>
+  </data>
+  <data name="ImportSkip_DateFormat" xml:space="preserve">
+    <value>la date d'embauche n'a pas pu être lue : écrivez-la sous la forme année-mois-jour, par exemple 2025-03-14 (une date comme 15/03/2024 peut se lire de deux façons).</value>
   </data>
   <data name="ImportDone" xml:space="preserve">
     <value>Personnes ajoutées : {0}.</value>
@@ -4200,7 +4269,10 @@
     <value>Bienvenue dans Complice, {0}</value>
   </data>
   <data name="TrialWelcomeIntro" xml:space="preserve">
-    <value>L'essai gratuit de {0} a commencé : toutes les fonctionnalités sont accessibles jusqu'au {1}, sans carte. Trois étapes pour bien démarrer :</value>
+    <value>L'essai gratuit de {0} a commencé : toutes les fonctionnalités sont accessibles jusqu'au {1}, sans carte.</value>
+  </data>
+  <data name="TrialWelcomeStepsLeft" xml:space="preserve">
+    <value>Pour bien démarrer :</value>
   </data>
   <data name="TrialDay7Subject" xml:space="preserve">
     <value>Mi-parcours de votre essai : ce qui reste pour {0}</value>
@@ -4299,7 +4371,7 @@
     <value>Que faire quand une plainte ou un signalement de harcèlement psychologique ou sexuel vous parvient, selon la Loi sur les normes du travail et la politique de prévention et de prise en charge que vous avez adoptée : les étapes, les délais, des lettres à remplir et un suivi privé des dates clés. Information, pas un avis juridique.</value>
   </data>
   <data name="ComplaintsQuebecPrompt" xml:space="preserve">
-    <value>Agir dans les meilleurs délais : la loi ne fixe pas de délai pour l’enquête de l’employeur, mais vous devez prendre les moyens raisonnables pour faire cesser le harcèlement dès qu’il est porté à votre attention (art. 81.19).</value>
+    <value>Agir dans les meilleurs délais : la loi ne fixe pas de délai pour l'enquête de l'employeur, mais vous devez prendre les moyens raisonnables pour faire cesser le harcèlement dès qu'il est porté à votre attention (art. 81.19).</value>
   </data>
   <data name="ComplaintsQuebecKeep" xml:space="preserve">
     <value>Conserver les documents de la plainte de façon confidentielle au moins {0} ans, comme la politique doit le prévoir (CNESST).</value>
@@ -4308,19 +4380,19 @@
     <value>La personne salariée peut porter plainte par écrit à la CNESST dans les {0} ans suivant la dernière manifestation de harcèlement (art. 123.6 et 123.7), même pendant votre prise en charge.</value>
   </data>
   <data name="ComplaintsQuebecReprisal" xml:space="preserve">
-    <value>Aucunes représailles : une personne sanctionnée pour avoir porté plainte, fait un signalement ou collaboré au traitement d’une plainte peut s’adresser à la CNESST dans les {0} jours (pratique interdite).</value>
+    <value>Aucunes représailles : une personne sanctionnée pour avoir porté plainte, fait un signalement ou collaboré au traitement d'une plainte peut s'adresser à la CNESST dans les {0} jours (pratique interdite).</value>
   </data>
   <data name="ComplaintsQuebecTargets" xml:space="preserve">
-    <value>Les dates cibles des dossiers ci-dessous (fin de l’enquête {0} jours après la plainte, conclusions écrites {1} jours après la fin de l’enquête) sont des repères de planification de Complice, pas des délais de la loi québécoise.</value>
+    <value>Les dates cibles des dossiers ci-dessous (fin de l'enquête {0} jours après la plainte, conclusions écrites {1} jours après la fin de l'enquête) sont des repères de planification de Complice, pas des délais de la loi québécoise.</value>
   </data>
   <data name="ComplaintsSourcesTitle" xml:space="preserve">
     <value>Sources officielles</value>
   </data>
   <data name="ComplaintsQuebecNotAdvice" xml:space="preserve">
-    <value>Information tirée de ces sources, pas un avis juridique. Votre politique et, s’il y a lieu, votre convention collective précisent la façon de faire.</value>
+    <value>Information tirée de ces sources, pas un avis juridique. Votre politique et, s'il y a lieu, votre convention collective précisent la façon de faire.</value>
   </data>
   <data name="CaseKeepUntil" xml:space="preserve">
-    <value>Conserver le dossier au moins jusqu’au {0}</value>
+    <value>Conserver le dossier au moins jusqu'au {0}</value>
   </data>
   <data name="ComplaintForm_acknowledgement" xml:space="preserve">
     <value>Accusé de réception de la plainte</value>
@@ -4563,10 +4635,10 @@
     <value>Des modèles des politiques exigées, comme la politique de prévention et de prise en charge du harcèlement psychologique et la politique de confidentialité, à remplir, adopter et faire signer par le personnel.</value>
   </data>
   <data name="AccWhat3" xml:space="preserve">
-    <value>Les affiches obligatoires, des rappels avant chaque échéance et un cahier à montrer lors d’une inspection.</value>
+    <value>Les affiches obligatoires, des rappels avant chaque échéance et un cahier à montrer lors d'une inspection.</value>
   </data>
   <data name="AccWhat3__QC" xml:space="preserve">
-    <value>Le registre des incidents de confidentialité, les affiches obligatoires, des rappels avant chaque échéance et un cahier à montrer lors d’une inspection.</value>
+    <value>Le registre des incidents de confidentialité, les affiches obligatoires, des rappels avant chaque échéance et un cahier à montrer lors d'une inspection.</value>
   </data>
   <data name="AccPlanTitle" xml:space="preserve">
     <value>Le forfait comptable</value>
@@ -4608,7 +4680,7 @@
     <value>Pour les comptables</value>
   </data>
   <data name="FooterSupportNetworks" xml:space="preserve">
-    <value>Pour les organismes d’aide aux entreprises</value>
+    <value>Pour les organismes d'aide aux entreprises</value>
   </data>
   <data name="PilotTitle" xml:space="preserve">
     <value>Programme pilote Complice</value>
@@ -4644,19 +4716,19 @@
     <value>Vous recevez</value>
   </data>
   <data name="PilotGet1" xml:space="preserve">
-    <value>Toutes les fonctionnalités payantes pendant 4 semaines.</value>
+    <value>Complice gratuitement pendant 4 semaines, à compter de notre premier appel. Toutes les fonctions payantes sont incluses.</value>
   </data>
   <data name="PilotGet2" xml:space="preserve">
     <value>De l'aide pour vous installer : lors du premier appel, nous vous aidons à ajouter votre personnel et à adopter votre première politique.</value>
   </data>
   <data name="PilotGet3" xml:space="preserve">
-    <value>Vos suggestions passent en premier.</value>
+    <value>Vos signalements et vos suggestions sont lus en premier.</value>
   </data>
   <data name="PilotAskTitle" xml:space="preserve">
     <value>Nous vous demandons</value>
   </data>
   <data name="PilotAsk1" xml:space="preserve">
-    <value>De répondre chaque semaine à 3 questions courtes par courriel.</value>
+    <value>Trois questions courtes par courriel chaque semaine. Quelques mots suffisent.</value>
   </data>
   <data name="PilotAsk2" xml:space="preserve">
     <value>Deux appels d'environ 20 minutes : un au début, un à la fin.</value>
@@ -4665,7 +4737,22 @@
     <value>D&apos;utiliser le lien « Signaler un problème » quand quelque chose ne fonctionne pas.</value>
   </data>
   <data name="PilotAsk4" xml:space="preserve">
-    <value>Si l&apos;expérience vous plaît, nous vous demanderons peut-être un court témoignage, sans obligation.</value>
+    <value>Nous pouvons citer vos propos sans votre nom : rien qui permette de vous reconnaître. Pour vous citer en vous nommant, nous vous le demandons à part, par écrit; vous pouvez refuser.</value>
+  </data>
+  <data name="PilotAsk5" xml:space="preserve">
+    <value>Pour améliorer Complice, nous regardons quelles étapes votre entreprise a franchies et quand (par exemple : première politique adoptée). Nous n'utilisons pas les renseignements sur votre personnel à d'autres fins.</value>
+  </data>
+  <data name="PilotEndTitle" xml:space="preserve">
+    <value>À la fin des 4 semaines</value>
+  </data>
+  <data name="PilotEnd1" xml:space="preserve">
+    <value>Aucun prélèvement automatique : nous ne demandons jamais de carte pendant le programme pilote, donc rien ne peut être facturé.</value>
+  </data>
+  <data name="PilotEnd2" xml:space="preserve">
+    <value>Vous choisissez : vous abonner à un forfait au prix affiché sur la page de facturation, ou ne rien faire et votre compte passe au forfait gratuit (rien n'est supprimé), ou partir.</value>
+  </data>
+  <data name="PilotEnd3" xml:space="preserve">
+    <value>Chacune des parties peut mettre fin au programme pilote en tout temps, par courriel, sans frais.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
     <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel, que votre entreprise soit retenue ou non.</value>
@@ -4797,7 +4884,7 @@
     <value>ou {0} (le prix de dix mois)</value>
   </data>
   <data name="PrOnce" xml:space="preserve">
-    <value>Pas encore d'abonnement? Achetez une politique une seule fois pour {0}, ou toutes les politiques pour {1} : vous la remplissez, l'adoptez et l'imprimez, et vous recevez ses nouvelles versions pendant {2} mois. Les signatures du personnel, les rappels et le cahier sont inclus dans les forfaits.</value>
+    <value>Pas encore d'abonnement? Achetez une politique une seule fois pour {0}, ou toutes les politiques pour {1} : vous les remplissez, les adoptez et les imprimez, et vous recevez leurs nouvelles versions pendant {2} mois. Les signatures du personnel, les rappels et le cahier sont inclus dans les forfaits.</value>
   </data>
   <data name="PrFree" xml:space="preserve">
     <value>Sans abonnement, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
@@ -4965,7 +5052,7 @@
     <value>Habituellement non</value>
   </data>
   <data name="CmpSignaturesComplice" xml:space="preserve">
-    <value>Oui : au moyen d'un lien envoyé par courriel, sans compte; la preuve va dans votre cahier</value>
+    <value>Oui : lien par courriel ou par texto, code QR ou papier, sans compte; la preuve va dans votre cahier</value>
   </data>
   <data name="CmpAdviceGov" xml:space="preserve">
     <value>Non : de l&apos;information générale sur la loi</value>
@@ -5096,6 +5183,9 @@
   <data name="PaperRecordedBy" xml:space="preserve">
     <value>consignée par {0} le {1}</value>
   </data>
+  <data name="PaperRecordedOn" xml:space="preserve">
+    <value>consignée le {0}</value>
+  </data>
   <data name="PaperSheetLink" xml:space="preserve">
     <value>Feuille signée</value>
   </data>
@@ -5165,6 +5255,9 @@
   <data name="BinderPaperSigned" xml:space="preserve">
     <value>Sur papier, {0} · consignée par {1} le {2}</value>
   </data>
+  <data name="BinderPaperSignedNoName" xml:space="preserve">
+    <value>Sur papier, {0} · consignée le {1}</value>
+  </data>
   <data name="SignOffSheetTitle" xml:space="preserve">
     <value>Feuille de signature</value>
   </data>
@@ -5175,7 +5268,7 @@
     <value>Politique de l'entreprise · adoptée le {0}</value>
   </data>
   <data name="SignOffSheetStatement" xml:space="preserve">
-    <value>En signant ci-dessous, je confirme avoir reçu et lu la politique « {0} » de {1}, dans la version indiquée ci-dessus, et pouvoir poser des questions à son sujet.</value>
+    <value>En signant ci-dessous, je confirme avoir reçu et lu le document « {0} » de {1}, dans la version indiquée ci-dessus, et pouvoir poser des questions à son sujet.</value>
   </data>
   <data name="SignOffSheetColName" xml:space="preserve">
     <value>Nom</value>
@@ -5187,7 +5280,7 @@
     <value>Date</value>
   </data>
   <data name="SignOffSheetFooter" xml:space="preserve">
-    <value>L'entreprise conserve cette feuille avec la politique.</value>
+    <value>L'entreprise conserve cette feuille avec le document.</value>
   </data>
   <data name="SignOffSheetHint" xml:space="preserve">
     <value>Imprimez aussi la politique, pour que chaque personne la lise avant de signer. Consignez ensuite chaque signature à partir de la page de la politique, sous le nom de la personne.</value>
@@ -5370,7 +5463,7 @@
     <value>Tapez le code sous [[CodeLabel]] et cliquez sur [[VerifyButton]].</value>
   </data>
   <data name="UgStartStep5" xml:space="preserve">
-    <value>Quand la page offre [[SignInContinueWithGoogle]] ou [[SignInContinueWithMicrosoft]], vous pouvez cliquer dessus et vous connecter sur leur page : aucun code n’est alors nécessaire.</value>
+    <value>Quand la page offre [[SignInContinueWithGoogle]] ou [[SignInContinueWithMicrosoft]], vous pouvez cliquer dessus et vous connecter sur leur page : aucun code n'est alors nécessaire.</value>
   </data>
   <data name="UgStartNote1" xml:space="preserve">
     <value>L'essai gratuit de 14 jours commence quand vous configurez votre entreprise. Toutes les fonctionnalités sont accessibles, sans carte de crédit.</value>
@@ -5418,7 +5511,7 @@
     <value>Cliquez sur [[BusinessCreateButton]]. Votre tableau de bord s'ouvre, avec les obligations qui correspondent à vos réponses.</value>
   </data>
   <data name="UgSetupNote1" xml:space="preserve">
-    <value>Quelque chose a changé, par exemple la taille de votre équipe? Dans le tableau de bord, cliquez sur [[EditBusinessLink]], modifiez la réponse et cliquez sur [[BusinessSaveButton]]. Votre liste d’obligations est mise à jour tout de suite.</value>
+    <value>Quelque chose a changé, par exemple la taille de votre équipe? Dans le tableau de bord, cliquez sur [[EditBusinessLink]], modifiez la réponse et cliquez sur [[BusinessSaveButton]]. Votre liste d'obligations est mise à jour tout de suite.</value>
   </data>
   <data name="UgSetupNote2" xml:space="preserve">
     <value>Sur la même page, sous [[LogoTitle]], vous pouvez ajouter votre logo : il paraît sur vos politiques et vos feuilles de signature.</value>
@@ -5454,7 +5547,7 @@
     <value>Plus bas se trouve la liste des obligations de votre entreprise. Chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
-    <value>Cliquez sur une obligation pour voir ce qu’elle demande, ses sources officielles et quoi faire dans Complice.</value>
+    <value>Cliquez sur une obligation pour voir ce qu'elle demande, ses sources officielles et quoi faire dans Complice.</value>
   </data>
   <data name="UgDashboardStep6" xml:space="preserve">
     <value>Des encadrés de couleur, en haut, vous avertissent des échéances, des nouvelles versions de politiques, des formations et des affiches. Chacun a un bouton qui vous y mène.</value>
@@ -5484,7 +5577,7 @@
     <value>Ajouter votre personnel</value>
   </data>
   <data name="UgStaffDescription" xml:space="preserve">
-    <value>Ajoutez les personnes qui travaillent pour vous, une à une ou d’une feuille de calcul (CSV ou Excel), pour qu’elles signent vos politiques par lien.</value>
+    <value>Ajoutez votre personnel, une personne à la fois ou d'une feuille de calcul, pour qu'il signe vos politiques par lien (courriel, texto, QR) ou sur papier.</value>
   </data>
   <data name="UgStaffPurpose" xml:space="preserve">
     <value>Chaque personne ajoutée peut recevoir vos politiques à signer, sans compte à créer.</value>
@@ -5508,7 +5601,7 @@
     <value>Vérifiez qui sera ajouté, et qui sera ignoré et pourquoi. Rien n'est enregistré avant que vous cliquiez sur [[ImportConfirm|2]].</value>
   </data>
   <data name="UgStaffNote1" xml:space="preserve">
-    <value>Dans votre fichier, la première ligne nomme les colonnes : nom (ou prénom et nom), courriel, langue (fr ou en), poste, date d’embauche. Seul le nom est obligatoire. [[ImportTemplateLink]] vous donne un fichier de départ.</value>
+    <value>Dans votre fichier, la première ligne nomme les colonnes : nom (ou prénom et nom), courriel, langue (fr ou en), poste, date d'embauche. Seul le nom est obligatoire. [[ImportTemplateLink]] vous donne un fichier de départ.</value>
   </data>
   <data name="UgStaffNote2" xml:space="preserve">
     <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer par texto, par code QR ou sur papier (page 7 de ce guide).</value>
@@ -5586,7 +5679,7 @@
     <value>Envoyez une politique à signer par courriel : chaque personne reçoit un lien personnel, lit la politique et signe. Vous voyez qui a signé.</value>
   </data>
   <data name="UgSignaturesPurpose" xml:space="preserve">
-    <value>Chaque personne signe au moyen d’un lien personnel envoyé par courriel, et vous gardez la preuve.</value>
+    <value>Chaque personne signe au moyen d'un lien personnel envoyé par courriel, et vous gardez la preuve.</value>
   </data>
   <data name="UgSignaturesStep1" xml:space="preserve">
     <value>Ouvrez la politique : cliquez sur [[NavPolicies]], puis sur [[PolicyView]].</value>
@@ -5706,7 +5799,7 @@
     <value>La page des formations montre qui a suivi chaque formation dont votre entreprise a besoin, et ce qui manque ou expire.</value>
   </data>
   <data name="UgTrainingStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavTraining]] dans le menu. Chaque formation qui s’applique à votre entreprise a sa propre case, avec le statut de chaque personne.</value>
+    <value>Cliquez sur [[NavTraining]] dans le menu. Chaque formation qui s'applique à votre entreprise a sa propre case, avec le statut de chaque personne.</value>
   </data>
   <data name="UgTrainingStep2" xml:space="preserve">
     <value>Sous [[TrainingAddTitle]], choisissez le [[TrainingEmployeeLabel]] et la [[TrainingCourseLabel]], et entrez la [[CompletedOnLabel]].</value>
@@ -5781,7 +5874,7 @@
     <value>Cliquez sur [[NavBilling]] dans le menu (la personne propriétaire seulement). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
-    <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l’année.</value>
+    <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l'année.</value>
   </data>
   <data name="UgBillingStep3" xml:space="preserve">
     <value>Cochez la case pour confirmer que Complice donne de l'information et des outils, et non des conseils juridiques, et que vous acceptez les conditions d'utilisation. Cliquez ensuite sur [[BillingSubscribe|Essentiel]].</value>
@@ -5805,7 +5898,7 @@
     <value>Les prix sont en dollars canadiens. Aucune taxe de vente n'est facturée pour le moment.</value>
   </data>
   <data name="UgBillingNext" xml:space="preserve">
-    <value>Vous voulez cesser d’utiliser Complice? La page suivante montre comment fermer votre compte.</value>
+    <value>Vous voulez cesser d'utiliser Complice? La page suivante montre comment fermer votre compte.</value>
   </data>
   <data name="UgBillingShot1" xml:space="preserve">
     <value>Votre abonnement : les jours qui restent à l'essai, le forfait pour votre entreprise et le paiement.</value>

@@ -26,7 +26,7 @@ namespace Complice.Web.Pages.App;
 public class AccountModel(
     AccountData account, AuthData auth, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export, PracticeData practices,
     NewsletterData newsletter, NewsletterSignup newsletterSignup, NewsletterOptions newsletterOptions,
-    OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
+    Complice.Core.Storage.IFileStore files, OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
 {
     public const string MessageKey = "AccountMessage";
 
@@ -42,6 +42,8 @@ public class AccountModel(
     public bool IsClient => UserClaims.IsClient(User);
     public bool OwnsBusiness => IsOwner && HasBusiness && !IsClient;
     public bool HasActiveSubscription { get; private set; }
+    /// <summary>The plan includes the binder: offered for download before closing.</summary>
+    public bool HasPaidFeatures { get; private set; }
     public bool BusinessRemindersOff { get; private set; }
     /// <summary>Newsletter status of the sign-in address in this province: null (never asked), "P", "C" or "U".</summary>
     public string? NewsletterStatus { get; private set; }
@@ -184,6 +186,10 @@ public class AccountModel(
         // An owner who is also an accountant with clients cannot close: their account goes with the business.
         if (await practices.GetAsync(UserClaims.UserId(User), cancellationToken) is { ClientCount: > 0 })
             return await CloseErrorAsync("AccountRemoveClientsFirst", cancellationToken);
+        // The name is checked first: a typo cancels no subscription and saves nothing.
+        var profile = await business.GetAsync(tenantId, cancellationToken);
+        if (profile is null || profile.LegalName.Trim() != (ConfirmName ?? "").Trim())
+            return await CloseErrorAsync("AccountCloseNameMismatch", cancellationToken);
 
         var plan = await billing.GetPlanAsync(tenantId, cancellationToken);
         if (plan?.StripeCustomerId is { } customerId && IsBilling(plan.Status))
@@ -200,9 +206,27 @@ public class AccountModel(
             }
         }
 
-        return await account.CloseBusinessAsync(tenantId, UserClaims.UserId(User), ConfirmName, cancellationToken) switch
+        // Director decision 2026-12-14: a copy of the records is saved now, in the business's own folder (deleted with
+        // it), and the closing email links to it until the deletion.
+        var copyKey = AccountData.ClosingCopyKey(profile.PublicId);
+        await using (var copy = new MemoryStream(await export.BuildAsync(tenantId, cancellationToken)))
+            await files.SaveAsync(copyKey, copy, "application/zip", cancellationToken);
+        var token = LoginCodes.GenerateLinkToken();
+        // Built by hand like the signing links: the routing writes lowercase URLs, and the token is case-sensitive.
+        var link = $"{Request.Scheme}://{Request.Host}/{Culture}/closed-download/{token}";
+        var message = AccountEmails.Closing(t, Culture, User.FindFirstValue(ClaimTypes.Email) ?? "", profile.LegalName,
+            DateTime.UtcNow.AddDays(AccountData.ClosedKeepDays), AccountData.ClosedKeepDays, link, profile.JurisdictionCode);
+
+        var status = await account.CloseBusinessAsync(tenantId, UserClaims.UserId(User), ConfirmName, cancellationToken,
+            new ClosingNotice(LoginCodes.HashLinkToken(token), message));
+        if (status == CloseBusinessStatus.Closed)
         {
-            CloseBusinessStatus.Closed => await SignOutToAsync("business"),
+            outbox.Notify();
+            return await SignOutToAsync("business");
+        }
+        await files.DeleteAsync(copyKey, cancellationToken);   // not closed: no copy is kept
+        return status switch
+        {
             CloseBusinessStatus.NameMismatch => await CloseErrorAsync("AccountCloseNameMismatch", cancellationToken),
             CloseBusinessStatus.RemoveClientsFirst => await CloseErrorAsync("AccountRemoveClientsFirst", cancellationToken),
             _ => RedirectToPage(new { culture = Culture }),
@@ -227,7 +251,12 @@ public class AccountModel(
             var profile = await business.GetAsync(tenantId, cancellationToken);
             BusinessName = profile?.LegalName;
             BusinessRemindersOff = profile is { RemindersEnabled: false };
-            if (IsOwner) HasActiveSubscription = IsBilling((await billing.GetPlanAsync(tenantId, cancellationToken))?.Status);
+            if (IsOwner)
+            {
+                var plan = await billing.GetPlanAsync(tenantId, cancellationToken);
+                HasActiveSubscription = IsBilling(plan?.Status);
+                HasPaidFeatures = plan?.HasPaidFeatures == true;
+            }
         }
         return true;
     }

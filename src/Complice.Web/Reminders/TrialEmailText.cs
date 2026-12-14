@@ -1,20 +1,25 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
+using Complice.Core.Email;
 using Complice.Core.Tenants;
 using Complice.Web.Localization;
 using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Reminders;
 
-/// <summary>The three trial emails (roadmap #50) in the owner's language, with links back to the app.</summary>
+/// <summary>
+/// The three trial emails (roadmap #50) in the owner's language, with links back to the app, in the business's
+/// province colour (EmailBrand: Québec terracotta, Ontario teal; QA2-002).
+/// </summary>
 public static class TrialEmailText
 {
-    /// <param name="checklist">What the business has done (day 7: only the steps left are listed).</param>
+    /// <param name="checklist">What the business has done: the welcome and day 7 list only the steps left (QA2-012).</param>
     /// <param name="openObligations">Obligations not done yet (day 7).</param>
+    /// <param name="jurisdictionCode">The business's province ("ON", "QC"): the colour of the button and links.</param>
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string emailCode, string businessName, DateTime trialEndsUtc,
-        Checklist? checklist, int openObligations, string baseUrl)
+        Checklist? checklist, int openObligations, string baseUrl, string jurisdictionCode)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -27,6 +32,7 @@ public static class TrialEmailText
                 ["adopt"] = $"{app}/policies", ["employees"] = $"{app}/employees", ["sign"] = $"{app}/policies",
             };
             var steps = (checklist?.Steps ?? []).Where(s => s.Code != "answer").ToList();
+            var brand = EmailBrand.Color(jurisdictionCode);
 
             string subject, intro;
             var paragraphs = new List<string>();
@@ -37,7 +43,10 @@ public static class TrialEmailText
                 case "welcome":
                     subject = t["TrialWelcomeSubject", businessName];
                     intro = t["TrialWelcomeIntro", businessName, endsOn];
-                    items.AddRange(steps.Select(s => (t["ChecklistStep_" + s.Code].Value, links[s.Code])));
+                    // QA2-012: the worker may send it after the owner has started: only the steps left are listed.
+                    items.AddRange(steps.Where(s => !s.Done).Select(s => (t["ChecklistStep_" + s.Code].Value, links[s.Code])));
+                    if (items.Count > 0) intro += " " + t["TrialWelcomeStepsLeft"].Value;
+                    else paragraphs.Add(t["TrialDay7AllDone", businessName]);
                     break;
                 case "day7":
                     subject = t["TrialDay7Subject", businessName];
@@ -68,12 +77,12 @@ public static class TrialEmailText
             {
                 html.Append("<ul style='padding-left:18px'>");
                 foreach (var (item, link) in items)
-                    html.Append("<li style='margin:4px 0'><a href='").Append(Encode(link)).Append("'>").Append(Encode(item)).Append("</a></li>");
+                    html.Append("<li style='margin:4px 0'><a style='color:").Append(brand).Append("' href='").Append(Encode(link)).Append("'>").Append(Encode(item)).Append("</a></li>");
                 html.Append("</ul>");
             }
             foreach (var paragraph in paragraphs) html.Append("<p>").Append(Encode(paragraph)).Append("</p>");
             html.Append("<p><a href='").Append(Encode(buttonLink))
-                .Append("' style='display:inline-block;background:#0f5c4c;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none'>")
+                .Append("' style='").Append(EmailBrand.ButtonStyle(jurisdictionCode)).Append("'>")
                 .Append(Encode(button)).Append("</a></p>")
                 .Append("<p style='font-size:12px;color:#5b6b75'>").Append(Encode(footer)).Append("</p></div>");
             return (subject, html.ToString(), text.ToString());

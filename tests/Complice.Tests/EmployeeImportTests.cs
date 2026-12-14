@@ -50,12 +50,13 @@ public class EmployeeImportTests
             Old,,1949-12-31
             Later,,2028-01-01
             Words,,14 March 2025
+            Slashes,,15/03/2024
             Fine,fine@example.ca,2027-06-01
             """, taken);
 
         Assert.Equal(
             [ImportProblem.NameMissing, ImportProblem.EmailInvalid, ImportProblem.None, ImportProblem.EmailRepeated, ImportProblem.EmailTaken,
-             ImportProblem.DateInvalid, ImportProblem.DateInvalid, ImportProblem.DateInvalid, ImportProblem.None],
+             ImportProblem.DateInvalid, ImportProblem.DateInvalid, ImportProblem.DateFormat, ImportProblem.DateFormat, ImportProblem.None],
             preview.Rows.Select(r => r.Problem));
         Assert.Equal(["First", "Fine"], preview.ToAdd.Select(r => r.FullName));
     }
