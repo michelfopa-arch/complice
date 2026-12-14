@@ -26,7 +26,8 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         Language = Culture;
-        StartedOn = OntarioClock.Today;
+        // QA2-001: the first day is left empty and asked for. Today would make someone on staff for years a late new hire.
+        StartedOn = null;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
         return Page();
@@ -36,7 +37,7 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
 
-        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken);
+        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken, requireStartedOn: true);
         if (result is null)
         {
             Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
@@ -59,10 +60,14 @@ public static class EmployeeForm
 {
     public static async Task<int?> SaveAsync(
         PageModel page, EmployeeData employees, IStringLocalizer<SharedResource> t, int tenantId, int? employeeId,
-        string? fullName, string? email, string? jobTitle, string? language, DateOnly? startedOn, CancellationToken cancellationToken)
+        string? fullName, string? email, string? jobTitle, string? language, DateOnly? startedOn, CancellationToken cancellationToken,
+        bool requireStartedOn = false)
     {
         var name = fullName?.Trim() ?? "";
         if (name.Length == 0) page.ModelState.AddModelError("FullName", t["NameRequired"]);
+        // Adding someone asks for their first day (QA2-001): it decides whether they are a new hire (the 30-day rule).
+        // Editing does not, so a person imported without a date can still be saved.
+        if (requireStartedOn && startedOn is null) page.ModelState.AddModelError("StartedOn", t["StartedOnRequired"]);
 
         string? normalized = null;
         if (!string.IsNullOrWhiteSpace(email))

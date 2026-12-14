@@ -16,7 +16,7 @@
 <form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4">
     <h2 class="h6">@T["AddEmployeeTitle"]</h2>
     <div class="row g-2 align-items-start">
-        <partial name="_EmployeeFields" model="Model" />
+        <partial name="_EmployeeFields" model="Model" view-data="@(new ViewDataDictionary(ViewData) { ["RequireStartedOn"] = true })" />
     </div>
     <button type="submit" class="btn text-white mt-3 bg-brand"><icon name="plus-lg" />@T["AddButton"]</button>
 </form>

@@ -94,3 +94,13 @@ public sealed record ReminderDigest(
         };
     }
 }
+
+/// <summary>When a business gets its first weekly reminder.</summary>
+public static class ReminderSchedule
+{
+    /// <summary>
+    /// QA2-012: not on the day the business was set up, when the trial's welcome email already lists the first steps
+    /// and the owner would get two or three emails at once. From the next day (dates as the business sees them).
+    /// </summary>
+    public static bool IsTooNew(DateOnly createdOn, DateOnly today) => createdOn >= today;
+}

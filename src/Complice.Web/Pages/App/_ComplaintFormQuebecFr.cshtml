@@ -30,19 +30,19 @@
 {
     case "complaint":
         <h1 class="h4">Plainte ou signalement de harcèlement psychologique ou sexuel</h1>
-        <p class="small">Remplissez ce que vous pouvez : il n’est pas nécessaire d’avoir tous les détails pour porter plainte. Remettez le formulaire à la personne désignée dans la politique de prévention et de prise en charge du harcèlement de l’entreprise. Vous pouvez aussi porter plainte ou faire un signalement verbalement.</p>
+        <p class="small">Remplissez ce que vous pouvez : il n'est pas nécessaire d'avoir tous les détails pour porter plainte. Remettez le formulaire à la personne désignée dans la politique de prévention et de prise en charge du harcèlement de l'entreprise. Vous pouvez aussi porter plainte ou faire un signalement verbalement.</p>
         Line("Entreprise", business); Line("Référence (sans nom)", Model.Reference); Line("Date de réception", Model.Received);
-        <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Plainte (je vis la situation) <span class="check-box ms-3" aria-hidden="true"></span>Signalement (j’en suis témoin)</div>
+        <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Plainte (je vis la situation) <span class="check-box ms-3" aria-hidden="true"></span>Signalement (j'en suis témoin)</div>
         <h2>Personne qui porte plainte ou fait le signalement</h2>
         Line("Nom"); Line("Poste"); Line("Téléphone ou courriel");
         <h2>Personne ou personnes visées</h2>
         Line("Nom ou description"); Line("Rôle (collègue, personne en autorité, personne propriétaire, clientèle, fournisseur, autre)");
-        <h2>Ce qui s’est passé</h2>
+        <h2>Ce qui s'est passé</h2>
         Box("Décrivez les paroles, actes ou gestes, quand et où. Un événement par paragraphe, avec les dates si possible.", null, true);
-        Line("Date de la dernière manifestation"); Box("Témoins : qui a vu ou entendu, et comment les joindre"); Box("Documents ou autres éléments (messages, courriels, photos, notes)"); Box("Ce que vous souhaitez qu’il se passe (facultatif)");
+        Line("Date de la dernière manifestation"); Box("Témoins : qui a vu ou entendu, et comment les joindre"); Box("Documents ou autres éléments (messages, courriels, photos, notes)"); Box("Ce que vous souhaitez qu'il se passe (facultatif)");
         <h2>La suite</h2>
-        <p class="small">L’entreprise vous remettra un accusé de réception et prendra en charge la situation selon sa politique, dans les meilleurs délais. Les renseignements restent confidentiels, sauf ce qui est nécessaire pour traiter la plainte, faire cesser le harcèlement ou ce que la loi exige. Aucunes représailles ne sont tolérées contre une personne qui porte plainte, fait un signalement ou collabore au traitement d’une plainte.</p>
-        <p class="small">Vous pouvez aussi, en tout temps, porter plainte par écrit à la CNESST, dans les @Complaints.QuebecCnesstYears ans suivant la dernière manifestation de harcèlement (Loi sur les normes du travail, art. 123.6 et 123.7). Une personne syndiquée s’adresse à son syndicat.</p>
+        <p class="small">L'entreprise vous remettra un accusé de réception et prendra en charge la situation selon sa politique, dans les meilleurs délais. Les renseignements restent confidentiels, sauf ce qui est nécessaire pour traiter la plainte, faire cesser le harcèlement ou ce que la loi exige. Aucunes représailles ne sont tolérées contre une personne qui porte plainte, fait un signalement ou collabore au traitement d'une plainte.</p>
+        <p class="small">Vous pouvez aussi, en tout temps, porter plainte par écrit à la CNESST, dans les @Complaints.QuebecCnesstYears ans suivant la dernière manifestation de harcèlement (Loi sur les normes du travail, art. 123.6 et 123.7). Une personne syndiquée s'adresse à son syndicat.</p>
         Line("Signature de la personne qui porte plainte"); Line("Date"); Line("Reçue par (nom et signature)"); Line("Date de réception");
         break;
 
@@ -52,35 +52,35 @@
         Line("Date"); Line("À"); Line("Objet : votre plainte reçue le", Model.Received); Line("Référence", Model.Reference);
         <p>Nous avons bien reçu votre plainte ou votre signalement de harcèlement psychologique ou sexuel. Nous vous remercions de nous en avoir fait part.</p>
         <p>Votre plainte sera prise en charge dans les meilleurs délais, selon la politique de prévention et de prise en charge du harcèlement psychologique de @(string.IsNullOrWhiteSpace(business) ? blank : business).</p>
-        Line("Personne désignée qui s’occupe de votre plainte"); Line("Comment la joindre");
+        Line("Personne désignée qui s'occupe de votre plainte"); Line("Comment la joindre");
         Box("Prochaines étapes prévues (par exemple : rencontre, médiation, enquête interne ou par une personne externe)");
-        Box("Mesures de soutien ou de protection offertes en attendant (s’il y a lieu)");
+        Box("Mesures de soutien ou de protection offertes en attendant (s'il y a lieu)");
         <p>Les renseignements que vous nous donnez restent confidentiels, sauf ce qui est nécessaire pour traiter la plainte, faire cesser le harcèlement ou ce que la loi exige. Aucunes représailles ne seront tolérées contre vous ni contre les personnes qui collaborent au traitement de la plainte. Si vous croyez subir des représailles, ou si la situation continue, avisez-nous sans attendre.</p>
-        <p>Vous pouvez aussi, en tout temps, porter plainte par écrit à la Commission des normes, de l’équité, de la santé et de la sécurité du travail (CNESST), dans les @Complaints.QuebecCnesstYears ans suivant la dernière manifestation de harcèlement.</p>
+        <p>Vous pouvez aussi, en tout temps, porter plainte par écrit à la Commission des normes, de l'équité, de la santé et de la sécurité du travail (CNESST), dans les @Complaints.QuebecCnesstYears ans suivant la dernière manifestation de harcèlement.</p>
         Line("Nom et fonction"); Line("Signature");
         break;
 
     case "interview":
-        <h1 class="h4">Notes d’entrevue d’enquête</h1>
+        <h1 class="h4">Notes d'entrevue d'enquête</h1>
         Line("Entreprise", business); Line("Référence (sans nom)", Model.Reference);
         Line("Personne rencontrée");
         <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Personne qui a porté plainte <span class="check-box ms-3" aria-hidden="true"></span>Personne mise en cause <span class="check-box ms-3" aria-hidden="true"></span>Témoin</div>
-        Line("Date, heure et lieu"); Line("Personne qui mène l’entrevue"); Line("Autres personnes présentes (personne de soutien, interprète)");
+        Line("Date, heure et lieu"); Line("Personne qui mène l'entrevue"); Line("Autres personnes présentes (personne de soutien, interprète)");
         <h2>À dire au début</h2>
         <ul class="small">
-            <li>Pourquoi nous nous rencontrons, et qu’aucune conclusion n’est tirée.</li>
-            <li>Ce qui est dit reste confidentiel, sauf ce qui est nécessaire pour l’enquête, les mesures à prendre ou ce que la loi exige.</li>
-            <li>Aucunes représailles ne sont tolérées contre une personne qui collabore de bonne foi. Merci de ne pas discuter de l’entrevue avec d’autres personnes.</li>
+            <li>Pourquoi nous nous rencontrons, et qu'aucune conclusion n'est tirée.</li>
+            <li>Ce qui est dit reste confidentiel, sauf ce qui est nécessaire pour l'enquête, les mesures à prendre ou ce que la loi exige.</li>
+            <li>Aucunes représailles ne sont tolérées contre une personne qui collabore de bonne foi. Merci de ne pas discuter de l'entrevue avec d'autres personnes.</li>
             <li>La personne mise en cause connaîtra chaque allégation et pourra y répondre.</li>
         </ul>
         <h2>Questions et réponses</h2>
         Box("Notez les questions posées et les réponses, dans les mots de la personne si possible.", null, true); Box("Autres notes", null, true);
-        Line("Documents reçus"); Line("Suivi nécessaire"); Line("Signature de la personne qui mène l’entrevue et date"); Line("Personne rencontrée : lu et signé (facultatif)");
+        Line("Documents reçus"); Line("Suivi nécessaire"); Line("Signature de la personne qui mène l'entrevue et date"); Line("Personne rencontrée : lu et signé (facultatif)");
         break;
 
     case "results-complainant":
         <h1 class="h4">Conclusions : lettre à la personne qui a porté plainte</h1>
-        <p class="small text-muted">Donnez un résumé des conclusions et des suites; le rapport d’enquête complet n’a pas à être remis. Gardez une copie au dossier confidentiel.</p>
+        <p class="small text-muted">Donnez un résumé des conclusions et des suites; le rapport d'enquête complet n'a pas à être remis. Gardez une copie au dossier confidentiel.</p>
         Line("Date"); Line("À"); Line("Objet : votre plainte reçue le", Model.Received); Line("Référence", Model.Reference);
         <p>Nous avons terminé la prise en charge de votre plainte de harcèlement psychologique ou sexuel@(Model.Ended is { } ended ? $" (enquête terminée le {ended})" : "").</p>
         <p class="mb-1">Nous concluons que la plainte est :</p>
@@ -89,7 +89,7 @@
             <li><span class="check-box" aria-hidden="true"></span>fondée en partie</li>
             <li><span class="check-box" aria-hidden="true"></span>non fondée</li>
         </ul>
-        Box("Résumé des conclusions"); Box("Mesures prises ou prévues pour faire cesser le harcèlement et éviter qu’il se reproduise (s’il y a lieu)");
+        Box("Résumé des conclusions"); Box("Mesures prises ou prévues pour faire cesser le harcèlement et éviter qu'il se reproduise (s'il y a lieu)");
         <p>Aucunes représailles ne seront tolérées. Si la situation continue, ou si vous croyez subir des représailles, avisez @blank sans attendre. Nous ferons un suivi auprès de vous le ____________.</p>
         <p>Vous pouvez aussi porter plainte par écrit à la CNESST dans les @Complaints.QuebecCnesstYears ans suivant la dernière manifestation de harcèlement.</p>
         Line("Nom et fonction"); Line("Signature");
@@ -97,7 +97,7 @@
 
     case "results-respondent":
         <h1 class="h4">Conclusions : lettre à la personne mise en cause</h1>
-        <p class="small text-muted">À envoyer quand la personne mise en cause fait partie du personnel de l’entreprise. Gardez une copie au dossier confidentiel.</p>
+        <p class="small text-muted">À envoyer quand la personne mise en cause fait partie du personnel de l'entreprise. Gardez une copie au dossier confidentiel.</p>
         Line("Date"); Line("À"); Line("Objet : la plainte reçue le", Model.Received); Line("Référence", Model.Reference);
         <p>Nous avons terminé la prise en charge de la plainte de harcèlement psychologique ou sexuel qui vous visait@(Model.Ended is { } endedOn ? $" (enquête terminée le {endedOn})" : "").</p>
         <p class="mb-1">Nous concluons que la plainte est :</p>
@@ -106,8 +106,8 @@
             <li><span class="check-box" aria-hidden="true"></span>fondée en partie</li>
             <li><span class="check-box" aria-hidden="true"></span>non fondée</li>
         </ul>
-        Box("Résumé des conclusions"); Box("Mesures qui vous concernent (s’il y a lieu)");
-        <p>Toutes représailles contre la personne qui a porté plainte ou contre les témoins sont interdites et entraîneront d’autres mesures. Merci de garder cette affaire confidentielle.</p>
+        Box("Résumé des conclusions"); Box("Mesures qui vous concernent (s'il y a lieu)");
+        <p>Toutes représailles contre la personne qui a porté plainte ou contre les témoins sont interdites et entraîneront d'autres mesures. Merci de garder cette affaire confidentielle.</p>
         Line("Nom et fonction"); Line("Signature");
         break;
 
@@ -119,17 +119,17 @@
                 Check("Plainte ou signalement reçu par la personne désignée dans la politique, et consigné (formulaire de plainte).");
                 Check("Accusé de réception remis à la personne qui a porté plainte.");
                 Check("Sécurité et soutien évalués sans attendre : mesures temporaires au besoin (horaires ou lieux séparés), sans pénaliser la personne qui a porté plainte.");
-                Check("Type d’intervention choisi selon la gravité : rencontre, médiation ou enquête.");
-                Check("Personne qui enquête choisie : objective, neutre et impartiale. Personne externe mandatée si les ressources internes ne sont pas disponibles ou n’ont pas les compétences requises.");
-                Check("Les deux personnes avisées qu’une enquête commence.");
-                Check("Personne qui a porté plainte rencontrée (notes d’entrevue).");
-                Check("Personne mise en cause informée de chaque allégation et rencontrée (notes d’entrevue).");
-                Check("Témoins rencontrés (notes d’entrevue).");
+                Check("Type d'intervention choisi selon la gravité : rencontre, médiation ou enquête.");
+                Check("Personne qui enquête choisie : objective, neutre et impartiale. Personne externe mandatée si les ressources internes ne sont pas disponibles ou n'ont pas les compétences requises.");
+                Check("Les deux personnes avisées qu'une enquête commence.");
+                Check("Personne qui a porté plainte rencontrée (notes d'entrevue).");
+                Check("Personne mise en cause informée de chaque allégation et rencontrée (notes d'entrevue).");
+                Check("Témoins rencontrés (notes d'entrevue).");
                 Check("Documents et autres éléments recueillis.");
                 Check("Conclusions et mesures pour faire cesser le harcèlement décidées.");
                 Check("Conclusions et suites communiquées par écrit aux deux personnes.");
                 Check("Suivi fait auprès de la personne qui a dénoncé la situation.");
-                Check($"Dossier conservé de façon confidentielle, à part des dossiers du personnel, au moins {Complaints.QuebecKeepYears} ans (selon la politique)" + (Model.KeepUntil is { } keep ? $", jusqu’au {keep} au moins." : "."));
+                Check($"Dossier conservé de façon confidentielle, à part des dossiers du personnel, au moins {Complaints.QuebecKeepYears} ans (selon la politique)" + (Model.KeepUntil is { } keep ? $", jusqu'au {keep} au moins." : "."));
                 Check("Politique de prévention et de prise en charge révisée : a-t-elle fonctionné comme prévu?");
             }
         </ul>

@@ -8,5 +8,12 @@ CREATE TABLE [ops].[TenantClosure]
     [ClosedUtc]      DATETIME2(0)     NOT NULL CONSTRAINT [DF_TenantClosure_ClosedUtc] DEFAULT (SYSUTCDATETIME()),
     [PurgeAfterUtc]  DATETIME2(0)     NOT NULL,
     [PurgedUtc]      DATETIME2(0)     NULL,
+    -- The SHA-256 of the secret in the closing email's download link (ops.TenantClosure_FindDownload): until
+    -- PurgeAfterUtc the owner can download the copy of the records saved when the business was closed.
+    [DownloadTokenHash] BINARY(32)    NULL,
     CONSTRAINT [PK_TenantClosure] PRIMARY KEY CLUSTERED ([TenantId])
 );
+GO
+
+CREATE UNIQUE NONCLUSTERED INDEX [UX_TenantClosure_DownloadTokenHash]
+    ON [ops].[TenantClosure] ([DownloadTokenHash]) WHERE [DownloadTokenHash] IS NOT NULL;

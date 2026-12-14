@@ -2,6 +2,8 @@
 @model dynamic
 @{
     var language = (string?)Model.Language ?? "en";
+    // QA2-001: the add form (ViewData["RequireStartedOn"]) asks for the first day and never fills it in.
+    var requireStart = ViewData["RequireStartedOn"] is true;
 }
 <div class="col-md-4">
     <label for="FullName" class="form-label small fw-semibold">@T["FullNameLabel"]</label>
@@ -33,8 +35,8 @@
 </div>
 <div class="col-md-3">
     <label for="StartedOn" class="form-label small fw-semibold">@T["StartedOnLabel"]</label>
-    <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control" />
-    <div class="form-text">@T["StartedOnHint"]</div>
+    <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control" required="@requireStart" aria-describedby="StartedOnHelp" />
+    <div class="form-text" id="StartedOnHelp">@T["StartedOnHint"]@(requireStart ? " " + T["StartedOnApproximate"] : "")</div>
     @if (ViewContext.ModelState["StartedOn"]?.Errors.FirstOrDefault() is { } startError)
     {
         <div class="text-danger small">@startError.ErrorMessage</div>

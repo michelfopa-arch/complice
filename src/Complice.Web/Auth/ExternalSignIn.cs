@@ -58,6 +58,8 @@ public static class ExternalSignIn
                 {
                     // Shared office computers: always let the person pick the account.
                     context.ProtocolMessage.Prompt = "select_account";
+                    foreach (var (parameter, value) in SignInProviders.LocaleParameters(name, Cultures.Current(context.HttpContext)))
+                        context.ProtocolMessage.SetParameter(parameter, value);
                     return Task.CompletedTask;
                 };
                 options.Events.OnTicketReceived = OnTicketReceivedAsync;

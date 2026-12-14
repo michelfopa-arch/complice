@@ -29,8 +29,9 @@ BEGIN
 
     DECLARE @ExpiresUtc DATETIME2(0) = DATEADD(DAY, @ValidDays, SYSUTCDATETIME());
 
-    INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId])
-    VALUES (@TokenHash, @TenantId, @EmployeeId, @AdoptedPolicyId, @ExpiresUtc, @ActorUserId);
+    -- IsShownLink: Complice sent nothing, the owner was shown the link (QA2-009: "link created", not "request sent").
+    INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId], [IsShownLink])
+    VALUES (@TokenHash, @TenantId, @EmployeeId, @AdoptedPolicyId, @ExpiresUtc, @ActorUserId, 1);
 
     SELECT @ExpiresUtc AS [ExpiresUtc];
 END;

@@ -27,6 +27,18 @@ public sealed record ExportTable(string Name, IReadOnlyList<string> Columns, IRe
 public sealed record DueClosure(int TenantId, Guid TenantPublicId);
 
 /// <summary>
+/// The closing email (Director decision 2026-12-14): it says when the records are deleted and links to the copy saved
+/// at closing. <paramref name="TokenHash"/> is the SHA-256 of the link's secret (LoginCodes.HashLinkToken).
+/// </summary>
+public sealed record ClosingNotice(byte[] TokenHash, EmailMessage Message);
+
+/// <summary>A closed business whose records can still be downloaded with the closing email's link.</summary>
+public sealed record ClosedDownload(int TenantId, Guid TenantPublicId, DateTime ClosedUtc, DateTime PurgeAfterUtc)
+{
+    public string FileKey => AccountData.ClosingCopyKey(TenantPublicId);
+}
+
+/// <summary>
 /// The user's own controls (roadmap #13, PIPEDA access and deletion): change the sign-in email, download the data,
 /// delete the account or close the business. Closed businesses are deleted later by RetentionWorker.
 /// </summary>
@@ -34,6 +46,12 @@ public sealed class AccountData(SqlConnectionFactory connections)
 {
     /// <summary>Days between closing a business and deleting its data; the terms promise deletion within 90.</summary>
     public const int ClosedKeepDays = 30;
+
+    /// <summary>
+    /// Where the copy of the records saved at closing is kept: in the business's own folder, so the purge after
+    /// <see cref="ClosedKeepDays"/> deletes it with everything else (ClosedBusinessPurge).
+    /// </summary>
+    public static string ClosingCopyKey(Guid tenantPublicId) => $"tenants/{tenantPublicId:N}/closing/records.zip";
 
     /// <summary>How long the link sent to a new email address works.</summary>
     public const int EmailChangeValidMinutes = 60;
@@ -125,13 +143,20 @@ public sealed class AccountData(SqlConnectionFactory connections)
         }
     }
 
-    public async Task<CloseBusinessStatus> CloseBusinessAsync(int tenantId, int actorUserId, string? confirmName, CancellationToken cancellationToken = default)
+    /// <param name="notice">The closing email to the owner, with the download link; none when null.</param>
+    public async Task<CloseBusinessStatus> CloseBusinessAsync(
+        int tenantId, int actorUserId, string? confirmName, CancellationToken cancellationToken = default, ClosingNotice? notice = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
             await connection.ExecuteAsync(new CommandDefinition("tenant.Tenant_Close",
-                new { TenantId = tenantId, ActorUserId = actorUserId, ConfirmName = confirmName ?? "", KeepDays = ClosedKeepDays },
+                new
+                {
+                    TenantId = tenantId, ActorUserId = actorUserId, ConfirmName = confirmName ?? "", KeepDays = ClosedKeepDays,
+                    DownloadTokenHash = notice?.TokenHash,
+                    NoticeSubject = notice?.Message.Subject, NoticeHtml = notice?.Message.HtmlBody, NoticeText = notice?.Message.TextBody,
+                },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return CloseBusinessStatus.Closed;
         }
@@ -144,6 +169,16 @@ public sealed class AccountData(SqlConnectionFactory connections)
                 _ => CloseBusinessStatus.NameMismatch,
             };
         }
+    }
+
+    /// <summary>The closed business a closing email's link opens, while its records are kept; null otherwise.</summary>
+    public async Task<ClosedDownload?> FindClosedDownloadAsync(string? token, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(token) || token.Length > 100) return null;
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await connection.QuerySingleOrDefaultAsync<ClosedDownload>(new CommandDefinition(
+            "ops.TenantClosure_FindDownload", new { TokenHash = LoginCodes.HashLinkToken(token) },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
     public async Task<AccountExport?> ExportUserAsync(int userId, CancellationToken cancellationToken = default)

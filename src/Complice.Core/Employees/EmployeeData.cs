@@ -25,10 +25,13 @@ public sealed record Employee
 
 /// <summary>An active employee and where they stand on one policy in force.</summary>
 /// <param name="PaperSignatureId">Set when the signature that counts was made on paper and recorded by the owner
-/// (QA-002); the Paper* values then say when it was signed, who recorded it and when. Null for an electronic signature.</param>
+/// (QA-002); the Paper* values then say when it was signed, who recorded it (a name, or null) and when. Null for an electronic signature.</param>
+/// <param name="LastRequestedUtc">When Complice last emailed them a signing link.</param>
+/// <param name="LastLinkUtc">When the owner was last shown a link for them to pass on (QA2-009): nothing was sent.</param>
 public sealed record PolicySignature(
     int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false,
-    int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false)
+    int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false,
+    DateTime? LastLinkUtc = null)
 {
     public bool IsOnPaper => SignedUtc is not null && PaperSignatureId is not null;
 }

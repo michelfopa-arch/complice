@@ -72,7 +72,7 @@
 
         <div class="border rounded p-3 mb-3 border-brand">
             <div class="fw-semibold">@T["PlanName_" + offer] · @Model.Price(offer)</div>
-            <div class="small text-muted mb-2">@T["PlanFor_" + offer]</div>
+            <div class="small text-muted mb-2">@T["PlanFor_" + offer]@if (offer == "plus") { <text> @T["PlanSameFeatures"]</text> }</div>
             <ul class="small mb-3">
                 <li>@T["PlanFeaturePolicies"]</li>
                 <li>@T["PlanFeatureSignatures"]</li>

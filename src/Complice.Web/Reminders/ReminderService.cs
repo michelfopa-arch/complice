@@ -30,6 +30,11 @@ public sealed class ReminderService(
         if (profile is null) return await NothingAsync(tenantId, isTest, ReminderOutcome.NotFound, cancellationToken);
         if (!profile.RemindersEnabled && !isTest) return await NothingAsync(tenantId, isTest, ReminderOutcome.Disabled, cancellationToken);
         if (!profile.AllEmployeesInJurisdiction) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
+        // QA2-012: not on the first day, when the trial's welcome email already lists the first steps.
+        if (!isTest && ReminderSchedule.IsTooNew(DateOnly.FromDateTime(OntarioClock.FromUtc(profile.CreatedUtc)), OntarioClock.Today))
+        {
+            return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
+        }
         if (!isTest && (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true)
         {
             return await NothingAsync(tenantId, isTest, ReminderOutcome.FreePlan, cancellationToken);  // reminders are a paid feature

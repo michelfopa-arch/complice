@@ -45,6 +45,36 @@ public static class AccountEmails
             return new EmailMessage(to, t["EmailChangedSubject"].Value, html, text);
         });
 
+    /// <summary>
+    /// To the owner who closed the business (Director decision 2026-12-14): when the records are deleted, and the link
+    /// that downloads the copy saved at closing until then. The outbox clears its body once sent (the link is a secret).
+    /// </summary>
+    public static EmailMessage Closing(
+        IStringLocalizer<SharedResource> t, string language, string to, string businessName, DateTime purgeAfterUtc, int keepDays,
+        string link, string jurisdictionCode) =>
+        InCulture(language, () =>
+        {
+            var deletedOn = OntarioClock.FromUtc(purgeAfterUtc).ToLongText();
+            var intro = t["ClosingEmailIntro", businessName].Value;
+            var delete = t["ClosingEmailDelete", deletedOn, keepDays].Value;
+            var download = t["ClosingEmailDownload"].Value;
+            var button = t["ClosingEmailButton"].Value;
+            var keep = t["ClosingEmailKeep"].Value;
+            var footer = t["ClosingEmailFooter", businessName].Value;
+            var text = $"{intro}\n\n{delete}\n\n{download}\n{button}{Cultures.Colon(language)}{link}\n\n{keep}\n\n{footer}\n";
+            var html = $"""
+                <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
+                  <p>{WebUtility.HtmlEncode(intro)}</p>
+                  <p><strong>{WebUtility.HtmlEncode(delete)}</strong></p>
+                  <p>{WebUtility.HtmlEncode(download)}</p>
+                  <p><a href="{WebUtility.HtmlEncode(link)}" style="{EmailBrand.ButtonStyle(jurisdictionCode)}">{WebUtility.HtmlEncode(button)}</a></p>
+                  <p style="font-size:13px">{WebUtility.HtmlEncode(link)}</p>
+                  <p style="color:#5d6b75;font-size:13px">{WebUtility.HtmlEncode(keep)}<br>{WebUtility.HtmlEncode(footer)}</p>
+                </div>
+                """;
+            return new EmailMessage(to, t["ClosingEmailSubject", businessName, deletedOn].Value, html, text);
+        });
+
     private static EmailMessage InCulture(string language, Func<EmailMessage> build)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);

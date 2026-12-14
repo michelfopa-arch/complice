@@ -27,7 +27,7 @@ public sealed record ProfileQuestion(
 public sealed record BusinessProfile(
     int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
     string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default,
-    string? LogoFileKey = null, string? LogoContentType = null)
+    string? LogoFileKey = null, string? LogoContentType = null, DateTime CreatedUtc = default)
 {
     public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
 

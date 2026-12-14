@@ -49,6 +49,16 @@ public sealed class SignInProviders
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, "Unknown sign-in provider."),
     };
 
+    /// <summary>
+    /// QA2-019: the provider's page in the site's language, not the browser's: ui_locales (OpenID Connect, read by
+    /// Microsoft) and, for Google, hl. Canadian English or French.
+    /// </summary>
+    public static IReadOnlyList<(string Name, string Value)> LocaleParameters(string name, string culture)
+    {
+        var locale = culture == "fr" ? "fr-CA" : "en-CA";
+        return name == Google ? [("ui_locales", locale), ("hl", locale)] : [("ui_locales", locale)];
+    }
+
     /// <summary>The OpenID Connect authority. Microsoft: the "common" endpoint, personal and work or school accounts.</summary>
     public static string Authority(string name) => name switch
     {

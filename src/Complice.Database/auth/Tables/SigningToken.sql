@@ -12,6 +12,8 @@ CREATE TABLE [auth].[SigningToken]
     [ExpiresUtc]       DATETIME2(0)   NOT NULL,
     [UsedUtc]          DATETIME2(0)   NULL,
     [CreatedByUserId]  INT            NOT NULL,
+    -- 1: made by "Show the link and QR code" (the owner passes it on); 0: sent by Complice in an email (QA2-009).
+    [IsShownLink]      BIT            NOT NULL CONSTRAINT [DF_SigningToken_IsShownLink] DEFAULT (0),
     CONSTRAINT [PK_SigningToken] PRIMARY KEY CLUSTERED ([SigningTokenId]),
     CONSTRAINT [UQ_SigningToken_Hash] UNIQUE ([TokenHash]),
     CONSTRAINT [FK_SigningToken_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),

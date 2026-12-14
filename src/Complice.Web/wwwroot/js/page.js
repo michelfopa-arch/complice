@@ -120,3 +120,16 @@ document.querySelectorAll("a[data-video]").forEach(link => link.addEventListener
     link.replaceWith(frame);
     frame.focus();
 }));
+
+// QA2-017: a link to one person on a policy page (#employee-12, from the employee page) opens that person's
+// "Other ways to sign" (details[data-open-on-anchor]), at load and when the address's anchor changes.
+(() => {
+    const openTarget = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id && document.getElementById(id);
+        const details = target && (target.matches("details[data-open-on-anchor]") ? target : target.querySelector("details[data-open-on-anchor]"));
+        if (details) details.open = true;
+    };
+    openTarget();
+    window.addEventListener("hashchange", openTarget);
+})();

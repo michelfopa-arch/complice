@@ -64,7 +64,10 @@
                 }
             </ul>
             <h3 class="h6">@T["NewHirePackTitle"]</h3>
-            <p class="small text-muted mb-2">@T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count]</p>
+            @* QA2-021: no "(0)" before any policy is adopted. *@
+            <p class="small text-muted mb-2">@(Model.ToSign.Count == 0
+                ? T[Model.IsQuebec ? "NewHirePackHintNoPolicyQuebec" : "NewHirePackHintNoPolicy"]
+                : T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count])</p>
             @if (Model.Current.Email is null && Model.ToSign.Count > 0)
             {
                 <partial name="_NoEmailWays" model="Model" />

@@ -177,6 +177,42 @@ public class AccountTests : IAsyncLifetime
         Assert.DoesNotContain(await _account.ListDueClosuresAsync(), c => c.TenantId == _tenantId);
     }
 
+    /// <summary>
+    /// Director decision 2026-12-14: closing emails the owner (before the address is erased, from the business's
+    /// province, body cleared once sent) a link to the copy of the records, which works until the deletion and no longer.
+    /// </summary>
+    [Fact]
+    public async Task The_closing_email_links_to_the_records_until_they_are_deleted()
+    {
+        var token = LoginCodes.GenerateLinkToken();
+        var notice = new ClosingNotice(LoginCodes.HashLinkToken(token), new EmailMessage("ignored@example.com", "Closed", $"<p>/en/closed-download/{token}</p>", "text"));
+        Assert.Null(await _account.FindClosedDownloadAsync(token));
+        Assert.Equal(CloseBusinessStatus.NameMismatch, await _account.CloseBusinessAsync(_tenantId, _ownerId, "Account Test", notice: notice));
+        Assert.Equal(0, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE Subject = N'Closed' AND ToAddress = @To", new { To = Email("owner") }));
+
+        var publicId = (await new BusinessData(Connections).GetAsync(_tenantId))!.PublicId;
+        Assert.Equal(CloseBusinessStatus.Closed, await _account.CloseBusinessAsync(_tenantId, _ownerId, "Account Test Inc.", notice: notice));
+
+        await using (var connection = await Connections.OpenAsync())
+        {
+            var sent = await connection.QuerySingleAsync<(string To, bool Sensitive, string Province)>(
+                "SELECT ToAddress, IsSensitive, JurisdictionCode FROM ops.EmailOutbox WHERE Subject = N'Closed' AND ToAddress = @To", new { To = Email("owner") });
+            Assert.Equal((Email("owner"), true, "ON"), sent);
+        }
+
+        var found = await _account.FindClosedDownloadAsync(token);
+        Assert.Equal((_tenantId, publicId), (found!.TenantId, found.TenantPublicId));
+        Assert.Equal($"tenants/{publicId:N}/closing/records.zip", found.FileKey);   // in the business's folder: purged with it
+        Assert.InRange(found.PurgeAfterUtc, DateTime.UtcNow.AddDays(AccountData.ClosedKeepDays - 1), DateTime.UtcNow.AddDays(AccountData.ClosedKeepDays + 1));
+        Assert.Null(await _account.FindClosedDownloadAsync(LoginCodes.GenerateLinkToken()));
+        Assert.Null(await _account.FindClosedDownloadAsync(""));
+
+        // Once the waiting period is over, the link opens nothing, even before the purge has run.
+        await using (var connection = await Connections.OpenAsync())
+            await connection.ExecuteAsync("UPDATE ops.TenantClosure SET PurgeAfterUtc = DATEADD(MINUTE, -1, SYSUTCDATETIME()) WHERE TenantId = @Id", new { Id = _tenantId });
+        Assert.Null(await _account.FindClosedDownloadAsync(token));
+    }
+
     [Fact]
     public async Task Export_returns_every_table_without_hashes_and_only_this_business()
     {

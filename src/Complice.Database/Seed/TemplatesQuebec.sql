@@ -10,9 +10,10 @@
 -- ChangeSummaryEn/Fr. A blank alone on its line ({{risks}}) prints one line of the answer per line; an answer
 -- line starting with "- " is a list item (TemplateRenderer).
 
+-- QA2-016: each title is the heading of the document itself, so the signing email names what the person will find.
 DECLARE @QcTemplate TABLE ([Code] VARCHAR(60), [ObligationCode] VARCHAR(60), [SortOrder] INT, [TitleEn] NVARCHAR(200), [TitleFr] NVARCHAR(200));
 INSERT INTO @QcTemplate VALUES
-    ('harassment_policy',      'harassment_policy',      10, N'Psychological and sexual harassment prevention policy', N'Politique de prévention et de prise en charge du harcèlement psychologique'),
+    ('harassment_policy',      'harassment_policy',      10, N'Psychological harassment prevention and complaint processing policy', N'Politique de prévention et de prise en charge des situations de harcèlement psychologique'),
     ('prevention_action_plan', 'prevention_action_plan', 20, N'Health and safety action plan',                         N'Plan d''action en santé et en sécurité du travail'),
     ('prevention_program',     'prevention_program',     30, N'Prevention program',                                    N'Programme de prévention'),
     ('privacy_policy',         'privacy_officer',        40, N'Personal information protection policy',                N'Politique de protection des renseignements personnels');

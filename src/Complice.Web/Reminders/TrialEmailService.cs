@@ -34,7 +34,7 @@ public sealed class TrialEmailService(
             .Select(r =>
             {
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : due.PreferredCulture;
-                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl);
+                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl, due.JurisdictionCode);
                 return new TrialEmailMessage(r.Email, subject, html, text);
             })
             .ToList();

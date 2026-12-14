@@ -16,6 +16,22 @@ public class ReminderDigestTests
         CompletedOn = status == ObligationStatus.Missing ? null : new DateTime(2026, 1, 1),
     };
 
+    /// <summary>QA2-012: no weekly reminder on the day the business was set up (the welcome email lists the first steps).</summary>
+    [Fact]
+    public void The_first_weekly_reminder_waits_for_the_next_day()
+    {
+        Assert.True(ReminderSchedule.IsTooNew(Today, Today));
+        Assert.False(ReminderSchedule.IsTooNew(Today.AddDays(-1), Today));
+        Assert.False(ReminderSchedule.IsTooNew(Today.AddYears(-1), Today));
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "Complice.slnx"))) root = root.Parent!;
+        var service = File.ReadAllText(Path.Combine(root.FullName, "src", "Complice.Web", "Reminders", "ReminderService.cs"));
+        Assert.Contains("!isTest && ReminderSchedule.IsTooNew(", service);
+        // The welcome email lists only the steps left, like the day 7 one.
+        var trial = File.ReadAllText(Path.Combine(root.FullName, "src", "Complice.Web", "Reminders", "TrialEmailText.cs"));
+        Assert.Equal(2, trial.Split("steps.Where(s => !s.Done)").Length - 1);
+    }
+
     [Fact]
     public void Lists_overdue_upcoming_and_changed_items_and_counts_what_is_left()
     {

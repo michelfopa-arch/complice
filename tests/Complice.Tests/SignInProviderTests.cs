@@ -26,6 +26,24 @@ public class SignInProviderTests
         Assert.False(providers.IsEnabled(SignInProviders.Microsoft));
     }
 
+    /// <summary>QA2-019: on a French page, the provider's page opens in French whatever the browser's language.</summary>
+    [Fact]
+    public void The_provider_page_opens_in_the_site_language()
+    {
+        Assert.Equal([("ui_locales", "fr-CA")], SignInProviders.LocaleParameters(SignInProviders.Microsoft, "fr"));
+        Assert.Equal([("ui_locales", "en-CA")], SignInProviders.LocaleParameters(SignInProviders.Microsoft, "en"));
+        Assert.Equal([("ui_locales", "fr-CA"), ("hl", "fr-CA")], SignInProviders.LocaleParameters(SignInProviders.Google, "fr"));
+        var web = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Auth", "ExternalSignIn.cs"));
+        Assert.Contains("SignInProviders.LocaleParameters(name, Cultures.Current(context.HttpContext))", web);
+    }
+
+    private static string Root()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Complice.slnx"))) dir = dir.Parent;
+        return dir!.FullName;
+    }
+
     [Fact]
     public void A_provider_needs_both_its_client_id_and_secret()
     {

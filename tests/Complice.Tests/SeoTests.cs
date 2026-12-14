@@ -196,6 +196,7 @@ public partial class SeoTests
     [InlineData("/en/suggest-a-question", true)]
     [InlineData("/fr/error", true)]
     [InlineData("/calendar/abc.ics", true)]
+    [InlineData("/fr/closed-download/abc", true)]
     [InlineData("/en", false)]
     [InlineData("/fr/guides/paie-de-vacances", false)]
     [InlineData("/en/news", false)]
