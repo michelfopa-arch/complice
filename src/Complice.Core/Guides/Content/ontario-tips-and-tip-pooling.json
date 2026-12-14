@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-tips-and-tip-pooling",
+  "slugFr": "pourboires-et-mise-en-commun-ontario",
+  "group": "pay",
+  "order": 29,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Tips or other gratuities", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Pourboires ou autres gratifications", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/tips-and-other-gratuities", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/pourboires-ou-autres-gratifications" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Tips and tip pooling in Ontario: what an employer may and may not take",
+    "description": "In Ontario, an employer cannot keep or deduct staff tips except for statutory deductions, a court order or a tip pool. Card fees, payment and pooling.",
+    "answer": "Under the Employment Standards Act, you generally cannot withhold, make deductions from or make an employee return their tips or other gratuities. There are only three exceptions: deductions required by a statute (such as income tax, employment insurance and Canada Pension Plan), a court order, and a tip pool that redistributes the money among some or all employees. Tips include money left for a server, tips added to card payments, and service charges where a reasonable person would believe the money goes to employees. Tips are not wages: they never count toward minimum wage, vacation pay, public holiday pay, termination or severance pay, or the regular rate for overtime.",
+    "who": [
+      "Every employer covered by the ESA whose employees receive tips or other gratuities, such as restaurants, bars and banquet halls.",
+      "A collective agreement that came into force before June 10, 2016 and deals with tips prevails until it is renewed or replaced; newer collective agreements must follow the ESA."
+    ],
+    "steps": [
+      "Never deduct for spillage, breakage, losses or damage, and never ask staff to give up tips in exchange for a higher wage: employees cannot waive this right, even in writing. Tips wrongly kept are a debt you owe, enforced like unpaid wages.",
+      "From tips paid by credit card, you may keep only part of the card processing fee: the tip times the card company's rate, or 1.5% of the tip if that is greater. You cannot take debit card or other processing fees from tips.",
+      "Pay tips by cash, cheque or direct deposit (Interac e-Transfer included). Direct deposit must go to an account the employee chose, in their name. Distribute tips within a reasonable time: a long delay can count as withholding them.",
+      "If you run a tip pool, set its terms (who takes part, each share, when it is paid) orally or in writing. You do not need employees' consent, and taking part can be a condition of employment. Contributions can come only from tips, never from sales when an employee received no tips.",
+      "You, a director or a shareholder may share in the pool only if you are a sole proprietor, partner, director or shareholder who regularly does, to a substantial degree, the same work as employees who share in it (or as tipped employees of other employers in your industry). If you have such a policy, post it in the workplace and keep each version for 3 years after it ends."
+    ],
+    "notes": [
+      "Managers may keep the tips they receive and may take part in a tip pool if your policy allows it. You may keep tips customers give to you personally.",
+      "The ontario.ca chapter was updated July 8, 2024 and read December 14, 2026. The payment and posting rules apply since June 21, 2024."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Pourboires en Ontario : ce que l'employeur peut retenir et la mise en commun",
+    "description": "En Ontario, l'employeur ne peut ni garder ni retenir les pourboires du personnel, sauf retenues légales, ordonnance de tribunal ou mise en commun.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi, vous ne pouvez généralement pas retenir les pourboires ou autres gratifications d'une personne employée, y opérer une retenue ni exiger qu'elle vous les remette. Il n'existe que trois exceptions : les retenues exigées par une loi (comme l'impôt sur le revenu, l'assurance-emploi et le Régime de pensions du Canada), une ordonnance d'un tribunal et une mise en commun des pourboires qui répartit l'argent entre une partie ou la totalité du personnel. Les pourboires comprennent l'argent laissé pour le personnel de service, le pourboire ajouté à un paiement par carte et les frais de service dont une personne raisonnable croirait qu'ils reviennent au personnel. Les pourboires ne sont pas un salaire : ils ne comptent jamais dans le salaire minimum, l'indemnité de vacances, le salaire pour jour férié, l'indemnité de licenciement ou de cessation d'emploi, ni le taux normal servant aux heures supplémentaires.",
+    "who": [
+      "Tout employeur visé par la Loi dont le personnel reçoit des pourboires ou autres gratifications, comme les restaurants, les bars et les salles de réception.",
+      "Une convention collective entrée en vigueur avant le 10 juin 2016 qui traite des pourboires l'emporte jusqu'à son renouvellement ou son remplacement; les conventions plus récentes doivent respecter la Loi."
+    ],
+    "steps": [
+      "Ne retenez jamais d'argent pour des choses renversées, brisées, perdues ou endommagées, et ne demandez pas au personnel de renoncer aux pourboires en échange d'un meilleur salaire : personne ne peut renoncer à ce droit, même par écrit. Les pourboires gardés à tort sont une dette que vous devez, recouvrable comme un salaire impayé.",
+      "Sur les pourboires payés par carte de crédit, vous pouvez garder seulement une partie des frais de traitement : le pourboire multiplié par le taux de la société de carte de crédit, ou 1,5 % du pourboire si ce montant est plus élevé. Vous ne pouvez pas déduire des pourboires les frais de carte de débit ni d'autres frais de traitement.",
+      "Versez les pourboires en argent comptant, par chèque ou par dépôt direct (y compris le virement Interac). Le dépôt direct doit aller dans un compte choisi par la personne, à son nom. Répartissez les pourboires dans un délai raisonnable : un long retard peut équivaloir à une retenue.",
+      "Si vous faites une mise en commun, fixez-en les modalités (qui y participe, la part de chaque personne, le moment du versement) verbalement ou par écrit. Le consentement du personnel n'est pas nécessaire, et la participation peut être une condition d'emploi. Les contributions ne peuvent venir que des pourboires, jamais des ventes d'une personne qui n'a pas reçu de pourboires.",
+      "Vous-même, une administratrice ou un administrateur ou une personne actionnaire ne pouvez participer à la mise en commun que si vous êtes propriétaire unique, associée ou associé, administratrice ou administrateur ou actionnaire et que vous faites régulièrement, dans une mesure importante, le même travail que le personnel qui y participe (ou que le personnel à pourboire d'autres employeurs du même secteur). Si vous avez une telle politique, affichez-la au lieu de travail et conservez chaque version 3 ans après sa fin."
+    ],
+    "notes": [
+      "Les personnes gestionnaires peuvent garder les pourboires qu'elles reçoivent et participer à une mise en commun si votre politique le permet. Vous pouvez garder les pourboires que la clientèle vous remet personnellement.",
+      "Le chapitre d'ontario.ca a été mis à jour le 8 juillet 2024 et lu le 14 décembre 2026. Les règles de versement et d'affichage s'appliquent depuis le 21 juin 2024."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-tips-and-tip-sharing",
+  "slugFr": "pourboires-et-partage-quebec",
+  "group": "pay",
+  "order": 25,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Tips and tip-sharing arrangement", "fr": "CNESST : Pourboire et convention de partage", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/tips-and-tip-sharing-arrangement", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/pourboires-convention-partage" },
+    { "en": "CNESST: Wages, employees receiving tips", "fr": "CNESST : Salaire au pourboire", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-au-pourboire" },
+    { "en": "Act respecting labour standards, sections 50 and 50.1", "fr": "Loi sur les normes du travail, articles 50 et 50.1", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Tips in Québec: they belong to the employee, and only staff can set up tip sharing",
+    "description": "In Québec, a tip belongs to the employee who gave the service. The employer cannot keep any of it, impose a tip pool or help set up a sharing agreement.",
+    "answer": "Under the Act respecting labour standards, a tip paid directly or indirectly by a customer belongs to the employee who provided the service. It includes service charges added to the customer's bill, but not administrative fees. If you collect tips, through a card terminal or as a service charge, you must give them in full to that employee. You cannot impose tip sharing or take part in any way in setting up a tip-sharing agreement: only the employees who receive tips may create one, freely and voluntarily, and it applies only if a majority (50% + 1) of them accept it. Tips do not count toward the minimum wage: eligible tipped employees must get at least the tipped minimum wage, $13.30 an hour according to the CNESST on December 14, 2026, without counting tips.",
+    "who": [
+      "Employers whose employees receive tips, whatever the employee's wage or the kind of service.",
+      "The tipped minimum wage applies only to employees who usually receive tips and work in a restaurant (except fast food and places where customers pay before eating), for a business that sells, delivers or serves meals to eat elsewhere, in a place serving alcohol consumed on site, or in tourist accommodation, campgrounds included."
+    ],
+    "steps": [
+      "Give every tip you collect, by card terminal or as a service charge, in full to the person who provided the service. Never keep any part of tips, even as discipline, for example when the cash does not balance or someone broke a plate.",
+      "Do not impose a tip pool or tip-out, and do not give tips to anyone other than the person who provided the service. If employees set up a sharing agreement, verbal or written, you must follow it; if they ask, you may apply it and distribute the shares.",
+      "Tell tipped new hires about the agreement in force: they must follow it, and joining it may be a condition of hiring. The CNESST offers a template agreement (in French) that employees can use.",
+      "Pay at least the applicable minimum wage for every hour worked, without counting tips: the tipped rate only for eligible tipped employees, the general rate for everyone else. Do not require employees to pay credit card fees.",
+      "For employees whose tips are declared or allocated under the Taxation Act, calculate statutory holiday, vacation and paid family or death leave indemnities on their wages plus those tips."
+    ],
+    "notes": [
+      "The CNESST describes the tipped rate as the current rate; see the guide on minimum wage in Québec for the general rate and when rates change.",
+      "Reporting tips for income tax is a Revenu Québec matter and is not covered here."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Pourboires au Québec : ils appartiennent au personnel, qui décide seul du partage",
+    "description": "Au Québec, le pourboire appartient à la personne qui a rendu le service. L'employeur ne peut ni en garder ni imposer ou organiser leur partage.",
+    "answer": "Selon la Loi sur les normes du travail, le pourboire versé directement ou indirectement par la clientèle appartient à la personne salariée qui a rendu le service. Il comprend les frais de service ajoutés à la facture, mais pas les frais d'administration. Si vous percevez les pourboires, par un terminal de paiement ou comme frais de service, vous devez les remettre entièrement à cette personne. Vous ne pouvez pas imposer un partage des pourboires ni intervenir de quelque manière que ce soit dans l'établissement d'une convention de partage : seules les personnes qui ont droit aux pourboires peuvent en créer une, de façon libre et volontaire, et elle s'applique seulement si la majorité (50 % + 1) l'accepte. Les pourboires ne comptent pas dans le salaire minimum : les personnes admissibles au salaire au pourboire doivent recevoir au moins ce taux, 13,30 $ l'heure selon la CNESST au 14 décembre 2026, sans compter les pourboires.",
+    "who": [
+      "Les employeurs dont le personnel reçoit des pourboires, quel que soit le salaire de la personne ou le type de service.",
+      "Le salaire minimum au pourboire vise seulement les personnes qui reçoivent habituellement des pourboires et travaillent dans un restaurant (sauf la restauration rapide et les endroits où la clientèle paie avant de manger), pour une entreprise qui vend, livre ou sert des repas à consommer à l'extérieur, dans un local où l'on sert des boissons alcoolisées consommées sur place, ou dans un établissement d'hébergement touristique, y compris un camping."
+    ],
+    "steps": [
+      "Remettez entièrement chaque pourboire que vous percevez, par terminal ou comme frais de service, à la personne qui a rendu le service. Ne gardez jamais une partie des pourboires, même comme mesure disciplinaire, par exemple si la caisse ne balance pas ou si une assiette a été cassée.",
+      "N'imposez pas de mise en commun ni de redistribution, et ne remettez pas les pourboires à une autre personne que celle qui a rendu le service. Si le personnel met en place une convention de partage, verbale ou écrite, vous devez la respecter; à sa demande, vous pouvez l'appliquer et répartir les parts.",
+      "Informez les personnes nouvellement embauchées au pourboire de la convention en vigueur : elles doivent la respecter, et y participer peut être une condition d'embauche. La CNESST offre un modèle de convention que le personnel peut utiliser.",
+      "Payez au moins le salaire minimum applicable pour chaque heure travaillée, sans compter les pourboires : le taux au pourboire seulement pour les personnes admissibles, le taux général pour les autres. N'exigez pas du personnel qu'il paie les frais liés à l'utilisation d'une carte de crédit.",
+      "Pour les personnes dont les pourboires sont déclarés ou attribués selon la Loi sur les impôts, calculez les indemnités de jour férié, de vacances et d'absences payées pour obligations familiales ou décès sur le salaire augmenté de ces pourboires."
+    ],
+    "notes": [
+      "La CNESST présente le taux au pourboire comme le taux actuel; voir le guide sur le salaire minimum au Québec pour le taux général et le moment où les taux changent.",
+      "La déclaration des pourboires aux fins de l'impôt relève de Revenu Québec et n'est pas traitée ici."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-family-responsibility-and-bereavement-leave",
+  "slugFr": "obligations-familiales-et-deuil-ontario",
+  "group": "situations",
+  "order": 28,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Family responsibility leave", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Congé pour obligations familiales", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/family-responsibility-leave", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-pour-obligations-familiales" },
+    { "en": "Ontario: Your guide to the Employment Standards Act, Bereavement leave", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Congé de deuil", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/bereavement-leave", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-de-deuil" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Family responsibility and bereavement leave in Ontario: 3 days and 2 days a year, unpaid",
+    "description": "In Ontario, most employees get up to 3 unpaid days a year of family responsibility leave and 2 unpaid days of bereavement leave after 2 weeks of work.",
+    "answer": "Under the Employment Standards Act, most employees who have worked for you for at least 2 consecutive weeks may take up to 3 days of unpaid, job-protected family responsibility leave each calendar year, for an illness, injury, medical emergency or urgent matter concerning certain relatives. They may also take up to 2 days of unpaid, job-protected bereavement leave each calendar year for the death of certain relatives. Both leaves apply to full-time and part-time employees, are not pro-rated for someone hired during the year, and do not carry over to the next year. They are separate from the 3 days of sick leave.",
+    "who": [
+      "Most employees after 2 consecutive weeks of work. Some professionals, such as health practitioners, may not take these leaves where it would be professional misconduct; Ontario's guide to special rules and exemptions lists them.",
+      "Relatives covered by both leaves: the spouse; the parent, step-parent, foster parent, child, step-child, foster child, grandparent, step-grandparent, grandchild or step-grandchild of the employee or their spouse; the spouse of the employee's child; the employee's brother or sister; any relative who depends on the employee for care or assistance."
+    ],
+    "steps": [
+      "Accept oral notice. The employee should tell you before the leave starts, or as soon as possible after, but does not lose the leave by failing to do so.",
+      "Ask only for evidence reasonable in the circumstances. For family responsibility leave, you cannot require a medical note about a relative's illness, injury or emergency, or details of the condition: only the relative's name, the relationship and a statement that the absence was needed. For bereavement, a funeral home notice, an obituary or a memorial program can be enough.",
+      "Count the days. An urgent matter is an unplanned event out of the employee's control that can cause serious harm if not dealt with, such as a babysitter calling in sick; a child's soccer game does not qualify. A part day may count as a full day of leave, but you still pay the hours worked that day.",
+      "Check your contract. If it gives a greater right, such as more paid days, it applies instead. If not, a personal or bereavement day taken under the contract also counts as one of the ESA days, paid or not.",
+      "Do not threaten, fire or penalize anyone for taking or planning to take these leaves: employees on them have the same protections as employees on pregnancy or parental leave."
+    ],
+    "notes": [
+      "Bereavement leave can be taken at the time of the death, or later for a funeral, a memorial service or estate matters. One absence counts against only one ESA leave, even if the event qualifies for more than one.",
+      "Both ontario.ca chapters were updated February 5, 2026 and read December 14, 2026. See also the guide on sick days in Ontario."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Congé pour obligations familiales et congé de deuil en Ontario : 3 jours et 2 jours par année, non payés",
+    "description": "En Ontario, la plupart des membres du personnel ont droit à 3 jours non payés pour obligations familiales et 2 jours de deuil par année, après 2 semaines.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi, la plupart des membres du personnel qui travaillent pour vous depuis au moins 2 semaines consécutives peuvent prendre jusqu'à 3 jours de congé pour obligations familiales non payés, avec protection de l'emploi, chaque année civile, en cas de maladie, de blessure, d'urgence médicale ou d'affaire urgente concernant certains membres de leur famille. Ces personnes peuvent aussi prendre jusqu'à 2 jours de congé de deuil non payés, avec protection de l'emploi, chaque année civile, au décès de certains membres de leur famille. Les deux congés s'appliquent au temps plein comme au temps partiel, ne sont pas calculés au prorata pour une personne embauchée en cours d'année et ne se reportent pas à l'année suivante. Ils s'ajoutent aux 3 jours de congé de maladie.",
+    "who": [
+      "La plupart des membres du personnel, après 2 semaines consécutives de travail. Certaines personnes professionnelles, par exemple dans le domaine de la santé, ne peuvent pas prendre ces congés si cela constituait une faute professionnelle; le guide ontarien des règles particulières et des exemptions les énumère.",
+      "Membres de la famille visés par les deux congés : la conjointe ou le conjoint; le père ou la mère, le père ou la mère par alliance ou de la famille d'accueil, l'enfant, l'enfant par alliance ou l'enfant placé en famille d'accueil, le grand-parent, le grand-parent par alliance, le petit-enfant ou le petit-enfant par alliance de la personne ou de sa conjointe ou son conjoint; la conjointe ou le conjoint de son enfant; son frère ou sa sœur; tout membre de la famille qui dépend de ses soins ou de son aide."
+    ],
+    "steps": [
+      "Acceptez un avis verbal. La personne doit vous prévenir avant le début du congé, ou le plus tôt possible après, mais elle ne perd pas son congé si elle ne le fait pas.",
+      "Demandez seulement une preuve raisonnable dans les circonstances. Pour le congé pour obligations familiales, vous ne pouvez pas exiger de note médicale sur la maladie, la blessure ou l'urgence d'un membre de la famille, ni de détails sur son état : seulement son nom, son lien avec la personne et une déclaration que l'absence était nécessaire. Pour un deuil, un avis du salon funéraire, une notice nécrologique ou le programme d'une cérémonie peuvent suffire.",
+      "Comptez les jours. Une affaire urgente est un événement imprévu, hors du contrôle de la personne, qui peut avoir de graves conséquences si on n'y répond pas, comme une gardienne ou un gardien d'enfants qui tombe malade; le match de soccer d'un enfant ne compte pas. Une partie de journée peut compter comme une journée entière de congé, mais vous payez quand même les heures travaillées ce jour-là.",
+      "Vérifiez votre contrat. S'il donne un droit supérieur, comme plus de jours payés, il s'applique à la place. Sinon, un jour personnel ou de deuil pris selon le contrat compte aussi comme un jour prévu par la Loi, payé ou non.",
+      "Ne menacez pas, ne congédiez pas et ne pénalisez pas une personne qui prend ou prévoit prendre ces congés : elle a les mêmes protections que lors d'un congé de grossesse ou parental."
+    ],
+    "notes": [
+      "Le congé de deuil peut se prendre au moment du décès, ou plus tard pour des funérailles, une cérémonie commémorative ou des questions de succession. Une absence compte pour un seul congé prévu par la Loi, même si l'événement donne droit à plus d'un congé.",
+      "Les deux chapitres d'ontario.ca ont été mis à jour le 5 février 2026 et lus le 14 décembre 2026. Voir aussi le guide sur les congés de maladie en Ontario."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

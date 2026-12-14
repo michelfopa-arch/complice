@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-food-handler-certification",
+  "slugFr": "certification-manipulation-aliments-ontario",
+  "group": "policies",
+  "order": 27,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Food handler training and certification", "fr": "Ontario : Formation et accréditation des manipulateurs d'aliments", "url": "https://www.ontario.ca/page/food-handler-training-and-certification", "urlFr": "https://www.ontario.ca/fr/page/formation-et-accreditation-des-manipulateurs-daliments" },
+    { "en": "O. Reg. 493/17: Food Premises, sections 1, 2, 6, 32 and 33", "fr": "Règl. de l'Ont. 493/17 : Dépôts d'aliments, articles 1, 2, 6, 32 et 33", "url": "https://www.ontario.ca/laws/regulation/170493", "urlFr": "https://www.ontario.ca/fr/lois/reglement/170493" },
+    { "en": "Ontario: Public Health Unit locations", "fr": "Ontario : Emplacements des bureaux de santé publique", "url": "https://www.ontario.ca/page/public-health-unit-locations", "urlFr": "https://www.ontario.ca/fr/page/emplacements-des-bureaux-de-sante" },
+    { "en": "Health Protection and Promotion Act", "fr": "Loi sur la protection et la promotion de la santé", "url": "https://www.ontario.ca/laws/statute/90h07", "urlFr": "https://www.ontario.ca/fr/lois/loi/90h07" }
+  ],
+  "en": {
+    "title": "Food handler certification in Ontario: a trained person on site every hour you are open",
+    "description": "In Ontario, a restaurant or other food service premise needs a food handler or supervisor with food handler training on site every hour it operates.",
+    "answer": "Under Ontario Regulation 493/17 (Food Premises), made under the Health Protection and Promotion Act, every operator of a food service premise must make sure that at least one food handler or supervisor who has completed food handler training is on the premises during every hour it operates. A food service premise is any food premise where meals or meal portions are prepared for immediate consumption, or sold or served so they can be eaten right away, on site or elsewhere. Food handler training means training given by a local board of health (public health unit) or a program the Ministry of Health has recognized as equivalent. This guide covers only the staff side: inspections and the other food safety rules are handled by the public health inspectors of your local public health unit.",
+    "who": [
+      "Operators of food service premises: restaurants, cafés, take-out counters, caterers, food trucks and other places where meals are prepared or served for immediate consumption.",
+      "The regulation does not apply to boarding houses that serve meals to fewer than 10 boarders, farmers' market food vendors, and some special-event meals and bake sales of religious organizations, service clubs or fraternal organizations."
+    ],
+    "steps": [
+      "Go through your opening hours and shifts and make sure every hour is covered by at least one certified food handler or supervisor on the premises, including early preparation, late closing, weekends and holidays.",
+      "Train enough people to cover vacations, sick days and turnover. Contact your local public health unit for its courses, or use a commercial program from the list on ontario.ca: all public health units accept certificates from listed programs issued after the date the program was recognized.",
+      "Keep a copy of each certificate and check the date on it. Ontario.ca does not set how long a certificate is recognized: ask your public health unit or the provider. Our advice: keep the copies with the shift schedule so you can show who was certified on each shift.",
+      "Make sure every food handler follows the rules the regulation places on the operator: be clean and practise good personal hygiene, wear clean outer garments, keep hair out of food, wash hands as often as needed, not use tobacco while handling food, and not work while carrying an infectious agent that can spread through food.",
+      "Find your public health unit on ontario.ca (Public Health Unit locations, or the Public Health Locator), and post the results of any inspection as the public health inspector asks."
+    ],
+    "notes": [
+      "Ontario.ca lists the recognized commercial programs with the date each was recognized (page updated November 5, 2026, read December 14, 2026). The list changes: check it before you enrol someone.",
+      "Complice does not cover food safety itself (temperatures, cleaning, equipment, pests) or inspections: they belong to the medical officer of health and the public health inspectors of the health unit where your premise is located."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Certification en manipulation des aliments en Ontario : une personne formée sur place à chaque heure d'ouverture",
+    "description": "En Ontario, un lieu de restauration doit avoir sur place, à chaque heure d'activité, une personne qui a suivi la formation en manipulation des aliments.",
+    "answer": "Selon le Règlement de l'Ontario 493/17 (Dépôts d'aliments), pris en vertu de la Loi sur la protection et la promotion de la santé, l'exploitation de tout lieu de restauration doit s'assurer qu'au moins une personne préposée à la manutention des aliments ou une personne qui supervise, ayant suivi la formation en manipulation des aliments, se trouve sur les lieux pendant chaque heure d'activité. Un lieu de restauration est tout dépôt d'aliments où des repas ou des portions de repas sont préparés pour être consommés immédiatement, ou vendus ou servis sous une forme qui permet de les consommer immédiatement, sur place ou ailleurs. La formation doit être donnée par un conseil de santé local (bureau de santé publique) ou par un programme que le ministère de la Santé reconnaît comme équivalent. Ce guide porte seulement sur le personnel : les inspections et les autres règles de salubrité relèvent du personnel d'inspection en santé publique de votre bureau de santé publique local.",
+    "who": [
+      "Les exploitations de lieux de restauration : restaurants, cafés, comptoirs de mets à emporter, traiteurs, camions de cuisine de rue et autres lieux où des repas sont préparés ou servis pour être consommés immédiatement.",
+      "Le règlement ne s'applique pas aux pensions qui servent des repas à moins de 10 pensionnaires, aux étals de marchés de producteurs, ni à certains repas d'événements spéciaux et ventes de pâtisseries d'organisations religieuses, de clubs philanthropiques ou d'organisations fraternelles."
+    ],
+    "steps": [
+      "Passez en revue vos heures d'ouverture et vos quarts pour que chaque heure soit couverte par au moins une personne certifiée sur les lieux, y compris la préparation tôt le matin, la fermeture tardive, les fins de semaine et les jours fériés.",
+      "Formez assez de personnes pour couvrir les vacances, les congés de maladie et les départs. Communiquez avec votre bureau de santé publique local pour ses cours, ou choisissez un programme commercial de la liste d'ontario.ca : tous les bureaux de santé publique acceptent les certificats des programmes de la liste délivrés après la date de leur reconnaissance.",
+      "Gardez une copie de chaque certificat et vérifiez sa date. Ontario.ca ne précise pas pendant combien de temps un certificat est reconnu : renseignez-vous auprès de votre bureau de santé publique ou du fournisseur. Notre conseil : classez les copies avec l'horaire des quarts pour pouvoir montrer qui était certifié à chaque quart.",
+      "Veillez à ce que chaque personne qui manipule des aliments respecte les règles que le règlement impose à l'exploitation : être propre et avoir une bonne hygiène personnelle, porter des vêtements de dessus propres, empêcher les cheveux de contaminer les aliments, se laver les mains aussi souvent que nécessaire, ne pas faire usage de tabac en manipulant des aliments et ne pas travailler en étant porteuse d'un agent infectieux transmissible par les aliments.",
+      "Trouvez votre bureau de santé publique sur ontario.ca (Emplacements des bureaux de santé publique, ou l'outil de localisation), et affichez les résultats de toute inspection comme le demande le personnel d'inspection en santé publique."
+    ],
+    "notes": [
+      "Ontario.ca énumère les programmes commerciaux reconnus et la date de leur reconnaissance (page mise à jour le 5 novembre 2026, lue le 14 décembre 2026). La liste change : vérifiez-la avant d'inscrire une personne.",
+      "Complice ne couvre pas la salubrité des aliments elle-même (températures, nettoyage, équipement, animaux nuisibles) ni les inspections : elles relèvent du médecin-hygiéniste et du personnel d'inspection en santé publique du bureau de santé où se trouve votre établissement."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

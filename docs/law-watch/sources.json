@@ -414,6 +414,35 @@
       }
     },
     {
+      "id": "on-ontario-food-handler-training-and-certification",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Food handler training and certification",
+      "url": "https://www.ontario.ca/page/food-handler-training-and-certification",
+      "urlAlt": "https://www.ontario.ca/fr/page/formation-et-accreditation-des-manipulateurs-daliments",
+      "dependsOn": {
+        "guides": [
+          "ontario-food-handler-certification"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-guide-health-and-safety-committees-and-representatives",
       "province": "ON",
       "kind": "guidance",
@@ -549,6 +578,35 @@
       }
     },
     {
+      "id": "on-ontario-public-health-unit-locations",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Public Health Unit locations",
+      "url": "https://www.ontario.ca/page/public-health-unit-locations",
+      "urlAlt": "https://www.ontario.ca/fr/page/emplacements-des-bureaux-de-sante",
+      "dependsOn": {
+        "guides": [
+          "ontario-food-handler-certification"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-understand-law-workplace-violence-and-harassment",
       "province": "ON",
       "kind": "guidance",
@@ -626,6 +684,64 @@
         ],
         "pages": [
           "src/Complice.Web/Pages/_HelpEn.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-bereavement-leave",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Bereavement leave",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/bereavement-leave",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-de-deuil",
+      "dependsOn": {
+        "guides": [
+          "ontario-family-responsibility-and-bereavement-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-family-responsibility-leave",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Family responsibility leave",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/family-responsibility-leave",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-pour-obligations-familiales",
+      "dependsOn": {
+        "guides": [
+          "ontario-family-responsibility-and-bereavement-leave"
         ]
       },
       "extract": {
@@ -963,6 +1079,35 @@
       }
     },
     {
+      "id": "on-ontario-your-guide-employment-standards-act-0-tips-and-other-gratuities",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Tips or other gratuities",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/tips-and-other-gratuities",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/pourboires-ou-autres-gratifications",
+      "dependsOn": {
+        "guides": [
+          "ontario-tips-and-tip-pooling"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-your-guide-employment-standards-act-0-vacation",
       "province": "ON",
       "kind": "guidance",
@@ -1273,10 +1418,12 @@
         "guides": [
           "electronic-monitoring-policy",
           "ontario-eating-periods-and-rest",
+          "ontario-family-responsibility-and-bereavement-leave",
           "ontario-minimum-wage",
           "ontario-overtime-pay",
           "ontario-probation-period",
           "ontario-sick-days",
+          "ontario-tips-and-tip-pooling",
           "public-holiday-pay",
           "right-to-disconnect-policy",
           "severance-pay",
@@ -1297,6 +1444,23 @@
       "extract": {
         "type": "elaws-versions",
         "alias": "statute/00e41"
+      }
+    },
+    {
+      "id": "on-ontario-statute-90h07",
+      "province": "ON",
+      "kind": "law",
+      "title": "Health Protection and Promotion Act",
+      "url": "https://www.ontario.ca/laws/statute/90h07",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/90h07",
+      "dependsOn": {
+        "guides": [
+          "ontario-food-handler-certification"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/90h07"
       }
     },
     {
@@ -1389,6 +1553,23 @@
       "extract": {
         "type": "elaws-versions",
         "alias": "regulation/130297"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-170493",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "O. Reg. 493/17: Food Premises, sections 1, 2, 6, 32 and 33",
+      "url": "https://www.ontario.ca/laws/regulation/170493",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/170493",
+      "dependsOn": {
+        "guides": [
+          "ontario-food-handler-certification"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/170493"
       }
     },
     {
@@ -2336,6 +2517,35 @@
       }
     },
     {
+      "id": "qc-cnesst-lies-famille-deces",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Death and funeral",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/deces",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/death",
+      "dependsOn": {
+        "guides": [
+          "quebec-family-obligations-and-bereavement"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-lies-famille-obligations-parentales-familiales",
       "province": "QC",
       "kind": "guidance",
@@ -2344,6 +2554,7 @@
       "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations",
       "dependsOn": {
         "guides": [
+          "quebec-family-obligations-and-bereavement",
           "quebec-sick-days"
         ]
       },
@@ -2559,6 +2770,35 @@
       }
     },
     {
+      "id": "qc-cnesst-salaire-pourboires-convention-partage",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Tips and tip-sharing arrangement",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/pourboires-convention-partage",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/tips-and-tip-sharing-arrangement",
+      "dependsOn": {
+        "guides": [
+          "quebec-tips-and-tip-sharing"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-salaire-salaire-minimum",
       "province": "QC",
       "kind": "guidance",
@@ -2712,6 +2952,35 @@
       }
     },
     {
+      "id": "qc-cnesst-statuts-particuliers-proches-aidants",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Natural caregivers",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/statuts-particuliers/proches-aidants",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/special-status/natural-caregivers",
+      "dependsOn": {
+        "guides": [
+          "quebec-family-obligations-and-bereavement"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-wages-wages-employees-receiving-tips",
       "province": "QC",
       "kind": "guidance",
@@ -2720,7 +2989,8 @@
       "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips",
       "dependsOn": {
         "guides": [
-          "quebec-minimum-wage"
+          "quebec-minimum-wage",
+          "quebec-tips-and-tip-sharing"
         ],
         "news": [
           "quebec-minimum-wage-may-1-2026"
@@ -2922,6 +3192,142 @@
         ],
         "obligations": [
           "QC/french_at_work"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-gestionnaire-etab",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Food establishment manager training (in French)",
+      "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/gestionnaire-etablissement-alimentaire",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-manipulateur-alim",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Food handler training (in French)",
+      "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/manipulateur-aliments",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-types-formation-i",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Types of training and registration, food hygiene and safety (in French)",
+      "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/types-formation-inscription",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-mandatory-food-hygiene-safety-training-recognition-equivalents",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Recognition of prior learning and equivalents",
+      "url": "https://www.quebec.ca/en/health/nutrition/food-safety-risk-prevention/food-establishments/hygiene-cleaning/mandatory-food-hygiene-safety-training/recognition-equivalents",
+      "urlAlt": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/reconnaissance-acquis-equivalences",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-permis-alimentaires-permis-restauration-vente-detail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Food preparation, restaurant or retail permit (in French)",
+      "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
         ]
       },
       "extract": {
@@ -3236,11 +3642,12 @@
       "id": "qc-legisquebec-lc-n-1-1",
       "province": "QC",
       "kind": "law",
-      "title": "Act respecting labour standards, sections 81.18 to 81.20 and 123.6 to 123.16",
+      "title": "Act respecting labour standards, sections 79.6.1 to 80.2",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
       "dependsOn": {
         "guides": [
+          "quebec-family-obligations-and-bereavement",
           "quebec-harassment-complaint",
           "quebec-harassment-policy",
           "quebec-hiring-your-first-employee",
@@ -3250,6 +3657,7 @@
           "quebec-overtime-pay",
           "quebec-probation-period",
           "quebec-sick-days",
+          "quebec-tips-and-tip-sharing",
           "quebec-vacation-pay"
         ],
         "obligations": [
@@ -3358,6 +3766,33 @@
         ],
         "posters": [
           "QC/first_aid_signs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-rc-p-29-r-1",
+      "province": "QC",
+      "kind": "regulation",
+      "title": "Regulation respecting food, sections 2.2.4.1 to 2.2.4.7",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/P-29,%20r.%201",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cr/P-29,%20r.%201",
+      "dependsOn": {
+        "guides": [
+          "quebec-food-handler-training"
         ]
       },
       "extract": {

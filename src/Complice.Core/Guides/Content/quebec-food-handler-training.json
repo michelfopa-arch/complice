@@ -1,0 +1,63 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-food-handler-training",
+  "slugFr": "formation-hygiene-salubrite-alimentaires-quebec",
+  "group": "policies",
+  "order": 23,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Québec.ca: Types of training and registration, food hygiene and safety (in French)", "fr": "Québec.ca : Types de formation et inscription, hygiène et salubrité alimentaires", "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/types-formation-inscription", "urlFr": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/types-formation-inscription" },
+    { "en": "Québec.ca: Food establishment manager training (in French)", "fr": "Québec.ca : Formation de gestionnaire d'établissement alimentaire", "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/gestionnaire-etablissement-alimentaire", "urlFr": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/gestionnaire-etablissement-alimentaire" },
+    { "en": "Québec.ca: Food handler training (in French)", "fr": "Québec.ca : Formation de manipulateur d'aliments", "url": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/manipulateur-aliments", "urlFr": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/manipulateur-aliments" },
+    { "en": "Québec.ca: Recognition of prior learning and equivalents", "fr": "Québec.ca : Reconnaissance des acquis et équivalences", "url": "https://www.quebec.ca/en/health/nutrition/food-safety-risk-prevention/food-establishments/hygiene-cleaning/mandatory-food-hygiene-safety-training/recognition-equivalents", "urlFr": "https://www.quebec.ca/sante/alimentation/salubrite-aliments-prevention-risques/etablissements-alimentaires/hygiene-nettoyage/formation-obligatoire-hygiene-salubrite-alimentaires/reconnaissance-acquis-equivalences" },
+    { "en": "Québec.ca: Food preparation, restaurant or retail permit (in French)", "fr": "Québec.ca : Permis pour préparation d'aliments, restauration ou vente au détail", "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail", "urlFr": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail" },
+    { "en": "City of Montréal: Food inspection", "fr": "Ville de Montréal : Inspection des aliments", "url": "https://montreal.ca/en/topics/food-inspection", "urlFr": "https://montreal.ca/sujets/inspection-des-aliments" },
+    { "en": "Regulation respecting food, sections 2.2.4.1 to 2.2.4.7", "fr": "Règlement sur les aliments, articles 2.2.4.1 à 2.2.4.7", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/P-29,%20r.%201", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/P-29,%20r.%201" }
+  ],
+  "en": {
+    "title": "Food hygiene training in Québec restaurants: the trained manager and the 10% rule",
+    "description": "In Québec, a food business needs a trained hygiene manager, then either a trained person on site or at least 10% of its food staff trained.",
+    "answer": "Under Québec's Regulation respecting food, if you prepare food for sale or run a restaurant, you must entrust hygiene and food safety control to a person who holds the \"Food establishment manager\" training certificate (gestionnaire d'établissement alimentaire). You must then meet one of two options: either that person, or at least one staff member holding the manager or the \"Food handler\" certificate (manipulateur d'aliments), is present during your hours of operation; or at least 10% of the staff who prepare food or wash equipment that touches food, the person in charge included, hold one of the two certificates. You must also keep a register of trained staff. This guide covers only the staff side: inspections and food safety itself belong to MAPAQ, and in Montréal the City inspects as MAPAQ's agent.",
+    "who": [
+      "Operators of a place or vehicle where food is prepared for sale or for paid food services, and restaurant operators: restaurants, snack bars, caterers, food trucks, home kitchens with a restaurant permit.",
+      "Some operators are exempt, such as short special events and some childcare services and residential resources. MAPAQ's online tool, linked from the Québec.ca training page, tells you whether your type of establishment is covered."
+    ],
+    "steps": [
+      "Name the person in charge of hygiene and food safety control: you or a trusted staff member. That person needs the 12-hour \"Food establishment manager\" training and its exam (pass mark 60%), given by a trainer authorized by MAPAQ. The training includes everything in the food handler training.",
+      "Choose your option. Option 1: the person in charge, or a staff member with either certificate, is on site whenever you operate. Option 2: at least 10% of the staff who prepare food or wash food-contact equipment, the person in charge included, hold either certificate, and nobody certified has to be on site. MAPAQ publishes an information sheet to help count.",
+      "Send the people to train to an authorized trainer from MAPAQ's list: the \"Food handler\" training lasts 6 hours and is meant for people who prepare, handle or serve food and those who wash dishes or food-contact equipment. Exams are in French or English. With at least 2 years of experience (3 years for the manager certificate), a person can ask ITAQ to go straight to the exam.",
+      "Keep a register at the establishment: the number of staff who prepare food or clean food-contact equipment, the person in charge, and the names of the certificate holders. Keep each trained person's name in it for 12 months after they leave. MAPAQ offers a register template.",
+      "When you hire, ask whether the person already holds a certificate. It belongs to the person, is valid for life and stays valid from one employer to the next; certificates from courses MAPAQ lists as equivalent, some given elsewhere in Canada, are also valid in Québec. Keep a copy; the person keeps the original."
+    ],
+    "notes": [
+      "Since July 8, 2025, a new restaurant or retail permit application no longer asks for the hygiene manager's number, but the duty to entrust hygiene control to a person with the manager certificate remains.",
+      "Complice does not cover the hygiene rules themselves (temperatures, cleaning, premises) or inspections. If you have a question about them, contact MAPAQ, or the City of Montréal's food inspection team on its territory."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Formation en hygiène et salubrité alimentaires au Québec : la personne gestionnaire et la règle des 10 %",
+    "description": "Au Québec, un établissement alimentaire confie l'hygiène à une personne formée, puis garde une personne formée sur place ou forme 10 % du personnel.",
+    "answer": "Selon le Règlement sur les aliments, si vous préparez des aliments pour la vente ou exploitez un restaurant, vous devez confier le contrôle de l'hygiène et de la salubrité alimentaires à une personne titulaire de l'attestation de formation « Gestionnaire d'établissement alimentaire ». Vous devez ensuite respecter l'une de deux options : soit cette personne, ou au moins un membre du personnel titulaire de l'attestation de gestionnaire ou de l'attestation « Manipulateur d'aliments », est présente pendant vos heures d'activité; soit au moins 10 % des membres du personnel qui préparent les aliments ou lavent le matériel en contact avec les aliments, y compris la personne responsable, sont titulaires de l'une des deux attestations. Vous devez aussi tenir un registre du personnel formé. Ce guide porte seulement sur le personnel : l'inspection et la salubrité des aliments relèvent du MAPAQ et, à Montréal, la Ville inspecte à titre de mandataire du MAPAQ.",
+    "who": [
+      "Les exploitations d'un lieu ou d'un véhicule où l'on prépare des aliments pour la vente ou pour des services alimentaires contre rémunération, et les restaurants : restaurants, casse-croûte, traiteurs, camions de cuisine de rue, cuisines domestiques avec un permis de restauration.",
+      "Certaines exploitations sont exemptées, comme les événements spéciaux de courte durée et certains services de garde et ressources d'hébergement. L'outil en ligne du MAPAQ, accessible depuis la page de Québec.ca sur la formation, indique si votre type d'établissement est visé."
+    ],
+    "steps": [
+      "Nommez la personne responsable du contrôle de l'hygiène et de la salubrité alimentaires : vous-même ou une personne de confiance de votre personnel. Elle doit suivre la formation « Gestionnaire d'établissement alimentaire » de 12 heures et réussir l'examen (note de passage de 60 %), auprès d'une formatrice ou d'un formateur autorisé par le MAPAQ. Cette formation comprend tout le contenu de la formation de manipulateur d'aliments.",
+      "Choisissez votre option. Option 1 : la personne responsable, ou un membre du personnel titulaire de l'une des attestations, est sur place pendant vos heures d'activité. Option 2 : au moins 10 % des membres du personnel qui préparent les aliments ou lavent le matériel en contact avec les aliments, y compris la personne responsable, sont titulaires de l'une des attestations, et aucune personne formée n'a à être sur place. Le MAPAQ publie une fiche d'information pour vous aider à faire le calcul.",
+      "Inscrivez les personnes à former auprès d'une formatrice ou d'un formateur autorisé de la liste du MAPAQ : la formation « Manipulateur d'aliments » dure 6 heures et vise les personnes qui préparent, manipulent ou servent des aliments, ainsi que celles qui font la plonge ou nettoient le matériel en contact avec les aliments. Les examens se font en français ou en anglais. Avec au moins 2 ans d'expérience (3 ans pour l'attestation de gestionnaire), une personne peut demander à l'ITAQ de passer directement à l'examen.",
+      "Tenez un registre conservé dans l'établissement : le nombre de membres du personnel qui préparent les aliments ou nettoient le matériel en contact avec les aliments, la personne responsable et le nom des personnes titulaires d'une attestation. Gardez le nom d'une personne formée au registre 12 mois après son départ. Le MAPAQ offre un modèle de registre.",
+      "À l'embauche, demandez si la personne détient déjà une attestation. L'attestation appartient à la personne, est valide à vie et reste valide d'un employeur à l'autre; les attestations des formations que le MAPAQ reconnaît comme équivalentes, dont certaines offertes ailleurs au Canada, sont aussi valides au Québec. Gardez-en une copie; la personne conserve l'original."
+    ],
+    "notes": [
+      "Depuis le 8 juillet 2025, une nouvelle demande de permis de restauration ou de vente au détail n'exige plus le numéro de la personne gestionnaire d'hygiène et salubrité, mais l'obligation de confier le contrôle de l'hygiène à une personne titulaire de l'attestation de gestionnaire est maintenue.",
+      "Complice ne couvre pas les règles d'hygiène elles-mêmes (températures, nettoyage, locaux) ni les inspections. Pour une question à ce sujet, adressez-vous au MAPAQ ou, sur son territoire, à l'équipe d'inspection des aliments de la Ville de Montréal."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
