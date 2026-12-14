@@ -84,6 +84,7 @@ else
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-month" value="month" checked /><label class="form-check-label" for="interval-month">@T["BillingMonthly", T["PriceAccountant"]]</label></div>
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-year" value="year" /><label class="form-check-label" for="interval-year">@T["BillingYearly", T["PriceAccountantYearly"]]</label></div>
                     </fieldset>
+                    <partial name="_PurchaseTerms" model="Model.TermsBox" />
                     <button type="submit" class="btn text-white bg-brand">@T["ClientsSubscribeButton"]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>

@@ -134,6 +134,7 @@ neutral Azure address `DoNotReply@<code>.azurecomm.net`, never from the other pr
 | `Newsletter:MailingAddress` | newsletter (off until set: CASL), legal pages | provision (`-MailingAddress`) |
 | `Stripe:SecretKey`, `Stripe:WebhookSecret` | billing, `/stripe/webhook` | Key Vault only; references added by `stripe-setup.ps1 -Target Azure` (provision adds them only if both secrets exist, so payments say "not set up" instead of failing) |
 | `Stripe:CollectTax` | checkout | `stripe-setup.ps1 -RegisterGstHst` |
+| `Stripe:RequireTermsConsent` | checkout: Stripe's own terms checkbox (the app records its own acceptance either way, `billing.PurchaseAcceptance`) | not set: `false`. Set `true` only after the terms URL is entered in the Stripe Dashboard (Settings, Public details), or Checkout fails |
 | `Seo:NoIndex` | `SecurityHeaders` (`X-Robots-Tag`) | provision (`true` until `-Public`) |
 | `RateLimits:RequestsPerMinute` | global rate limit | not set: default 600 per IP per minute |
 

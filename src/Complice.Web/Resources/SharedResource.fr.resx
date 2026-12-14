@@ -714,6 +714,18 @@
   <data name="BillingSecure" xml:space="preserve">
     <value>Paiement sécurisé par Stripe. Annulable en tout temps.</value>
   </data>
+  <data name="PurchaseTermsText" xml:space="preserve">
+    <value>Je comprends que Complice donne de l'information et des outils, et non des conseils juridiques. Je vérifie que les documents conviennent à mon entreprise et j'accepte les</value>
+  </data>
+  <data name="PurchaseTermsLink" xml:space="preserve">
+    <value>conditions d'utilisation</value>
+  </data>
+  <data name="PurchaseTermsRequired" xml:space="preserve">
+    <value>Cochez la case pour confirmer que vous comprenez et acceptez les conditions avant de payer.</value>
+  </data>
+  <data name="PurchaseTermsHint" xml:space="preserve">
+    <value>Pour acheter une politique une seule fois ci-dessous, cochez d'abord cette case.</value>
+  </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Les paiements ne sont pas encore configurés sur cet ordinateur (scripts/stripe-setup.ps1).</value>
   </data>

@@ -4,6 +4,7 @@ using Complice.Core.Policies;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Billing;
+using Complice.Web.Legal;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -74,28 +75,41 @@ public class BillingModel(
         return Page();
     }
 
-    public async Task<IActionResult> OnPostCheckoutAsync(string? interval, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostCheckoutAsync(string? interval, bool acceptTerms, CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         if (!PaymentsReady) return RedirectToPage(new { culture = Culture });
         if (Plan.Access == Access.Paid && Plan.StripeCustomerId is not null) return await OnPostPortalAsync(cancellationToken);
 
+        interval = BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month;
+        if (!await billing.AcceptPurchaseTermsAsync(
+            Business!.TenantId, UserClaims.UserId(User), acceptTerms, PurchaseKinds.Subscription, $"{PlanToOffer}_{interval}", LegalInfo.TermsVersion, Culture, cancellationToken))
+        {
+            return TermsMissing(Subscribe);
+        }
+
         var url = await stripe.CheckoutUrlAsync(
-            Business!.TenantId, Plan, Business.JurisdictionCode, PlanToOffer, BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month, Business.LegalName,
+            Business.TenantId, Plan, Business.JurisdictionCode, PlanToOffer, interval, Business.LegalName,
             User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
         return Redirect(url);
     }
 
     /// <summary>Pays once for one policy (<paramref name="code"/>) or, without a code, for every policy.</summary>
-    public async Task<IActionResult> OnPostBuyAsync(string? code, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostBuyAsync(string? code, bool acceptTerms, CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         if (!PaymentsReady || Plan.Access == Access.Paid) return RedirectToPage(new { culture = Culture });
         if (code is not null && !ToBuy.Any(p => p.TemplateCode == code)) return NotFound();
         if (code is null && !OfferAll) return RedirectToPage(new { culture = Culture });
+        if (!await billing.AcceptPurchaseTermsAsync(
+            Business!.TenantId, UserClaims.UserId(User), acceptTerms, code is null ? PurchaseKinds.AllPoliciesOnce : PurchaseKinds.PolicyOnce, code,
+            LegalInfo.TermsVersion, Culture, cancellationToken))
+        {
+            return TermsMissing(Once);
+        }
 
         var url = await stripe.PurchaseCheckoutUrlAsync(
-            Business!.TenantId, Plan, Business.JurisdictionCode, code, Business.LegalName,
+            Business.TenantId, Plan, Business.JurisdictionCode, code, Business.LegalName,
             User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
         return Redirect(url);
     }
@@ -108,6 +122,22 @@ public class BillingModel(
     }
 
     private string ReturnUrl() => $"{Request.Scheme}://{Request.Host}/{Culture}/app/billing";
+
+    /// <summary>Which form's terms box was left empty: <see cref="Subscribe"/> or <see cref="Once"/>.</summary>
+    public string? TermsMissingFor { get; private set; }
+    public const string Subscribe = "subscribe";
+    public const string Once = "once";
+
+    /// <summary>The terms checkbox shown in the form <paramref name="form"/>.</summary>
+    public PurchaseTermsBox TermsBox(string form) => new($"terms-{form}", TermsMissingFor == form);
+
+    /// <summary>The box was not ticked: no Checkout, the page again with the error (works without JavaScript).</summary>
+    private PageResult TermsMissing(string form)
+    {
+        TermsMissingFor = form;
+        Message = t["PurchaseTermsRequired"].Value;
+        return Page();
+    }
 
     private async Task<IActionResult?> LoadAsync(CancellationToken cancellationToken)
     {
