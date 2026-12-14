@@ -498,6 +498,20 @@ step('Adopt the harassment policy', async () => {
   if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
 }, ['Sign up and set up the business']);
 
+// Roadmap #72: each adopted policy shows the template version it is on, with its date; the home page says what
+// happens when the law changes, without promising compliance.
+step('Policies list shows the adopted version', async () => {
+  const list = await open(owner.context, '/en/app/policies');
+  const line = list.locator('[data-policy-version="harassment_policy"]');
+  check(await line.count() === 1, 'the adopted harassment policy shows no version line');
+  check(/^Version \S+, published /.test(squash(await line.innerText())), `the version line reads "${squash(await line.innerText())}"`);
+  check(await list.locator('[data-policy-changed="harassment_policy"]').count() === 0, 'a policy on the current version says it was updated');
+  const french = await open(owner.context, '/fr/app/policies');
+  check(/^Version \S+, publiée le /.test(squash(await french.locator('[data-policy-version="harassment_policy"]').innerText())), 'the French version line is missing');
+  const home = await open(visitor, '/en');
+  check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
+}, ['Adopt the harassment policy']);
+
 // Roadmap #33: the owner uploads a logo; it shows on the policy and is refused when it is not an image.
 step('Business logo on the policy', async () => {
   const page = await open(owner.context, '/en/app/business');

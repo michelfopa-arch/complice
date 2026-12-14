@@ -20,9 +20,15 @@ a commit that passed the release check is deployed. The site stays private (noin
   | Marketing and content | Clio (`/bmad-creative-agent-director`) | video and YouTube scripts, titles and hooks, explainer visuals, training videos, brand voice |
   | Product, launch and release planning | John (`/bmad-agent-pm`) | go-to-market plan, launch steps, pricing pages, release plan (what goes in each release, release notes); writes under docs/releases/ |
   | Market research | Mary (`/bmad-agent-analyst`) | competitors, search demand, who buys and why |
+  | Content writer | a writer with the content brief (added 2026-12-14; no BMad agent exists for it) | new free guides every week, topics from Mary's search demand, every legal statement with an official source; the guides are the blog (no separate blog); writes guide files and their tests |
   | Design | Sally (`/bmad-agent-ux-designer`) | screens, the brand kit, the website look |
   | Tickets | Sofia (`/bmad-agent-po`) | splitting roadmap items into stories when one is too big |
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
+  | QA tester | a tester with the QA brief (added 2026-12-14) | uses the whole app like a new customer, both provinces and languages, phone and desktop, on its own local database; reports bugs under docs/qa/ ranked by severity; the Director turns them into work |
+  | Québec French editor | a reviser with the language brief (added 2026-12-14) | natural Québec French, official terminology (OQLF, CNESST), the gender-neutral rule, in pages, emails and guides |
+  | SEO specialist | a specialist with the SEO brief (added 2026-12-14) | sitemap, hreflang, canonical URLs, structured data, Search Console; the site stays noindex until launch |
+
+  Customer support (reading support@ and answering) is added when the pilots start.
 
   People the team cannot replace (asked of the owner when due): later an accountant for sales taxes, and a lawyer for
   Québec and Ontario employment law once the business is successful (owner decision 2026-12-14: no lawyer for now;
