@@ -10,7 +10,7 @@ namespace Complice.Web.Auth;
 public static class AccountEmails
 {
     /// <summary>To the new address: the link that confirms the change.</summary>
-    public static EmailMessage ConfirmChange(IStringLocalizer<SharedResource> t, string language, string to, string link) =>
+    public static EmailMessage ConfirmChange(IStringLocalizer<SharedResource> t, string language, string to, string link, string jurisdictionCode) =>
         InCulture(language, () =>
         {
             var intro = t["EmailChangeIntro"].Value;
@@ -21,7 +21,7 @@ public static class AccountEmails
             var html = $"""
                 <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
                   <p>{WebUtility.HtmlEncode(intro)}</p>
-                  <p><a href="{WebUtility.HtmlEncode(link)}" style="display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">{WebUtility.HtmlEncode(button)}</a></p>
+                  <p><a href="{WebUtility.HtmlEncode(link)}" style="{EmailBrand.ButtonStyle(jurisdictionCode)}">{WebUtility.HtmlEncode(button)}</a></p>
                   <p style="font-size:13px">{WebUtility.HtmlEncode(link)}</p>
                   <p style="color:#5d6b75;font-size:13px">{WebUtility.HtmlEncode(expires)}<br>{WebUtility.HtmlEncode(ignore)}</p>
                 </div>

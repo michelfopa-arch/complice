@@ -11,8 +11,10 @@ namespace Complice.Web.Reminders;
 public static class ReminderEmailText
 {
     public static (string Subject, string Html, string Text) Build(
-        IStringLocalizer<SharedResource> t, string language, string businessName, ReminderDigest digest, string baseUrl, string? unsubscribeUrl = null)
+        IStringLocalizer<SharedResource> t, string language, string businessName, string jurisdictionCode, ReminderDigest digest, string baseUrl,
+        string? unsubscribeUrl = null)
     {
+        var brand = Complice.Core.Email.EmailBrand.Color(jurisdictionCode);
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
         try
@@ -80,14 +82,14 @@ public static class ReminderEmailText
                 html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>").Append(Encode(title)).Append("</h3><ul style='padding-left:18px;margin:0'>");
                 foreach (var (item, link) in items)
                 {
-                    html.Append("<li style='margin-bottom:4px'><a style='color:#0f6e6a' href='").Append(Encode(link)).Append("'>")
+                    html.Append("<li style='margin-bottom:4px'><a style='color:").Append(brand).Append("' href='").Append(Encode(link)).Append("'>")
                         .Append(Encode(item)).Append("</a></li>");
                 }
                 html.Append("</ul>");
             }
             if (missing is not null) html.Append("<p style='margin-top:18px'>").Append(Encode(missing)).Append("</p>");
             html.Append("<p style='margin-top:18px'><a href='").Append(Encode(app))
-                .Append("' style='display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
+                .Append("' style='display:inline-block;background:").Append(brand).Append(";color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
                 .Append(Encode(button)).Append("</a></p>")
                 .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("<br>");
             if (unsubscribeUrl is not null)

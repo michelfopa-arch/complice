@@ -29,6 +29,7 @@ public static class NewHirePackEmail
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
         var posterUrl = RightsUrl(jurisdictionCode);
+        var brand = Complice.Core.Email.EmailBrand.Color(jurisdictionCode);
         try
         {
             var subject = t["PackEmailSubject", businessName].Value;
@@ -47,7 +48,7 @@ public static class NewHirePackEmail
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
                 .Append("<p>").Append(Encode(hello)).Append("</p><p>").Append(Encode(intro)).Append("</p>")
                 .Append("<h3 style='font-size:15px;margin:18px 0 6px'>1. ").Append(Encode(posterTitle)).Append("</h3>")
-                .Append("<p>").Append(Encode(posterText)).Append("<br><a style='color:#0f6e6a' href='").Append(Encode(posterUrl)).Append("'>")
+                .Append("<p>").Append(Encode(posterText)).Append("<br><a style='color:").Append(brand).Append("' href='").Append(Encode(posterUrl)).Append("'>")
                 .Append(Encode(posterUrl)).Append("</a></p>");
 
             if (policies.Count > 0)
@@ -57,7 +58,7 @@ public static class NewHirePackEmail
                 foreach (var (title, link) in policies)
                 {
                     text.Append("- ").Append(title).Append("\n  ").Append(link).Append('\n');
-                    html.Append("<li style='margin-bottom:6px'><a style='color:#0f6e6a' href='").Append(Encode(link)).Append("'>").Append(Encode(title)).Append("</a></li>");
+                    html.Append("<li style='margin-bottom:6px'><a style='color:").Append(brand).Append("' href='").Append(Encode(link)).Append("'>").Append(Encode(title)).Append("</a></li>");
                 }
                 text.Append('\n').Append(expires).Append("\n\n");
                 html.Append("</ul><p style='color:#5d6b75;font-size:13px'>").Append(Encode(expires)).Append("</p>");

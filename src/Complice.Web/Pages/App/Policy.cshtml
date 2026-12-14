@@ -19,6 +19,13 @@
 <div class="row g-4">
     <div class="col-lg-4">
         <form method="post" id="policy-form">
+            @* QA-006: after a refused adoption the page opens here (the Adopt button posts to #form-errors) and says what to fix. *@
+            <div id="form-errors">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-warning small" role="alert">@T["PolicyFormErrors"]</div>
+                }
+            </div>
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
             <p class="small text-muted">@T["PolicyFormIntro"]</p>
             @foreach (var field in template.Fields)
@@ -32,7 +39,7 @@
             </div>
             <div class="d-flex flex-wrap gap-2">
                 <button type="submit" asp-page-handler="Preview" name="PreviewIn" value="@culture" formnovalidate class="btn btn-outline-secondary">@T["PreviewButton"]</button>
-                <button type="submit" asp-page-handler="Adopt" class="btn text-white bg-brand">@T["AdoptButton"]</button>
+                <button type="submit" asp-page-handler="Adopt" asp-fragment="form-errors" class="btn text-white bg-brand">@T["AdoptButton"]</button>
             </div>
         </form>
     </div>

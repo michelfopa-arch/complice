@@ -88,3 +88,79 @@ public class ResourceParityTests
         }
     }
 }
+
+/// <summary>
+/// QA-001: the Québec site never shows a text that names Ontario. A text that names Ontario needs a "__QC" sibling (the
+/// ProvinceLocalizer uses it on the Québec site), unless it is shown only on the Ontario site (listed below with where).
+/// </summary>
+public class ProvinceWordingTests
+{
+    private static readonly System.Text.RegularExpressions.Regex Ontario = new(@"Ontario|ontarien");
+
+    /// <summary>Texts shown only on the Ontario site: the job posting checker and the Ontario calculators answer NotFound
+    /// outside Ontario, the home page shows HomeJobCheck only for "ON", NewHirePackEmail uses PackEmailRightsTextQuebec for
+    /// Québec, and ToolComparison lists the PrGovSourceOn* sources for Ontario only.</summary>
+    private static readonly HashSet<string> OntarioOnly =
+    [
+        "JobCheckTitle", "JobCheckMetaDescription", "JobCheckIntro", "JobCheckSummaryNone", "JobCheck_pay_Problem",
+        "JobCheckRulesTitle", "JobCheckExcluded", "JobCheckCtaText", "HomeJobCheck",
+        "TermTitle", "TermDescription", "TermIntro", "TermRulesTitle",
+        "VacTitle", "VacDescription", "VacIntro", "VacRulesTitle",
+        "HolTitle", "HolDescription", "HolIntro", "HolPickHoliday", "HolRulesTitle",
+        "PackEmailPosterText", "PrGovSourceOnHarassment", "PrGovSourceOnTraining",
+    ];
+
+    private static string Resources()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Complice.slnx"))) dir = dir.Parent;
+        return Path.Combine(dir!.FullName, "src", "Complice.Web", "Resources");
+    }
+
+    private static Dictionary<string, string> Read(string file) =>
+        XDocument.Load(Path.Combine(Resources(), file)).Root!.Elements("data")
+            .ToDictionary(d => (string)d.Attribute("name")!, d => (string?)d.Element("value") ?? "");
+
+    [Theory]
+    [InlineData("SharedResource.resx")]
+    [InlineData("SharedResource.fr.resx")]
+    public void A_text_naming_Ontario_has_a_Quebec_version_or_is_shown_only_in_Ontario(string file)
+    {
+        var texts = Read(file);
+        var missing = texts
+            .Where(kv => !kv.Key.Contains("__") && Ontario.IsMatch(kv.Value))
+            .Where(kv => !texts.ContainsKey(kv.Key + "__QC"))
+            .Where(kv => !OntarioOnly.Contains(kv.Key))
+            .Select(kv => kv.Key)
+            .ToList();
+        Assert.True(missing.Count == 0, $"Texts naming Ontario without a __QC version in {file}: {string.Join(", ", missing)}");
+
+        var quebecNamingOntario = texts.Where(kv => kv.Key.EndsWith("__QC", StringComparison.Ordinal) && Ontario.IsMatch(kv.Value))
+            .Select(kv => kv.Key).ToList();
+        Assert.True(quebecNamingOntario.Count == 0, $"Québec texts naming Ontario in {file}: {string.Join(", ", quebecNamingOntario)}");
+    }
+
+    [Theory]
+    [InlineData("SharedResource.resx", "Québec law updates")]
+    [InlineData("SharedResource.fr.resx", "droit québécois")]
+    public void The_newsletter_box_under_a_result_names_Quebec_on_the_Quebec_site(string file, string quebec)
+    {
+        var texts = Read(file);
+        Assert.Contains(quebec, texts["ToolEmailNewsletter__QC"]);
+        Assert.Matches(Ontario, texts["ToolEmailNewsletter"]);
+    }
+
+    /// <summary>QA-015: the result email does not say "no other emails" to someone who just asked for the law updates.</summary>
+    [Theory]
+    [InlineData("SharedResource.resx", "not get other emails")]
+    [InlineData("SharedResource.fr.resx", "pas d'autres courriels")]
+    public void The_result_email_footer_agrees_with_the_newsletter_box(string file, string noOther)
+    {
+        var texts = Read(file);
+        Assert.Contains(noOther, texts["ToolEmailWhy"]);
+        Assert.DoesNotContain(noOther, texts["ToolEmailWhyNewsletter"]);
+        Assert.Matches("confirm", texts["ToolEmailWhyNewsletter"]);
+        var emailer = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Resources())!, "Tools", "ToolResultEmailer.cs"));
+        Assert.Contains("newsletterOptIn ? \"ToolEmailWhyNewsletter\" : \"ToolEmailWhy\"", emailer);
+    }
+}

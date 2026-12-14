@@ -43,7 +43,8 @@ else
             else
             {
                 <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
+                    @* QA-008: on a phone each person is a small card (table-stack in site.css), each value with its column name. *@
+                    <table class="table table-sm align-middle mb-0 table-stack">
                         <thead class="small text-muted">
                             <tr><th>@T["TrainingEmployeeLabel"]</th><th>@T["TrainingStateLabel"]</th><th>@T["CompletedOnLabel"]</th><th>@T["TrainingExpiresLabel"]</th><th><span class="visually-hidden">@T["ColumnActions"]</span></th></tr>
                         </thead>
@@ -57,10 +58,10 @@ else
                                     _ => "text-bg-danger",
                                 };
                                 <tr>
-                                    <td>@row.FullName</td>
-                                    <td><span class="badge @css">@T["TrainingState_" + row.State]</span></td>
-                                    <td>@(row.Latest is { } r ? r.CompletedOn.ToLongText() : "")</td>
-                                    <td>@(row.Latest?.ExpiresOn is { } e ? e.ToLongText() : "")</td>
+                                    <td class="fw-semibold">@row.FullName</td>
+                                    <td data-label="@T["TrainingStateLabel"]"><span class="badge @css">@T["TrainingState_" + row.State]</span></td>
+                                    <td data-label="@T["CompletedOnLabel"]">@(row.Latest is { } r ? r.CompletedOn.ToLongText() : "")</td>
+                                    <td data-label="@T["TrainingExpiresLabel"]">@(row.Latest?.ExpiresOn is { } e ? e.ToLongText() : "")</td>
                                     <td class="text-end">
                                         @if (row.Latest is { HasCertificate: true } withFile)
                                         {

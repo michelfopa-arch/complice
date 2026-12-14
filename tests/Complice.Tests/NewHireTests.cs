@@ -65,6 +65,21 @@ public class NewHireTaskTests
         Assert.Equal(3, digest.ItemCount);
     }
 
+    /// <summary>QA-003: a new hire is someone added at most 30 days after their first day (or before it).</summary>
+    [Theory]
+    [InlineData(-400, false)]
+    [InlineData(-31, false)]
+    [InlineData(-30, true)]
+    [InlineData(-3, true)]
+    [InlineData(0, true)]
+    [InlineData(14, true)]
+    public void A_new_hire_was_added_within_30_days_of_their_first_day(int startedDaysFromAdded, bool isNewHire)
+    {
+        var added = new DateTime(2026, 12, 14, 20, 0, 0);
+        var hire = Hire(1, DateOnly.FromDateTime(added).AddDays(startedDaysFromAdded)) with { AddedUtc = added };
+        Assert.Equal(isNewHire, NewHireData.IsNewHire(hire));
+    }
+
     [Fact]
     public void In_Quebec_the_only_step_is_the_health_and_safety_information_by_the_first_day()   // roadmap #30
     {
@@ -234,6 +249,25 @@ public class NewHireDataTests : IAsyncLifetime
         Assert.True(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.SafetyInfo, Today));
         Assert.Equal(Today, DateOnly.FromDateTime(Assert.Single(await _newHires.ListAsync(_tenantId, ann)).SafetyInfoOn!.Value));
         Assert.Empty(await _newHires.OpenAsync(_tenantId, "QC", jobInfoApplies: false));
+    }
+
+    /// <summary>QA-003: staff loaded with their real first day (21 months ago) are not new hires; someone who started last week is.</summary>
+    [Fact]
+    public async Task Staff_who_started_long_before_being_added_are_not_new_hires()
+    {
+        var longTime = await HireAsync("Old", started: Today.AddMonths(-21));
+        var lastWeek = await HireAsync("New", started: Today.AddDays(-7));
+
+        var listed = await _newHires.ListAsync(_tenantId);
+        Assert.Equal(2, listed.Count);
+        Assert.All(listed, h => Assert.InRange(h.AddedUtc, DateTime.UtcNow.AddMinutes(-5), DateTime.UtcNow.AddMinutes(1)));
+
+        foreach (var code in new[] { "ON", "QC" })
+        {
+            var open = await _newHires.OpenAsync(_tenantId, code, jobInfoApplies: true);
+            Assert.Equal(lastWeek, Assert.Single(open).Employee.EmployeeId);
+            Assert.DoesNotContain(open, s => s.Employee.EmployeeId == longTime);
+        }
     }
 
     [Fact]

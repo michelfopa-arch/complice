@@ -37,7 +37,7 @@ public sealed class PolicyUpdateEmailService(
                     var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : business.PreferredCulture;
                     var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
                     var (subject, html, text) = PolicyUpdateEmailText.Build(
-                        t, language, business.LegalName, notice.Items, baseUrl, unsubscribe);
+                        t, language, business.LegalName, business.JurisdictionCode, notice.Items, baseUrl, unsubscribe);
                     return new ReminderEmail(r.Email, subject, html, text, unsubscribe);
                 }));
         }
