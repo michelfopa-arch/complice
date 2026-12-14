@@ -5297,4 +5297,571 @@
   <data name="VideoPrivacy" xml:space="preserve">
     <value>La vidéo vient de YouTube et se charge seulement quand vous cliquez dessus (youtube-nocookie.com). YouTube reçoit alors votre adresse IP, selon sa propre politique de confidentialité. De l&apos;information, pas des conseils juridiques.</value>
   </data>
+  <data name="UgTitle" xml:space="preserve">
+    <value>Guide d'utilisation</value>
+  </data>
+  <data name="UgDescription" xml:space="preserve">
+    <value>Comment utiliser Complice, une tâche par page : connexion, configuration, personnel, politiques, signatures, rappels et abonnement.</value>
+  </data>
+  <data name="UgIntro" xml:space="preserve">
+    <value>Comment utiliser Complice, une tâche par page, dans l'ordre où une nouvelle entreprise les rencontre. Chaque page donne les étapes sur les vrais écrans, avec des images.</value>
+  </data>
+  <data name="UgBack" xml:space="preserve">
+    <value>Toutes les pages du guide</value>
+  </data>
+  <data name="UgPageOf" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="UgStepsTitle" xml:space="preserve">
+    <value>Étapes</value>
+  </data>
+  <data name="UgNotesTitle" xml:space="preserve">
+    <value>Bon à savoir</value>
+  </data>
+  <data name="UgNextTitle" xml:space="preserve">
+    <value>Et ensuite</value>
+  </data>
+  <data name="UgNextPage" xml:space="preserve">
+    <value>Page suivante : {0}</value>
+  </data>
+  <data name="UgHelpLink" xml:space="preserve">
+    <value>Aide pour cette page</value>
+  </data>
+  <data name="UgHelpShort" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="UgHelpPageHint" xml:space="preserve">
+    <value>Les questions fréquentes et notre formulaire de contact sont sur la page d'aide :</value>
+  </data>
+  <data name="UgStartTitle" xml:space="preserve">
+    <value>Commencer l'essai gratuit et se connecter</value>
+  </data>
+  <data name="UgStartDescription" xml:space="preserve">
+    <value>Commencer l'essai gratuit de 14 jours de Complice et se connecter avec un code par courriel, Google ou Microsoft. Sans mot de passe ni carte de crédit.</value>
+  </data>
+  <data name="UgStartPurpose" xml:space="preserve">
+    <value>Votre adresse courriel est votre compte : vous vous connectez avec un code envoyé par courriel, sans mot de passe à retenir.</value>
+  </data>
+  <data name="UgStartStep1" xml:space="preserve">
+    <value>Sur la page d'accueil, cliquez sur [[TrialLink]], ou sur [[NavSignIn]] en haut de n'importe quelle page.</value>
+  </data>
+  <data name="UgStartStep2" xml:space="preserve">
+    <value>Tapez votre adresse courriel et cliquez sur [[SendCodeButton]]. La première fois, cela crée votre compte.</value>
+  </data>
+  <data name="UgStartStep3" xml:space="preserve">
+    <value>Ouvrez le courriel de Complice. Il donne un code à 6 chiffres valide pendant 10 minutes.</value>
+  </data>
+  <data name="UgStartStep4" xml:space="preserve">
+    <value>Tapez le code sous [[CodeLabel]] et cliquez sur [[VerifyButton]].</value>
+  </data>
+  <data name="UgStartStep5" xml:space="preserve">
+    <value>Quand la page offre [[SignInContinueWithGoogle]] ou [[SignInContinueWithMicrosoft]], vous pouvez cliquer dessus et vous connecter sur leur page : aucun code n’est alors nécessaire.</value>
+  </data>
+  <data name="UgStartNote1" xml:space="preserve">
+    <value>L'essai gratuit de 14 jours commence quand vous configurez votre entreprise. Toutes les fonctionnalités sont accessibles, sans carte de crédit.</value>
+  </data>
+  <data name="UgStartNote2" xml:space="preserve">
+    <value>Pas de code? Vérifiez vos courriels indésirables et l'orthographe de votre adresse, attendez une minute, puis cliquez sur [[UseAnotherEmail]]. Seul le dernier code fonctionne.</value>
+  </data>
+  <data name="UgStartNote3" xml:space="preserve">
+    <value>Votre session reste ouverte 30 jours sur le même appareil. Sur un ordinateur partagé, cliquez sur [[NavSignOut]] dans le menu quand vous avez terminé.</value>
+  </data>
+  <data name="UgStartNote4" xml:space="preserve">
+    <value>Une adresse courriel correspond à un compte et à une entreprise. Pour qu'une autre personne vous aide, invitez-la à partir de [[NavTeam]] plutôt que de partager votre connexion.</value>
+  </data>
+  <data name="UgStartNext" xml:space="preserve">
+    <value>À votre première connexion, Complice pose quelques questions sur votre entreprise.</value>
+  </data>
+  <data name="UgStartShot1" xml:space="preserve">
+    <value>La page de connexion : tapez votre courriel, puis demandez un code.</value>
+  </data>
+  <data name="UgStartShot2" xml:space="preserve">
+    <value>La page du code : tapez le code à 6 chiffres reçu par courriel.</value>
+  </data>
+  <data name="UgSetupTitle" xml:space="preserve">
+    <value>Configurer votre entreprise</value>
+  </data>
+  <data name="UgSetupDescription" xml:space="preserve">
+    <value>Répondez à quelques questions sur votre entreprise pour que Complice affiche les obligations du travail qui s'appliquent à vous. Vous pourrez les modifier.</value>
+  </data>
+  <data name="UgSetupPurpose" xml:space="preserve">
+    <value>Vos réponses déterminent les obligations, les politiques, les formations et les affiches que Complice vous montre.</value>
+  </data>
+  <data name="UgSetupStep1" xml:space="preserve">
+    <value>Après votre première connexion, la page [[BusinessSetupTitle]] s'ouvre d'elle-même.</value>
+  </data>
+  <data name="UgSetupStep2" xml:space="preserve">
+    <value>Tapez le nom de votre entreprise sous [[BusinessNameLabel]]. Il paraît sur vos politiques et votre cahier d'inspection.</value>
+  </data>
+  <data name="UgSetupStep3" xml:space="preserve">
+    <value>Répondez à chaque question. Sous chacune, [[WhyWeAsk]] explique ce que votre réponse change.</value>
+  </data>
+  <data name="UgSetupStep4" xml:space="preserve">
+    <value>La dernière question, [[HeardFromQuestion]], est facultative.</value>
+  </data>
+  <data name="UgSetupStep5" xml:space="preserve">
+    <value>Cliquez sur [[BusinessCreateButton]]. Votre tableau de bord s'ouvre, avec les obligations qui correspondent à vos réponses.</value>
+  </data>
+  <data name="UgSetupNote1" xml:space="preserve">
+    <value>Quelque chose a changé, par exemple la taille de votre équipe? Dans le tableau de bord, cliquez sur [[EditBusinessLink]], modifiez la réponse et cliquez sur [[BusinessSaveButton]]. Votre liste d’obligations est mise à jour tout de suite.</value>
+  </data>
+  <data name="UgSetupNote2" xml:space="preserve">
+    <value>Sur la même page, sous [[LogoTitle]], vous pouvez ajouter votre logo : il paraît sur vos politiques et vos feuilles de signature.</value>
+  </data>
+  <data name="UgSetupNote3" xml:space="preserve">
+    <value>Si une partie de votre personnel travaille dans une autre province, la première question vous le dira : pour l'instant, Complice s'adresse aux entreprises dont tout le personnel travaille dans une seule province.</value>
+  </data>
+  <data name="UgSetupNext" xml:space="preserve">
+    <value>Votre tableau de bord indique quoi faire en premier.</value>
+  </data>
+  <data name="UgSetupShot1" xml:space="preserve">
+    <value>Les questions de configuration, chacune avec sa raison.</value>
+  </data>
+  <data name="UgDashboardTitle" xml:space="preserve">
+    <value>Lire votre tableau de bord et la liste de départ</value>
+  </data>
+  <data name="UgDashboardDescription" xml:space="preserve">
+    <value>Ce que montre le tableau de bord de Complice : la liste de départ en 4 étapes, vos obligations et leur statut, les échéances et les signatures.</value>
+  </data>
+  <data name="UgDashboardPurpose" xml:space="preserve">
+    <value>Le tableau de bord est votre page d'accueil : ce qui est fait, ce qui reste et ce qui s'en vient.</value>
+  </data>
+  <data name="UgDashboardStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavDashboard]] dans le menu pour y revenir en tout temps.</value>
+  </data>
+  <data name="UgDashboardStep2" xml:space="preserve">
+    <value>Commencez par la liste [[ChecklistTitle]]. Chaque étape a son bouton, comme [[ChecklistGo_adopt]] ou [[ChecklistGo_employees]]. Une fois les quatre étapes faites, vous pouvez cliquer sur [[ChecklistHide]].</value>
+  </data>
+  <data name="UgDashboardStep3" xml:space="preserve">
+    <value>Lisez les trois cases : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]].</value>
+  </data>
+  <data name="UgDashboardStep4" xml:space="preserve">
+    <value>Plus bas se trouve la liste des obligations de votre entreprise. Chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
+  </data>
+  <data name="UgDashboardStep5" xml:space="preserve">
+    <value>Cliquez sur une obligation pour voir ce qu’elle demande, ses sources officielles et quoi faire dans Complice.</value>
+  </data>
+  <data name="UgDashboardStep6" xml:space="preserve">
+    <value>Des encadrés de couleur, en haut, vous avertissent des échéances, des nouvelles versions de politiques, des formations et des affiches. Chacun a un bouton qui vous y mène.</value>
+  </data>
+  <data name="UgDashboardNote1" xml:space="preserve">
+    <value>Une obligation est marquée comme faite quand vous la réalisez dans Complice, par exemple en adoptant sa politique. Vous l'avez faite autrement? Sur sa page, sous [[MarkDoneTitle]], entrez la date et cliquez sur [[MarkDoneButton]].</value>
+  </data>
+  <data name="UgDashboardNote2" xml:space="preserve">
+    <value>Complice donne de l'information, et non des avis juridiques : vérifiez la source officielle de chaque obligation avant d'agir.</value>
+  </data>
+  <data name="UgDashboardNote3" xml:space="preserve">
+    <value>L'encadré [[DashComplaintsTitle]] donne les étapes et les formulaires à utiliser quand une personne signale du harcèlement.</value>
+  </data>
+  <data name="UgDashboardNote3__QC" xml:space="preserve">
+    <value>L'encadré [[DashIncidentsTitle]] tient votre registre des incidents de confidentialité, et l'encadré [[DashComplaintsTitle]] donne les étapes et les formulaires à utiliser quand une personne signale du harcèlement.</value>
+  </data>
+  <data name="UgDashboardNext" xml:space="preserve">
+    <value>Ajoutez ensuite les personnes qui travaillent pour vous.</value>
+  </data>
+  <data name="UgDashboardShot1" xml:space="preserve">
+    <value>La liste de départ : quatre étapes pour démarrer.</value>
+  </data>
+  <data name="UgDashboardShot2" xml:space="preserve">
+    <value>La liste des obligations de votre entreprise, chacune avec son statut.</value>
+  </data>
+  <data name="UgStaffTitle" xml:space="preserve">
+    <value>Ajouter votre personnel</value>
+  </data>
+  <data name="UgStaffDescription" xml:space="preserve">
+    <value>Ajoutez les personnes qui travaillent pour vous, une à une ou d’une feuille de calcul (CSV ou Excel), pour qu’elles signent vos politiques par lien.</value>
+  </data>
+  <data name="UgStaffPurpose" xml:space="preserve">
+    <value>Chaque personne ajoutée peut recevoir vos politiques à signer, sans compte à créer.</value>
+  </data>
+  <data name="UgStaffStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavEmployees]] dans le menu.</value>
+  </data>
+  <data name="UgStaffStep2" xml:space="preserve">
+    <value>Sous [[AddEmployeeTitle]], tapez le [[FullNameLabel]] et l'adresse courriel : elle sert à envoyer les liens de signature par courriel. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
+  </data>
+  <data name="UgStaffStep3" xml:space="preserve">
+    <value>Ajoutez le [[StartedOnLabel]] si vous le connaissez : Complice suit alors ce qu'il faut remettre à une personne nouvellement embauchée, et pour quand.</value>
+  </data>
+  <data name="UgStaffStep4" xml:space="preserve">
+    <value>Cliquez sur [[AddButton]]. La page de la personne s'ouvre.</value>
+  </data>
+  <data name="UgStaffStep5" xml:space="preserve">
+    <value>Vous avez une liste? Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>
+  </data>
+  <data name="UgStaffStep6" xml:space="preserve">
+    <value>Vérifiez qui sera ajouté, et qui sera ignoré et pourquoi. Rien n'est enregistré avant que vous cliquiez sur [[ImportConfirm|2]].</value>
+  </data>
+  <data name="UgStaffNote1" xml:space="preserve">
+    <value>Dans votre fichier, la première ligne nomme les colonnes : nom (ou prénom et nom), courriel, langue (fr ou en), poste, date d’embauche. Seul le nom est obligatoire. [[ImportTemplateLink]] vous donne un fichier de départ.</value>
+  </data>
+  <data name="UgStaffNote2" xml:space="preserve">
+    <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer par texto, par code QR ou sur papier (page 7 de ce guide).</value>
+  </data>
+  <data name="UgStaffNote3" xml:space="preserve">
+    <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec l'affiche sur les normes d'emploi et un lien pour signer chaque politique.</value>
+  </data>
+  <data name="UgStaffNote3__QC" xml:space="preserve">
+    <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
+  </data>
+  <data name="UgStaffNote4" xml:space="preserve">
+    <value>Une personne est partie? Cliquez sur [[ArchiveButton]]. Son dossier est conservé, et vous pourrez cliquer sur [[RestoreButton]] plus tard.</value>
+  </data>
+  <data name="UgStaffNext" xml:space="preserve">
+    <value>Adoptez ensuite votre première politique.</value>
+  </data>
+  <data name="UgStaffShot1" xml:space="preserve">
+    <value>Le formulaire pour ajouter une personne.</value>
+  </data>
+  <data name="UgStaffShot2" xml:space="preserve">
+    <value>La vérification de l'importation : qui sera ajouté et qui sera ignoré.</value>
+  </data>
+  <data name="UgPolicyTitle" xml:space="preserve">
+    <value>Adopter une politique</value>
+  </data>
+  <data name="UgPolicyDescription" xml:space="preserve">
+    <value>Remplissez un modèle de politique de Complice, prévisualisez-le en français et en anglais, et adoptez-le. Le sens de la version et de la mise à jour.</value>
+  </data>
+  <data name="UgPolicyPurpose" xml:space="preserve">
+    <value>Adopter une politique remplit un modèle avec vos réponses et indique que son obligation est faite.</value>
+  </data>
+  <data name="UgPolicyStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavPolicies]] dans le menu. Les politiques marquées [[PolicyRequired]] viennent en premier.</value>
+  </data>
+  <data name="UgPolicyStep2" xml:space="preserve">
+    <value>Cliquez sur [[PolicyFillIn]] à côté d'une politique.</value>
+  </data>
+  <data name="UgPolicyStep3" xml:space="preserve">
+    <value>Remplissez les espaces à gauche. Cliquez sur [[PreviewButton]] pour voir la politique avec vos réponses à droite; [[PreviewInOther]] montre l'autre langue.</value>
+  </data>
+  <data name="UgPolicyStep4" xml:space="preserve">
+    <value>Vérifiez la [[AdoptedOnLabel]], puis cliquez sur [[AdoptButton]].</value>
+  </data>
+  <data name="UgPolicyStep5" xml:space="preserve">
+    <value>La politique adoptée s'ouvre. Cliquez sur [[PrintButton]] pour l'afficher au travail, puis faites-la signer par votre personnel (page suivante de ce guide).</value>
+  </data>
+  <data name="UgPolicyNote1" xml:space="preserve">
+    <value>Version : chaque modèle a un numéro de version, par exemple 2026.2. Votre liste de politiques indique la version adoptée et sa date.</value>
+  </data>
+  <data name="UgPolicyNote2" xml:space="preserve">
+    <value>Mise à jour : la ligne [[PolicyWhatChanged|…]] d'un modèle résume en quelques mots ce que sa dernière version a changé.</value>
+  </data>
+  <data name="UgPolicyNote3" xml:space="preserve">
+    <value>Quand la loi change, nous publions une nouvelle version : le tableau de bord et un courriel vous en avisent, et la politique affiche [[PolicyAdoptNewVersion|…]]. Vous voyez seulement ce qui change, vos réponses sont conservées, et seules les personnes dont le texte a changé doivent signer de nouveau.</value>
+  </data>
+  <data name="UgPolicyNote4" xml:space="preserve">
+    <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon.</value>
+  </data>
+  <data name="UgPolicyNote5" xml:space="preserve">
+    <value>Un modèle est de l'information, et non un avis juridique : adaptez-le à votre milieu de travail.</value>
+  </data>
+  <data name="UgPolicyNext" xml:space="preserve">
+    <value>Envoyez ensuite la politique à votre personnel pour signature.</value>
+  </data>
+  <data name="UgPolicyShot1" xml:space="preserve">
+    <value>Remplissez les espaces à gauche; l'aperçu à droite montre votre politique.</value>
+  </data>
+  <data name="UgPolicyShot2" xml:space="preserve">
+    <value>La liste des politiques : les obligatoires en premier, avec la version adoptée.</value>
+  </data>
+  <data name="UgSignaturesTitle" xml:space="preserve">
+    <value>Obtenir les signatures par courriel</value>
+  </data>
+  <data name="UgSignaturesDescription" xml:space="preserve">
+    <value>Envoyez une politique à signer par courriel : chaque personne reçoit un lien personnel, lit la politique et signe. Vous voyez qui a signé.</value>
+  </data>
+  <data name="UgSignaturesPurpose" xml:space="preserve">
+    <value>Chaque personne signe au moyen d’un lien personnel envoyé par courriel, et vous gardez la preuve.</value>
+  </data>
+  <data name="UgSignaturesStep1" xml:space="preserve">
+    <value>Ouvrez la politique : cliquez sur [[NavPolicies]], puis sur [[PolicyView]].</value>
+  </data>
+  <data name="UgSignaturesStep2" xml:space="preserve">
+    <value>Sous [[SignaturesTitle]], cliquez sur [[RequestSignaturesButton|4]]. Chaque personne qui a une adresse courriel et qui n'a pas signé reçoit un lien personnel.</value>
+  </data>
+  <data name="UgSignaturesStep3" xml:space="preserve">
+    <value>Chaque personne ouvre le lien, lit la politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignButton]]. Elle n'a pas besoin de compte.</value>
+  </data>
+  <data name="UgSignaturesStep4" xml:space="preserve">
+    <value>De retour sur la page de la politique, chaque nom affiche [[SignedOn|…]], ou [[NotSigned]] avec la date de la demande.</value>
+  </data>
+  <data name="UgSignaturesNote1" xml:space="preserve">
+    <value>Une personne n'a pas signé après quelques jours? Cliquez de nouveau sur le bouton : un nouveau lien est envoyé aux personnes qui n'ont pas signé. Le rappel hebdomadaire nomme aussi les politiques qui attendent des signatures.</value>
+  </data>
+  <data name="UgSignaturesNote2" xml:space="preserve">
+    <value>Chaque signature conserve le nom de la personne, la date et l'heure, ainsi qu'une empreinte du texte lu, comme preuve.</value>
+  </data>
+  <data name="UgSignaturesNote3" xml:space="preserve">
+    <value>La collecte de signatures fait partie des forfaits payants et de l'essai gratuit.</value>
+  </data>
+  <data name="UgSignaturesNext" xml:space="preserve">
+    <value>Des personnes n'ont pas d'adresse courriel? La page suivante montre les autres façons de signer.</value>
+  </data>
+  <data name="UgSignaturesShot1" xml:space="preserve">
+    <value>Qui a signé et qui n'a pas signé, avec le bouton qui envoie les liens.</value>
+  </data>
+  <data name="UgNoEmailTitle" xml:space="preserve">
+    <value>Personnel sans courriel : lien, code QR ou papier</value>
+  </data>
+  <data name="UgNoEmailDescription" xml:space="preserve">
+    <value>Faites signer une politique par le personnel sans courriel : texto du lien, code QR, ou signature sur papier avec la feuille de signature à imprimer.</value>
+  </data>
+  <data name="UgNoEmailPurpose" xml:space="preserve">
+    <value>Les personnes sans adresse courriel peuvent signer par texto, en balayant un code QR, ou sur papier.</value>
+  </data>
+  <data name="UgNoEmailStep1" xml:space="preserve">
+    <value>Ouvrez la politique (cliquez sur [[NavPolicies]], puis sur [[PolicyView]]). Sous le nom de la personne, cliquez sur [[OtherWaysToSign]].</value>
+  </data>
+  <data name="UgNoEmailStep2" xml:space="preserve">
+    <value>Pour envoyer le lien vous-même, cliquez sur [[SigningLinkButton]]. Cliquez sur [[CopyButton]] et collez le lien dans un texto ou WhatsApp, ou faites balayer le code QR avec le téléphone de la personne.</value>
+  </data>
+  <data name="UgNoEmailStep3" xml:space="preserve">
+    <value>La personne signe de la même façon qu'avec un lien reçu par courriel.</value>
+  </data>
+  <data name="UgNoEmailStep4" xml:space="preserve">
+    <value>Pour signer sur papier, cliquez sur [[SignOffSheetAll]] (ou [[SignOffSheetOne]] sous un nom), puis sur [[PrintButton]]. Imprimez aussi la politique, pour que chaque personne la lise avant de signer.</value>
+  </data>
+  <data name="UgNoEmailStep5" xml:space="preserve">
+    <value>Une fois la feuille signée, ouvrez [[OtherWaysToSign]] sous chaque nom, entrez la [[PaperSignedOnLabel]], ajoutez une photo ou une numérisation de la feuille si vous le voulez, et cliquez sur [[PaperSignatureButton]].</value>
+  </data>
+  <data name="UgNoEmailNote1" xml:space="preserve">
+    <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne une fois, pendant 30 jours. Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
+  </data>
+  <data name="UgNoEmailNote2" xml:space="preserve">
+    <value>Une signature sur papier compte comme signée. Elle paraît toujours comme signature sur papier consignée par vous, jamais comme signature électronique. Conservez la feuille signée.</value>
+  </data>
+  <data name="UgNoEmailNote3" xml:space="preserve">
+    <value>Consignée par erreur? Cliquez sur [[PaperSignatureRemove]].</value>
+  </data>
+  <data name="UgNoEmailNext" xml:space="preserve">
+    <value>Laissez ensuite Complice vous rappeler ce qui est à faire.</value>
+  </data>
+  <data name="UgNoEmailShot1" xml:space="preserve">
+    <value>Le lien de signature et son code QR, pour une personne.</value>
+  </data>
+  <data name="UgNoEmailShot2" xml:space="preserve">
+    <value>La feuille de signature, prête à imprimer.</value>
+  </data>
+  <data name="UgRemindersTitle" xml:space="preserve">
+    <value>Les rappels et le courriel hebdomadaire</value>
+  </data>
+  <data name="UgRemindersDescription" xml:space="preserve">
+    <value>Le courriel de rappel hebdomadaire de Complice : son contenu, comment l'activer ou le désactiver, et vos dates de révision dans un calendrier.</value>
+  </data>
+  <data name="UgRemindersPurpose" xml:space="preserve">
+    <value>Au plus une fois par semaine, un courriel vous dit ce qui est à faire, ce qui est en retard et qui n'a pas signé.</value>
+  </data>
+  <data name="UgRemindersStep1" xml:space="preserve">
+    <value>Le rappel est activé dès le départ. Dans le tableau de bord, l'encadré [[RemindersTitle]] indique [[RemindersOn]] ou [[RemindersOff]].</value>
+  </data>
+  <data name="UgRemindersStep2" xml:space="preserve">
+    <value>La personne propriétaire peut y cliquer sur [[RemindersTurnOff]] ou [[RemindersTurnOn]], pour toute l'entreprise.</value>
+  </data>
+  <data name="UgRemindersStep3" xml:space="preserve">
+    <value>Chaque personne peut aussi activer ou désactiver son propre rappel : cliquez sur [[NavAccount]], puis voyez [[AccountRemindersLabel]] sous [[AccountEmailsTitle]].</value>
+  </data>
+  <data name="UgRemindersStep4" xml:space="preserve">
+    <value>Cliquez sur [[NavCalendar]] dans le menu pour voir vos dates de révision et les nouvelles règles à venir. Vous pouvez vous y abonner à partir de votre propre application de calendrier.</value>
+  </data>
+  <data name="UgRemindersNote1" xml:space="preserve">
+    <value>Le courriel nomme les échéances et les révisions à venir, les règles qui ont changé, les politiques qui attendent des signatures, les formations à renouveler et les affiches à installer.</value>
+  </data>
+  <data name="UgRemindersNote2" xml:space="preserve">
+    <value>Quand un modèle adopté change, vous recevez aussi un courriel qui dit ce qui a changé et qui doit signer de nouveau.</value>
+  </data>
+  <data name="UgRemindersNote3" xml:space="preserve">
+    <value>Les codes de connexion, les invitations et les avis sur votre compte sont toujours envoyés : Complice en a besoin pour fonctionner.</value>
+  </data>
+  <data name="UgRemindersNext" xml:space="preserve">
+    <value>Tenez ensuite votre registre des formations à jour.</value>
+  </data>
+  <data name="UgRemindersShot1" xml:space="preserve">
+    <value>L'encadré du rappel hebdomadaire, dans le tableau de bord.</value>
+  </data>
+  <data name="UgRemindersShot2" xml:space="preserve">
+    <value>Vos propres choix de courriels, dans Mon compte.</value>
+  </data>
+  <data name="UgTrainingTitle" xml:space="preserve">
+    <value>Tenir le registre des formations</value>
+  </data>
+  <data name="UgTrainingDescription" xml:space="preserve">
+    <value>Inscrivez qui a suivi quelle formation et quand, avec le certificat, et voyez dans Complice ce qui manque ou expire bientôt.</value>
+  </data>
+  <data name="UgTrainingPurpose" xml:space="preserve">
+    <value>La page des formations montre qui a suivi chaque formation dont votre entreprise a besoin, et ce qui manque ou expire.</value>
+  </data>
+  <data name="UgTrainingStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavTraining]] dans le menu. Chaque formation qui s’applique à votre entreprise a sa propre case, avec le statut de chaque personne.</value>
+  </data>
+  <data name="UgTrainingStep2" xml:space="preserve">
+    <value>Sous [[TrainingAddTitle]], choisissez le [[TrainingEmployeeLabel]] et la [[TrainingCourseLabel]], et entrez la [[CompletedOnLabel]].</value>
+  </data>
+  <data name="UgTrainingStep3" xml:space="preserve">
+    <value>Laissez [[TrainingExpiresLabel]] vide pour la validité habituelle. Ajoutez le certificat si vous l'avez (PDF, PNG ou JPEG).</value>
+  </data>
+  <data name="UgTrainingStep4" xml:space="preserve">
+    <value>Cliquez sur [[TrainingAddButton]].</value>
+  </data>
+  <data name="UgTrainingNote1" xml:space="preserve">
+    <value>Les inscriptions ne se modifient pas : si l'une est erronée, cliquez sur [[RemoveButton]] et inscrivez-la de nouveau.</value>
+  </data>
+  <data name="UgTrainingNote2" xml:space="preserve">
+    <value>Complice tient le registre; les cours sont donnés par la province ou un organisme de formation, comme l'explique chaque case.</value>
+  </data>
+  <data name="UgTrainingNote3" xml:space="preserve">
+    <value>Le tableau de bord et le courriel hebdomadaire vous avertissent quand une formation manque ou expire bientôt.</value>
+  </data>
+  <data name="UgTrainingNext" xml:space="preserve">
+    <value>Imprimez ensuite votre cahier d'inspection.</value>
+  </data>
+  <data name="UgTrainingShot1" xml:space="preserve">
+    <value>Une formation, avec le statut de chaque personne.</value>
+  </data>
+  <data name="UgBinderTitle" xml:space="preserve">
+    <value>Votre cahier d'inspection et l'exportation des données</value>
+  </data>
+  <data name="UgBinderDescription" xml:space="preserve">
+    <value>Imprimez le cahier d'inspection de Complice (PDF) avec vos obligations, politiques et signatures, et téléchargez toutes les données de l'entreprise en ZIP.</value>
+  </data>
+  <data name="UgBinderPurpose" xml:space="preserve">
+    <value>Le cahier réunit vos preuves dans un PDF, prêt pour une inspection; l'exportation vous donne une copie de toutes vos données.</value>
+  </data>
+  <data name="UgBinderStep1" xml:space="preserve">
+    <value>Dans le tableau de bord, sous [[BinderDownload]], cliquez sur [[BinderOpen]]. Le PDF s'ouvre dans un autre onglet.</value>
+  </data>
+  <data name="UgBinderStep2" xml:space="preserve">
+    <value>Imprimez-le ou enregistrez-le. Il montre où en est chaque obligation, les politiques en vigueur et qui les a signées, vos formations et vos affiches.</value>
+  </data>
+  <data name="UgBinderStep3" xml:space="preserve">
+    <value>Imprimez-en une nouvelle copie après chaque changement.</value>
+  </data>
+  <data name="UgBinderStep4" xml:space="preserve">
+    <value>Pour tout télécharger, cliquez sur [[NavAccount]], puis sous [[AccountExportTitle]], cliquez sur [[AccountExportButton]]. Vous obtenez un fichier ZIP avec vos dossiers en tableurs (CSV), le texte de vos politiques en français et en anglais, et les fichiers que vous avez téléversés.</value>
+  </data>
+  <data name="UgBinderNote1" xml:space="preserve">
+    <value>Le cahier fait partie des forfaits payants et de l'essai gratuit.</value>
+  </data>
+  <data name="UgBinderNote2" xml:space="preserve">
+    <value>Seule la personne propriétaire télécharge toutes les données de l'entreprise. Une personne gestionnaire télécharge ce que Complice conserve à son sujet.</value>
+  </data>
+  <data name="UgBinderNext" xml:space="preserve">
+    <value>Choisissez ensuite un forfait avant la fin de l'essai.</value>
+  </data>
+  <data name="UgBinderShot1" xml:space="preserve">
+    <value>Le cahier, dans le tableau de bord.</value>
+  </data>
+  <data name="UgBinderShot2" xml:space="preserve">
+    <value>Téléchargez toutes vos données, dans Mon compte.</value>
+  </data>
+  <data name="UgBillingTitle" xml:space="preserve">
+    <value>Abonnement, facturation et annulation</value>
+  </data>
+  <data name="UgBillingDescription" xml:space="preserve">
+    <value>L'essai gratuit, les forfaits et l'achat d'une politique à l'unité dans Complice : payer par Stripe, changer de carte ou annuler en tout temps.</value>
+  </data>
+  <data name="UgBillingPurpose" xml:space="preserve">
+    <value>L'essai gratuit ouvre toutes les fonctionnalités pendant 14 jours; ensuite, choisissez un forfait, achetez une politique à l'unité, ou gardez le forfait gratuit.</value>
+  </data>
+  <data name="UgBillingStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavBilling]] dans le menu (la personne propriétaire seulement). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
+  </data>
+  <data name="UgBillingStep2" xml:space="preserve">
+    <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l’année.</value>
+  </data>
+  <data name="UgBillingStep3" xml:space="preserve">
+    <value>Cochez la case pour confirmer que Complice donne de l'information et des outils, et non des conseils juridiques, et que vous acceptez les conditions d'utilisation. Cliquez ensuite sur [[BillingSubscribe|Essentiel]].</value>
+  </data>
+  <data name="UgBillingStep4" xml:space="preserve">
+    <value>Payez sur la page sécurisée de Stripe. Vous revenez dans Complice une fois le paiement fait.</value>
+  </data>
+  <data name="UgBillingStep5" xml:space="preserve">
+    <value>Pour changer de carte, télécharger vos factures ou annuler, cliquez sur [[BillingManage]] sur la même page.</value>
+  </data>
+  <data name="UgBillingNote1" xml:space="preserve">
+    <value>Annulez en tout temps : votre abonnement prend fin à la fin du mois ou de l'année déjà payés. Un mois ou une année commencés ne sont pas remboursés, sauf si la loi l'exige.</value>
+  </data>
+  <data name="UgBillingNote2" xml:space="preserve">
+    <value>Sans abonnement, le forfait gratuit garde votre liste d'obligations et une politique.</value>
+  </data>
+  <data name="UgBillingNote3" xml:space="preserve">
+    <value>Pas d'abonnement? Sous [[OnceTitle]], achetez une politique une seule fois, ou toutes les politiques : vous recevez ses nouvelles versions pendant 12 mois. Les signatures, les rappels et le cahier viennent avec un forfait.</value>
+  </data>
+  <data name="UgBillingNote4" xml:space="preserve">
+    <value>Les prix sont en dollars canadiens. Aucune taxe de vente n'est facturée pour le moment.</value>
+  </data>
+  <data name="UgBillingNext" xml:space="preserve">
+    <value>Vous voulez cesser d’utiliser Complice? La page suivante montre comment fermer votre compte.</value>
+  </data>
+  <data name="UgBillingShot1" xml:space="preserve">
+    <value>Votre abonnement : les jours qui restent à l'essai, le forfait pour votre entreprise et le paiement.</value>
+  </data>
+  <data name="UgCloseTitle" xml:space="preserve">
+    <value>Fermer votre compte</value>
+  </data>
+  <data name="UgCloseDescription" xml:space="preserve">
+    <value>Comment fermer votre entreprise dans Complice et supprimer votre compte : l'accès, l'abonnement et vos dossiers, supprimés 30 jours après la fermeture.</value>
+  </data>
+  <data name="UgClosePurpose" xml:space="preserve">
+    <value>La fermeture met fin à l'accès tout de suite; les dossiers et fichiers de l'entreprise sont supprimés 30 jours après la fermeture.</value>
+  </data>
+  <data name="UgCloseStep1" xml:space="preserve">
+    <value>Téléchargez d'abord vos données : cliquez sur [[NavAccount]], puis sur [[AccountExportButton]] sous [[AccountExportTitle]]. La fermeture est définitive.</value>
+  </data>
+  <data name="UgCloseStep2" xml:space="preserve">
+    <value>Sous [[AccountCloseTitle]], tapez le nom de l'entreprise exactement comme il est affiché, pour confirmer.</value>
+  </data>
+  <data name="UgCloseStep3" xml:space="preserve">
+    <value>Cliquez sur [[AccountCloseButton]].</value>
+  </data>
+  <data name="UgCloseNote1" xml:space="preserve">
+    <value>Vous et les personnes que vous avez invitées perdez l'accès tout de suite. Les liens de signature envoyés à votre personnel cessent de fonctionner.</value>
+  </data>
+  <data name="UgCloseNote2" xml:space="preserve">
+    <value>Si vous avez un abonnement, il est annulé immédiatement. Le mois déjà commencé n'est pas remboursé.</value>
+  </data>
+  <data name="UgCloseNote3" xml:space="preserve">
+    <value>Tous les dossiers et fichiers sont supprimés 30 jours après la fermeture. D'ici là, vous pouvez nous écrire pour en obtenir une copie.</value>
+  </data>
+  <data name="UgCloseNote4" xml:space="preserve">
+    <value>Une personne gestionnaire invitée par la personne propriétaire voit plutôt [[AccountDeleteButton]] : elle perd l'accès, et l'entreprise conserve ses dossiers.</value>
+  </data>
+  <data name="UgCloseNext" xml:space="preserve">
+    <value>Une question avant de décider? Écrivez-nous.</value>
+  </data>
+  <data name="UgCloseShot1" xml:space="preserve">
+    <value>La fermeture de l'entreprise, dans Mon compte.</value>
+  </data>
+  <data name="UgHelpTitle" xml:space="preserve">
+    <value>Obtenir de l'aide</value>
+  </data>
+  <data name="UgHelpDescription" xml:space="preserve">
+    <value>Où trouver de l'aide dans Complice : le bouton Aide sur chaque écran, ce guide d'utilisation, les questions fréquentes et le formulaire de contact.</value>
+  </data>
+  <data name="UgHelpPurpose" xml:space="preserve">
+    <value>Chaque écran a un bouton Aide qui ouvre la page de ce guide qui en parle.</value>
+  </data>
+  <data name="UgHelpStep1" xml:space="preserve">
+    <value>Une fois la session ouverte, cliquez sur [[UgHelpShort]] en haut de n'importe quel écran. Il ouvre la page du guide sur cet écran, ou la table des matières du guide.</value>
+  </data>
+  <data name="UgHelpStep2" xml:space="preserve">
+    <value>Cliquez sur [[HelpTitle]] au bas de n'importe quelle page pour les réponses aux questions fréquentes.</value>
+  </data>
+  <data name="UgHelpStep3" xml:space="preserve">
+    <value>Le problème persiste? Au bas de la page d'aide, sous [[ContactTitle]], choisissez un [[ContactTopic]], écrivez votre message et cliquez sur [[ContactSend]]. Nous répondons par courriel, habituellement dans un délai de 2 jours ouvrables.</value>
+  </data>
+  <data name="UgHelpStep4" xml:space="preserve">
+    <value>Quelque chose ne fonctionne pas? Cliquez sur [[ReportProblemLink]] au bas de la page : nous saurons ainsi sur quelle page vous étiez.</value>
+  </data>
+  <data name="UgHelpNote1" xml:space="preserve">
+    <value>Nous pouvons vous aider avec Complice, mais nous ne pouvons pas donner de conseils juridiques sur votre situation. Sur la page d'aide, [[PeopleLink]] nomme des services gratuits que vous pouvez joindre.</value>
+  </data>
+  <data name="UgHelpNext" xml:space="preserve">
+    <value>Vous avez vu toutes les pages du guide. Revenez-y en tout temps avec le bouton Aide.</value>
+  </data>
+  <data name="UgHelpShot1" xml:space="preserve">
+    <value>Le bouton Aide, en haut de chaque écran.</value>
+  </data>
+  <data name="UgHelpShot2" xml:space="preserve">
+    <value>La page d'aide : les réponses aux questions fréquentes, puis le formulaire de contact plus bas.</value>
+  </data>
 </root>

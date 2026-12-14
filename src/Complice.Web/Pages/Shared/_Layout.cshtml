@@ -42,6 +42,11 @@
         <nav class="navbar @(signedIn ? "navbar-expand-xxl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold text-brand" asp-page="/Index" asp-route-culture="@language">Complice</a>
+                @if (signedIn)
+                {
+                    @* The "?" link, always in view: the user guide page about this screen, else the guide's contents (Complice.Core.Guides.UserGuide). *@
+                    <a class="btn btn-sm btn-outline-secondary ms-auto me-2 order-xxl-last ms-xxl-3 me-xxl-0" id="page-help" href="@Complice.Core.Guides.UserGuide.HelpPath(currentPage, language)" title="@T["UgHelpLink"]"><icon name="question-circle" />@T["UgHelpShort"]</a>
+                }
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false">
                     <span class="navbar-toggler-icon" aria-hidden="true"></span> <span class="ms-1">@T["NavMenu"]</span>
                 </button>
@@ -115,6 +120,7 @@
             &copy; 2026 Complice · @T["Disclaimer"]
             <span class="d-block mt-1">
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
+                <a class="text-muted footer-link" href="/@language@Complice.Core.Guides.UserGuide.ContentsPath(language)">@T["UgTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language" asp-route-topic="@(ViewData["ReportTopic"] as string ?? "bug")"
                    asp-route-from="@Context.Request.Path.Value" asp-fragment="contact">@T["ReportProblemLink"]</a> ·
                 @if (Pilot.Open)

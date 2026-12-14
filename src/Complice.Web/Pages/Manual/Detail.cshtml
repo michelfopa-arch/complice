@@ -1,0 +1,77 @@
+@page "/{guide:regex(^(user-guide|guide-utilisation)$)}/{slug}"
+@model Complice.Web.Pages.Manual.DetailModel
+@using Complice.Core.Guides
+@using Complice.Web.Pages.Manual
+@{
+    var culture = Model.Culture;
+    var page = Model.GuidePage!;
+    var text = new GuideText(T, page);
+    var jurisdiction = RequestJurisdiction.Get(HttpContext);
+    ViewData["Title"] = text.Title;
+    ViewData["Description"] = text.Description;
+    var other = culture == "fr" ? "en" : "fr";
+    ViewData["AlternatePath"] = $"/{other}{UserGuide.PathFor(page, other)}";
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Web.Seo.StructuredData.Breadcrumbs(HttpContext, T["UgTitle"], UserGuide.ContentsPath(culture), text.Title));
+    var next = UserGuide.Next(page);
+    var number = UserGuide.Pages.ToList().IndexOf(page) + 1;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 user-guide">
+        <p class="small"><a href="/@culture@UserGuide.ContentsPath(culture)">← @T["UgBack"]</a></p>
+        <article>
+            <p class="small text-muted mb-1">@T["UgPageOf", number, UserGuide.Pages.Count]</p>
+            <h1 class="h3 mb-2">@text.Title</h1>
+            <p class="p-3 rounded mb-4 fs-6 fw-semibold bg-brand-soft">@text.Html(text.Purpose)</p>
+
+            <section class="mb-4" id="steps">
+                <h2 class="h5">@T["UgStepsTitle"]</h2>
+                <ol>
+                    @foreach (var step in text.Steps)
+                    {
+                        <li class="mb-2">@text.Html(step)</li>
+                    }
+                </ol>
+            </section>
+
+            @foreach (var (name, caption) in text.Screenshots)
+            {
+                <figure class="figure d-block mb-4">
+                    @* A screenshot taken on this province's site in this language; a click opens it full size. *@
+                    <a href="@UserGuide.ImagePath(jurisdiction, culture, name)" target="_blank"><img src="@UserGuide.ImagePath(jurisdiction, culture, name)" alt="@caption" class="figure-img img-fluid border rounded user-guide-shot" loading="lazy" /></a>
+                    <figcaption class="figure-caption">@caption</figcaption>
+                </figure>
+            }
+
+            @if (text.Notes is { Count: > 0 } notes)
+            {
+                <section class="mb-4" id="notes">
+                    <h2 class="h5">@T["UgNotesTitle"]</h2>
+                    <ul>
+                        @foreach (var note in notes)
+                        {
+                            <li class="mb-1">@text.Html(note)</li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <section class="my-4 p-4 rounded border" id="next">
+                <h2 class="h5">@T["UgNextTitle"]</h2>
+                @if (text.Next is { } nextText)
+                {
+                    <p>@text.Html(nextText)</p>
+                }
+                @if (next is not null)
+                {
+                    <a class="btn btn-outline-secondary" href="/@culture@UserGuide.PathFor(next, culture)">@T["UgNextPage", new GuideText(T, next).Title]</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-secondary" href="/@culture@UserGuide.ContentsPath(culture)">@T["UgBack"]</a>
+                }
+            </section>
+        </article>
+        <p class="small text-muted mt-4">@T["UgHelpPageHint"] <a asp-page="/Help" asp-route-culture="@culture">@T["HelpTitle"]</a></p>
+    </div>
+</div>

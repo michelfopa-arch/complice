@@ -1,0 +1,29 @@
+@page "/{guide:regex(^(user-guide|guide-utilisation)$)}"
+@model Complice.Web.Pages.Manual.IndexModel
+@using Complice.Core.Guides
+@using Complice.Web.Pages.Manual
+@{
+    var culture = Model.Culture;
+    ViewData["Title"] = T["UgTitle"];
+    ViewData["Description"] = T["UgDescription"];
+    var other = culture == "fr" ? "en" : "fr";
+    ViewData["AlternatePath"] = $"/{other}{UserGuide.ContentsPath(other)}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 user-guide">
+        <h1 class="h3 mb-2">@T["UgTitle"]</h1>
+        <p class="lead fs-6">@T["UgIntro"]</p>
+        <ol class="user-guide-contents ps-3">
+            @foreach (var page in UserGuide.Pages)
+            {
+                var text = new GuideText(T, page);
+                <li class="mb-3">
+                    <a class="fw-semibold text-brand" href="/@culture@UserGuide.PathFor(page, culture)">@text.Title</a>
+                    <div class="small text-muted">@text.Html(text.Purpose)</div>
+                </li>
+            }
+        </ol>
+        <p class="small text-muted mt-4">@T["UgHelpPageHint"] <a asp-page="/Help" asp-route-culture="@culture">@T["HelpTitle"]</a></p>
+    </div>
+</div>
