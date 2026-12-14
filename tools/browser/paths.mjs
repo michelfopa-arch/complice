@@ -70,6 +70,21 @@ async function submit(page, button) {
   return response;
 }
 
+// Layout checks run with a wide font on every machine: DejaVu Sans (the Linux fallback, as on the GitHub run) or
+// Verdana (same widths, on Windows), about 10% wider than Segoe UI. The site's stylesheet gets the font at the end.
+const wideFont = '*, *::before, *::after { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
+async function useWideFont(target) {
+  await target.route(/\/css\/site\.[^/]*css(\?|$)/, async route => {
+    const url = new URL(route.request().url());
+    const response = await route.fetch({ url: new URL(url.pathname + url.search, base).href });   // Node does not resolve quebec.dev.localhost
+    await route.fulfill({ response, body: `${await response.text()}\n${wideFont}\n` });
+  });
+}
+async function checkWideFont(page) {
+  const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  check(font.startsWith('"DejaVu Sans"'), `the layout check does not use the wide font (${font})`);
+}
+
 async function expectAlert(page, kind = 'success') {
   const alert = page.locator(`.alert-${kind}`).first();
   check(await alert.count() > 0, `no ${kind} message on ${new URL(page.url()).pathname}`);
@@ -512,8 +527,10 @@ step('Québec: free calculators and guides', async () => {
 // the page comes back to the box with "Sent" in view, and the result email does not say "no other emails".
 step('Québec: email me this result, on a phone', async () => {
   const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase, viewport: { width: 390, height: 844 } });
+  await useWideFont(phone);
   try {
     const quiz = await open(phone, '/fr/tools/which-rules-apply');
+    await checkWideFont(quiz);
     const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'no' };
     for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
     await submit(quiz, 'main form button[type=submit]');
@@ -528,9 +545,14 @@ step('Québec: email me this result, on a phone', async () => {
     await submit(quiz, '#email-result button[type=submit]');
     const sent = quiz.locator('#email-result .alert-success');
     check(await sent.count() === 1, 'the result email was not sent');
-    check(await quiz.evaluate(() => window.scrollY) > 0 && await sent.isVisible() &&
-      await sent.evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }),
-      'after sending, the "Sent" message is not on screen');
+    // On screen and not under the sticky header (with the pilot banner, about 170 px on a phone), and focused.
+    const shown = await sent.evaluate(e => {
+      const r = e.getBoundingClientRect(), header = document.querySelector('body > header').getBoundingClientRect();
+      return { y: Math.round(scrollY), top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(header.bottom), focused: document.activeElement === e };
+    });
+    check(shown.y > 0 && await sent.isVisible() && shown.top >= shown.header && shown.bottom <= 844,
+      `after sending, the "Sent" message is not on screen (${JSON.stringify(shown)})`);
+    check(shown.focused, 'after sending, the "Sent" message does not have the focus');
     const mail = await mailTo(address, before, /demandé sur notre site/);
     check(!mail.includes("Vous ne recevrez pas d'autres courriels") && mail.includes('confirmez'), 'the result email says "no other emails" after the box was ticked');
     // QA-013: the French example in "Suggest a question" fits in its box on a phone.
@@ -730,9 +752,11 @@ step('Sign up and set up the business', async () => {
 // open menu; on a 1440 px desktop the French signed-in menu fits on one row.
 step('Phone and desktop layout of the signed-in pages', async () => {
   const page = await owner.context.newPage();
+  await useWideFont(page);
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/fr/app');
+    await checkWideFont(page);
     for (const button of await page.locator('#checklist .checklist-go').all()) {
       const lines = await button.evaluate(b => { const r = document.createRange(); r.selectNodeContents(b); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; });
       check(lines === 1, `the first-step button "${squash(await button.innerText())}" wraps on ${lines} lines`);
@@ -745,6 +769,7 @@ step('Phone and desktop layout of the signed-in pages', async () => {
     check(await page.evaluate(() => document.activeElement?.classList.contains('navbar-toggler')), 'Escape did not put the focus back on "Menu"');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/fr/app');
+    check(await page.locator('#site-menu').isVisible() && await page.locator('.navbar-toggler').isHidden(), 'the signed-in menu is not open at 1440 px');
     const tops = await page.$$eval('#site-menu .nav-item', items => [...new Set(items.map(i => Math.round(i.getBoundingClientRect().top)))]);
     check(tops.length === 1, `the French signed-in menu is on ${tops.length} rows at 1440 px`);
   } finally { await page.close(); }

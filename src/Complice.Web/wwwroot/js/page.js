@@ -41,6 +41,37 @@ document.querySelectorAll("[data-select-all]").forEach(input => input.addEventLi
     });
 })();
 
+// QA-004: anchors and keyboard focus scroll in below the sticky header. The CSS scroll-padding uses --header-height,
+// kept here at the header's real height (taller on a phone with the pilot banner, or with a wider font).
+(() => {
+    const header = document.querySelector("body > header");
+    if (!header) return;
+    const measure = () => {
+        if (header.querySelector(".navbar-collapse.show, .navbar-collapse.collapsing")) return;   // the open phone menu is not the header
+        document.documentElement.style.setProperty("--header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(header);
+})();
+
+// QA-004: a page that comes back at an anchor (a form posted to #email-result) shows its target at once, below the
+// header. The browser's own jump can come before the banner above is shown, or glide smoothly and still be under
+// way when the page has loaded; the message there (data-focus-on-load) also gets the focus, for screen readers.
+(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    // Again at load: the browser's own jump to the anchor also moves the focus off the message.
+    const message = target.querySelector("[data-focus-on-load]");
+    if (message) message.tabIndex = -1;
+    const show = () => {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+        message?.focus({ preventScroll: true });
+    };
+    show();
+    window.addEventListener("load", show, { once: true });
+})();
+
 // QA-006: a required policy field with one box per language (.one-of) needs one of them. While all are empty the
 // first box is required, so the browser asks before sending; once one box has text, none is.
 document.querySelectorAll(".one-of").forEach(group => {
