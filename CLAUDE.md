@@ -60,6 +60,13 @@ a commit that passed the release check is deployed. The site stays private (noin
   - Customers learn of changes through the app's news and the policy update emails (#72), never from this page.
   - The law watch posts a weekly summary on a public GitHub issue (only public sources, emailed by GitHub);
     Claude answers there with what will change in our public guides.
+- Learning the market is continuous and evidence first (Director decision 2026-12-14):
+  - **Each Friday report** includes what real use taught us that week: trials and pilots (where they stop), support
+    tickets, search queries once Search Console is on, and law watch changes.
+  - **Once a month** Mary writes a short market scan under docs/research/ (competitors, prices, new rules, demand
+    signals), with sources and dates, and says which gap it confirms or contradicts.
+  - **After each pilot's end call** a one-page lesson goes under docs/research/pilots/.
+  - What we learn may change the plan; the change and its reason go into the roadmap.
 - The GitHub repository is public. Security findings stay in docs/private/ (ignored by git) until they are fixed and
   deployed; private business details, owner tasks and Director's reports never go in GitHub issues.
 
