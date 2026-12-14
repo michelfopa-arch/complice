@@ -42,6 +42,29 @@ public class ResourceParityTests
         Assert.Contains(Read("SharedResource.fr.resx"), kv => kv.Value.Contains('é'));
     }
 
+    /// <summary>
+    /// French typography per the OQLF spacing table (vitrinelinguistique.oqlf.gouv.qc.ca/22039): a non-breaking space
+    /// before ":", "$", "%" and "»", after "«" and between thousands; no space before ";", "?" and "!".
+    /// docs/qa/french-review-2026-12.md has the rules.
+    /// </summary>
+    [Fact]
+    public void French_typography_uses_non_breaking_spaces()
+    {
+        var rules = new (string Pattern, string Why)[]
+        {
+            (@" :", "non-breaking space (U+00A0) before \":\""),
+            (@"« | »", "non-breaking spaces inside « guillemets »"),
+            (@"[\d}] [$%]", "non-breaking space before \"$\" and \"%\""),
+            (@"\d \d{3}(?!\d)", "non-breaking space between thousands"),
+            (@"\S\s[;?!](\s|$)", "no space before \";\", \"?\" or \"!\""),
+        };
+        var problems = Read("SharedResource.fr.resx")
+            .SelectMany(kv => rules.Where(r => System.Text.RegularExpressions.Regex.IsMatch(kv.Value, r.Pattern))
+                .Select(r => $"{kv.Key}: {r.Why}"))
+            .ToList();
+        Assert.True(problems.Count == 0, "French typography:\n" + string.Join("\n", problems));
+    }
+
     [Fact]
     public void Pages_have_no_corrupted_characters()
     {

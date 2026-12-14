@@ -550,9 +550,9 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   await page.check(`${form} #incident0-risk-yes`);
   await submit(page, `${form} button[type=submit]`);
   await expectAlert(page, 'info');
-  check((await page.locator('main').innerText()).includes('Risque sérieux : avis à envoyer'), 'a serious incident without notices is not flagged');
+  check(/Risque sérieux\s: avis à envoyer/.test(await page.locator('main').innerText()), 'a serious incident without notices is not flagged');
   const dashboard = await (await open(quebecOwner.context, '/fr/app')).locator('main').innerText();
-  check(dashboard.includes('1 incident(s) à évaluer ou à aviser'), 'the Québec dashboard does not count the incident to notify');
+  check(/Incidents à évaluer ou à signaler\s: 1/.test(dashboard), 'the Québec dashboard does not count the incident to notify');
 
   const template = await (await open(quebecOwner.context, '/fr/app/policy/privacy_policy')).locator('main').innerText();
   check(template.includes('Politique de protection des renseignements personnels'), 'the Québec privacy policy template does not open');

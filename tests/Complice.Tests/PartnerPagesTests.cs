@@ -66,7 +66,7 @@ public partial class PartnerPagesTests
         var en = Texts("SharedResource.resx");
         var fr = Texts("SharedResource.fr.resx");
         Assert.Equal("$149/month", en["PriceAccountant"]);
-        Assert.Equal("149 $/mois", fr["PriceAccountant"]);
+        Assert.Equal("149\u00a0$/mois", fr["PriceAccountant"]);
 
         // The page takes the prices and the number of clients from the same texts and constant as the Clients page.
         var page = Page("Accountants.cshtml");
