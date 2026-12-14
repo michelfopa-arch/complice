@@ -303,7 +303,7 @@ step('Where to get a person, per province', async () => {
   check(!ontario.includes('CNESST'), 'the Ontario page shows Québec services');
   const quebec = await (await open(quebecOwner.context, '/fr/help/where-to-get-a-person')).locator('main').innerText();
   check(quebec.includes('CNESST') && quebec.includes('Info Justice'), 'the Québec page does not list the CNESST and Info Justice');
-  check(!quebec.includes('1 800 531-5551'), 'the Québec page shows Ontario services');
+  check(!/1\s800\s531-5551/.test(quebec), 'the Québec page shows Ontario services');
 });
 
 step('Suggest a question', async () => {

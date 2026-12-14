@@ -78,7 +78,7 @@ public class LegalTextsTests
 
         foreach (var phrase in new[]
         {
-            "non des conseils juridiques", "relation avocat-client", "seule responsable de sa conformité", "« tels quels »",
+            "non des conseils juridiques", "relation avocat-client", "seule responsable de sa conformité", "«\u00a0tels quels\u00a0»",
             "rendra votre entreprise conforme", "dans la mesure permise", "article 1474", "12 mois précédant la réclamation",
             "punitifs", "s'engage à indemniser Complice", "Signaler un problème", "délai raisonnable",
             "fait partie de votre contrat", "Divisibilité", "Intégralité de l'entente", "Les deux versions ont la même valeur",
