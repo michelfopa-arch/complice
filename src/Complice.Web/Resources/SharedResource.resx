@@ -4583,6 +4583,438 @@
   <data name="FooterSupportNetworks" xml:space="preserve">
     <value>For business support organizations</value>
   </data>
+  <data name="PilotTitle" xml:space="preserve">
+    <value>Complice pilot programme</value>
+  </data>
+  <data name="PilotDescription" xml:space="preserve">
+    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot programme for small employers in Ontario with no HR department.</value>
+  </data>
+  <data name="PilotDescription__QC" xml:space="preserve">
+    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot programme for small employers in Québec with no HR department.</value>
+  </data>
+  <data name="PilotIntro" xml:space="preserve">
+    <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+  </data>
+  <data name="PilotIntro__QC" xml:space="preserve">
+    <value>You have 5 to 49 people working for you in Québec and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+  </data>
+  <data name="PilotWhoTitle" xml:space="preserve">
+    <value>Who can apply</value>
+  </data>
+  <data name="PilotWho1" xml:space="preserve">
+    <value>A business with 5 to 49 people working for it in Ontario.</value>
+  </data>
+  <data name="PilotWho1__QC" xml:space="preserve">
+    <value>A business with 5 to 49 people working for it in Québec.</value>
+  </data>
+  <data name="PilotWho2" xml:space="preserve">
+    <value>No HR department: the owner or a manager looks after the rules.</value>
+  </data>
+  <data name="PilotWho3" xml:space="preserve">
+    <value>An independent business, not a branch of a larger group.</value>
+  </data>
+  <data name="PilotGetTitle" xml:space="preserve">
+    <value>You get</value>
+  </data>
+  <data name="PilotGet1" xml:space="preserve">
+    <value>Every paid feature for 4 weeks.</value>
+  </data>
+  <data name="PilotGet2" xml:space="preserve">
+    <value>A 30-minute session to import your staff and adopt your first policy.</value>
+  </data>
+  <data name="PilotGet3" xml:space="preserve">
+    <value>Your suggestions go first.</value>
+  </data>
+  <data name="PilotAskTitle" xml:space="preserve">
+    <value>We ask</value>
+  </data>
+  <data name="PilotAsk1" xml:space="preserve">
+    <value>Three short questions by email each week.</value>
+  </data>
+  <data name="PilotAsk2" xml:space="preserve">
+    <value>One 15-minute call at the end.</value>
+  </data>
+  <data name="PilotAsk3" xml:space="preserve">
+    <value>To use the “Report a problem” link when something does not work.</value>
+  </data>
+  <data name="PilotAsk4" xml:space="preserve">
+    <value>If you like it, we may ask for a short testimonial; it is never required.</value>
+  </data>
+  <data name="PilotSelection" xml:space="preserve">
+    <value>There are 3 places. We read every application and reply by email, whether or not your business is chosen.</value>
+  </data>
+  <data name="PilotLimits" xml:space="preserve">
+    <value>Complice gives information and tools, not legal advice. Taking part in the pilot does not make a business compliant: each employer stays responsible for its own obligations.</value>
+  </data>
+  <data name="PilotApplyTitle" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="PilotApplyIntro" xml:space="preserve">
+    <value>Six short questions, about 2 minutes.</value>
+  </data>
+  <data name="PilotBusinessName" xml:space="preserve">
+    <value>Business name</value>
+  </data>
+  <data name="PilotContactName" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="PilotEmail" xml:space="preserve">
+    <value>Work email</value>
+  </data>
+  <data name="PilotEmployees" xml:space="preserve">
+    <value>Number of employees</value>
+  </data>
+  <data name="PilotChoose" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="PilotBand_n1_4" xml:space="preserve">
+    <value>1 to 4</value>
+  </data>
+  <data name="PilotBand_n5_19" xml:space="preserve">
+    <value>5 to 19</value>
+  </data>
+  <data name="PilotBand_n20_49" xml:space="preserve">
+    <value>20 to 49</value>
+  </data>
+  <data name="PilotBand_n50_plus" xml:space="preserve">
+    <value>50 or more</value>
+  </data>
+  <data name="PilotSector" xml:space="preserve">
+    <value>Sector</value>
+  </data>
+  <data name="PilotSector_food" xml:space="preserve">
+    <value>Restaurant, café or catering</value>
+  </data>
+  <data name="PilotSector_retail" xml:space="preserve">
+    <value>Retail store</value>
+  </data>
+  <data name="PilotSector_health" xml:space="preserve">
+    <value>Health care or clinic</value>
+  </data>
+  <data name="PilotSector_construction" xml:space="preserve">
+    <value>Construction or renovation</value>
+  </data>
+  <data name="PilotSector_industrial" xml:space="preserve">
+    <value>Manufacturing, warehouse or other industrial work</value>
+  </data>
+  <data name="PilotSector_office" xml:space="preserve">
+    <value>Office or professional services</value>
+  </data>
+  <data name="PilotSector_other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="PilotHope" xml:space="preserve">
+    <value>What do you hope Complice will help you fix?</value>
+  </data>
+  <data name="PilotHopeHint" xml:space="preserve">
+    <value>A few sentences are enough. Please do not include information about your employees.</value>
+  </data>
+  <data name="PilotConsent" xml:space="preserve">
+    <value>I agree that Complice may contact me at this email address about this pilot application only. I will not be added to the newsletter or any other mailing.</value>
+  </data>
+  <data name="PilotSend" xml:space="preserve">
+    <value>Send my application</value>
+  </data>
+  <data name="PilotPrivacy" xml:space="preserve">
+    <value>We use this information only to consider your application and reply about the pilot, and we keep it for 1 year.</value>
+  </data>
+  <data name="PilotSent" xml:space="preserve">
+    <value>Thank you, your application is sent. We will reply by email.</value>
+  </data>
+  <data name="PilotClosed" xml:space="preserve">
+    <value>The pilot places are filled. Thank you for your interest. You can still try Complice free for 14 days, with no card.</value>
+  </data>
+  <data name="PilotMissing" xml:space="preserve">
+    <value>Fill in every field.</value>
+  </data>
+  <data name="PilotHopeTooShort" xml:space="preserve">
+    <value>Tell us in a few words what you hope to fix (at least 10 characters).</value>
+  </data>
+  <data name="PilotConsentMissing" xml:space="preserve">
+    <value>Check the box so that we can reply to you about the pilot.</value>
+  </data>
+  <data name="PilotLimited" xml:space="preserve">
+    <value>You have already applied today. We will reply by email.</value>
+  </data>
+  <data name="PilotBannerText" xml:space="preserve">
+    <value>Pilot programme: 3 small businesses, free for 4 weeks.</value>
+  </data>
+  <data name="PilotBannerText__QC" xml:space="preserve">
+    <value>Pilot programme: 3 small businesses in Québec, free for 4 weeks.</value>
+  </data>
+  <data name="PilotBannerLink" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="PilotBannerClose" xml:space="preserve">
+    <value>Close the pilot programme message</value>
+  </data>
+  <data name="FooterPilot" xml:space="preserve">
+    <value>Pilot programme</value>
+  </data>
+  <data name="AdminPilotTitle" xml:space="preserve">
+    <value>Pilot programme applications</value>
+  </data>
+  <data name="PrTitle" xml:space="preserve">
+    <value>Prices and plans</value>
+  </data>
+  <data name="PrDescription" xml:space="preserve">
+    <value>Complice costs {0} for a business with fewer than 25 employees, with no contract: cancel any time. An honest comparison with free government models, template sites, HR software and consultants.</value>
+  </data>
+  <data name="PrIntro" xml:space="preserve">
+    <value>One price per month or per year, for the size of your business. No contract and no setup fee.</value>
+  </data>
+  <data name="PrPlansLabel" xml:space="preserve">
+    <value>Plans</value>
+  </data>
+  <data name="PrOrYearly" xml:space="preserve">
+    <value>or {0} (the price of ten months)</value>
+  </data>
+  <data name="PrOnce" xml:space="preserve">
+    <value>No subscription yet? Buy one policy once for {0}, or every policy for {1}: you fill it in, adopt it and print it, and you get its new versions for {2} months. Employee signatures, reminders and the binder come with a plan.</value>
+  </data>
+  <data name="PrFree" xml:space="preserve">
+    <value>Without a plan, the free plan keeps your obligations list and one policy.</value>
+  </data>
+  <data name="PrAccountants" xml:space="preserve">
+    <value>For accountants: {0} for up to 25 client businesses.</value>
+  </data>
+  <data name="PrStart" xml:space="preserve">
+    <value>Try it free for {0} days</value>
+  </data>
+  <data name="PrNoContractTitle" xml:space="preserve">
+    <value>No contract</value>
+  </data>
+  <data name="PrNoContractMonthYear" xml:space="preserve">
+    <value>Pay by the month, or by the year for the price of ten months. There is no minimum term.</value>
+  </data>
+  <data name="PrNoContractCancel" xml:space="preserve">
+    <value>Cancel any time from the Plan page of your account. You keep your plan until the end of the month or year already paid; then your account moves to the free plan.</value>
+  </data>
+  <data name="PrNoContractTrial" xml:space="preserve">
+    <value>Try every feature for {0} days, without a credit card.</value>
+  </data>
+  <data name="PrNoContractExport" xml:space="preserve">
+    <value>Your data stays yours: download it any time from the My account page, before or after you cancel.</value>
+  </data>
+  <data name="PrNoContractRefund" xml:space="preserve">
+    <value>A month or year already started is not refunded, except where the law requires it. A new price is announced by email at least 30 days before it applies, and you can cancel before then.</value>
+  </data>
+  <data name="PrTermsLink" xml:space="preserve">
+    <value>Terms, section 4</value>
+  </data>
+  <data name="PrCompareTitle" xml:space="preserve">
+    <value>How Complice compares with other kinds of tools</value>
+  </data>
+  <data name="PrCompareIntro" xml:space="preserve">
+    <value>Small employers usually choose between these kinds of tools. We compare kinds of tools, not products: check the offers you are considering, as each one differs.</value>
+  </data>
+  <data name="PrCompareCaption" xml:space="preserve">
+    <value>Ranges seen on published price pages in December 2026, before tax, in Canadian dollars. Prices change, and many vendors give a price only on request.</value>
+  </data>
+  <data name="CmpColGov" xml:space="preserve">
+    <value>Free government models</value>
+  </data>
+  <data name="CmpColTemplates" xml:space="preserve">
+    <value>Template and policy sites</value>
+  </data>
+  <data name="CmpColSuites" xml:space="preserve">
+    <value>HR software and HR advice services</value>
+  </data>
+  <data name="CmpColConsultant" xml:space="preserve">
+    <value>HR consultant or lawyer</value>
+  </data>
+  <data name="CmpColComplice" xml:space="preserve">
+    <value>Complice</value>
+  </data>
+  <data name="CmpPrice" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="CmpContract" xml:space="preserve">
+    <value>Commitment</value>
+  </data>
+  <data name="CmpLocal" xml:space="preserve">
+    <value>Written for Ontario rules</value>
+  </data>
+  <data name="CmpLocal__QC" xml:space="preserve">
+    <value>In French, written for Québec rules</value>
+  </data>
+  <data name="CmpUpdates" xml:space="preserve">
+    <value>When the law changes</value>
+  </data>
+  <data name="CmpSignatures" xml:space="preserve">
+    <value>Employee signatures, with proof</value>
+  </data>
+  <data name="CmpAdvice" xml:space="preserve">
+    <value>Advice for your own situation</value>
+  </data>
+  <data name="CmpReview" xml:space="preserve">
+    <value>Review of your documents by a lawyer or consultant</value>
+  </data>
+  <data name="CmpPriceGov" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="CmpPriceTemplates" xml:space="preserve">
+    <value>From a free sample to about $1,700 a year for a full library</value>
+  </data>
+  <data name="CmpPriceSuites" xml:space="preserve">
+    <value>About $6 to $55 per employee a month, or on quote; HR advice plans from about $280 a month</value>
+  </data>
+  <data name="CmpPriceConsultant" xml:space="preserve">
+    <value>By the hour or by the job, on quote</value>
+  </data>
+  <data name="CmpPriceComplice" xml:space="preserve">
+    <value>{0} (fewer than 25 employees) or {1} (25 to 99); or {2} for one policy, once</value>
+  </data>
+  <data name="CmpContractGov" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="CmpContractTemplates" xml:space="preserve">
+    <value>None for one document; a library is often a yearly subscription</value>
+  </data>
+  <data name="CmpContractSuites" xml:space="preserve">
+    <value>Often yearly; some advice services ask for 1 to 5 years</value>
+  </data>
+  <data name="CmpContractConsultant" xml:space="preserve">
+    <value>Per job, or a service agreement</value>
+  </data>
+  <data name="CmpContractComplice" xml:space="preserve">
+    <value>None: by the month or the year, cancel any time</value>
+  </data>
+  <data name="CmpLocalGov" xml:space="preserve">
+    <value>Yes, official</value>
+  </data>
+  <data name="CmpLocalGov__QC" xml:space="preserve">
+    <value>Yes, official (CNESST), in French</value>
+  </data>
+  <data name="CmpLocalTemplates" xml:space="preserve">
+    <value>Varies: check that a model follows Ontario law</value>
+  </data>
+  <data name="CmpLocalTemplates__QC" xml:space="preserve">
+    <value>Varies: check that a model follows Québec law and is in French</value>
+  </data>
+  <data name="CmpLocalSuites" xml:space="preserve">
+    <value>Varies: often the same content for all of Canada</value>
+  </data>
+  <data name="CmpLocalSuites__QC" xml:space="preserve">
+    <value>Often bilingual software; content on Québec rules varies</value>
+  </data>
+  <data name="CmpLocalConsultant" xml:space="preserve">
+    <value>Yes, from a service that practises in Ontario</value>
+  </data>
+  <data name="CmpLocalConsultant__QC" xml:space="preserve">
+    <value>Yes, from a service that practises in Québec</value>
+  </data>
+  <data name="CmpLocalComplice" xml:space="preserve">
+    <value>Yes: Ontario rules only, each with its official source, in English and French</value>
+  </data>
+  <data name="CmpLocalComplice__QC" xml:space="preserve">
+    <value>Yes: French first, Québec rules only, each with its official source</value>
+  </data>
+  <data name="CmpUpdatesGov" xml:space="preserve">
+    <value>The official page shows the current version; you watch for changes and redo your document</value>
+  </data>
+  <data name="CmpUpdatesTemplates" xml:space="preserve">
+    <value>A downloaded document does not change; a subscription may include updates</value>
+  </data>
+  <data name="CmpUpdatesSuites" xml:space="preserve">
+    <value>Often included in paid plans</value>
+  </data>
+  <data name="CmpUpdatesConsultant" xml:space="preserve">
+    <value>When you hire the service again</value>
+  </data>
+  <data name="CmpUpdatesComplice" xml:space="preserve">
+    <value>When we update a template for a change in the law, you get the new version; only a policy whose text changed is signed again</value>
+  </data>
+  <data name="CmpSignaturesGov" xml:space="preserve">
+    <value>No: you print, have it signed and file it</value>
+  </data>
+  <data name="CmpSignaturesTemplates" xml:space="preserve">
+    <value>Rarely</value>
+  </data>
+  <data name="CmpSignaturesSuites" xml:space="preserve">
+    <value>Often, on some plans</value>
+  </data>
+  <data name="CmpSignaturesConsultant" xml:space="preserve">
+    <value>Not usually</value>
+  </data>
+  <data name="CmpSignaturesComplice" xml:space="preserve">
+    <value>Yes: by email link, without an account; the proof goes in your binder</value>
+  </data>
+  <data name="CmpAdviceGov" xml:space="preserve">
+    <value>No: general information on the law</value>
+  </data>
+  <data name="CmpAdviceTemplates" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="CmpAdviceSuites" xml:space="preserve">
+    <value>Some plans include an HR advice line</value>
+  </data>
+  <data name="CmpAdviceConsultant" xml:space="preserve">
+    <value>Yes: this is what they do best</value>
+  </data>
+  <data name="CmpAdviceComplice" xml:space="preserve">
+    <value>No: information and tools, not legal advice</value>
+  </data>
+  <data name="CmpReviewGov" xml:space="preserve">
+    <value>At your cost, if you want one</value>
+  </data>
+  <data name="CmpReviewTemplates" xml:space="preserve">
+    <value>At your cost, if you want one</value>
+  </data>
+  <data name="CmpReviewSuites" xml:space="preserve">
+    <value>Included in some advice plans</value>
+  </data>
+  <data name="CmpReviewConsultant" xml:space="preserve">
+    <value>Yes: it is the service</value>
+  </data>
+  <data name="CmpReviewComplice" xml:space="preserve">
+    <value>Not included: at your cost, if you want one</value>
+  </data>
+  <data name="PrBetterTitle" xml:space="preserve">
+    <value>When another choice is better</value>
+  </data>
+  <data name="PrBetterGovTitle" xml:space="preserve">
+    <value>Free government models</value>
+  </data>
+  <data name="PrBetterGov" xml:space="preserve">
+    <value>They are free and official. If you only need the text of a policy, and you can collect the signatures and keep the records yourself, start there:</value>
+  </data>
+  <data name="PrGovSourceOnHarassment" xml:space="preserve">
+    <value>Ontario: Code of practice to address workplace harassment (a sample policy and program)</value>
+  </data>
+  <data name="PrGovSourceOnTraining" xml:space="preserve">
+    <value>Ontario: Guide to basic health and safety awareness training (the ministry&apos;s free online modules)</value>
+  </data>
+  <data name="PrGovSourceQcHarassment" xml:space="preserve">
+    <value>CNESST: Psychological harassment prevention and complaint policy, with a model policy (Word) and help writing it (in French)</value>
+  </data>
+  <data name="PrGovSourceQcPrevention" xml:space="preserve">
+    <value>CNESST: Prevention program for an establishment, what it contains and the guides to identify and analyze risks (in French)</value>
+  </data>
+  <data name="PrBetterConsultantTitle" xml:space="preserve">
+    <value>An HR consultant or a lawyer</value>
+  </data>
+  <data name="PrBetterConsultant" xml:space="preserve">
+    <value>They give advice for your own situation, which Complice does not. For a complaint, an investigation, a dismissal or a contract, talk to a person.</value>
+  </data>
+  <data name="PrBetterCompliceTitle" xml:space="preserve">
+    <value>When Complice fits</value>
+  </data>
+  <data name="PrBetterComplice" xml:space="preserve">
+    <value>When you want to know which rules apply to you, adopt policies filled in from your answers, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
+  </data>
+  <data name="PrNotAdvice" xml:space="preserve">
+    <value>Complice gives information and tools, not legal advice, and does not guarantee that your business follows the law.</value>
+  </data>
+  <data name="HomePricing" xml:space="preserve">
+    <value>Prices: no contract, cancel any time</value>
+  </data>
+  <data name="FooterPricing" xml:space="preserve">
+    <value>Pricing</value>
+  </data>
+  <data name="PrCompareScroll" xml:space="preserve">
+    <value>On a small screen, scroll the table sideways.</value>
+  </data>
   <data name="PolicyVersionLine" xml:space="preserve">
     <value>Version {0}, published {1}</value>
   </data>

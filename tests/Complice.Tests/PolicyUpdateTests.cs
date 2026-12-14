@@ -106,6 +106,8 @@ public class PolicyUpdatePlanTests
 /// A business on an earlier version of a template, against the local database. The earlier version is a test row
 /// dated before the real one, so the current version stays the same for every other test running alongside.
 /// </summary>
+// Same collection as PolicyUpdateEmailTests: both add a 2001 version of the Ontario violence_policy template.
+[Collection("PolicyUpdate")]
 public class PolicyUpdateDatabaseTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

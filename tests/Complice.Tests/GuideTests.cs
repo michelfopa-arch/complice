@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 21 for Ontario and 17 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 23 for Ontario and 19 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_21_Ontario_guides_and_the_17_Quebec_guides()
+    public void Loads_the_23_Ontario_guides_and_the_19_Quebec_guides()
     {
-        Assert.Equal(38, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 21), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 17), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(42, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 23), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 19), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(76, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(84, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -119,12 +119,40 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_sick_day_and_overtime_guides_give_each_province_its_own_numbers_and_sources()
+    {
+        // Weekly guides 2026-12: Québec (LNT, CNESST) and Ontario (ESA) each on their own site.
+        var quebecSick = Library.Find("conges-de-maladie-quebec", "QC")!;
+        Assert.Contains("26", quebecSick.Fr.Answer);
+        Assert.Contains("2 premières journées", quebecSick.Fr.Answer);
+        Assert.Contains(quebecSick.Fr.Steps, s => s.Contains("3 premières absences"));
+        var quebecOvertime = Library.Find("heures-supplementaires-quebec", "QC")!;
+        Assert.Contains("40 heures", quebecOvertime.Fr.Answer);
+        var ontarioSick = Library.Find("ontario-sick-days", "ON")!;
+        Assert.Contains("3 days", ontarioSick.En.Answer);
+        Assert.Contains("October 28, 2024", ontarioSick.En.Answer);
+        var ontarioOvertime = Library.Find("ontario-overtime-pay", "ON")!;
+        Assert.Contains("44 hours", ontarioOvertime.En.Answer);
+
+        foreach (var guide in new[] { quebecSick, quebecOvertime })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.quebec\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+        }
+        foreach (var guide in new[] { ontarioSick, ontarioOvertime })
+        {
+            Assert.All(guide.Sources, s => Assert.StartsWith("https://www.ontario.ca/", s.Url));
+            Assert.Null(Library.Find(guide.SlugFr, "QC"));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(38, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(42, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

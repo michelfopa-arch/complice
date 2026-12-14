@@ -313,6 +313,49 @@ step('Suggest a question', async () => {
   check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
 });
 
+// Roadmap #58: the pilot programme. The banner on public pages leads to the pilot page of the site's own province
+// and language; closing it is remembered; the application needs the consent box and lands on the admin page.
+step('Pilot programme: banner, page and application', async () => {
+  const fresh = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    const page = await open(fresh, '/fr/tools');
+    const banner = page.locator('#pilot-banner');
+    check(await banner.isVisible(), 'the pilot banner is not shown on a public page');
+    check((await banner.innerText()).includes('Québec'), 'the Québec banner does not name Québec');
+    await Promise.all([page.waitForURL(/\/fr\/pilot$/), banner.locator('a').click()]);
+    const quebec = squash(await page.locator('main').innerText());
+    check(quebec.includes('4 semaines') && quebec.includes('au Québec') && !quebec.includes('Ontario'), 'the Québec pilot page is not about Québec only');
+    check(await page.locator('#pilot-banner').count() === 0, 'the pilot page shows its own banner');
+
+    // The consent box is required: the browser refuses to send without it, and so does the server.
+    await page.fill('input[name=BusinessName]', `${business} Pilote`);
+    await page.fill('input[name=ContactName]', 'Dana Tremblay');
+    await page.fill('input[name=Email]', `e2e-check-pilot-${suffix}@example.com`);
+    await page.selectOption('select[name=EmployeeBand]', 'n20_49');
+    await page.selectOption('select[name=Sector]', 'food');
+    await page.fill('textarea[name=Hope]', 'E2E check : nos politiques et la formation du personnel. Peut être ignoré.');
+    check(!(await page.locator('main form').evaluate(f => f.checkValidity())), 'the form can be sent without the consent box');
+    await page.check('input[name=Consent]');
+    await submit(page, 'main form button[type=submit]');
+    check(/sent=true/i.test(page.url()), `the application went to ${page.url()}`);
+    await expectAlert(page);
+
+    // Closing the banner is remembered in this browser.
+    const tools = await open(fresh, '/fr/tools');
+    await tools.locator('#pilot-banner [data-dismiss-banner]').click();
+    check(!(await tools.locator('#pilot-banner').isVisible()), 'the banner did not close');
+    await open(fresh, '/fr/guides');
+    check(!(await tools.locator('#pilot-banner').isVisible()), 'the closed banner came back on the next page');
+  } finally {
+    await fresh.close();
+  }
+
+  // The Ontario site has its own page, in English, with no Québec content; the signed-in app has no banner.
+  const ontario = squash(await (await open(visitor, '/en/pilot')).locator('main').innerText());
+  check(ontario.includes('in Ontario') && !ontario.includes('Québec'), 'the Ontario pilot page is not about Ontario only');
+  check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
+});
+
 // Fills the business set-up questions and submits; lands on the dashboard. `heardFrom` answers the optional
 // "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
 async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
@@ -424,7 +467,7 @@ step('Québec: free calculators and guides', async () => {
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 17, 'the Québec guides page does not list the 17 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 19, 'the Québec guides page does not list the 19 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
@@ -515,7 +558,7 @@ step('Search engine head tags on a guide, per province', async () => {
 
 // Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
 // with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
-step('Partner pages and Québec law updates', async () => {
+step('Partner pages, pricing and Québec law updates', async () => {
   for (const [context, site, other] of [[quebecOwner.context, 'Québec', 'Ontario'], [visitor, 'Ontario', 'Québec']]) {
     for (const language of ['fr', 'en']) {
       const support = await (await open(context, `/${language}/for-business-support`)).locator('main').innerText();
@@ -528,6 +571,29 @@ step('Partner pages and Québec law updates', async () => {
       check(await lastPage.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} accountants page has no start link`);
     }
   }
+  // Roadmap #71: the pricing page says "no contract" and compares kinds of tools, naming no product; each province
+  // links its own government models; at 360 px the table scrolls in its box instead of widening the page.
+  for (const [context, site, other, official] of [[quebecOwner.context, 'Québec', 'Ontario', 'cnesst.gouv.qc.ca'], [visitor, 'Ontario', 'Québec', 'ontario.ca']]) {
+    for (const [language, noContract, cancel] of [['fr', 'Aucun contrat', 'Annulez en tout temps'], ['en', 'No contract', 'Cancel any time']]) {
+      const pricing = await open(context, `/${language}/pricing`);
+      const text = await pricing.locator('main').innerText();
+      check(text.includes(noContract) && text.includes(cancel), `the ${site} pricing page (${language}) does not say "${noContract}"`);
+      check(/29/.test(text) && /59/.test(text), `the ${site} pricing page (${language}) does not give the $29 and $59 plans`);
+      check(!text.includes(other), `the ${site} pricing page (${language}) names ${other}`);
+      check(!/Peninsula|BrightHR|Citation|PolicyPro|Employment Hero|Humi|Folks|Nethris|DocuSign|CFIB|FCEI/i.test(text), `the ${site} pricing page (${language}) names a product`);
+      check(await pricing.locator('#compare table thead th').count() === 5, `the ${site} pricing table (${language}) does not have 5 kinds of tools`);
+      check(await pricing.locator('#compare table tbody tr').count() >= 6, `the ${site} pricing table (${language}) has fewer than 6 rows`);
+      check(await pricing.locator(`#better-choice a[href*="${official}"]`).count() >= 1, `the ${site} pricing page (${language}) does not link to ${official}`);
+      check(await pricing.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} pricing page has no start link`);
+    }
+  }
+  const narrow = await browser.newPage({ viewport: { width: 360, height: 800 }, ignoreHTTPSErrors: true });
+  await narrow.goto(`${base}/en/pricing`, { waitUntil: 'load' });
+  const width = await narrow.evaluate(() => document.documentElement.scrollWidth);
+  await narrow.close();
+  check(width <= 360, `the pricing page is ${width} px wide at 360 px`);
+  check(await (await open(visitor, '/en')).locator('main a[href="/en/pricing"]').count() === 1, 'the home page has no link to the pricing page');
+
   const news = await open(quebecOwner.context, '/fr/news');
   const list = await news.locator('main').innerText();
   check(list.includes('droit québécois') && !list.includes('Ontario'), 'the Québec news page is not about Québec law');
@@ -959,6 +1025,14 @@ step('Admin: extend a trial', async () => {
   const billing = await (await open(owner.context, '/en/app/billing')).locator('main').innerText();
   check(/\b4[0-2] day/.test(billing), 'the billing page does not show the longer trial');
 }, ['Admin page for an operator']);
+
+// Roadmap #58: the operator sees the pilot application, newest first; the signed-in app shows no pilot banner.
+step('Admin: pilot applications', async () => {
+  const page = await open(owner.context, '/en/admin');
+  check(await page.locator('#pilot-banner').count() === 0, 'the signed-in admin page shows the pilot banner');
+  const first = await page.locator('#pilot article').first().innerText();
+  check(first.includes(`${business} Pilote`) && first.includes('20 to 49') && first.includes('Restaurant'), 'the pilot application is not first on the admin page');
+}, ['Admin page for an operator', 'Pilot programme: banner, page and application']);
 
 step('Dashboard in French', async () => {
   const page = await open(owner.context, '/fr/app');

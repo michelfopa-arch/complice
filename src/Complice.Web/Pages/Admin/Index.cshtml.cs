@@ -11,11 +11,11 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.Admin;
 
 /// <summary>
-/// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, contact messages,
+/// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, contact messages, pilot applications (roadmap #58),
 /// suggested questions, failed emails, usage counts and logged errors (roadmap #19). Anyone who is not on Operator:Emails gets "not found", so the page does not
 /// reveal that it exists. Signing in is required by the /Admin folder convention.
 /// </summary>
-public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, MonitoringData monitoring, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "AdminMessage";
 
@@ -25,6 +25,7 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
     public IReadOnlyList<AdminBusiness> Businesses { get; private set; } = [];
     public IReadOnlyList<AdminMessage> Messages { get; private set; } = [];
     public IReadOnlyList<AdminSuggestion> Suggestions { get; private set; } = [];
+    public IReadOnlyList<Complice.Core.Support.AdminPilotApplication> PilotApplications { get; private set; } = [];
     public IReadOnlyList<AdminFailedEmail> FailedEmails { get; private set; } = [];
     public IReadOnlyList<UsageRow> Usage { get; private set; } = [];
     public IReadOnlyList<AppErrorRow> Errors { get; private set; } = [];
@@ -45,6 +46,7 @@ public class IndexModel(AdminData admin, MonitoringData monitoring, OperatorOpti
         Businesses = await admin.BusinessesAsync(Search, cancellationToken: cancellationToken);
         Messages = await admin.MessagesAsync(cancellationToken: cancellationToken);
         Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
+        PilotApplications = await pilot.ListAsync(cancellationToken: cancellationToken);
         FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
         Activity = await admin.ActivityAsync(cancellationToken: cancellationToken);
         Funnel = await admin.FunnelAsync(cancellationToken: cancellationToken);

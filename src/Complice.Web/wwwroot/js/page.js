@@ -25,3 +25,18 @@ document.querySelectorAll("[data-progress]").forEach(bar => { bar.style.width = 
 
 // Read-only addresses to copy (data-select-all): one click selects the whole address.
 document.querySelectorAll("[data-select-all]").forEach(input => input.addEventListener("click", () => input.select()));
+
+// Pilot programme banner (roadmap #58): shown unless the visitor closed it; the choice stays in this browser only
+// (local storage, never sent to the server). Without script the banner stays hidden.
+(() => {
+    const banner = document.getElementById("pilot-banner");
+    if (!banner) return;
+    const key = "complice-pilot-banner";
+    let closed = false;
+    try { closed = localStorage.getItem(key) === "closed"; } catch { /* storage blocked: show it */ }
+    if (!closed) banner.hidden = false;
+    banner.querySelector("[data-dismiss-banner]")?.addEventListener("click", () => {
+        banner.hidden = true;
+        try { localStorage.setItem(key, "closed"); } catch { /* storage blocked: closed for this page only */ }
+    });
+})();

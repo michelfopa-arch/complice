@@ -28,7 +28,10 @@ a commit that passed the release check is deployed. The site stays private (noin
   | Québec French editor | a reviser with the language brief (added 2026-12-14) | natural Québec French, official terminology (OQLF, CNESST), the gender-neutral rule, in pages, emails and guides |
   | SEO specialist | a specialist with the SEO brief (added 2026-12-14) | sitemap, hreflang, canonical URLs, structured data, Search Console; the site stays noindex until launch |
 
-  Customer support (reading support@ and answering) is added when the pilots start.
+  | Customer education | a writer and trainer with the education brief (added 2026-12-14) | the bilingual user guide (one page per task, screenshots on a test business), the "?" help link on every app page, the welcome email series of the trial, later short how-to videos with the video studio |
+
+  Customer support (reading support@ and answering) is added when the pilots start. At most about 5 agents work at
+  the same time: 9 at once used the 5-hour usage limit in about 2 hours on 2026-12-14.
 
   People the team cannot replace (asked of the owner when due): later an accountant for sales taxes, and a lawyer for
   Québec and Ontario employment law once the business is successful (owner decision 2026-12-14: no lawyer for now;
