@@ -2688,6 +2688,30 @@
   <data name="HelpTitle" xml:space="preserve">
     <value>Help</value>
   </data>
+  <data name="PeopleTitle" xml:space="preserve">
+    <value>Where to get a person</value>
+  </data>
+  <data name="PeopleDescription" xml:space="preserve">
+    <value>Who to call or write for free about your obligations as an employer, what each service can and cannot do, and when to see a lawyer.</value>
+  </data>
+  <data name="PeopleIntro" xml:space="preserve">
+    <value>Complice gives general information, not legal advice. When you want to talk to a person, these public services answer for free. They explain the rules; they do not take on your case.</value>
+  </data>
+  <data name="PeopleChecked" xml:space="preserve">
+    <value>Names, numbers and hours checked on each official site on December 13, 2026. They can change: the linked page has the latest.</value>
+  </data>
+  <data name="PeopleBackToHelp" xml:space="preserve">
+    <value>Back to help</value>
+  </data>
+  <data name="PeopleLinkTitle" xml:space="preserve">
+    <value>Want to talk to a person?</value>
+  </data>
+  <data name="PeopleLinkText" xml:space="preserve">
+    <value>Public services answer employers' questions for free, and a lawyer can look at your situation.</value>
+  </data>
+  <data name="PeopleLink" xml:space="preserve">
+    <value>Where to get a person</value>
+  </data>
   <data name="HelpDescription" xml:space="preserve">
     <value>Answers to common questions about Complice: signing in, policies and signatures, plans, your data. And a form to write to us.</value>
   </data>

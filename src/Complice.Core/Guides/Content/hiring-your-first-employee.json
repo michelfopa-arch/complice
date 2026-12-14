@@ -30,11 +30,11 @@
     "nextButton": "Which rules apply to me?"
   },
   "fr": {
-    "title": "Embaucher votre premier employé en Ontario : la liste de vérification",
-    "description": "Ce qu'une entreprise de l'Ontario doit faire en embauchant son premier employé : CSPAAT, compte de paie, affiches, formation, politiques sur la violence et le harcèlement, et registres.",
+    "title": "Embaucher une première personne salariée en Ontario : la liste de vérification",
+    "description": "Ce qu'une entreprise de l'Ontario doit faire en embauchant une première personne salariée : CSPAAT, compte de paie, affiches, formation, politiques sur la violence et le harcèlement, et registres.",
     "answer": "Avant ou juste après votre première embauche en Ontario, inscrivez-vous à la CSPAAT si votre secteur l'exige, ouvrez un compte de paie auprès de l'Agence du revenu du Canada, affichez l'affiche de santé et sécurité, remettez l'affiche sur les normes d'emploi, faites suivre la formation de sensibilisation et ayez des politiques sur la violence et le harcèlement.",
     "who": [
-      "Toute entreprise de l'Ontario qui embauche son premier employé, à temps plein ou partiel.",
+      "Toute entreprise de l'Ontario qui embauche une première personne salariée, à temps plein ou partiel.",
       "Une personne entrepreneure n'est pas une personne employée, mais l'appeler ainsi ne suffit pas : c'est la façon dont le travail se fait qui compte."
     ],
     "steps": [

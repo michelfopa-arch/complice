@@ -236,6 +236,18 @@ step('Report a problem from any page', async () => {
   await expectAlert(page);
 });
 
+// Roadmap #73: the help page links to the free public services of the site's own province, never the other's.
+step('Where to get a person, per province', async () => {
+  const help = await open(visitor, '/en/help');
+  await Promise.all([help.waitForURL(/\/en\/help\/where-to-get-a-person/), help.click('#people a')]);
+  const ontario = await help.locator('main').innerText();
+  check(ontario.includes('1-800-531-5551') && ontario.includes('Law Society Referral Service'), 'the Ontario page does not list the Employment Standards line and the referral service');
+  check(!ontario.includes('CNESST'), 'the Ontario page shows Québec services');
+  const quebec = await (await open(quebecOwner.context, '/fr/help/where-to-get-a-person')).locator('main').innerText();
+  check(quebec.includes('CNESST') && quebec.includes('Info Justice'), 'the Québec page does not list the CNESST and Info Justice');
+  check(!quebec.includes('1 800 531-5551'), 'the Québec page shows Ontario services');
+});
+
 step('Suggest a question', async () => {
   const page = await open(visitor, '/fr/suggest-a-question');
   await page.fill('#suggest-question', `${business}: est-ce que la vérification fonctionne de bout en bout ?`);
