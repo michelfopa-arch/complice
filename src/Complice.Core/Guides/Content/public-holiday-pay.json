@@ -8,7 +8,7 @@
   "obligations": [],
   "tools": ["/Tools/HolidayPay"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Public holidays", "fr": "Guide de la Loi sur les normes d'emploi : jours fériés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays" },
+    { "en": "Your guide to the Employment Standards Act: Public holidays", "fr": "Guide de la Loi sur les normes d'emploi : jours fériés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays" },
     { "en": "Employment Standards Act, Part X", "fr": "Loi sur les normes d'emploi, partie X", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
   ],
   "en": {
@@ -31,22 +31,22 @@
     "nextButton": "Calculate public holiday pay"
   },
   "fr": {
-    "title": "Paie des jours fériés en Ontario : comment la calculer",
-    "description": "En Ontario, la paie de jour férié est le salaire normal et la paie de vacances des 4 semaines de travail avant la semaine du jour férié, divisés par 20. Qui y a droit et ce qui est dû pour travailler ce jour-là.",
-    "answer": "Additionnez le salaire normal gagné et la paie de vacances payable pendant les 4 semaines de travail avant la semaine du jour férié, et divisez par 20. C'est la paie de jour férié.",
+    "title": "Salaire pour jour férié en Ontario : comment le calculer",
+    "description": "En Ontario, le salaire pour jour férié correspond au salaire normal et à l'indemnité de vacances des 4 semaines de travail avant la semaine du jour férié, divisés par 20. Qui y a droit et ce qui est dû pour travailler ce jour-là.",
+    "answer": "Additionnez le salaire normal gagné et l'indemnité de vacances payable pendant les 4 semaines de travail avant la semaine du jour férié, et divisez par 20. C'est le salaire pour jour férié.",
     "who": [
       "Les personnes employées à temps plein ou partiel, peu importe depuis quand elles travaillent pour vous.",
       "Elles doivent travailler leur dernier jour prévu avant le jour férié et leur premier jour prévu après, sauf motif raisonnable.",
-      "L'Ontario compte 9 jours fériés : le jour de l'An, le jour de la Famille, le Vendredi saint, la fête de Victoria, la fête du Canada, la fête du Travail, l'Action de grâce, Noël et le lendemain de Noël."
+      "L'Ontario compte 9 jours fériés : le jour de l'An, le jour de la Famille, le Vendredi saint, la fête de Victoria, la fête du Canada, la fête du Travail, l'Action de grâce, Noël et le lendemain de Noël."
     ],
     "steps": [
       "Trouvez les 4 semaines de travail complètes avant la semaine du jour férié.",
-      "Additionnez le salaire normal gagné pendant ces semaines, sans heures supplémentaires ni salaire majoré, et la paie de vacances payable pour ces semaines.",
+      "Additionnez le salaire normal gagné pendant ces semaines, sans heures supplémentaires ni salaire majoré, et l'indemnité de vacances payable pour ces semaines.",
       "Divisez par 20.",
-      "Si la personne travaille pendant le jour férié, versez son salaire normal et accordez un autre jour de congé payé, ou, avec son accord écrit, la paie de jour férié plus 1½ fois le taux normal pour les heures travaillées.",
-      "Si le jour férié tombe un jour de congé ou pendant les vacances, accordez un autre jour de congé payé, ou seulement la paie si la personne l'accepte par écrit."
+      "Si la personne travaille pendant le jour férié, versez son salaire normal et accordez un autre jour de congé payé, ou, avec son accord écrit, le salaire pour jour férié plus 1½ fois le taux normal pour les heures travaillées.",
+      "Si le jour férié tombe un jour de congé ou pendant les vacances, accordez un autre jour de congé payé, ou seulement le salaire pour jour férié si la personne l'accepte par écrit."
     ],
-    "nextText": "Choisissez le jour férié dans le calculateur gratuit, entrez le salaire et obtenez la paie et les 4 semaines à compter.",
-    "nextButton": "Calculer la paie de jour férié"
+    "nextText": "Choisissez le jour férié dans le calculateur gratuit, entrez le salaire et obtenez le montant dû et les 4 semaines à compter.",
+    "nextButton": "Calculer le salaire pour jour férié"
   }
 }

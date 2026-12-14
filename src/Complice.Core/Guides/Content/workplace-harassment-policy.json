@@ -8,7 +8,7 @@
   "obligations": ["harassment_policy"],
   "sources": [
     { "en": "Occupational Health and Safety Act, sections 32.0.1, 32.0.6 and 32.0.7", "fr": "Loi sur la santé et la sécurité au travail, articles 32.0.1, 32.0.6 et 32.0.7", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
-    { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" }
+    { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" }
   ],
   "en": {
     "title": "Do I need a workplace harassment policy in Ontario?",
@@ -33,15 +33,15 @@
   },
   "fr": {
     "title": "Ai-je besoin d'une politique contre le harcèlement au travail en Ontario?",
-    "description": "Oui : tout employeur de l'Ontario doit avoir une politique sur le harcèlement au travail et un programme écrit, révisés chaque année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.",
+    "description": "Oui : tout employeur de l'Ontario doit avoir une politique sur le harcèlement au travail et un programme écrit, révisés chaque année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.",
     "answer": "Oui. Tout employeur de l'Ontario, peu importe sa taille, doit avoir une politique sur le harcèlement au travail et un programme écrit pour signaler le harcèlement et enquêter. Avec plus de 5 travailleuses et travailleurs, la politique doit aussi être écrite et affichée au travail.",
     "who": [
       "Tout employeur de l'Ontario visé par la Loi sur la santé et la sécurité au travail, dès la première travailleuse ou le premier travailleur.",
-      "Le harcèlement au travail comprend le harcèlement sexuel et le harcèlement par des clients, des fournisseurs ou des collègues."
+      "Le harcèlement au travail comprend le harcèlement sexuel et le harcèlement par la clientèle, des fournisseurs ou des collègues."
     ],
     "steps": [
       "Rédigez une politique qui dit que le harcèlement n'est pas toléré et à qui elle s'applique.",
-      "Rédigez le programme : comment signaler le harcèlement, y compris à une autre personne que l'employeur ou la personne qui supervise si c'est cette personne qui harcèle, comment les plaintes font l'objet d'une enquête et comment les renseignements restent confidentiels.",
+      "Rédigez le programme : comment signaler le harcèlement, y compris à une autre personne que l'employeur ou la personne qui supervise si c'est cette personne qui harcèle, comment les plaintes font l'objet d'une enquête et comment les renseignements restent confidentiels.",
       "Avec plus de 5 travailleuses et travailleurs, affichez la politique à un endroit où le personnel peut la voir.",
       "Informez le personnel de la politique et du programme, et formez-le.",
       "Révisez la politique et le programme au moins une fois par année."

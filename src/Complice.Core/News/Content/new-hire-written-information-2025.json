@@ -9,7 +9,7 @@
   "obligations": ["new_hire_info"],
   "guides": ["new-employee-written-information", "hiring-your-first-employee"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" }
+    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" }
   ],
   "en": {
     "title": "Written job information for new employees, since July 1, 2025",
@@ -27,7 +27,7 @@
     "title": "Renseignements écrits pour les personnes nouvellement embauchées, depuis le 1er juillet 2025",
     "summary": "Si vous avez 25 personnes employées ou plus le premier jour d'une nouvelle personne, vous devez lui remettre par écrit, avant ce jour, des renseignements sur l'emploi comme le salaire, le jour de paie et les heures prévues.",
     "body": [
-      "Depuis le 1er juillet 2025, si vous avez 25 personnes employées ou plus le premier jour d'une nouvelle personne, vous devez lui remettre par écrit, avant ce jour : le nom légal et le nom commercial de l'entreprise, ses coordonnées, le lieu de travail, le salaire de départ, la période et le jour de paie, et les heures prévues."
+      "Depuis le 1er juillet 2025, si vous avez 25 personnes employées ou plus le premier jour d'une nouvelle personne, vous devez lui remettre par écrit, avant ce jour : le nom légal et le nom commercial de l'entreprise, ses coordonnées, le lieu de travail, le salaire de départ, la période et le jour de paie, et les heures prévues."
     ],
     "steps": [
       "Préparez une fiche d'une page sur l'emploi pour chaque nouvelle personne.",

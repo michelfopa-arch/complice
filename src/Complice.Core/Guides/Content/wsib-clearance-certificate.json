@@ -8,11 +8,11 @@
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
   "sources": [
-    { "en": "WSIB: Questions and answers about clearances", "fr": "CSPAAT : questions et réponses sur les certificats de décharge", "url": "https://www.wsib.ca/en/clearancefaqs" },
-    { "en": "WSIB: Clearances", "fr": "CSPAAT : Certificats de décharge", "url": "https://www.wsib.ca/en/businesses/premiums-and-payment/clearances", "urlFr": "https://www.wsib.ca/fr/entreprises/primes-et-paiement/certificats-decharge" },
-    { "en": "WSIB operational policy 14-02-04: Clearance Certificate", "fr": "Politique opérationnelle 14-02-04 de la CSPAAT : Certificat de décharge", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge" },
-    { "en": "WSIB operational policy 14-02-19: Clearance Certificate in Construction", "fr": "Politique opérationnelle 14-02-19 de la CSPAAT : Certificat de décharge dans l'industrie de la construction", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate-construction", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge-dans-lindustrie-construction" },
-    { "en": "WSIB: Get a clearance certificate (no login)", "fr": "CSPAAT : Obtenir un certificat de décharge (sans ouverture de session)", "url": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=en", "urlFr": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=fr" },
+    { "en": "WSIB: Questions and answers about clearances", "fr": "CSPAAT : questions et réponses sur les certificats de décharge", "url": "https://www.wsib.ca/en/clearancefaqs" },
+    { "en": "WSIB: Clearances", "fr": "CSPAAT : Certificats de décharge", "url": "https://www.wsib.ca/en/businesses/premiums-and-payment/clearances", "urlFr": "https://www.wsib.ca/fr/entreprises/primes-et-paiement/certificats-decharge" },
+    { "en": "WSIB operational policy 14-02-04: Clearance Certificate", "fr": "Politique opérationnelle 14-02-04 de la CSPAAT : Certificat de décharge", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge" },
+    { "en": "WSIB operational policy 14-02-19: Clearance Certificate in Construction", "fr": "Politique opérationnelle 14-02-19 de la CSPAAT : Certificat de décharge dans l'industrie de la construction", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate-construction", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge-dans-lindustrie-construction" },
+    { "en": "WSIB: Get a clearance certificate (no login)", "fr": "CSPAAT : Obtenir un certificat de décharge (sans ouverture de session)", "url": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=en", "urlFr": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=fr" },
     { "en": "Workplace Safety and Insurance Act, 1997, section 141", "fr": "Loi de 1997 sur la sécurité professionnelle et l'assurance contre les accidents du travail, article 141", "url": "https://www.ontario.ca/laws/statute/97w16", "urlFr": "https://www.ontario.ca/fr/lois/loi/97w16" }
   ],
   "en": {
@@ -39,23 +39,23 @@
     "nextButton": "Which rules apply to me?"
   },
   "fr": {
-    "title": "Certificat de décharge de la CSPAAT : quoi vérifier quand vous faites appel à une entreprise sous-traitante en Ontario",
-    "description": "En Ontario, une entreprise qui fait appel à une entreprise sous-traitante peut devoir payer les primes que celle-ci doit à la CSPAAT (WSIB). Un certificat de décharge valide vous protège pendant sa durée : quand et comment le vérifier.",
+    "title": "Certificat de décharge de la CSPAAT : ce qu'il faut vérifier quand vous faites appel à une entreprise sous-traitante en Ontario",
+    "description": "En Ontario, une entreprise qui fait appel à une entreprise sous-traitante peut devoir payer les primes que celle-ci doit à la CSPAAT (WSIB). Un certificat de décharge valide vous protège pendant sa durée : quand et comment le vérifier.",
     "answer": "Avant le début des travaux, obtenez le certificat de décharge de la CSPAAT de l'entreprise, puis un nouveau avant son expiration, pendant toute la durée du contrat. Le certificat montre que l'entreprise est inscrite à la CSPAAT et à jour. Tant qu'il est valide, la CSPAAT ne vous tiendra pas responsable des primes impayées de l'entreprise. Sans certificat, vous pourriez les devoir, jusqu'à la valeur de la part de main-d'œuvre du contrat.",
     "who": [
-      "Toute entreprise de l'Ontario qui fait appel à une entreprise sous-traitante, dans tous les secteurs : entretien ménager, entretien, rénovation, déménagement.",
-      "En construction, c'est obligatoire : un certificat doit être en vigueur avant le début des travaux et pendant toute leur durée.",
+      "Toute entreprise de l'Ontario qui fait appel à une entreprise sous-traitante, dans tous les secteurs : entretien ménager, entretien, rénovation, déménagement.",
+      "En construction, c'est obligatoire : un certificat doit être en vigueur avant le début des travaux et pendant toute leur durée.",
       "Aucun certificat n'est exigé quand les personnes qui habitent un logement engagent une entreprise pour des réparations ou des rénovations à ce logement."
     ],
     "steps": [
-      "Avant le début des travaux, demandez à l'entreprise son certificat de décharge, ou cherchez-la vous-même dans le service des certificats de la CSPAAT : c'est gratuit et sans ouverture de session. Vous pouvez chercher par nom d'entreprise ou vérifier un numéro de certificat.",
-      "Vérifiez les dates : un certificat est valide jusqu'à 90 jours, et la plupart expirent le 20 février, le 20 mai, le 20 août et le 20 novembre.",
+      "Avant le début des travaux, demandez à l'entreprise son certificat de décharge, ou cherchez-la vous-même dans le service des certificats de la CSPAAT : c'est gratuit et sans ouverture de session. Vous pouvez chercher par nom d'entreprise ou vérifier un numéro de certificat.",
+      "Vérifiez les dates : un certificat est valide jusqu'à 90 jours, et la plupart expirent le 20 février, le 20 mai, le 20 août et le 20 novembre.",
       "Avant l'expiration, obtenez le nouveau certificat, pendant toute la durée du contrat. La CSPAAT en délivre un nouveau automatiquement si le compte de l'entreprise est toujours en règle.",
       "Conservez une copie de chaque certificat avec le contrat. En construction, la conservation des certificats fait partie des règles pour l'entreprise qui engage.",
       "Si l'entreprise ne peut pas obtenir de certificat, demandez-lui de communiquer avec la CSPAAT avant le début des travaux. Avec un compte aux services en ligne de la CSPAAT, vous pouvez aussi tenir une liste de vos entreprises sous-traitantes et recevoir des courriels de rappel."
     ],
     "notes": [
-      "En construction, commencer les travaux sans certificat est une infraction pour l'entreprise sous-traitante comme pour l'entreprise qui l'a engagée; l'amende maximale prévue par la Loi sur la sécurité professionnelle et l'assurance contre les accidents du travail est de 100 000 $.",
+      "En construction, commencer les travaux sans certificat est une infraction pour l'entreprise sous-traitante comme pour l'entreprise qui l'a engagée; l'amende maximale prévue par la Loi sur la sécurité professionnelle et l'assurance contre les accidents du travail est de 100 000 $.",
       "Ce guide porte sur la CSPAAT. D'autres documents, comme la licence d'une entreprise d'électricité ou une assurance, n'y sont pas traités."
     ],
     "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir les autres règles qui s'appliquent à votre entreprise.",

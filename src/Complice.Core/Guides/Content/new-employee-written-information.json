@@ -7,8 +7,8 @@
   "next": { "page": "/Account/SignIn" },
   "obligations": ["new_hire_info", "esa_poster"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" },
-    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets" }
+    { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" },
+    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets" }
   ],
   "en": {
     "title": "Written information to give new employees in Ontario",
@@ -33,12 +33,12 @@
     "description": "Les employeurs de l'Ontario de 25 personnes employées ou plus doivent remettre des renseignements écrits sur l'emploi avant le premier jour. Tout employeur remet l'affiche sur les normes d'emploi dans les 30 jours.",
     "answer": "Tout employeur de l'Ontario doit remettre l'affiche sur les normes d'emploi à chaque personne nouvellement embauchée dans les 30 jours. Avec 25 personnes employées ou plus, vous devez aussi remettre des renseignements écrits sur l'emploi, comme le salaire, le jour de paie et les heures prévues, avant le premier jour de travail.",
     "who": [
-      "Tout employeur : l'affiche « Les normes d'emploi en Ontario » pour chaque personne nouvellement embauchée, dans les 30 jours suivant l'embauche.",
-      "Les employeurs qui ont 25 personnes employées ou plus le premier jour de la nouvelle personne, depuis le 1er juillet 2025 : les renseignements écrits sur l'emploi, avant ce premier jour si c'est possible."
+      "Tout employeur : l'affiche « Les normes d'emploi en Ontario » pour chaque personne nouvellement embauchée, dans les 30 jours suivant l'embauche.",
+      "Les employeurs qui ont 25 personnes employées ou plus le premier jour de la nouvelle personne, depuis le 1er juillet 2025 : les renseignements écrits sur l'emploi, avant ce premier jour si c'est possible."
     ],
     "steps": [
       "Donnez le nom légal de l'entreprise et son nom commercial s'il est différent.",
-      "Donnez les coordonnées : adresse, numéro de téléphone et nom d'une personne-ressource.",
+      "Donnez les coordonnées : adresse, numéro de téléphone et nom d'une personne-ressource.",
       "Donnez le salaire de départ, la période de paie et le jour de paie.",
       "Donnez une description générale du lieu de travail et des heures de travail prévues.",
       "Remettez la plus récente affiche sur les normes d'emploi dans les 30 jours, par courriel ou sur papier, et notez la date."

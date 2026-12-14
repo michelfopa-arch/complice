@@ -8,7 +8,7 @@
   "obligations": ["monitoring_policy"],
   "sources": [
     { "en": "Employment Standards Act, section 41.1.1", "fr": "Loi sur les normes d'emploi, article 41.1.1", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
-    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
+    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
   ],
   "en": {
     "title": "Electronic monitoring policy in Ontario: requirements and template",
@@ -32,7 +32,7 @@
     "nextButton": "See the rule and its template"
   },
   "fr": {
-    "title": "Politique de surveillance électronique en Ontario : exigences et modèle",
+    "title": "Politique de surveillance électronique en Ontario : exigences et modèle",
     "description": "Les employeurs de l'Ontario qui ont 25 personnes employées ou plus le 1er janvier doivent avoir, avant le 1er mars, une politique écrite qui dit s'ils surveillent électroniquement le personnel, comment et pourquoi.",
     "answer": "Si vous avez 25 personnes employées ou plus en Ontario le 1er janvier, il vous faut avant le 1er mars une politique écrite qui dit si vous surveillez électroniquement le personnel, comment, dans quelles circonstances et à quelles fins. La politique est requise même si vous ne surveillez personne.",
     "who": [
@@ -47,7 +47,7 @@
       "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
     ],
     "notes": [
-      "La politique vise la transparence : elle ne rend pas, à elle seule, une forme de surveillance permise ou interdite."
+      "La politique vise la transparence : elle ne rend pas, à elle seule, une forme de surveillance permise ou interdite."
     ],
     "nextText": "Complice offre un modèle bilingue de politique de surveillance électronique qui vous questionne sur chaque outil utilisé. Une politique adoptée est gratuite.",
     "nextButton": "Voir la règle et son modèle"

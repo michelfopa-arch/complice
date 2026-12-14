@@ -8,8 +8,8 @@
   "next": { "page": "/Obligations/Detail", "slug": "first-aid" },
   "obligations": ["first_aid"],
   "sources": [
-    { "en": "CNESST: Register of accidents, incidents and first aid", "fr": "CNESST : Registre d'accidents, d'incidents et de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/publications/registre-accidents-incidents-et-premiers-secours.pdf" },
-    { "en": "CNESST: What the employer does after a work accident", "fr": "CNESST : Démarche de l'employeur lors d'un accident du travail", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/demarche-lemployeur-lors-dun-accident-travail" },
+    { "en": "CNESST: Register of accidents, incidents and first aid", "fr": "CNESST : Registre d'accidents, d'incidents et de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/publications/registre-accidents-incidents-et-premiers-secours.pdf" },
+    { "en": "CNESST: What the employer does after a work accident", "fr": "CNESST : Démarche de l'employeur lors d'un accident du travail", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/demarche-lemployeur-lors-dun-accident-travail" },
     { "en": "Act respecting industrial accidents and occupational diseases, section 280", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 280", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" },
     { "en": "Regulation respecting minimum standards of first aid and first-aid services, section 15", "fr": "Règlement sur les normes minimales de premiers secours et de premiers soins, article 15", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010" }
   ],
@@ -35,9 +35,9 @@
     "nextButton": "See the rule"
   },
   "fr": {
-    "title": "Registre des accidents et incidents au Québec : quoi y inscrire?",
+    "title": "Registre des accidents et incidents au Québec : que faut-il y inscrire?",
     "description": "L'employeur québécois inscrit dans un registre les accidents du travail qui n'empêchent pas la personne de travailler au-delà de la journée de la lésion, et les premiers secours donnés. La CNESST recommande fortement d'y inscrire aussi les incidents.",
-    "answer": "Tenez un registre d'accidents, d'incidents et de premiers secours. La loi vous oblige à y inscrire les accidents du travail survenus dans votre établissement qui ne rendent pas la travailleuse ou le travailleur incapable d'exercer son emploi au-delà de la journée de la lésion, et à faire signer la personne pour confirmer l'accident et sa date. La personne secouriste qui intervient remplit le registre. Inscrivez aussi les incidents : la CNESST le recommande fortement pour prévenir les accidents.",
+    "answer": "Tenez un registre d'accidents, d'incidents et de premiers secours. La loi vous oblige à y inscrire les accidents du travail survenus dans votre établissement qui ne rendent pas la travailleuse ou le travailleur incapable d'exercer son emploi au-delà de la journée de la lésion, et à faire signer la personne pour confirmer l'accident et sa date. La personne secouriste qui intervient remplit le registre. Inscrivez aussi les incidents : la CNESST le recommande fortement pour prévenir les accidents.",
     "who": [
       "Tout employeur québécois, dès la première embauche.",
       "Les accidents graves (un décès, la perte d'un membre ou de son usage, un traumatisme important, plusieurs personnes absentes plus d'une journée de travail ou des dommages matériels importants) doivent aussi être déclarés à la CNESST le plus rapidement possible."
