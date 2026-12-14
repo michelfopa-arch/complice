@@ -182,7 +182,13 @@ if ($googleId -and $hasGoogleSecret) {
 else {
     Write-Host "  Google is not set up yet: its button stays off until this script runs with -Google." -ForegroundColor DarkGray
 }
-Invoke-AzChecked webapp config appsettings set --name $n.WebApp --resource-group $rg --settings @settings | Out-Null
+# Through a JSON file: cmd.exe breaks the ";" and parentheses of a Key Vault reference.
+$settingsFile = New-JsonFile @($settings | ForEach-Object {
+    $i = $_.IndexOf("=")
+    @{ name = $_.Substring(0, $i); value = $_.Substring($i + 1); slotSetting = $false }
+})
+try { Invoke-AzChecked webapp config appsettings set --name $n.WebApp --resource-group $rg --settings "@$settingsFile" | Out-Null }
+finally { Remove-Item $settingsFile -ErrorAction SilentlyContinue }
 
 # ---- 5. This laptop's user secrets
 if ($Local) {

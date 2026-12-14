@@ -18,7 +18,8 @@
     never comes from the Ontario domain.
   - Log Analytics + Application Insights (30 days, daily data cap 0.5 GB), and a monthly budget alert
   - Alerts by email to -AlertEmail: server errors, the /health check, database load; plus the app's own error email
-    (Operator:Emails is set to -AlertEmail, which also opens the admin page to that sign-in address only)
+    (Operator:Emails opens the admin page to that sign-in address only: -OperatorEmail, else the current setting,
+    else -AlertEmail; so changing the alert address never changes who can open the admin page)
   The web app reaches SQL, storage, email and Key Vault with its managed identity: no passwords anywhere.
 
   The site stays private: Seo__NoIndex=true makes every page ask search engines not to list it. Run again with
@@ -37,6 +38,7 @@ param(
     [Parameter(Mandatory)] [string]$AlertEmail,
     [int]$MonthlyBudget = 50,
     [string]$SupportEmail,     # contact-form notices; default: the current setting, else -AlertEmail
+    [string]$OperatorEmail,    # the admin sign-in address (Operator:Emails); default: the current setting, else -AlertEmail
     [string]$OperatorName,     # Legal:OperatorName on the legal pages; kept when not given
     [string]$MailingAddress,   # Newsletter:MailingAddress (CASL); the newsletter stays off until it is set
     [switch]$LegalReviewed,    # Legal:Reviewed=true once the lawyer has reviewed the texts
@@ -206,6 +208,8 @@ $baseUrl = Get-Current "Jurisdictions__BaseUrls__ON"
 if (-not $baseUrl -or $baseUrl -like "*.azurewebsites.net") { $baseUrl = "https://$($n.WebApp).azurewebsites.net" }
 if (-not $SupportEmail) { $SupportEmail = Get-Current "Support__Email" }
 if (-not $SupportEmail) { $SupportEmail = $AlertEmail }
+if (-not $OperatorEmail) { $OperatorEmail = Get-Current "Operator__Emails__0" }
+if (-not $OperatorEmail) { $OperatorEmail = $AlertEmail }
 $noIndex = if ($Public) { "false" } elseif (Get-Current "Seo__NoIndex") { Get-Current "Seo__NoIndex" } else { "true" }
 
 $settings = @(
@@ -223,7 +227,7 @@ $settings = @(
     "Email__FromAddresses__ON=$(Get-Sender 'Email__FromAddresses__ON')",
     "Email__FromAddresses__QC=$(Get-Sender 'Email__FromAddresses__QC')",
     "Jurisdictions__BaseUrls__ON=$baseUrl",
-    "Operator__Emails__0=$AlertEmail",
+    "Operator__Emails__0=$OperatorEmail",
     "Support__Email=$SupportEmail",
     "Seo__NoIndex=$noIndex"
 )
@@ -241,7 +245,15 @@ if ($secrets -contains "StripeSecretKey" -and $secrets -contains "StripeWebhookS
 else {
     Write-Host "  Stripe is not set up in Key Vault yet: payments stay off until ./scripts/stripe-setup.ps1 -Target Azure." -ForegroundColor DarkGray
 }
-Invoke-Az webapp config appsettings set --name $n.WebApp --resource-group $rg --settings @settings | Out-Null
+# Through a JSON file: az is a .cmd on Windows, and cmd.exe breaks values holding ";" or "(" (the Key Vault references).
+$settingsFile = Join-Path ([IO.Path]::GetTempPath()) "complice-settings-$([guid]::NewGuid().ToString('N')).json"
+$settingsJson = ConvertTo-Json @($settings | ForEach-Object {
+    $i = $_.IndexOf("=")
+    @{ name = $_.Substring(0, $i); value = $_.Substring($i + 1); slotSetting = $false }
+}) -Depth 3
+[IO.File]::WriteAllText($settingsFile, $settingsJson, (New-Object Text.UTF8Encoding($false)))
+try { Invoke-Az webapp config appsettings set --name $n.WebApp --resource-group $rg --settings "@$settingsFile" | Out-Null }
+finally { Remove-Item $settingsFile -ErrorAction SilentlyContinue }
 $connection = "Server=tcp:$($n.SqlServer).database.windows.net,1433;Database=$($n.Database);Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60"
 Invoke-Az webapp config connection-string set --name $n.WebApp --resource-group $rg --connection-string-type SQLAzure --settings "Complice=$connection" | Out-Null
 
