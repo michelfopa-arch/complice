@@ -4843,6 +4843,7 @@
   </data>
   <data name="PrCompareScroll" xml:space="preserve">
     <value>On a small screen, scroll the table sideways.</value>
+  </data>
   <data name="PolicyVersionLine" xml:space="preserve">
     <value>Version {0}, published {1}</value>
   </data>
