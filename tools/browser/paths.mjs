@@ -255,6 +255,49 @@ step('Suggest a question', async () => {
   check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
 });
 
+// Roadmap #58: the pilot programme. The banner on public pages leads to the pilot page of the site's own province
+// and language; closing it is remembered; the application needs the consent box and lands on the admin page.
+step('Pilot programme: banner, page and application', async () => {
+  const fresh = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    const page = await open(fresh, '/fr/tools');
+    const banner = page.locator('#pilot-banner');
+    check(await banner.isVisible(), 'the pilot banner is not shown on a public page');
+    check((await banner.innerText()).includes('Québec'), 'the Québec banner does not name Québec');
+    await Promise.all([page.waitForURL(/\/fr\/pilot$/), banner.locator('a').click()]);
+    const quebec = squash(await page.locator('main').innerText());
+    check(quebec.includes('4 semaines') && quebec.includes('au Québec') && !quebec.includes('Ontario'), 'the Québec pilot page is not about Québec only');
+    check(await page.locator('#pilot-banner').count() === 0, 'the pilot page shows its own banner');
+
+    // The consent box is required: the browser refuses to send without it, and so does the server.
+    await page.fill('input[name=BusinessName]', `${business} Pilote`);
+    await page.fill('input[name=ContactName]', 'Dana Tremblay');
+    await page.fill('input[name=Email]', `e2e-check-pilot-${suffix}@example.com`);
+    await page.selectOption('select[name=EmployeeBand]', 'n20_49');
+    await page.selectOption('select[name=Sector]', 'food');
+    await page.fill('textarea[name=Hope]', 'E2E check : nos politiques et la formation du personnel. Peut être ignoré.');
+    check(!(await page.locator('main form').evaluate(f => f.checkValidity())), 'the form can be sent without the consent box');
+    await page.check('input[name=Consent]');
+    await submit(page, 'main form button[type=submit]');
+    check(/sent=true/i.test(page.url()), `the application went to ${page.url()}`);
+    await expectAlert(page);
+
+    // Closing the banner is remembered in this browser.
+    const tools = await open(fresh, '/fr/tools');
+    await tools.locator('#pilot-banner [data-dismiss-banner]').click();
+    check(!(await tools.locator('#pilot-banner').isVisible()), 'the banner did not close');
+    await open(fresh, '/fr/guides');
+    check(!(await tools.locator('#pilot-banner').isVisible()), 'the closed banner came back on the next page');
+  } finally {
+    await fresh.close();
+  }
+
+  // The Ontario site has its own page, in English, with no Québec content; the signed-in app has no banner.
+  const ontario = squash(await (await open(visitor, '/en/pilot')).locator('main').innerText());
+  check(ontario.includes('in Ontario') && !ontario.includes('Québec'), 'the Ontario pilot page is not about Ontario only');
+  check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
+});
+
 // Fills the business set-up questions and submits; lands on the dashboard. `heardFrom` answers the optional
 // "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
 async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
@@ -805,6 +848,14 @@ step('Admin: extend a trial', async () => {
   const billing = await (await open(owner.context, '/en/app/billing')).locator('main').innerText();
   check(/\b4[0-2] day/.test(billing), 'the billing page does not show the longer trial');
 }, ['Admin page for an operator']);
+
+// Roadmap #58: the operator sees the pilot application, newest first; the signed-in app shows no pilot banner.
+step('Admin: pilot applications', async () => {
+  const page = await open(owner.context, '/en/admin');
+  check(await page.locator('#pilot-banner').count() === 0, 'the signed-in admin page shows the pilot banner');
+  const first = await page.locator('#pilot article').first().innerText();
+  check(first.includes(`${business} Pilote`) && first.includes('20 to 49') && first.includes('Restaurant'), 'the pilot application is not first on the admin page');
+}, ['Admin page for an operator', 'Pilot programme: banner, page and application']);
 
 step('Dashboard in French', async () => {
   const page = await open(owner.context, '/fr/app');

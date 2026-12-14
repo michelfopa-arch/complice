@@ -774,6 +774,19 @@ main li + li {
 .check-box { display: inline-block; width: 1em; height: 1em; border: 1px solid #333; margin-right: .4em; vertical-align: -0.1em; }
 .complaint-form h2 { font-size: 1.05rem; margin-top: 1.25rem; }
 
+/* Pilot programme banner (roadmap #58): one quiet line above the menu on public pages, closed for good with its
+   button. Ink on the soft tint >= 13:1; the brand link on it 5.3:1 (both provinces). page.js removes [hidden]. */
+.pilot-banner {
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+}
+.pilot-banner[hidden] { display: none; }
+.pilot-banner a { color: var(--brand); font-weight: 600; }
+.pilot-banner a:hover { color: var(--brand-dark); }
+.pilot-banner .btn-close { flex-shrink: 0; }
+
 /* ---------------------------------------------------------------------------------------------------------------
    12. Printing: the page's content only, black on white. Forms and buttons are for the screen.
    --------------------------------------------------------------------------------------------------------------- */

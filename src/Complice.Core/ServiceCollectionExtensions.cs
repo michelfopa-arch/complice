@@ -38,6 +38,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Complice.Core.Tools.ToolEmailData>();
         services.AddSingleton(configuration.GetSection(Complice.Core.News.NewsletterOptions.SectionName).Get<Complice.Core.News.NewsletterOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Support.SupportOptions.SectionName).Get<Complice.Core.Support.SupportOptions>() ?? new());
+        services.AddSingleton(configuration.GetSection(Complice.Core.Support.PilotOptions.SectionName).Get<Complice.Core.Support.PilotOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Admin.OperatorOptions.SectionName).Get<Complice.Core.Admin.OperatorOptions>() ?? new());
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
@@ -56,6 +57,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<RetentionData>();
         services.AddSingleton<Complice.Core.Account.AccountData>();
         services.AddSingleton<Complice.Core.Support.ContactData>();
+        services.AddSingleton<Complice.Core.Support.PilotData>();
         services.AddSingleton<ChecklistData>();
         services.AddSingleton<TrialEmailData>();
         services.AddSingleton<Complice.Core.Admin.AdminData>();

@@ -94,7 +94,7 @@ function Stop-TestApp($App) {
 }
 
 # Deletes every business whose name starts with $BusinessPrefix (rows and uploaded files, as the retention worker
-# does), then every user, email, sign-in code, newsletter subscriber and contact message whose address starts
+# does), then every user, email, sign-in code, newsletter subscriber, contact message and pilot application whose address starts
 # with $EmailPrefix, and the question suggestions that start with $BusinessPrefix.
 function Remove-TestData([string]$Server, [string]$Database, [string]$BusinessPrefix, [string]$EmailPrefix) {
     $tenants = Invoke-TestSql $Server $Database @"
@@ -121,6 +121,7 @@ DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE '$EmailPrefix%';
 DELETE FROM auth.LoginCode WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM news.Subscriber WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM ops.ContactMessage WHERE Email LIKE '$EmailPrefix%';
+DELETE FROM ops.PilotApplication WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM ops.QuestionSuggestion WHERE Question LIKE N'$BusinessPrefix%';
 DELETE FROM auth.EmailChange WHERE UserId IN (SELECT UserId FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%');
 DELETE FROM auth.Invitation WHERE Email LIKE '$EmailPrefix%';

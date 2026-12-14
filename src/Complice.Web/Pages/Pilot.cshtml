@@ -1,0 +1,128 @@
+@page "/pilot"
+@model Complice.Web.Pages.PilotModel
+@using Complice.Core.Support
+@{
+    // Roadmap #58: the pilot programme, from docs/marketing/acquisition-plan.md section 4.3. Every text is the
+    // province's own (ProvinceLocalizer): the Québec site never shows Ontario content, and the reverse.
+    // Reachable by link and from the banner; left out of the sitemap, as the programme is only for a few weeks.
+    ViewData["Title"] = T["PilotTitle"];
+    ViewData["Description"] = T["PilotDescription"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 mb-2">@T["PilotTitle"]</h1>
+        <p class="lead fs-6">@T["PilotIntro"]</p>
+
+        <section class="mt-4" aria-labelledby="who-title">
+            <h2 id="who-title" class="h5">@T["PilotWhoTitle"]</h2>
+            <ul>
+                <li>@T["PilotWho1"]</li>
+                <li>@T["PilotWho2"]</li>
+                <li>@T["PilotWho3"]</li>
+            </ul>
+        </section>
+
+        <div class="row g-3 mt-2">
+            <section class="col-md-6" aria-labelledby="get-title">
+                <div class="border rounded p-4 bg-white h-100">
+                    <h2 id="get-title" class="h5">@T["PilotGetTitle"]</h2>
+                    <ul class="mb-0">
+                        <li>@T["PilotGet1"]</li>
+                        <li>@T["PilotGet2"]</li>
+                        <li>@T["PilotGet3"]</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="col-md-6" aria-labelledby="ask-title">
+                <div class="border rounded p-4 bg-white h-100">
+                    <h2 id="ask-title" class="h5">@T["PilotAskTitle"]</h2>
+                    <ul class="mb-0">
+                        <li>@T["PilotAsk1"]</li>
+                        <li>@T["PilotAsk2"]</li>
+                        <li>@T["PilotAsk3"]</li>
+                        <li>@T["PilotAsk4"]</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <p class="small mt-3">@T["PilotSelection"]</p>
+        <p class="small text-muted">@T["PilotLimits"]</p>
+
+        <section class="card mt-4" id="apply" aria-labelledby="apply-title">
+            <div class="card-body">
+                <h2 id="apply-title" class="h5">@T["PilotApplyTitle"]</h2>
+                @if (Model.Sent)
+                {
+                    <div class="alert alert-success mb-0" role="status">@T["PilotSent"]</div>
+                }
+                else if (!Model.Open)
+                {
+                    <div class="alert alert-info mb-0" role="status">@T["PilotClosed"]</div>
+                }
+                else
+                {
+                    <p class="small text-muted">@T["PilotApplyIntro"]</p>
+                    @if (Model.Error is { } error)
+                    {
+                        <div class="alert alert-danger small" role="alert">@error</div>
+                    }
+                    <form method="post" asp-route-culture="@Model.Culture" asp-fragment="apply">
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <label asp-for="BusinessName" class="form-label small">@T["PilotBusinessName"]</label>
+                                <input asp-for="BusinessName" class="form-control" autocomplete="organization" maxlength="@PilotData.MaxBusinessNameLength" required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="ContactName" class="form-label small">@T["PilotContactName"]</label>
+                                <input asp-for="ContactName" class="form-control" autocomplete="name" maxlength="@PilotData.MaxContactNameLength" required />
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Email" class="form-label small">@T["PilotEmail"]</label>
+                                <input asp-for="Email" type="email" class="form-control" autocomplete="email" required />
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="EmployeeBand" class="form-label small">@T["PilotEmployees"]</label>
+                                <select asp-for="EmployeeBand" class="form-select" required>
+                                    <option value="">@T["PilotChoose"]</option>
+                                    @foreach (var band in PilotData.EmployeeBands)
+                                    {
+                                        <option value="@band" selected="@(band == Model.EmployeeBand)">@T["PilotBand_" + band]</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="Sector" class="form-label small">@T["PilotSector"]</label>
+                                <select asp-for="Sector" class="form-select" required>
+                                    <option value="">@T["PilotChoose"]</option>
+                                    @foreach (var sector in PilotData.Sectors)
+                                    {
+                                        <option value="@sector" selected="@(sector == Model.Sector)">@T["PilotSector_" + sector]</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Hope" class="form-label small">@T["PilotHope"]</label>
+                                <textarea asp-for="Hope" class="form-control" rows="4" minlength="@PilotData.MinHopeLength" maxlength="@PilotData.MaxHopeLength" required></textarea>
+                                <div class="form-text">@T["PilotHopeHint"]</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check mt-2">
+                                    <input asp-for="Consent" class="form-check-input" type="checkbox" required />
+                                    <label asp-for="Consent" class="form-check-label small">@T["PilotConsent"]</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="visually-hidden" aria-hidden="true">
+                            <label for="Website">Website</label>
+                            <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                        </div>
+                        <button type="submit" class="btn text-white mt-3 bg-brand"><icon name="send" />@T["PilotSend"]</button>
+                        <p class="small text-muted mt-2 mb-0">@T["PilotPrivacy"] <a asp-page="/Legal/Privacy" asp-route-culture="@Model.Culture">@T["LegalPrivacyTitle"]</a></p>
+                    </form>
+                }
+            </div>
+        </section>
+    </div>
+</div>
