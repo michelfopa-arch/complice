@@ -939,31 +939,65 @@ step('Your own policy: add, sign list, binder, edit, remove', async () => {
   check(!(await remove.locator('#own').innerText()).includes('Dress code'), 'the removed policy is still listed');
 }, ['Add employees']);
 
-step('Ask for signatures; the employee signs in French', async () => {
-  // The owner's page lists each quiz question with its right answer; read them in French, the employee's language.
-  const french = await open(owner.context, '/fr/app/policydocument/harassment_policy');
-  const answers = await french.$$eval('details ol li', items => items.map(li => {
-    const span = li.querySelector('span');
-    return { prompt: li.textContent.replace(span?.textContent ?? '', '').trim(), answer: (span?.textContent ?? '').replace(/^\(|\)$/g, '').split(/:\s*/).slice(1).join(': ').trim() };
-  }));
+// Roadmap #87: the owner adopts two more policies and emails from one policy's page; each person gets one email with
+// one link for everything they have to sign. Dana signs all three from that link, in French, on a 390 px phone:
+// "Politique 1 sur 3", the quiz, "Signer et continuer" with her name already typed, then the summary.
+step('Ask for signatures; the employee signs three policies from one link on a phone, in French', async () => {
+  for (const code of ['ohs_policy', 'violence_policy']) {
+    const form = await open(owner.context, `/en/app/policy/${code}`);
+    for (const box of await form.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+      if (!(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
+    await submit(form, '#policy-form button[formaction*="handler=Adopt"]');
+    check(form.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${form.url()}`);
+  }
+  // The owner's pages list each quiz question with its right answer; read them in French, the employee's language.
+  const answers = [];
+  for (const code of ['harassment_policy', 'ohs_policy', 'violence_policy']) {
+    const french = await open(owner.context, `/fr/app/policydocument/${code}`);
+    answers.push(...await french.$$eval('details ol li', items => items.map(li => {
+      const span = li.querySelector('span');
+      return { prompt: li.textContent.replace(span?.textContent ?? '', '').trim(), answer: (span?.textContent ?? '').replace(/^\(|\)$/g, '').split(/:\s*/).slice(1).join(': ').trim() };
+    })));
+  }
   const before = Date.now();
   const page = await open(owner.context, '/en/app/policydocument/harassment_policy');
   await submit(page, 'form[action*="handler=RequestSignatures"] button[type=submit]');
   check((await expectAlert(page)).startsWith('2 '), 'the page does not say 2 signing links were sent');
 
-  const link = linkIn(await mailTo(dana.email, before, /\/fr\/sign\//), '/fr/sign/');
-  const sign = await open(employeeBrowser, link);
-  check(await sign.getAttribute('html', 'lang') === 'fr-CA', 'the signing page is not in French');
-  for (const question of await sign.locator('form [id^="q-"]:has(input[type=radio])').all()) {
-    const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
-    const right = answers.find(a => squash(a.prompt) === prompt);
-    check(right, `no right answer found for "${prompt}"`);
-    await question.getByLabel(right.answer, { exact: true }).check();
-  }
-  await sign.check('input[type=checkbox][name=Confirmed]');
-  await sign.fill('input[name=TypedName]', dana.name);
-  await submit(sign, 'main form button[type=submit]');
-  await expectAlert(sign);
+  const mail = await mailTo(dana.email, before, /\/fr\/sign\//);
+  check(/3 politiques/.test(mail), 'the email does not say there are 3 policies to sign');
+  const links = new Set(mail.match(/https?:\/\/[^\s"<>']*\/fr\/sign\/[^\s"<>']*/g));
+  check(links.size === 1, `the email has ${links.size} different signing links, not one`);
+  const link = [...links][0];
+
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    const sign = await phone.newPage();
+    lastPage = sign;
+    await sign.goto(link, { waitUntil: 'load' });
+    check(await sign.getAttribute('html', 'lang') === 'fr-CA', 'the signing page is not in French');
+    for (let n = 1; n <= 3; n++) {
+      check(squash(await sign.locator('[data-progress] p').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
+      check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
+      if (n > 1) {
+        check(await sign.locator('[data-just-signed]').count() === 1, `policy ${n}: the policy just signed is not named`);
+        check(await sign.inputValue('input[name=TypedName]') === dana.name, `policy ${n}: the name typed before is not filled in`);
+      }
+      for (const question of await sign.locator('form [id^="q-"]:has(input[type=radio])').all()) {
+        const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
+        const right = answers.find(a => squash(a.prompt) === prompt);
+        check(right, `no right answer found for "${prompt}"`);
+        await question.getByLabel(right.answer, { exact: true }).check();
+      }
+      await sign.check('input[type=checkbox][name=Confirmed]');
+      await sign.fill('input[name=TypedName]', dana.name);
+      const button = squash(await sign.locator('main form button[type=submit]').innerText());
+      check(button === (n < 3 ? 'Signer et continuer' : 'Signer'), `policy ${n}: the button reads "${button}"`);
+      await submit(sign, 'main form button[type=submit]');
+    }
+    const done = squash(await sign.locator('[data-all-signed]').innerText());
+    check(done.includes('3 politiques') && done.includes(dana.name), `the summary after the third policy reads "${done}"`);
+  } finally { await phone.close(); }
 
   await page.reload({ waitUntil: 'load' });
   check(await page.locator(`li:has-text("${dana.name}") .badge.text-bg-success`).count() === 1, 'the owner does not see the signature');

@@ -15,7 +15,6 @@ BEGIN
     BEGIN TRANSACTION;
 
     DELETE FROM [auth].[Invitation] WHERE [TenantId] = @TenantId;
-    DELETE FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId;
     DELETE FROM [auth].[CalendarFeed] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ReminderLog] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[TrialEmail] WHERE [TenantId] = @TenantId;
@@ -26,6 +25,8 @@ BEGIN
     DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
+    -- After Acknowledgment, which points to the link used (roadmap #87).
+    DELETE FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[OwnPolicy] WHERE [TenantId] = @TenantId;

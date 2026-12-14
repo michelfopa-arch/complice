@@ -72,7 +72,8 @@ public class BinderModel(
                         ? t["BinderPaperSigned", DateOnly.FromDateTime(s.PaperSignedOn!.Value).ToLongText(), recorder, OntarioClock.FromUtc(s.PaperRecordedUtc!.Value).ToLongText()]
                         : t["BinderPaperSignedNoName", DateOnly.FromDateTime(s.PaperSignedOn!.Value).ToLongText(), OntarioClock.FromUtc(s.PaperRecordedUtc!.Value).ToLongText()])
                     : s.SignedUtc is { } signed
-                    ? new BinderSignatureRow(s.FullName, true, s.QuizAnswered ? $"{SignedText(signed)} · {t["BinderQuizAnswered"]}" : SignedText(signed))
+                    ? new BinderSignatureRow(s.FullName, true, string.Join(" · ",
+                        new[] { SignedText(signed), s.QuizAnswered ? t["BinderQuizAnswered"].Value : null, LinkText(s) }.OfType<string>()))
                     : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
                 .ToList();
 
@@ -141,6 +142,23 @@ public class BinderModel(
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
         Response.Headers.CacheControl = "no-store";
         return File(pdf, "application/pdf");
+    }
+
+    /// <summary>How the link behind an electronic signature reached the person (roadmap #87); null before #87.</summary>
+    private string? LinkText(PolicySignature s) => s.LinkChannel switch
+    {
+        "email" or "reminder" or "renew" when s.LinkSentTo is { } to && s.LinkCreatedUtc is { } sent =>
+            t["BinderLinkEmailed", MaskEmail(to), OntarioClock.FromUtc(sent).ToLongText()].Value,
+        "shown" => s.LinkCreatedBy is { } by ? t["BinderLinkShown", by].Value : t["BinderLinkShownNoName"].Value,
+        "continue" => t["BinderLinkContinued"].Value,
+        _ => null,
+    };
+
+    /// <summary>"d…@example.com": the binder shows only the first letter of the address; the export has it whole.</summary>
+    public static string MaskEmail(string email)
+    {
+        var at = email.IndexOf('@');
+        return at <= 0 ? "…" : $"{email[0]}…{email[at..]}";
     }
 
     /// <summary>The date and Toronto time of a signature: "December 10, 2026, 14:32".</summary>

@@ -941,3 +941,9 @@ main li + li {
 [data-video]:hover .video-play-icon, [data-video]:focus-visible .video-play-icon {
   background: var(--brand-dark);
 }
+
+/* Signing page (roadmap #87): "Policy 2 of 3" progress, in the province's colour. */
+.sign-progress { display: block; width: 100%; height: .5rem; appearance: none; border: 0; border-radius: .25rem; background: #e9ecef; overflow: hidden; }
+.sign-progress::-webkit-progress-bar { background: #e9ecef; }
+.sign-progress::-webkit-progress-value { background: var(--brand); }
+.sign-progress::-moz-progress-bar { background: var(--brand); }

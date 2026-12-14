@@ -137,10 +137,10 @@ public class NewHireDataTests : IAsyncLifetime
         await connection.ExecuteAsync("""
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
-            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
             DELETE FROM tenant.NewHireStep WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
+            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
@@ -154,9 +154,8 @@ public class NewHireDataTests : IAsyncLifetime
         (await _employees.SaveAsync(_tenantId, null, name, withEmail ? Email(name.ToLowerInvariant()) : null, null, "en",
             started ?? Today.AddDays(-3))).EmployeeId!.Value;
 
-    private Task<(SendPackStatus Status, int Links)> SendAsync(int employeeId, string token) =>
-        _newHires.SendPackAsync(_tenantId, _userId, employeeId, "Welcome", "<p>Welcome</p>", "Welcome",
-            [new PackLink(_adoptedPolicyId, token)]);
+    private Task<(SendPackStatus Status, int Pending)> SendAsync(int employeeId, string token) =>
+        _newHires.SendPackAsync(_tenantId, _userId, employeeId, "Welcome", "<p>Welcome</p>", "Welcome", token);
 
     [Fact]
     public async Task The_start_date_is_saved_and_only_employees_with_one_are_new_hires()
@@ -175,7 +174,7 @@ public class NewHireDataTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task The_pack_queues_one_sensitive_email_gives_the_poster_and_makes_working_signing_links()
+    public async Task The_pack_queues_one_sensitive_email_gives_the_poster_and_makes_one_working_signing_link()
     {
         var ann = await HireAsync("Ann");
         var first = LoginCodes.GenerateLinkToken();
@@ -188,17 +187,28 @@ public class NewHireDataTests : IAsyncLifetime
         }
         var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
         Assert.Equal((Today, Today), (DateOnly.FromDateTime(hire.PackSentOn!.Value), DateOnly.FromDateTime(hire.EsaPosterOn!.Value)));
-        Assert.Equal("ok", (await _employees.GetSigningPageAsync(first))!.LinkStatus);
+        // Roadmap #87: one per-person link, emailed, with the address it went to.
+        var bundle = (await _employees.GetSigningBundleAsync(first))!;
+        Assert.Equal(("ok", true), (bundle.LinkStatus, bundle.IsPerPerson));
+        Assert.Equal(_adoptedPolicyId, Assert.Single(bundle.Pending).AdoptedPolicyId);
+        await using (var connection = await Connections.OpenAsync())
+        {
+            var link = await connection.QuerySingleAsync<(string Channel, string SentTo, int? AdoptedPolicyId)>(
+                "SELECT Channel, SentTo, AdoptedPolicyId FROM auth.SigningToken WHERE TenantId = @TenantId", new { TenantId = _tenantId });
+            Assert.Equal(("email", Email("ann"), (int?)null), link);
+        }
 
         // Sending again replaces the unused link.
         var second = LoginCodes.GenerateLinkToken();
         Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, second));
-        Assert.NotEqual("ok", (await _employees.GetSigningPageAsync(first))?.LinkStatus);
+        Assert.NotEqual("ok", (await _employees.GetSigningBundleAsync(first))?.LinkStatus);
 
-        // Once signed, the policy is no longer in the pack.
-        var page = (await _employees.GetSigningPageAsync(second))!;
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Ann", "en", "text", null, null, Passed));
-        Assert.Equal((SendPackStatus.Sent, 0), await SendAsync(ann, LoginCodes.GenerateLinkToken()));
+        // Once signed, the policy is no longer in the pack, and no link is made.
+        var page = (await _employees.GetSigningBundleAsync(second))!;
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Ann", "en", "text", null, null, Passed, _adoptedPolicyId));
+        var third = LoginCodes.GenerateLinkToken();
+        Assert.Equal((SendPackStatus.Sent, 0), await SendAsync(ann, third));
+        Assert.Null(await _employees.GetSigningBundleAsync(third));
     }
 
     [Fact]
@@ -213,7 +223,7 @@ public class NewHireDataTests : IAsyncLifetime
         Assert.Empty(await _newHires.ListAsync(_tenantId, cleo));
 
         var dana = await HireAsync("Dana");
-        var other = await _newHires.SendPackAsync(_tenantId + 1_000_000, _userId, dana, "x", "x", "x", []);
+        var other = await _newHires.SendPackAsync(_tenantId + 1_000_000, _userId, dana, "x", "x", "x", LoginCodes.GenerateLinkToken());
         Assert.Equal(SendPackStatus.Invalid, other.Status);
     }
 

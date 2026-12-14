@@ -13,7 +13,11 @@ BEGIN
     FROM [auth].[AppUser] WHERE [TenantId] = @TenantId ORDER BY [UserId];
     SELECT * FROM [tenant].[Employee] WHERE [TenantId] = @TenantId ORDER BY [EmployeeId];
     SELECT * FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId ORDER BY [AdoptedPolicyId];
-    SELECT * FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId ORDER BY [AcknowledgmentId];
+    -- Each signature with how its link reached the person (roadmap #87): the channel and the full address it went to.
+    SELECT k.*, t.[Channel] AS [LinkChannel], t.[SentTo] AS [LinkSentTo], t.[CreatedUtc] AS [LinkCreatedUtc]
+    FROM [tenant].[Acknowledgment] k
+    LEFT JOIN [auth].[SigningToken] t ON t.[SigningTokenId] = k.[SigningTokenId] AND t.[TenantId] = @TenantId
+    WHERE k.[TenantId] = @TenantId ORDER BY k.[AcknowledgmentId];
     SELECT * FROM [tenant].[ObligationEvidence] WHERE [TenantId] = @TenantId ORDER BY [EvidenceId];
     SELECT * FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId ORDER BY [TrainingRecordId];
     SELECT * FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId ORDER BY [PosterRecordId];

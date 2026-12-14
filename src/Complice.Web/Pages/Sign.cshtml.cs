@@ -11,39 +11,83 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages;
 
 /// <summary>
-/// Public page an employee opens from their email: read the policy, confirm, type their name (AD-7).
-/// No account: the link's token is the only key, and it works once.
+/// Public page an employee opens from their email: read each policy, confirm, type their name (AD-7).
+/// No account: the link's token is the only key. A per-person link (roadmap #87) shows every policy the person has to
+/// sign, one after another ("Policy 2 of 3", "Sign and continue"); each is its own signature with its own proof. It is
+/// used up when nothing is left. A one-policy link made before #87 signs its policy as before, then offers to continue.
 /// </summary>
 [EnableRateLimiting("signing")]
 public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
+    /// <summary>The policy to show (a title picked in the list) or the one signed by the form.</summary>
+    [BindProperty(SupportsGet = true, Name = "p")] public int? PolicyId { get; set; }
+    /// <summary>The policy just signed, named at the top of the next one.</summary>
+    [BindProperty(SupportsGet = true, Name = "done")] public int? DoneId { get; set; }
     [BindProperty] public bool Confirmed { get; set; }
     [BindProperty] public string? TypedName { get; set; }
+    /// <summary>The template code of the policy the form showed: finds the new adoption if it was adopted again meanwhile.</summary>
+    [BindProperty(Name = "code")] public string? PostedCode { get; set; }
+    /// <summary>The SHA-256 (hex) of the text the form showed: a signature is refused when the text changed since.</summary>
+    [BindProperty] public string? ShownHash { get; set; }
     /// <summary>Quiz answers: question code to choice code.</summary>
     [BindProperty] public Dictionary<string, string> Answers { get; set; } = [];
 
-    public SigningPage? Link { get; private set; }
+    public SigningBundle? Link { get; private set; }
+    /// <summary>The policy shown with its form; null when there is nothing to sign on this page.</summary>
+    public SigningPolicy? Current { get; private set; }
     public TemplateVersion? Version { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
+    public string DocumentHash { get; private set; } = "";
     public string? LogoDataUrl { get; private set; }
-    public DateTime? SignedUtc { get; private set; }
     public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
     /// <summary>Questions answered wrongly on the last try: their explanation is shown.</summary>
     public IReadOnlyList<string> WrongAnswers { get; private set; } = [];
+    /// <summary>The text changed while the person was reading: the new text is shown with a notice.</summary>
+    public bool TextChanged { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
+
+    /// <summary>The policies of a per-person link: signed through it, then still to sign. Empty for a one-policy link.</summary>
+    public IReadOnlyList<SigningPolicy> All => Link is { IsPerPerson: true } link
+        ? link.Policies.Where(p => p.SignedThroughLink || p.IsPending).ToList()
+        : [];
+    /// <summary>"Policy N of M" for the policy shown.</summary>
+    public int Position => Link is null || Current is null ? 0 : Link.SignedThroughLink.Count + 1;
+    public SigningPolicy? JustSigned => DoneId is { } done ? Link?.SignedThroughLink.FirstOrDefault(p => p.AdoptedPolicyId == done) : null;
+    /// <summary>A one-policy link may lead on to a per-person link for the rest (roadmap #87).</summary>
+    public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false } link && Current is null && link.Pending.Count > 0;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
-        await LoadAsync(cancellationToken);
-        TypedName ??= Link?.FullName;
+        await LoadAsync(PolicyId, cancellationToken);
+        TypedName ??= Link?.LastTypedName ?? Link?.FullName;
         return Page();
     }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        await LoadAsync(cancellationToken);
-        if (Link is not { LinkStatus: "ok", IsInForce: true } link || Version is null) return Page();
+        var posted = PolicyId;
+        await LoadAsync(posted, cancellationToken);
+        if (Link is not { LinkStatus: "ok" } link || Current is not { } current || Version is null) return Back();
+
+        // The policy posted is no longer to sign: signed in another tab (move on), or adopted again: its new text is
+        // shown with a notice, never signed without being read.
+        if (posted is { } id && id != current.AdoptedPolicyId)
+        {
+            if (link.IsPerPerson && link.Policies.All(p => p.AdoptedPolicyId != id)
+                && link.Pending.FirstOrDefault(p => p.TemplateCode == PostedCode) is { } replacement)
+            {
+                await LoadAsync(replacement.AdoptedPolicyId, cancellationToken);
+                TextChanged = true;
+                return Page();
+            }
+            return Back();
+        }
+        if (!string.Equals(ShownHash, DocumentHash, StringComparison.OrdinalIgnoreCase))
+        {
+            TextChanged = true;
+            return Page();
+        }
 
         if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
         var name = TypedName?.Trim() ?? "";
@@ -56,35 +100,70 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
         var text = TemplateRenderer.ToPlainText(Document);
         var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
-            Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null, cancellationToken);
-        if (result == SignStatus.QuizNotPassed)
+            Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
+            current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken);
+        switch (result)
         {
-            ModelState.AddModelError(nameof(Answers), t["SignQuizTryAgain"]);
-            return Page();
+            case SignStatus.QuizNotPassed:
+                ModelState.AddModelError(nameof(Answers), t["SignQuizTryAgain"]);
+                return Page();
+            case SignStatus.NameRequired:
+                ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+                return Page();
+            case SignStatus.TextChanged:
+                await LoadAsync(current.AdoptedPolicyId, cancellationToken);
+                TextChanged = true;
+                return Page();
+            case SignStatus.Signed when link.IsPerPerson:
+                return Back(done: current.AdoptedPolicyId);
+            default:
+                return Back();
         }
-        if (result == SignStatus.NameRequired)
-        {
-            ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
-            return Page();
-        }
-        // Not RedirectToPage: lowercase URLs would lowercase the token, and tokens are case-sensitive.
-        return LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(Token)}");
     }
 
-    private async Task LoadAsync(CancellationToken cancellationToken)
+    /// <summary>After signing through a one-policy link: a per-person link for the rest, then its page (roadmap #87).</summary>
+    public async Task<IActionResult> OnPostContinueAsync(CancellationToken cancellationToken)
     {
-        Link = await employees.GetSigningPageAsync(Token, cancellationToken);
+        Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
+        if (Link is null || !CanContinue) return Back();
+        var next = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
+        if (!await employees.ContinueAsync(Link.TenantId, Token, next, cancellationToken)) return Back();
+        return LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(next)}");
+    }
+
+    // Not RedirectToPage: lowercase URLs would lowercase the token, and tokens are case-sensitive.
+    private LocalRedirectResult Back(int? done = null) =>
+        LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(Token)}" + (done is { } id ? $"?done={id}" : ""));
+
+    private async Task LoadAsync(int? wanted, CancellationToken cancellationToken)
+    {
+        Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
         if (Link is null) return;
 
-        SignedUtc = Link.SignedUtc;
-        Version = Link.OwnPolicyId is { } ownPolicyId
-            ? OwnPolicies.AsVersion(ownPolicyId, null, Link.TitleEn, Link.TitleFr, Link.BodyEn, Link.BodyFr, Link.AdoptedOn)
-            : await policies.GetVersionAsync(Link.JurisdictionCode, Link.TemplateCode, Link.TemplateVersionId, cancellationToken);
-        if (Version is not null && SignedUtc is null && Link.IsInForce)
+        if (Link.IsPerPerson)
         {
-            Document = PolicyText.Render(Version, Link.Values, Link.LegalName, Link.AdoptedOn, Culture);
-            Questions = await quiz.ForTemplateAsync(Link.JurisdictionCode, Link.TemplateCode, cancellationToken);
-            LogoDataUrl = await LogoFile.DataUrlAsync(files, Link.LogoFileKey, Link.LogoContentType, cancellationToken);
+            if (Link.LinkStatus != "ok") return;
+            var pending = Link.Pending;
+            // A title picked in the list, else the policy that replaced the one posted (same template), else the first.
+            Current = pending.FirstOrDefault(p => p.AdoptedPolicyId == wanted) ?? pending.FirstOrDefault();
         }
+        else if (Link.LinkPolicy is { IsInForce: true, SignedUtc: null } policy && Link.LinkStatus == "ok")
+        {
+            Current = policy;
+        }
+        if (Current is null) return;
+
+        Version = Current.OwnPolicyId is { } ownPolicyId
+            ? OwnPolicies.AsVersion(ownPolicyId, null, Current.TitleEn, Current.TitleFr, Current.BodyEn, Current.BodyFr, Current.AdoptedOn)
+            : await policies.GetVersionAsync(Link.JurisdictionCode, Current.TemplateCode, Current.TemplateVersionId, cancellationToken);
+        if (Version is null)
+        {
+            Current = null;
+            return;
+        }
+        Document = PolicyText.Render(Version, Current.Values, Link.LegalName, Current.AdoptedOn, Culture);
+        DocumentHash = Convert.ToHexString(EmployeeData.HashDocument(TemplateRenderer.ToPlainText(Document)));
+        Questions = await quiz.ForTemplateAsync(Link.JurisdictionCode, Current.TemplateCode, cancellationToken);
+        LogoDataUrl = await LogoFile.DataUrlAsync(files, Link.LogoFileKey, Link.LogoContentType, cancellationToken);
     }
 }

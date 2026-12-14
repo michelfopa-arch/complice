@@ -3,6 +3,13 @@
 @{
     ViewData["Title"] = T["SignTitle"];
     var link = Model.Link;
+    var culture = Model.Culture;
+    var all = Model.All;
+    string SignedAt(DateTime utc)
+    {
+        var local = OntarioClock.FromUtc(utc);
+        return T["SignSignedAt", local.ToLongText(), local.ToString("HH:mm")].Value;
+    }
 }
 
 <div class="row justify-content-center">
@@ -12,25 +19,100 @@
         {
             <div class="alert alert-warning">@T["SignLinkUnknown"]</div>
         }
-        else if (Model.SignedUtc is { } signed)
+        else if (link.IsPerPerson && Model.Current is null)
         {
-            <div class="alert alert-success">
-                <p class="mb-1 fw-semibold">@T["SignDone", link.FullName, OntarioClock.FromUtc(signed).ToLongText()]</p>
-                <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
-            </div>
+            var signed = link.SignedThroughLink;
+            if (link.LinkStatus == "expired")
+            {
+                <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+            }
+            else if (signed.Count > 0)
+            {
+                <div class="alert alert-success" data-all-signed>
+                    <p class="mb-2 fw-semibold">@T["SignAllDone", signed.Count, link.FullName]</p>
+                    <ul class="mb-2">
+                        @foreach (var policy in signed)
+                        {
+                            <li>@policy.Title(culture) <span class="small">(@SignedAt(policy.SignedUtc!.Value))</span></li>
+                        }
+                    </ul>
+                    <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info" data-nothing-left>@T["SignNothingLeft", link.LegalName]</div>
+            }
         }
-        else if (!link.IsInForce)
+        else if (!link.IsPerPerson && Model.Current is null)
         {
-            <div class="alert alert-warning">@T["SignLinkReplaced", link.LegalName]</div>
-        }
-        else if (link.LinkStatus != "ok" || Model.Version is null)
-        {
-            <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+            var policy = link.LinkPolicy;
+            if (policy?.SignedUtc is { } done)
+            {
+                <div class="alert alert-success">
+                    <p class="mb-1 fw-semibold">@T["SignDone", link.FullName, OntarioClock.FromUtc(done).ToLongText()]</p>
+                    <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
+                </div>
+            }
+            else if (policy is { IsInForce: false })
+            {
+                <div class="alert alert-warning">@T["SignLinkReplaced", link.LegalName]</div>
+            }
+            else
+            {
+                <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+            }
+            @if (Model.CanContinue)
+            {
+                <form method="post" asp-page-handler="Continue" class="border rounded p-3" data-continue>
+                    <p class="mb-2">@T["SignContinueOffer", link.Pending.Count]</p>
+                    <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SignContinueButton"]</button>
+                </form>
+            }
         }
         else
         {
+            var current = Model.Current!;
+            var last = !link.IsPerPerson || Model.Position >= all.Count;
+            @if (Model.JustSigned is { } justSigned)
+            {
+                <div class="alert alert-success py-2" data-just-signed>@T["SignJustSigned", justSigned.Title(culture)]</div>
+            }
+            @if (Model.TextChanged)
+            {
+                <div class="alert alert-warning" data-text-changed>@T["SignTextChanged"]</div>
+            }
+            @if (link.IsPerPerson && all.Count > 1)
+            {
+                <div class="mb-3" data-progress>
+                    <p class="fw-semibold mb-1">@T["SignProgress", Model.Position, all.Count]</p>
+                    <progress class="sign-progress mb-2" value="@(Model.Position - 1)" max="@all.Count" aria-label="@T["SignProgress", Model.Position, all.Count]"></progress>
+                    <details class="sign-list">
+                        <summary class="small">@T["SignListTitle", all.Count]</summary>
+                        <ol class="small mt-2 mb-0 ps-3">
+                            @foreach (var policy in all)
+                            {
+                                <li>
+                                    @if (policy.SignedThroughLink)
+                                    {
+                                        <span>@policy.Title(culture)</span> <span class="badge text-bg-success">@T["SignListSigned"]</span>
+                                    }
+                                    else if (policy.AdoptedPolicyId == current.AdoptedPolicyId)
+                                    {
+                                        <span class="fw-semibold" aria-current="step">@policy.Title(culture)</span>
+                                    }
+                                    else
+                                    {
+                                        <a href="/@culture/sign/@Uri.EscapeDataString(Model.Token)?p=@policy.AdoptedPolicyId">@policy.Title(culture)</a>
+                                    }
+                                </li>
+                            }
+                        </ol>
+                    </details>
+                </div>
+            }
             <p class="mb-1">@T["SignHello", link.FullName]</p>
-            <p class="text-muted">@T["SignIntro", link.LegalName]</p>
+            <p class="text-muted">@T[all.Count > 1 ? "SignIntroMany" : "SignIntro", link.LegalName]</p>
 
             <div class="border rounded p-3 p-md-4 bg-white mb-3">
                 @if (Model.LogoDataUrl is { } logo)
@@ -41,6 +123,9 @@
             </div>
 
             <form method="post" class="border rounded p-3">
+                <input type="hidden" name="p" value="@current.AdoptedPolicyId" />
+                <input type="hidden" name="code" value="@current.TemplateCode" />
+                <input type="hidden" name="ShownHash" value="@Model.DocumentHash" />
                 @if (Model.Questions.Count > 0)
                 {
                     <fieldset class="mb-4">
@@ -53,18 +138,18 @@
                             var wrong = Model.WrongAnswers.Contains(question.QuestionCode);
                             Model.Answers.TryGetValue(question.QuestionCode, out var given);
                             <div class="mb-3 @(wrong ? "border-start border-3 border-danger ps-2" : "")" id="q-@question.QuestionCode">
-                                <div class="fw-semibold mb-1">@(i + 1). @question.Prompt(Model.Culture)</div>
+                                <div class="fw-semibold mb-1">@(i + 1). @question.Prompt(culture)</div>
                                 @foreach (var choice in question.Choices)
                                 {
                                     var id = $"q-{question.QuestionCode}-{choice.ChoiceCode}";
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="Answers[@question.QuestionCode]" id="@id" value="@choice.ChoiceCode" checked="@(given == choice.ChoiceCode)" required />
-                                        <label class="form-check-label" for="@id">@choice.Text(Model.Culture)</label>
+                                        <label class="form-check-label" for="@id">@choice.Text(culture)</label>
                                     </div>
                                 }
                                 @if (wrong)
                                 {
-                                    <div class="small text-danger mt-1">@(given is null ? T["SignQuizNotAnswered"] : T["SignQuizNotRight"]) @question.Explanation(Model.Culture)</div>
+                                    <div class="small text-danger mt-1">@(given is null ? T["SignQuizNotAnswered"] : T["SignQuizNotRight"]) @question.Explanation(culture)</div>
                                 }
                             </div>
                         }
@@ -80,7 +165,7 @@
                     <input asp-for="TypedName" class="form-control form-control-lg" maxlength="200" autocomplete="name" />
                     <span asp-validation-for="TypedName" class="text-danger small"></span>
                 </div>
-                <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SignButton"]</button>
+                <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T[last ? "SignButton" : "SignAndContinue"]</button>
                 <p class="small text-muted mt-2 mb-0">@T["SignRecordNote"]</p>
             </form>
         }
