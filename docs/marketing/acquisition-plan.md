@@ -340,7 +340,20 @@ and keep the proof, up to date when the law changes."
 **Short line (profiles, end screens, banner):** FR « Vos obligations d'employeur, en ordre et à jour. » EN "Your
 employer obligations, in order and up to date."
 
-**Never:** "conforme à 100 %", "compliant", "approuvé par la CNESST", "valid", any government look (brief). Always:
+**How we stay current (the proof behind "up to date").** Say what we actually do, not "AI": FR « Chaque semaine,
+nous vérifions les sources officielles (CNESST, Gazette officielle, ministères). Une personne examine chaque
+changement avant qu'il touche vos documents, et nous vous avisons. » EN "Every week we check the official sources
+(CNESST, the Gazette officielle, the ministries). A person reviews every change before it touches your documents,
+and we tell you." Backed by the weekly law watch (#79) and the policy update emails (#72).
+
+**AI in marketing: no (Director decision 2026-12-14, owner proposal).** We do not say "we use AI to always be up to
+date". 1) It is not how it works: the weekly watch compares official pages, and a person decides every change.
+2) "Always up to date" is a promise we cannot keep for every change on the day it happens, and misleading claims are
+a risk under the Competition Act and the Québec Consumer Protection Act [from memory; for docs/legal-review.md].
+3) Owners trust a person and an official source more than AI for legal matters. AI may be named where it is used
+and helps the customer (drafting a support reply that a person sends), never as a guarantee about the law.
+
+**Never:** "conforme à 100 %", "compliant", "toujours à jour" / "always up to date", "grâce à l'IA" / "powered by AI" as a promise about the law, "approuvé par la CNESST", "valid", any government look (brief). Always:
 « Information et outils, et non avis juridiques » / "Information and tools, not legal advice".
 
 ## 7. 12-week calendar (from 2026-12-14)
@@ -424,3 +437,5 @@ LNT art. 81.19, prevention mechanisms from 2025-10-01, OQLF at 25 employees), do
   if eligible. Build items B1 to B10 proposed for the roadmap. Targets revised: pilots by end of January through the
   pilot page, 10 paying by end of May instead of end of March, 100 by end of 2027 kept as a stretch (40 to 100 honest
   range). Owner time down to about 1 to 2 hours a week. Proposed to John: rolling pilot starts from mid-January.
+- 2026-12-14: Director decision on the owner's proposal to market "we use AI to always be up to date": no; say the
+  weekly check of official sources reviewed by a person instead (section 6).
