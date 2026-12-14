@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-overtime-pay",
+  "slugFr": "heures-supplementaires-ontario",
+  "group": "pay",
+  "order": 23,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Overtime pay", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures supplémentaires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-supplementaires" },
+    { "en": "Ontario: Your guide to the Employment Standards Act, Hours of work", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures de travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail" },
+    { "en": "Ontario: Information for Employees About Hours of Work and Overtime Pay (information sheet)", "fr": "Ontario : feuille d'information sur les heures de travail et les heures supplémentaires (version française)", "url": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-en-2024-12-12.pdf", "urlFr": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-fr-2024-12-12.pdf" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Overtime pay in Ontario: after 44 hours a week",
+    "description": "Most Ontario employees earn overtime at 1.5 times their regular rate after 44 hours in a work week. Banked time and averaging need a written or electronic agreement. Here is what to get signed.",
+    "answer": "For most employees, full-time or part-time, overtime starts after 44 hours in a work week and is paid at 1½ times the regular rate. There is no daily overtime under the ESA unless a contract says so. You and an employee cannot agree that they give up overtime pay; such an agreement is void. Banked time and averaging hours over several weeks are allowed only with an agreement made in writing or electronically.",
+    "who": [
+      "Most employees, whether hourly, on a fixed salary, paid by the piece or on commission. A fixed salary covers the hours up to 44 a week only.",
+      "Managers and supervisors whose work is managerial or supervisory do not qualify, even if they sometimes do other tasks. Many other jobs are exempt or have a higher threshold: check Ontario's special rules tool."
+    ],
+    "steps": [
+      "Count the hours worked in each work week and pay every hour after 44 at 1½ times the regular rate. For a fixed salary, the regular rate is the weekly salary divided by 44.",
+      "If an employee will bank overtime instead of being paid, put it in a written or electronic agreement: 1½ hours of paid time off per overtime hour, taken within 3 months, or within 12 months if the employee agrees in writing or electronically.",
+      "To average hours over 2 to 4 weeks, sign a written or electronic averaging agreement. Without a union it must have an expiry date no more than 2 years after it takes effect, and neither side can revoke it early unless both agree in writing or electronically.",
+      "If someone will work more than 8 hours a day or 48 hours a week, first give them the latest Ontario information sheet on hours of work and overtime pay, then sign an agreement that says they received it. Overtime is still owed.",
+      "Keep every signed agreement. If the job ends before banked time is taken, pay the overtime no later than 7 days after the job ends or the next regular pay day, whichever is later."
+    ],
+    "notes": [
+      "You cannot lower an employee's regular rate in a week with overtime to reduce the overtime pay.",
+      "Paid or unpaid meal breaks are not hours of work and do not count toward overtime, according to Ontario's hours of work guide."
+    ],
+    "nextText": "Answer a few questions in the free quiz to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Heures supplémentaires en Ontario : après 44 heures par semaine",
+    "description": "En Ontario, la plupart des personnes employées sont payées 1,5 fois leur taux normal après 44 heures dans une semaine de travail. La banque de temps et l'établissement d'une moyenne exigent une entente écrite ou électronique.",
+    "answer": "Pour la plupart des personnes employées, à temps plein ou à temps partiel, les heures supplémentaires commencent après 44 heures dans une semaine de travail et sont payées à 1,5 fois le taux normal. La LNE ne prévoit pas d'heures supplémentaires par jour, sauf si un contrat le prévoit. Vous ne pouvez pas convenir avec une personne qu'elle renonce au paiement des heures supplémentaires; une telle entente est nulle. La banque de temps et la moyenne des heures sur plusieurs semaines sont permises seulement avec une entente écrite ou électronique.",
+    "who": [
+      "La plupart des personnes employées, payées à l'heure, à salaire fixe, à la pièce ou à commission. Un salaire fixe couvre seulement les heures jusqu'à 44 par semaine.",
+      "Les personnes qui occupent un poste de gestion ou de supervision n'y ont pas droit si leur travail est de gestion ou de supervision, même si elles font parfois d'autres tâches. Beaucoup d'autres postes sont exemptés ou ont un seuil plus élevé : consultez l'outil des règles particulières de l'Ontario."
+    ],
+    "steps": [
+      "Comptez les heures travaillées dans chaque semaine de travail et payez chaque heure après 44 à 1,5 fois le taux normal. Pour un salaire fixe, le taux normal est le salaire hebdomadaire divisé par 44.",
+      "Si une personne met ses heures supplémentaires en banque au lieu d'être payée, faites-le par entente écrite ou électronique : 1,5 heure de congé payé par heure supplémentaire, prise dans les 3 mois, ou dans les 12 mois si la personne l'accepte par écrit ou électroniquement.",
+      "Pour faire la moyenne des heures sur 2 à 4 semaines, signez une entente écrite ou électronique d'établissement d'une moyenne. Sans syndicat, elle doit prévoir une date d'expiration au plus 2 ans après son entrée en vigueur, et aucune partie ne peut l'annuler avant, sauf si les deux l'acceptent par écrit ou électroniquement.",
+      "Si une personne doit travailler plus de 8 heures par jour ou 48 heures par semaine, remettez-lui d'abord la plus récente feuille d'information de l'Ontario sur les heures de travail et les heures supplémentaires, puis signez une entente où elle confirme l'avoir reçue. Les heures supplémentaires restent dues.",
+      "Gardez chaque entente signée. Si l'emploi prend fin avant que la banque de temps soit prise, payez les heures supplémentaires au plus tard 7 jours après la fin de l'emploi ou le jour de paie suivant, selon la date la plus tardive."
+    ],
+    "notes": [
+      "Vous ne pouvez pas baisser le taux normal d'une personne pendant une semaine où elle fait des heures supplémentaires pour réduire leur paiement.",
+      "Selon le guide de l'Ontario sur les heures de travail, les pauses-repas, payées ou non, ne sont pas des heures de travail et ne comptent pas dans les heures supplémentaires."
+    ],
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

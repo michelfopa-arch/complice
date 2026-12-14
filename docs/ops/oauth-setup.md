@@ -43,7 +43,7 @@ Use a Google account for the business (not a personal one if you can avoid it).
 5. **Data access** > **Add or remove scopes**: tick only `openid` and `.../auth/userinfo.email`. **Update**, **Save**.
    Nothing else: no profile, no Drive, no contacts. With only these scopes Google needs no app verification.
 6. **Audience**: while the site is private, leave it in **Testing** and add your own Google address under **Test
-   users** (only test users can sign in). On launch day click **Publish app** (In production).
+   users** (only test users can sign in). Done 2026-12-14: published (In production), open to everyone like Microsoft.
 7. **Clients** > **Create client**:
    - Application type: **Web application**. Name: `Complice web`.
    - Authorized JavaScript origins: none needed.
