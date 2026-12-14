@@ -20,7 +20,7 @@
                 var text = new GuideText(T, page);
                 <li class="mb-3">
                     <a class="fw-semibold text-brand" href="/@culture@UserGuide.PathFor(page, culture)">@text.Title</a>
-                    <div class="small text-muted">@text.Purpose</div>
+                    <div class="small text-muted">@text.Html(text.Purpose)</div>
                 </li>
             }
         </ol>
