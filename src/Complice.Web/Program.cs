@@ -115,9 +115,12 @@ builder.Services.AddRateLimiter(options =>
             : RateLimitPartition.GetFixedWindowLimiter(
                 context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = requestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+    // Sign-in, codes and invitations: 10 a minute per address (RateLimits:SignInPerMinute). The local test app raises it:
+    // its browser paths sign in many test people from one address, and crossed the limit depending on timing.
+    var signInPerMinute = builder.Configuration.GetValue("RateLimits:SignInPerMinute", 10);
     options.AddPolicy("signin", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = signInPerMinute, Window = TimeSpan.FromMinutes(1) }));
     // Employee signing links: a whole team may sign from one workplace network at a staff meeting.
     // The token is 256 random bits, so this is only a brake, not a guard against guessing.
     options.AddPolicy("signing", context => RateLimitPartition.GetFixedWindowLimiter(
