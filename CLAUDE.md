@@ -50,6 +50,18 @@ a commit that passed the release check is deployed. The site stays private (noin
   development, and readjust the plan: reorder, split, add or drop items, and say why in a few lines.
 - At the start of each working day, before building, Claude reviews the plan: what shipped, what was learned, and
   whether the order still holds. Changes go into the roadmap with the reason.
+- The owner is informed, never asked, through the private page "Director's reports" (docs/private/director-reports.html, kept out of git,
+  published as a private artifact and linked from the roadmap). Claude adds a dated entry:
+  - **Each Friday:** what went live this week, what is planned next week with target dates, decisions taken and why,
+    risks, and anything the owner must do (also on docs/owner-tasks.html).
+  - **Before a named release (R1 pilot, R2 launch, later ones):** what goes live, the date, and the release notes
+    in docs/releases/. After it: done or not, and anything that went wrong.
+  - **The same day:** an outage, a security problem, data lost, or a change of a release date.
+  - Customers learn of changes through the app's news and the policy update emails (#72), never from this page.
+  - The law watch posts a weekly summary on a public GitHub issue (only public sources, emailed by GitHub);
+    Claude answers there with what will change in our public guides.
+- The GitHub repository is public. Security findings stay in docs/private/ (ignored by git) until they are fixed and
+  deployed; private business details, owner tasks and Director's reports never go in GitHub issues.
 
 ## Where things are kept
 
