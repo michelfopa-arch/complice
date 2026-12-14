@@ -5192,6 +5192,102 @@
   <data name="HomeDescription__QC" xml:space="preserve">
     <value>Find which Québec workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
   </data>
+  <data name="AdminSupportTitle" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="AdminSupportHelp" xml:space="preserve">
+    <value>Messages to the support mailbox, contact-form messages and pilot applications, newest first. Reply drafts wait in the mailbox's Drafts folder: nothing is sent until a person sends it.</value>
+  </data>
+  <data name="AdminSupportOff" xml:space="preserve">
+    <value>The support agent is off on this site: Support:Mailbox is not set (scripts/azure-support-mailbox.ps1).</value>
+  </data>
+  <data name="AdminSupportAiOff" xml:space="preserve">
+    <value>AI drafts are off (Ai:Endpoint is not set): only acknowledgements are drafted.</value>
+  </data>
+  <data name="AdminSupportAllStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="AdminSupportAllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="AdminSupportFilter" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="AdminSupportStatus_new" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="AdminSupportStatus_drafted" xml:space="preserve">
+    <value>Draft ready</value>
+  </data>
+  <data name="AdminSupportStatus_answered" xml:space="preserve">
+    <value>Answered</value>
+  </data>
+  <data name="AdminSupportStatus_closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="AdminSupportCategory_howto" xml:space="preserve">
+    <value>How-to</value>
+  </data>
+  <data name="AdminSupportCategory_bug" xml:space="preserve">
+    <value>Bug</value>
+  </data>
+  <data name="AdminSupportCategory_billing" xml:space="preserve">
+    <value>Billing</value>
+  </data>
+  <data name="AdminSupportCategory_privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="AdminSupportCategory_complaint" xml:space="preserve">
+    <value>Complaint</value>
+  </data>
+  <data name="AdminSupportCategory_other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="AdminSupportSource_mail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="AdminSupportSource_contact" xml:space="preserve">
+    <value>Contact form</value>
+  </data>
+  <data name="AdminSupportSource_pilot" xml:space="preserve">
+    <value>Pilot application</value>
+  </data>
+  <data name="AdminSupportUrgent" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="AdminSupportAckOnly" xml:space="preserve">
+    <value>A person answers: acknowledgement only</value>
+  </data>
+  <data name="AdminSupportOpenMessage" xml:space="preserve">
+    <value>Open in Outlook</value>
+  </data>
+  <data name="AdminSupportOpenDraft" xml:space="preserve">
+    <value>Open the draft</value>
+  </data>
+  <data name="AdminSupportDraftAnswer" xml:space="preserve">
+    <value>Answer drafted</value>
+  </data>
+  <data name="AdminSupportDraftAck" xml:space="preserve">
+    <value>Acknowledgement drafted</value>
+  </data>
+  <data name="AdminSupportDraftFailed" xml:space="preserve">
+    <value>Draft failed ({0} tries): {1}</value>
+  </data>
+  <data name="AdminSupportSeeMessage" xml:space="preserve">
+    <value>See the message</value>
+  </data>
+  <data name="AdminSupportMark_new" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="AdminSupportMark_answered" xml:space="preserve">
+    <value>Mark answered</value>
+  </data>
+  <data name="AdminSupportMark_closed" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AdminSupportBugs" xml:space="preserve">
+    <value>Bugs reported: {0} open</value>
+  </data>
   <data name="VideoTitle" xml:space="preserve">
     <value>In a video</value>
   </data>

@@ -191,6 +191,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["auth.SigningToken"] = "the employee opens the link without signing in",
         ["billing.StripeEvent"] = "Stripe's webhook has no business in the session",
         ["ops.ContactMessage"] = "operator inbox; the business is only a note",
+        ["ops.SupportTicket"] = "operator inbox of the support agent (roadmap #80); the business is only a note, never shown to businesses",
         ["ops.ReminderLog"] = "the reminder worker runs for every business",
         ["ops.TrialEmail"] = "the reminder worker sends the trial emails for every business",
         ["ops.PolicyUpdateEmail"] = "the reminder worker sends the policy update notices for every business (roadmap #72)",

@@ -1218,6 +1218,18 @@ step('Admin: pilot applications', async () => {
   check(first.includes(`${business} Pilote`) && first.includes('20 to 49') && first.includes('Restaurant'), 'the pilot application is not first on the admin page');
 }, ['Admin page for an operator', 'Pilot programme: banner, page and application']);
 
+// Roadmap #80: the support tickets section, off on a laptop (no Support:Mailbox: nothing calls Microsoft Graph or
+// Azure OpenAI), with its status and category filter. Only operators see the admin page ('Admin page for an operator').
+step('Admin: support tickets', async () => {
+  const page = await open(owner.context, '/en/admin');
+  const section = page.locator('#support');
+  check(await section.count() === 1, 'the admin page has no support section');
+  check((await section.innerText()).includes('The support agent is off'), 'the support section does not say the agent is off');
+  await section.locator('select[name=ticketCategory]').selectOption('bug');
+  await Promise.all([page.waitForURL(/ticketCategory=bug/), section.locator('button[type=submit]').first().click()]);
+  check(await page.locator('#support select[name=ticketCategory]').inputValue() === 'bug', 'the support filter does not keep the category');
+}, ['Admin page for an operator']);
+
 step('Dashboard in French', async () => {
   const page = await open(owner.context, '/fr/app');
   check(await page.getAttribute('html', 'lang') === 'fr-CA', 'the French dashboard is not marked lang=fr');

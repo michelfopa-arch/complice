@@ -223,6 +223,116 @@
     }
 </section>
 
+@* Roadmap #80: support tickets, newest first. The reply drafts wait in the support mailbox; nothing is sent from here. *@
+<section class="mb-5" id="support">
+    <h2 class="h5">@T["AdminSupportTitle"]</h2>
+    <p class="small text-muted mb-2">@T["AdminSupportHelp"]</p>
+    @if (!Model.SupportAgentOn)
+    {
+        <p class="small alert alert-secondary py-1 px-2">@T["AdminSupportOff"]</p>
+    }
+    else if (!Model.SupportAiOn)
+    {
+        <p class="small alert alert-secondary py-1 px-2">@T["AdminSupportAiOff"]</p>
+    }
+    @{
+        var openBugs = Model.SupportTickets.Count(s => s.Category == "bug" && s.Status is "new" or "drafted");
+        string? Safe(string? link) => link is not null && link.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ? link : null;
+    }
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-end mb-3" action="#support">
+        <input type="hidden" name="search" value="@Model.Search" />
+        <select name="ticketStatus" class="form-select form-select-sm w-auto" aria-label="@T["AdminSupportAllStatuses"]">
+            <option value="">@T["AdminSupportAllStatuses"]</option>
+            @foreach (var s in Complice.Core.Support.SupportStatuses.All)
+            {
+                <option value="@s" selected="@(Model.TicketStatus == s)">@T["AdminSupportStatus_" + s]</option>
+            }
+        </select>
+        <select name="ticketCategory" class="form-select form-select-sm w-auto" aria-label="@T["AdminSupportAllCategories"]">
+            <option value="">@T["AdminSupportAllCategories"]</option>
+            @foreach (var c in Complice.Core.Support.SupportCategories.All)
+            {
+                <option value="@c" selected="@(Model.TicketCategory == c)">@T["AdminSupportCategory_" + c]</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminSupportFilter"]</button>
+        @if (openBugs > 0)
+        {
+            <a class="small ms-2" asp-page="/Admin/Index" asp-route-culture="@culture" asp-route-ticketCategory="bug" asp-fragment="support">@T["AdminSupportBugs", openBugs]</a>
+        }
+    </form>
+    @if (Model.SupportTickets.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    @foreach (var s in Model.SupportTickets)
+    {
+        var open = s.Status is "new" or "drafted";
+        <article class="border rounded p-3 mb-2 @(s.IsUrgent && open ? "border-danger" : open ? "border-warning" : "opacity-75")" id="ticket-@s.SupportTicketId">
+            <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                <div>
+                    <strong>#@s.SupportTicketId</strong>
+                    <span class="badge @(open ? "text-bg-warning" : "text-bg-light border")">@T["AdminSupportStatus_" + s.Status]</span>
+                    @if (s.IsUrgent)
+                    {
+                        <span class="badge text-bg-danger">@T["AdminSupportUrgent"]</span>
+                    }
+                    <strong>@T["AdminSupportCategory_" + s.Category]</strong>
+                    · @T["AdminSupportSource_" + s.Source] · @(s.FromName is null ? s.FromAddress : $"{s.FromName} <{s.FromAddress}>")
+                    · @(s.JurisdictionCode ?? "?") · @s.Culture.ToUpperInvariant()
+                    @if (s.TenantId is { } tenant)
+                    {
+                        <span class="text-muted">· @T["AdminFromBusiness", tenant]</span>
+                    }
+                </div>
+                <span class="text-muted">@When(s.ReceivedUtc)</span>
+            </div>
+            @if (s.Subject is { Length: > 0 } subject)
+            {
+                <p class="mb-1 mt-2 fw-semibold small">@subject</p>
+            }
+            <p class="mb-2 @(s.Subject is { Length: > 0 } ? "" : "mt-2") small">@s.Excerpt</p>
+            <p class="small text-muted mb-2">
+                @if (s.AckOnly)
+                {
+                    <span>@T["AdminSupportAckOnly"]</span>
+                }
+                @if (s.DraftKind is { } kind)
+                {
+                    <span>· @T[kind == "A" ? "AdminSupportDraftAnswer" : "AdminSupportDraftAck"]</span>
+                }
+                else if (s.DraftAttempts > 0)
+                {
+                    <span class="text-danger">· @T["AdminSupportDraftFailed", s.DraftAttempts, s.DraftError ?? "-"]</span>
+                }
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (Safe(s.WebLink) is { } link)
+                {
+                    <a class="btn btn-sm btn-outline-primary" href="@link" target="_blank" rel="noopener noreferrer">@T["AdminSupportOpenMessage"]</a>
+                }
+                @if (open && Safe(s.DraftWebLink) is { } draft)
+                {
+                    <a class="btn btn-sm btn-primary" href="@draft" target="_blank" rel="noopener noreferrer">@T["AdminSupportOpenDraft"]</a>
+                }
+                @if (s.ContactMessageId is not null || s.PilotApplicationId is not null)
+                {
+                    <a class="btn btn-sm btn-outline-secondary" href="#@(s.ContactMessageId is not null ? "messages" : "pilot")">@T["AdminSupportSeeMessage"]</a>
+                }
+                @foreach (var status in Complice.Core.Support.SupportStatuses.Settable.Where(x => x != s.Status && !(x == "new" && s.Status == "drafted")))
+                {
+                    <form method="post" asp-page-handler="Ticket" asp-route-culture="@culture" asp-route-search="@Model.Search"
+                          asp-route-ticketStatus="@Model.TicketStatus" asp-route-ticketCategory="@Model.TicketCategory">
+                        <input type="hidden" name="id" value="@s.SupportTicketId" />
+                        <input type="hidden" name="status" value="@status" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">@T["AdminSupportMark_" + status]</button>
+                    </form>
+                }
+            </div>
+        </article>
+    }
+</section>
+
 <section class="mb-5" id="messages">
     <h2 class="h5">@T["AdminMessagesTitle"]</h2>
     @if (Model.Messages.Count == 0)

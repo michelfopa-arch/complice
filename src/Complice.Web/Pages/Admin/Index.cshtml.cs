@@ -12,15 +12,25 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.Admin;
 
 /// <summary>
-/// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, contact messages, pilot applications (roadmap #58),
+/// The admin page for the people who run Complice (roadmap #17): counts, businesses and their plans, support tickets (roadmap #80), contact messages, pilot applications (roadmap #58),
 /// suggested questions, failed emails, usage counts and logged errors (roadmap #19). Anyone who is not on Operator:Emails gets "not found", so the page does not
 /// reveal that it exists. Signing in is required by the /Admin folder convention.
 /// </summary>
-public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, MonitoringData monitoring, OperatorOptions operators, Complice.Core.Auth.SignInProviders providers, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, Complice.Core.Support.SupportTicketData support,
+    Complice.Core.Support.SupportOptions supportOptions, Complice.Core.Support.AiOptions aiOptions, MonitoringData monitoring, OperatorOptions operators,
+    Complice.Core.Auth.SignInProviders providers, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "AdminMessage";
 
     [BindProperty(SupportsGet = true)] public string? Search { get; set; }
+
+    /// <summary>Support tickets filter (roadmap #80): a status and a category, or all.</summary>
+    [BindProperty(SupportsGet = true)] public string? TicketStatus { get; set; }
+    [BindProperty(SupportsGet = true)] public string? TicketCategory { get; set; }
+
+    public IReadOnlyList<Complice.Core.Support.AdminSupportTicket> SupportTickets { get; private set; } = [];
+    public bool SupportAgentOn => supportOptions.AgentEnabled;
+    public bool SupportAiOn => aiOptions.Enabled;
 
     public AdminOverview? Overview { get; private set; }
     public IReadOnlyList<AdminBusiness> Businesses { get; private set; } = [];
@@ -54,6 +64,7 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
         Message = TempData[MessageKey] as string;
         Overview = await admin.OverviewAsync(cancellationToken);
         Businesses = await admin.BusinessesAsync(Search, cancellationToken: cancellationToken);
+        SupportTickets = await support.AdminListAsync(TicketStatus, TicketCategory, cancellationToken: cancellationToken);
         Messages = await admin.MessagesAsync(cancellationToken: cancellationToken);
         Suggestions = await admin.SuggestionsAsync(cancellationToken: cancellationToken);
         PilotApplications = await pilot.ListAsync(cancellationToken: cancellationToken);
@@ -76,6 +87,13 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
     {
         if (!AdminData.MessageStatuses.Contains(status)) return BadRequest();
         return Back(await admin.SetMessageStatusAsync(id, status, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "messages");
+    }
+
+    /// <summary>Marks a support ticket answered or closed, or opens it again (roadmap #80).</summary>
+    public async Task<IActionResult> OnPostTicketAsync(int id, string status, CancellationToken cancellationToken)
+    {
+        if (!Complice.Core.Support.SupportStatuses.Settable.Contains(status)) return BadRequest();
+        return Back(await support.SetStatusAsync(id, status, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "support");
     }
 
     public async Task<IActionResult> OnPostSuggestionAsync(int id, string status, string? publishedPath, CancellationToken cancellationToken)
@@ -103,6 +121,6 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
     private IActionResult Back(string key, string fragment)
     {
         TempData[MessageKey] = t[key].Value;
-        return RedirectToPage(null, null, new { culture = Culture, search = Search }, fragment);
+        return RedirectToPage(null, null, new { culture = Culture, search = Search, ticketStatus = TicketStatus, ticketCategory = TicketCategory }, fragment);
     }
 }

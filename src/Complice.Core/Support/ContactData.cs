@@ -12,12 +12,31 @@ public sealed record ContactMessage(
     string JurisdictionCode, string Culture, string Topic, string Email, string? Name, string Message,
     string? PagePath = null, int? UserId = null, int? TenantId = null, string? Reference = null);
 
-/// <summary>The support address that receives contact-form notices. Empty: messages are stored only.</summary>
+/// <summary>
+/// The support address that receives contact-form notices (Email; empty: messages are stored only), and the support
+/// agent (roadmap #80): the mailbox it reads through Microsoft Graph, how often, and the sender of its drafts per
+/// province. No Mailbox: the agent is off (laptops and tests never call Graph).
+/// </summary>
 public sealed class SupportOptions
 {
     public const string SectionName = "Support";
 
     public string? Email { get; set; }
+
+    /// <summary>The Microsoft 365 mailbox the agent reads, for example support@complicequebec.ca. Empty: the agent is off.</summary>
+    public string? Mailbox { get; set; }
+
+    /// <summary>Minutes between two reads of the mailbox (at least 5).</summary>
+    public int PollMinutes { get; set; } = 15;
+
+    /// <summary>
+    /// The sender of the reply drafts per province, for example "ON" → "support@compliceontario.ca", so an Ontario
+    /// sender gets the answer from the Ontario domain. Needs "send from aliases" in Exchange Online
+    /// (scripts/azure-support-mailbox.ps1 -ReplyFromAlias). Empty: drafts are from the mailbox itself.
+    /// </summary>
+    public Dictionary<string, string> ReplyFrom { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public bool AgentEnabled => !string.IsNullOrWhiteSpace(Mailbox);
 }
 
 /// <summary>The help page's contact form (roadmap #15): ops.ContactMessage, with caps per address and per site.</summary>
