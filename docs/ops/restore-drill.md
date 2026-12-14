@@ -85,7 +85,7 @@ active jurisdictions. The copy was deleted; no drill database and no laptop fire
 | Restore time (RTO), bad data change | not set in numbers | **2 min** for the restore itself (tiny database: 454 rows). A real restore adds the swap below (untested): estimate 15-30 min with the provision and deploy runs. Restore time grows with database size: re-measure monthly |
 | Data loss (RPO), bad data change | restore to just before the problem | Down to the chosen second; the copy held nothing after its restore point. Not shown today: a write in the last minutes before the restore point (no writes happened between 01:30 and 15:20 UTC). Next drill: write a known row (for example a contact message) a few minutes before the restore point and look for it |
 | RPO / RTO, region loss | "hours, up to about an hour of data lost" (go-live runbook) | **Not tested.** Geo-restore and storage failover are from memory |
-| Long-term backups | weekly 5 weeks, monthly 12 months, yearly 7 years | Set by provision; **not restored** (the first weekly copy may not exist yet) |
+| Long-term backups | weekly 5 weeks, monthly 12 months, yearly 7 years | Policy read today: P5W, P12M, P7Y (the drill prints it); **not restored** (the first weekly copy may not exist yet) |
 | Files | soft delete 30 days, versioning, GRS | Settings confirmed; a deleted blob restored with identical content |
 | Quarterly restore test (brief) | quarterly | Monthly in the runbook; first done 2026-12-14 |
 

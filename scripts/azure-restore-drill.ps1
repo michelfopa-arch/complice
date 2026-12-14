@@ -84,6 +84,8 @@ if (-not $SkipDatabase) {
     $pitText = $pit.ToString("yyyy-MM-ddTHH:mm:ssZ")
     $drill = "Complice-drill-" + $nowUtc.ToString("yyyyMMddHHmm")
     Assert-DrillName $drill
+    $ltr = Invoke-AzChecked sql db ltr-policy show --server $n.SqlServer --resource-group $rg --name $n.Database -o json | ConvertFrom-Json
+    Write-Host "  Long-term backups: weekly $($ltr.weeklyRetention), monthly $($ltr.monthlyRetention), yearly $($ltr.yearlyRetention) (plan: P5W, P12M, P7Y)" -ForegroundColor DarkGray
     Write-Host "  Source tier $($source.sku); earliest restore point $($earliest.ToString('yyyy-MM-ddTHH:mm:ssZ')); restoring to $pitText into $drill" -ForegroundColor DarkGray
 
     # Filtered here, not in --query: az is a .cmd and cmd.exe mangles parentheses.
