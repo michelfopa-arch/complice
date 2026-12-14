@@ -20,6 +20,7 @@ a commit that passed the release check is deployed. The site stays private (noin
   | Marketing and content | Clio (`/bmad-creative-agent-director`) | video and YouTube scripts, titles and hooks, explainer visuals, training videos, brand voice |
   | Product, launch and release planning | John (`/bmad-agent-pm`) | go-to-market plan, launch steps, pricing pages, release plan (what goes in each release, release notes); writes under docs/releases/ |
   | Market research | Mary (`/bmad-agent-analyst`) | competitors, search demand, who buys and why |
+  | Content writer | a writer with the content brief (added 2026-12-14; no BMad agent exists for it) | new free guides every week, topics from Mary's search demand, every legal statement with an official source; the guides are the blog (no separate blog); writes guide files and their tests |
   | Design | Sally (`/bmad-agent-ux-designer`) | screens, the brand kit, the website look |
   | Tickets | Sofia (`/bmad-agent-po`) | splitting roadmap items into stories when one is too big |
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
