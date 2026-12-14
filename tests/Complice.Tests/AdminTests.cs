@@ -115,4 +115,73 @@ public class AdminTests : IAsyncLifetime
         Assert.False(options.IsOperator(null));
         Assert.False(new OperatorOptions().IsOperator("owner@example.com"));
     }
+
+    private static readonly Func<string, bool> MicrosoftOn = name => name == SignInMethods.Microsoft;
+    private static readonly Func<string, bool> NoProvider = _ => false;
+
+    [Fact]
+    public void The_admin_page_requires_Microsoft_sign_in_by_default()
+    {
+        var options = new OperatorOptions { Emails = ["owner@example.com"] };
+        Assert.Equal(SignInMethods.Microsoft, options.SignInMethod);
+        Assert.Equal(SignInMethods.Microsoft, options.RequiredMethod(MicrosoftOn));
+
+        Assert.True(options.MayOpenAdmin("owner@example.com", SignInMethods.Microsoft, MicrosoftOn));
+        Assert.True(options.MayOpenAdmin("OWNER@example.com", "microsoft", MicrosoftOn));
+        Assert.False(options.MayOpenAdmin("owner@example.com", SignInMethods.Email, MicrosoftOn));
+        Assert.False(options.MayOpenAdmin("owner@example.com", SignInMethods.Google, MicrosoftOn));
+        Assert.False(options.MayOpenAdmin("owner@example.com", null, MicrosoftOn));   // a cookie from before the method was kept
+        Assert.False(options.MayOpenAdmin("other@example.com", SignInMethods.Microsoft, MicrosoftOn));
+        Assert.False(options.RequiredMethodMissing(MicrosoftOn));
+    }
+
+    [Fact]
+    public void Any_method_is_accepted_when_set_so_or_when_the_required_provider_is_not_configured()
+    {
+        var any = new OperatorOptions { Emails = ["owner@example.com"], SignInMethod = "any" };
+        Assert.Null(any.RequiredMethod(MicrosoftOn));
+        Assert.True(any.MayOpenAdmin("owner@example.com", SignInMethods.Email, MicrosoftOn));
+        Assert.True(any.MayOpenAdmin("owner@example.com", null, MicrosoftOn));
+        Assert.False(any.MayOpenAdmin("other@example.com", SignInMethods.Email, MicrosoftOn));
+        Assert.False(any.RequiredMethodMissing(NoProvider));
+
+        // No Microsoft sign-in on this app: the operator is not locked out, and the start-up error says so.
+        var unconfigured = new OperatorOptions { Emails = ["owner@example.com"] };
+        Assert.Null(unconfigured.RequiredMethod(NoProvider));
+        Assert.True(unconfigured.MayOpenAdmin("owner@example.com", SignInMethods.Email, NoProvider));
+        Assert.True(unconfigured.RequiredMethodMissing(NoProvider));
+        Assert.False(new OperatorOptions().RequiredMethodMissing(NoProvider));   // no operator at all: nothing to say
+    }
+
+    [Fact]
+    public void The_operator_sign_in_email_says_who_when_how_and_from_where()
+    {
+        var email = OperatorSignInAlert.Build("owner@example.com", SignInMethods.Email, new DateTime(2026, 12, 14, 15, 4, 0, DateTimeKind.Utc),
+            "203.0.113.9", "Mozilla/5.0 <script>", "compliceontario.ca");
+        Assert.Equal("[Complice] Operator sign-in (emailed code or link) at 2026-12-14 15:04 UTC", email.Subject);
+        foreach (var part in new[] { "owner@example.com", "203.0.113.9", "compliceontario.ca", "Mozilla/5.0" })
+        {
+            Assert.Contains(part, email.TextBody);
+            Assert.Contains(part, email.HtmlBody);
+        }
+        Assert.DoesNotContain("<script>", email.HtmlBody);
+        Assert.Contains("Address: unknown", OperatorSignInAlert.Build("owner@example.com", SignInMethods.Microsoft, DateTime.UtcNow, null, null, null).TextBody);
+    }
+
+    [Fact]
+    public async Task The_operator_sign_in_email_is_queued_once_to_each_operator_address()
+    {
+        var operators = new OperatorOptions { Emails = [Email("op1"), $" {Email("op1").ToUpperInvariant()} ", Email("op2"), " "] };
+        var queued = await new OperatorEmails(Connections, operators).QueueAsync(
+            OperatorSignInAlert.Build(Email("op1"), SignInMethods.Microsoft, DateTime.UtcNow, "203.0.113.9", "test", "localhost"));
+        Assert.Equal(2, queued);
+
+        await using var connection = await Connections.OpenAsync();
+        var rows = (await connection.QueryAsync<(string ToAddress, string Subject)>(
+            "SELECT ToAddress, Subject FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern", new { Pattern = $"%-{_suffix}@test.complice.local" })).ToList();
+        Assert.Equal(2, rows.Count);
+        Assert.All(rows, r => Assert.StartsWith("[Complice] Operator sign-in (Microsoft)", r.Subject));
+        Assert.Equal(0, await new OperatorEmails(Connections, new OperatorOptions()).QueueAsync(
+            OperatorSignInAlert.Build("x@example.com", SignInMethods.Email, DateTime.UtcNow, null, null, null)));
+    }
 }

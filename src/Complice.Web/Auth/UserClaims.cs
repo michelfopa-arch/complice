@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using Complice.Core.Admin;
 using Complice.Core.Auth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -18,16 +19,48 @@ public static class UserClaims
     /// <summary>How long the cookie is trusted before the user's business and role are read again.</summary>
     public static readonly TimeSpan RecheckAfter = TimeSpan.FromMinutes(1);
 
+    /// <summary>How the session was opened (<see cref="SignInMethods"/>): the admin page may require one.</summary>
+    public const string MethodType = "complice:method";
+
     private const string CheckedKey = "complice:checked";
 
-    public static Task SignInAsync(HttpContext context, SignedInUser user)
+    /// <summary>
+    /// Writes the cookie. <paramref name="method"/>: how the person just proved who they are (<see cref="SignInMethods"/>);
+    /// null when the cookie is only rewritten for a session already open (a new business, a client opened, an email
+    /// changed), which keeps the method the session was opened with. An operator's new sign-in is emailed to the operators.
+    /// </summary>
+    public static async Task SignInAsync(HttpContext context, SignedInUser user, string? method = null)
     {
         var properties = new AuthenticationProperties { IsPersistent = true };
         properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
-        return context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, Principal(user), properties);
+        var sessionMethod = method ?? Method(context.User);
+        await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, Principal(user, sessionMethod), properties);
+        if (method is not null) await AlertOperatorSignInAsync(context, user.Email, method);
     }
 
-    public static ClaimsPrincipal Principal(SignedInUser user)
+    /// <summary>The method the session was opened with; null for a cookie written before it was recorded.</summary>
+    public static string? Method(ClaimsPrincipal user) => user.FindFirstValue(MethodType);
+
+    private static async Task AlertOperatorSignInAsync(HttpContext context, string email, string method)
+    {
+        var services = context.RequestServices;
+        if (!services.GetRequiredService<OperatorOptions>().IsOperator(email)) return;
+        try
+        {
+            var alert = OperatorSignInAlert.Build(email, method, DateTime.UtcNow, context.Connection.RemoteIpAddress?.ToString(),
+                context.Request.Headers.UserAgent.ToString(), context.Request.Host.Host);
+            if (await services.GetRequiredService<OperatorEmails>().QueueAsync(alert, context.RequestAborted) > 0)
+                services.GetRequiredService<Complice.Core.Email.OutboxSignal>().Notify();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // The sign-in itself stands; the failure is logged as an error, which is emailed to the operator too.
+            services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(UserClaims))
+                .LogError(ex, "Could not queue the operator sign-in email.");
+        }
+    }
+
+    public static ClaimsPrincipal Principal(SignedInUser user, string? method = null)
     {
         var claims = new List<Claim>
         {
@@ -40,6 +73,7 @@ public static class UserClaims
         if (user.TenantId is { } tenantId) claims.Add(new(TenantIdType, tenantId.ToString(CultureInfo.InvariantCulture)));
         if (user.ClientName is { } clientName) claims.Add(new(ClientNameType, clientName));
         if (user.HasPractice) claims.Add(new(PracticeType, "1"));
+        if (method is not null) claims.Add(new(MethodType, method));
         return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
     }
 
@@ -69,7 +103,7 @@ public static class UserClaims
         if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role
             || principal.FindFirstValue(ClaimTypes.Email) != user.Email || ClientName(principal) != user.ClientName
             || HasPractice(principal) != user.HasPractice)
-            context.ReplacePrincipal(Principal(user));
+            context.ReplacePrincipal(Principal(user, Method(principal)));
         context.Properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
         context.ShouldRenew = true;
     }

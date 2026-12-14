@@ -105,7 +105,9 @@ if (-not $storageExists) {
     Invoke-Az storage account create --name $n.Storage --resource-group $rg --location $n.Location --sku Standard_GRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false --https-only true | Out-Null
 }
 # Geo-redundant: the copy lives in the paired region, Canada East, so files never leave Canada.
-Invoke-Az storage account update --name $n.Storage --resource-group $rg --sku Standard_GRS --min-tls-version TLS1_2 --allow-blob-public-access false --https-only true | Out-Null
+# Microsoft Entra sign-in only (the app's managed identity, "az ... --auth-mode login" in the scripts): the account
+# keys and SAS signed with them are refused. In the portal, browse the containers with "Microsoft Entra user account".
+Invoke-Az storage account update --name $n.Storage --resource-group $rg --sku Standard_GRS --min-tls-version TLS1_2 --allow-blob-public-access false --https-only true --allow-shared-key-access false | Out-Null
 Invoke-Az storage account blob-service-properties update --account-name $n.Storage --resource-group $rg --enable-delete-retention true --delete-retention-days 30 --enable-container-delete-retention true --container-delete-retention-days 30 --enable-versioning true | Out-Null
 # Versioning keeps every old version forever unless a rule removes it: a deleted document must really go
 # (account closure, retention). Old versions are deleted 30 days after they stop being current.
@@ -143,6 +145,23 @@ if (-not $vaultExists) {
 $vaultScope = Invoke-Az keyvault show --name $n.KeyVault --resource-group $rg --query id -o tsv
 Grant-Role $me.id "User" "Key Vault Secrets Officer" $vaultScope
 Grant-Role $principalId "ServicePrincipal" "Key Vault Secrets User" $vaultScope
+# The sign-in keys of the app (container "dataprotection") are stored wrapped by this RSA key: reading the blob alone
+# is not enough to use them. The app may only wrap and unwrap with it (Crypto User on this key, not on the vault).
+$wrappingKey = "DataProtectionKey"
+Grant-Role $me.id "User" "Key Vault Crypto Officer" $vaultScope
+$keyExists = Invoke-AzQuiet keyvault key show --vault-name $n.KeyVault --name $wrappingKey --query key.kid -o tsv --only-show-errors
+if (-not $keyExists) {
+    # A role just granted can take a few minutes to apply: try again for up to 5 minutes.
+    for ($try = 1; -not $keyExists; $try++) {
+        $keyExists = Invoke-AzQuiet keyvault key create --vault-name $n.KeyVault --name $wrappingKey --kty RSA --size 3072 --ops wrapKey unwrapKey --query key.kid -o tsv --only-show-errors
+        if (-not $keyExists) {
+            if ($try -ge 20) { throw "Could not create the key $wrappingKey in $($n.KeyVault) (role Key Vault Crypto Officer not applied yet?). Run the script again in a few minutes." }
+            Start-Sleep -Seconds 15
+        }
+    }
+}
+Grant-Role $principalId "ServicePrincipal" "Key Vault Crypto User" "$vaultScope/keys/$wrappingKey"
+$vaultUri = (Invoke-Az keyvault show --name $n.KeyVault --resource-group $rg --query properties.vaultUri -o tsv).TrimEnd('/')
 
 Write-Step "Azure SQL $($n.SqlServer) / $($n.Database)"
 $sqlExists = Invoke-AzQuiet sql server show --name $n.SqlServer --resource-group $rg --query name -o tsv --only-show-errors
@@ -221,6 +240,8 @@ $settings = @(
     "Storage__BlobServiceUri=https://$($n.Storage).blob.core.windows.net",
     "Storage__BlobContainer=files",
     "DataProtection__BlobUri=https://$($n.Storage).blob.core.windows.net/dataprotection/keys.xml",
+    # Without a version: new keys are wrapped with the key's latest version; each stored key names the version it used.
+    "DataProtection__KeyVaultKeyUri=$vaultUri/keys/$wrappingKey",
     "Email__Provider=AzureCommunicationServices",
     "Email__AcsEndpoint=https://$($acs.hostName)",
     # The default sender (operator emails) and one per province, so no province ever falls back to another's domain.

@@ -40,6 +40,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(configuration.GetSection(Complice.Core.Support.SupportOptions.SectionName).Get<Complice.Core.Support.SupportOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Support.PilotOptions.SectionName).Get<Complice.Core.Support.PilotOptions>() ?? new());
         services.AddSingleton(configuration.GetSection(Complice.Core.Admin.OperatorOptions.SectionName).Get<Complice.Core.Admin.OperatorOptions>() ?? new());
+        services.AddSingleton<Complice.Core.Admin.OperatorEmails>();
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
