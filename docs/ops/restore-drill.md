@@ -125,5 +125,8 @@ Region loss: see the go-live runbook, section 8. *Untested, from memory.*
 - Prove the RPO end to end: a known row written minutes before the restore point, found in the copy.
 - Restore one long-term backup once the first weekly one exists (`az sql db ltr-backup list` / `restore`).
 - Try steps 2-6 once on a throw-away copy before launch, or accept them as untested in the go/no-go.
-- Who may restore customer files: today nobody on the team has a data role on `files`; decide (Director) whether
-  a role is granted only when needed.
+- Who may restore customer files (Director decision 2026-12-14): nobody keeps a data role on `files`. A customer
+  file is restored only at that business's request: the owner grants Storage Blob Data Contributor on `files` for
+  the restore, the version is copied back, and the role is removed the same day. Noted in the incident log.
+- Next drill (DevOps, before the go/no-go): write a known row first to prove the data-loss window, and try steps
+  2-6 on a throw-away copy, so nothing in the real restore stays untested at launch.
