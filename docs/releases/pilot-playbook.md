@@ -18,8 +18,8 @@ here; the Director may refuse it). No deploys from Dec 24 to Jan 2, so no pilot 
 | The page and the pilot terms say the same thing | The page says "a 30-minute session" and "one 15-minute call at the end" (`PilotGet2`, `PilotAsk2`); the pilot terms say two calls of about 20 minutes. One of them must change before the first acceptance email. Recommended: change the 2 page lines to match the terms (a resource edit, both languages). |
 | Customer support is staffed (section 8) | The acceptance email is the first support conversation. |
 | An Ontario sender exists | support@compliceontario.ca is not created yet (#66). An Ontario pilot must not get mail from the Québec domain. Until it exists, accept Ontario pilots only once the address works. |
-| Stripe is live, or the pilots' trials run past R2 | Pilots choose a plan at the end. Before Stripe live (R2), "subscribe" leads to a test checkout. Rule: extend each pilot so its trial ends no earlier than 14 days after R2 goes live. |
-| Google sign-in | Google is in Testing mode until R2: only listed test users can use "Continue with Google". Tell pilots to use the email code or Microsoft, or add their address as a test user. |
+| Stripe is live | Done: Stripe takes real payments since 2026-12-13 (the owner tested a real payment). Pilots who choose a plan at the end pay through the normal page. |
+| Google sign-in | In Testing mode until launch. Director decision 2026-12-14: the day the first pilot is accepted, the owner clicks **Publish app** on the Google consent screen (openid and email only: no Google review needed). Until then pilots use the email code or Microsoft. |
 
 ## 2. Picking the pilots (about 5 minutes per application)
 
@@ -257,6 +257,21 @@ left it out as an unapproved price promise.
 If the Director decides on a discount anyway: put it in the pilot terms (new version date) before the first
 acceptance, not in a later email, so every pilot gets the same offer, and add it to docs/legal-review.md (price
 promise and testimonial disclosure).
+
+## Director decisions (2026-12-14)
+
+- **No pilot discount.** John's recommendation is accepted: when price is the blocker at the end call, extend that
+  pilot's trial with "Extend trial", business by business.
+- **The page follows the terms:** the pilot page texts change to two calls of about 20 minutes (developer task, with
+  the QA fixes).
+- **Ontario pilots wait** until support@compliceontario.ca receives mail (#66); Québec pilots can start now.
+- **The owner leads the two calls** (a person is needed; about 40 minutes per pilot). Picking, emails, weekly
+  questions and measures are the team's.
+- **Replies from support@:** until a support agent can use the mailbox, the team drafts every reply and the owner
+  sends it (about 10 minutes a day while pilots run). Giving the support agent its own access to that one mailbox is
+  a DevOps task the day the first pilot is accepted.
+- **R1 can end with 2 activated pilots** if the Québec one is among them. The out-of-date "legal texts are drafts"
+  criterion is removed (#78 replaced the drafts).
 
 ## Change log
 
