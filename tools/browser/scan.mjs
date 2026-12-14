@@ -127,7 +127,7 @@ async function crawl(context, seeds, area, max, site = base) {
 // Public pages, tool results, the employee signing page and the error pages.
 const anonymous = await browser.newContext({ ignoreHTTPSErrors: true });
 await crawl(anonymous, langs.flatMap(l => [
-  `/${l}`, `/${l}/help`, `/${l}/for-business-support`, `/${l}/for-accountants`, `/${l}/account/signin`, `/${l}/account/verify`, `/${l}/suggest-a-question`, `/${l}/news/subscribe`,
+  `/${l}`, `/${l}/help`, `/${l}/pilot`, `/${l}/for-business-support`, `/${l}/for-accountants`, `/${l}/account/signin`, `/${l}/account/verify`, `/${l}/suggest-a-question`, `/${l}/news/subscribe`,
   `/${l}/tools/vacation-pay-calculator?Service=5plus&Wages=1000`,
   `/${l}/tools/termination-pay-calculator?Start=2020-01-06&End=2026-11-27&Wages=900&Payroll=No`,
   `/${l}/tools/public-holiday-pay-calculator?Holiday=2026-12-25&Wages=4000&Vacation=0&WeekStart=0`,
@@ -137,7 +137,7 @@ await crawl(anonymous, langs.flatMap(l => [
 
 // The Québec site's public pages and calculator results (roadmaps #28 and #31).
 await crawl(anonymous, langs.flatMap(l => [
-  `/${l}`, `/${l}/obligations`, `/${l}/tools`, `/${l}/guides`, `/${l}/news`, `/${l}/for-business-support`, `/${l}/for-accountants`,
+  `/${l}`, `/${l}/obligations`, `/${l}/tools`, `/${l}/guides`, `/${l}/news`, `/${l}/pilot`, `/${l}/for-business-support`, `/${l}/for-accountants`,
   `/${l}/tools/quebec-termination-notice-calculator?Start=2020-03-01&End=2026-03-01&Wages=800`,
   `/${l}/tools/quebec-vacation-pay-calculator?Service=under1&Months=7&Wages=20000`,
   `/${l}/tools/quebec-statutory-holiday-pay-calculator?Holiday=2026-12-25&Wages=4000&WeekStart=0&Worked=yes&Hours=8&Rate=25`,
