@@ -1107,6 +1107,9 @@
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
   </data>
+  <data name="QuizGuidesTitle" xml:space="preserve">
+    <value>Guides gratuits selon vos réponses</value>
+  </data>
   <data name="QuizYourAnswers" xml:space="preserve">
     <value>Vos réponses</value>
   </data>

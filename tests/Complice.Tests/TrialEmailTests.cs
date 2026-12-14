@@ -25,7 +25,7 @@ public class TrialEmailTests : IAsyncLifetime
             "INSERT INTO auth.AppUser (Email) OUTPUT inserted.UserId VALUES (@Email)", new { Email = _email });
         _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, "QC", "Trial Test", "fr", new Dictionary<string, string>
         {
-            ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no",
+            ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
     }
 

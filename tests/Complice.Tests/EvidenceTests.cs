@@ -30,7 +30,7 @@ public class EvidenceTests : IAsyncLifetime
         var created = await _business.CreateAsync(_userId, "ON", "Evidence Test", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n20_24", ["sector"] = "office",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         });
         _tenantId = created.User!.TenantId!.Value;
     }

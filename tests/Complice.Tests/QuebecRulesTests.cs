@@ -123,7 +123,7 @@ public class QuebecRulesTests
     public async Task Quebec_is_open_with_its_own_questions()
     {
         var questions = await new BusinessData(Connections).ListQuestionsAsync("QC");
-        Assert.Equal(["all_in_province", "headcount", "sector", "unionized", "payroll_2m"], questions.Select(q => q.QuestionCode));
+        Assert.Equal(["all_in_province", "headcount", "sector", "unionized", "payroll_2m", "subcontractors"], questions.Select(q => q.QuestionCode));
         Assert.All(questions, q => Assert.False(string.IsNullOrWhiteSpace(q.TextFr)));
     }
 }

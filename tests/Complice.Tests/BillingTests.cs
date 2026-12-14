@@ -33,7 +33,7 @@ public class BillingTests : IAsyncLifetime
         _tenantId = (await new BusinessData(Connections).CreateAsync(_userId, "ON", "Billing Test", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n25_49", ["sector"] = "retail",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
     }
 
