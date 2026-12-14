@@ -13,6 +13,15 @@
 
         <partial name="@(Model.Culture == "fr" ? "_HelpFr" : "_HelpEn")" />
 
+        @* Roadmap #73: free public services and when to see a lawyer, for this province's site. *@
+        <section class="card mt-4" id="people">
+            <div class="card-body">
+                <h2 class="h5">@T["PeopleLinkTitle"]</h2>
+                <p class="mb-2">@T["PeopleLinkText"]</p>
+                <a asp-page="/GetAPerson" asp-route-culture="@Model.Culture">@T["PeopleLink"]</a>
+            </div>
+        </section>
+
         <section class="card mt-4" id="contact">
             <div class="card-body">
                 <h2 class="h5">@T["ContactTitle"]</h2>
