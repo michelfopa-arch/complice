@@ -242,6 +242,11 @@ body > header {
   z-index: 1030;
 }
 
+/* QA-004, QA-006: a page reopened at an anchor (#email-result, #form-errors) keeps the target below the sticky header. */
+:target {
+  scroll-margin-top: 5.5rem;
+}
+
 header .navbar {
   --bs-navbar-padding-y: 0.625rem;
   --bs-navbar-color: var(--ink-2);
@@ -320,6 +325,15 @@ header .navbar {
 }
 
 .navbar-nav .nav-link .bi { opacity: 0.85; }
+
+/* QA-009: the signed-in menu opens into one row at 1400 px and up. With icons, the French labels (about 1,290 px)
+   did not fit the 1,155 px left next to the word mark, so the last links dropped to a second row. On that row the
+   links are text only and a little closer; the icons stay in the stacked menu below 1400 px. Text only, the French
+   row is about 975 px, which leaves room for the Clients and Admin links. */
+@media (min-width: 1400px) {
+  header .navbar.navbar-expand-xxl { --bs-navbar-nav-link-padding-x: 0.5rem; }
+  header .navbar-expand-xxl .navbar-nav .nav-link .bi { display: none; }
+}
 
 /* Sign out is a form button that looks like the other links. */
 .navbar .btn-link.nav-link {
@@ -743,7 +757,19 @@ main li + li {
   .hero .btn-lg { display: block; width: 100%; margin: 0 0 var(--space-2); }
   fieldset.border { padding: var(--space-3) var(--space-4) !important; }
   .alert { --bs-alert-padding-x: 0.875rem; }
+  /* QA-010: the dashboard's first steps: the button under the text, full width, on one line. */
+  .checklist-step { flex-wrap: wrap; }
+  .checklist-step .checklist-go { flex: 1 0 100%; margin-left: calc(1.4em + 0.5rem); max-width: calc(100% - 1.4em - 0.5rem); }
+  /* QA-008: tables marked table-stack show one card per row; each value with its column name (data-label). */
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-stack tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--bs-border-color); }
+  .table-stack td { display: flex; gap: var(--space-2); border: 0; padding: 0.125rem 0; text-align: left !important; }
+  .table-stack td[data-label]::before { content: attr(data-label); flex: 0 0 40%; color: var(--ink-2); font-size: 0.875em; }
+  .table-stack td[data-label=""]::before { content: none; }
 }
+
+/* QA-010: the first-step buttons never break inside their label. */
+.checklist-go { white-space: nowrap; }
 
 /* ---------------------------------------------------------------------------------------------------------------
    11. Page helpers (unchanged meaning)

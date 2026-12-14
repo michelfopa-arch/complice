@@ -21,7 +21,7 @@ public static class ErrorAlertEmail
         foreach (var e in errors)
         {
             var status = e.IsNew ? "New" : "Again";
-            var when = $"{e.Count} time(s), first {e.FirstSeenUtc:yyyy-MM-dd HH:mm} UTC, last {e.LastSeenUtc:yyyy-MM-dd HH:mm} UTC";
+            var when = $"{e.Count} {(e.Count == 1 ? "time" : "times")}, first {e.FirstSeenUtc:yyyy-MM-dd HH:mm} UTC, last {e.LastSeenUtc:yyyy-MM-dd HH:mm} UTC";
             text.Append($"[{status}] {e.Message}\n  {e.ExceptionType ?? "-"} in {e.Source}\n  Page: {e.RequestPath ?? "-"}\n  {when}\n\n");
             html.Append("<div style=\"border-left:3px solid #b42318;padding-left:12px;margin:12px 0\">")
                 .Append($"<p style=\"margin:0\"><b>{status}:</b> {Enc(e.Message)}</p>")

@@ -17,9 +17,10 @@ public static class PolicyUpdateEmailText
     public const int NamesShown = 15;
 
     public static (string Subject, string Html, string Text) Build(
-        IStringLocalizer<SharedResource> t, string language, string businessName, IReadOnlyList<PolicyUpdateItem> items,
+        IStringLocalizer<SharedResource> t, string language, string businessName, string jurisdictionCode, IReadOnlyList<PolicyUpdateItem> items,
         string baseUrl, string? unsubscribeUrl = null)
     {
+        var brand = Complice.Core.Email.EmailBrand.Color(jurisdictionCode);
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
         try
@@ -61,11 +62,11 @@ public static class PolicyUpdateEmailText
             {
                 html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>").Append(Encode(s.Title)).Append("</h3><ul style='padding-left:18px;margin:0'>");
                 foreach (var line in s.Lines) html.Append("<li style='margin-bottom:4px'>").Append(Encode(line)).Append("</li>");
-                html.Append("</ul><p style='margin:6px 0 0'><a style='color:#0f6e6a' href='").Append(Encode(s.Link)).Append("'>")
+                html.Append("</ul><p style='margin:6px 0 0'><a style='color:").Append(brand).Append("' href='").Append(Encode(s.Link)).Append("'>")
                     .Append(Encode(s.LinkText)).Append("</a></p>");
             }
             html.Append("<p style='margin-top:18px'><a href='").Append(Encode(app + "/policies"))
-                .Append("' style='display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
+                .Append("' style='display:inline-block;background:").Append(brand).Append(";color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none'>")
                 .Append(Encode(button)).Append("</a></p>")
                 .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("<br>");
             if (unsubscribeUrl is not null)

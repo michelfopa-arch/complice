@@ -16,7 +16,8 @@
             @foreach (var step in steps)
             {
                 var isNext = step.Code == Model.NextStep;
-                <li class="d-flex gap-2 align-items-start py-2 @(step.Done ? "text-muted" : "")">
+                @* QA-010: on a phone the button goes under the step's text, full width (checklist-step in site.css). *@
+                <li class="checklist-step d-flex gap-2 align-items-start py-2 @(step.Done ? "text-muted" : "")">
                     <span aria-hidden="true" class="fw-bold check-mark @(step.Done ? "text-brand" : "text-pending")">@(step.Done ? "✓" : "○")</span>
                     <div class="flex-grow-1">
                         <div class="@(isNext ? "fw-semibold" : "")">
@@ -30,7 +31,7 @@
                     </div>
                     @if (!step.Done)
                     {
-                        var css = isNext ? "btn btn-sm text-white bg-brand" : "btn btn-sm btn-outline-secondary";
+                        var css = (isNext ? "btn btn-sm text-white bg-brand" : "btn btn-sm btn-outline-secondary") + " checklist-go";
                         @switch (step.Code)
                         {
                             case "adopt":

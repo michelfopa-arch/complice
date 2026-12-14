@@ -160,6 +160,16 @@ public static class PolicyValues
             .FirstOrDefault(value => !string.IsNullOrEmpty(value));
     }
 
+    /// <summary>The field where the owner types the name of the person who adopts, approves or signs the policy.</summary>
+    public const string SignedByNameField = "signed_by_name";
+
+    /// <summary>
+    /// Who adopted the policy, as the "adopted on ... by ..." line shows it (QA-005): the name typed in the policy's
+    /// "Adopted by (name)" box, else the account that adopted it (a policy the business wrote itself has no such box).
+    /// </summary>
+    public static string AdoptedByName(AdoptedPolicy adopted, string culture) =>
+        Answer(adopted.Values, SignedByNameField, culture) ?? adopted.AdoptedBy;
+
     /// <summary>True when the field has an answer in at least one language.</summary>
     public static bool HasAnswer(IReadOnlyDictionary<string, string?> values, string fieldCode) =>
         Answer(values, fieldCode, "en") is not null;

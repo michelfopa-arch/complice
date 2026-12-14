@@ -14,6 +14,8 @@ public sealed record NewHire
     public string FullName { get; init; } = "";
     public string? Email { get; init; }
     public DateTime StartedOn { get; init; }
+    /// <summary>When the employee was added to Complice (UTC).</summary>
+    public DateTime AddedUtc { get; init; }
     public DateTime? PackSentOn { get; init; }
     public DateTime? EsaPosterOn { get; init; }
     public DateTime? JobInfoOn { get; init; }
@@ -59,6 +61,18 @@ public sealed class NewHireData(SqlConnectionFactory connections)
     /// <summary>The written job information is owed to people who start on or after this day (ESA s. 2.1, in force July 1, 2025).</summary>
     public static readonly DateOnly JobInfoSince = new(2025, 7, 1);
 
+    /// <summary>
+    /// QA-003: someone added to Complice more than this many days after their first day was already on staff, not a new
+    /// hire: no new-hire steps, no "new employee" alert, nothing in the weekly reminder. 30 days is the longest new-hire
+    /// deadline (the Ontario poster, <see cref="EsaPosterDays"/>), so a person added while a deadline can still be met
+    /// is tracked, and staff loaded when the business joins (often years after they started) are not.
+    /// </summary>
+    public const int NewHireWindowDays = 30;
+
+    /// <summary>True when the employee started at most <see cref="NewHireWindowDays"/> days before being added (or starts later).</summary>
+    public static bool IsNewHire(NewHire hire) =>
+        DateOnly.FromDateTime(hire.StartedOn) >= DateOnly.FromDateTime(hire.AddedUtc).AddDays(-NewHireWindowDays);
+
     private const int InvalidDateError = 50031;
     private const int InvalidError = 50073;
 
@@ -88,9 +102,10 @@ public sealed class NewHireData(SqlConnectionFactory connections)
             new { TenantId = tenantId, EmployeeId = employeeId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
     }
 
-    /// <summary>The new employees with something still to give them, soonest deadline first.</summary>
+    /// <summary>The new employees (<see cref="IsNewHire"/>) with something still to give them, soonest deadline first.</summary>
     public async Task<IReadOnlyList<NewHireStatus>> OpenAsync(int tenantId, string jurisdictionCode, bool jobInfoApplies, CancellationToken cancellationToken = default) =>
         (await ListAsync(tenantId, null, cancellationToken))
+            .Where(IsNewHire)
             .Select(h => Tasks(h, jurisdictionCode, jobInfoApplies))
             .Where(s => !s.IsComplete)
             .OrderBy(s => s.Open.Min(t => t.DueOn))

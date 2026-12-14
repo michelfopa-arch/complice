@@ -21,7 +21,8 @@
             {
                 <div class="alert alert-warning small" role="alert">@T["ToolEmail_" + problem]</div>
             }
-            <form method="post" asp-page-handler="Email" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)" class="row g-2 align-items-end">
+            @* QA-004: back at the box after sending, so the "Sent" message is on screen (the :target rule in site.css keeps it below the sticky header). *@
+            <form method="post" asp-page-handler="Email" asp-route-culture="@Cultures.Current(ViewContext.HttpContext)" asp-fragment="email-result" class="row g-2 align-items-end">
                 @foreach (var (name, value) in inputs)
                 {
                     <input type="hidden" name="@name" value="@value" />

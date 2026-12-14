@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-probation-period",
+  "slugFr": "periode-de-probation-ontario",
+  "group": "hiring",
+  "order": 25,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "tools": ["/Tools/TerminationPay"],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Termination of employment", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Licenciement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/licenciement" },
+    { "en": "Ontario: Your guide to the Employment Standards Act, Hours of work (trial periods)", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures de travail (périodes d'essai)", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Probation in Ontario: what the 3-month mark changes",
+    "description": "In Ontario, what counts is 3 months of continuous employment: before it, the ESA requires no notice or termination pay; from then on, it does.",
+    "answer": "What matters under the Employment Standards Act is how long the person has been continuously employed, not the word \"probation\". In most cases, someone employed less than 3 months is not entitled to ESA notice of termination or termination pay. From 3 months of continuous employment, ending the employment requires written notice, termination pay instead, or a mix of both: 1 week under 1 year, then more with each year. The ESA rules are minimums: Ontario says some employees may have greater rights under the common law.",
+    "who": [
+      "Employees covered by the ESA, from their first day. Probationary employees are employees: Ontario counts them like any other employee, for example for the 25-employee threshold.",
+      "Some employees are not entitled to ESA notice even after 3 months, such as those guilty of wilful misconduct that is not trivial and was not condoned, construction employees, and some fixed-term employees whose term ends as agreed."
+    ],
+    "steps": [
+      "Count continuous employment from the first day. Time off sick, on leave or on lay-off still counts as being employed while the employment relationship lasts.",
+      "Pay every hour from day one, including any trial shift: since March 21, 2024, a person who works a trial period to show skills your employees use is an employee under the ESA.",
+      "Before 3 months, the ESA does not require notice or termination pay, and it does not require you to give a reason. But you can never end someone's job because they asked about the ESA, refused hours beyond the legal maximums or took an ESA leave.",
+      "From 3 months, give written notice addressed to the employee (in person, by mail, fax or email, as long as delivery can be verified), or termination pay instead. The termination pay calculator gives the number of weeks.",
+      "If your contract has a probation clause, write down what it says and when it ends. A contract cannot give less than the ESA, so after 3 months the ESA notice applies whatever the clause says."
+    ],
+    "notes": [
+      "Ontario's guide says employees may have rights under the common law that are greater than the ESA and may seek legal advice. Whether a probation clause limits those rights depends on its wording: that is a question for a lawyer, not for this guide.",
+      "From 25 employees, Ontario employers must also give new employees certain information in writing before their first day; see the guide on written information for new employees."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Période de probation en Ontario : ce que change le cap des 3 mois",
+    "description": "En Ontario, ce qui compte, c'est 3 mois d'emploi continu : avant, la LNE n'exige ni préavis ni indemnité de licenciement; après, elle les exige.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi (LNE), ce qui compte est la durée d'emploi continu de la personne, pas le mot « probation ». Dans la plupart des cas, une personne employée depuis moins de 3 mois n'a pas droit au préavis ni à l'indemnité de licenciement de la LNE. À partir de 3 mois d'emploi continu, mettre fin à l'emploi exige un préavis écrit, une indemnité de licenciement à la place, ou une combinaison des deux : 1 semaine avant 1 an, puis davantage chaque année. Les règles de la LNE sont des minimums : selon l'Ontario, certaines personnes peuvent avoir des droits plus importants en common law.",
+    "who": [
+      "Les membres du personnel visés par la LNE, dès leur premier jour. Une personne en probation fait partie du personnel : l'Ontario la compte comme toute autre, par exemple pour le seuil de 25 membres du personnel.",
+      "Certaines personnes n'ont pas droit au préavis de la LNE même après 3 mois, comme celles coupables d'inconduite volontaire grave qui n'a pas été tolérée, le personnel de la construction et certaines personnes à contrat à durée déterminée dont le terme arrive comme prévu."
+    ],
+    "steps": [
+      "Comptez l'emploi continu dès le premier jour. Une absence pour maladie, un congé ou une mise à pied compte encore comme une période d'emploi tant que la relation d'emploi dure.",
+      "Payez chaque heure dès le premier jour, y compris un quart d'essai : depuis le 21 mars 2024, une personne qui fait une période d'essai pour montrer des compétences utilisées par votre personnel est une personne employée au sens de la LNE.",
+      "Avant 3 mois, la LNE n'exige ni préavis ni indemnité de licenciement, et elle n'exige pas de donner un motif. Mais vous ne pouvez jamais mettre fin à l'emploi d'une personne parce qu'elle a posé des questions sur la LNE, refusé des heures au-delà des maximums ou pris un congé prévu par la LNE.",
+      "À partir de 3 mois, remettez un préavis écrit adressé à la personne (en main propre, par la poste, par télécopieur ou par courriel, si la livraison peut être vérifiée), ou versez une indemnité de licenciement à la place. Le calculateur d'indemnité de licenciement donne le nombre de semaines.",
+      "Si votre contrat prévoit une clause de probation, écrivez ce qu'elle prévoit et quand elle se termine. Un contrat ne peut pas donner moins que la LNE : après 3 mois, le préavis de la LNE s'applique, quelle que soit la clause."
+    ],
+    "notes": [
+      "Le guide de l'Ontario précise que des personnes peuvent avoir des droits plus importants que la LNE en common law et peuvent vouloir obtenir un avis juridique. Savoir si une clause de probation limite ces droits dépend de sa formulation : c'est une question pour une avocate ou un avocat, pas pour ce guide.",
+      "À partir de 25 membres du personnel, les employeurs de l'Ontario doivent aussi remettre certains renseignements par écrit avant le premier jour de travail; voir le guide sur les renseignements écrits à remettre au personnel nouvellement embauché."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

@@ -59,7 +59,7 @@ public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox
         var token = LoginCodes.GenerateLinkToken();
         var link = Url.Page("/Account/Invite", pageHandler: null, values: new { culture = language, token }, protocol: Request.Scheme)!;
         var kind = InvitationKinds.IsKnown(Kind) ? Kind : InvitationKinds.Manager;
-        var message = InvitationEmail.Build(t, language, email, profile.LegalName, User.FindFirstValue(ClaimTypes.Email) ?? "", link, kind);
+        var message = InvitationEmail.Build(t, language, email, profile.LegalName, User.FindFirstValue(ClaimTypes.Email) ?? "", link, profile.JurisdictionCode, kind);
         var status = await team.InviteAsync(tenantId, UserClaims.UserId(User), email, language, token, message, cancellationToken, kind);
         switch (status)
         {

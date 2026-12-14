@@ -446,6 +446,7 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await expectAlert(page, 'info');
   const mail = await mailTo(hire.email, before, /cnesst\.gouv\.qc\.ca\/fr\/droits-obligations-travailleuses-travailleurs/);
   check(!mail.includes('ontario.ca'), 'the Québec pack links to Ontario');
+  check(!mail.includes('#0f6e6a') && mail.includes('#a4461f'), 'the Québec pack email does not use the Québec colour');
   linkIn(mail, '/fr/sign/');
 }, ['Québec: adopt the harassment policy and the prevention program']);
 
@@ -460,14 +461,14 @@ step('Québec: free calculators and guides', async () => {
   await notice.fill('input[name=Wages]', '800');
   await submit(notice, 'main form button[type=submit]');
   const result = squash(await notice.locator('#result').innerText());
-  check(result.includes('4 semaine(s)') && /3\s?200,00/.test(result), `the Québec notice for 6 years at $800 is not 4 weeks and $3,200: ${result}`);
+  check(result.includes('4 semaines') && /3\s?200,00/.test(result), `the Québec notice for 6 years at $800 is not 4 weeks and $3,200: ${result}`);
   const holiday = await open(quebecOwner.context, '/en/tools/quebec-statutory-holiday-pay-calculator');
   check(await holiday.locator('#holiday option', { hasText: 'National Patriots' }).count() > 0, 'the Québec holiday list has no National Patriots’ Day');
   const ontario = await holiday.goto('/fr/tools/vacation-pay-calculator');   // through the browser: Node does not resolve *.localhost
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 19, 'the Québec guides page does not list the 19 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 22, 'the Québec guides page does not list the 22 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
@@ -506,6 +507,38 @@ step('Québec: free calculators and guides', async () => {
   const ontarioGuide = await quiz.goto('/en/guides/wsib-clearance-certificate');
   check(ontarioGuide?.status() === 404, `the WSIB clearance guide answered ${ontarioGuide?.status()} on the Québec site`);
 }, ['Québec site: French first, Québec rules and sign-up']);
+
+// QA-001, QA-004, QA-015: "Email me this result" on the Québec site, on a phone: the box offers Québec law updates,
+// the page comes back to the box with "Sent" in view, and the result email does not say "no other emails".
+step('Québec: email me this result, on a phone', async () => {
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase, viewport: { width: 390, height: 844 } });
+  try {
+    const quiz = await open(phone, '/fr/tools/which-rules-apply');
+    const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'no' };
+    for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
+    await submit(quiz, 'main form button[type=submit]');
+    const box = quiz.locator('#email-result');
+    if (await box.count() === 0) return;   // no mailing address configured: the box is not offered
+    const label = await quiz.locator('label[for=result-newsletter]').innerText();
+    check(label.includes('droit québécois') && !label.includes('ontarien'), `the Québec newsletter box reads "${label}"`);
+    const address = `e2e-check-qcresult-${suffix}@example.com`;
+    const before = Date.now();
+    await quiz.fill('#result-email', address);
+    await quiz.check('#result-newsletter');
+    await submit(quiz, '#email-result button[type=submit]');
+    const sent = quiz.locator('#email-result .alert-success');
+    check(await sent.count() === 1, 'the result email was not sent');
+    check(await quiz.evaluate(() => window.scrollY) > 0 && await sent.isVisible() &&
+      await sent.evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }),
+      'after sending, the "Sent" message is not on screen');
+    const mail = await mailTo(address, before, /demandé sur notre site/);
+    check(!mail.includes("Vous ne recevrez pas d'autres courriels") && mail.includes('confirmez'), 'the result email says "no other emails" after the box was ticked');
+    // QA-013: the French example in "Suggest a question" fits in its box on a phone.
+    const suggest = (await open(phone, '/fr/tools')).locator('#suggest-question');
+    check(await suggest.evaluate(t => { t.value = t.placeholder; const fits = t.scrollHeight <= t.clientHeight; t.value = ''; return fits; }),
+      'the "Suggest a question" example is cut off on a phone');
+  } finally { await phone.close(); }
+});
 
 // Search engines (docs/seo/technical-audit-2026-12.md): a guide on each province's site names its canonical address
 // and its language alternates on its own domain only, says what it is in JSON-LD, and private pages say noindex.
@@ -661,13 +694,49 @@ step('Sign up and set up the business', async () => {
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
 });
 
+// QA-010, QA-012, QA-009: on a phone the first-step buttons sit under their text on one line, and Escape closes the
+// open menu; on a 1440 px desktop the French signed-in menu fits on one row.
+step('Phone and desktop layout of the signed-in pages', async () => {
+  const page = await owner.context.newPage();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/fr/app');
+    for (const button of await page.locator('#checklist .checklist-go').all()) {
+      const lines = await button.evaluate(b => { const r = document.createRange(); r.selectNodeContents(b); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; });
+      check(lines === 1, `the first-step button "${squash(await button.innerText())}" wraps on ${lines} lines`);
+    }
+    await page.focus('.navbar-toggler');
+    await page.keyboard.press('Enter');
+    await page.locator('#site-menu.show').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#site-menu:not(.show):not(.collapsing)').waitFor({ state: 'attached' });
+    check(await page.evaluate(() => document.activeElement?.classList.contains('navbar-toggler')), 'Escape did not put the focus back on "Menu"');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/fr/app');
+    const tops = await page.$$eval('#site-menu .nav-item', items => [...new Set(items.map(i => Math.round(i.getBoundingClientRect().top)))]);
+    check(tops.length === 1, `the French signed-in menu is on ${tops.length} rows at 1440 px`);
+  } finally { await page.close(); }
+}, ['Sign up and set up the business']);
+
 step('Adopt the harassment policy', async () => {
   const page = await open(owner.context, '/en/app/policy/harassment_policy');
-  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+  const boxes = '#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea';
+  // QA-006: a job title with one box per language is required in one of them: the browser asks before sending.
+  for (const box of await page.locator(boxes).all())
+    if (!(await box.getAttribute('lang')) && !(await box.inputValue())) await box.fill('Test value');
+  const oneOf = page.locator('.one-of input').first();
+  check(await oneOf.count() === 1 && await oneOf.evaluate(b => b.required && !b.checkValidity()), 'an empty job title (both languages) is not marked required');
+  check((await page.locator('.one-of .form-text').first().innerText()).startsWith('Required in at least one language'), 'the job title hint does not say it is required');
+  await page.click('#policy-form button[formaction*="handler=Adopt"]');
+  check(page.url().includes('/app/policy/harassment_policy'), `the form was sent without a job title: ${page.url()}`);
+  for (const box of await page.locator(boxes).all())
     if (!(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
   await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
   check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
   await expectAlert(page);
+  // QA-005: "adopted on ... by" names the person typed in the form, not the login email.
+  const adoptedLine = squash(await page.locator('[data-adopted-by]').innerText());
+  check(adoptedLine.endsWith('by Test value') && !adoptedLine.includes('@'), `the adopted-by line reads "${adoptedLine}"`);
   const pdfLink = page.locator('a[href*="handler=Pdf"], a[href*=".pdf"], a[href*="/download"]').first();
   if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
 }, ['Sign up and set up the business']);
@@ -754,6 +823,13 @@ step('Add employees', async () => {
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
+  // QA-003: Dana was on staff since 2024, long before being added: not a new hire. Sam started 3 days ago: a new hire.
+  const danaPage = await open(owner.context, `/en/app/employee/${dana.id}`);
+  check((await danaPage.locator('#new-hire').count()) === 0, 'an employee who started in 2024 is shown as a new hire');
+  const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
+  check((await samPage.locator('#new-hire').count()) === 1, 'an employee who started 3 days ago is not shown as a new hire');
+  const newHires = await (await open(owner.context, '/en/app')).locator('#new-hires').innerText();
+  check(newHires.includes(sam.name) && !newHires.includes(dana.name), `the dashboard new hires are not only Sam: ${newHires}`);
 }, ['Sign up and set up the business']);
 
 step('Your own policy: add, sign list, binder, edit, remove', async () => {
@@ -909,6 +985,21 @@ step('Record training with a certificate', async () => {
   const body = await (await fetchAs(owner.context, await certificate.getAttribute('href'))).body();
   check(body.subarray(0, 5).toString() === '%PDF-', 'the certificate that comes back is not the PDF that was sent');
 }, ['Add employees']);
+
+// QA-008: on a phone the training table shows one card per person, nothing past the right edge.
+step('Training on a phone', async () => {
+  const page = await owner.context.newPage();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/fr/app/training');
+    const table = page.locator('table.table-stack').first();
+    check(await table.count() === 1, 'the training table is not stacked');
+    const right = await table.evaluate(t => Math.max(...[...t.querySelectorAll('td')].map(td => td.getBoundingClientRect().right)));
+    check(right <= 390, `the training table goes past the right edge (${right} px)`);
+    const labels = await table.locator('td[data-label]').evaluateAll(cells => cells.map(c => getComputedStyle(c, '::before').content));
+    check(labels.some(l => l.includes('Expire le')), `the stacked training rows do not name the expiry column: ${labels.slice(0, 4)}`);
+  } finally { await page.close(); }
+}, ['Record training with a certificate']);
 
 step('Record a poster with a photo', async () => {
   const page = await open(owner.context, '/en/app/posters');

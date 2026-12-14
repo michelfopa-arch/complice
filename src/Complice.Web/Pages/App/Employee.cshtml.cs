@@ -37,6 +37,8 @@ public class EmployeeModel(
     public IReadOnlyDictionary<string, string> CourseTitles { get; private set; } = new Dictionary<string, string>();
     /// <summary>Null when the employee has no start date.</summary>
     public NewHireStatus? NewHire { get; private set; }
+    /// <summary>Started more than NewHireData.NewHireWindowDays before being added: already on staff, no new-hire section.</summary>
+    public bool ExistingStaff { get; private set; }
     /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
     public IReadOnlyList<PolicySummary> ToSign { get; private set; } = [];
     public string? Message { get; private set; }
@@ -125,7 +127,13 @@ public class EmployeeModel(
             CourseTitles = (await training.CoursesAsync(profile.JurisdictionCode, cancellationToken)).ToDictionary(c => c.TrainingCode, c => c.Title(Culture));
 
         if (Current.IsArchived) return true;
-        if ((await newHires.ListAsync(tenantId, Id, cancellationToken)).FirstOrDefault() is { } hire)
+        // QA-003: staff who were already working when added have no new-hire steps.
+        var withStart = (await newHires.ListAsync(tenantId, Id, cancellationToken)).FirstOrDefault();
+        if (withStart is not null && !NewHireData.IsNewHire(withStart))
+        {
+            ExistingStaff = true;
+        }
+        else if (withStart is { } hire)
         {
             var jobInfoApplies = (await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken))
                 .Any(o => o.ObligationCode == "new_hire_info");

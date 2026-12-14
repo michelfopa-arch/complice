@@ -54,7 +54,7 @@ public sealed class ReminderService(
                 var (r, mine) = x;
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : profile.PreferredCulture;
                 var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
-                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, mine, baseUrl, unsubscribe);
+                var (subject, html, text) = ReminderEmailText.Build(t, language, profile.LegalName, profile.JurisdictionCode, mine, baseUrl, unsubscribe);
                 return new ReminderEmail(r.Email, subject, html, text, unsubscribe);
             })
             .ToList();

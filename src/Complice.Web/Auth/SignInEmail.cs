@@ -7,7 +7,7 @@ namespace Complice.Web.Auth;
 /// <summary>Builds the sign-in email in the current request's language.</summary>
 public static class SignInEmail
 {
-    public static EmailMessage Build(IStringLocalizer<SharedResource> t, string to, string code, string link)
+    public static EmailMessage Build(IStringLocalizer<SharedResource> t, string to, string code, string link, string jurisdictionCode)
     {
         var subject = t["EmailSubject", code].Value;
         var intro = t["EmailIntro"].Value;
@@ -20,7 +20,7 @@ public static class SignInEmail
         var html = $"""
             <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
               <p>{WebUtility.HtmlEncode(intro)}</p>
-              <p style="font-size:32px;font-weight:700;letter-spacing:6px;color:#0f6e6a">{code}</p>
+              <p style="font-size:32px;font-weight:700;letter-spacing:6px;color:{EmailBrand.Color(jurisdictionCode)}">{code}</p>
               <p>{WebUtility.HtmlEncode(expires)}</p>
               <p>{WebUtility.HtmlEncode(orLink)}<br><a href="{WebUtility.HtmlEncode(link)}">{WebUtility.HtmlEncode(link)}</a></p>
               <p style="color:#5d6b75;font-size:13px">{WebUtility.HtmlEncode(ignore)}</p>
