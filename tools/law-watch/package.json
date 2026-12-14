@@ -1,0 +1,11 @@
+{
+  "name": "complice-law-watch",
+  "private": true,
+  "description": "Weekly law watch (roadmap #79): fetches the official sources behind our guides, rules and templates, compares them with the last snapshot and writes docs/law-watch/report-latest.md. No dependencies, no AI, no secrets.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sources": "node build-sources.mjs",
+    "watch": "node law-watch.mjs"
+  }
+}

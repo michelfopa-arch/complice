@@ -1,0 +1,89 @@
+# Law watch (roadmap #79): every Monday, compares the official sources behind our guides, rules and templates with
+# last week's snapshot (tools/law-watch, docs/law-watch/README.md). Deterministic: no AI, no secrets, only the
+# built-in GITHUB_TOKEN.
+#
+# Nothing changed and no new failure: the run does nothing. Otherwise it commits the new snapshots and the report on
+# its own branch law-watch/<date>, opens a pull request to main (the Director merges it after review) and an issue
+# "Law watch <date>: N changes" with the report.
+#
+# It never pushes to main, so it never starts CI on main or the deploy (deploy.yml runs only after a CI run on main,
+# on a published release or by hand). A pull request opened with GITHUB_TOKEN does not start other workflows.
+name: Law watch
+
+on:
+  schedule:
+    - cron: '0 10 * * 1' # Monday 10:00 UTC (5:00 or 6:00 in Montréal and Toronto)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: law-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch the sources and compare with the snapshots
+        id: watch
+        run: node tools/law-watch/law-watch.mjs
+
+      - name: Commit the snapshots on a branch, open a pull request and an issue
+        if: steps.watch.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.watch.outputs.title }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          branch="law-watch/$day"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then branch="$branch-$GITHUB_RUN_NUMBER"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs/law-watch
+          git commit -q -m "$TITLE" -m "Snapshots and report from the weekly law watch (.github/workflows/law-watch.yml). Review before merging: docs/law-watch/README.md."
+          git push -q origin "$branch"
+
+          # GitHub limits a body to 65536 characters.
+          head -c 60000 docs/law-watch/report-latest.md > "$RUNNER_TEMP/report.md"
+          if [ "$(wc -c < docs/law-watch/report-latest.md)" -gt 60000 ]; then
+            printf '\n\n… the report is longer: see docs/law-watch/report-latest.md on the branch.\n' >> "$RUNNER_TEMP/report.md"
+          fi
+
+          {
+            echo "Snapshot update from the weekly law watch. Merge after the changes below are triaged (docs/law-watch/README.md)."
+            echo
+            cat "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/pr.md"
+          # Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+          # Without it the branch is still pushed and the issue still opened, with the branch link.
+          if pr_url=$(gh pr create --base main --head "$branch" --title "$TITLE" --body-file "$RUNNER_TEMP/pr.md"); then
+            link="Snapshot pull request: $pr_url"
+          else
+            link="Snapshot branch (open the pull request by hand): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch"
+          fi
+
+          {
+            echo "$link"
+            echo
+            cat "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md"
+
+      - name: Nothing to review
+        if: steps.watch.outputs.needs_review != 'true'
+        run: echo "No change and no new failure this week. Nothing committed."
