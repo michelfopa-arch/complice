@@ -342,6 +342,7 @@ $results | Format-Table Result, Check, Detail -AutoSize -Wrap | Out-String | Wri
 $failed = @($results | Where-Object Result -eq "FAIL")
 if ($failed.Count -eq 0 -and $results.Count -gt 0) {
     Write-Host "RESTORE DRILL: PASS" -ForegroundColor Green
+    exit 0   # otherwise the exit code would be that of the last az call, which may be non-zero on a pass
 }
 else {
     Write-Host "RESTORE DRILL: FAIL ($($failed.Count) check(s))" -ForegroundColor Red

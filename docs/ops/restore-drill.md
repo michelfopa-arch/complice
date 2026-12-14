@@ -84,6 +84,14 @@ and the app's error log): expected for a copy 15 minutes old. Security on the co
 visible without a tenant, `AppExecutor` present with the web app's user in it, `ops.Health_Check` answered with 2
 active jurisdictions. The copy was deleted; no drill database and no laptop firewall rule were left.
 
+## Drill on 2026-12-14, 16:13 UTC (`-ProveRpo -SkipStorage`)
+
+**Result: PASS (8 of 8 checks).** Restore request to online **1 min 19 s** (`Complice-drill-202612141613`, restore
+point 15:58:53Z), copy deleted in 28 s, whole drill 3 min 34 s. 461 rows and 51 tables in both production and copy.
+The data-loss proof was **skipped as designed**: production does not have `ops.DrillMarker` yet. No drill database
+and no laptop firewall rule were left. The script now also ends with exit code 0 on PASS (it returned the last az
+call's code before).
+
 ## Measured against the plan
 
 | | Plan (brief, arch spine, go-live runbook) | Measured / known |
