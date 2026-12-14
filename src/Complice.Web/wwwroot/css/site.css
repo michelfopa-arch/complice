@@ -916,3 +916,21 @@ main li + li {
 .signing-qr {
   image-rendering: pixelated;
 }
+
+/* Guide video (roadmap #64): a play sign in the brand colour until the visitor clicks; then the player fills the box. */
+.video-play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.6rem;
+  padding-left: 0.25rem;
+}
+
+[data-video]:hover .video-play-icon, [data-video]:focus-visible .video-play-icon {
+  background: var(--brand-dark);
+}

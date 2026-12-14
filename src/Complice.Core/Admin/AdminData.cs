@@ -13,8 +13,52 @@ public sealed class OperatorOptions
 
     public string[] Emails { get; set; } = [];
 
+    /// <summary>Operator:SignInMethod value that accepts any way of signing in (the emailed code included).</summary>
+    public const string AnyMethod = "Any";
+
+    /// <summary>
+    /// How the operator must have signed in to open the admin page: "Microsoft" (the default: the operator's Microsoft
+    /// account, with its own second factor), "Google", or <see cref="AnyMethod"/> (laptops, appsettings.Development.json;
+    /// on Azure only as a way back in, Operator__SignInMethod=Any).
+    /// </summary>
+    public string SignInMethod { get; set; } = SignInMethods.Microsoft;
+
     public bool IsOperator(string? email) =>
         email is not null && Emails.Any(e => string.Equals(e.Trim(), email, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>
+    /// The sign-in method the admin page requires, or null when any is accepted: <see cref="AnyMethod"/> or no value, or
+    /// a provider that this app has not configured (its button does not exist, so requiring it would lock the operator
+    /// out; the app then logs an error at start, which is emailed to the operator).
+    /// </summary>
+    public string? RequiredMethod(Func<string, bool> providerEnabled)
+    {
+        var method = SignInMethod?.Trim();
+        if (string.IsNullOrEmpty(method) || string.Equals(method, AnyMethod, StringComparison.OrdinalIgnoreCase)) return null;
+        return providerEnabled(method) ? method : null;
+    }
+
+    /// <summary>The required method is set but its provider is not configured here: any method is accepted.</summary>
+    public bool RequiredMethodMissing(Func<string, bool> providerEnabled)
+    {
+        var method = SignInMethod?.Trim();
+        return Emails.Length > 0 && !string.IsNullOrEmpty(method) && !string.Equals(method, AnyMethod, StringComparison.OrdinalIgnoreCase)
+            && !providerEnabled(method);
+    }
+
+    /// <summary>The admin page opens: an operator email, signed in with the required method.</summary>
+    public bool MayOpenAdmin(string? email, string? signInMethod, Func<string, bool> providerEnabled) =>
+        IsOperator(email)
+        && (RequiredMethod(providerEnabled) is not { } required || string.Equals(signInMethod, required, StringComparison.OrdinalIgnoreCase));
+}
+
+/// <summary>How a session was opened, kept in the sign-in cookie.</summary>
+public static class SignInMethods
+{
+    /// <summary>The emailed code or link.</summary>
+    public const string Email = "Email";
+    public const string Google = "Google";
+    public const string Microsoft = "Microsoft";
 }
 
 public sealed record AdminOverview(

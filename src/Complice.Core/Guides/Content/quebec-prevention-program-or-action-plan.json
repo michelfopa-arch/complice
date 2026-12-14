@@ -8,8 +8,8 @@
   "next": { "page": "/Tools/WhichRules" },
   "obligations": ["prevention_action_plan", "prevention_program"],
   "sources": [
-    { "en": "CNESST: Prevention and participation mechanisms in establishments", "fr": "CNESST : Mécanismes de prévention et de participation en établissement", "url": "https://www.cnesst.gouv.qc.ca/RegimeInterimaire" },
-    { "en": "CNESST: Prevention program for an establishment", "fr": "CNESST : Programme de prévention pour un établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention" },
+    { "en": "CNESST: Prevention and participation mechanisms in establishments", "fr": "CNESST : Mécanismes de prévention et de participation en établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/mecanismes-prevention-participation-etablissement" },
+    { "en": "CNESST: Prevention program for an establishment", "fr": "CNESST : Programme de prévention pour un établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-programme-prevention/programme-prevention-etablissement" },
     { "en": "Québec: New prevention regulation from October 1, 2025", "fr": "Québec : un nouveau règlement favorisant la prévention dès le 1er octobre 2025", "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137" }
   ],
   "en": {

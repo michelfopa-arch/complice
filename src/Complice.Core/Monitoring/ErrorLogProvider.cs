@@ -1,3 +1,4 @@
+using Complice.Core.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Complice.Core.Monitoring;
@@ -50,7 +51,7 @@ public sealed class ErrorLogProvider(ErrorQueue queue) : ILoggerProvider, ISuppo
     }
 }
 
-/// <summary>Turns one log call into an <see cref="ErrorEntry"/>.</summary>
+/// <summary>Turns one log call into an <see cref="ErrorEntry"/>. Link tokens in addresses are masked (<see cref="TokenPaths"/>).</summary>
 public static class ErrorLogEntry
 {
     public static ErrorEntry From<TState>(string category, TState state, Exception? exception, string formatted, string? requestPath, DateTime seenUtc)
@@ -68,11 +69,11 @@ public static class ErrorLogEntry
         return new ErrorEntry(
             Source: Cut(category, 200)!,
             ExceptionType: Cut(root?.GetType().FullName, 200),
-            Message: Cut(message.Trim(), 1000) is { Length: > 0 } m ? m : "(no message)",
+            Message: Cut(TokenPaths.Mask(message.Trim()), 1000) is { Length: > 0 } m ? m : "(no message)",
             Template: template,
             Site: site,
-            Detail: Cut(exception?.ToString(), 4000),
-            RequestPath: Cut(requestPath, 400),
+            Detail: Cut(TokenPaths.Mask(exception?.ToString()), 4000),
+            RequestPath: Cut(TokenPaths.Mask(requestPath), 400),
             SeenUtc: seenUtc);
     }
 

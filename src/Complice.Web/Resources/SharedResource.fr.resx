@@ -5192,6 +5192,15 @@
   <data name="HomeDescription__QC" xml:space="preserve">
     <value>Les règles du travail du Québec qui s&apos;appliquent à votre entreprise, les politiques requises et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
   </data>
+  <data name="VideoTitle" xml:space="preserve">
+    <value>En vidéo</value>
+  </data>
+  <data name="VideoPlay" xml:space="preserve">
+    <value>Lire la vidéo</value>
+  </data>
+  <data name="VideoPrivacy" xml:space="preserve">
+    <value>La vidéo vient de YouTube et se charge seulement quand vous cliquez dessus (youtube-nocookie.com). YouTube reçoit alors votre adresse IP, selon sa propre politique de confidentialité. De l&apos;information, pas des conseils juridiques.</value>
+  </data>
   <data name="UgTitle" xml:space="preserve">
     <value>Guide d'utilisation</value>
   </data>

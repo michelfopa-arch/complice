@@ -8,7 +8,7 @@
   "obligations": ["new_hire_info", "esa_poster"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Mandatory information for employees", "fr": "Guide de la Loi sur les normes d'emploi : renseignements obligatoires pour les employés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" },
-    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets" }
+    { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" }
   ],
   "en": {
     "title": "Written information to give new employees in Ontario",

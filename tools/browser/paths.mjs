@@ -540,6 +540,38 @@ step('Québec: email me this result, on a phone', async () => {
   } finally { await phone.close(); }
 });
 
+// Roadmap #64: video 01 on the Québec guide pages, French on /fr and English on /en, loaded from youtube-nocookie.com
+// only after a click; never on the Ontario site. YouTube itself is not reached: the run blocks its requests and counts them.
+step('Québec guides: the video loads only after a click', async () => {
+  const page = await quebecOwner.context.newPage();
+  lastPage = page;
+  const youtube = [];
+  await page.route(/youtube|ytimg|googlevideo/, route => { youtube.push(route.request().url()); return route.abort(); });
+  try {
+    for (const [url, id] of [['/fr/guides', 'OA6iy1bn8rs'], ['/fr/guides/jours-feries-quebec', 'OA6iy1bn8rs'], ['/en/guides/quebec-statutory-holidays', 'pVp08VS7SMw']]) {
+      youtube.length = 0;
+      const response = await page.goto(url, { waitUntil: 'load' });
+      check(response && response.status() < 400, `${url} answered ${response?.status()} on the Québec site`);
+      const link = page.locator('#guide-video a[data-video]');
+      check(await link.count() === 1, `${url} shows no video`);
+      check((await link.getAttribute('href')) === `https://www.youtube.com/watch?v=${id}`, `${url} does not link to video ${id}`);
+      check(await page.locator('iframe').count() === 0, `${url} has a frame before any click`);
+      check(youtube.length === 0, `${url} asked YouTube for ${youtube.join(', ')} before any click`);
+      await link.click();
+      const frame = page.locator('#guide-video iframe');
+      await frame.waitFor();
+      check((await frame.getAttribute('src')).startsWith(`https://www.youtube-nocookie.com/embed/${id}?`), `${url}: the player is not video ${id} from youtube-nocookie.com`);
+      check(page.url().endsWith(url), `${url}: the click left the page for ${page.url()}`);
+    }
+  } finally {
+    await page.close();
+  }
+  const ontario = await open(visitor, '/en/guides/vacation-pay');
+  check(await ontario.locator('#guide-video').count() === 0 && !(await ontario.content()).includes('youtube'), 'an Ontario guide shows a video');
+  const ontarioList = await open(visitor, '/fr/guides');
+  check(await ontarioList.locator('#guide-video').count() === 0, 'the Ontario guides page shows a video');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 // Search engines (docs/seo/technical-audit-2026-12.md): a guide on each province's site names its canonical address
 // and its language alternates on its own domain only, says what it is in JSON-LD, and private pages say noindex.
 // The test app is a public site on its province hosts (no Seo:NoIndex), so robots.txt and sitemap.xml are open.

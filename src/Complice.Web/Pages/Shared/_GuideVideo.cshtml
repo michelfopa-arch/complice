@@ -1,0 +1,21 @@
+@* A guide video (roadmap #64), in the page's language. Nothing comes from YouTube with the page: no frame, no
+   thumbnail. The link goes to the video on YouTube; with script, page.js puts the youtube-nocookie.com player in its
+   place when the visitor clicks. The model: the video, or null for none (Ontario has no video yet). *@
+@model Complice.Core.Guides.GuideVideo?
+@if (Model is { } video)
+{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    <section class="my-4" id="guide-video" aria-labelledby="guide-video-title">
+        <h2 class="h5" id="guide-video-title">@T["VideoTitle"]</h2>
+        <div class="ratio ratio-16x9 rounded overflow-hidden bg-brand-soft border">
+            <a class="d-flex flex-column justify-content-center align-items-center text-center text-decoration-none text-brand p-3"
+               href="@video.WatchUrl(culture)" target="_blank" rel="noopener"
+               data-video="@video.EmbedUrl(culture)" data-video-title="@video.Title(culture)">
+                <span class="video-play-icon mb-2" aria-hidden="true">▶</span>
+                <span class="fw-semibold fs-5">@video.Title(culture)</span>
+                <span class="small mt-1">@T["VideoPlay"]</span>
+            </a>
+        </div>
+        <p class="small text-muted mt-2 mb-0">@T["VideoPrivacy"]</p>
+    </section>
+}
