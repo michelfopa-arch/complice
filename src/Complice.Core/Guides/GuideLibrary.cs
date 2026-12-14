@@ -26,13 +26,19 @@ public sealed record GuideNext(string Page, string? Slug);
 /// next step in Complice. Each language has its own slug (AD-15): /en/guides/vacation-pay, /fr/guides/paie-de-vacances.
 /// Jurisdiction: the province's site that shows it ("ON" when the file does not say; roadmap #31). Slugs are unique
 /// across provinces. QuizAnswer: the quiz answer whose result points to the guide (roadmap #77), if any.
+/// Tools: the free tools (PublicTools pages) the guide relates to, on its own province's site (roadmap #62): the guide's
+/// "Related" block links to them and each tool's page links back.
 /// </summary>
 public sealed record Guide(
     string Slug, string SlugFr, string Group, int Order, DateOnly Updated, GuideNext Next, IReadOnlyList<string> Obligations,
     IReadOnlyList<GuideSource> Sources, GuideText En, GuideText Fr, string Jurisdiction = "ON",
-    GuideQuizAnswer? QuizAnswer = null)
+    GuideQuizAnswer? QuizAnswer = null, IReadOnlyList<string>? Tools = null)
 {
     public GuideText Text(string culture) => culture == "fr" ? Fr : En;
+
+    /// <summary>The related tools that exist on the guide's own province's site, in the order the guide gives.</summary>
+    public IReadOnlyList<PublicTool> RelatedTools =>
+        (Tools ?? []).Select(PublicTools.Find).OfType<PublicTool>().Where(t => t.IsOn(Jurisdiction)).ToList();
 
     public string SlugFor(string culture) => culture == "fr" ? SlugFr : Slug;
 }
@@ -81,6 +87,10 @@ public sealed class GuideLibrary
     /// <summary>Guides that explain an obligation, for links from its public rule page.</summary>
     public IReadOnlyList<Guide> ForObligation(string jurisdiction, string obligationCode) =>
         All.Where(g => g.Jurisdiction == jurisdiction && g.Obligations.Contains(obligationCode)).ToList();
+
+    /// <summary>Guides that relate to a free tool, for links back from the tool's page.</summary>
+    public IReadOnlyList<Guide> ForTool(string jurisdiction, string toolPage) =>
+        All.Where(g => g.Jurisdiction == jurisdiction && (g.Tools ?? []).Contains(toolPage)).ToList();
 
     /// <summary>The guides of a province's site that these quiz answers (question code to option code) point to.</summary>
     public IReadOnlyList<Guide> ForAnswers(string jurisdiction, IReadOnlyDictionary<string, string> answers) =>

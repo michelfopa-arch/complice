@@ -6,6 +6,7 @@
   "updated": "2026-12-11",
   "next": { "page": "/Tools/TerminationPay" },
   "obligations": [],
+  "tools": ["/Tools/TerminationPay"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Severance pay", "fr": "Guide de la Loi sur les normes d'emploi : indemnité de cessation d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/severance-pay" },
     { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }

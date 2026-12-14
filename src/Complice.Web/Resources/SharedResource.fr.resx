@@ -1038,9 +1038,6 @@
   <data name="PublicCtaText" xml:space="preserve">
     <value>Répondez à quelques questions et Complice dresse la liste des règles qui s&apos;appliquent à vous, avec des modèles, la signature du personnel, des rappels et un cahier d&apos;inspection.</value>
   </data>
-  <data name="PublicRelatedTitle" xml:space="preserve">
-    <value>Règles connexes</value>
-  </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>Ces pages résument les règles à titre informatif. Elles ne constituent pas un avis juridique : consultez les sources officielles pour le libellé exact.</value>
   </data>
@@ -1106,6 +1103,27 @@
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
+  </data>
+  <data name="QuizCtaLead" xml:space="preserve">
+    <value>Répondez à quelques questions, gratuitement et sans compte, pour voir les règles qui s&apos;appliquent à votre entreprise. Essayez ensuite Complice gratuitement pendant 14 jours pour en assurer le suivi.</value>
+  </data>
+  <data name="TrialLink" xml:space="preserve">
+    <value>Essayez Complice gratuitement pendant 14 jours</value>
+  </data>
+  <data name="HomeQuizHint" xml:space="preserve">
+    <value>Gratuit et sans compte : quelques questions, et vous obtenez la liste des règles avec leurs sources officielles.</value>
+  </data>
+  <data name="RelatedTitle" xml:space="preserve">
+    <value>À voir aussi</value>
+  </data>
+  <data name="RelatedTools" xml:space="preserve">
+    <value>Outils gratuits</value>
+  </data>
+  <data name="RelatedRules" xml:space="preserve">
+    <value>Règles</value>
+  </data>
+  <data name="RelatedGuides" xml:space="preserve">
+    <value>Guides</value>
   </data>
   <data name="QuizGuidesTitle" xml:space="preserve">
     <value>Guides gratuits selon vos réponses</value>
@@ -2234,12 +2252,6 @@
   </data>
   <data name="GuideRulesTitle" xml:space="preserve">
     <value>Les règles en détail</value>
-  </data>
-  <data name="GuideRelatedTitle" xml:space="preserve">
-    <value>Guides connexes</value>
-  </data>
-  <data name="PublicGuidesTitle" xml:space="preserve">
-    <value>Guides sur cette règle</value>
   </data>
   <data name="NavNews" xml:space="preserve">
     <value>Nouveautés</value>
@@ -4570,6 +4582,177 @@
   </data>
   <data name="FooterSupportNetworks" xml:space="preserve">
     <value>Pour les organismes d’aide aux entreprises</value>
+  </data>
+  <data name="PilotTitle" xml:space="preserve">
+    <value>Programme pilote Complice</value>
+  </data>
+  <data name="PilotDescription" xml:space="preserve">
+    <value>Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer : un programme pilote pour les petites entreprises de l&apos;Ontario sans service RH.</value>
+  </data>
+  <data name="PilotDescription__QC" xml:space="preserve">
+    <value>Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer : un programme pilote pour les PME du Québec sans service RH.</value>
+  </data>
+  <data name="PilotIntro" xml:space="preserve">
+    <value>Vous avez de 5 à 49 personnes à votre emploi en Ontario et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+  </data>
+  <data name="PilotIntro__QC" xml:space="preserve">
+    <value>Vous avez de 5 à 49 personnes à votre emploi au Québec et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+  </data>
+  <data name="PilotWhoTitle" xml:space="preserve">
+    <value>Qui peut participer</value>
+  </data>
+  <data name="PilotWho1" xml:space="preserve">
+    <value>Une entreprise qui compte de 5 à 49 personnes à son emploi en Ontario.</value>
+  </data>
+  <data name="PilotWho1__QC" xml:space="preserve">
+    <value>Une entreprise qui compte de 5 à 49 personnes à son emploi au Québec.</value>
+  </data>
+  <data name="PilotWho2" xml:space="preserve">
+    <value>Pas de service RH : la personne propriétaire ou une personne gestionnaire s&apos;occupe des règles.</value>
+  </data>
+  <data name="PilotWho3" xml:space="preserve">
+    <value>Une entreprise indépendante, et non la succursale d&apos;un groupe plus grand.</value>
+  </data>
+  <data name="PilotGetTitle" xml:space="preserve">
+    <value>Vous recevez</value>
+  </data>
+  <data name="PilotGet1" xml:space="preserve">
+    <value>Toutes les fonctions payantes pendant 4 semaines.</value>
+  </data>
+  <data name="PilotGet2" xml:space="preserve">
+    <value>Une séance de 30 minutes pour importer votre personnel et adopter votre première politique.</value>
+  </data>
+  <data name="PilotGet3" xml:space="preserve">
+    <value>Vos suggestions passent en premier.</value>
+  </data>
+  <data name="PilotAskTitle" xml:space="preserve">
+    <value>Nous vous demandons</value>
+  </data>
+  <data name="PilotAsk1" xml:space="preserve">
+    <value>De répondre chaque semaine à 3 questions courtes par courriel.</value>
+  </data>
+  <data name="PilotAsk2" xml:space="preserve">
+    <value>Un appel de 15 minutes à la fin.</value>
+  </data>
+  <data name="PilotAsk3" xml:space="preserve">
+    <value>D&apos;utiliser le lien « Signaler un problème » quand quelque chose ne fonctionne pas.</value>
+  </data>
+  <data name="PilotAsk4" xml:space="preserve">
+    <value>Si l&apos;expérience vous plaît, nous vous demanderons peut-être un court témoignage, sans obligation.</value>
+  </data>
+  <data name="PilotSelection" xml:space="preserve">
+    <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel, que votre entreprise soit retenue ou non.</value>
+  </data>
+  <data name="PilotLimits" xml:space="preserve">
+    <value>Complice donne de l&apos;information et des outils, et non des conseils juridiques. Participer au programme pilote ne rend pas une entreprise conforme : chaque employeur reste responsable de ses obligations.</value>
+  </data>
+  <data name="PilotApplyTitle" xml:space="preserve">
+    <value>Proposer votre entreprise</value>
+  </data>
+  <data name="PilotApplyIntro" xml:space="preserve">
+    <value>Six questions courtes, environ 2 minutes.</value>
+  </data>
+  <data name="PilotBusinessName" xml:space="preserve">
+    <value>Nom de l&apos;entreprise</value>
+  </data>
+  <data name="PilotContactName" xml:space="preserve">
+    <value>Votre nom</value>
+  </data>
+  <data name="PilotEmail" xml:space="preserve">
+    <value>Courriel professionnel</value>
+  </data>
+  <data name="PilotEmployees" xml:space="preserve">
+    <value>Nombre de personnes à votre emploi</value>
+  </data>
+  <data name="PilotChoose" xml:space="preserve">
+    <value>Choisir…</value>
+  </data>
+  <data name="PilotBand_n1_4" xml:space="preserve">
+    <value>1 à 4</value>
+  </data>
+  <data name="PilotBand_n5_19" xml:space="preserve">
+    <value>5 à 19</value>
+  </data>
+  <data name="PilotBand_n20_49" xml:space="preserve">
+    <value>20 à 49</value>
+  </data>
+  <data name="PilotBand_n50_plus" xml:space="preserve">
+    <value>50 ou plus</value>
+  </data>
+  <data name="PilotSector" xml:space="preserve">
+    <value>Secteur</value>
+  </data>
+  <data name="PilotSector_food" xml:space="preserve">
+    <value>Restaurant, café ou traiteur</value>
+  </data>
+  <data name="PilotSector_retail" xml:space="preserve">
+    <value>Commerce de détail</value>
+  </data>
+  <data name="PilotSector_health" xml:space="preserve">
+    <value>Soins de santé ou clinique</value>
+  </data>
+  <data name="PilotSector_construction" xml:space="preserve">
+    <value>Construction ou rénovation</value>
+  </data>
+  <data name="PilotSector_industrial" xml:space="preserve">
+    <value>Fabrication, entrepôt ou autre travail industriel</value>
+  </data>
+  <data name="PilotSector_office" xml:space="preserve">
+    <value>Bureau ou services professionnels</value>
+  </data>
+  <data name="PilotSector_other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="PilotHope" xml:space="preserve">
+    <value>Qu&apos;espérez-vous régler avec Complice?</value>
+  </data>
+  <data name="PilotHopeHint" xml:space="preserve">
+    <value>Quelques phrases suffisent. N&apos;y mettez aucun renseignement sur les membres de votre personnel.</value>
+  </data>
+  <data name="PilotConsent" xml:space="preserve">
+    <value>J&apos;accepte que Complice me joigne à cette adresse courriel uniquement au sujet de cette demande au programme pilote. Cet accord ne m&apos;inscrit ni à l&apos;infolettre ni à aucun autre envoi.</value>
+  </data>
+  <data name="PilotSend" xml:space="preserve">
+    <value>Envoyer ma demande</value>
+  </data>
+  <data name="PilotPrivacy" xml:space="preserve">
+    <value>Nous utilisons ces renseignements seulement pour étudier votre demande et vous répondre au sujet du programme pilote, et nous les gardons 1 an.</value>
+  </data>
+  <data name="PilotSent" xml:space="preserve">
+    <value>Merci, votre demande est envoyée. Nous vous répondrons par courriel.</value>
+  </data>
+  <data name="PilotClosed" xml:space="preserve">
+    <value>Les places du programme pilote sont comblées. Merci de votre intérêt. Vous pouvez quand même essayer Complice gratuitement pendant 14 jours, sans carte.</value>
+  </data>
+  <data name="PilotMissing" xml:space="preserve">
+    <value>Remplissez tous les champs.</value>
+  </data>
+  <data name="PilotHopeTooShort" xml:space="preserve">
+    <value>Dites-nous en quelques mots ce que vous espérez régler (au moins 10 caractères).</value>
+  </data>
+  <data name="PilotConsentMissing" xml:space="preserve">
+    <value>Cochez la case pour que nous puissions vous répondre au sujet du programme pilote.</value>
+  </data>
+  <data name="PilotLimited" xml:space="preserve">
+    <value>Vous avez déjà envoyé une demande aujourd&apos;hui. Nous vous répondrons par courriel.</value>
+  </data>
+  <data name="PilotBannerText" xml:space="preserve">
+    <value>Programme pilote : 3 PME, gratuit pendant 4 semaines.</value>
+  </data>
+  <data name="PilotBannerText__QC" xml:space="preserve">
+    <value>Programme pilote : 3 PME du Québec, gratuit pendant 4 semaines.</value>
+  </data>
+  <data name="PilotBannerLink" xml:space="preserve">
+    <value>Proposer votre entreprise</value>
+  </data>
+  <data name="PilotBannerClose" xml:space="preserve">
+    <value>Fermer le message du programme pilote</value>
+  </data>
+  <data name="FooterPilot" xml:space="preserve">
+    <value>Programme pilote</value>
+  </data>
+  <data name="AdminPilotTitle" xml:space="preserve">
+    <value>Demandes au programme pilote</value>
   </data>
   <data name="PolicyVersionLine" xml:space="preserve">
     <value>Version {0}, publiée le {1}</value>

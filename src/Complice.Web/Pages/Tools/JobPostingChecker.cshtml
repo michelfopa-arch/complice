@@ -100,5 +100,7 @@
             <p>@T["JobCheckCtaText"]</p>
             <a class="btn text-white bg-brand" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["JobCheckCtaButton"]</a>
         </section>
+
+        @await Component.InvokeAsync("Related", new { tool = "/Tools/JobPostingChecker" })
     </div>
 </div>

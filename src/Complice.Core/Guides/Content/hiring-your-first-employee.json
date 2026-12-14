@@ -6,6 +6,7 @@
   "updated": "2026-12-11",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": ["wsib_registration", "esa_poster", "ohs_poster", "awareness_training", "violence_policy", "harassment_policy"],
+  "tools": ["/Tools/JobPostingChecker", "/Tools/VacationPay", "/Tools/HolidayPay"],
   "sources": [
     { "en": "WSIB: Registration questions and answers", "fr": "CSPAAT : questions et réponses sur l'inscription", "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs" },
     { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },

@@ -6,6 +6,7 @@
   "updated": "2026-12-11",
   "next": { "page": "/Tools/JobPostingChecker" },
   "obligations": ["job_postings"],
+  "tools": ["/Tools/JobPostingChecker"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
     { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }

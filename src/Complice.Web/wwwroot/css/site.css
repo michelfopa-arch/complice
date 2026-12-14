@@ -687,6 +687,34 @@ fieldset.border > legend + * { clear: both; }
 
 .hero .btn-link:hover { background: var(--surface-sunken); color: var(--ink); }
 
+/* The home page's question (roadmap #60): the quiz is the main call to action, the free trial comes second. */
+.hero .hero-question {
+  margin: var(--space-6) auto var(--space-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  max-width: 32rem;
+}
+
+/* "Related" block of the guides, tools and rule pages (roadmap #62). */
+.related {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.related .related-heading {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.related li { padding: var(--space-1) 0; }
+
 body > footer {
   margin-top: var(--space-7);
   padding: var(--space-5) 0 !important;
@@ -773,6 +801,19 @@ main li + li {
 .fill-box.tall { min-height: 14rem; }
 .check-box { display: inline-block; width: 1em; height: 1em; border: 1px solid #333; margin-right: .4em; vertical-align: -0.1em; }
 .complaint-form h2 { font-size: 1.05rem; margin-top: 1.25rem; }
+
+/* Pilot programme banner (roadmap #58): one quiet line above the menu on public pages, closed for good with its
+   button. Ink on the soft tint >= 13:1; the brand link on it 5.3:1 (both provinces). page.js removes [hidden]. */
+.pilot-banner {
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+}
+.pilot-banner[hidden] { display: none; }
+.pilot-banner a { color: var(--brand); font-weight: 600; }
+.pilot-banner a:hover { color: var(--brand-dark); }
+.pilot-banner .btn-close { flex-shrink: 0; }
 
 /* ---------------------------------------------------------------------------------------------------------------
    12. Printing: the page's content only, black on white. Forms and buttons are for the screen.
