@@ -188,6 +188,50 @@ step('Which rules apply to my business', async () => {
   check(quebecGuide?.status() === 404, `the Québec subcontractor guide answered ${quebecGuide?.status()} on the Ontario site`);
 });
 
+// Roadmap #60: the rules quiz is the main call to action of the home page and of every guide, and its result leads
+// to the free trial. Roadmap #62: guides, tools and rules link to each other, on the same province's site only.
+const ontarioTools = ['job-posting-checker', 'termination-pay-calculator', 'vacation-pay-calculator', 'public-holiday-pay-calculator'];
+const quebecTools = ['quebec-termination-notice-calculator', 'quebec-vacation-pay-calculator', 'quebec-statutory-holiday-pay-calculator'];
+async function noLinksTo(page, language, tools, what) {
+  for (const tool of tools) check(await page.locator(`main a[href="/${language}/tools/${tool}"]`).count() === 0, `${what} links to /${language}/tools/${tool}`);
+}
+
+step('The quiz first, and guides, tools and rules linked', async () => {
+  for (const language of ['en', 'fr']) {
+    const home = await open(visitor, `/${language}`);
+    const primary = await home.locator('.hero a.btn.bg-brand').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    check(primary.length === 1 && primary[0] === `/${language}/tools/which-rules-apply`, `the ${language} home page's main button goes to ${primary}, not the quiz`);
+    check(await home.locator(`.hero a[href="/${language}/account/signin"]`).count() === 1, `the ${language} home page has no link to the free trial`);
+  }
+
+  const guide = await open(visitor, '/en/guides/vacation-pay');
+  check(await guide.locator('#quiz-cta a.bg-brand[href="/en/tools/which-rules-apply"]').count() === 1, 'the vacation pay guide does not lead to the quiz first');
+  check(await guide.locator('#guide-next a.bg-brand').count() === 0, 'the vacation pay guide\'s next step is a main button too');
+  check(await guide.locator('#related-guides a').count() > 0, 'the vacation pay guide lists no related guides');
+  await noLinksTo(guide, 'en', quebecTools, 'the Ontario vacation pay guide');
+  const tool = guide.locator('#related-tools a[href="/en/tools/vacation-pay-calculator"]');
+  check(await tool.count() === 1, 'the vacation pay guide does not link to the vacation pay calculator');
+  await tool.click();
+  await guide.waitForLoadState();
+  check(new URL(guide.url()).pathname === '/en/tools/vacation-pay-calculator', `the related tool link went to ${guide.url()}`);
+  check(await guide.locator('#related-guides a[href="/en/guides/vacation-pay"]').count() === 1, 'the vacation pay calculator does not link back to its guide');
+
+  const rule = await open(visitor, '/fr/obligations/job-postings');
+  check(await rule.locator('#related-tools a[href="/fr/tools/job-posting-checker"]').count() === 1, 'the job postings rule does not link to the checker');
+  check(await rule.locator('#related-guides a[href="/fr/guides/regles-offres-emploi-ontario"]').count() === 1,
+    'the job postings rule does not link to the Ontario job posting guide');
+  const checker = await open(visitor, '/fr/tools/job-posting-checker');
+  check(await checker.locator('#related-rules a[href="/fr/obligations/job-postings"]').count() === 1, 'the job posting checker does not link to its rule');
+  check(await checker.locator('#related-guides a').count() >= 4, 'the job posting checker does not link to the job posting guides');
+
+  // The quiz's result leads to the free trial, with the answers.
+  const quiz = await open(visitor, '/en/tools/which-rules-apply');
+  const picks = { all_in_province: 'yes', headcount: 'n1_5', sector: 'office', unionized: 'no', ai_hiring: 'no', vehicles_equipment: 'no', subcontractors: 'no' };
+  for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
+  await submit(quiz, 'main form button[type=submit]');
+  check(await quiz.locator('#result a[href*="/en/account/signin?returnUrl="]').count() === 1, 'the quiz result does not lead to the free trial');
+});
+
 step('Pay calculators', async () => {
   const vacation = await open(visitor, '/en/tools/vacation-pay-calculator');
   await vacation.check('input[name=Service][value="5plus"]');
@@ -386,6 +430,21 @@ step('Québec: free calculators and guides', async () => {
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
   check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
 
+  // Roadmaps #60 and #62 on the Québec site: the quiz first, and related links to Québec pages only.
+  check(await guidePage.locator('#quiz-cta a.bg-brand[href="/fr/tools/which-rules-apply"]').count() === 1, 'the Québec holiday guide does not lead to the quiz first');
+  check(await guidePage.locator('#related-tools a[href="/fr/tools/quebec-statutory-holiday-pay-calculator"]').count() === 1,
+    'the Québec holiday guide does not link to the Québec holiday pay calculator');
+  await noLinksTo(guidePage, 'fr', ontarioTools, 'the Québec holiday guide');
+  const quebecCalculator = await open(quebecOwner.context, '/fr/tools/quebec-vacation-pay-calculator');
+  check(await quebecCalculator.locator('#related-guides a[href="/fr/guides/indemnite-de-vacances-quebec"]').count() === 1,
+    'the Québec vacation pay calculator does not link back to its guide');
+  check(await quebecCalculator.locator('#related-guides a[href="/fr/guides/paie-de-vacances"]').count() === 0, 'the Québec vacation pay calculator links to the Ontario guide');
+  const quebecRule = await open(quebecOwner.context, '/fr/obligations/harassment-policy');
+  check(await quebecRule.locator('#related-guides a[href="/fr/guides/politique-harcelement-quebec"]').count() === 1
+    && await quebecRule.locator('#related-guides a[href="/fr/guides/politique-harcelement-travail"]').count() === 0,
+    'the Québec harassment rule does not link to the Québec harassment guide only');
+  await noLinksTo(quebecRule, 'fr', ontarioTools, 'the Québec harassment rule');
+
   // Roadmap #77: "oui" to subcontractors in the Québec quiz points to the CNESST attestation guide, not to the WSIB one.
   const quiz = await open(quebecOwner.context, '/fr/tools/which-rules-apply');
   const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'yes' };
@@ -520,6 +579,20 @@ step('Adopt the harassment policy', async () => {
   const pdfLink = page.locator('a[href*="handler=Pdf"], a[href*=".pdf"], a[href*="/download"]').first();
   if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
 }, ['Sign up and set up the business']);
+
+// Roadmap #72: each adopted policy shows the template version it is on, with its date; the home page says what
+// happens when the law changes, without promising compliance.
+step('Policies list shows the adopted version', async () => {
+  const list = await open(owner.context, '/en/app/policies');
+  const line = list.locator('[data-policy-version="harassment_policy"]');
+  check(await line.count() === 1, 'the adopted harassment policy shows no version line');
+  check(/^Version \S+, published /.test(squash(await line.innerText())), `the version line reads "${squash(await line.innerText())}"`);
+  check(await list.locator('[data-policy-changed="harassment_policy"]').count() === 0, 'a policy on the current version says it was updated');
+  const french = await open(owner.context, '/fr/app/policies');
+  check(/^Version \S+, publiée le /.test(squash(await french.locator('[data-policy-version="harassment_policy"]').innerText())), 'the French version line is missing');
+  const home = await open(visitor, '/en');
+  check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
+}, ['Adopt the harassment policy']);
 
 // Roadmap #33: the owner uploads a logo; it shows on the policy and is refused when it is not an image.
 step('Business logo on the policy', async () => {

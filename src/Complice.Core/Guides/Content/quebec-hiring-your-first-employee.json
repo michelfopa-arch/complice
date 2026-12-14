@@ -7,6 +7,7 @@
   "updated": "2026-12-13",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": ["cnesst_registration", "harassment_policy", "prevention_action_plan", "first_aid", "french_at_work"],
+  "tools": ["/Tools/QuebecVacationPay", "/Tools/QuebecHolidayPay"],
   "sources": [
     { "en": "Revenu Québec: Hiring an employee", "fr": "Revenu Québec : Embauche d'un employé", "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/embauche-dun-employe/" },
     { "en": "Revenu Québec: Registering for source deductions", "fr": "Revenu Québec : Inscription au fichier des retenues à la source", "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/inscription-au-fichier-des-retenues-a-la-source/" },

@@ -7,6 +7,7 @@
   "updated": "2026-12-13",
   "next": { "page": "/Tools/QuebecVacationPay" },
   "obligations": [],
+  "tools": ["/Tools/QuebecVacationPay"],
   "sources": [
     { "en": "CNESST: Annual vacation", "fr": "CNESST : Vacances annuelles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles" },
     { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }

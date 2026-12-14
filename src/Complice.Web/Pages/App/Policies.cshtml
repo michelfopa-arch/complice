@@ -54,6 +54,18 @@
                             <span class="badge text-bg-light border ms-1">@T["PolicyBought", OntarioClock.FromUtc(boughtUntil).ToLongText()]</span>
                         }
                     </div>
+                    @if (policy.AdoptedOn is not null && policy.AdoptedPublishedOn is { } adoptedPublishedOn)
+                    {
+                        @* Roadmap #72: the template version each adopted policy is on, and what a newer one changed. *@
+                        <div class="small text-muted mt-1" data-policy-version="@policy.TemplateCode">@T["PolicyVersionLine", policy.AdoptedVersionLabel!, adoptedPublishedOn.ToLongText()]</div>
+                        @if (policy.IsOutdated)
+                        {
+                            <div class="small mt-1 border-start border-warning border-3 ps-2" data-policy-changed="@policy.TemplateCode">
+                                @T["PolicyWhatChanged", policy.CurrentChangeSummary(culture) ?? T["UpdNoSummary"].Value]
+                                <span class="text-muted">(@T["PolicyVersionLine", policy.CurrentVersionLabel, policy.CurrentPublishedOn.ToLongText()])</span>
+                            </div>
+                        }
+                    }
                 </div>
                 <div class="d-flex flex-column align-items-end gap-1">
                     @if (!policy.CanAdopt)
@@ -65,7 +77,7 @@
                     else if (policy.IsOutdated)
                     {
                         <a asp-page="/App/PolicyUpdate" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm btn-warning">
-                            @T["UpdSeeChanges"]
+                            @T["PolicyAdoptNewVersion", policy.CurrentVersionLabel]
                         </a>
                     }
                     else

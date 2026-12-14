@@ -1,6 +1,5 @@
 @page "/obligations/{slug}"
 @model Complice.Web.Pages.Obligations.DetailModel
-@inject Complice.Core.Guides.GuideLibrary Guides
 @{
     var culture = Model.Culture;
     var obligation = Model.Obligation!;
@@ -72,25 +71,6 @@
             </section>
         }
 
-        @{ var guides = Guides.ForObligation(Model.JurisdictionCode, obligation.ObligationCode); }
-        @if (guides.Count > 0)
-        {
-            <section class="mt-4">
-                <h2 class="h5">@T["PublicGuidesTitle"]</h2>
-                <ul>
-                    @foreach (var guide in guides)
-                    {
-                        <li><a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@guide.Text(culture).Title</a></li>
-                    }
-                </ul>
-            </section>
-        }
-
-        @if (obligation.ObligationCode is "job_postings" or "ai_disclosure")
-        {
-            <p class="mt-3"><a class="btn btn-outline-secondary" asp-page="/Tools/JobPostingChecker" asp-route-culture="@culture">@T["JobCheckFromObligation"]</a></p>
-        }
-
         <section class="mt-4">
             <h2 class="h5">@T["PublicSourcesTitle"]</h2>
             <ul>
@@ -113,18 +93,7 @@
             <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
         </section>
 
-        @if (Model.Related.Count > 0)
-        {
-            <section class="mt-4">
-                <h2 class="h6">@T["PublicRelatedTitle"]</h2>
-                <ul class="small">
-                    @foreach (var other in Model.Related)
-                    {
-                        <li><a asp-page="/Obligations/Detail" asp-route-culture="@culture" asp-route-slug="@other.Slug">@other.Title(culture)</a></li>
-                    }
-                </ul>
-            </section>
-        }
+        @await Component.InvokeAsync("Related", new { obligationCode = obligation.ObligationCode, rules = Model.Rules })
 
         <p class="small text-muted mt-4">@T["PublicDisclaimer"]</p>
     </div>

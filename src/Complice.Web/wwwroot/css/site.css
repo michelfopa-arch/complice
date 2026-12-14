@@ -687,6 +687,34 @@ fieldset.border > legend + * { clear: both; }
 
 .hero .btn-link:hover { background: var(--surface-sunken); color: var(--ink); }
 
+/* The home page's question (roadmap #60): the quiz is the main call to action, the free trial comes second. */
+.hero .hero-question {
+  margin: var(--space-6) auto var(--space-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  max-width: 32rem;
+}
+
+/* "Related" block of the guides, tools and rule pages (roadmap #62). */
+.related {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.related .related-heading {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.related li { padding: var(--space-1) 0; }
+
 body > footer {
   margin-top: var(--space-7);
   padding: var(--space-5) 0 !important;

@@ -12,7 +12,8 @@ public class DetailModel(ObligationData obligations, JurisdictionData jurisdicti
     public string JurisdictionName { get; private set; } = "";
     public string JurisdictionCode { get; private set; } = "";
     public PublicObligation? Obligation { get; private set; }
-    public IReadOnlyList<PublicObligation> Related { get; private set; } = [];
+    /// <summary>The province's public rules, for the Related block.</summary>
+    public IReadOnlyList<PublicObligation> Rules { get; private set; } = [];
 
     /// <summary>Conditions grouped by setup question: "How many people work...?" → 25 to 49, 50 to 99, 100 or more.</summary>
     public IReadOnlyList<IGrouping<string, ObligationConditionText>> Conditions { get; private set; } = [];
@@ -33,7 +34,7 @@ public class DetailModel(ObligationData obligations, JurisdictionData jurisdicti
             .FirstOrDefault(j => j.JurisdictionCode == code)?.Name(Culture) ?? code;
         Conditions = Obligation.Conditions.OrderBy(c => c.QuestionOrder).ThenBy(c => c.OptionOrder)
             .GroupBy(c => c.Question(Culture)).ToList();
-        Related = all.Where(o => o.Category == Obligation.Category && o.ObligationCode != Obligation.ObligationCode).Take(5).ToList();
+        Rules = all;
         return Page();
     }
 }
