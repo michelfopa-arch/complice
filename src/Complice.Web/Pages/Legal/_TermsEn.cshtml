@@ -1,19 +1,35 @@
 @inject Complice.Web.Legal.LegalInfo Legal
 @{ var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* The Québec site (roadmap #32) *@
-@* Terms of use, English. Drafted for a lawyer's review (see docs/legal-review.md). Keep in step with _TermsFr. *@
+@* Terms of use, English. Written without a lawyer (owner decision 2026-12-14, roadmap #78); docs/legal-review.md is the
+   list for a lawyer later. Keep in step with _TermsFr. Section numbers are linked from other pages (§4, §9): keep them. *@
+
+<div class="alert alert-info">
+    <p class="mb-2"><strong>In short:</strong> Complice gives information and tools, not legal advice. No one at Complice is your lawyer.
+    Your business decides what to adopt and do, checks it against the official sources, and stays responsible for its compliance.
+    Complice does not guarantee that its content is complete or up to date, or that using it will keep you clear of fines, claims or inspections.
+    Our liability is limited (section 9).</p>
+    <p class="mb-0 small">This summary helps you read the terms. The full text below is what applies.</p>
+</div>
 
 <h2 class="h5">1. Who we are and what these terms cover</h2>
-<p>Complice is operated by @Legal.OperatorName("en") (“Complice”, “we”, “us”), @Legal.MailingAddress("en"). These terms apply to the Complice website and app for @(qc ? "Québec" : "Ontario") employers, including the free tools, the guides and the paid plans. By creating an account or using the service, you accept these terms on behalf of yourself and the business you represent. If you do not accept them, do not use the service.</p>
+<p>Complice is operated by @Legal.OperatorName("en") (“Complice”, “we”, “us”), @Legal.MailingAddress("en"). These terms apply to the Complice website and app for @(qc ? "Québec" : "Ontario") employers, including the free tools, the guides and the paid plans.</p>
+<p>Complice is made for businesses and other employers, for their work. It is not offered to consumers for personal use. By creating an account or using the service, you accept these terms on behalf of yourself and the business you represent (“you”, “your business”). You confirm that you are allowed to bind that business. If you do not accept these terms, do not use the service.</p>
 
-<h2 class="h5">2. What Complice does, and what it does not do</h2>
-<p>Complice helps employers keep track of @(qc ? "Québec" : "Ontario") workplace rules: it lists the rules that may apply to a business, offers policy templates, collects employee signatures and keeps records. It gives general information, not legal advice. It does not replace a lawyer or the official government sources, and no lawyer-client relationship is created. Read our <a asp-page="/Legal/Disclaimer" asp-route-culture="en">disclaimer</a>.</p>
-<p>You remain responsible for your business's compliance: for checking that each rule applies to you, for adapting templates to your workplace, and for the documents you adopt and give to employees.</p>
+<h2 class="h5">2. Information and tools, not legal advice</h2>
+<p><strong>Complice gives general information and tools. It does not give legal advice or any other professional advice.</strong></p>
+<ul>
+    <li>Using Complice does not create a lawyer-client relationship or any other professional relationship. No one at Complice acts as your lawyer, your notary, your accountant or your human resources advisor.</li>
+    <li>Complice does not look at your particular situation the way a professional would. The list of rules, the templates, the guides and the calculators apply general rules to the answers you give.</li>
+    <li><strong>Your business alone is responsible for its compliance.</strong> It is responsible for checking that each rule applies to it, for checking every document, result and calculation against the official sources linked on each page, for adapting each template to its workplace, and for every decision it takes, including decisions about its employees and job applicants.</li>
+    <li>For your situation, and before any important decision (for example a dismissal, a complaint, an investigation or an inspection), consult a qualified professional, such as a lawyer, a notary or a certified human resources professional.</li>
+</ul>
+<p>Read also our <a asp-page="/Legal/Disclaimer" asp-route-culture="en">disclaimer</a>. It is part of these terms.</p>
 
 <h2 class="h5">3. Your account</h2>
 <ul>
     <li>You sign in with a code sent to your email address. Keep access to that mailbox secure: anyone who can read it can sign in.</li>
     <li>The owner of a business account may invite managers and an accountant. The owner is responsible for what the people they invite do in the account. An accountant who sets up a business for a client works in it until the client's owner takes it over.</li>
-    <li>Give accurate information, especially the answers about your business: the list of rules depends on them.</li>
+    <li>Give accurate information, especially the answers about your business: the list of rules depends on them. Update them when your business changes.</li>
     <li>Tell us right away at @Legal.PrivacyEmail("en") if you think someone used your account without permission.</li>
 </ul>
 
@@ -24,6 +40,7 @@
     <li><strong>Paid plans.</strong> Prices are shown in Canadian dollars on the billing page. Plans are billed in advance, monthly or yearly as you choose, and renew automatically at the end of each period until you cancel. A yearly plan costs ten times the monthly price. Payments are processed by Stripe; we never receive your full card number.</li>
     <li><strong>Policies bought once.</strong> Without a subscription, you can buy a policy (or every policy) once, at the price shown on the billing page. You keep the policies you adopt with it, and you can adopt its new versions published within 12 months of buying. Employee e-signatures, reminders and the binder are not included. A purchase is not refunded once paid, except where the law requires it.</li>
     <li><strong>Accountant plan.</strong> An accountant's practice can pay one monthly or yearly price for up to 25 client businesses, which then have every paid feature without paying. The business decides who works in its account: its owner can remove the practice at any time from the Team page. If the practice's plan ends or the practice is removed, the business goes back to its own trial or the free plan. Nothing is deleted.</li>
+    <li><strong>What you accept before paying.</strong> Before each purchase, you confirm that you have read these terms and that Complice gives information and tools, not legal advice. We record that confirmation, with the date and the version of these terms. It is part of your contract with us.</li>
     <li><strong>Cancelling.</strong> You can cancel at any time from the billing page. The paid plan stays active until the end of the month or year already paid, then the account moves to the free plan. A month or year already started is not refunded, except where the law requires it.</li>
     <li><strong>Price changes.</strong> We will tell you by email at least 30 days before a new price applies to your plan. You can cancel before it applies.</li>
     <li><strong>Taxes.</strong> No sales tax is charged at this time. If we must collect sales tax later, it will be added to the price and shown before you pay.</li>
@@ -37,20 +54,36 @@
 <p>Do not use Complice to: break the law or someone else's rights; send email to people who have no work relationship with your business; upload harmful software or content that is not yours to share; try to reach another business's information; or overload, copy or take apart the service, including by automated means beyond normal use of the free tools.</p>
 
 <h2 class="h5">7. Templates, guides and tools</h2>
-<p>Templates are starting points written for @(qc ? "Québec" : "Ontario") workplaces. We update them when the law changes and tell you when a new version is available, but we do not guarantee that every template fits your situation or is up to date on the day you use it. The free tools give estimates of legal minimums based on the answers you give; contracts and other laws may require more.</p>
-<p>The website, the templates, the guides and the software belong to Complice. You may use, adapt and print the templates for your own business. You may not resell them or publish them as your own templates.</p>
+<ul>
+    <li><strong>Starting points.</strong> Templates are starting points written for @(qc ? "Québec" : "Ontario") workplaces. A template becomes your document when you adopt it: read it, adapt it to your workplace, and check it before you adopt it and give it to employees.</li>
+    <li><strong>Laws change.</strong> We update the content when we learn that the law has changed, and we tell you when a new version of a template is available. Each guide shows the date it was last updated. Content may still be out of date, incomplete or not fit for your situation on the day you use it. The official government sources take precedence.</li>
+    <li><strong>Estimates.</strong> The calculators and checkers give estimates of legal minimums based on the answers you give. Contracts, collective agreements, exceptions and other laws may change the result or require more.</li>
+    <li><strong>Reporting an error.</strong> If you think something is wrong or out of date, tell us with the “Report a problem” link at the bottom of every page, or on the <a asp-page="/Help" asp-route-culture="en">help page</a>. We correct errors we know of within a reasonable time. Correcting an error, or not yet having corrected it, does not make us liable and does not change section 9.</li>
+    <li><strong>Ownership.</strong> The website, the templates, the guides and the software belong to Complice. You may use, adapt and print the templates for your own business. You may not resell them or publish them as your own templates.</li>
+</ul>
 
 <h2 class="h5">8. Availability and changes to the service</h2>
-<p>We work to keep Complice available, but it may be interrupted for maintenance or for reasons outside our control. We may change or stop features. If we stop the service entirely, we will tell you at least 60 days ahead so you can download your records.</p>
+<p>We work to keep Complice available, but it may be interrupted for maintenance or for reasons outside our control. We may change or stop features. If we stop the service entirely, we will tell you at least 60 days ahead so you can download your records. Keep your own copy of the records you must keep by law.</p>
 
-<h2 class="h5" id="liability">9. Limitation of liability</h2>
-<p>To the extent the law allows, Complice is provided “as is”. We are not responsible for fines, claims, lost profits or other indirect losses resulting from the use of the information, templates or tools. Our total liability for any claim related to the service is limited to the amounts you paid us in the 12 months before the claim. Nothing in these terms limits rights that the law does not allow to be limited.</p>
+<h2 class="h5" id="liability">9. No guarantee, limitation of liability and indemnity</h2>
+<p><strong>This section limits our liability. Read it carefully.</strong> It applies to the extent permitted by the law that applies to these terms.</p>
+<h3 class="h6">9.1 No guarantee</h3>
+<p>Complice, its content and its tools are provided “as is” and “as available”. We do not guarantee that the information, templates, guides, results or calculations are accurate, complete, up to date or fit for your purpose. We do not guarantee that using Complice will make your business compliant, or that it will avoid fines, penalties, claims, complaints or inspections. We do not guarantee that the service will work without interruption or error.</p>
+<h3 class="h6">9.2 Limitation of liability</h3>
+<ul>
+    <li>Complice is not liable for indirect, consequential, special or punitive damages, for lost profits, revenue or data, or for fines, penalties or amounts your business must pay to an employee, a job applicant, a government body or a court, even if we knew they could happen.</li>
+    <li>Complice is not liable for decisions your business takes, or for documents it adopts, based on the information, templates or tools.</li>
+    <li>Our total liability for all claims related to the service is limited to the amounts your business paid us in the 12 months before the claim. If it paid nothing, our liability is limited to zero dollars, to the extent the law allows.</li>
+    <li>Nothing in these terms excludes or limits a liability that the law does not allow to be excluded or limited. For example, @(qc ? "under the Civil Code of Québec (article 1474), " : "")liability cannot be excluded for intentional or gross fault, or for bodily or moral injury caused to a person.</li>
+</ul>
+<h3 class="h6">9.3 Your indemnity</h3>
+<p>Your business agrees to indemnify Complice, and to protect it against claims, losses, fines and reasonable legal fees, when they come from: its use of Complice in breach of these terms or of the law; the documents it adopts, adapts or gives to others; or its decisions as an employer, including decisions about its employees and job applicants. This does not apply to the extent the loss is caused by our own fault.</p>
 
 <h2 class="h5">10. Closing an account</h2>
-<p>You can stop using Complice at any time. We may suspend or close an account that breaks these terms, after a warning when the situation allows it. When an account is closed, you can ask us for a copy of your records within 30 days. We then delete the account and its records within 90 days, except what the law requires us to keep, such as billing records.</p>
+<p>You can stop using Complice at any time. We may suspend or close an account that breaks these terms, after a warning when the situation allows it. When an account is closed, you can ask us for a copy of your records within 30 days. We then delete the account and its records within 90 days, except what the law requires us to keep, such as billing records. Sections 2, 7, 9, 12 and 13 continue to apply after an account is closed.</p>
 
 <h2 class="h5">11. Changes to these terms</h2>
-<p>We may update these terms. The date at the top shows the current version. For important changes, we will email account owners at least 30 days ahead. Continuing to use the service after that date means you accept the new terms.</p>
+<p>We may update these terms. The date at the top shows the current version. For important changes, we will email account owners at least 30 days ahead. Continuing to use the service after that date means you accept the new terms. If you do not accept them, you can cancel before they apply.</p>
 
 <h2 class="h5">12. Governing law</h2>
 @if (qc)
@@ -63,8 +96,14 @@ else
     <p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. The courts of Ontario have jurisdiction.</p>
 }
 
-<h2 class="h5">13. Language</h2>
-<p>These terms are available in English and French. Both versions have the same value.</p>
+<h2 class="h5">13. Language and general terms</h2>
+<ul>
+    <li><strong>Language.</strong> These terms are available in English and French. Both versions have the same value@(qc ? ", subject to section 12" : "").</li>
+    <li><strong>Entire agreement.</strong> These terms, the disclaimer, the privacy policy, the prices shown on the billing page and the confirmation you give before paying are the whole agreement between your business and Complice about the service.</li>
+    <li><strong>Severability.</strong> If a court finds that part of these terms is invalid or cannot be enforced, that part is limited to what the law allows, and the rest of the terms continues to apply.</li>
+    <li><strong>No waiver.</strong> If we do not enforce a part of these terms right away, we do not give up the right to enforce it later.</li>
+    <li><strong>Transfer.</strong> We may transfer these terms to a business that takes over Complice, and we will tell you if that happens. Your business may not transfer them without our written agreement.</li>
+</ul>
 
 <h2 class="h5">14. Contact</h2>
 <p>@Legal.OperatorName("en"), @Legal.MailingAddress("en"), @Legal.PrivacyEmail("en").</p>

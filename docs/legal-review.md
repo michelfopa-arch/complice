@@ -1,5 +1,10 @@
 # Legal texts: review before launch
 
+> **Owner decision, 2026-12-14: no lawyer for now.** The owner decided not to consult a lawyer at this stage. The terms
+> and the disclaimer were rewritten without one (roadmap #78) to protect Complice as far as careful drafting can. This
+> file stays as the list of what a lawyer should check later, when one is consulted (at the latest before the first
+> paying customers in volume, or if a claim is made).
+
 Complice Ontario has three legal pages in English and French:
 
 | Page | English | French |
@@ -8,7 +13,7 @@ Complice Ontario has three legal pages in English and French:
 | Privacy policy | `/en/privacy` | `/fr/privacy` |
 | Disclaimer | `/en/disclaimer` | `/fr/disclaimer` |
 
-The texts were drafted without a lawyer. They are written for a one-time review before Complice opens to the public. Until `Legal:Reviewed` is set to `true`, each page shows a notice that the text is a draft.
+The texts were drafted without a lawyer. Each legal page, and each page where people pay, shows the notice "Complice gives information and tools, not legal advice. Read our terms before you buy." (resource `LegalDraft`). Since #78 it always shows; `Legal:Reviewed` no longer hides it.
 
 The text is in `src/Complice.Web/Pages/Legal/`, with one file per page and language (for example `_TermsEn.cshtml` and `_TermsFr.cshtml`). Each page shows "Last updated" from `LegalInfo.Updated` in `src/Complice.Web/Legal/LegalInfo.cs`; change that date whenever the text changes.
 
@@ -27,7 +32,13 @@ These are business choices written into the terms. Change any of them before rev
 | Price changes | 30 days' notice by email | Terms §4 |
 | Customer's employee data | Complice acts as the customer's service provider; the customer stays responsible for it | Terms §5, Privacy §1 |
 | Shutting down the service | 60 days' notice, with time to download data | Terms §8 |
-| Liability cap | Fees paid in the 12 months before the claim | Terms §9 |
+| Not legal advice | Information and tools only; no lawyer-client or other professional relationship; the business alone is responsible for its compliance, for checking against official sources and for its decisions | Terms §2, Disclaimer |
+| Acknowledgement before purchase | The confirmation recorded in billing.PurchaseAcceptance (date, terms version) is part of the contract | Terms §4 |
+| Reporting errors | "Report a problem" link; known errors corrected within a reasonable time, without creating liability | Terms §7 |
+| No guarantee | "As is"; no warranty of accuracy, completeness, being up to date, fitness, or that Complice makes a business compliant or avoids fines, claims or inspections | Terms §9.1 |
+| Liability cap | Fees paid in the 12 months before the claim (zero if nothing was paid); no indirect, consequential, special or punitive damages, lost profits, or fines and penalties imposed on the business; all "to the extent permitted by law", with liability the law does not allow to exclude kept | Terms §9.2 |
+| Indemnity | The business indemnifies Complice for misuse, for the documents it adopts and for its employment decisions, except for Complice's own fault | Terms §9.3 |
+| General terms | Entire agreement (terms, disclaimer, privacy policy, prices, purchase confirmation), severability, no waiver, transfer | Terms §13 |
 | Closing an account | A copy of the data on request within 30 days; deletion within 90 days, except backups | Terms §10, Privacy §6 |
 | Changes to the terms | 30 days' notice by email | Terms §11 |
 | Governing law | Ontario law and Ontario courts | Terms §12 |
@@ -36,6 +47,13 @@ These are business choices written into the terms. Change any of them before rev
 ## 2. Facts to check
 
 These were written from memory and have not been checked against a source.
+
+- **Terms and disclaimer rewrite (#78, 2026-12-14), all from memory, no source checked:**
+  - Civil Code of Québec art. 1474: liability for material injury cannot be excluded or limited for intentional or gross fault, and never for bodily or moral injury. The terms (§9.2) name it on the Québec site and say in general that nothing excludes what the law does not allow.
+  - Civil Code of Québec arts. 1435 to 1437 (contracts of adhesion): an external clause, an illegible or incomprehensible clause, or an abusive clause can be null or reduced. The terms are online, in plain language, with the disclaimer declared part of them (§2) and the liability section flagged "read it carefully"; please confirm this is enough, especially the zero-dollar cap for free users and the indemnity (§9.3).
+  - Charter of the French language s. 55 (as amended in 2022): a contract of adhesion must first be given in French; English only at the express request of the parties. The Québec site keeps "the French version prevails" (§12), and §13 says both versions are equal "subject to section 12" there.
+  - Ontario: limitation and exclusion clauses between businesses are generally enforced unless unconscionable or against public policy (Tercon Contractors v. British Columbia, 2010 SCC 4). The Ontario Consumer Protection Act and Québec's Consumer Protection Act are assumed not to apply, because §1 says Complice is offered to businesses, not to consumers; please confirm for sole proprietors.
+  - Whether an indemnity for the business's "employment decisions" is enforceable, and whether the exclusion of fines and penalties imposed on the business holds when a template or a calculator was wrong.
 
 - **Information, not advice: is that what Complice really does? (added 2026-12-13)** The site says it gives information and tools, not legal advice, but a court looks at what the product does. Complice gives ready policies that a business adopts as its own (harassment policy, prevention program, privacy policy), fills them with the business's details, and tells the business which obligations apply to it. Please confirm this stays outside the acts reserved to lawyers in Québec (from memory: Act respecting the Barreau du Québec, s. 128, legal opinions and preparing certain documents for others) and in Ontario (Law Society Act, s. 26.1, unauthorized practice), and whether the disclaimer, the terms' liability cap (Terms §9) and the wording of the obligation results are enough, or what must change. Sources: none checked; all from memory.
 - **Database region changed (2026-12-13):** Azure refused new databases in Canada Central, so the database is in Canada East (Québec City); the web app, files and email stay in Canada Central (Toronto). The privacy policy (Privacy §5, EN and FR) now says so; please confirm the wording, including the Québec sentence on information communicated outside Québec. Source: the provisioning scripts (scripts/azure/AzureNames.ps1).
