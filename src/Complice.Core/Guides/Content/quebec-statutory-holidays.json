@@ -7,6 +7,7 @@
   "updated": "2026-12-13",
   "next": { "page": "/Tools/QuebecHolidayPay" },
   "obligations": [],
+  "tools": ["/Tools/QuebecHolidayPay"],
   "sources": [
     { "en": "CNESST: Statutory holidays", "fr": "CNESST : Jours fériés, chômés et payés", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries" }
   ],

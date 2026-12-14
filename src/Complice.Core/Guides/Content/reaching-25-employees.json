@@ -6,6 +6,7 @@
   "updated": "2026-12-11",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": ["disconnect_policy", "monitoring_policy", "new_hire_info", "job_postings", "ai_disclosure", "jhsc", "aoda_report"],
+  "tools": ["/Tools/JobPostingChecker"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act", "fr": "Guide de la Loi sur les normes d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0" },
     { "en": "Ontario: Guide for health and safety committees and representatives", "fr": "Ontario : guide sur les comités et délégués à la santé et à la sécurité", "url": "https://www.ontario.ca/page/guide-health-and-safety-committees-and-representatives" }
