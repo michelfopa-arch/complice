@@ -5063,4 +5063,16 @@
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>Un courriel quand un modèle adopté change : ce qui a changé et qui doit signer de nouveau</value>
   </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Complice Ontario : règles du travail pour petites entreprises</value>
+  </data>
+  <data name="HomeTitle__QC" xml:space="preserve">
+    <value>Complice Québec : règles du travail pour petites entreprises</value>
+  </data>
+  <data name="HomeDescription" xml:space="preserve">
+    <value>Les règles du travail de l&apos;Ontario qui s&apos;appliquent à votre entreprise, les politiques requises et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
+  </data>
+  <data name="HomeDescription__QC" xml:space="preserve">
+    <value>Les règles du travail du Québec qui s&apos;appliquent à votre entreprise, les politiques requises et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
+  </data>
 </root>

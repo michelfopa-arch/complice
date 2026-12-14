@@ -1,0 +1,49 @@
+@using Complice.Core.Seo
+@{
+    // What search engines read (docs/seo/technical-audit-2026-12.md): title, description, robots, the canonical address
+    // and the language alternates on this province's own domain, Open Graph, and the page's structured data.
+    // A private page (the app, account and token links, ViewData["NoIndex"], an error) says noindex and names no
+    // canonical or alternates. While the whole site is private (Seo:NoIndex), the X-Robots-Tag header says noindex too.
+    var language = Cultures.Current(Context);
+    var jurisdiction = RequestJurisdiction.Get(Context);
+    var path = Context.Request.Path.Value ?? "/";
+    var noIndex = ViewData["NoIndex"] is true || SeoRules.IsPrivatePath(path) || Context.Response.StatusCode >= 400;
+    var title = SeoRules.PageTitle(ViewData["Title"]?.ToString());
+    var description = SeoRules.MetaDescription(ViewData["Description"]?.ToString());
+    var links = noIndex ? null : PageLinks.For(Complice.Web.Seo.SeoEndpoints.Origin(Context), jurisdiction, language, path, ViewData["AlternatePath"] as string);
+}
+<title>@title</title>
+@if (description is not null)
+{
+    <meta name="description" content="@description" />
+}
+@if (noIndex)
+{
+    <meta name="robots" content="noindex" />
+}
+else
+{
+    <link rel="canonical" href="@links!.Canonical" />
+    @foreach (var alternate in links.Alternates)
+    {
+        <link rel="alternate" hreflang="@alternate.HrefLang" href="@alternate.Href" />
+    }
+    <meta property="og:type" content="@(ViewData["OgType"] as string ?? "website")" />
+    <meta property="og:site_name" content="@SeoRules.SiteName(jurisdiction)" />
+    <meta property="og:title" content="@(ViewData["Title"]?.ToString() ?? title)" />
+    @if (description is not null)
+    {
+        <meta property="og:description" content="@description" />
+    }
+    <meta property="og:url" content="@links.Canonical" />
+    <meta property="og:locale" content="@(language)_CA" />
+    <meta property="og:locale:alternate" content="@(language == "fr" ? "en" : "fr")_CA" />
+    <meta name="twitter:card" content="summary" />
+    @if (ViewData["JsonLd"] is IEnumerable<System.Text.Json.Nodes.JsonObject> data)
+    {
+        foreach (var item in data)
+        {
+            <script type="application/ld+json">@Html.Raw(JsonLd.Serialize(item))</script>
+        }
+    }
+}
