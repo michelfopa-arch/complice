@@ -42,6 +42,7 @@ jobs:
         run: node tools/law-watch/law-watch.mjs
 
       - name: Commit the snapshots on a branch, open a pull request and an issue
+        id: publish
         if: steps.watch.outputs.needs_review == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,8 +83,46 @@ jobs:
             echo
             cat "$RUNNER_TEMP/report.md"
           } > "$RUNNER_TEMP/issue.md"
-          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md"
+          issue_url=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md")
+          echo "issue_url=$issue_url" >> "$GITHUB_OUTPUT"
 
       - name: Nothing to review
         if: steps.watch.outputs.needs_review != 'true'
         run: echo "No change and no new failure this week. Nothing committed."
+
+      # Every week, even when nothing changed, one plain-words comment on a single open issue "Law watch: weekly
+      # summary for the owner". GitHub emails each comment to the owner, so the owner keeps a trace of every check.
+      # The Director then answers in the same thread with what we will change (Director decision 2026-12-14).
+      - name: Weekly summary for the owner
+        if: always() && steps.watch.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.watch.outputs.changed }}
+          RELEVANT: ${{ steps.watch.outputs.relevant_items }}
+          NEW_FAILURES: ${{ steps.watch.outputs.new_failures }}
+          WEEK_ISSUE: ${{ steps.publish.outputs.issue_url }}
+        run: |
+          set -euo pipefail
+          log_title="Law watch: weekly summary for the owner"
+          num=$(gh issue list --state open --limit 200 --json number,title --jq ".[] | select(.title == \"$log_title\") | .number" | head -n1)
+          if [ -z "$num" ]; then
+            printf '%s\n\n%s\n' "@michelfopa-arch: every Monday the law watch adds one comment here with what it found in the official sources, so you get one email a week. When something changed, the Director answers in this thread with what we will change (guides, templates, emails to customers)." "How it works: docs/law-watch/README.md. Roadmap #79." > "$RUNNER_TEMP/log.md"
+            url=$(gh issue create --title "$log_title" --body-file "$RUNNER_TEMP/log.md")
+            num=${url##*/}
+          fi
+          total() { grep -m1 "^| $1" docs/law-watch/report-latest.md | awk -F'|' '{gsub(/ /,"",$5); print $5}'; }
+          checked=$(total "Sources checked"); ok=$(total "Fetched OK")
+          {
+            echo "**Week of $(date -u +%F)**: $checked official sources checked, $ok read."
+            echo
+            echo "- Laws, regulations or official pages that changed: **${CHANGED:-0}**"
+            echo "- New items in the official news feeds that may concern us: **${RELEVANT:-0}**"
+            echo "- Sources that became unreadable this week: **${NEW_FAILURES:-0}**"
+            echo
+            if [ -n "$WEEK_ISSUE" ]; then
+              echo "Details: $WEEK_ISSUE. The Director reviews them within one working day and answers here with what we will change. Nothing changes on the site by itself."
+            else
+              echo "Nothing changed this week. Nothing to do."
+            fi
+          } > "$RUNNER_TEMP/summary.md"
+          gh issue comment "$num" --body-file "$RUNNER_TEMP/summary.md"
