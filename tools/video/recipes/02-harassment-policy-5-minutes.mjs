@@ -69,10 +69,8 @@ export default {
         await act.click('#policy-form button[formaction*="handler=Preview"]', { navigates: true });
         const heading = act.page.locator('main .col-lg-8 h2, main .col-lg-8 h3').filter({ hasText: /désign|Designat|plainte|complain/i }).first();
         if (await heading.count()) await act.scrollTo(heading, { at: 0.25, ms: 1200 });
-        await act.wait(Math.max(800, act.remaining() * 1000 / 2 - 1500));
-        await act.scrollBy(-99999, 700);
-        await act.click('main .col-lg-8 button[form="policy-form"]', { navigates: true });
-        await act.wait(Math.max(600, act.remaining() * 1000 - 2400));
+        await act.wait(Math.max(600, act.remaining() * 1000 - 3200));
+        await act.scrollBy(-99999, 600);
         await act.click('main .col-lg-8 button[form="policy-form"]', { navigates: true });
       },
     },

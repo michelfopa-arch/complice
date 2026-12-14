@@ -51,6 +51,10 @@ $work = Join-Path $env:LOCALAPPDATA "Complice\video-$Database"
 $mail = Join-Path $work "mail"
 $files = Join-Path $work "files"
 New-Item -ItemType Directory -Force $mail, $files | Out-Null
+# Remove-TestData (shared with the browser checks): deletes the previous demo business and its owner's account.
+. (Join-Path $root "scripts/lib/TestApp.ps1")
+$script:FileRoot = $files
+function Remove-DemoBusiness { Remove-TestData $Server $Database 'Café Beaubien' 'julie.tremblay@example.com' }
 
 # The Speech key, in this process's memory only (passed to node through its environment).
 $env:COMPLICE_SPEECH_KEY = az cognitiveservices account keys list --name $names.Speech --resource-group $names.ResourceGroup --query key1 -o tsv --only-show-errors
@@ -97,8 +101,9 @@ try {
             $out = Join-Path $outRoot "$id\$lang"
             $nodeArgs = @("make.mjs", $script, "--out", $out, "--base", "https://quebec.dev.localhost:$Port", "--mail", $mail)
             if ($Scenes) { $nodeArgs += @("--scenes", ($Scenes -join ",")) }
+            Remove-DemoBusiness
             Push-Location $tool
-            try { node @nodeArgs | Out-Host; if ($LASTEXITCODE -ne 0) { throw "make.mjs failed for $id.$lang." } }
+            try { $ErrorActionPreference = "Continue"; node @nodeArgs 2>&1 | ForEach-Object { "$_" } | Out-Host; $ErrorActionPreference = "Stop"; if ($LASTEXITCODE -ne 0) { throw "make.mjs failed for $id.$lang." } }
             finally { Pop-Location }
         }
     }

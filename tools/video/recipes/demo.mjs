@@ -1,8 +1,8 @@
 // The demo business every video films: "Café Beaubien" on the Québec site, a new account with an example.com address
 // (made-up people only), in the test app started by make-video.ps1. Never the owner's account or real data.
-import crypto from 'node:crypto';
 
 export const business = 'Café Beaubien';
+export const demoEmail = 'julie.tremblay@example.com';
 
 // Answers of the set-up questions: a café of 10 to 19 people (the size the videos talk about).
 export const answers = { all_in_province: 'yes', headcount: 'n10_19', sector: 'food', unionized: 'no', payroll_2m: 'no', subcontractors: 'no', ai_hiring: 'no', vehicles_equipment: 'no' };
@@ -11,7 +11,7 @@ export const answers = { all_in_province: 'yes', headcount: 'n10_19', sector: 'f
 export async function newDemoBusiness(newContext, lang, tag) {
   const context = await newContext();
   const page = await context.newPage();
-  const email = `video-${tag}-${lang}-${crypto.randomBytes(3).toString('hex')}@example.com`;
+  const email = demoEmail;   // make-video.ps1 deletes the previous demo business and account before each video
   await page.goto(`/${lang}/account/signin`);
   await page.fill('input[name=Email]', email);
   await Promise.all([page.waitForNavigation(), page.locator('main form button[type=submit]').first().click()]);

@@ -121,14 +121,16 @@ function endHtml(slide, { lang, province }) {
 export function thumbnailHtml(text, { lang, province = 'qc', screenshot }) {
   const b = brands[province];
   const [first, second] = splitTwo(text);
+  const longest = Math.max(first.length, (second ?? '').length);
+  const size = Math.min(120, Math.floor(700 / (longest * 0.5)));
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css(b)}
     html, body { width: 1280px; height: 720px; }
     body { background: linear-gradient(150deg, ${b.brand} 0%, ${b.dark} 100%); color: #fff; }
     header { left: 60px; right: auto; top: 48px; } .mark { font-size: 40px; } .badge { width: 50px; height: 50px; }
     .badge::after { left: 18px; top: 8px; width: 12px; height: 24px; }
-    h1 { position: absolute; left: 60px; top: 190px; width: 640px; font-size: 104px; line-height: 1.0; font-weight: 900; }
-    h1 span { display: block; } h1 span + span { color: #ffe3d6; }
-    .shot { position: absolute; left: 700px; top: 150px; width: 700px; border-radius: 18px; overflow: hidden;
+    h1 { position: absolute; left: 60px; top: 50%; transform: translateY(-40%); width: 720px; font-size: ${size}px; line-height: 1.02; font-weight: 900; }
+    h1 span { display: block; white-space: nowrap; } .place { display: none; } h1 span + span { color: #ffe3d6; }
+    .shot { position: absolute; left: 790px; top: 190px; width: 700px; border-radius: 18px; overflow: hidden;
             box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 6px solid #fff; transform: rotate(-3deg); }
     .shot img { display: block; width: 100%; }
   </style></head><body class="on-brand">${header(b)}

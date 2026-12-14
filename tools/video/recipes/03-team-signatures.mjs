@@ -14,7 +14,6 @@ const team = {
                  { name: 'Alex Morin', email: 'alex.morin@example.com', job: 'Cashier', language: 'fr' }] },
 };
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
-const daysAgo = n => new Date(Date.now() - n * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
 const squash = s => s.replace(/\s+/g, ' ').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -50,7 +49,9 @@ function decodeSubject(raw) {
 // A plain phone mail app showing the message.
 function inboxHtml(mail, lang, recipient) {
   const subject = decodeSubject(mail.match(/^Subject: (.+(?:\n\s+.+)*)$/m)[1]);
-  const html = mail.split(/Content-Type: text\/html; charset=utf-8\r?\n\r?\n/)[1].split(/\r?\n--complice-/)[0];
+  // The link's address (a test address with a personal token) is not shown: the button is enough.
+  const html = mail.split(/Content-Type: text\/html; charset=utf-8\r?\n\r?\n/)[1].split(/\r?\n--complice-/)[0]
+    .replace(/<p style="font-size:13px">https?:[^<]*<\/p>/, '');
   const t = lang === 'fr' ? { box: 'Boîte de réception', from: 'Café Beaubien par Complice', to: 'À' } : { box: 'Inbox', from: 'Café Beaubien via Complice', to: 'To' };
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
   <style>body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#fff;color:#1d2330}
@@ -84,7 +85,7 @@ export default {
     await fillPolicy(page);
     await Promise.all([page.waitForNavigation(), page.locator('#policy-form button[formaction*="handler=Adopt"]').click()]);
     if (!page.url().includes('/app/policydocument/harassment_policy')) throw new Error(`Adopting went to ${page.url()}`);
-    for (const person of team[lang].others) await addEmployee(page, lang, person, daysAgo(40));
+    for (const person of team[lang].others) await addEmployee(page, lang, person, today());
 
     // The quiz's right answers, as the owner's page lists them, in the signer's language (the video's).
     await page.goto(`/${lang}/app/policydocument/harassment_policy`);
