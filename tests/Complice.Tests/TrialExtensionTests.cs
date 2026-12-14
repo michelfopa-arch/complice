@@ -29,7 +29,7 @@ public class TrialExtensionTests : IAsyncLifetime
     private static readonly Dictionary<string, string> Answers = new()
     {
         ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-        ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+        ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
     };
 
     public async Task InitializeAsync() => (_userId, _tenantId) = await CreateAsync("owner", "search");

@@ -124,7 +124,7 @@ public class PosterPackRulesTests
         var items = await ItemsAsync("ON", new()
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         }, culture);
 
         Assert.Contains(items, i => i.Title is "Your workplace harassment policy" or "Votre politique sur le harcèlement au travail");
@@ -143,7 +143,7 @@ public class PosterPackRulesTests
     {
         var items = await ItemsAsync("QC", new()
         {
-            ["all_in_province"] = "yes", ["headcount"] = "n10_19", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no",
+            ["all_in_province"] = "yes", ["headcount"] = "n10_19", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no", ["subcontractors"] = "no",
         }, culture);
 
         Assert.Contains(items, i => i.Title is "Your harassment prevention policy" or "Votre politique de prévention du harcèlement");

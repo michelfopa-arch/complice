@@ -71,7 +71,7 @@ public class IncidentDataTests : IAsyncLifetime
         _users.Add(userId);
         var tenantId = (await new BusinessData(Connections).CreateAsync(userId, "QC", $"Incident Test {name}", "fr", new Dictionary<string, string>
         {
-            ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no",
+            ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail", ["unionized"] = "no", ["payroll_2m"] = "no", ["subcontractors"] = "no",
         })).User!.TenantId!.Value;
         _tenants.Add(tenantId);
         return (userId, tenantId);

@@ -22,7 +22,7 @@ public class RulesEngineTests
         ["sector"] = sector,
         ["unionized"] = "no",
         ["ai_hiring"] = ai,
-        ["vehicles_equipment"] = "no",
+        ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
     };
 
     private async Task<HashSet<string>> CodesAsync(Dictionary<string, string> answers, DateOnly? asOf = null) =>

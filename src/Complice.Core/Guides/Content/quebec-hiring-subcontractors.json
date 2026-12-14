@@ -1,0 +1,63 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-hiring-subcontractors",
+  "slugFr": "sous-traitance-attestation-conformite-cnesst",
+  "group": "hiring",
+  "order": 17,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "quizAnswer": { "question": "subcontractors", "option": "yes" },
+  "sources": [
+    { "en": "CNESST: Compliance of the employer's insurance premium file (leaflet DC100-2037-4, in French)", "fr": "CNESST : Conformité du dossier de l'employeur en matière de prime d'assurance (feuillet DC100-2037-4)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf", "urlFr": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf" },
+    { "en": "CNESST: Compliance verification services (in French)", "fr": "CNESST : Services de vérification de conformité", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite" },
+    { "en": "CNESST: Paying the premium owed by another employer (in French)", "fr": "CNESST : Paiement de la cotisation due par un autre employeur", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur" },
+    { "en": "Act respecting industrial accidents and occupational diseases, section 316", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 316", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" },
+    { "en": "RBQ: Check a contractor's licence", "fr": "RBQ : Vérifier la licence d'un entrepreneur", "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/check-a-contractors-licence/", "urlFr": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/" },
+    { "en": "Revenu Québec: Construction contracts requiring an attestation de Revenu Québec", "fr": "Revenu Québec : Contrats de construction nécessitant l'attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/contracts-authorization-and-licence-requiring-an-attestation/construction-contracts/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/contrats-autorisation-et-permis-necessitant-lattestation/contrats-de-construction/" }
+  ],
+  "en": {
+    "title": "Hiring a subcontractor in Québec: the CNESST attestation de conformité",
+    "description": "In Québec, a business that hires another employer for a contract can be held liable for that employer's unpaid CNESST premiums. The attestation de conformité, requested at the end of each contract, releases you.",
+    "answer": "Request the CNESST attestation de conformité at the end of each contract. If the business you hire is an employer and does not pay its CNESST premiums, the CNESST can hold you liable for them, for an amount based on the labour cost of your contract. The CNESST says only this attestation, requested for each contract, releases you from that liability.",
+    "who": [
+      "Any Québec employer that hires another employer registered with the CNESST for a contract, in any sector: cleaning, snow removal, renovation, maintenance, moving.",
+      "The rule follows the chain: if your contractor hires a subcontractor for part of the work, it is the client for that part."
+    ],
+    "steps": [
+      "Before the contract, ask the contractor for its CNESST validation de conformité. Only the contractor can request it; it shows its file was in order on the day of the request, but it does not release you.",
+      "During the contract, you can turn on the suivi de l'état de conformité in Mon espace CNESST to be told when the contractor's file changes.",
+      "At the end of each contract, request the attestation de conformité in Mon espace CNESST (the contractor may request it too). When you request it, the contractor has 14 days to approve or object to the contract details; without an answer, they are considered validated.",
+      "Keep the attestation with the contract. The CNESST may require the contractor to pay what it owes before it issues the attestation.",
+      "For construction or renovation work, check in the RBQ's licence holder register that the contractor holds a valid licence for the work."
+    ],
+    "notes": [
+      "Construction contractors have one more duty: once construction contracts with the same subcontractor reach $25,000 before taxes, they must get the subcontractor's attestation de Revenu Québec and verify it. Revenu Québec's page explains who it applies to.",
+      "The CNESST's leaflet is general information: it says it has no legal value and does not replace the Act."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Faire appel à la sous-traitance au Québec : l'attestation de conformité de la CNESST",
+    "description": "Au Québec, une entreprise qui retient les services d'un autre employeur pour un contrat peut devoir payer les cotisations que celui-ci doit à la CNESST. L'attestation de conformité, demandée à la fin de chaque contrat, vous en libère.",
+    "answer": "Demandez l'attestation de conformité de la CNESST à la fin de chaque contrat. Si l'entreprise dont vous retenez les services est un employeur et ne paie pas ses cotisations à la CNESST, la CNESST peut vous en tenir responsable, pour un montant calculé selon le coût de la main-d'œuvre de votre contrat. Selon la CNESST, seule cette attestation, demandée pour chaque contrat, vous dégage de cette responsabilité.",
+    "who": [
+      "Tout employeur québécois qui retient les services d'un autre employeur inscrit à la CNESST pour un contrat, dans tous les secteurs : entretien ménager, déneigement, rénovation, entretien, déménagement.",
+      "La règle suit la chaîne : si l'entreprise que vous engagez confie une partie des travaux en sous-traitance, elle devient donneuse d'ouvrage pour cette partie."
+    ],
+    "steps": [
+      "Avant le contrat, demandez à l'entreprise sa validation de conformité de la CNESST. Elle seule peut la demander; ce document montre que son dossier était conforme à la date de la demande, mais il ne vous libère pas.",
+      "Pendant le contrat, vous pouvez activer le suivi de l'état de conformité dans Mon espace CNESST pour recevoir un avis à chaque changement de conformité du dossier de l'entreprise.",
+      "À la fin de chaque contrat, demandez l'attestation de conformité dans Mon espace CNESST (l'entreprise peut aussi la demander). Si vous la demandez, l'entreprise a 14 jours pour approuver les détails du contrat ou s'y opposer; sans réponse, ils sont considérés comme validés.",
+      "Conservez l'attestation avec le contrat. La CNESST peut exiger que l'entreprise paie ce qu'elle doit avant de remettre l'attestation.",
+      "Pour des travaux de construction ou de rénovation, vérifiez dans le Registre des détenteurs de licence de la RBQ que l'entreprise détient une licence valide pour ces travaux."
+    ],
+    "notes": [
+      "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique.",
+      "Le feuillet de la CNESST est un document d'information : il précise qu'il n'a aucune valeur juridique et ne remplace pas la loi."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

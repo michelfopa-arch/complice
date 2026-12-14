@@ -18,7 +18,7 @@ public class AccountTests : IAsyncLifetime
     private static readonly Dictionary<string, string> Answers = new()
     {
         ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
-        ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+        ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
     };
 
     private readonly AccountData _account = new(Connections);

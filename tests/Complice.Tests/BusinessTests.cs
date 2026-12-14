@@ -22,7 +22,7 @@ public class BusinessDatabaseTests : IAsyncLifetime
         ["sector"] = "retail",
         ["unionized"] = "no",
         ["ai_hiring"] = "yes",
-        ["vehicles_equipment"] = "no",
+        ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
     };
 
     public async Task InitializeAsync()

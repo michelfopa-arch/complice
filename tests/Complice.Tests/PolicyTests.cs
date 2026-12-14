@@ -75,7 +75,7 @@ public class PolicyDatabaseTests : IAsyncLifetime
         var created = await new BusinessData(Connections).CreateAsync(_userId, "ON", "Policy Test", "en", new Dictionary<string, string>
         {
             ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "office",
-            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no",
+            ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
         });
         _tenantId = created.User!.TenantId!.Value;
     }
