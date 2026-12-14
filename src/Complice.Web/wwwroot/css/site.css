@@ -118,8 +118,8 @@ html {
   font-size: 16px;
   position: relative;
   min-height: 100%;
-  /* The header stays at the top: anchors and keyboard focus scroll into view below it (WCAG 2.4.11). */
-  scroll-padding-top: 5rem;
+  /* The header stays at the top: anchors and keyboard focus scroll into view below it (WCAG 2.4.11); the
+     scroll-padding-top under "Header and navigation" uses the header's real height. */
 }
 
 body {
@@ -242,9 +242,11 @@ body > header {
   z-index: 1030;
 }
 
-/* QA-004, QA-006: a page reopened at an anchor (#email-result, #form-errors) keeps the target below the sticky header. */
-:target {
-  scroll-margin-top: 5.5rem;
+/* QA-004, QA-006: a page reopened at an anchor (#email-result, #form-errors) keeps the target below the sticky header.
+   page.js keeps --header-height at the header's real height (the pilot banner and long words make it taller on a
+   phone); without script the banner stays hidden and the header is about 4.5rem. */
+html {
+  scroll-padding-top: calc(var(--header-height, 4.5rem) + 1rem);
 }
 
 header .navbar {
@@ -329,9 +331,14 @@ header .navbar {
 /* QA-009: the signed-in menu opens into one row at 1400 px and up. With icons, the French labels (about 1,290 px)
    did not fit the 1,155 px left next to the word mark, so the last links dropped to a second row. On that row the
    links are text only and a little closer; the icons stay in the stacked menu below 1400 px. Text only, the French
-   row is about 975 px, which leaves room for the Clients and Admin links. */
+   row was about 1,035 px with the Windows font, but about 1,140 px with the wider Linux font (DejaVu Sans), more
+   than the 1,050 px left next to the word mark and the "?" button. So on that row the header uses the screen's
+   width (up to 1,560 px) instead of the page's 1,320 px, the links are 14 px and a little closer: about 1,030 px with
+   the wide font for 1,165 px of room at 1,440 px, which leaves room for the Clients link too. */
 @media (min-width: 1400px) {
-  header .navbar.navbar-expand-xxl { --bs-navbar-nav-link-padding-x: 0.5rem; }
+  header .navbar.navbar-expand-xxl { --bs-navbar-nav-link-padding-x: 0.375rem; }
+  header .navbar-expand-xxl > .container { max-width: 1560px; }
+  header .navbar-expand-xxl .navbar-nav .nav-link { font-size: 0.875rem; }
   header .navbar-expand-xxl .navbar-nav .nav-link .bi { display: none; }
 }
 
