@@ -17,6 +17,9 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 -- Law changes made with scripts/law-change.ps1 (generated): after the files above, which they extend.
 :r ./LawChanges.sql
 
+-- Link tokens out of the error log addresses (rows saved before they were masked).
+:r ./MaskTokenPaths.sql
+
 -- Roadmap #72: every version says what it is. The first version of a template has nothing to compare with, so it gets
 -- a neutral line; later versions carry their own summary (scripts/law-change.ps1 requires one).
 UPDATE v

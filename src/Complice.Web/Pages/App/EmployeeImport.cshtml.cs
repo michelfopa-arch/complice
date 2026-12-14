@@ -14,6 +14,8 @@ namespace Complice.Web.Pages.App;
 /// Adds employees from a spreadsheet (roadmap #42): upload a CSV or Excel file, see who will be added and who is
 /// skipped and why, then confirm. Nothing is saved before the confirmation.
 /// </summary>
+// Twice the file limit: a file a little too big still gets the friendly message; a much bigger request is refused before it is read.
+[RequestSizeLimit(2 * EmployeeImport.MaxBytes)]
 public class EmployeeImportModel(EmployeeData employees, BusinessData business, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "EmployeesMessage";
