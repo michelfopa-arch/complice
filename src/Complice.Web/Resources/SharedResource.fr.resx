@@ -4253,6 +4253,51 @@
   <data name="PosterPackHint" xml:space="preserve">
     <value>Une page à imprimer par affiche, avec le lien vers la version officielle.</value>
   </data>
+  <data name="ComplaintsIntro__QC" xml:space="preserve">
+    <value>Que faire quand une plainte ou un signalement de harcèlement psychologique ou sexuel vous parvient, selon la Loi sur les normes du travail et la politique de prévention et de prise en charge que vous avez adoptée : les étapes, les délais, des lettres à remplir et un suivi privé des dates clés. Information, pas un avis juridique.</value>
+  </data>
+  <data name="ComplaintsQuebecPrompt" xml:space="preserve">
+    <value>Agir dans les meilleurs délais : la loi ne fixe pas de délai pour l’enquête de l’employeur, mais vous devez prendre les moyens raisonnables pour faire cesser le harcèlement dès qu’il est porté à votre attention (art. 81.19).</value>
+  </data>
+  <data name="ComplaintsQuebecKeep" xml:space="preserve">
+    <value>Conserver les documents de la plainte de façon confidentielle au moins {0} ans, comme la politique doit le prévoir (CNESST).</value>
+  </data>
+  <data name="ComplaintsQuebecCnesst" xml:space="preserve">
+    <value>La personne salariée peut porter plainte par écrit à la CNESST dans les {0} ans suivant la dernière manifestation de harcèlement (art. 123.6 et 123.7), même pendant votre prise en charge.</value>
+  </data>
+  <data name="ComplaintsQuebecReprisal" xml:space="preserve">
+    <value>Aucunes représailles : une personne sanctionnée pour avoir porté plainte, fait un signalement ou collaboré au traitement d’une plainte peut s’adresser à la CNESST dans les {0} jours (pratique interdite).</value>
+  </data>
+  <data name="ComplaintsQuebecTargets" xml:space="preserve">
+    <value>Les dates cibles des dossiers ci-dessous (fin de l’enquête {0} jours après la plainte, conclusions écrites {1} jours après la fin de l’enquête) sont des repères de planification de Complice, pas des délais de la loi québécoise.</value>
+  </data>
+  <data name="ComplaintsSourcesTitle" xml:space="preserve">
+    <value>Sources officielles</value>
+  </data>
+  <data name="ComplaintsQuebecNotAdvice" xml:space="preserve">
+    <value>Information tirée de ces sources, pas un avis juridique. Votre politique et, s’il y a lieu, votre convention collective précisent la façon de faire.</value>
+  </data>
+  <data name="CaseKeepUntil" xml:space="preserve">
+    <value>Conserver le dossier au moins jusqu’au {0}</value>
+  </data>
+  <data name="ComplaintForm_acknowledgement" xml:space="preserve">
+    <value>Accusé de réception de la plainte</value>
+  </data>
+  <data name="ComplaintForm_complaint__QC" xml:space="preserve">
+    <value>Formulaire de plainte ou de signalement</value>
+  </data>
+  <data name="ComplaintForm_results-complainant__QC" xml:space="preserve">
+    <value>Lettre de conclusions à la personne qui a porté plainte</value>
+  </data>
+  <data name="ComplaintForm_results-respondent__QC" xml:space="preserve">
+    <value>Lettre de conclusions à la personne mise en cause</value>
+  </data>
+  <data name="ComplaintForm_file-checklist__QC" xml:space="preserve">
+    <value>Liste de contrôle du dossier de plainte</value>
+  </data>
+  <data name="CaseSentOn__QC" xml:space="preserve">
+    <value>Conclusions envoyées par écrit</value>
+  </data>
   <data name="Optional" xml:space="preserve">
     <value>(facultatif)</value>
   </data>

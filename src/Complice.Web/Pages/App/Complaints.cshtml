@@ -43,13 +43,41 @@
 
 <section class="border rounded p-4 bg-white mb-4" aria-labelledby="timeline-title">
     <h2 id="timeline-title" class="h5">@T["ComplaintsTimelineTitle"]</h2>
-    <ul class="mb-2">
-        <li>@T["ComplaintsTimelineInvestigation", Complaints.InvestigationDays]</li>
-        <li>@T["ComplaintsTimelineResults", Complaints.ResultsDays]</li>
-        <li>@T["ComplaintsTimelineReprisal"]</li>
-    </ul>
-    <p class="small text-muted mb-0">@T["ComplaintsTimelineSource"]</p>
+    @if (Model.IsQuebec)
+    {
+        @* Québec (roadmap #70): the law sets no deadline for the employer; the dates that do exist, from the CNESST. *@
+        <ul class="mb-2" id="timeline-quebec">
+            <li>@T["ComplaintsQuebecPrompt"]</li>
+            <li>@T["ComplaintsQuebecKeep", Complaints.QuebecKeepYears]</li>
+            <li>@T["ComplaintsQuebecCnesst", Complaints.QuebecCnesstYears]</li>
+            <li>@T["ComplaintsQuebecReprisal", Complaints.QuebecReprisalDays]</li>
+        </ul>
+        <p class="small text-muted mb-0">@T["ComplaintsQuebecTargets", Complaints.InvestigationDays, Complaints.ResultsDays]</p>
+    }
+    else
+    {
+        <ul class="mb-2">
+            <li>@T["ComplaintsTimelineInvestigation", Complaints.InvestigationDays]</li>
+            <li>@T["ComplaintsTimelineResults", Complaints.ResultsDays]</li>
+            <li>@T["ComplaintsTimelineReprisal"]</li>
+        </ul>
+        <p class="small text-muted mb-0">@T["ComplaintsTimelineSource"]</p>
+    }
 </section>
+
+@if (Model.IsQuebec && Model.Sources.Count > 0)
+{
+    <section class="border rounded p-4 bg-white mb-4" aria-labelledby="sources-title">
+        <h2 id="sources-title" class="h5">@T["ComplaintsSourcesTitle"]</h2>
+        <ul class="small mb-2">
+            @foreach (var source in Model.Sources)
+            {
+                <li><a href="@source.Link(culture)" rel="noopener" target="_blank">@source.Title(culture)</a></li>
+            }
+        </ul>
+        <p class="small text-muted mb-0">@T["ComplaintsQuebecNotAdvice"]</p>
+    </section>
+}
 
 <section class="border rounded p-4 bg-white mb-4" aria-labelledby="forms-title">
     <h2 id="forms-title" class="h5">@T["ComplaintsFormsTitle"]</h2>
@@ -57,7 +85,7 @@
     {
         <p class="small text-muted">@T["ComplaintsFormsHint"]</p>
         <ul>
-            @foreach (var form in Complaints.Forms)
+            @foreach (var form in Complaints.FormsFor(Model.Jurisdiction))
             {
                 <li><a asp-page="/App/ComplaintForm" asp-route-culture="@culture" asp-route-code="@form">@T["ComplaintForm_" + form]</a></li>
             }
@@ -103,6 +131,10 @@
                                 else
                                 {
                                     <span class="text-success">@T["CaseDone", c.ResultsSentOn!.Value.ToLongText()]</span>
+                                    @if (Model.IsQuebec && c.KeepUntilQuebec is { } keep)
+                                    {
+                                        <div class="text-muted">@T["CaseKeepUntil", keep.ToLongText()]</div>
+                                    }
                                 }
                             </div>
                         </div>

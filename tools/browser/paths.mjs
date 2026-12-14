@@ -426,6 +426,27 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   check(guide.includes('registre des incidents'), 'the Law 25 guide does not mention the incident register');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Roadmap #70: the Québec site's complaint kit follows Québec law (LNT, CNESST), French first, with its own letters;
+// the Ontario Code of Practice never shows there.
+step('Québec: harassment complaint kit', async () => {
+  const page = await open(quebecOwner.context, '/fr/app/complaints');
+  const main = await page.locator('main').innerText();
+  check(main.includes('2 ans suivant la dernière manifestation'), 'the Québec kit does not give the 2-year CNESST limit');
+  check(!main.includes('32.0.7') && !main.includes('Code de pratique'), 'the Québec kit shows Ontario guidance');
+  check(await page.locator('#sources-title').count() > 0 && await page.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec kit does not link to the CNESST');
+  await page.fill('#case0-ref', 'QC-01');
+  await page.fill('#case0-received', today);
+  await submit(page, 'form[action*="handler=Save"]:has(#case0-ref) button[type=submit]');
+  await expectAlert(page, 'info');
+  const item = page.locator('li[id^="case-"]', { hasText: 'QC-01' });
+  check(await item.count() === 1, 'the new Québec case is not listed');
+  const caseId = (await item.getAttribute('id')).slice('case-'.length);
+  const letter = await (await open(quebecOwner.context, `/fr/app/complaintform/acknowledgement?caseId=${caseId}`)).locator('article.complaint-form').innerText();
+  check(letter.includes('Accusé de réception') && letter.includes('QC-01'), 'the acknowledgement letter does not carry the case reference');
+  const english = await (await open(quebecOwner.context, '/en/app/complaintform/results-complainant')).locator('article.complaint-form').innerText();
+  check(english.includes('Conclusions') && english.includes('CNESST'), 'the English Québec conclusions letter is missing');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
