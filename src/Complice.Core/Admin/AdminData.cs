@@ -1,6 +1,7 @@
 using System.Data;
 using Complice.Core.Data;
 using Dapper;
+using Microsoft.Data.SqlClient;
 
 namespace Complice.Core.Admin;
 
@@ -68,6 +69,42 @@ public sealed record AdminSuggestion
     public DateTime CreatedUtc { get; init; }
 }
 
+/// <summary>An operator's action on the admin page (roadmap #56): for now a trial extension.</summary>
+public sealed record AdminActivity
+{
+    public string ActionCode { get; init; } = "";
+    public DateTime CreatedUtc { get; init; }
+    public string OperatorEmail { get; init; } = "";
+    public int TenantId { get; init; }
+    public string? LegalName { get; init; }
+    public int Days { get; init; }
+    public DateTime PreviousEndsUtc { get; init; }
+    public DateTime TrialEndsUtc { get; init; }
+}
+
+/// <summary>Sign-ups of a month or of a "How did you hear about Complice?" answer, and how many went on (roadmap #57).</summary>
+public sealed record FunnelRow
+{
+    /// <summary>The first day of the month (by month), else default.</summary>
+    public DateTime Month { get; init; }
+    /// <summary>The answer code (by answer); null when not answered.</summary>
+    public string? HeardFrom { get; init; }
+    public int SignUps { get; init; }
+    /// <summary>Adopted a first policy before the trial ended.</summary>
+    public int Activated { get; init; }
+    /// <summary>Took a subscription.</summary>
+    public int Paid { get; init; }
+
+    /// <summary>Whole percent of <paramref name="part"/> in <paramref name="whole"/>; null when there is nothing to count.</summary>
+    public static int? Percent(int part, int whole) => whole == 0 ? null : (int)Math.Round(100.0 * part / whole, MidpointRounding.AwayFromZero);
+}
+
+public sealed record AdminFunnel(IReadOnlyList<FunnelRow> ByMonth, IReadOnlyList<FunnelRow> BySource);
+
+public enum ExtendTrialStatus { Extended, BadDays, NotFound, AlreadyPaid }
+
+public sealed record ExtendTrialResult(ExtendTrialStatus Status, DateTime? TrialEndsUtc = null);
+
 /// <summary>
 /// The admin page (roadmap #17): every business, failed emails, contact messages and suggested questions.
 /// Business data is read on the operator connection (AD-23); the page checks <see cref="OperatorOptions"/> first.
@@ -134,6 +171,53 @@ public sealed class AdminData(SqlConnectionFactory connections)
             Status = status,
             PublishedPath = status == "P" ? Suggestions.SuggestionData.CleanPath(publishedPath) : null,
         }, cancellationToken));
+    }
+
+    public const int MaxTrialExtensionDays = 90;
+    private const int BadDaysError = 50110;
+    private const int BusinessNotFoundError = 50111;
+    private const int AlreadyPaidError = 50112;
+
+    /// <summary>
+    /// Extends a business's trial by <paramref name="days"/> (roadmap #56), from its current end or from now when it
+    /// has ended, and records it in the admin page's activity under <paramref name="operatorEmail"/>.
+    /// </summary>
+    public async Task<ExtendTrialResult> ExtendTrialAsync(int tenantId, int days, string operatorEmail, CancellationToken cancellationToken = default)
+    {
+        if (days is < 1 or > MaxTrialExtensionDays) return new ExtendTrialResult(ExtendTrialStatus.BadDays);
+        await using var connection = await connections.OpenForOperatorAsync(cancellationToken);
+        try
+        {
+            var ends = await connection.QuerySingleAsync<DateTime>(Proc("ops.Admin_ExtendTrial",
+                new { TenantId = tenantId, Days = days, OperatorEmail = operatorEmail }, cancellationToken));
+            return new ExtendTrialResult(ExtendTrialStatus.Extended, ends);
+        }
+        catch (SqlException ex) when (ex.Number is BadDaysError or BusinessNotFoundError or AlreadyPaidError)
+        {
+            return new ExtendTrialResult(ex.Number switch
+            {
+                BadDaysError => ExtendTrialStatus.BadDays,
+                AlreadyPaidError => ExtendTrialStatus.AlreadyPaid,
+                _ => ExtendTrialStatus.NotFound,
+            });
+        }
+    }
+
+    /// <summary>What the operators did from the admin page, newest first (roadmap #56).</summary>
+    public async Task<IReadOnlyList<AdminActivity>> ActivityAsync(int top = 50, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForOperatorAsync(cancellationToken);
+        return (await connection.QueryAsync<AdminActivity>(Proc("ops.Admin_Activity", new { Top = top }, cancellationToken))).AsList();
+    }
+
+    /// <summary>Sign-ups by month and by "How did you hear about Complice?", with activation and paid counts (roadmap #57).</summary>
+    public async Task<AdminFunnel> FunnelAsync(int months = 12, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForOperatorAsync(cancellationToken);
+        using var results = await connection.QueryMultipleAsync(Proc("ops.Admin_Funnel", new { Months = months }, cancellationToken));
+        var byMonth = (await results.ReadAsync<FunnelRow>()).AsList();
+        var bySource = (await results.ReadAsync<FunnelRow>()).AsList();
+        return new AdminFunnel(byMonth, bySource);
     }
 
     private static CommandDefinition Proc(string name, object? parameters, CancellationToken cancellationToken) =>

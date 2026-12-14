@@ -242,9 +242,14 @@ if ($endpoint -and $hasSecret) {
 az keyvault secret set --vault-name $names.KeyVault --name StripeSecretKey --value $SecretKey --only-show-errors | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Could not store the Stripe key in Key Vault $($names.KeyVault). A new role can take a few minutes to apply: run this script again." }
 # The app reads both secrets through Key Vault references (azure-provision.ps1 adds them only once the secrets exist).
-az webapp config appsettings set --name $names.WebApp --resource-group $names.ResourceGroup --only-show-errors --settings `
-    "Stripe__SecretKey=@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeSecretKey)" `
-    "Stripe__WebhookSecret=@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeWebhookSecret)" | Out-Null
+# Through a JSON file: az is a .cmd on Windows, and cmd.exe breaks the ";" and parentheses of a Key Vault reference.
+$settingsFile = Join-Path ([IO.Path]::GetTempPath()) "complice-stripe-settings-$([guid]::NewGuid().ToString('N')).json"
+ConvertTo-Json @(
+    @{ name = "Stripe__SecretKey"; value = "@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeSecretKey)"; slotSetting = $false },
+    @{ name = "Stripe__WebhookSecret"; value = "@Microsoft.KeyVault(VaultName=$($names.KeyVault);SecretName=StripeWebhookSecret)"; slotSetting = $false }
+) | Set-Content -Path $settingsFile -Encoding ASCII
+try { az webapp config appsettings set --name $names.WebApp --resource-group $names.ResourceGroup --only-show-errors --settings "@$settingsFile" | Out-Null }
+finally { Remove-Item $settingsFile -ErrorAction SilentlyContinue }
 if ($LASTEXITCODE -ne 0) { throw "Could not set the Stripe settings of web app $($names.WebApp)." }
 if ($RegisterGstHst) {
     az webapp config appsettings set --name $names.WebApp --resource-group $names.ResourceGroup --settings "Stripe__CollectTax=true" --only-show-errors | Out-Null

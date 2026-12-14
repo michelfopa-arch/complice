@@ -24,6 +24,13 @@ public sealed class StripeOptions
     /// </summary>
     public bool CollectTax { get; set; }
 
+    /// <summary>
+    /// Also ask for Stripe Checkout's own terms-of-service consent (consent_collection[terms_of_service]=required).
+    /// Off by default: Stripe refuses it until the account has a terms of service URL (Dashboard, Settings, Public
+    /// details). The app records its own acceptance before every Checkout either way (billing.PurchaseAcceptance).
+    /// </summary>
+    public bool RequireTermsConsent { get; set; }
+
     public bool IsConfigured => !string.IsNullOrWhiteSpace(SecretKey);
 }
 
@@ -48,7 +55,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         string language, string returnUrl, CancellationToken cancellationToken)
     {
         var customerId = plan.StripeCustomerId ?? await CreateCustomerAsync(tenantId, legalName, email, language, cancellationToken);
-        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(Prepared(new SessionCreateOptions
         {
             Mode = "subscription",
             Customer = customerId,
@@ -71,7 +78,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         Practice practice, string jurisdictionCode, string interval, string email, string language, string returnUrl, CancellationToken cancellationToken)
     {
         var customerId = practice.StripeCustomerId ?? await CreatePracticeCustomerAsync(practice, email, language, cancellationToken);
-        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(Prepared(new SessionCreateOptions
         {
             Mode = "subscription",
             Customer = customerId,
@@ -87,6 +94,20 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
             CancelUrl = returnUrl,
         }), cancellationToken: cancellationToken);
         return session.Url;
+    }
+
+    /// <summary>The settings every Checkout session shares: tax, and Stripe's own terms checkbox.</summary>
+    private SessionCreateOptions Prepared(SessionCreateOptions session) => WithTermsConsent(WithTax(session));
+
+    /// <summary>
+    /// With <see cref="StripeOptions.RequireTermsConsent"/> on, Stripe Checkout also shows its own "I agree to the terms
+    /// of service" checkbox (in addition to the one the app records before Checkout starts).
+    /// </summary>
+    private SessionCreateOptions WithTermsConsent(SessionCreateOptions session)
+    {
+        if (!options.RequireTermsConsent) return session;
+        session.ConsentCollection = new SessionConsentCollectionOptions { TermsOfService = "required" };
+        return session;
     }
 
     /// <summary>
@@ -130,7 +151,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         {
             ["tenant_id"] = tenantId.ToString(), ["purchase"] = templateCode ?? Purchases.AllPolicies,
         };
-        var session = await new SessionService(Client).CreateAsync(WithTax(new SessionCreateOptions
+        var session = await new SessionService(Client).CreateAsync(Prepared(new SessionCreateOptions
         {
             Mode = "payment",
             Customer = customerId,

@@ -1,0 +1,17 @@
+@model Complice.Web.Billing.PurchaseTermsBox
+@* Director decision 2026-12-13: no Stripe Checkout starts until the buyer ticks this box; the page model refuses
+   without it (acceptTerms) and records the acceptance (billing.PurchaseAcceptance). *@
+@{
+    var culture = Cultures.Current(Context);
+}
+<div class="form-check mb-3">
+    <input class="form-check-input@(Model.Invalid ? " is-invalid" : "")" type="checkbox" name="acceptTerms" value="true"
+           id="@Model.Id" required aria-describedby="@(Model.Invalid ? Model.Id + "-error" : null)" />
+    <label class="form-check-label small" for="@Model.Id">
+        @T["PurchaseTermsText"] <a asp-page="/Legal/Terms" asp-route-culture="@culture" target="_blank" rel="noopener">@T["PurchaseTermsLink"]</a>.
+    </label>
+    @if (Model.Invalid)
+    {
+        <div class="invalid-feedback" id="@(Model.Id)-error">@T["PurchaseTermsRequired"]</div>
+    }
+</div>

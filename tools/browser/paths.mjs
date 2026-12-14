@@ -155,6 +155,16 @@ step('Home page in English and French', async () => {
   check(missing.status() === 404, `an unknown page answered ${missing.status()}, not 404`);
 });
 
+// "Continue with Google / Microsoft" shows only for a configured provider; the test app configures none
+// (scripts/lib/TestApp.ps1), so the sign-in page offers the email code alone (docs/design/sign-in-providers.md).
+step('Sign-in page without sign-in providers', async () => {
+  for (const language of ['en', 'fr']) {
+    const page = await openLimited(visitor, `/${language}/account/signin`);
+    check(await page.locator('main input[name=Email]').count() === 1, `/${language}/account/signin has no email field`);
+    check(await page.locator('main form[action*="handler=External" i]').count() === 0, `/${language}/account/signin offers a sign-in provider that is not configured`);
+  }
+});
+
 step('Which rules apply to my business', async () => {
   const page = await open(visitor, '/en/tools/which-rules-apply');
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };
@@ -245,16 +255,21 @@ step('Suggest a question', async () => {
   check(/sent=true/i.test(page.url()), `the suggestion went to ${page.url()}`);
 });
 
-// Fills the business set-up questions and submits; lands on the dashboard.
-async function setUpBusiness(page, legalName, language = 'en') {
+// Fills the business set-up questions and submits; lands on the dashboard. `heardFrom` answers the optional
+// "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
+async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
   await page.fill('input[name=LegalName]', legalName);
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no' };
-  const questions = [...new Set(await page.$$eval('form input[type=radio]', inputs => inputs.map(i => i.name)))];
+  const questions = [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))];
   check(questions.length >= 5, `the set-up asks ${questions.length} questions`);
   for (const name of questions) {
     const code = name.match(/\[(.+)\]/)[1];
     const preferred = page.locator(`input[name="${name}"][value="${picks[code]}"]`);
     await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
+  }
+  if (heardFrom) {
+    check(await page.locator('#heard-from input[name=HeardFrom]').count() >= 5, 'the set-up does not ask how the business heard about Complice');
+    await page.check(`#heard-from input[value="${heardFrom}"]`);
   }
   await submit(page, 'main form button[type=submit]');
   check(new URL(page.url()).pathname === `/${language}/app`, `set-up went to ${page.url()}`);
@@ -351,12 +366,38 @@ step('Québec: free calculators and guides', async () => {
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 8, 'the Québec guides page does not list the 8 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 16, 'the Québec guides page does not list the 16 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
   check(await guidePage.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec holiday guide does not link to the CNESST');
 }, ['Québec site: French first, Québec rules and sign-up']);
+
+// Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
+// with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
+step('Partner pages and Québec law updates', async () => {
+  for (const [context, site, other] of [[quebecOwner.context, 'Québec', 'Ontario'], [visitor, 'Ontario', 'Québec']]) {
+    for (const language of ['fr', 'en']) {
+      const support = await (await open(context, `/${language}/for-business-support`)).locator('main').innerText();
+      check(support.includes(site) && !support.includes(other), `the ${site} support page (${language}) does not name ${site} only`);
+      const blurbs = await lastPage.locator('main textarea[readonly]').count();
+      check(blurbs === 2, `the ${site} support page (${language}) has ${blurbs} descriptions to copy, not 2 (FR and EN)`);
+      const accountants = await (await open(context, `/${language}/for-accountants`)).locator('main').innerText();
+      check(/149/.test(accountants) && accountants.includes('25'), `the ${site} accountants page (${language}) does not give the $149 plan for 25 clients`);
+      check(!accountants.includes(other), `the ${site} accountants page (${language}) names ${other}`);
+      check(await lastPage.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} accountants page has no start link`);
+    }
+  }
+  const news = await open(quebecOwner.context, '/fr/news');
+  const list = await news.locator('main').innerText();
+  check(list.includes('droit québécois') && !list.includes('Ontario'), 'the Québec news page is not about Québec law');
+  check(await news.locator('main a[href*="/fr/news/"]').count() >= 3, 'the Québec news page lists fewer than 3 items');
+  const item = await open(quebecOwner.context, '/fr/news/salaire-minimum-quebec-1er-mai-2026');
+  check((await item.locator('main').innerText()).includes('16,60'), 'the Québec minimum wage item does not give $16.60');
+  check(await item.locator('main a[href*="cnesst.gouv.qc.ca"]').count() > 0, 'the Québec minimum wage item does not link to the CNESST');
+  const ontarioItem = await item.goto('/fr/news/renseignements-nouveaux-employes-2025');   // an Ontario item, through the browser
+  check(ontarioItem?.status() === 404, `an Ontario news item answered ${ontarioItem?.status()} on the Québec site`);
+});
 
 // Roadmap #32: Law 25 and the French language. The Québec site's terms follow Québec law with French prevailing; a
 // Québec owner keeps the confidentiality incident register, sees a serious incident still to notify, and finds the
@@ -388,7 +429,7 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
-  await setUpBusiness(page, business);
+  await setUpBusiness(page, business, 'en', 'search');
   check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
 });
@@ -645,6 +686,7 @@ step('Accountant: set up a client and hand it to its owner', async () => {
 
   const subscribe = 'form[action*="handler=Subscribe"] button[type=submit]';
   if (await page.locator(subscribe).count()) {
+    await page.check('#terms-practice');   // the purchase terms box (director decision 2026-12-13)
     const toStripe = await stripeRedirect(page, subscribe, 'Subscribe');
     check(toStripe?.startsWith('https://checkout.stripe.com/'), `the accountant plan button led to ${toStripe}, not Stripe Checkout`);
     await open(accountant.context, '/en/app/clients');
@@ -687,6 +729,9 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
     check(await page.locator('.text-danger').count() > 0, 'no checkout button and no "payments not set up" note');
     return;   // Stripe keys not set on this computer: the page says so
   }
+  // Director decision 2026-12-13: every purchase starts with the terms box ticked; the browser refuses without it.
+  check(await page.locator('#terms-subscribe[required]').count() === 1, 'the subscribe form has no required terms box');
+  await page.check('#terms-subscribe');
   const toSubscribe = await stripeRedirect(page, subscribe, 'Checkout');
   check(toSubscribe?.startsWith('https://checkout.stripe.com/'), `the subscribe button led to ${toSubscribe}, not Stripe Checkout`);
 
@@ -695,6 +740,7 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
   const yearly = (await page.locator('label[for=interval-year]').innerText()).match(/\$(\d+)\/year/);
   check(yearly && ['290', '590'].includes(yearly[1]), `the yearly choice reads "${yearly?.[0]}", not $290 or $590 a year`);
   await page.check('#interval-year');
+  await page.check('#terms-subscribe');
   const toYearly = await stripeRedirect(page, subscribe, 'Checkout');
   check(toYearly?.startsWith('https://checkout.stripe.com/'), `the yearly subscribe button led to ${toYearly}, not Stripe Checkout`);
   const checkout = await owner.context.newPage();
@@ -708,9 +754,10 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
 
   // Roadmap #23: one policy ($49) or every policy ($99), paid once.
   await open(owner.context, '/en/app/billing');
-  const buyOne = '#once form:has(input[name=code]) button[type=submit]';
+  const buyOne = '#once button[name=code]';
   check(await page.locator(buyOne).count() >= 5, 'the billing page does not offer each policy once');
   check((await page.locator('#once').innerText()).includes('$99'), 'the billing page does not offer every policy for $99');
+  await page.check('#terms-once');
   const toBuy = await stripeRedirect(page, buyOne, 'Buy');
   check(toBuy?.startsWith('https://checkout.stripe.com/'), `the buy button led to ${toBuy}, not Stripe Checkout`);
 }, ['Sign up and set up the business']);
@@ -720,7 +767,23 @@ step('Admin page for an operator', async () => {
   check(await page.locator('h1').count() > 0, 'the admin page has no heading');
   const outsider = await member.context.request.get('/en/admin', { maxRedirects: 0 });
   check(outsider.status() !== 200, 'a non-operator can open the admin page');
+  // Roadmap #57: the sign-up answer counts in "Where customers come from".
+  check((await page.locator('#funnel-sources').innerText()).includes('A search engine'), 'the admin page does not count the search engine sign-up');
 }, ['Sign up and set up the business']);
+
+// Roadmap #56: the operator extends the business's trial by 4 weeks; the activity says so.
+step('Admin: extend a trial', async () => {
+  const page = await open(owner.context, `/en/admin?search=${encodeURIComponent(business)}`);
+  const form = page.locator('#businesses form.extend-trial').first();
+  check(await form.count() === 1, 'the admin page offers no trial extension for the business');
+  await form.locator('select[name=days]').selectOption('28');
+  await submit(page, '#businesses form.extend-trial button[type=submit]');
+  check((await page.locator('.alert-info').innerText()).includes('Trial extended'), 'no "trial extended" message');
+  const activity = await page.locator('#activity').innerText();
+  check(activity.includes(business) && activity.includes('28 days'), 'the activity does not record the extension');
+  const billing = await (await open(owner.context, '/en/app/billing')).locator('main').innerText();
+  check(/\b4[0-2] day/.test(billing), 'the billing page does not show the longer trial');
+}, ['Admin page for an operator']);
 
 step('Dashboard in French', async () => {
   const page = await open(owner.context, '/fr/app');

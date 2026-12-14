@@ -1,5 +1,7 @@
 # Complice YouTube channel: plan
 
+**Channel.** https://www.youtube.com/@Complice-ca (handle @Complice-ca, created by the owner 2026-12-13). The owner uploads; the team prepares each video folder (video, thumbnail, subtitles, youtube.txt).
+
 **Audience.** Owners and managers of small businesses in Québec first (1 to 49 people: cafés, shops, clinics,
 trades, offices), then Ontario. They are not lawyers and they watch on their phones.
 

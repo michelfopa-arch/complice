@@ -56,7 +56,7 @@ public static class NewsletterEmails
         var dateLine = t[item.Kind == "deadline" ? "NewsDeadline" : "NewsEffective", item.Date.ToLongText()].Value;
         var stepsTitle = t["NewsStepsTitle"].Value;
         var readMore = t["NlReadMore"].Value;
-        var why = t["NlWhy"].Value;
+        var why = InProvince(t, "NlWhy", item.Jurisdiction);  // sent in the background: no request names the province
         var stop = t["NlUnsubscribe"].Value;
         var sender = Sender(options, $"{site}/{language}/news");
         var disclaimer = t["PublicDisclaimer"].Value;
@@ -92,6 +92,13 @@ public static class NewsletterEmails
     /// <summary>"Complice · 123 Main St, Toronto ON · https://compliceontario.ca/en/news".</summary>
     private static string Sender(NewsletterOptions options, string siteUrl) =>
         string.Join(" · ", new[] { options.SenderName, options.MailingAddress, siteUrl }.Where(p => !string.IsNullOrWhiteSpace(p)));
+
+    /// <summary>The province's own text (roadmap #65: Québec items name Québec), else the plain one.</summary>
+    internal static string InProvince(IStringLocalizer<SharedResource> t, string name, string jurisdiction)
+    {
+        if (ProvinceLocalizer.KeyFor(name, jurisdiction) is { } key && t[key] is { ResourceNotFound: false } own) return own.Value;
+        return t[name].Value;
+    }
 
     private static string Encode(string value) => WebUtility.HtmlEncode(value);
 

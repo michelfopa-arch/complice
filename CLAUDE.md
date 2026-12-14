@@ -25,7 +25,10 @@ a commit that passed the release check is deployed. The site stays private until
   | Developer | Amelia (`/bmad-agent-dev`) | building and reviewing code |
 
   People the team cannot replace (asked of the owner when due): a lawyer for Québec and Ontario employment law
-  before the first paying customer (docs/legal-review.md is their list), and later an accountant for sales taxes.
+  before the public launch, when search engines are let in (docs/legal-review.md is their list), and later an
+  accountant for sales taxes. Director decision 2026-12-13: real payments may start before that review, while the site
+  is private, because every purchase requires the buyer to acknowledge "information, not legal advice" and the terms,
+  recorded with the terms version, and the paying pages say the terms are being finalized.
 
   They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
   epics broken down ahead of time go under docs/epics/. Extra developers each work in their own git worktree with

@@ -8,6 +8,14 @@
     <div class="col-md-6 col-lg-5">
         <h1 class="h3 mb-2">@T["SignInTitle"]</h1>
         <p class="text-muted">@T["SignInIntro"]</p>
+        @if (Model.External == Complice.Web.Auth.ExternalSignIn.Unverified)
+        {
+            <div class="alert alert-warning" role="alert">@T["SignInExternalUnverified"]</div>
+        }
+        else if (Model.External == Complice.Web.Auth.ExternalSignIn.Failed)
+        {
+            <div class="alert alert-warning" role="alert">@T["SignInExternalFailed"]</div>
+        }
         <form method="post">
             <input type="hidden" asp-for="ReturnUrl" />
             <div class="mb-3">
@@ -17,6 +25,19 @@
             </div>
             <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SendCodeButton"]</button>
         </form>
+        @if (Model.Providers.Count > 0)
+        {
+            @* Only the providers whose client id and secret are configured (docs/design/sign-in-providers.md). *@
+            <p class="text-center text-muted small my-3">@T["SignInOr"]</p>
+            <form method="post" asp-page-handler="External">
+                <input type="hidden" asp-for="ReturnUrl" />
+                @foreach (var provider in Model.Providers)
+                {
+                    <button type="submit" name="provider" value="@provider" class="btn btn-outline-secondary w-100 mb-2">@T["SignInContinueWith" + provider]</button>
+                }
+            </form>
+            <p class="small text-muted">@T["SignInProvidersNote"]</p>
+        }
         @{
             var signInCulture = Cultures.Current(ViewContext.HttpContext);
             var termsLink = $"<a href=\"/{signInCulture}/terms\">{Html.Encode(T["LegalTermsTitle"].Value)}</a>";

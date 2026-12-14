@@ -1,0 +1,13 @@
+@* Shown where people pay while the lawyer's comments are being applied (Legal:Reviewed is false): the terms may still
+   change, with the 30 days' notice the terms promise. *@
+@inject Complice.Web.Legal.LegalInfo Legal
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+@if (!Legal.Reviewed)
+{
+    <div class="alert alert-info small">
+        @T["LegalDraft"]
+        <a asp-page="/Legal/Terms" asp-route-culture="@culture">@T["LegalTermsTitle"]</a>
+    </div>
+}
