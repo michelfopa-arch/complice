@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-minimum-wage",
+  "slugFr": "salaire-minimum-quebec",
+  "group": "pay",
+  "order": 20,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Minimum wage", "fr": "CNESST : Salaire minimum", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-minimum" },
+    { "en": "CNESST: Wages, employees receiving tips", "fr": "CNESST : Salaire au pourboire", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-au-pourboire" },
+    { "en": "Québec government news, May 1, 2026: the general minimum wage is $16.60 an hour (in French)", "fr": "Gouvernement du Québec, nouvelle du 1er mai 2026 : le taux général du salaire minimum s'établit à 16,60 $ l'heure", "url": "https://www.quebec.ca/nouvelles/actualites/details/hausse-du-salaire-minimum-des-aujourdhui-le-taux-general-du-salaire-minimum-setablit-a-1660-lheure-70097", "urlFr": null },
+    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Minimum wage in Québec: $16.60 an hour since May 1, 2026",
+    "description": "Québec's general minimum wage is $16.60 an hour since May 1, 2026, and $13.30 for tipped employees. Who gets which rate and when the next change comes.",
+    "answer": "Since May 1, 2026, the general minimum wage in Québec is $16.60 an hour, for full-time and part-time employees alike. Employees who usually receive tips in certain businesses, such as restaurants and bars, may be paid the tipped minimum wage of $13.30 an hour, not counting their tips. As of December 14, 2026, the Québec government has not announced the rate for 2027; since 2019 every increase has taken effect on May 1.",
+    "who": [
+      "Every employee covered by the Act respecting labour standards, full time or part time, including people paid by the piece or on commission (at least the minimum wage for the time worked).",
+      "The CNESST lists exceptions, among them students working for a non-profit social or community organization, trainees in a vocational training program recognized by law, and employees paid entirely on commission who work outside the workplace with hours that cannot be controlled."
+    ],
+    "steps": [
+      "Pay at least $16.60 for every hour worked since May 1, 2026. Benefits such as a car or housing you provide do not count toward the minimum wage.",
+      "Use the tipped rate of $13.30 only for people who usually receive tips and work in a restaurant (not fast food or a place where customers pay before eating), a business that delivers or serves meals to eat elsewhere, a place serving alcohol on site, or tourist accommodation, including a campground. Their hourly wage, without tips, must reach that rate.",
+      "For pay by the piece or on commission, check each pay that it equals at least the minimum hourly rate times the hours worked.",
+      "Check the rate every spring. Since 2019 the government has raised the minimum wage on May 1 each year; the CNESST page always shows the rate in force. When it goes up, you do not have to raise a wage that is already above the new rate.",
+      "Keep a record of the hours each person works, so you can show the minimum wage was paid for every hour."
+    ],
+    "notes": [
+      "Rates on this page: $16.60 general and $13.30 tipped, in force since May 1, 2026 (Québec government news of May 1, 2026, and the CNESST pages, read on December 14, 2026). The previous general rate was $16.10, from May 1, 2025.",
+      "Keeping a record of hours is our advice so you can prove what was paid; the CNESST offers the MaPaye app so employees can check their hours against their pay slip."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Salaire minimum au Québec : 16,60 $ l'heure depuis le 1er mai 2026",
+    "description": "Au Québec, le salaire minimum est de 16,60 $ l'heure depuis le 1er mai 2026, et de 13,30 $ au pourboire. Qui a droit à quel taux et quand il change.",
+    "answer": "Depuis le 1er mai 2026, le taux général du salaire minimum au Québec est de 16,60 $ l'heure, pour les personnes à temps plein comme à temps partiel. Les personnes qui reçoivent habituellement des pourboires dans certaines entreprises, comme les restaurants et les bars, peuvent être payées au salaire minimum au pourboire de 13,30 $ l'heure, sans compter les pourboires. Au 14 décembre 2026, le gouvernement du Québec n'a pas annoncé le taux de 2027; depuis 2019, chaque hausse est entrée en vigueur le 1er mai.",
+    "who": [
+      "Toutes les personnes salariées visées par la Loi sur les normes du travail, à temps plein ou à temps partiel, y compris les personnes payées à la pièce ou à la commission (au moins le salaire minimum pour le temps travaillé).",
+      "La CNESST énumère des exceptions, entre autres les personnes aux études qui travaillent pour un organisme sans but lucratif à vocation sociale et communautaire, les stagiaires d'un programme de formation professionnelle reconnu par une loi et les personnes entièrement payées à commission qui travaillent hors de l'établissement et dont les heures ne peuvent pas être contrôlées."
+    ],
+    "steps": [
+      "Payez au moins 16,60 $ pour chaque heure travaillée depuis le 1er mai 2026. Les avantages que vous fournissez, comme une voiture ou un logement, ne comptent pas dans le salaire minimum.",
+      "Réservez le taux au pourboire de 13,30 $ aux personnes qui reçoivent habituellement des pourboires et travaillent dans un restaurant (sauf la restauration rapide ou un endroit où la clientèle paie avant de manger), une entreprise qui livre ou sert des repas à consommer ailleurs, un lieu qui sert de l'alcool sur place ou un établissement d'hébergement touristique, y compris un camping. Leur salaire horaire, sans les pourboires, doit atteindre ce taux.",
+      "Pour une paie à la pièce ou à la commission, vérifiez à chaque paie qu'elle égale au moins le taux horaire minimum multiplié par les heures travaillées.",
+      "Vérifiez le taux chaque printemps. Depuis 2019, le gouvernement hausse le salaire minimum le 1er mai de chaque année; la page de la CNESST indique toujours le taux en vigueur. Lors d'une hausse, vous n'avez pas à augmenter un salaire qui dépasse déjà le nouveau taux.",
+      "Tenez un registre des heures travaillées par chaque personne, pour pouvoir démontrer que le salaire minimum a été payé pour chaque heure."
+    ],
+    "notes": [
+      "Taux de cette page : 16,60 $ (taux général) et 13,30 $ (au pourboire), en vigueur depuis le 1er mai 2026 (nouvelle du gouvernement du Québec du 1er mai 2026 et pages de la CNESST, lues le 14 décembre 2026). Le taux général précédent était de 16,10 $, depuis le 1er mai 2025.",
+      "Tenir un registre des heures est notre conseil pour pouvoir prouver ce qui a été payé; la CNESST offre l'application MaPaye pour que les personnes salariées comparent leurs heures avec leur bulletin de paye."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

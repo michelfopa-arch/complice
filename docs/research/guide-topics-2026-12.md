@@ -40,23 +40,32 @@ days vs 3 unpaid; 40 vs 44 hours). [ESTIMATE]
 Ranked by search demand seen [SEARCH] and by how well Complice helps (policy to sign, reminder, training, quiz) [ESTIMATE].
 Each still needs its official sources opened before writing.
 
+Batch 2 (2026-12-14) wrote ranks 1 to 6 of the previous list; they are listed as done below. Re-ranked the same day:
+trial shifts (was 14) are now covered inside both probation guides and leave the list; reprisals (was 13) are partly
+covered by the Québec probation guide and move below pay slips. The order of the rest holds: the leaves are the next
+most searched day-to-day questions, and each province gets its own guide.
+
+| Done | Topic | Province | Guide (EN / FR slug) |
+|---|---|---|---|
+| 1 | Minimum wage | QC | `quebec-minimum-wage` / `salaire-minimum-quebec` ($16.60 and $13.30 tipped since 2026-05-01; no 2027 rate announced on quebec.ca as of 2026-12-14) |
+| 2 | Minimum wage | ON | `ontario-minimum-wage` / `salaire-minimum-ontario` ($17.95, student $16.90, homeworker $19.70 from 2026-10-01 to 2027-09-30) |
+| 3 | Probation | QC | `quebec-probation-period` / `periode-de-probation-quebec` (also covers paid trial periods and prohibited practices) |
+| 4 | Probation | ON | `ontario-probation-period` / `periode-de-probation-ontario` (also covers paid trial shifts since 2024-03-21) |
+| 5 | Meal breaks and weekly rest | QC | `quebec-meal-breaks` / `pause-repas-quebec` |
+| 6 | Eating periods and rest | ON | `ontario-eating-periods-and-rest` / `pauses-repas-et-repos-ontario` |
+
+Still to write:
+
 | Rank | Topic | Province | Sample queries | Evidence and fit |
 |---|---|---|---|---|
-| 1 | Minimum wage 2026 and the next increase | QC | « salaire minimum Québec 2026 », « salaire minimum pourboire » | [SEARCH] quebec.ca news: $16.60 since 2026-05-01, tip rate $13.30, next on 2027-05-01. Very high demand; fits reminders (yearly date). |
-| 2 | Minimum wage 2026 and the October increase | ON | "Ontario minimum wage October 2026", "student minimum wage Ontario" | [SEARCH] ontario.ca/minimumwage, law firms: $17.95 from 2026-10-01, student $16.90. Fits reminders. |
-| 3 | Probation: no notice in the first 3 months, and its limits | QC | « période de probation Québec », « congédier pendant la probation » | [SEARCH] Gowling, CFIB, court decisions: s. 82.1 threshold, contract cannot extend it, reprisals still banned. Fits the new-hire pack. |
-| 4 | Probation period in Ontario | ON | "probation period Ontario", "fired during probation Ontario" | [SEARCH] ontario.ca termination page and many law firms; no automatic probation, 3-month ESA threshold. Fits the new-hire pack and termination calculator. |
-| 5 | Meal breaks and rest: 30 minutes after 5 hours | QC | « pause repas Québec normes du travail », « pause café payée » | [SEARCH] CNESST guide, Indeed, Éducaloi. Quick win, short guide. |
-| 6 | Eating periods, daily rest and the 48-hour week | ON | "Ontario 30 minute break law", "11 hours off between shifts" | [VERIFIED] ontario.ca "Hours of work" read for guide 4. Fits written agreements. |
-| 7 | Family obligation days (10 days, 2 paid shared) and caregiver leave | QC | « congé obligations familiales Québec », « proche aidant congé » | [VERIFIED] CNESST family obligations page read this run. |
-| 8 | Family responsibility and bereavement leave | ON | "family responsibility leave Ontario", "bereavement leave Ontario 2 days" | [SEARCH] listed on the ontario.ca sick leave page; separate leaves, frequent confusion. |
-| 9 | Record of employment (ROE) when someone leaves | both (federal, one guide per province) | « relevé d'emploi délai employeur », "ROE deadline employer" | [ESTIMATE] high demand; canada.ca source; fits the termination calculators. Each province's guide must link only its own provincial rules. |
-| 10 | Pregnancy and parental leave: what the employer does | ON | "pregnancy leave Ontario employer", "parental leave job protection" | [ESTIMATE] high demand; ontario.ca guide chapter. |
-| 11 | Maternity, paternity and parental leave and the RQAP | QC | « congé de maternité employeur Québec », « RQAP employeur » | [ESTIMATE] high demand; CNESST and RQAP pages. |
-| 12 | Tips and tip pooling | ON and QC | "tip pooling Ontario law", « pourboires partage Québec » | [ESTIMATE] restaurants are a core small-employer segment; ESA tips chapter and CNESST. |
-| 13 | Reprisals: what an employer must not do after a complaint | QC | « pratique interdite CNESST », « représailles employeur » | [VERIFIED in part] the 45-day prohibited-practice complaint was read for #70. Fits the harassment kit. |
-| 14 | Trial shifts are paid work | ON | "unpaid trial shift Ontario" | [VERIFIED] ontario.ca "Hours of work": since 2024-03-21 a trial period is work under the ESA. Short guide, fits job postings tools. |
-| 15 | Statement of wages and pay slips: what must be on them | QC | « bulletin de paie obligatoire Québec » | [ESTIMATE] CNESST; fits the new-hire pack. |
+| 1 | Family obligation days (10 days, 2 paid shared) and caregiver leave | QC | « congé obligations familiales Québec », « proche aidant congé » | [VERIFIED] CNESST family obligations page read this run. |
+| 2 | Family responsibility and bereavement leave | ON | "family responsibility leave Ontario", "bereavement leave Ontario 2 days" | [SEARCH] listed on the ontario.ca sick leave page; separate leaves, frequent confusion. |
+| 3 | Record of employment (ROE) when someone leaves | both (federal, one guide per province) | « relevé d'emploi délai employeur », "ROE deadline employer" | [ESTIMATE] high demand; canada.ca source; fits the termination calculators. Each province's guide must link only its own provincial rules. |
+| 4 | Pregnancy and parental leave: what the employer does | ON | "pregnancy leave Ontario employer", "parental leave job protection" | [ESTIMATE] high demand; ontario.ca guide chapter. |
+| 5 | Maternity, paternity and parental leave and the RQAP | QC | « congé de maternité employeur Québec », « RQAP employeur » | [ESTIMATE] high demand; CNESST and RQAP pages. |
+| 6 | Tips and tip pooling | ON and QC | "tip pooling Ontario law", « pourboires partage Québec » | [ESTIMATE] restaurants are a core small-employer segment; ESA tips chapter and CNESST. |
+| 7 | Statement of wages and pay slips: what must be on them | QC | « bulletin de paie obligatoire Québec » | [ESTIMATE] CNESST; fits the new-hire pack. |
+| 8 | Reprisals: what an employer must not do after a complaint | QC | « pratique interdite CNESST », « représailles employeur » | [VERIFIED in part] the 45-day prohibited-practice complaint was read for #70 and again for batch 2. Fits the harassment kit. Partly covered by the Québec probation guide (2026-12-14). |
 
 ## 4. Searches run this time
 

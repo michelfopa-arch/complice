@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-meal-breaks",
+  "slugFr": "pause-repas-quebec",
+  "group": "situations",
+  "order": 22,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Time worked, breaks and 3-hour indemnity", "fr": "CNESST : Temps travaillé, pauses et indemnité de présence de 3 heures", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/presence-work-breaks-and-weekly-rest-period", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/presence-au-travail-pauses-repos-hebdomadaire" },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 79", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 79", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v-rest-periods-section-78-79/section-79", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-v-repos-art-78-79/article-79" },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 78", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 78", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v-rest-periods-section-78-79/section-78", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-v-repos-art-78-79/article-78" },
+    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Meal breaks in Québec: 30 minutes after 5 hours of work",
+    "description": "In Québec, the 30-minute meal break after 5 consecutive hours is unpaid unless the person must stay at their post. Coffee breaks, if given, are paid.",
+    "answer": "Under the Act respecting labour standards, you must give a 30-minute meal break, without pay, after 5 consecutive hours of work. It must be paid if the employee is not allowed to leave their workstation, for example someone alone in a store who must serve customers who come in. Other breaks, such as coffee breaks, are not mandatory, but if you give them, they are paid and count as hours worked. Each employee is also entitled to a weekly rest of at least 32 consecutive hours.",
+    "who": [
+      "Employees covered by the Act respecting labour standards, full time or part time.",
+      "A collective agreement or a decree may set different meal break rules. Special rules apply to farm workers for the weekly rest."
+    ],
+    "steps": [
+      "Plan the schedule so that each person gets a 30-minute meal break once they have worked 5 consecutive hours. Making sure the break is given and taken is your responsibility.",
+      "Relieve the person of all work during the meal break. If you require them to stay at their post or to remain available, pay the 30 minutes.",
+      "If you give coffee breaks, pay them and count them in the hours worked, whatever the length of the shift. Also pay time you require before or after a shift, such as arriving 15 minutes early.",
+      "Provide an appropriate and hygienic place to take meal breaks.",
+      "Give at least 32 consecutive hours of rest each week. If you cut a shift short after the person reported to work as scheduled, the CNESST says you generally owe a 3-hour indemnity, tips included."
+    ],
+    "notes": [
+      "The CNESST's interpretation guide says a person who may not leave the building during a short meal break, but who is relieved of all work, is not at the employer's disposal: in that case the break can stay unpaid.",
+      "Coffee breaks you give count as hours worked, which matters for overtime after 40 hours a week. See the guide on overtime in Québec."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Pause-repas au Québec : 30 minutes après 5 heures de travail",
+    "description": "Au Québec, la pause-repas de 30 minutes après 5 heures de suite n'est pas payée, sauf si la personne doit rester à son poste. Les pauses-café sont payées.",
+    "answer": "Selon la Loi sur les normes du travail, vous devez accorder une période de repas de 30 minutes, sans salaire, au-delà de 5 heures consécutives de travail. Elle doit être payée si la personne n'est pas autorisée à quitter son poste, par exemple une personne seule dans une boutique qui doit servir la clientèle qui se présente. Les autres pauses, comme les pauses-café, ne sont pas obligatoires, mais si vous en accordez, elles sont payées et comptent comme des heures travaillées. Chaque personne salariée a aussi droit à un repos hebdomadaire d'au moins 32 heures consécutives.",
+    "who": [
+      "Les personnes salariées visées par la Loi sur les normes du travail, à temps plein ou à temps partiel.",
+      "Une convention collective ou un décret peut prévoir d'autres règles pour la période de repas. Des règles particulières s'appliquent au personnel agricole pour le repos hebdomadaire."
+    ],
+    "steps": [
+      "Planifiez l'horaire pour que chaque personne ait une pause-repas de 30 minutes après 5 heures consécutives de travail. Il vous revient d'accorder cette période et de prendre les mesures pour qu'elle soit prise.",
+      "Libérez la personne de tout travail pendant la pause-repas. Si vous exigez qu'elle reste à son poste ou demeure disponible, payez les 30 minutes.",
+      "Si vous accordez des pauses-café, payez-les et comptez-les dans les heures travaillées, peu importe la durée du quart. Payez aussi le temps exigé avant ou après un quart, comme arriver 15 minutes plus tôt.",
+      "Offrez un lieu approprié et hygiénique pour prendre les pauses-repas.",
+      "Accordez au moins 32 heures consécutives de repos chaque semaine. Si vous écourtez le quart d'une personne qui s'est présentée selon son horaire habituel, la CNESST indique que vous devez en général une indemnité de présence de 3 heures, pourboires compris."
+    ],
+    "notes": [
+      "Selon le guide d'interprétation de la CNESST, une personne qui ne peut pas quitter l'établissement pendant une courte période de repas, mais qui est libérée de tout travail, n'est pas à la disposition de l'employeur : la période peut alors rester non payée.",
+      "Les pauses-café accordées comptent comme des heures travaillées, ce qui compte pour les heures supplémentaires après 40 heures par semaine. Voir le guide sur les heures supplémentaires au Québec."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
