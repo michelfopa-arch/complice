@@ -7,6 +7,7 @@
   "updated": "2026-12-14",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
+  "tools": ["/Tools/QuebecHolidayPay"],
   "sources": [
     { "en": "CNESST: Non-work-related accident or illness", "fr": "CNESST : Maladie ou accident non lié au travail", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/accidents-maladies/maladie-accident-non-lie-au-travail" },
     { "en": "CNESST: Family or parental obligations", "fr": "CNESST : Obligations parentales ou familiales", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/obligations-parentales-familiales" },
