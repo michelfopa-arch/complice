@@ -60,6 +60,9 @@ public static class Sitemap
         pages.AddRange(PublicTools.For(jurisdiction).Select(t => new SitemapPage(ToolPaths[t.Page])));
         pages.AddRange(rules.Select(r => new SitemapPage("/obligations/" + r.Slug, r.LastModified)));
         pages.AddRange(provinceGuides.Select(g => new SitemapPage("/guides/" + g.Slug, "/guides/" + g.SlugFr, g.Updated)));
+        // The user guide: the same tasks on both sites, each with the province's own wording and screenshots.
+        pages.Add(new SitemapPage(UserGuide.ContentsPath("en"), UserGuide.ContentsPath("fr")));
+        pages.AddRange(UserGuide.Pages.Select(p => new SitemapPage(UserGuide.PathFor(p, "en"), UserGuide.PathFor(p, "fr"))));
         if (items.Count > 0)
         {
             pages.Add(new SitemapPage("/news", items.Max(i => i.Published)));

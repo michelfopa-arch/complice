@@ -686,6 +686,43 @@ step('Policies list shows the adopted version', async () => {
   check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
 }, ['Adopt the harassment policy']);
 
+// The user guide: the "?" Help button of a signed-in page opens the guide page about it, in the page's language, with
+// its steps and screenshots; the guide's contents is public, and the Québec site shows its own pictures and wording.
+step('User guide from the Help button on the policies page', async () => {
+  const guides = { en: '/en/user-guide/adopt-a-policy', fr: '/fr/guide-utilisation/adopter-une-politique' };
+  for (const language of ['en', 'fr']) {
+    const page = await open(owner.context, `/${language}/app/policies`);
+    const help = page.locator('#page-help');
+    check(await help.count() === 1 && await help.isVisible(), `/${language}/app/policies has no visible Help button`);
+    check(await help.getAttribute('href') === guides[language], `the Help button on /${language}/app/policies goes to ${await help.getAttribute('href')}`);
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), help.click()]);
+    check(new URL(page.url()).pathname === guides[language], `the Help button opened ${page.url()}`);
+    check(await page.locator('main #steps ol li').count() >= 4, `${guides[language]} shows fewer than 4 steps`);
+    check(await page.locator('main #steps strong.ui-label').count() > 0, `${guides[language]} names no button of the app`);
+    for (const img of await page.locator('main img.user-guide-shot').all()) {
+      check((await img.getAttribute('src')).startsWith(`/img/guide/on/${language}/`), `${guides[language]} shows a picture from another site or language`);
+      await img.scrollIntoViewIfNeeded();   // the pictures load lazily
+      check(await img.evaluate(async i => { await i.decode().catch(() => {}); return i.complete && i.naturalWidth > 0; }), `${guides[language]}: the picture ${await img.getAttribute('src')} does not load`);
+    }
+    check(await page.locator(`link[rel=alternate][hreflang="${language === 'en' ? 'fr' : 'en'}-CA"][href$="${guides[language === 'en' ? 'fr' : 'en']}"]`).count() === 1,
+      `${guides[language]} does not name its other language`);
+    await page.locator('main #next a').first().click();
+    await page.waitForLoadState();
+    check(new URL(page.url()).pathname.startsWith(language === 'en' ? '/en/user-guide/' : '/fr/guide-utilisation/'), `the next-page button went to ${page.url()}`);
+  }
+  const contents = await open(visitor, '/fr/guide-utilisation');
+  check(await contents.locator('main ol a[href^="/fr/guide-utilisation/"]').count() >= 12, 'the French user guide contents lists fewer than 12 pages');
+  const wrong = await contents.goto('/fr/user-guide/add-your-staff');
+  check(new URL(contents.url()).pathname === '/fr/guide-utilisation/ajouter-votre-personnel' && wrong?.status() < 400, `/fr/user-guide/add-your-staff went to ${contents.url()}`);
+  const quebec = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    const page = await open(quebec, '/fr/guide-utilisation/ajouter-votre-personnel');
+    const text = await page.locator('main').innerText();
+    check(text.includes('CNESST') && !text.includes('Ontario') && !text.includes('normes d’emploi'), 'the Québec staff guide page has Ontario wording');
+    check((await page.locator('main img.user-guide-shot').first().getAttribute('src')).startsWith('/img/guide/qc/fr/'), 'the Québec guide shows Ontario pictures');
+  } finally { await quebec.close(); }
+}, ['Adopt the harassment policy']);
+
 // Roadmap #33: the owner uploads a logo; it shows on the policy and is refused when it is not an image.
 step('Business logo on the policy', async () => {
   const page = await open(owner.context, '/en/app/business');
