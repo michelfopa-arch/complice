@@ -54,5 +54,7 @@ function Get-CompliceAzureNames([string]$Prefix = "complice-on") {
         ActionGroup    = "ag-$Prefix"
         EmailService   = "ecs-$Prefix-$code"
         Communication  = "acs-$Prefix-$code"
+        # Azure AI Speech: neural voices for the marketing videos' narration (tools/video, scripts/azure-speech.ps1).
+        Speech         = "spch-$Prefix-$code"
     }
 }
