@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 26 for Ontario and 22 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 29 for Ontario and 25 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_26_Ontario_guides_and_the_22_Quebec_guides()
+    public void Loads_the_29_Ontario_guides_and_the_25_Quebec_guides()
     {
-        Assert.Equal(48, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 26), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 22), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(54, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 29), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 25), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(96, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(108, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -194,12 +194,67 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_food_handler_family_leave_and_tip_guides_give_each_province_its_own_numbers_and_sources()
+    {
+        // Weekly guides batch 3 (2026-12-14): staff side of food hygiene only; each province on its own site.
+        var quebecFood = Library.Find("formation-hygiene-salubrite-alimentaires-quebec", "QC")!;
+        Assert.Contains("10 %", quebecFood.Fr.Answer);
+        Assert.Contains("Gestionnaire d'établissement alimentaire", quebecFood.Fr.Answer);
+        Assert.Contains("MAPAQ", quebecFood.Fr.Answer);
+        Assert.Contains("Montréal", quebecFood.En.Answer);
+        Assert.Contains(quebecFood.Fr.Steps, s => s.Contains("12 mois"));
+        var quebecFamily = Library.Find("obligations-familiales-et-deces-quebec", "QC")!;
+        Assert.Contains("10 jours", quebecFamily.Fr.Answer);
+        Assert.Contains("5 jours, dont 2 avec salaire", quebecFamily.Fr.Answer);
+        Assert.Contains(quebecFamily.Fr.Steps, s => s.Contains("jamais un certificat médical"));
+        Assert.Equal(["/Tools/QuebecHolidayPay"], quebecFamily.RelatedTools.Select(t => t.Page));
+        var quebecTips = Library.Find("pourboires-et-partage-quebec", "QC")!;
+        Assert.Contains("50 % + 1", quebecTips.Fr.Answer);
+        Assert.Contains("13,30 $", quebecTips.Fr.Answer);
+
+        var ontarioFood = Library.Find("ontario-food-handler-certification", "ON")!;
+        Assert.Contains("every hour", ontarioFood.En.Answer);
+        Assert.Contains("493/17", ontarioFood.En.Answer);
+        Assert.Contains("public health unit", ontarioFood.En.Answer);
+        var ontarioFamily = Library.Find("ontario-family-responsibility-and-bereavement-leave", "ON")!;
+        Assert.Contains("3 days", ontarioFamily.En.Answer);
+        Assert.Contains("2 days", ontarioFamily.En.Answer);
+        Assert.Contains("2 consecutive weeks", ontarioFamily.En.Answer);
+        var ontarioTips = Library.Find("ontario-tips-and-tip-pooling", "ON")!;
+        Assert.Contains("tip pool", ontarioTips.En.Answer);
+        Assert.Contains(ontarioTips.En.Steps, s => s.Contains("1.5%"));
+
+        foreach (var guide in new[] { quebecFood, quebecFamily, quebecTips })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.quebec\.ca/|^https://montreal\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+            Assert.Null(Library.Find(guide.SlugFr, "ON"));
+            Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer);
+        }
+        foreach (var guide in new[] { ontarioFood, ontarioFamily, ontarioTips })
+        {
+            Assert.All(guide.Sources, s => Assert.StartsWith("https://www.ontario.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "QC"));
+            Assert.Null(Library.Find(guide.SlugFr, "QC"));
+            Assert.DoesNotContain("CNESST", guide.Fr.Answer + guide.En.Answer);
+            Assert.DoesNotContain("MAPAQ", guide.Fr.Answer + guide.En.Answer);
+        }
+        // French typography: a non-breaking space before a colon, never a plain one.
+        foreach (var guide in new[] { quebecFood, quebecFamily, quebecTips, ontarioFood, ontarioFamily, ontarioTips })
+        {
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(48, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(54, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

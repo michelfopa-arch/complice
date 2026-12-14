@@ -1,0 +1,61 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-family-obligations-and-bereavement",
+  "slugFr": "obligations-familiales-et-deces-quebec",
+  "group": "situations",
+  "order": 24,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "tools": ["/Tools/QuebecHolidayPay"],
+  "sources": [
+    { "en": "CNESST: Family or parental obligations", "fr": "CNESST : Obligations parentales ou familiales", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/obligations-parentales-familiales" },
+    { "en": "CNESST: Death and funeral", "fr": "CNESST : Décès et funérailles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/death", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/deces" },
+    { "en": "CNESST: Natural caregivers", "fr": "CNESST : Proches aidants", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/special-status/natural-caregivers", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/statuts-particuliers/proches-aidants" },
+    { "en": "Act respecting labour standards, sections 79.6.1 to 80.2", "fr": "Loi sur les normes du travail, articles 79.6.1 à 80.2", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Family leave in Québec: 10 days for family obligations and 5 days for a death",
+    "description": "In Québec, staff may be absent 10 days a year for family obligations, 2 paid after 3 months, and 5 days for a close relative's death, 2 of them paid.",
+    "answer": "Under the Act respecting labour standards, an employee may be absent 10 days a year to meet obligations related to the custody, health or education of their child or their spouse's child, or because of the health of a family member or of a person for whom they act as a caregiver. Once the employee has 3 months of uninterrupted service, the first 2 days are paid; these 2 paid days per calendar year are shared with sick days and a few other reasons. For the death or funeral of their spouse, child, spouse's child, parent, brother or sister, an employee may be absent 5 days, 2 of them with pay, whatever their length of service. The death of a son-in-law or daughter-in-law, grandparent, grandchild, or the spouse's parent, brother or sister gives 1 day without pay.",
+    "who": [
+      "Employees covered by the Act respecting labour standards, full time or part time. For a death, the CNESST says length of service and status (temporary, casual, on call) do not matter.",
+      "For family obligations, a family member means the spouse and the child, parents, brothers, sisters and grandparents of the employee or of their spouse, as well as these people's spouses, their children and their children's spouses."
+    ],
+    "steps": [
+      "Accept the absence: the person must tell you as soon as possible and take reasonable means to limit it. Family obligation days are taken as whole days; splitting a day into half-days or hours needs your consent.",
+      "If the circumstances justify it, for example given the length of the absence, you may ask for a document attesting the reasons for a family obligation absence, but never a medical certificate, whatever its length.",
+      "Pay the first 2 days taken in the calendar year once the person has 3 months of uninterrupted service, unless they already used their 2 paid days for illness or another listed reason. The amount is calculated like a statutory holiday indemnity, pro rata if you allow hours. Unused paid days are not carried over or paid out.",
+      "For a death, pay 2 days at what the person would have earned had they worked; the other 3 days are unpaid. The absence is taken between the death and the funeral, and the person must notify you as soon as possible.",
+      "Keep the job: during these absences the employment relationship is protected. Longer unpaid absences also exist: up to 16 weeks over 12 months when the person must be with a family member or someone they care for who is seriously ill or injured, 27 weeks if the illness is potentially fatal, and 36 weeks for a minor child."
+    ],
+    "notes": [
+      "The 2 paid days are the same days as the paid sick days: see the guide on sick days in Québec. The free holiday pay calculator gives the daily amount.",
+      "A caregiver's status is attested by a health and social services professional, such as a physician, nurse or psychologist; the CNESST offers a form for it."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Obligations familiales et décès au Québec : 10 jours d'absence et 5 jours pour un décès",
+    "description": "Au Québec, le personnel peut s'absenter 10 jours par année pour obligations familiales, dont 2 payés après 3 mois, et 5 jours lors d'un décès (2 payés).",
+    "answer": "Selon la Loi sur les normes du travail, une personne salariée peut s'absenter 10 jours par année pour remplir des obligations liées à la garde, à la santé ou à l'éducation de son enfant ou de l'enfant de sa conjointe ou de son conjoint, ou en raison de l'état de santé d'un membre de sa famille ou d'une personne pour qui elle agit comme proche aidant. Dès 3 mois de service continu, les 2 premières journées sont payées; ces 2 journées payées par année civile sont partagées avec les absences pour maladie et quelques autres motifs. Lors du décès ou des funérailles de sa conjointe ou de son conjoint, de son enfant, de l'enfant de sa conjointe ou de son conjoint, de l'un de ses parents, d'un frère ou d'une sœur, la personne peut s'absenter 5 jours, dont 2 avec salaire, peu importe la durée de son service. Le décès d'un gendre ou d'une bru, d'un grand-parent, d'un petit-enfant, ou d'un parent, d'un frère ou d'une sœur de sa conjointe ou de son conjoint donne droit à 1 jour sans salaire.",
+    "who": [
+      "Les personnes salariées visées par la Loi sur les normes du travail, à temps plein ou à temps partiel. Pour un décès, la CNESST précise que la durée du service et le statut (temporaire, occasionnel, sur appel) n'ont pas d'importance.",
+      "Pour les obligations familiales, un membre de la famille est la conjointe ou le conjoint ainsi que l'enfant, les parents, les frères, les sœurs et les grands-parents de la personne salariée ou de sa conjointe ou de son conjoint, de même que les conjointes et conjoints de ces personnes, leurs enfants et les conjointes et conjoints de leurs enfants."
+    ],
+    "steps": [
+      "Acceptez l'absence : la personne doit vous aviser le plus tôt possible et prendre les moyens raisonnables pour la limiter. Les journées pour obligations familiales se prennent par journées entières; les diviser en demi-journées ou en heures demande votre accord.",
+      "Si les circonstances le justifient, par exemple selon la durée de l'absence, vous pouvez demander un document attestant les motifs d'une absence pour obligations familiales, mais jamais un certificat médical, peu importe sa durée.",
+      "Payez les 2 premières journées prises dans l'année civile dès que la personne a 3 mois de service continu, sauf si elle a déjà utilisé ses 2 journées payées pour maladie ou un autre motif prévu. Le montant se calcule comme l'indemnité d'un jour férié, au prorata si vous permettez les heures. Les journées payées non utilisées ne sont ni reportées ni payées.",
+      "Lors d'un décès, payez 2 journées à ce que la personne aurait gagné si elle avait travaillé; les 3 autres journées sont sans salaire. L'absence se prend entre le décès et les funérailles, et la personne doit vous aviser le plus rapidement possible.",
+      "Protégez l'emploi : pendant ces absences, le lien d'emploi est protégé. Des absences plus longues sans salaire existent aussi : jusqu'à 16 semaines sur 12 mois lorsque la présence de la personne est requise auprès d'un membre de sa famille ou d'une personne dont elle est proche aidante, gravement malade ou victime d'un grave accident, 27 semaines si la maladie est potentiellement mortelle et 36 semaines pour un enfant mineur."
+    ],
+    "notes": [
+      "Les 2 journées payées sont les mêmes que les journées de maladie payées : voir le guide sur les congés de maladie au Québec. Le calculateur gratuit de l'indemnité de jour férié donne le montant d'une journée.",
+      "Le statut de proche aidant est attesté par une ou un professionnel de la santé et des services sociaux, comme un médecin, une infirmière ou un infirmier ou une ou un psychologue; la CNESST offre un formulaire à cette fin."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
