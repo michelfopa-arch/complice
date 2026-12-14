@@ -31,6 +31,7 @@ param(
     [ValidateSet("ON", "QC")] [string]$Jurisdiction = "ON",
     [string]$DisplayName = "",   # the sender name; default "Complice Ontario" or "Complice Québec"
     [string[]]$MailExchangers = @(),
+    [switch]$Microsoft365,       # Microsoft 365 mailboxes on this domain (the domain is already added to the organization)
     [string]$PrivacyAddress = "", # Legal:PrivacyEmails:<province>, an address at this domain (needs -MailExchangers to be read)
     [switch]$SkipWeb,
     [switch]$SkipEmail,
@@ -76,6 +77,7 @@ foreach ($hostName in @($Domain, "www.$Domain")) {
     }
 }
 if ($PrivacyAddress -and $PrivacyAddress -notlike "*@$Domain") { throw "-PrivacyAddress must be an address at $Domain." }
+if ($Microsoft365 -and $MailExchangers.Count -gt 0) { throw "Use -Microsoft365 or -MailExchangers, not both: they write the same MX record." }
 
 $n = Get-CompliceAzureNames -Prefix $Prefix
 $rg = $n.ResourceGroup
@@ -204,7 +206,44 @@ if (-not $SkipEmail) {
     }
     if (-not $hasDmarc) { Set-TxtRecord "_dmarc" @("v=DMARC1; p=quarantine; adkim=r; aspf=r") }
 }
+
+# Microsoft 365 mailboxes on this domain (roadmap #66, decided 2026-12-14): the domain must already be added to the
+# organization (Microsoft Graph POST /domains). Its ownership TXT joins the other apex TXT values; the MX and the
+# autodiscover CNAME come from Microsoft's own list for the domain. SPF: Azure email already writes
+# "include:spf.protection.outlook.com", the same one Microsoft 365 needs; it is added here only if email was skipped.
+$m365Verified = $false
+if ($Microsoft365) {
+    Write-Step "Microsoft 365: $Domain"
+    $m365 = Invoke-Az rest --method get --url "https://graph.microsoft.com/v1.0/domains/$Domain" -o json | ConvertFrom-Json
+    if (-not $m365.isVerified) {
+        $txt = Invoke-Az rest --method get --url "https://graph.microsoft.com/v1.0/domains/$Domain/verificationDnsRecords" --query "value[?recordType=='Txt'].text | [0]" -o tsv
+        if ($txt) { $apexTxt.Add($txt) }
+    }
+    $service = (Invoke-Az rest --method get --url "https://graph.microsoft.com/v1.0/domains/$Domain/serviceConfigurationRecords" -o json | ConvertFrom-Json).value
+    $mx = @($service | Where-Object { $_.recordType -eq "Mx" })
+    if ($mx.Count -gt 0) {
+        Remove-RecordSet mx "@"
+        Invoke-Az network dns record-set mx create --resource-group $rg --zone-name $Domain --name "@" --ttl 3600 | Out-Null
+        foreach ($record in $mx) {
+            Invoke-Az network dns record-set mx add-record --resource-group $rg --zone-name $Domain --record-set-name "@" --preference $record.preference --exchange $record.mailExchange.TrimEnd('.') | Out-Null
+        }
+    }
+    foreach ($record in @($service | Where-Object { $_.recordType -eq "CName" -and $_.label -like "autodiscover.*" })) {
+        Set-CnameRecord (Get-RelativeName $record.label) $record.canonicalName.TrimEnd('.')
+    }
+    if ($SkipEmail -and -not ($apexTxt | Where-Object { $_ -like "v=spf1*" })) { $apexTxt.Add("v=spf1 include:spf.protection.outlook.com -all") }
+}
 if ($apexTxt.Count -gt 0) { Set-TxtRecord "@" $apexTxt.ToArray() }
+
+if ($Microsoft365) {
+    # Microsoft checks the public DNS: retry while the new TXT spreads.
+    $m365Verified = [bool](Invoke-AzQuiet rest --method get --url "https://graph.microsoft.com/v1.0/domains/$Domain" --query isVerified -o tsv --only-show-errors | Where-Object { $_ -eq "true" })
+    if (-not $m365Verified) {
+        Invoke-Retry { Invoke-Az rest --method post --url "https://graph.microsoft.com/v1.0/domains/$Domain/verify" | Out-Null } 20 30
+        $m365Verified = $true
+    }
+    Write-Host "  Microsoft 365 mail for $Domain is set up (MX, autodiscover, SPF)." -ForegroundColor Green
+}
 
 if (-not $SkipEmail) {
     $checks = @("Domain", "SPF", "DKIM", "DKIM2")
