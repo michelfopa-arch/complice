@@ -1,4 +1,5 @@
 ﻿@inject Complice.Core.Admin.OperatorOptions Operators
+@inject Complice.Core.Support.PilotOptions Pilot
 @{
     var language = Cultures.Current(ViewContext.HttpContext);
     var signedIn = User.Identity?.IsAuthenticated == true;
@@ -7,6 +8,12 @@
     // The province picks the brand colour (CSS variables under :root[data-province] in site.css, roadmap #34).
     var province = RequestJurisdiction.Get(Context).ToLowerInvariant();
     string? Current(params string[] pages) => pages.Contains(currentPage) ? "page" : null;
+    // Roadmap #58: a small banner for the pilot programme on public pages only: not in the signed-in app, not on the
+    // pages people reach from an email link (signing, preferences) and not on the pilot page itself. page.js shows it
+    // unless the visitor closed it (remembered in the browser only), so it stays hidden without script.
+    var showPilotBanner = Pilot.Open && !signedIn && currentPage is not null
+        && !currentPage.StartsWith("/App/") && !currentPage.StartsWith("/Admin/") && !currentPage.StartsWith("/Account/")
+        && currentPage is not ("/Pilot" or "/Sign" or "/EmailPreferences" or "/Error" or "/News/Confirm" or "/News/Unsubscribe");
 }
 <!DOCTYPE html>
 <html lang="@(language)-CA" data-province="@province">
@@ -30,6 +37,18 @@
 <body>
     <a class="skip-link visually-hidden-focusable" href="#main">@T["SkipToContent"]</a>
     <header class="d-print-none">
+        @if (showPilotBanner)
+        {
+            <div class="pilot-banner" id="pilot-banner" hidden>
+                <div class="container d-flex align-items-center gap-2 py-2">
+                    <p class="mb-0 flex-grow-1">
+                        @T["PilotBannerText"]
+                        <a asp-page="/Pilot" asp-route-culture="@language" class="text-nowrap">@T["PilotBannerLink"]<span aria-hidden="true"> →</span></a>
+                    </p>
+                    <button type="button" class="btn-close" data-dismiss-banner aria-label="@T["PilotBannerClose"]"></button>
+                </div>
+            </div>
+        }
         <nav class="navbar @(signedIn ? "navbar-expand-xxl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold text-brand" asp-page="/Index" asp-route-culture="@language">Complice</a>
@@ -108,6 +127,11 @@
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language" asp-route-topic="@(ViewData["ReportTopic"] as string ?? "bug")"
                    asp-route-from="@Context.Request.Path.Value" asp-fragment="contact">@T["ReportProblemLink"]</a> ·
+                @if (Pilot.Open)
+                {
+                    <text><a class="text-muted footer-link" asp-page="/Pilot" asp-route-culture="@language">@T["FooterPilot"]</a> ·</text>
+                }
+                <a class="text-muted footer-link" asp-page="/Pricing" asp-route-culture="@language">@T["FooterPricing"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Partners/Accountants" asp-route-culture="@language">@T["FooterAccountants"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Partners/SupportOrganizations" asp-route-culture="@language">@T["FooterSupportNetworks"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·

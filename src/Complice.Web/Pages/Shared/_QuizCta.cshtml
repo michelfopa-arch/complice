@@ -1,0 +1,12 @@
+@* The main call to action of the public pages (roadmap #60): "Which rules apply to my business?", then the free
+   trial. The model: the page's own sentence about the quiz, or null for the general one. *@
+@model string?
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+<section class="my-4 p-4 rounded bg-brand-soft" id="quiz-cta">
+    <h2 class="h5">@T["QuizTitle"]</h2>
+    <p>@(Model ?? T["QuizCtaLead"].Value)</p>
+    <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["QuizButton"]</a>
+    <a class="btn btn-link" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["TrialLink"]</a>
+</section>

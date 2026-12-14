@@ -6,6 +6,7 @@
   "updated": "2026-12-11",
   "next": { "page": "/Tools/VacationPay" },
   "obligations": [],
+  "tools": ["/Tools/VacationPay"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Vacation", "fr": "Guide de la Loi sur les normes d'emploi : vacances", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" }
   ],

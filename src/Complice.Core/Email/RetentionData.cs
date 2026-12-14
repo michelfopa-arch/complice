@@ -4,7 +4,7 @@ using Dapper;
 
 namespace Complice.Core.Email;
 
-public sealed record PurgeResult(int LoginCodes, int Emails, int NewsletterRequests, int ToolEmails, int ContactMessages, int AppErrors);
+public sealed record PurgeResult(int LoginCodes, int Emails, int NewsletterRequests, int ToolEmails, int ContactMessages, int AppErrors, int PilotApplications);
 
 /// <summary>Deletes personal data past its retention period (ops.Retention_Purge), as the privacy policy says.</summary>
 public sealed class RetentionData(SqlConnectionFactory connections)

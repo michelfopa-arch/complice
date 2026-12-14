@@ -267,6 +267,31 @@
     }
 </section>
 
+@* Roadmap #58: pilot programme applications, newest first. Read-only: reply by email, about the pilot only (the consent given). *@
+<section class="mb-5" id="pilot">
+    <h2 class="h5">@T["AdminPilotTitle"]</h2>
+    @if (Model.PilotApplications.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    @foreach (var a in Model.PilotApplications)
+    {
+        <article class="border rounded p-3 mb-2">
+            <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                <div>
+                    <span class="badge text-bg-light border">@a.JurisdictionCode</span>
+                    <strong>@a.BusinessName</strong> · @($"{a.ContactName} <{a.Email}>") · @a.Culture.ToUpperInvariant()
+                    · @T["PilotBand_" + a.EmployeeBand] · @T["PilotSector_" + a.Sector]
+                </div>
+                <span class="text-muted">@When(a.CreatedUtc)</span>
+            </div>
+            <p class="mb-2 mt-2 pre-wrap">@a.Hope</p>
+            <p class="small text-muted mb-2">@a.ConsentText</p>
+            <a class="btn btn-sm btn-outline-primary" href="mailto:@a.Email?subject=@Uri.EscapeDataString(T["PilotTitle"].Value)">@T["AdminReply"]</a>
+        </article>
+    }
+</section>
+
 <section class="mb-5" id="suggestions">
     <h2 class="h5">@T["AdminSuggestionsTitle"]</h2>
     @if (Model.Suggestions.Count == 0)

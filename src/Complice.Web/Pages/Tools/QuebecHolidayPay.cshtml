@@ -105,5 +105,7 @@
             <p>@T["PublicCtaText"]</p>
             <a class="btn text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["PublicRulesCta"]</a>
         </section>
+
+        @await Component.InvokeAsync("Related", new { tool = "/Tools/QuebecHolidayPay" })
     </div>
 </div>

@@ -55,22 +55,15 @@
                 </section>
             }
 
-            <section class="my-4 p-4 rounded border">
-                <h2 class="h5">@T["GuideNextTitle"]</h2>
-                <p>@text.NextText</p>
-                <a class="btn text-white bg-brand" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
-            </section>
+            @* Roadmap #60: the rules quiz is the main call to action of every guide; the guide's own next step comes second. *@
+            <partial name="_QuizCta" model="@(guide.Next.Page == Complice.Core.Guides.PublicTools.Quiz ? text.NextText : null)" />
 
-            @if (Model.Rules.Count > 0)
+            @if (guide.Next.Page != Complice.Core.Guides.PublicTools.Quiz)
             {
-                <section class="mb-4">
-                    <h2 class="h6">@T["GuideRulesTitle"]</h2>
-                    <ul class="small">
-                        @foreach (var rule in Model.Rules)
-                        {
-                            <li><a asp-page="/Obligations/Detail" asp-route-culture="@culture" asp-route-slug="@rule.Slug">@rule.Title(culture)</a></li>
-                        }
-                    </ul>
+                <section class="my-4 p-4 rounded border" id="guide-next">
+                    <h2 class="h5">@T["GuideNextTitle"]</h2>
+                    <p>@text.NextText</p>
+                    <a class="btn btn-outline-secondary" asp-page="@guide.Next.Page" asp-route-culture="@culture" asp-route-slug="@guide.Next.Slug">@text.NextButton</a>
                 </section>
             }
 
@@ -91,18 +84,7 @@
             </section>
         </article>
 
-        @if (Model.Related.Count > 0)
-        {
-            <section class="mt-4">
-                <h2 class="h6">@T["GuideRelatedTitle"]</h2>
-                <ul class="small">
-                    @foreach (var other in Model.Related)
-                    {
-                        <li><a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@other.SlugFor(culture)">@other.Text(culture).Title</a></li>
-                    }
-                </ul>
-            </section>
-        }
+        @await Component.InvokeAsync("Related", new { guide })
 
         <partial name="_SuggestQuestion" />
         <p class="small text-muted mt-4">@T["PublicDisclaimer"]</p>

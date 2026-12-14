@@ -1,0 +1,49 @@
+@* The "Related" block of the public pages (roadmap #62): free tools, rule pages and guides of the province's site. *@
+@model Complice.Core.Guides.RelatedLinks
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+@if (!Model.IsEmpty)
+{
+    <section class="related mt-5" id="related" aria-labelledby="related-title">
+        <h2 class="h5" id="related-title">@T["RelatedTitle"]</h2>
+        <div class="row g-4">
+            @if (Model.Tools.Count > 0)
+            {
+                <div class="col-md" id="related-tools">
+                    <h3 class="related-heading">@T["RelatedTools"]</h3>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var tool in Model.Tools)
+                        {
+                            <li><a asp-page="@tool.Page" asp-route-culture="@culture">@T[tool.TitleKey]</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+            @if (Model.Rules.Count > 0)
+            {
+                <div class="col-md" id="related-rules">
+                    <h3 class="related-heading">@T["RelatedRules"]</h3>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var rule in Model.Rules)
+                        {
+                            <li><a asp-page="/Obligations/Detail" asp-route-culture="@culture" asp-route-slug="@rule.Slug">@rule.Title(culture)</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+            @if (Model.Guides.Count > 0)
+            {
+                <div class="col-md" id="related-guides">
+                    <h3 class="related-heading">@T["RelatedGuides"]</h3>
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var guide in Model.Guides)
+                        {
+                            <li><a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide.SlugFor(culture)">@guide.Text(culture).Title</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </section>
+}

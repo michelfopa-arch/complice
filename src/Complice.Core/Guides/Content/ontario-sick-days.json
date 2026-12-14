@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-sick-days",
+  "slugFr": "conges-de-maladie-ontario",
+  "group": "situations",
+  "order": 22,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Sick leave", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Congé de maladie", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/sick-leave", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-de-maladie" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Sick days in Ontario: 3 unpaid days and no medical note",
+    "description": "Most Ontario employees can take up to 3 unpaid, job-protected sick days each calendar year after 2 weeks of work. Since October 28, 2024, an employer cannot require a medical note for them.",
+    "answer": "Under the Employment Standards Act, most employees can take up to 3 days of unpaid, job-protected sick leave each calendar year for their own illness, injury or medical emergency, once they have worked for you for at least 2 consecutive weeks. The ESA does not require you to pay these days. Since October 28, 2024, you cannot require a note from a doctor, registered nurse or psychologist for this leave, but you may ask for other evidence that is reasonable in the circumstances.",
+    "who": [
+      "Most employees, full-time or part-time, from 2 consecutive weeks of work. There is no pro-rating: someone who starts partway through the year still gets 3 days.",
+      "Special rules apply to some occupations, such as certain professionals. If your contract gives a greater benefit than the ESA, the contract applies instead."
+    ],
+    "steps": [
+      "Ask employees to tell you before the leave starts, or as soon as possible after if they cannot. Oral notice is enough, and an employee does not lose the leave for failing to give notice.",
+      "Do not ask for a medical note to prove the leave. You may ask for other reasonable evidence, depending on the length of the leave, any pattern of absences, and what evidence is available and its cost.",
+      "Track the 3 days per calendar year. If an employee leaves partway through a day, you may count it as a full day of leave, but you still pay the hours they worked.",
+      "If your contract gives paid sick days, a paid sick day taken under the contract also counts as an ESA sick day. Unused days do not carry over to the next year.",
+      "Never threaten, fire or penalize an employee for taking or planning to take sick leave. Write your sick day rules down and give them to every employee."
+    ],
+    "notes": [
+      "The ban on medical notes applies only to proving ESA sick leave. Ontario says you may still need medical information for other purposes, such as accommodating an employee or a return to work.",
+      "Sick leave is separate from other ESA leaves, such as family responsibility or bereavement leave; one absence counts against only one leave."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Congés de maladie en Ontario : 3 jours non payés, sans billet médical",
+    "description": "En Ontario, la plupart des personnes salariées peuvent prendre jusqu'à 3 jours de congé de maladie non payés et protégés par année civile, après 2 semaines de travail. Depuis le 28 octobre 2024, l'employeur ne peut pas exiger de billet médical.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi (LNE), la plupart des personnes salariées peuvent prendre jusqu'à 3 jours de congé de maladie non payés et protégés par année civile, pour leur propre maladie, blessure ou urgence médicale, dès qu'elles ont travaillé pour vous pendant au moins 2 semaines consécutives. La LNE n'oblige pas à payer ces jours. Depuis le 28 octobre 2024, vous ne pouvez pas exiger un certificat d'un médecin, d'une infirmière ou d'un infirmier autorisé ou d'une ou d'un psychologue pour ce congé, mais vous pouvez demander une autre preuve raisonnable dans les circonstances.",
+    "who": [
+      "La plupart des personnes salariées, à temps plein ou à temps partiel, dès 2 semaines consécutives de travail. Pas de calcul au prorata : une personne qui commence en cours d'année a quand même droit à 3 jours.",
+      "Des règles particulières s'appliquent à certaines professions. Si votre contrat donne un avantage supérieur à la LNE, c'est le contrat qui s'applique."
+    ],
+    "steps": [
+      "Demandez à votre personnel de vous aviser avant le début du congé, ou le plus tôt possible après s'il n'a pas pu le faire. Un avis verbal suffit, et la personne ne perd pas son congé si elle n'a pas donné d'avis.",
+      "Ne demandez pas de billet médical pour prouver le congé. Vous pouvez demander une autre preuve raisonnable, selon la durée du congé, la répétition des absences, et la preuve disponible et son coût.",
+      "Suivez les 3 jours par année civile. Si une personne part en cours de journée, vous pouvez compter un jour complet de congé, mais vous payez quand même les heures travaillées.",
+      "Si votre contrat prévoit des jours de maladie payés, un jour payé pris selon le contrat compte aussi comme un jour de congé de maladie de la LNE. Les jours non utilisés ne sont pas reportés à l'année suivante.",
+      "Ne menacez, ne congédiez et ne pénalisez jamais une personne parce qu'elle prend ou compte prendre un congé de maladie. Mettez vos règles par écrit et remettez-les à tout le personnel."
+    ],
+    "notes": [
+      "L'interdiction du billet médical vise seulement la preuve du congé de maladie de la LNE. Selon l'Ontario, vous pouvez encore avoir besoin de renseignements médicaux à d'autres fins, comme une mesure d'adaptation ou un retour au travail.",
+      "Le congé de maladie est distinct des autres congés de la LNE, comme le congé pour obligations familiales ou le congé de décès; une même absence ne compte que pour un seul congé."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

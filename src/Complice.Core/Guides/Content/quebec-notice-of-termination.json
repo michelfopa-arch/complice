@@ -7,6 +7,7 @@
   "updated": "2026-12-13",
   "next": { "page": "/Tools/QuebecTerminationNotice" },
   "obligations": [],
+  "tools": ["/Tools/QuebecTerminationNotice"],
   "sources": [
     { "en": "CNESST: Notice of termination of employment and indemnity", "fr": "CNESST : Avis de cessation d'emploi et indemnité", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/termination-employment/notice-termination-employment-and-indemnity", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/fin-demploi/avis-cessation-demploi-indemnite" },
     { "en": "Act respecting labour standards, sections 82, 83 and 124", "fr": "Loi sur les normes du travail, articles 82, 83 et 124", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
