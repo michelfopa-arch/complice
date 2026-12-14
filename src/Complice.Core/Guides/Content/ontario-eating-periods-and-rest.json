@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-eating-periods-and-rest",
+  "slugFr": "pauses-repas-et-repos-ontario",
+  "group": "situations",
+  "order": 26,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Hours of work", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures de travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Breaks in Ontario: 30 minutes after 5 hours, and 11 hours off a day",
+    "description": "In Ontario, no one works over 5 hours in a row without a 30-minute eating period. Coffee breaks are optional. Daily, between-shift and weekly rest rules.",
+    "answer": "Under the Employment Standards Act, an employee must not work more than 5 hours in a row without a 30-minute eating period free from work. It is unpaid unless the employment contract says otherwise, and it does not count as hours worked. Coffee breaks and other breaks are not required. Most employees must also get 11 consecutive hours off work each day, 8 hours off between shifts, and 24 consecutive hours off each week (or 48 in every 2 weeks).",
+    "who": [
+      "Most employees covered by the ESA, full time or part time.",
+      "Some jobs are exempt from these rules or have special rules: Ontario's special rule tool lists them. The 11-hour daily rest does not apply to an on-call employee called in when they would not normally work."
+    ],
+    "steps": [
+      "Schedule a 30-minute eating period so no one works more than 5 hours in a row. If you and the employee agree (orally or in writing), it can be split into 2 periods totalling at least 30 minutes within every 5 hours.",
+      "Make sure the employee is free from work during the eating period, even if you choose to pay it. If you give coffee breaks and require employees to stay at the workplace, pay at least the minimum wage for that time.",
+      "Leave at least 11 consecutive hours off work each day; you and the employee cannot agree to less. Leave 8 hours between shifts, unless the 2 shifts total 13 hours or less, or you agree in writing or electronically on less.",
+      "Give 24 consecutive hours off each work week, or 48 consecutive hours off in every 2 consecutive work weeks.",
+      "Keep within 8 hours a day (or your established regular workday if longer) and 48 hours a week unless you have a written or electronic agreement, made after giving the employee Ontario's latest information sheet on hours of work and overtime."
+    ],
+    "notes": [
+      "In exceptional circumstances only, such as an emergency or urgent repairs, you may require work beyond these limits or during rest periods, and only as far as needed to avoid serious interference with the business. Rush orders, inventory, absences and seasonal busy periods do not qualify.",
+      "Eating periods, paid or not, do not count toward overtime. See the guide on overtime pay in Ontario."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Pauses en Ontario : 30 minutes après 5 heures, et 11 heures de repos par jour",
+    "description": "En Ontario, personne ne travaille plus de 5 heures de suite sans pause-repas de 30 minutes. Les pauses-café sont facultatives. Les règles de repos.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi (LNE), une personne ne doit pas travailler plus de 5 heures consécutives sans une pause-repas de 30 minutes libre de tout travail. Elle n'est pas payée, sauf si le contrat de travail le prévoit, et elle ne compte pas comme des heures travaillées. Les pauses-café et autres pauses ne sont pas obligatoires. La plupart des membres du personnel doivent aussi avoir 11 heures consécutives de repos par jour, 8 heures de repos entre deux quarts et 24 heures consécutives de repos par semaine (ou 48 heures toutes les 2 semaines).",
+    "who": [
+      "La plupart des membres du personnel visés par la LNE, à temps plein ou à temps partiel.",
+      "Certains emplois sont exemptés de ces règles ou ont des règles particulières : l'outil des règles particulières de l'Ontario les énumère. Le repos quotidien de 11 heures ne s'applique pas à une personne en disponibilité appelée au travail en dehors de ses heures normales."
+    ],
+    "steps": [
+      "Prévoyez une pause-repas de 30 minutes pour que personne ne travaille plus de 5 heures de suite. Si vous et la personne en convenez (verbalement ou par écrit), elle peut être scindée en 2 pauses d'au moins 30 minutes au total dans chaque période de 5 heures.",
+      "Assurez-vous que la personne n'exécute aucun travail pendant la pause-repas, même si vous choisissez de la payer. Si vous accordez des pauses-café et exigez que les personnes restent sur les lieux de travail, payez au moins le salaire minimum pour ce temps.",
+      "Laissez au moins 11 heures consécutives de repos chaque jour; vous ne pouvez pas convenir de moins. Laissez 8 heures entre deux quarts, sauf si les 2 quarts totalisent 13 heures ou moins, ou si vous convenez de moins par écrit ou par voie électronique.",
+      "Accordez 24 heures consécutives de repos chaque semaine de travail, ou 48 heures consécutives toutes les 2 semaines de travail consécutives.",
+      "Respectez 8 heures par jour (ou la journée normale établie si elle est plus longue) et 48 heures par semaine, sauf entente écrite ou électronique conclue après avoir remis à la personne la plus récente feuille d'information de l'Ontario sur les heures de travail et les heures supplémentaires."
+    ],
+    "notes": [
+      "Seulement dans des circonstances exceptionnelles, comme une urgence ou des réparations urgentes, vous pouvez exiger du travail au-delà de ces limites ou pendant les périodes de repos, et seulement dans la mesure nécessaire pour éviter une perturbation grave des activités. Les commandes urgentes, l'inventaire, les absences et les périodes de pointe saisonnières n'en sont pas.",
+      "Les pauses-repas, payées ou non, ne comptent pas dans les heures supplémentaires. Voir le guide sur les heures supplémentaires en Ontario."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

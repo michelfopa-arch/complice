@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 23 for Ontario and 19 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 26 for Ontario and 22 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_23_Ontario_guides_and_the_19_Quebec_guides()
+    public void Loads_the_26_Ontario_guides_and_the_22_Quebec_guides()
     {
-        Assert.Equal(42, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 23), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 19), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(48, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 26), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 22), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(84, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(96, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -147,12 +147,59 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_minimum_wage_probation_and_break_guides_give_each_province_its_own_numbers_and_sources()
+    {
+        // Weekly guides batch 2 (2026-12-14): rates state the date they apply from; each province on its own site.
+        var quebecWage = Library.Find("salaire-minimum-quebec", "QC")!;
+        Assert.Contains("16,60 $", quebecWage.Fr.Answer);
+        Assert.Contains("13,30 $", quebecWage.Fr.Answer);
+        Assert.Contains("1er mai 2026", quebecWage.Fr.Answer);
+        Assert.Contains("$16.60", quebecWage.En.Answer);
+        var quebecProbation = Library.Find("periode-de-probation-quebec", "QC")!;
+        Assert.Contains("3 mois", quebecProbation.Fr.Answer);
+        Assert.Contains(quebecProbation.Fr.Steps, s => s.Contains("45 jours"));
+        Assert.Equal(["/Tools/QuebecTerminationNotice"], quebecProbation.RelatedTools.Select(t => t.Page));
+        var quebecBreaks = Library.Find("pause-repas-quebec", "QC")!;
+        Assert.Contains("30 minutes", quebecBreaks.Fr.Answer);
+        Assert.Contains("32 heures", quebecBreaks.Fr.Answer);
+
+        var ontarioWage = Library.Find("ontario-minimum-wage", "ON")!;
+        Assert.Contains("$17.95", ontarioWage.En.Answer);
+        Assert.Contains("$16.90", ontarioWage.En.Answer);
+        Assert.Contains("October 1, 2026", ontarioWage.En.Answer);
+        var ontarioProbation = Library.Find("ontario-probation-period", "ON")!;
+        Assert.Contains("3 months", ontarioProbation.En.Answer);
+        Assert.Equal(["/Tools/TerminationPay"], ontarioProbation.RelatedTools.Select(t => t.Page));
+        var ontarioBreaks = Library.Find("ontario-eating-periods-and-rest", "ON")!;
+        Assert.Contains("5 hours", ontarioBreaks.En.Answer);
+        Assert.Contains("11 consecutive hours", ontarioBreaks.En.Answer);
+
+        foreach (var guide in new[] { quebecWage, quebecProbation, quebecBreaks })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.quebec\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+            Assert.Null(Library.Find(guide.SlugFr, "ON"));
+            Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer);
+        }
+        foreach (var guide in new[] { ontarioWage, ontarioProbation, ontarioBreaks })
+        {
+            Assert.All(guide.Sources, s => Assert.StartsWith("https://www.ontario.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "QC"));
+            Assert.Null(Library.Find(guide.SlugFr, "QC"));
+            Assert.DoesNotContain("CNESST", guide.Fr.Answer + guide.En.Answer);
+        }
+        // SEO: descriptions short enough not to be cut in search results.
+        foreach (var guide in new[] { quebecWage, quebecProbation, quebecBreaks, ontarioWage, ontarioProbation, ontarioBreaks })
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(42, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(48, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

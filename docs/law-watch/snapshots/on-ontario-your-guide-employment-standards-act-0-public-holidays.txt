@@ -1,0 +1,216 @@
+Print all
+# Public holidays
+Tell us what you think about the information on this page and how you’re using it. Take our survey.
+Ontario has nine public holidays:
+- New Year's Day
+- Family Day
+- Good Friday
+- Victoria Day
+- Canada Day
+- Labour Day
+- Thanksgiving Day
+- Christmas Day
+- Boxing Day (December 26)
+Most employees who qualify are entitled to take these days off work and be paid public holiday pay.
+Alternatively, the employee can agree electronically or in writing to work on the holiday and be paid:
+- public holiday pay plus premium pay for all hours worked on the public holiday and not receive another day off (called a "substitute" holiday);
+or
+- be paid their regular wages for all hours worked on the public holiday and receive another substitute holiday for which they must be paid public holiday pay.
+Some employees may be required to work on a public holiday. (See "Special rules for certain industries" later in this Chapter.) While most employees are eligible for the public holiday entitlement, some employees work in jobs that are not covered by the public holiday provisions of the Employment Standards Act (ESA). To determine whether a job is covered, or if special rules apply, please refer to the Guide to employment standards special rules and exemptions.
+Use the Employment Standards Self-Service Tool to check compliance with public holidays and other employment standards entitlements.
+The amount of public holiday pay to which an employee is entitled is all of the regular wages earned by the employee in the four work weeks before the work week with the public holiday plus all of the vacation pay payable to the employee with respect to the four work weeks before the work week with the public holiday, divided by 20.
+See "Public holiday pay" later in this chapter.
+Regular wages does not include any overtime pay, vacation pay, public holiday pay, premium pay, domestic or sexual violence leave pay, termination pay, severance pay or termination of assignment pay payable to an employee.
+While some employers give their employees a holiday on Easter Sunday, Easter Monday, the first Monday in August, or Remembrance Day, the employer is not required to do so under the ESA.
+## Performing both covered and exempt work
+Some employees perform more than one kind of work for an employer. Some of this work might be covered by the public holiday part of the ESA, while another kind of work might be exempt from public holiday coverage.
+If an employee performs both kinds of work, exempt and covered, they are eligible for the public holiday entitlement with respect to a particular public holiday if at least half of the work performed in the work week of the public holiday is work that is covered.
+### Example
+Rupert works for a taxi company as both a taxi cab driver (work that is exempt from public holiday coverage) and a dispatcher (work that is covered by the public holiday part of the ESA). In the work week that Canada Day fell, at least half of Rupert's work was as a dispatcher. Because this work is covered by the public holiday part of the ESA, he is eligible for the public holiday entitlement for Canada Day.
+## Qualifying for public holiday entitlements
+Generally, employees qualify for the public holiday entitlement unless they:
+- fail without reasonable cause to work all of their last regularly scheduled day of work before the public holiday or all of their first regularly scheduled day of work after the public holiday (this is called the "Last and First Rule");
+or
+- fail without reasonable cause to work their entire shift on the public holiday if they agreed to or were required to work that day.
+Note: Most employees who fail to qualify for the public holiday entitlement are still entitled to be paid premium pay for every hour they work on the holiday.
+Qualified employees can be full time, part time, permanent or on term contract. It does not matter how recently they were hired, or how many days they worked before the public holiday.
+## The "last and first rule"
+The "last regularly scheduled day of work before the public holiday" and the "first regularly scheduled day of work after the public holiday" do not have to be the days right before and right after the holiday.
+For example, an employee might not be scheduled to work the day right before or after the holiday. As long as the employee works all of their last regularly scheduled shift before the holiday and all of the first one after it, or has reasonable cause for not working either of those days, they meet this qualifying criterion.
+### Reasonable cause
+An employee is generally considered to have "reasonable cause" for missing work when something beyond their control prevents the employee from working. Employees are responsible for showing that they had reasonable cause for staying away from work. If they can do so, they still qualify for public holiday entitlements.
+### How the last and first rule works
+#### Example: A typical case
+Rosie's regular work week runs from Monday to Thursday. A public holiday falls on a Monday, and Rosie's workplace closes down for that day. If Rosie works the entire shift on the Thursday before the holiday and the Tuesday after the holiday, or has reasonable cause for failing to work either of those days, she qualifies to be paid for the holiday.
+#### Example: When an employee takes a day off
+A public holiday falls on a Monday, and Lev's workplace closes down for that day. Lev regularly works Monday to Thursday. Lev has asked his employer for permission to take off the Thursday before the public holiday because he has a personal appointment. His employer agrees. Lev's last regularly scheduled work day before the holiday is now considered to be on the Wednesday.
+If Lev works his entire Wednesday shift before the holiday and his entire Tuesday shift after the holiday, or has reasonable cause for not working either of those days, he qualifies for the paid public holiday.
+#### Example: When an employee leaves early
+A public holiday falls on a Friday, and Doris's workplace is closed for the holiday. Doris normally works from 9 a.m. to 5 p.m., Monday to Friday. However, she wants to leave at 3 p.m. on the Thursday before the public holiday. The employer agrees. Doris's regularly scheduled shift on the Thursday before the public holiday is now considered to be from 9 a.m. to 3 p.m.
+If Doris works from 9 a.m. to 3 p.m. on the Thursday and 9 a.m. to 5 p.m. on the following Monday, or has reasonable cause for failing to do so, she is entitled to the paid public holiday.
+#### Example: When an employee is on vacation
+Canada Day falls on July 1. George is on vacation from June 25 to July 9. If George works all of his last regularly scheduled shift before his vacation and first regularly scheduled shift after his vacation – on June 24 and July 10 – or has reasonable cause for failing to do so, he will qualify for the paid public holiday.
+#### Example: When an employee is on a leave or layoff
+Lydia is on pregnancy leave when the Canada Day holiday occurs. If Lydia works her last regularly scheduled day of work before her leave, and her first regularly scheduled day of work after her leave, or has reasonable cause for failing to do so, she will be entitled to the paid public holiday.
+#### Example: When there is no reasonable cause
+A public holiday falls on a Monday, and Ellen's workplace is closed for the holiday. Ellen does not work on her last scheduled day before the holiday, and she does not have reasonable cause for missing that day. She receives no pay for the holiday.
+## Public holiday pay
+The amount of public holiday pay to which an employee is entitled is all of the regular wages earned by the employee in the four work weeks before the work week with the public holiday plus all of the vacation pay payable to the employee with respect to the four work weeks before the work week with the public holiday, divided by 20.
+### When to include vacation pay in the calculation of public holiday pay
+The amount of vacation pay payable to include in the calculation of public holiday pay depends on whether the employee is on vacation at any time during the four work weeks prior to the public holiday, and the manner in which the employee is to be paid vacation pay. Please refer to the Vacation chapter for information on the different ways vacation pay can be paid.
+### Vacation pay payable
+If the employee is to be paid their vacation pay before they take a vacation or on or before the pay day for the period in which the vacation falls, vacation pay will be included in the calculation of public holiday pay if the employee was on vacation during that four work week period. If the employee was not on vacation during that period, no vacation pay will be included in the calculation.
+If the employee is to be paid vacation pay with every pay cheque the amount of vacation pay to include in the calculation of public holiday pay will be at least four per cent of all of the employee's wages earned during the four work week period. (Note that if an employee earns a higher percentage of vacation pay, such as six per cent of wages, then the "vacation pay payable" will be based on that higher percentage.)
+If an employee is to receive their vacation pay in a lump sum on a certain date or dates, vacation pay will be included in the calculation of public holiday pay only if that date or dates falls during the relevant four work week period.
+### Calculating the four work week period before the work week with a public holiday
+The four weeks before the public holiday is based on the employer's work week and is not necessarily a calendar week.
+#### Example:
+Christmas Day falls on a Tuesday. Suppose that an employer's work week runs from Thursday to Wednesday. In this case, the four work weeks used to calculate public holiday pay are those four weeks counting backwards from the first Wednesday (the last day of the employer's work week) before the work week in which the public holiday falls.
+- Week 1: Thursday, November 22 – Wednesday, November 28
+- Week 2: Thursday, November 29 – Wednesday, December 5
+- Week 3: Thursday, December 6 – Wednesday, December 12
+- Week 4: Thursday, December 13 – Wednesday, December 19
+Public holiday: Tuesday, December 25
+In this example, the regular wages earned by the employee and the vacation pay payable to the employee with respect to the four work weeks from November 22 to December 19 are used in the calculation of public holiday pay.
+### Calculating public holiday pay
+#### Example: A typical case
+Iryna works five days a week and earns $120 a day. She worked her last regularly scheduled work day before the public holiday and her first regularly scheduled day after the holiday. She receives her vacation pay when her vacation is taken. She was not on vacation during the four work weeks leading up to the public holiday.
+- Calculate Iryna's total regular wages earned:
+$120 per day X 5 days = $600 per week
+$600 per week X 4 work weeks = $2,400
+Iryna earned $2,400 of regular wages in the four work weeks before the public holiday.
+- Calculate the amount of vacation pay payable with respect to the four work week period:
+Iryna receives her vacation pay when she takes her vacation. Because she was not on vacation during the four work week period, the amount of vacation pay payable with respect to the four work weeks before the public holiday = $0.
+- Add together her total wages earned and vacation pay payable and divide the sum by 20:
+$2,400 + $0 = $2,400
+$2,400 ÷ 20 = $120
+Result: Iryna is entitled to $120 public holiday pay.
+#### Example: When vacation time is involved
+Brock works five days a week and earns $160 a day. He was on vacation for two of the four weeks before the public holiday. He receives vacation pay before he takes his vacation. He is paid $1,600 vacation pay for his two weeks of vacation. Brock worked his last regularly scheduled work day before the public holiday and his first regularly scheduled work day after the holiday.
+- Calculate Brock's total regular wages earned:
+Brock worked 10 days.
+$160 per day X 10 days = $1,600
+- Calculate the amount of vacation pay:
+Brock was on vacation for two of the four work weeks prior to the work week with the public holiday, and is paid vacation pay before he takes his vacation. The amount of vacation pay payable with respect to the four work weeks prior to the work week with the public holiday = $1,600.
+- Add together his total wages earned and vacation payable and divide the sum by 20:
+$1,600 + $1,600 = $3,200
+$3,200 ÷ 20 = $160
+Result: Brock is entitled to $160 public holiday pay.
+#### Example: When an employee works part-time and each pay cheque includes vacation pay
+Tegan works three days a week and earns $120 a day. She worked her last regularly scheduled work day before the public holiday and her first regularly scheduled day after the holiday. She and her employer have agreed in writing that she will receive four percent vacation pay on each paycheque.
+- Calculate Tegan's regular wages earned:
+$120 per day X 3 days = $360 per week
+$360 per week X 4 weeks = $1,440
+- Calculate her vacation pay payable:
+$4.80 per day (4% of $120) X 3 days = $14.40 per week
+$14.40 per week X 4 weeks = $57.60
+- Add together her regular wages earned and vacation pay payable and divide the sum by 20:
+$1,440 + $57.60 = $1,497.60
+$1,497.60 ÷ 20 = $74.88
+Result: Tegan is entitled to $74.88 public holiday pay.
+#### Example: When there are no set hours and each pay cheque includes vacation pay
+Bertie does not work a set number of hours per day or days per week. Her pay varies from week to week, according to the time she has worked. She and her employer have agreed in writing that she will receive four per cent vacation pay on each pay cheque.
+- Bertie's regular wages earned during the four work weeks before the holiday are $1,500
+- Calculate her vacation pay payable:
+$1,500 X 4% = $60
+- Add together her regular wages earned and vacation pay payable and divide the sum by 20:
+$1,500 + $60 = $1,560
+$1,560 ÷ 20 = $78
+Result: Bertie is entitled to $78 public holiday pay.
+#### Example: When an employee is on a leave
+Zoe usually works five days a week, earning $120 a day. She receives vacation pay before she goes on vacation. On June 10, she went on a 17-week pregnancy leave, followed by a 35-week parental leave.
+During her leaves, she was not paid wages or vacation pay. She received maternity and parental benefits from the federal Employment Insurance program, but these benefits are not considered "wages."
+Zoe is entitled to receive public holiday pay for the public holidays that fall during her leave as long as she works her last regularly scheduled day before her leave and her first regularly scheduled day after her leave, or has reasonable cause for failing to do so.
+Zoe went on leave on June 10 and only worked seven days during the four work weeks before the Canada Day public holiday. Her public holiday pay for Canada Day is:
+- Regular wages earned: $120 a day X 7 days = $840
+- Vacation pay payable: $0 (she was not on vacation during the four work week period)
+- Public holiday pay: ($840 + $0) ÷ 20 = $42 public holiday pay
+Her public holiday pay for the rest of the public holidays that fall during her leave will be $0. This is because she will not have earned any wages or vacation pay on any of the days during the four work weeks before each of those holidays.
+Example: When an employee is on a layoff
+Eugene usually works five days a week, earning $100 a day. He was placed on temporary layoff on November 15. During his layoff, Eugene was not paid wages or vacation pay. He received employment insurance benefits during this time, but these benefits are not considered "wages."
+Eugene was recalled to work on December 27. He is entitled to be paid public holiday pay for Christmas Day and Boxing Day as long as he works his last regularly scheduled day before the layoff and his first regularly scheduled day after the layoff, or has reasonable cause for failing to do so.
+However, because Eugene did not earn any wages or vacation pay in the four work weeks before those two public holidays, the amount of public holiday pay he is entitled to will be $0.
+## Premium pay
+Premium pay is 1½ times an employee's regular rate of pay. If an employee is entitled to receive premium pay for work on a public holiday, they must be paid 1½ times their regular rate of pay for each hour worked.
+For example, Nathan's regular rate of pay is $20 an hour. This means that his premium pay will be $30.00 an hour ($20.00 X 1½).
+## Substitute holiday
+A substitute holiday is another working day off work that is designated to replace a public holiday. Employees are entitled to be paid public holiday pay for a substitute holiday.
+A substitute holiday must be scheduled for a day that is no later than three months after the public holiday for which it was earned, or, if the employee has agreed electronically or in writing, the substitute day off can be scheduled up to 12 months after the public holiday.
+If an employee receives a substitute holiday, the employer must provide the employee with a written statement that sets out the public holiday that is being substituted, the date of the substitute holiday, and the date that the statement was given to the employee. This statement must be provided to the employee before the public holiday.
+## Entitlements for public holidays
+Entitlements for public holidays vary depending on such things as whether the holiday falls on a working day or a non-working day and whether the employee works on the holiday. The different entitlements are set out below.
+### When a public holiday falls on a working day but the employee does not work
+Most employees have the right to get the public holiday off and get paid public holiday pay. (Some employees may be required to work on a public holiday. See "Special rules for certain industries" later in this chapter.)
+### When a public holiday falls on an employee's non-working day or during an employee's vacation
+When a public holiday falls on a day that is not ordinarily a working day for an employee, or during the employee's vacation, the employee is entitled to either:
+- a substitute holiday off with public holiday pay;
+or
+- public holiday pay for the public holiday, if the employee agrees to this electronically or in writing (in this case, the employee will not be given a substitute day off).
+### When an employee who qualifies for the day off has agreed electronically or in writing to work on a public holiday
+Most employees have the right to get the public holiday off and get paid public holiday pay. However, if an employee agrees electronically or in writing to work on the public holiday, there are two options:
+- the employee is entitled to receive regular wages for all hours worked on the public holiday, plus a substitute day off work with public holiday pay;
+or
+- if the employee agrees electronically or in writing, they are entitled to public holiday pay for the public holiday plus premium pay for all hours worked on the public holiday. In this case, the employee will not be given a substitute day off.
+### Example: Calculating public holiday pay plus premium pay
+A public holiday falls on one of John-Duncan's normal working days. He and his employer have agreed electronically or in writing that he will work on the public holiday and that, instead of getting a substitute holiday, he will be paid public holiday pay plus premium pay for all the hours he works on the holiday.
+John-Duncan regularly works eight hours a day, five days a week. His regular hourly pay rate is $20. He has worked on all his scheduled work days in the four work weeks before the public holiday. He works eight hours on the public holiday. He receives his vacation pay when his vacation is taken. He was not on vacation during the four work weeks leading up to the public holiday
+Step 1: calculate public holiday pay:
+- Calculate John-Duncan's total regular wages earned in the four work weeks before the public holiday:
+8 hours per day X $20 per hour = $160 per day
+$160 per day X 5 days = $800 per week
+$800 X 4 work weeks = $3,200
+John-Duncan earned $3,200 in the four work weeks before the public holiday.
+- Calculate the amount of vacation pay payable with respect to the four work week period:
+John-Duncan receives his vacation pay when he takes his vacation. Because he was not on vacation during the four work week period, the amount of vacation pay payable with respect to the four work weeks before the public holiday = $0.
+- Add together his total wages earned and vacation pay and divide the sum by 20:
+$3,200 + $0 = $3,200
+$3,200 ÷ 20 = $160
+John-Duncan's public holiday pay entitlement is $160.
+Step 2: calculate premium pay
+Finally, the premium pay owing to John-Duncan for his work on the public holiday is calculated:
+$20 per hour X 1½ = $30.00
+$30.00 per hour X 8 hours worked = $240
+John-Duncan's premium pay entitlement is $240.
+Result: John-Duncan is entitled to public holiday pay of $160 and premium pay of $240, for a total of $400.
+### When an employee agrees to work on a public holiday but fails to do so
+If an employee has agreed electronically or in writing to work on the public holiday but does not do so – and does not have reasonable cause for not having done so – the employee has no right to public holiday pay or to a substitute day off with pay.
+However, if the employee has reasonable cause for not working the public holiday, then entitlements will depend on which of the two options below the employee chose in exchange for agreeing to work on the public holiday:
+- if the employee had agreed electronically or in writing to work on the public holiday for regular wages plus a substitute day off with public holiday pay, the employee is entitled to a substitute day off work with public holiday pay;
+or
+- if the employee had agreed electronically or in writing to work on the public holiday for public holiday pay plus premium pay for each hour worked, they are entitled to be paid public holiday pay for the holiday. The employee is not entitled to receive any premium pay because they did not perform any work on the holiday.
+### When an employee works only some of the hours they agreed to work on a public holiday
+If an employee has agreed electronically or in writing to work on the public holiday but works only some of the hours they agreed to work, and does not have reasonable cause for failing to work all of the hours, the employee is only entitled to receive premium pay for each hour worked on the holiday. The employee has no right to public holiday pay or a substitute day off work.
+### Example: A typical case
+Trudi had agreed in writing that she would work eight hours on Canada Day but she only worked four hours and did not have reasonable cause for failing to work the other four hours. Trudi is entitled only to premium pay for the four hours she worked on the holiday. She is not entitled to public holiday pay or to a substitute day off work.
+However, if the employee has reasonable cause for working only some of the hours they agreed to work on the public holiday, then:
+- the employee is entitled to their regular rate for all the hours worked plus a substitute day off work with public holiday pay;
+or
+- if the employee had agreed electronically or in writing to work on the public holiday for public holiday pay plus premium pay for each hour worked, they are entitled to be paid public holiday pay plus premium pay for every hour worked on the holiday.
+## Special rules for certain industries
+Special rules apply to employees who work in the following types of businesses:
+- hotels, motels and tourist resorts;
+- restaurants and taverns;
+- hospitals and nursing homes;
+- continuous operations (which are operations, or parts of operations, that do not stop or close more than once a week – such as an oil refinery, alarm-monitoring company or the games part of a casino if the games tables are open around the clock).
+An employee who works in any of these businesses can be required to work on a public holiday without their agreement, but only if the holiday falls on a day that the employee would normally work and the employee is not on vacation.
+If an employee is required to work, they are entitled to either:
+- their regular rate for the hours worked on the public holiday, plus a substitute day off work with public holiday pay;
+or
+- public holiday pay plus premium pay for each hour worked.
+The employer chooses which of these options will apply.
+Note that the employer's ability to require employees to work on a public holiday is subject to the employee's right to take a day off for purposes of religious observance under the Ontario Human Rights Code, and to the terms of the employee's employment contract. Note also that certain retail workers who work in continuous operations (for example, a 24-hour convenience store) have the right to refuse to work on a public holiday because of the special rules that apply to some retail workers. See the "Retail workers" chapter of this guide for more information.
+An employee in the previously listed businesses who is required to work on a public holiday that falls on their ordinary working day but fails to do so, with reasonable cause, is entitled to:
+- a substitute holiday with public holiday pay;
+or
+- public holiday pay for the holiday.
+The employer chooses which option will apply.
+An employee in any of these businesses who is required to work on a public holiday that falls on their ordinary working day but who fails, with reasonable cause, to work some of the hours they were required to work on the holiday is entitled to either:
+- their regular rate for each hour worked on the holiday plus a substitute holiday with public holiday pay;
+or
+- public holiday pay for the holiday plus premium pay for each hour worked.
+The employer chooses which option will apply.
+An employee in any of these businesses who is required to work on a public holiday that falls on their ordinary working day but who fails, without reasonable cause, to work part or all of the public holiday is only entitled to receive premium pay for each hour worked on the holiday (if any). The employee has no right to public holiday pay or a substitute day off work.
+## Overtime calculations when an employee receives premium pay
+Any hours worked on a public holiday that are compensated with premium pay are not included when determining whether an employee has worked any overtime hours.
+## If employment ends
+Sometimes an employee's job comes to an end before the employee can take a substitute holiday with public holiday pay that they have earned. In this case, the employer must pay the employee's public holiday pay at the same time it pays the employee's final wages. This is so regardless of the reason the job came to an end, whether it is because the employee quit, was fired for good reason, or for some other reason.

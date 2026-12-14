@@ -27,3 +27,6 @@ build/
 tools/browser/*-report.json
 tools/browser/report.json
 tools/browser/failures/
+
+# Private notes that must never reach the public repository (security findings before they are fixed)
+docs/private/

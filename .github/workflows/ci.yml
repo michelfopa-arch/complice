@@ -9,8 +9,10 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/law-watch/**"]
   pull_request:
     branches: [main]
+    paths-ignore: ["docs/law-watch/**"]
   workflow_dispatch:
 
 permissions:

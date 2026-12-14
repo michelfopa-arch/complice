@@ -23,7 +23,7 @@ public sealed class NewsletterSignup(
         var token = NewsletterData.NewToken();
         // Built by hand: routing lowercases URLs, and the token is case-sensitive.
         var confirmUrl = $"{context.Request.Scheme}://{context.Request.Host}/{culture}/news/confirm/{token}";
-        var message = NewsletterEmails.Confirmation(t, options, culture, email, confirmUrl, siteUrl);
+        var message = NewsletterEmails.Confirmation(t, options, culture, email, confirmUrl, siteUrl, jurisdiction);
 
         var outcome = await newsletter.RequestAsync(email, jurisdiction, culture, consentText, token, message, cancellationToken);
         if (outcome == SubscribeOutcome.Queued) outbox.Notify();

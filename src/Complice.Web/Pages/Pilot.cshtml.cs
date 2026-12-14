@@ -90,7 +90,7 @@ public class PilotModel(PilotData pilot, PilotOptions options, SupportOptions su
               <p><b>Business:</b> {WebUtility.HtmlEncode(a.BusinessName)}<br><b>Contact:</b> {WebUtility.HtmlEncode($"{a.ContactName} <{a.Email}>")}<br>
               <b>Province:</b> {a.JurisdictionCode}<br><b>Language:</b> {a.Culture}<br><b>Employees:</b> {a.EmployeeBand}<br><b>Sector:</b> {a.Sector}</p>
               <p><b>What they hope to fix:</b></p>
-              <p style="white-space:pre-wrap;border-left:3px solid #0f6e6a;padding-left:12px">{WebUtility.HtmlEncode(a.Hope)}</p>
+              <p style="white-space:pre-wrap;border-left:3px solid {Complice.Core.Email.EmailBrand.Color(a.JurisdictionCode)};padding-left:12px">{WebUtility.HtmlEncode(a.Hope)}</p>
               <p><b>Consent:</b> {WebUtility.HtmlEncode(a.ConsentText)}</p>
               <p>Reply to <a href="mailto:{WebUtility.HtmlEncode(a.Email)}">{WebUtility.HtmlEncode(a.Email)}</a>, about the pilot only.</p>
             </div>

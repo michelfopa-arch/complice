@@ -84,7 +84,7 @@ public class PolicyDocumentModel(
         {
             var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
             var link = SigningUrl(employee.PreferredCulture, token);
-            var (subject, html, text) = SignatureEmail.Build(t, employee.PreferredCulture, profile!.LegalName, Version!.Title(employee.PreferredCulture), link);
+            var (subject, html, text) = SignatureEmail.Build(t, employee.PreferredCulture, profile!.LegalName, Version!.Title(employee.PreferredCulture), link, profile.JurisdictionCode);
             return new SignatureRequest(employee.EmployeeId, token, subject, html, text);
         }).ToList();
 

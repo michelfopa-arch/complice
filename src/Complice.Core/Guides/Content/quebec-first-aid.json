@@ -9,7 +9,7 @@
   "obligations": ["first_aid"],
   "sources": [
     { "en": "Regulation respecting minimum standards of first aid and first-aid services", "fr": "Règlement sur les normes minimales de premiers secours et de premiers soins", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010" },
-    { "en": "CNESST: First aid equipment", "fr": "CNESST : Matériel de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours" },
+    { "en": "CNESST: First aid equipment", "fr": "CNESST : Matériel de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/materiel-premiers-secours" },
     { "en": "CNESST: Workplace first aider training (DC 100-543)", "fr": "CNESST : La formation des secouristes en milieu de travail (DC 100-543)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc-100-543.pdf" }
   ],
   "en": {

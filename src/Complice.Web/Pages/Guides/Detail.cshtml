@@ -73,6 +73,9 @@
                 </section>
             }
 
+            @* Roadmap #64: the province's overview video, in the page's language, loaded only after a click. *@
+            <partial name="_GuideVideo" model="@Complice.Core.Guides.Videos.ForGuides(guide.Jurisdiction)" />
+
             <section class="mb-4">
                 <h2 class="h6">@T["PublicSourcesTitle"]</h2>
                 <ul class="small">

@@ -34,6 +34,7 @@ spot-checked.
 ## Issues
 
 ### QA-001: Québec site asks for consent to "Ontario law updates"
+- **Status:** Fixed in 78b7506: `ToolEmailNewsletter__QC` ("Québec law updates" / « droit québécois »). A test now fails when a text naming Ontario has no __QC version and is not on an Ontario-only page.
 - **Severity:** major (consent text names the wrong province)
 - **Where:** Québec FR and Québec EN, `/fr/tools/which-rules-apply` and `/en/tools/which-rules-apply` (the result's
   "Email me this result" box)
@@ -61,6 +62,7 @@ spot-checked.
 - **Screenshots:** `edge2-on-en-02-after-request-desk.png`, `edge2-on-en-01-employee-noemail-desk.png`
 
 ### QA-003: Long-time employees are shown as overdue "new hires"
+- **Status:** Fixed in 78b7506: someone added to Complice more than 30 days after their first day is existing staff (30 days is the longest new-hire deadline, the Ontario poster): no new-hire section, no dashboard alert, nothing in the weekly reminder. No "mark as new hire" switch: the model had none, and the start date is the only input.
 - **Severity:** major (alarming false "late" flags from day one, repeated in the weekly email)
 - **Where:** Québec FR (confirmed), Ontario EN (same data entered): `/{lang}/app/employee/{id}`, `/{lang}/app`
   (dashboard alert), and the weekly reminder email
@@ -75,6 +77,7 @@ spot-checked.
   `qa-app\mail\20261214-160622-…eml` (reminder to qa-j2-qc-fr)
 
 ### QA-004: "Email me this result": the confirmation is off-screen after sending
+- **Status:** Fixed in 78b7506: the form posts to `#email-result`; the box stays below the sticky header.
 - **Severity:** minor
 - **Where:** all sites, `/{lang}/tools/which-rules-apply?handler=Email` (and other tools that use the same box)
 - **Steps:** on a phone, get a quiz result, type an email under "M'envoyer ce résultat par courriel", tap "Envoyer".
@@ -85,6 +88,7 @@ spot-checked.
 - **Screenshot:** `j1b-qc-fr-after-email-viewport-phone.png`
 
 ### QA-005: Adopted policy says "adopted … by" the login email, not the name typed
+- **Status:** Fixed in 78b7506: the line shows the name typed in "Adopted by (name)", else the account email.
 - **Severity:** minor
 - **Where:** all sites, `/{lang}/app/policydocument/{code}`, the line above the policy
 - **Steps:** adopt a policy, filling "Adoptée par (nom)".
@@ -94,6 +98,7 @@ spot-checked.
 - **Screenshots:** `j3-qc-fr-14b-signatures-viewport-desk.png` (scroll up), `edge2-on-en-02-after-request-desk.png`
 
 ### QA-006: Policy form: the "Son poste" fields are required but not marked
+- **Status:** Fixed in 78b7506: the hint reads "Required in at least one language"; the first box is required while both are empty, so the browser asks before sending; a refused adoption opens at a message above the form.
 - **Severity:** minor
 - **Where:** Québec FR, `/fr/app/policy/harassment_policy` (the same field pattern is in the other templates)
 - **Steps:** fill only the three names (designated person, second person, "Adoptée par"), then click "Adopter cette
@@ -106,6 +111,7 @@ spot-checked.
 - **Screenshot:** `minimal-qc-fr-adopt-refused-full-desk.png`
 
 ### QA-007: Most guides have no path to the quiz or the free trial
+- **Status:** Already fixed by #60 (every guide shows the quiz first, then its own next step).
 - **Severity:** minor (journey "visitor from search" breaks after the guide)
 - **Where:** for example Québec FR `/fr/guides/jours-feries-quebec`, Québec EN `/en/guides/quebec-french-at-work`,
   Ontario EN/FR `/en/guides/ontario-job-posting-rules`, `/fr/guides/regles-offres-emploi-ontario`
@@ -116,6 +122,7 @@ spot-checked.
 - **Screenshot:** `j1-qc-fr-01-guide-phone.png`
 
 ### QA-008: Training table is cut off on a phone
+- **Status:** Fixed in 78b7506: on a phone the training table is one card per person, each value with its column name.
 - **Severity:** minor
 - **Where:** Ontario FR (seen), `/fr/app/training`, phone 390 px
 - **Steps:** with 5 employees, open Formation on a phone.
@@ -125,6 +132,7 @@ spot-checked.
 - **Screenshot:** `spot-on-fr-app_training-phone.png`
 
 ### QA-009: Signed-in desktop menu wraps onto two rows in French
+- **Status:** Fixed in 78b7506: from 1400 px the signed-in menu is text only with tighter links (French about 975 px of 1,155 px available, room for Clients and Admin); icons stay in the stacked menu.
 - **Severity:** cosmetic
 - **Where:** French on both sites, every signed-in page, 1440 px wide
 - **Actual:** "Se déconnecter" and "English" drop to a second row under the menu, which makes the header taller and
@@ -132,6 +140,7 @@ spot-checked.
 - **Screenshots:** `j3-qc-fr-14b-signatures-viewport-desk.png`, `j4-qc-fr-07_fr_for-business-support-desk.png`
 
 ### QA-010: Dashboard "Démarrer en 4 étapes" buttons wrap to three lines on a phone
+- **Status:** Fixed in 78b7506: on a phone the button goes under the step text, full width, on one line.
 - **Severity:** cosmetic
 - **Where:** French on both sites, `/fr/app`, phone
 - **Actual:** "Choisir / une / politique", "Ajouter / du / personnel" and "Envoyer / pour / signature" are narrow
@@ -139,6 +148,7 @@ spot-checked.
 - **Screenshot:** `j2-qc-fr-07-checklist-viewport-phone.png`
 
 ### QA-011: Double period after a business name that ends with "."
+- **Status:** Fixed in 78b7506: a name ending with a period loses its own period where the text ends the sentence after it, in every interface text (TextFormat, through ProvinceLocalizer).
 - **Severity:** cosmetic
 - **Where:** emails on all sites (signing request, weekly reminder)
 - **Steps:** name the business "Boulangerie Côté & Fils inc." (or "Maple & Thyme Bistro Ltd."); send signing links and a
@@ -148,6 +158,7 @@ spot-checked.
 - **Evidence:** `qa-app\mail\20261214-160223-…eml`, `20261214-160622-…eml`
 
 ### QA-012: The phone menu does not close with Escape
+- **Status:** Fixed in 78b7506: Escape closes the open menu and puts the focus back on "Menu".
 - **Severity:** minor (keyboard and accessibility)
 - **Where:** all sites, phone width, header "Menu"
 - **Steps:** use Tab to reach "Menu", press Enter (it opens and focus moves into the links), then press Escape.
@@ -157,6 +168,7 @@ spot-checked.
 - **Screenshot:** `kb-qc-fr-menu-open-phone.png`
 
 ### QA-013: "Suggest a question" placeholder is cut off on a phone
+- **Status:** Fixed in 78b7506: the box has 3 rows; the French example fits at 360 and 390 px.
 - **Severity:** cosmetic
 - **Where:** French on both sites, the box at the bottom of guides and tools pages, phone
 - **Actual:** the placeholder "Par exemple : dois-je payer une personne que je renvoie à la maison plus tôt?" is cut
@@ -164,6 +176,7 @@ spot-checked.
 - **Screenshot:** `j1-qc-fr-01-guide-phone.png` (bottom)
 
 ### QA-014: "(s)" plurals in English and French
+- **Status:** Fixed in 78b7506: real singular and plural forms (`{0:plural:day|days}`; French singular below 2). A test fails on any "(s)" left in the texts. The French editor's rewordings (« Destinataires : {0} ») were kept where they had replaced the "(s)".
 - **Severity:** wording
 - **Where:** both sites and both languages: the dashboard badge "Essai gratuit : 14 jour(s) restant(s)" / "Free trial:
   14 day(s) left", "Email a signing link to 1 employee(s)", "1 signing link(s) sent.", "Rappel test mis en file pour 1
@@ -172,6 +185,7 @@ spot-checked.
 - **Screenshots:** `j2-qc-fr-07-checklist-viewport-phone.png`, `edge2-on-en-02-after-request-desk.png`
 
 ### QA-015: The result email says "you will not get other emails" right after the person subscribed
+- **Status:** Fixed in 78b7506: when the box was ticked, the footer says the law updates start only after confirming with the separate email.
 - **Severity:** wording
 - **Where:** all sites, the "Votre résultat" email when the newsletter box was ticked
 - **Actual:** the footer reads "Vous recevez ce seul courriel parce qu'il a été demandé sur notre site. Vous ne

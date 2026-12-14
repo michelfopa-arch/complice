@@ -1,7 +1,7 @@
 -- Québec notices and documents to post or make available in the workplace (rules.Poster, roadmap #30).
 -- Checked against cnesst.gouv.qc.ca in December 2026. Information, not legal advice. Safe to run again.
 -- Québec has no labour standards poster to put up or hand out, unlike Ontario.
-DECLARE @QcFirstAidTraining NVARCHAR(400) = N'https://www.cnesst.gouv.qc.ca/fr/node/3196/';
+DECLARE @QcFirstAidTraining NVARCHAR(400) = N'https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/formation-secourisme-en-milieu-travail';
 DECLARE @QcFirstAidTrainingEn NVARCHAR(400) = N'https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training';
 
 MERGE [rules].[Poster] AS target
