@@ -20,17 +20,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] · Complice</title>
-    @if (ViewData["Description"] is { } description)
-    {
-        <meta name="description" content="@description" />
-    }
-    @if (ViewData["NoIndex"] is true)
-    {
-        <meta name="robots" content="noindex" />
-    }
-    <link rel="alternate" hreflang="@(language)-CA" href="@(Context.Request.Path)@(Context.Request.QueryString)" />
-    <link rel="alternate" hreflang="@(language == "fr" ? "en-CA" : "fr-CA")" href="@(ViewData["AlternatePath"] as string ?? Cultures.AlternatePath(Context))" />
+    <partial name="_SeoHead" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>

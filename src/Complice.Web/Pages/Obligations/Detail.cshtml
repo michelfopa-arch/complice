@@ -6,7 +6,9 @@
     var summary = obligation.Summary(culture);
     ViewData["Title"] = T["PublicObligationTitle", obligation.Title(culture), Model.JurisdictionName];
     ViewData["ReportTopic"] = "rule";
-    ViewData["Description"] = summary.Length <= 160 ? summary : summary[..157].TrimEnd() + "…";
+    ViewData["Description"] = summary;   // cut to 160 characters at a word by _SeoHead
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Web.Seo.StructuredData.Breadcrumbs(HttpContext,
+        T["PublicRulesTitle", Model.JurisdictionName], "/obligations", obligation.Title(culture)));
     var today = OntarioClock.Today.ToDateTime(TimeOnly.MinValue);
 }
 

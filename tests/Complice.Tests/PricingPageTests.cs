@@ -146,7 +146,7 @@ public partial class PricingPageTests
         Assert.Contains("<div class=\"table-responsive\" tabindex=\"0\" role=\"region\"", Page);   // keyboard users can scroll it too (axe)
         Assert.Equal("Complice", ToolComparison.Columns[^1]);
         Assert.Contains("@page \"/pricing\"", Page);
-        Assert.Contains("\"/pricing\"", WebFile("Seo", "SeoEndpoints.cs"));
+        Assert.Contains("/pricing", Complice.Core.Seo.Sitemap.CommonPaths);   // in each province's sitemap (docs/seo)
         Assert.Contains("asp-page=\"/Pricing\"", WebFile("Pages", "Index.cshtml"));
         Assert.Contains("asp-page=\"/Pricing\"", WebFile("Pages", "Shared", "_Layout.cshtml"));
     }

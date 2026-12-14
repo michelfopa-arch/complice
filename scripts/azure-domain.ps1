@@ -16,6 +16,13 @@
   5. Web app settings: the site address of that province and its sender address switch to the domain.
      Each province has its own domain and sends from it (Email__FromAddresses__<province>, AD-34); the
      Ontario run also sets the default sender, used for operator emails such as error alerts.
+  6. Search engines (optional, docs/seo/search-console.md): the google-site-verification TXT value that Google
+     Search Console gives for a Domain property, and the CNAME Bing Webmaster Tools gives, if Bing is not
+     imported from Google.
+
+  Apex TXT records ("@") hold several values (Azure email ownership, SPF, the Microsoft 365 MS= value, Google's).
+  The script keeps every value already there and only adds or replaces its own: a new SPF value replaces the
+  old one (a domain may have only one), anything else is never dropped.
 
   The zone belongs to this script: records it manages are replaced on each run. Add any other record
   to this script rather than in the portal, so a rerun never removes it.
@@ -24,6 +31,7 @@
   ./scripts/azure-domain.ps1
   ./scripts/azure-domain.ps1 -MailExchangers "10 mx1.improvmx.com","20 mx2.improvmx.com"
   ./scripts/azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC
+  ./scripts/azure-domain.ps1 -Domain complicequebec.ca -Jurisdiction QC -SkipWeb -SkipEmail -GoogleSiteVerification "google-site-verification=abc123"
 #>
 param(
     [string]$Prefix = "complice-on",
@@ -35,7 +43,11 @@ param(
     [string]$PrivacyAddress = "", # Legal:PrivacyEmails:<province>, an address at this domain (needs -MailExchangers to be read)
     [switch]$SkipWeb,
     [switch]$SkipEmail,
-    [int]$VerifyMinutes = 30
+    [int]$VerifyMinutes = 30,
+    # Google Search Console, Domain property: the TXT value it shows, with or without "google-site-verification=".
+    [string]$GoogleSiteVerification = "",
+    # Bing Webmaster Tools, DNS verification: the CNAME name it shows (a code); the record points to verify.bing.com.
+    [string]$BingCname = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -78,6 +90,15 @@ foreach ($hostName in @($Domain, "www.$Domain")) {
 }
 if ($PrivacyAddress -and $PrivacyAddress -notlike "*@$Domain") { throw "-PrivacyAddress must be an address at $Domain." }
 if ($Microsoft365 -and $MailExchangers.Count -gt 0) { throw "Use -Microsoft365 or -MailExchangers, not both: they write the same MX record." }
+$GoogleSiteVerification = $GoogleSiteVerification.Trim().Trim('"')
+if ($GoogleSiteVerification -and $GoogleSiteVerification -notlike "google-site-verification=*") {
+    $GoogleSiteVerification = "google-site-verification=$GoogleSiteVerification"
+}
+if ($GoogleSiteVerification -and $GoogleSiteVerification -notmatch '^google-site-verification=[A-Za-z0-9_\-]{10,}$') {
+    throw "-GoogleSiteVerification does not look like the value Google Search Console gives (google-site-verification=...)."
+}
+$BingCname = $BingCname.Trim().TrimEnd('.').ToLowerInvariant()
+if ($BingCname -and $BingCname -notmatch '^[a-z0-9]{8,64}$') { throw "-BingCname is the code Bing shows as the CNAME name (letters and digits only)." }
 
 $n = Get-CompliceAzureNames -Prefix $Prefix
 $rg = $n.ResourceGroup
@@ -233,7 +254,32 @@ if ($Microsoft365) {
     }
     if ($SkipEmail -and -not ($apexTxt | Where-Object { $_ -like "v=spf1*" })) { $apexTxt.Add("v=spf1 include:spf.protection.outlook.com -all") }
 }
-if ($apexTxt.Count -gt 0) { Set-TxtRecord "@" $apexTxt.ToArray() }
+# Search engines (docs/seo/search-console.md): Google's value joins the apex TXT values; Bing's is its own CNAME.
+if ($GoogleSiteVerification) {
+    Write-Step "Search engines: Google Search Console verification"
+    $apexTxt.Add($GoogleSiteVerification)
+}
+if ($BingCname) {
+    Write-Step "Search engines: Bing Webmaster Tools verification"
+    Set-CnameRecord $BingCname "verify.bing.com"
+}
+
+# Apex TXT: keep every value already in the zone (the MS= value of Microsoft 365, Azure email ownership, SPF, Google)
+# and add this run's. A new SPF value replaces the old one, since a domain may publish only one SPF record.
+if ($apexTxt.Count -gt 0) {
+    $existingTxt = @(Invoke-AzQuiet network dns record-set txt show --resource-group $rg --zone-name $Domain --name "@" `
+        --query "txtRecords[].join('', value)" -o json --only-show-errors | ConvertFrom-AzJsonList)
+    $newHasSpf = [bool]($apexTxt | Where-Object { $_ -like "v=spf1*" })
+    $merged = New-Object System.Collections.Generic.List[string]
+    foreach ($value in @($existingTxt) + @($apexTxt)) {
+        if (-not $value) { continue }
+        if ($newHasSpf -and $value -like "v=spf1*" -and -not ($apexTxt -contains $value)) { continue }
+        if (-not $merged.Contains($value)) { $merged.Add($value) }
+    }
+    $kept = @($existingTxt | Where-Object { $_ -and $merged.Contains($_) }).Count
+    if ($kept -gt 0) { Write-Host "  apex TXT: $kept value(s) already in the zone kept" -ForegroundColor DarkGray }
+    Set-TxtRecord "@" $merged.ToArray()
+}
 
 if ($Microsoft365) {
     # Microsoft checks the public DNS: retry while the new TXT spreads.
@@ -296,3 +342,5 @@ if ($settings.Count -gt 0) {
 Write-Host "`nDone: $Domain" -ForegroundColor Green
 if (-not $SkipWeb) { Write-Host "Site: https://$Domain" }
 if (-not $SkipEmail -and -not $emailReady) { Write-Host "Email: not switched yet; run the script again once Azure has verified the domain." }
+if ($GoogleSiteVerification) { Write-Host "Google: the TXT value is in DNS; click Verify in Search Console (it can take a few minutes to an hour)." }
+if ($BingCname) { Write-Host "Bing: the CNAME is in DNS; click Verify in Bing Webmaster Tools." }

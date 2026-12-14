@@ -5168,4 +5168,16 @@
   <data name="NewHireNoEmailWays" xml:space="preserve">
     <value>No email address: open each policy below to text them their signing link, show a QR code or record a signature on paper.</value>
   </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Complice Ontario: workplace rules for small businesses</value>
+  </data>
+  <data name="HomeTitle__QC" xml:space="preserve">
+    <value>Complice Québec: workplace rules for small businesses</value>
+  </data>
+  <data name="HomeDescription" xml:space="preserve">
+    <value>Find which Ontario workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
+  </data>
+  <data name="HomeDescription__QC" xml:space="preserve">
+    <value>Find which Québec workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
+  </data>
 </root>

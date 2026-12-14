@@ -37,10 +37,11 @@ $auth = if ($env:COMPLICE_SQL_USER) { "User ID=$($env:COMPLICE_SQL_USER);Passwor
 Write-Host "Publishing to $Server, database $Database (SeedTestData=$SeedTestData)..." -ForegroundColor Cyan
 sqlpackage /Action:Publish `
     /SourceFile:"$dacpac" `
-    /TargetConnectionString:"Server=$Server;Database=$Database;$auth;TrustServerCertificate=True" `
+    /TargetConnectionString:"Server=$Server;Database=$Database;$auth;TrustServerCertificate=True;Connect Timeout=120" `
     /Variables:SeedTestData=$SeedTestData `
     /p:AllowIncompatiblePlatform=True `
-    /p:BlockOnPossibleDataLoss=True
+    /p:BlockOnPossibleDataLoss=True `
+    /p:CommandTimeout=900   # several developers publish at once on this laptop: the default timeout failed under load
 if ($LASTEXITCODE -ne 0) { throw "Publish failed." }
 
 Write-Host "Database $Database is up to date on $Server." -ForegroundColor Green
