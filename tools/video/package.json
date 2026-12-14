@@ -1,0 +1,9 @@
+﻿{
+  "name": "complice-video",
+  "private": true,
+  "description": "Makes the marketing videos (roadmap #53) from the scripts in docs/marketing/videos: Azure AI Speech narration, branded slides and app screen recordings rendered with Playwright, subtitles, MP4 and thumbnail through ffmpeg. Run with tools/video/make-video.ps1.",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.57.0"
+  }
+}
