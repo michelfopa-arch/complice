@@ -41,7 +41,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
     <h1>Your tasks</h1>
     <p>Only what a person must do: accounts, sign-ins, uploads, calls. The team does everything else. Updated by the Director whenever a task appears or is done.</p>
   </div>
-  <div class="mass"><p class="big" id="count">1</p><span>tasks waiting for you now</span></div>
+  <div class="mass"><p class="big" id="count">3</p><span>tasks waiting for you now</span></div>
 </header>
 <main>
   <h2>Now</h2>
@@ -56,10 +56,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
 {
 const now=[
  {t:"Upload videos 02 and 03 to YouTube",w:"Ready now, about 20 minutes",s:["Open the upload sheet: <a href=\"https://claude.ai/artifact/WH8LZ6XE4W4TAr13EWYYDX\">Video uploads</a> (file paths, titles, descriptions, tags, chapters).","French first: 02 then 03; then the English versions.","YouTube Studio @Complice-ca: Create, Upload videos, choose the .mp4; paste title and description; thumbnail.png from the same folder; Not made for kids.","AI use: No (the description says the voice is synthetic and the business is made up).","Subtitles: upload the .srt, With timing. Visibility Public.","Send the Director the four links."],y:"Video 01 stays as published."},
+ {t:"Give the support agent access to support@ only",w:"About 10 minutes, then 10 minutes 2 hours later",s:["Open PowerShell in <code>C:\\git\\Complice</code>. Run <code>az login</code> if you are not signed in to Azure.","Run <code>./scripts/azure-support-mailbox.ps1 -Grant -ReplyFromAlias</code>.","A Microsoft window opens: sign in as <code>admin@michelfopagmail.onmicrosoft.com</code>.","At the end the script tests the access: it should say <b>InScope True</b> for support@ and <b>False</b> for another mailbox. Tell the Director what it says.","About 2 hours later (Microsoft needs time), run <code>./scripts/azure-support-mailbox.ps1 -Enable -ReplyFromAlias</code>.","From then on, reply drafts appear in the Drafts folder of support@: read, correct if needed, and send them yourself."],y:"The app can read only this one mailbox, and it never sends anything itself. Never grant a Microsoft Graph \"Mail\" permission in Entra: it would open every mailbox."},
+ {t:"Protect the GitHub account and the main branch",w:"About 15 minutes, before the pilot (2027-01-04)",s:["GitHub: Settings, Password and authentication: turn on two-factor authentication (an authenticator app).","Repository complice, Settings, Branches: add a rule for <code>main</code>: require the status check <b>CI</b> to pass before merging; do not allow force pushes or deletion.","Settings, Environments, <code>production</code>: Deployment branches and tags: Selected, add <code>main</code> and the tag pattern <code>v*</code>.","Tell the Director when done."],y:"Only a person can change these account settings. They make sure only tested code reaches the live site."},
 ];
 const later=[
  {t:"Lead the pilot calls",w:"When a pilot is accepted",s:["Two calls of about 20 minutes per pilot: one at the start, one at the end.","The team prepares the agenda and the questions (pilot playbook)."],y:"A person is needed on a call."},
- {t:"Send support replies",w:"While pilots run",s:["The team drafts each reply to support@.","You send it from Outlook (about 10 minutes a day), until a support agent has its own access."],y:""},
+ {t:"Send support replies",w:"While pilots run",s:["The support agent drafts each reply in the Drafts folder of support@.","You read, correct if needed and send it from Outlook (about 10 minutes a day)."],y:""},
  {t:"Google Search Console",w:"Launch day",s:["Sign in at search.google.com/search-console with the Complice Google account.","Add each domain property; the Director adds the DNS record you copy from Google."],y:"The SEO specialist is preparing the exact steps."},
  {t:"Professional liability (E&O) insurance",w:"At the first revenue",s:["Ask two brokers for a quote for a small SaaS giving information, not legal advice.","The Director prepares the description of the business for the broker."],y:"No lawyer for now (your decision 2026-12-14): insurance and strong terms protect you."}
 ];
