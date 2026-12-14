@@ -51,7 +51,7 @@ payment, and nothing the team builds can shorten it. Starting it now lets it run
 |---|---|---|
 | R0 Private on Azure | week of 2026-12-14 | DevOps audit of the 3 scripts, owner's `az login` |
 | R1 Pilot | 2027-01-04 to 2027-01-29 (4 weeks) | applications through the pilot page (live 2026-12-14), at least the Québec pilot accepted |
-| R2 Public launch | Monday 2027-02-01 (Director decision 2026-12-14) | go/no-go: 2 activated pilots including Québec, QA blockers and majors fixed, Winston's security review, alert email tested; Stripe live is done, no lawyer (owner decision 2026-12-14), E&O insurance at first revenue |
+| R2 Public launch | Monday 2027-02-01 (Director decision 2026-12-14) | go/no-go (pilots no longer a gate, Director decision 2026-12-14: they can mostly find us only after launch; the pilot offer stays open after launch, docs/marketing/first-3-pilots.md): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, no lawyer (owner decision 2026-12-14), E&O insurance at first revenue |
 | First paying customer | February 2027 | a pilot business converting at R2, or a trial started at R2 ending 14 days later |
 | R3 First monthly release | 2027-03-01 | release check |
 | R4, R5, ... | first Monday of each month | release check |
