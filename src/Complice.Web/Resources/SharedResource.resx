@@ -5180,4 +5180,13 @@
   <data name="HomeDescription__QC" xml:space="preserve">
     <value>Find which Québec workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
   </data>
+  <data name="VideoTitle" xml:space="preserve">
+    <value>In a video</value>
+  </data>
+  <data name="VideoPlay" xml:space="preserve">
+    <value>Play the video</value>
+  </data>
+  <data name="VideoPrivacy" xml:space="preserve">
+    <value>The video comes from YouTube and loads only when you click it (youtube-nocookie.com). YouTube then receives your IP address, under its own privacy policy. Information, not legal advice.</value>
+  </data>
 </root>

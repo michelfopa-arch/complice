@@ -54,6 +54,10 @@
 <ul>
     <li><strong>Microsoft Azure</strong> hosts the app, the files and the email sending service in its Canada Central region (Toronto), and the database in its Canada East region (Québec City), with backup copies in Canada.@(qc ? " Part of this is outside Québec: before personal information is communicated outside Québec, we assess whether it will be adequately protected, as the law requires." : "")</li>
     <li><strong>Google and Microsoft</strong>, only if you sign in with them: you sign in on their site, under their own privacy policies, and they learn that you use Complice. They are not our service providers and receive nothing else from us.</li>
+    @if (qc)
+    {
+        <li><strong>YouTube</strong>, only if you click to play a video on the guide pages: the video then loads from youtube-nocookie.com, and YouTube (Google) receives your IP address and information about your browser, under its own privacy policy. Nothing comes from YouTube before you click, and we send it nothing else.</li>
+    }
     <li><strong>Stripe</strong> processes payments. Stripe may store and process information outside Canada, including in the United States, where it may be accessible to authorities under local law.</li>
 </ul>
 <p>These providers act on our instructions and must protect the information. We share personal information with no one else, unless the law requires it.</p>
