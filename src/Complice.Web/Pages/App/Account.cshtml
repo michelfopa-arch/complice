@@ -74,6 +74,16 @@
             </div>
         </section>
 
+        <section class="card mb-4" id="sessions">
+            <div class="card-body">
+                <h2 class="h5">@T["AccountSessionsTitle"]</h2>
+                <p class="small text-muted">@T["AccountSessionsHelp"]</p>
+                <form method="post" asp-page-handler="SignOutEverywhere" asp-route-culture="@Model.Culture">
+                    <button type="submit" class="btn btn-outline-primary">@T["AccountSessionsButton"]</button>
+                </form>
+            </div>
+        </section>
+
         <section class="card mb-4" id="export">
             <div class="card-body">
                 <h2 class="h5">@T["AccountExportTitle"]</h2>

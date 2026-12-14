@@ -3,6 +3,7 @@
 -- with Role 'accountant' when the business has an owner, or 'owner' while it has none yet (the accountant set it up and
 -- has not handed it over). ClientName is set only then, for the bar that says whose business is open.
 -- HasPractice: the user has an accountant practice, so the menu shows its clients.
+-- SessionVersion: the sign-in cookie carries it; a cookie with an older one is signed out (auth.AppUser_EndSessions).
 -- Reads no tenant table, so it works on a connection without a business (Row-Level Security).
 CREATE FUNCTION [auth].[fn_SignedInUser] (@UserId INT)
 RETURNS TABLE
@@ -13,7 +14,8 @@ RETURN
            u.[PreferredCulture],
            CASE WHEN c.[TenantId] IS NULL THEN u.[Role] WHEN c.[HasOwner] = 1 THEN 'accountant' ELSE 'owner' END AS [Role],
            c.[ClientName],
-           CAST(CASE WHEN EXISTS (SELECT 1 FROM [auth].[Practice] p WHERE p.[OwnerUserId] = u.[UserId]) THEN 1 ELSE 0 END AS BIT) AS [HasPractice]
+           CAST(CASE WHEN EXISTS (SELECT 1 FROM [auth].[Practice] p WHERE p.[OwnerUserId] = u.[UserId]) THEN 1 ELSE 0 END AS BIT) AS [HasPractice],
+           u.[SessionVersion]
     FROM [auth].[AppUser] u
     OUTER APPLY (
         SELECT pc.[TenantId], pc.[ClientName],

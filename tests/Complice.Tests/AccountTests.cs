@@ -88,9 +88,14 @@ public class AccountTests : IAsyncLifetime
         var preview = await _account.FindEmailChangeAsync(token);
         Assert.Equal((_ownerId, Email("owner"), Email("new"), "fr"), (preview!.UserId, preview.OldEmail, preview.NewEmail, preview.Culture));
 
+        var before = (await _auth.GetUserAsync(_ownerId))!.SessionVersion;
         var (status, userId) = await _account.ConfirmEmailChangeAsync(token, Message(Email("owner")));
         Assert.Equal((EmailChangeConfirmStatus.Changed, (int?)_ownerId), (status, userId));
-        Assert.Equal(Email("new"), (await _auth.GetUserAsync(_ownerId))!.Email);
+        var changed = (await _auth.GetUserAsync(_ownerId))!;
+        Assert.Equal(Email("new"), changed.Email);
+        // Every session made before the change ends at its next recheck.
+        Assert.Equal(before + 1, changed.SessionVersion);
+        Assert.False(changed.AcceptsSession(before));
         Assert.Equal(1, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @To", new { To = Email("owner") }));
 
         Assert.Equal(EmailChangeConfirmStatus.Invalid, (await _account.ConfirmEmailChangeAsync(token, Message(Email("owner")))).Status);

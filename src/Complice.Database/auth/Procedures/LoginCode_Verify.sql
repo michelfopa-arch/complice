@@ -1,10 +1,14 @@
 -- Checks a typed sign-in code. On success: consumes the code, creates the user on first sign-in,
 -- and returns the user. A wrong code counts an attempt; after @MaxAttempts the code stops working.
--- Errors: 50011 LOGIN_CODE_EXPIRED (no usable code), 50012 LOGIN_CODE_INVALID (wrong code).
+-- After @MaxFailedPerDay wrong codes for the address over 24 hours, typed codes are refused (even a right one) and
+-- only the emailed link signs in (LoginCode_VerifyLink), until the oldest of those attempts is 24 hours old.
+-- Errors: 50011 LOGIN_CODE_EXPIRED (no usable code), 50012 LOGIN_CODE_INVALID (wrong code),
+-- 50013 LOGIN_CODE_LOCKED (too many wrong codes today).
 CREATE PROCEDURE [auth].[LoginCode_Verify]
-    @Email       NVARCHAR(256),
-    @CodeHash    BINARY(32),
-    @MaxAttempts TINYINT = 5
+    @Email           NVARCHAR(256),
+    @CodeHash        BINARY(32),
+    @MaxAttempts     TINYINT = 5,
+    @MaxFailedPerDay INT = 20
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -12,6 +16,13 @@ BEGIN
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
     DECLARE @LoginCodeId INT, @StoredHash BINARY(32), @Culture CHAR(2);
+
+    -- Codes live 10 minutes, so their wrong attempts are counted by when the code was made.
+    IF (SELECT COALESCE(SUM(CAST([FailedAttempts] AS INT)), 0) FROM [auth].[LoginCode]
+        WHERE [Email] = @Email AND [CreatedUtc] > DATEADD(HOUR, -24, @Now)) >= @MaxFailedPerDay
+    BEGIN
+        THROW 50013, N'LOGIN_CODE_LOCKED', 1;
+    END;
 
     BEGIN TRANSACTION;
 
@@ -46,7 +57,7 @@ BEGIN
 
     COMMIT TRANSACTION;
 
-    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice]
+    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice], f.[SessionVersion]
     FROM [auth].[AppUser] u
     CROSS APPLY [auth].[fn_SignedInUser](u.[UserId]) f
     WHERE u.[Email] = @Email;

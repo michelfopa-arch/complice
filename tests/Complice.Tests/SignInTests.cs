@@ -131,6 +131,71 @@ public class SignInDatabaseTests : IAsyncLifetime
         Assert.Equal(CreateCodeResult.RateLimited, result);
     }
 
+    /// <summary>Wrong codes made earlier today for this address, beyond the hourly limits.</summary>
+    private async Task AddEarlierWrongCodesAsync(int count)
+    {
+        await using var connection = await Connections.OpenAsync();
+        for (var left = count; left > 0; left -= 5)
+        {
+            await connection.ExecuteAsync("""
+                INSERT INTO auth.LoginCode (Email, CodeHash, LinkTokenHash, Culture, CreatedUtc, ExpiresUtc, FailedAttempts)
+                VALUES (@Email, @Hash, @Token, 'en', DATEADD(HOUR, -3, SYSUTCDATETIME()), DATEADD(MINUTE, -170, SYSUTCDATETIME()), @Failed);
+                """, new { Email = _email, Hash = LoginCodes.HashCode(_email, "999999"), Token = LoginCodes.HashLinkToken(LoginCodes.GenerateLinkToken()), Failed = Math.Min(5, left) });
+        }
+    }
+
+    [Fact]
+    public async Task After_too_many_wrong_codes_in_a_day_only_the_link_signs_in()
+    {
+        await AddEarlierWrongCodesAsync(AuthData.MaxFailedCodesPerDay);
+        var (code, token) = await CreateAsync();
+
+        Assert.Equal(VerifyStatus.Locked, (await _auth.VerifyCodeAsync(_email, code)).Status);
+        Assert.Equal(VerifyStatus.Locked, (await _auth.VerifyCodeAsync(_email, WrongCode(code))).Status);
+        Assert.Equal(VerifyStatus.Success, (await _auth.VerifyLinkAsync(token)).Status);
+    }
+
+    [Fact]
+    public async Task Wrong_codes_under_the_daily_limit_do_not_lock_the_address()
+    {
+        await AddEarlierWrongCodesAsync(AuthData.MaxFailedCodesPerDay - 1);
+        var (code, _) = await CreateAsync();
+
+        Assert.Equal(VerifyStatus.Success, (await _auth.VerifyCodeAsync(_email, code)).Status);
+    }
+
+    [Fact]
+    public async Task Wrong_codes_older_than_a_day_do_not_count()
+    {
+        await AddEarlierWrongCodesAsync(AuthData.MaxFailedCodesPerDay);
+        await using (var connection = await Connections.OpenAsync())
+        {
+            await connection.ExecuteAsync("UPDATE auth.LoginCode SET CreatedUtc = DATEADD(HOUR, -25, CreatedUtc), ExpiresUtc = DATEADD(HOUR, -25, ExpiresUtc) WHERE Email = @Email", new { Email = _email });
+        }
+        var (code, _) = await CreateAsync();
+
+        Assert.Equal(VerifyStatus.Success, (await _auth.VerifyCodeAsync(_email, code)).Status);
+    }
+
+    [Fact]
+    public async Task Ending_sessions_makes_older_cookies_stale()
+    {
+        var (code, _) = await CreateAsync();
+        var user = (await _auth.VerifyCodeAsync(_email, code)).User!;
+        Assert.Equal(SignedInUser.FirstSessionVersion, user.SessionVersion);
+        Assert.True(user.AcceptsSession(null));   // a cookie from before session versions keeps working
+
+        var version = await _auth.EndSessionsAsync(user.UserId);
+
+        Assert.Equal(user.SessionVersion + 1, version);
+        var now = (await _auth.GetUserAsync(user.UserId))!;
+        Assert.Equal(version, now.SessionVersion);
+        Assert.True(now.AcceptsSession(version));
+        Assert.False(now.AcceptsSession(user.SessionVersion));
+        Assert.False(now.AcceptsSession(null));
+        Assert.Null(await _auth.EndSessionsAsync(int.MaxValue));
+    }
+
     [Fact]
     public async Task The_link_signs_in_once()
     {

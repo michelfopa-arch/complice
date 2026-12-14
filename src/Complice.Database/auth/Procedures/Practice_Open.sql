@@ -12,6 +12,6 @@ BEGIN
         WHERE p.[OwnerUserId] = @UserId AND pc.[TenantId] = @TenantId)
         THROW 50096, N'PRACTICE_REQUIRED', 1;
     UPDATE [auth].[AppUser] SET [CurrentClientTenantId] = @TenantId WHERE [UserId] = @UserId AND [DeletedUtc] IS NULL;
-    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice]
+    SELECT f.[UserId], f.[PublicId], f.[Email], f.[DisplayName], f.[TenantId], f.[PreferredCulture], f.[Role], f.[ClientName], f.[HasPractice], f.[SessionVersion]
     FROM [auth].[fn_SignedInUser](@UserId) f;
 END;

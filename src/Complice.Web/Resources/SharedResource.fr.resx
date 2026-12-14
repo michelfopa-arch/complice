@@ -66,6 +66,9 @@
   <data name="CodeExpired" xml:space="preserve">
     <value>Ce code a expiré ou a été essayé trop de fois. Demandez un nouveau code.</value>
   </data>
+  <data name="CodeLocked" xml:space="preserve">
+    <value>Trop de codes erronés ont été saisis pour cette adresse aujourd'hui. Pour protéger votre compte, les codes saisis sont refusés pendant 24 heures : connectez-vous plutôt avec le lien reçu par courriel. Si ce lien ne fonctionne plus, demandez un nouveau code et utilisez le lien du nouveau courriel.</value>
+  </data>
   <data name="UseAnotherEmail" xml:space="preserve">
     <value>Utiliser un autre courriel ou obtenir un nouveau code</value>
   </data>
@@ -2711,6 +2714,18 @@
   </data>
   <data name="AccountEmailsAlways" xml:space="preserve">
     <value>Toujours envoyés, parce que Complice en a besoin pour fonctionner : codes de connexion, invitations et avis sur votre compte.</value>
+  </data>
+  <data name="AccountSessionsTitle" xml:space="preserve">
+    <value>Ordinateurs et téléphones connectés</value>
+  </data>
+  <data name="AccountSessionsHelp" xml:space="preserve">
+    <value>Une session est restée ouverte sur un ordinateur ou un téléphone partagé, perdu ou volé? Fermez les sessions ailleurs : dans la minute qui suit, tout autre navigateur demande une nouvelle connexion. Ce navigateur reste connecté. La déconnexion à partir du menu ferme aussi toutes vos sessions.</value>
+  </data>
+  <data name="AccountSessionsButton" xml:space="preserve">
+    <value>Fermer les sessions ailleurs</value>
+  </data>
+  <data name="AccountSessionsEnded" xml:space="preserve">
+    <value>Vos sessions sur tout autre ordinateur et téléphone sont fermées (dans la minute qui suit). Ce navigateur reste connecté.</value>
   </data>
   <data name="HelpTitle" xml:space="preserve">
     <value>Aide</value>
