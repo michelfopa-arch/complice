@@ -2439,6 +2439,24 @@
   <data name="SignInLegal" xml:space="preserve">
     <value>En continuant, vous acceptez les {0} et la {1}.</value>
   </data>
+  <data name="SignInOr" xml:space="preserve">
+    <value>ou</value>
+  </data>
+  <data name="SignInContinueWithGoogle" xml:space="preserve">
+    <value>Continuer avec Google</value>
+  </data>
+  <data name="SignInContinueWithMicrosoft" xml:space="preserve">
+    <value>Continuer avec Microsoft</value>
+  </data>
+  <data name="SignInProvidersNote" xml:space="preserve">
+    <value>Google ou Microsoft nous confirme seulement votre adresse courriel. Rien d’autre de ce compte n’est conservé.</value>
+  </data>
+  <data name="SignInExternalUnverified" xml:space="preserve">
+    <value>Ce compte ne nous a pas donné d’adresse courriel vérifiée. Utilisez plutôt le code par courriel ci-dessus.</value>
+  </data>
+  <data name="SignInExternalFailed" xml:space="preserve">
+    <value>La connexion avec ce compte n’a pas fonctionné. Réessayez, ou utilisez le code par courriel ci-dessus.</value>
+  </data>
   <data name="NavAccount" xml:space="preserve">
     <value>Mon compte</value>
   </data>
