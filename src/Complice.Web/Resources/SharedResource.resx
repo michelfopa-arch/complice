@@ -1038,9 +1038,6 @@
   <data name="PublicCtaText" xml:space="preserve">
     <value>Answer a few questions and Complice lists the rules that apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
   </data>
-  <data name="PublicRelatedTitle" xml:space="preserve">
-    <value>Related rules</value>
-  </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>These pages summarize the rules for information. They are not legal advice: read the official sources for the exact wording.</value>
   </data>
@@ -1106,6 +1103,27 @@
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Your answers come with you: no need to answer again.</value>
+  </data>
+  <data name="QuizCtaLead" xml:space="preserve">
+    <value>Answer a few questions, free and without an account, to see the rules that apply to your business. Then try Complice free for 14 days to keep up with them.</value>
+  </data>
+  <data name="TrialLink" xml:space="preserve">
+    <value>Try Complice free for 14 days</value>
+  </data>
+  <data name="HomeQuizHint" xml:space="preserve">
+    <value>Free and without an account: a few questions, and you get the list of rules with their official sources.</value>
+  </data>
+  <data name="RelatedTitle" xml:space="preserve">
+    <value>Related</value>
+  </data>
+  <data name="RelatedTools" xml:space="preserve">
+    <value>Free tools</value>
+  </data>
+  <data name="RelatedRules" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="RelatedGuides" xml:space="preserve">
+    <value>Guides</value>
   </data>
   <data name="QuizGuidesTitle" xml:space="preserve">
     <value>Free guides for your answers</value>
@@ -2234,12 +2252,6 @@
   </data>
   <data name="GuideRulesTitle" xml:space="preserve">
     <value>The rules in detail</value>
-  </data>
-  <data name="GuideRelatedTitle" xml:space="preserve">
-    <value>Related guides</value>
-  </data>
-  <data name="PublicGuidesTitle" xml:space="preserve">
-    <value>Guides on this rule</value>
   </data>
   <data name="NavNews" xml:space="preserve">
     <value>Law updates</value>

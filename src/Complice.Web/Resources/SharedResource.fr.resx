@@ -1038,9 +1038,6 @@
   <data name="PublicCtaText" xml:space="preserve">
     <value>Répondez à quelques questions et Complice dresse la liste des règles qui s&apos;appliquent à vous, avec des modèles, la signature du personnel, des rappels et un cahier d&apos;inspection.</value>
   </data>
-  <data name="PublicRelatedTitle" xml:space="preserve">
-    <value>Règles connexes</value>
-  </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>Ces pages résument les règles à titre informatif. Elles ne constituent pas un avis juridique : consultez les sources officielles pour le libellé exact.</value>
   </data>
@@ -1106,6 +1103,27 @@
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
+  </data>
+  <data name="QuizCtaLead" xml:space="preserve">
+    <value>Répondez à quelques questions, gratuitement et sans compte, pour voir les règles qui s&apos;appliquent à votre entreprise. Essayez ensuite Complice gratuitement pendant 14 jours pour en assurer le suivi.</value>
+  </data>
+  <data name="TrialLink" xml:space="preserve">
+    <value>Essayez Complice gratuitement pendant 14 jours</value>
+  </data>
+  <data name="HomeQuizHint" xml:space="preserve">
+    <value>Gratuit et sans compte : quelques questions, et vous obtenez la liste des règles avec leurs sources officielles.</value>
+  </data>
+  <data name="RelatedTitle" xml:space="preserve">
+    <value>À voir aussi</value>
+  </data>
+  <data name="RelatedTools" xml:space="preserve">
+    <value>Outils gratuits</value>
+  </data>
+  <data name="RelatedRules" xml:space="preserve">
+    <value>Règles</value>
+  </data>
+  <data name="RelatedGuides" xml:space="preserve">
+    <value>Guides</value>
   </data>
   <data name="QuizGuidesTitle" xml:space="preserve">
     <value>Guides gratuits selon vos réponses</value>
@@ -2234,12 +2252,6 @@
   </data>
   <data name="GuideRulesTitle" xml:space="preserve">
     <value>Les règles en détail</value>
-  </data>
-  <data name="GuideRelatedTitle" xml:space="preserve">
-    <value>Guides connexes</value>
-  </data>
-  <data name="PublicGuidesTitle" xml:space="preserve">
-    <value>Guides sur cette règle</value>
   </data>
   <data name="NavNews" xml:space="preserve">
     <value>Nouveautés</value>
