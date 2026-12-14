@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Complice.Core.Admin;
 using Complice.Core.Email;
 using Complice.Core.Monitoring;
+using Complice.Web.Auth;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -15,7 +16,7 @@ namespace Complice.Web.Pages.Admin;
 /// suggested questions, failed emails, usage counts and logged errors (roadmap #19). Anyone who is not on Operator:Emails gets "not found", so the page does not
 /// reveal that it exists. Signing in is required by the /Admin folder convention.
 /// </summary>
-public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, MonitoringData monitoring, OperatorOptions operators, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, MonitoringData monitoring, OperatorOptions operators, Complice.Core.Auth.SignInProviders providers, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "AdminMessage";
 
@@ -34,9 +35,18 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
+    /// <summary>
+    /// Anyone but an operator email gets "not found". An operator email signed in another way than Operator:SignInMethod
+    /// (Microsoft by default) is sent to sign in with that provider first, then comes back here.
+    /// </summary>
     public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
     {
-        if (!operators.IsOperator(User.FindFirstValue(ClaimTypes.Email))) context.Result = NotFound();
+        var email = User.FindFirstValue(ClaimTypes.Email);
+        if (!operators.IsOperator(email)) { context.Result = NotFound(); return; }
+        if (operators.MayOpenAdmin(email, UserClaims.Method(User), providers.IsEnabled)) return;
+        context.Result = HttpMethods.IsGet(Request.Method) && operators.RequiredMethod(providers.IsEnabled) is { } required
+            ? Challenge(ExternalSignIn.ChallengeProperties(HttpContext, $"{Request.PathBase}{Request.Path}"), required)
+            : NotFound();
     }
 
     public async Task OnGetAsync(CancellationToken cancellationToken)

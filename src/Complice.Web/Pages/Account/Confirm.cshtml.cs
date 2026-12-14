@@ -35,7 +35,7 @@ public class ConfirmModel(AuthData auth) : PageModel
             return Page();
         }
 
-        await UserClaims.SignInAsync(HttpContext, result.User!);
+        await UserClaims.SignInAsync(HttpContext, result.User!, Complice.Core.Admin.SignInMethods.Email);
         return RedirectToPage("/App/Index", new { culture = Cultures.Current(HttpContext) });
     }
 }

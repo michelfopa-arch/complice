@@ -158,6 +158,16 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+// The admin page requires the operator to sign in with Operator:SignInMethod (Microsoft by default). When that provider
+// is not configured here, any method is accepted rather than locking the operator out: said at each start as an error,
+// which the operator receives by email.
+var operatorOptions = app.Services.GetRequiredService<Complice.Core.Admin.OperatorOptions>();
+if (operatorOptions.RequiredMethodMissing(signInProviders.IsEnabled))
+{
+    app.Logger.LogError("Operator:SignInMethod is {Method} but that sign-in is not configured: the admin page accepts any sign-in method.",
+        operatorOptions.SignInMethod);
+}
+
 // Security headers on every response, error pages included (roadmap #21, AD-27).
 // Seo:NoIndex keeps the whole site out of search engines while it is private (scripts/azure-provision.ps1).
 var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(
