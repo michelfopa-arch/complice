@@ -1,8 +1,13 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = $"Complice {Model.JurisdictionName}";
     var culture = Cultures.Current(ViewContext.HttpContext);
+    // Search: a title and description of their own, and who runs the site (Organization, WebSite; docs/seo).
+    ViewData["Title"] = T["HomeTitle"].Value;
+    ViewData["Description"] = T["HomeDescription"].Value;
+    var origin = Complice.Web.Seo.SeoEndpoints.Origin(HttpContext);
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Core.Seo.JsonLd.Organization(Model.JurisdictionCode, origin, culture));
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Core.Seo.JsonLd.WebSite(Model.JurisdictionCode, origin, culture));
 }
 
 <div class="hero text-center py-5">

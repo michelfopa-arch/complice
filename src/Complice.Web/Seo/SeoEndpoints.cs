@@ -1,67 +1,48 @@
 using System.Text;
-using System.Xml.Linq;
 using Complice.Core.Guides;
+using Complice.Core.Jurisdictions;
 using Complice.Core.News;
 using Complice.Core.Rules;
-using Complice.Web.Localization;
+using Complice.Core.Seo;
 
 namespace Complice.Web.Seo;
 
-/// <summary>robots.txt and sitemap.xml for the province the request's domain names (customers come from search).</summary>
+/// <summary>
+/// robots.txt and sitemap.xml for the province the request's domain names (customers come from search). While the site
+/// is private (Seo:NoIndex) or on an address that is not a province domain, robots.txt closes everything and there is
+/// no sitemap: the same setting opens both at the public launch (docs/seo/search-console.md).
+/// </summary>
 public static class SeoEndpoints
 {
-    private static readonly XNamespace Sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
-    private static readonly XNamespace Xhtml = "http://www.w3.org/1999/xhtml";
-
     public static void MapSeo(this WebApplication app)
     {
-        app.MapGet("/robots.txt", (HttpContext context) =>
+        app.MapGet("/robots.txt", (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions) =>
         {
-            var text = new StringBuilder("User-agent: *\n");
-            foreach (var language in Cultures.Supported)
-                foreach (var area in new[] { "app", "account", "sign", "news/subscribe", "news/confirm", "news/unsubscribe", "suggest-a-question", "email-preferences", "admin" })
-                    text.Append($"Disallow: /{language}/{area}\n");
-            text.Append("Disallow: /calendar/\n");
-            text.Append($"Sitemap: {Origin(context)}/sitemap.xml\n");
-            return Results.Text(text.ToString(), "text/plain");
+            var isPublic = SeoRules.IsPublicHost(seo, jurisdictions, context.Request.Host.Host);
+            return Results.Text(SeoRules.RobotsTxt(isPublic, Origin(context)), "text/plain", Encoding.UTF8);
         });
 
-        app.MapGet("/sitemap.xml", async (HttpContext context, ObligationData obligations, GuideLibrary guides, NewsLibrary news) =>
+        app.MapGet("/sitemap.xml", async (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions,
+            ObligationData obligations, GuideLibrary guides, NewsLibrary news) =>
         {
+            if (!SeoRules.IsPublicHost(seo, jurisdictions, context.Request.Host.Host)) return Results.NotFound();
+
             var jurisdiction = RequestJurisdiction.Get(context);
-            var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
-
-            var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply", "/terms", "/privacy", "/disclaimer", "/help", "/help/where-to-get-a-person", "/for-business-support", "/for-accountants" };
-            if (jurisdiction == "ON")
-                paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator", "/tools/public-holiday-pay-calculator", "/guides"]);
-            else if (jurisdiction == "QC")
-                paths.AddRange(["/tools", "/tools/quebec-termination-notice-calculator", "/tools/quebec-vacation-pay-calculator", "/tools/quebec-statutory-holiday-pay-calculator", "/guides"]);
-            paths.AddRange(list.Select(o => "/obligations/" + o.Slug));
-
-            // Each page as its path per language: the same for most pages, a slug per language for guides (AD-15).
-            var pages = paths.Select(p => (Func<string, string>)(_ => p)).ToList();
-            pages.AddRange(guides.For(jurisdiction).Select(g => (Func<string, string>)(language => "/guides/" + g.SlugFor(language))));
-            var items = news.For(jurisdiction);
-            if (items.Count > 0)
-            {
-                pages.Add(_ => "/news");
-                pages.AddRange(items.Select(i => (Func<string, string>)(language => "/news/" + i.SlugFor(language))));
-            }
-
-            var origin = Origin(context);
-            var urls = pages.SelectMany(path => Cultures.Supported.Select(language =>
-                new XElement(Sitemap + "url",
-                    new XElement(Sitemap + "loc", $"{origin}/{language}{path(language)}"),
-                    Cultures.Supported.Select(other => new XElement(Xhtml + "link",
-                        new XAttribute("rel", "alternate"),
-                        new XAttribute("hreflang", $"{other}-CA"),
-                        new XAttribute("href", $"{origin}/{other}{path(other)}"))))));
-
-            var document = new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement(Sitemap + "urlset",
-                new XAttribute(XNamespace.Xmlns + "xhtml", Xhtml), urls));
-            return Results.Text(document.Declaration + document.ToString(SaveOptions.DisableFormatting), "application/xml", Encoding.UTF8);
+            var today = Localization.OntarioClock.Today;
+            var rules = (await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted))
+                .Select(o =>
+                {
+                    var from = DateOnly.FromDateTime(o.EffectiveFrom);
+                    return new SitemapRule(o.Slug, from.Year > 2000 && from <= today ? from : null);
+                });
+            var pages = Sitemap.Pages(jurisdiction, rules, guides, news, Legal.LegalInfo.Updated);
+            var document = Sitemap.Build(Origin(context), jurisdiction, pages);
+            return Results.Text(document.Declaration + document.ToString(System.Xml.Linq.SaveOptions.DisableFormatting), "application/xml", Encoding.UTF8);
         });
     }
 
-    private static string Origin(HttpContext context) => $"{context.Request.Scheme}://{context.Request.Host}";
+    /// <summary>The province site's own address: the canonical domain, never another province's.</summary>
+    public static string Origin(HttpContext context) => SeoRules.Origin(
+        context.RequestServices.GetRequiredService<JurisdictionOptions>(), RequestJurisdiction.Get(context),
+        $"{context.Request.Scheme}://{context.Request.Host}");
 }

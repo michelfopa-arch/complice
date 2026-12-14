@@ -68,6 +68,7 @@ public static class ServiceCollectionExtensions
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);
         services.AddSingleton<JurisdictionResolver>();
+        services.AddSingleton(configuration.GetSection(Complice.Core.Seo.SeoOptions.SectionName).Get<Complice.Core.Seo.SeoOptions>() ?? new());
 
         var storage = configuration.GetSection(StorageOptions.SectionName).Get<StorageOptions>() ?? new();
         services.AddSingleton<IFileStore>(_ => storage.Provider switch

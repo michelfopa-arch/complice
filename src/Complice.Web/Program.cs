@@ -154,12 +154,19 @@ var app = builder.Build();
 // Seo:NoIndex keeps the whole site out of search engines while it is private (scripts/azure-provision.ps1).
 var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(
     app.Environment.IsDevelopment(), app.Configuration.GetValue("Seo:NoIndex", false));
+var seoOptions = app.Services.GetRequiredService<Complice.Core.Seo.SeoOptions>();
+var jurisdictionOptions = app.Services.GetRequiredService<Complice.Core.Jurisdictions.JurisdictionOptions>();
 app.Use(async (context, next) =>
 {
     context.Response.OnStarting(() =>
     {
         var headers = context.Response.Headers;
         foreach (var (name, value) in securityHeaders) headers[name] = value;
+        // Never listed, launch or not: private addresses (the app, account and token links) and any address that is
+        // not a province domain (the azurewebsites.net name), whose pages would copy the real sites (docs/seo).
+        if (Complice.Core.Seo.SeoRules.IsPrivatePath(context.Request.Path.Value)
+            || !Complice.Core.Seo.SeoRules.IsPublicHost(seoOptions, jurisdictionOptions, context.Request.Host.Host))
+            headers["X-Robots-Tag"] = "noindex, nofollow";
         if (Complice.Core.Security.SecurityHeaders.NoStore(
                 context.Request.Path, context.User.Identity?.IsAuthenticated == true, headers.ContainsKey("Cache-Control")))
         {

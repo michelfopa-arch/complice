@@ -4,6 +4,14 @@
 @{
     ViewData["Title"] = T["HelpTitle"];
     ViewData["Description"] = T["HelpDescription"];
+    // The questions are rendered once, shown on the page and read back as FAQPage structured data (docs/seo).
+    var questions = await Html.PartialAsync(Model.Culture == "fr" ? "_HelpFr" : "_HelpEn");
+    using (var writer = new StringWriter())
+    {
+        questions.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
+        Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Core.Seo.JsonLd.FaqPage(
+            Complice.Core.Seo.JsonLd.QuestionsFromDetails(writer.ToString()), Model.Culture));
+    }
 }
 
 <div class="row justify-content-center">
@@ -11,7 +19,7 @@
         <h1 class="h3 mb-2">@T["HelpTitle"]</h1>
         <p class="text-muted">@T["HelpIntro"]</p>
 
-        <partial name="@(Model.Culture == "fr" ? "_HelpFr" : "_HelpEn")" />
+        @questions
 
         @* Roadmap #73: free public services and when to see a lawyer, for this province's site. *@
         <section class="card mt-4" id="people">

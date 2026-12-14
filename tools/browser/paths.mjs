@@ -464,6 +464,55 @@ step('Québec: free calculators and guides', async () => {
   check(ontarioGuide?.status() === 404, `the WSIB clearance guide answered ${ontarioGuide?.status()} on the Québec site`);
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Search engines (docs/seo/technical-audit-2026-12.md): a guide on each province's site names its canonical address
+// and its language alternates on its own domain only, says what it is in JSON-LD, and private pages say noindex.
+// The test app is a public site on its province hosts (no Seo:NoIndex), so robots.txt and sitemap.xml are open.
+step('Search engine head tags on a guide, per province', async () => {
+  const quebecVisitor = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  const sites = [
+    { context: visitor, origin: new URL(base).origin, other: quebecBase, path: '/en/guides/vacation-pay', alternate: '/fr/guides/paie-de-vacances', xDefault: 'en' },
+    { context: quebecVisitor, origin: quebecBase, other: new URL(base).origin, path: '/fr/guides/indemnite-de-vacances-quebec', alternate: '/en/guides/quebec-vacation-pay', xDefault: 'fr' },
+  ];
+  try {
+    for (const site of sites) {
+      const page = await open(site.context, site.path);
+      const head = await page.evaluate(() => ({
+        title: document.title,
+        description: document.querySelector('meta[name=description]')?.content ?? '',
+        robots: document.querySelector('meta[name=robots]')?.content ?? '',
+        canonical: document.querySelector('link[rel=canonical]')?.href ?? '',
+        alternates: Object.fromEntries([...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => [l.hreflang, l.href])),
+        ogUrl: document.querySelector('meta[property="og:url"]')?.content ?? '',
+        jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
+      }));
+      const where = `${site.origin}${site.path}`;
+      check(head.title.length > 10 && head.description.length >= 50 && head.description.length <= 160, `${where}: no proper title or description`);
+      check(!head.robots.includes('noindex'), `${where}: a public guide says noindex`);
+      check(head.canonical === where && head.ogUrl === where, `${where}: canonical is ${head.canonical}`);
+      const expected = { 'en-CA': site.path.startsWith('/en') ? where : site.origin + site.alternate,
+        'fr-CA': site.path.startsWith('/fr') ? where : site.origin + site.alternate };
+      expected['x-default'] = expected[`${site.xDefault}-CA`];
+      check(JSON.stringify(head.alternates) === JSON.stringify(expected), `${where}: hreflang ${JSON.stringify(head.alternates)}`);
+      const types = head.jsonLd.map(text => { try { return JSON.parse(text)['@type']; } catch { return 'invalid JSON'; } });
+      check(types.includes('Article') && types.includes('BreadcrumbList') && !types.includes('invalid JSON'), `${where}: JSON-LD is ${types.join(', ')}`);
+      check(!head.jsonLd.join(' ').includes(site.other) && !Object.values(head.alternates).some(h => h.startsWith(site.other)),
+        `${where}: names the other province's site`);
+
+      const robots = await page.goto('/robots.txt');
+      const robotsText = await robots.text();
+      check(robotsText.includes(`Sitemap: ${site.origin}/sitemap.xml`) && robotsText.includes('Disallow: /en/app'), `${site.origin}/robots.txt: ${robotsText}`);
+      const sitemap = await (await page.goto('/sitemap.xml')).text();
+      check(sitemap.includes(`<loc>${where}</loc>`) && !sitemap.includes(`${site.other}/`), `${site.origin}/sitemap.xml does not list only its own pages`);
+      check(!sitemap.includes('/account/') && !sitemap.includes('/app') && !sitemap.includes('/sign/'), `${site.origin}/sitemap.xml lists a private page`);
+
+      const signIn = await page.goto(`/${site.xDefault}/account/signin`);
+      check((signIn.headers()['x-robots-tag'] ?? '').includes('noindex')
+        && (await page.locator('meta[name=robots][content*=noindex]').count()) === 1
+        && (await page.locator('link[rel=canonical]').count()) === 0, `${site.origin}: the sign-in page can be listed`);
+    }
+  } finally { await quebecVisitor.close(); }
+});
+
 // Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
 // with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
 step('Partner pages and Québec law updates', async () => {
