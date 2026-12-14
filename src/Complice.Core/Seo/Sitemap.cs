@@ -71,6 +71,19 @@ public static class Sitemap
         return pages;
     }
 
+    /// <summary>The pilot page: left out of the public sitemap (the programme lasts a few weeks), listed when allowed.</summary>
+    public const string PilotPath = "/pilot";
+
+    /// <summary>
+    /// While the site is private, only the pages of the allowed groups (Seo:IndexAllowList), so the sitemap never names
+    /// a page that says noindex. The pilot page joins when its group is allowed.
+    /// </summary>
+    public static IReadOnlyList<SitemapPage> OnlyGroups(IEnumerable<SitemapPage> pages, IReadOnlyCollection<string> groups) =>
+        pages.Append(new SitemapPage(PilotPath))
+            .Where(p => SeoRules.IsInGroups(groups, "/en" + p.PathEn) && SeoRules.IsInGroups(groups, "/fr" + p.PathFr))
+            .DistinctBy(p => p.PathEn)
+            .ToList();
+
     /// <summary>The XML: one &lt;url&gt; per page and language, each with its fr-CA, en-CA and x-default alternates.</summary>
     public static XDocument Build(string origin, string jurisdiction, IEnumerable<SitemapPage> pages)
     {

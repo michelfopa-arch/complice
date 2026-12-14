@@ -8,6 +8,20 @@ public sealed class SeoOptions
 {
     public const string SectionName = "Seo";
     public bool NoIndex { get; set; }
+
+    /// <summary>
+    /// Seo:IndexAllowList:{province}: while the site is private (NoIndex), the page groups (SeoRules.IndexGroups) of that
+    /// province's site that search engines may list anyway, comma-separated: "home,pilot,guides". Empty by default, so
+    /// a private site stays wholly private. On Azure: app setting Seo__IndexAllowList__QC (docs/seo/search-console.md).
+    /// Ignored once the site is public (NoIndex false): every public page is then listed.
+    /// </summary>
+    public Dictionary<string, string> IndexAllowList { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The groups listed for a province, lowercase, without blanks.</summary>
+    public IReadOnlyList<string> AllowedGroups(string jurisdiction) =>
+        IndexAllowList.TryGetValue(jurisdiction, out var list) && !string.IsNullOrWhiteSpace(list)
+            ? list.Split([',', ';', ' '], StringSplitOptions.RemoveEmptyEntries).Select(g => g.ToLowerInvariant()).Distinct().ToList()
+            : [];
 }
 
 /// <summary>
@@ -56,6 +70,76 @@ public static class SeoRules
     /// </summary>
     public static bool IsPublicHost(SeoOptions seo, JurisdictionOptions jurisdictions, string host) =>
         !seo.NoIndex && jurisdictions.Hosts.ContainsKey(host);
+
+    /// <summary>
+    /// Page groups for Seo:IndexAllowList: each is a list of paths after the language prefix ("" is the home page);
+    /// a path ending in "/*" also covers every page under it. Same paths in English and French, except the user guide.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string[]> IndexGroups = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["home"] = [""],
+        ["pilot"] = ["/pilot"],
+        ["guides"] = ["/guides", "/guides/*"],
+        // The free calculators and the quiz (/tools/which-rules-apply).
+        ["tools"] = ["/tools", "/tools/*"],
+        ["pricing"] = ["/pricing"],
+        ["accountants"] = ["/for-accountants"],
+        ["business-support"] = ["/for-business-support"],
+        ["user-guide"] = ["/user-guide", "/user-guide/*", "/guide-utilisation", "/guide-utilisation/*"],
+        ["obligations"] = ["/obligations", "/obligations/*"],
+        ["help"] = ["/help", "/help/*"],
+        ["news"] = ["/news", "/news/*"],
+        ["legal"] = ["/terms", "/privacy", "/disclaimer"],
+    };
+
+    /// <summary>Names in Seo:IndexAllowList that are not a group (a typo opens nothing): said as a warning at start.</summary>
+    public static IReadOnlyList<string> UnknownGroups(SeoOptions seo) =>
+        seo.IndexAllowList.Keys.SelectMany(seo.AllowedGroups).Where(g => !IndexGroups.ContainsKey(g)).Distinct().ToList();
+
+    /// <summary>True when the path ("/fr/guides/x", "/en", "/") is a page of one of the groups. Private paths never are.</summary>
+    public static bool IsInGroups(IReadOnlyCollection<string> groups, string? path)
+    {
+        if (groups.Count == 0 || string.IsNullOrEmpty(path) || IsPrivatePath(path)) return false;
+        var p = path.Split('?', '#')[0].ToLowerInvariant();
+        if (p.Length > 1) p = p.TrimEnd('/');
+        string rest;
+        if (p == "/") rest = "";
+        else
+        {
+            var language = Languages.FirstOrDefault(l => p == "/" + l || p.StartsWith($"/{l}/", StringComparison.Ordinal));
+            if (language is null) return false;
+            rest = p[(language.Length + 1)..];
+        }
+        foreach (var group in groups)
+        {
+            if (!IndexGroups.TryGetValue(group, out var patterns)) continue;
+            foreach (var pattern in patterns)
+            {
+                var matches = pattern.EndsWith("/*", StringComparison.Ordinal)
+                    ? rest.Length > pattern.Length - 1 && rest.StartsWith(pattern[..^1], StringComparison.Ordinal)
+                    : rest == pattern;
+                if (matches) return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// A private site (Seo:NoIndex) on a province domain whose Seo:IndexAllowList names groups: those pages may be
+    /// listed before the launch; every other page stays noindex. The other province's domain is not affected.
+    /// </summary>
+    public static bool IsPartlyOpenHost(SeoOptions seo, JurisdictionOptions jurisdictions, string host) =>
+        seo.NoIndex && jurisdictions.Hosts.TryGetValue(host, out var jurisdiction) && seo.AllowedGroups(jurisdiction).Count > 0;
+
+    /// <summary>
+    /// May search engines list this page? Never a private path, never on an address that is not a province domain;
+    /// on a public site every other page; on a private site only the pages of the province's Seo:IndexAllowList.
+    /// </summary>
+    public static bool IsIndexable(SeoOptions seo, JurisdictionOptions jurisdictions, string host, string? path)
+    {
+        if (IsPrivatePath(path) || !jurisdictions.Hosts.TryGetValue(host, out var jurisdiction)) return false;
+        return !seo.NoIndex || IsInGroups(seo.AllowedGroups(jurisdiction), path);
+    }
 
     /// <summary>The province site's own address (Jurisdictions:BaseUrls), else the address the request came on.</summary>
     public static string Origin(JurisdictionOptions jurisdictions, string jurisdiction, string requestOrigin) =>

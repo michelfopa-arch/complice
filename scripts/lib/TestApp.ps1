@@ -8,10 +8,12 @@
       COMPLICE_SQL_USER, COMPLICE_SQL_PASSWORD   a SQL login instead of Windows sign-in (sqlcmd, db-publish.ps1);
       Email__FileFolder, Storage__LocalRoot      where the app writes its emails and files (the app reads them too);
       COMPLICE_TEST_APP_LOGS                     a folder for the app's console output (Linux has no hidden window).
+      COMPLICE_TEST_BUILD                        the build folder, when several worktrees run checks at once.
 #>
 
 $script:OnWindows = [Environment]::OSVersion.Platform -eq 'Win32NT'
-$script:TestBuild = Join-Path ([IO.Path]::GetTempPath()) 'complice-check-build'
+# COMPLICE_TEST_BUILD: another build folder, for a developer working in a git worktree beside others.
+$script:TestBuild = if ($env:COMPLICE_TEST_BUILD) { $env:COMPLICE_TEST_BUILD } else { Join-Path ([IO.Path]::GetTempPath()) 'complice-check-build' }
 $script:BrowserTools = Resolve-Path (Join-Path $PSScriptRoot '../../tools/browser')
 $script:MailFolder = if ($env:Email__FileFolder) { $env:Email__FileFolder } else { Join-Path $env:LOCALAPPDATA 'Complice\mail' }
 $script:FileRoot = if ($env:Storage__LocalRoot) { $env:Storage__LocalRoot } else { Join-Path $env:LOCALAPPDATA 'Complice\files' }

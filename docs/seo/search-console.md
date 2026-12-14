@@ -82,3 +82,7 @@ Order matters: open the site first, then tell the search engines.
 
 Private pages (app, account, signing links, email links, error) say noindex in both cases. Hosts that are not a
 province domain (azurewebsites.net) stay private in both cases.
+
+Before the launch, `Seo__IndexAllowList__QC` may open some page groups of the Québec site while `Seo__NoIndex` stays
+`true`: those pages lose their noindex and fill the Québec sitemap, Ontario stays closed. Value, groups and the
+owner's steps for complicequebec.ca: docs/seo/search-console-steps.md.
