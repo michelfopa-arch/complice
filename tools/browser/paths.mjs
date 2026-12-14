@@ -155,6 +155,16 @@ step('Home page in English and French', async () => {
   check(missing.status() === 404, `an unknown page answered ${missing.status()}, not 404`);
 });
 
+// "Continue with Google / Microsoft" shows only for a configured provider; the test app configures none
+// (scripts/lib/TestApp.ps1), so the sign-in page offers the email code alone (docs/design/sign-in-providers.md).
+step('Sign-in page without sign-in providers', async () => {
+  for (const language of ['en', 'fr']) {
+    const page = await openLimited(visitor, `/${language}/account/signin`);
+    check(await page.locator('main input[name=Email]').count() === 1, `/${language}/account/signin has no email field`);
+    check(await page.locator('main form[action*="handler=External" i]').count() === 0, `/${language}/account/signin offers a sign-in provider that is not configured`);
+  }
+});
+
 step('Which rules apply to my business', async () => {
   const page = await open(visitor, '/en/tools/which-rules-apply');
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no' };

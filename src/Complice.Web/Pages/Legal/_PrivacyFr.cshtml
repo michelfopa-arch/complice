@@ -17,6 +17,7 @@
 <h3 class="h6">Personnes qui utilisent un compte</h3>
 <ul>
     <li>Adresse courriel, nom s'il est donné, langue préférée, rôle (propriétaire, gestionnaire ou comptable) et, pour un cabinet comptable, son nom et ses clients, date de création du compte et de la dernière utilisation.</li>
+    <li>Si vous choisissez « Continuer avec Google » ou « Continuer avec Microsoft » plutôt qu'un code par courriel : Google ou Microsoft nous confirme votre adresse courriel, et c'est tout ce que nous conservons. Nous ne conservons ni votre nom, ni votre photo, ni vos contacts, ni aucune clé d'accès à votre compte Google ou Microsoft. Ce choix vous appartient; le code par courriel fonctionne toujours.</li>
     <li>Le nom légal de l'entreprise et ses réponses aux questions sur l'entreprise (par exemple la taille de son personnel) et, si elle choisit de répondre, la façon dont elle a connu Complice. Nous comptons ces réponses ensemble pour savoir quels moyens de découvrir Complice fonctionnent.</li>
     <li>Ce que l'entreprise consigne : règles marquées comme faites, politiques adoptées, notes, fichiers et photos téléversés. Pour une plainte de harcèlement, seulement une référence choisie par la personne propriétaire et la date de chaque étape : aucun nom ni aucun détail.</li>
     <li>Facturation : forfait, état de l'abonnement et numéro de client attribué par Stripe. Stripe recueille la carte de paiement; nous ne voyons jamais le numéro de carte complet.</li>
@@ -51,6 +52,7 @@
 <h2 class="h5">5. Qui les traite pour nous, et où</h2>
 <ul>
     <li><strong>Microsoft Azure</strong> héberge l'application, les fichiers et le service d'envoi de courriels dans sa région Canada Central (Toronto), et la base de données dans sa région Canada Est (Québec), avec des copies de sauvegarde au Canada.@(qc ? " Une partie est donc hors du Québec : avant de communiquer des renseignements personnels à l'extérieur du Québec, nous évaluons s'ils y bénéficieront d'une protection adéquate, comme l'exige la loi." : "")</li>
+    <li><strong>Google et Microsoft</strong>, seulement si vous vous connectez avec eux : vous vous connectez sur leur site, selon leurs propres politiques de confidentialité, et ils apprennent que vous utilisez Complice. Ce ne sont pas nos fournisseurs de services et ils ne reçoivent rien d'autre de nous.</li>
     <li><strong>Stripe</strong> traite les paiements. Stripe peut conserver et traiter des renseignements à l'extérieur du Canada, notamment aux États-Unis, où ils peuvent être accessibles aux autorités en vertu des lois locales.</li>
 </ul>
 <p>Ces fournisseurs agissent selon nos instructions et doivent protéger les renseignements. Nous ne communiquons de renseignements personnels à personne d'autre, sauf si la loi l'exige.</p>
@@ -71,7 +73,7 @@
 </table>
 
 <h2 class="h5">7. Comment nous les protégeons</h2>
-<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe, et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. @(qc ? "Nous tenons un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, nous avisons avec diligence la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi." : "Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.")</p>
+<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe (ou, si vous le choisissez, avec votre compte Google ou Microsoft), et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. @(qc ? "Nous tenons un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, nous avisons avec diligence la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi." : "Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.")</p>
 
 <h2 class="h5">8. Vos droits</h2>
 @if (qc)

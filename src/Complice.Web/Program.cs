@@ -4,6 +4,7 @@ using System.Threading.RateLimiting;
 using Complice.Core;
 using Complice.Core.Jurisdictions;
 using Complice.Web;
+using Complice.Web.Auth;
 using Complice.Web.Background;
 using Complice.Web.Billing;
 using Complice.Web.Localization;
@@ -75,7 +76,10 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Admin");
 });
 
-// Sign-in with an email code, then a 30-day cookie (AD-11).
+// Sign-in with an email code, then a 30-day cookie (AD-11). "Continue with Google / Microsoft" only for the providers
+// whose client id and secret are configured (docs/design/sign-in-providers.md); they end in the same cookie.
+var signInProviders = Complice.Core.Auth.SignInProviders.FromConfiguration(builder.Configuration);
+builder.Services.AddSingleton(signInProviders);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -93,7 +97,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             context.Response.Redirect($"/{language}/account/signin?returnUrl={returnUrl}");
             return Task.CompletedTask;
         };
-    });
+    })
+    .AddSignInProviders(signInProviders);
 builder.Services.AddAuthorization();
 
 // Limit sign-in requests per IP address, on top of the per-email limit in the database.
