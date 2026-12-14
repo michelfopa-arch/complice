@@ -92,11 +92,15 @@ public class SignInProviderTests
     }
 
     [Fact]
-    public void Microsoft_email_is_taken_unless_the_domain_owner_did_not_verify_it()
+    public void Microsoft_email_is_taken_from_personal_accounts_and_from_work_accounts_with_a_verified_domain()
     {
-        Assert.True(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "Owner@Contoso.ca")), out var email));
-        Assert.Equal("owner@contoso.ca", email);
-        Assert.True(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "owner@contoso.ca"), ("xms_edov", "true")), out _));
+        const string personal = ExternalEmail.PersonalAccountsTenant, work = "72f988bf-86f1-41af-91ab-2d7cd011db47";
+        Assert.True(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "Owner@Outlook.com"), ("tid", personal)), out var email));
+        Assert.Equal("owner@outlook.com", email);
+        Assert.True(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "owner@contoso.ca"), ("tid", work), ("xms_edov", "true")), out _));
+        // A work account without the verified-domain flag is refused: its admin could have set any address.
+        Assert.False(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "owner@contoso.ca"), ("tid", work)), out _));
+        Assert.False(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "owner@contoso.ca")), out _));
         Assert.False(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("email", "owner@contoso.ca"), ("xms_edov", "false")), out _));
         Assert.False(ExternalEmail.TryGetVerified(SignInProviders.Microsoft, Principal(("preferred_username", "owner@contoso.ca")), out _));
     }

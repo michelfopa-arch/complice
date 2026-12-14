@@ -61,10 +61,14 @@ public sealed class SignInProviders
 /// <summary>The only thing taken from a provider: a verified email address.</summary>
 public static class ExternalEmail
 {
+    /// <summary>The Microsoft tenant of personal accounts (Outlook.com, Hotmail).</summary>
+    public const string PersonalAccountsTenant = "9188040d-6c67-4c5b-b112-36a304b66dad";
+
     /// <summary>
     /// The normalized email, when the provider vouches for it. Google: the id token's email_verified must be true.
-    /// Microsoft: the email claim is accepted (personal accounts are verified by Microsoft; for work accounts see the
-    /// design note), except when the token says the domain owner did not verify it (xms_edov false).
+    /// Microsoft: a personal account (Outlook.com, Hotmail: its own tenant) owns its address; a work account counts only
+    /// when the token says the email domain is verified (xms_edov true), so a tenant admin cannot claim someone else's
+    /// address (Director decision 2026-12-13, the stricter choice of the design note).
     /// </summary>
     public static bool TryGetVerified(string provider, ClaimsPrincipal? principal, out string email)
     {
@@ -73,10 +77,12 @@ public static class ExternalEmail
         var raw = principal.FindFirst("email")?.Value ?? principal.FindFirst(ClaimTypes.Email)?.Value;
         if (!LoginCodes.TryNormalizeEmail(raw, out var normalized)) return false;
 
+        var tenant = principal.FindFirst("tid")?.Value ?? principal.FindFirst("http://schemas.microsoft.com/identity/claims/tenantid")?.Value;
         var verified = provider switch
         {
             SignInProviders.Google => IsTrue(principal.FindFirst("email_verified")?.Value),
-            SignInProviders.Microsoft => principal.FindFirst("xms_edov")?.Value is not { } edov || IsTrue(edov),
+            SignInProviders.Microsoft => string.Equals(tenant, PersonalAccountsTenant, StringComparison.OrdinalIgnoreCase)
+                                         || IsTrue(principal.FindFirst("xms_edov")?.Value),
             _ => false,
         };
         if (!verified) return false;

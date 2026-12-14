@@ -61,7 +61,7 @@ Code: `src/Complice.Core/Auth/ExternalSignIn.cs` (rules, tested), `src/Complice.
     accepted. Remaining risk: an administrator of a Microsoft tenant who can set users' email addresses and whose
     tenant does not send `xms_edov`. Accepted for now because the accounts hold one small business's compliance
     records and the owner can always use the email code. If this becomes a concern, the stricter choice is a
-    one-line change in `ExternalEmail.TryGetVerified`: require `xms_edov == true` for work accounts (tid other than
+    one-line change (applied: Director decision 2026-12-13; work accounts need xms_edov true, personal accounts are accepted) in `ExternalEmail.TryGetVerified`: require `xms_edov == true` for work accounts (tid other than
     `9188040d-6c67-4c5b-b112-36a304b66dad`, the personal-accounts tenant), at the cost of refusing some real users.
   - `preferred_username` and `upn` are never used: they are not verified email addresses.
 - **Deleted accounts:** a deleted user's email is replaced in `auth.AppUser`, so a provider sign-in with the old
