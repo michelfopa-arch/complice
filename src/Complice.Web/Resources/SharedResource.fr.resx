@@ -457,7 +457,7 @@
     <value>Ajouter du personnel</value>
   </data>
   <data name="SignaturesNoEmailNote" xml:space="preserve">
-    <value>Les membres du personnel sans adresse courriel ne peuvent pas recevoir de lien par courriel : sous leur nom, « Autres façons de signer » permet de leur texter leur lien, d'afficher un code QR ou de consigner une signature sur papier.</value>
+    <value>Les membres du personnel sans adresse courriel ne peuvent pas recevoir de lien par courriel : sous leur nom, « Autres façons de signer » permet de leur texter leur lien, d'afficher un code QR ou de consigner une signature sur papier.</value>
   </data>
   <data name="SignaturesKpi" xml:space="preserve">
     <value>Signatures du personnel</value>
@@ -5097,10 +5097,10 @@
     <value>Copié.</value>
   </data>
   <data name="SigningLinkValid" xml:space="preserve">
-    <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il fonctionne une fois, jusqu'au {0}. Complice ne le conserve pas; créez-en un nouveau au besoin.</value>
+    <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il fonctionne une fois, jusqu'au {0}. Complice ne le conserve pas; créez-en un nouveau au besoin.</value>
   </data>
   <data name="OtherWaysToSign" xml:space="preserve">
-    <value>Autres façons de signer : texto, code QR, papier</value>
+    <value>Autres façons de signer : texto, code QR, papier</value>
   </data>
   <data name="SigningLinkHint" xml:space="preserve">
     <value>Obtenez le lien de signature de cette personne pour l'envoyer par texto, ou affichez-le en code QR.</value>
@@ -5148,7 +5148,7 @@
     <value>Politique de l'entreprise · adoptée le {0}</value>
   </data>
   <data name="SignOffSheetStatement" xml:space="preserve">
-    <value>En signant ci-dessous, je confirme avoir reçu et lu la politique « {0} » de {1}, dans la version indiquée ci-dessus, et pouvoir poser des questions à son sujet.</value>
+    <value>En signant ci-dessous, je confirme avoir reçu et lu la politique « {0} » de {1}, dans la version indiquée ci-dessus, et pouvoir poser des questions à son sujet.</value>
   </data>
   <data name="SignOffSheetColName" xml:space="preserve">
     <value>Nom</value>
@@ -5166,7 +5166,7 @@
     <value>Imprimez aussi la politique, pour que chaque personne la lise avant de signer. Consignez ensuite chaque signature à partir de la page de la politique, sous le nom de la personne.</value>
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
-    <value>Pas d'adresse courriel : ouvrez chaque politique ci-dessous pour lui texter son lien de signature, afficher un code QR ou consigner une signature sur papier.</value>
+    <value>Pas d'adresse courriel : ouvrez chaque politique ci-dessous pour lui texter son lien de signature, afficher un code QR ou consigner une signature sur papier.</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
     <value>Complice Ontario : règles du travail pour petites entreprises</value>
