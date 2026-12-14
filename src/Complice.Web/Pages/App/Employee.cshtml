@@ -65,9 +65,13 @@
             </ul>
             <h3 class="h6">@T["NewHirePackTitle"]</h3>
             <p class="small text-muted mb-2">@T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count]</p>
-            @if (Model.Current.Email is null)
+            @if (Model.Current.Email is null && Model.ToSign.Count > 0)
             {
-                <p class="small text-danger mb-0">@T["NewHireNoEmail"]</p>
+                <partial name="_NoEmailWays" model="Model" />
+            }
+            else if (Model.Current.Email is null)
+            {
+                <p class="small text-muted mb-0">@T["NewHireNoEmail"]</p>
             }
             else
             {
@@ -76,6 +80,13 @@
                 </form>
             }
         }
+    </section>
+}
+@if (Model.Current is { IsArchived: false, Email: null } && Model.NewHire is null && Model.ToSign.Count > 0)
+{
+    <section class="mt-2 mb-4 border rounded p-3" id="to-sign">
+        <h2 class="h5">@T["SignaturesTitle"]</h2>
+        <partial name="_NoEmailWays" model="Model" />
     </section>
 }
 

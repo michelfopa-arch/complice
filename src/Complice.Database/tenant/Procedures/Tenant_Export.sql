@@ -32,4 +32,6 @@ BEGIN
     SELECT a.[AcceptedUtc], u.[Email], a.[Kind], a.[Item], a.[TermsVersion], a.[Culture]
     FROM [billing].[PurchaseAcceptance] a JOIN [auth].[AppUser] u ON u.[UserId] = a.[UserId]
     WHERE a.[TenantId] = @TenantId ORDER BY a.[PurchaseAcceptanceId];
+    -- Signatures on paper (QA-002), removed ones included: RecordedByUserId and RemovedByUserId are in team.csv.
+    SELECT * FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId ORDER BY [PaperSignatureId];
 END;

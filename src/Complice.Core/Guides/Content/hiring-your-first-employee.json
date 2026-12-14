@@ -8,8 +8,8 @@
   "obligations": ["wsib_registration", "esa_poster", "ohs_poster", "awareness_training", "violence_policy", "harassment_policy"],
   "tools": ["/Tools/JobPostingChecker", "/Tools/VacationPay", "/Tools/HolidayPay"],
   "sources": [
-    { "en": "WSIB: Registration questions and answers", "fr": "CSPAAT : questions et réponses sur l'inscription", "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs" },
-    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },
+    { "en": "WSIB: Registration questions and answers", "fr": "CSPAAT : questions et réponses sur l'inscription", "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs" },
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },
     { "en": "Your guide to the Employment Standards Act", "fr": "Guide de la Loi sur les normes d'emploi", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0" }
   ],
   "en": {
@@ -31,12 +31,12 @@
     "nextButton": "Which rules apply to me?"
   },
   "fr": {
-    "title": "Embaucher une première personne salariée en Ontario : la liste de vérification",
-    "description": "Ce qu'une entreprise de l'Ontario doit faire en embauchant une première personne salariée : CSPAAT, compte de paie, affiches, formation, politiques sur la violence et le harcèlement, et registres.",
+    "title": "Embaucher une première personne salariée en Ontario : la liste de vérification",
+    "description": "Ce qu'une entreprise de l'Ontario doit faire en embauchant une première personne salariée : CSPAAT, compte de paie, affiches, formation, politiques sur la violence et le harcèlement, et registres.",
     "answer": "Avant ou juste après votre première embauche en Ontario, inscrivez-vous à la CSPAAT si votre secteur l'exige, ouvrez un compte de paie auprès de l'Agence du revenu du Canada, affichez l'affiche de santé et sécurité, remettez l'affiche sur les normes d'emploi, faites suivre la formation de sensibilisation et ayez des politiques sur la violence et le harcèlement.",
     "who": [
       "Toute entreprise de l'Ontario qui embauche une première personne salariée, à temps plein ou partiel.",
-      "Une personne entrepreneure n'est pas une personne employée, mais l'appeler ainsi ne suffit pas : c'est la façon dont le travail se fait qui compte."
+      "Une personne entrepreneure n'est pas une personne employée, mais l'appeler ainsi ne suffit pas : c'est la façon dont le travail se fait qui compte."
     ],
     "steps": [
       "Inscrivez-vous à la CSPAAT dans les 10 jours suivant l'embauche, si votre secteur est couvert.",

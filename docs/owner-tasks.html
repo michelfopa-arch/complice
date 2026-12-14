@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complice: your tasks</title>
+<meta name="claude:search" content="A checklist page for the owner of Complice listing the tasks only a person can do, each with numbered steps and links. Tasks to do now come first, then tasks for later, then a list of what is done. It looks like a bold report cover with one large red block showing how many tasks are waiting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--mute:light-dark(#555,#b9aea8);--red:light-dark(#ff4a1c,#ff5a2e);--line:light-dark(#e6e1de,#2c2420);--card:light-dark(#fff,#1a1310)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:46vh;border-bottom:1px solid var(--line)}
+header .txt{padding:40px max(16px,4vw);align-self:end}
+h1{font-size:clamp(34px,6vw,52px);margin:0 0 12px}
+header p{margin:0;color:var(--mute);max-width:46ch}
+.mass{background:var(--red);color:#120d0b;display:flex;flex-direction:column;justify-content:flex-end;padding:32px max(16px,3vw)}
+.big{font-size:clamp(96px,18vw,220px);margin:0}
+.mass span{font-weight:600;font-size:18px}
+main{max-width:1240px;margin:0 auto;padding:24px max(16px,3vw) 64px}
+h2{font-size:32px;margin:40px 0 12px}
+.task{border-top:2px solid var(--ink);padding:18px 0 8px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 32px}
+.task h3{margin:0;font-size:19px}
+.task .when{color:var(--red);font-weight:600;font-size:14px;margin-top:4px}
+.task ol{margin:0;padding-left:1.3em}.task li{margin:4px 0}
+.task .why{color:var(--mute);margin:8px 0 0}
+.later .task{border-top-color:var(--line)}
+.done li{margin:6px 0}.done li::marker{content:"✓  ";color:var(--red)}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{overflow-wrap:anywhere;background:light-dark(#f4f0ee,#221a16);padding:1px 5px;border-radius:4px;font-size:14px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:48px}
+@media(max-width:760px){header{grid-template-columns:1fr}.mass{min-height:180px}.task{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="txt">
+    <h1>Your tasks</h1>
+    <p>Only what a person must do: accounts, sign-ins, uploads, calls. The team does everything else. Updated by the Director whenever a task appears or is done.</p>
+  </div>
+  <div class="mass"><p class="big" id="count">1</p><span>tasks waiting for you now</span></div>
+</header>
+<main>
+  <h2>Now</h2>
+  <div id="now"></div>
+  <h2>Later</h2>
+  <div class="later" id="later"></div>
+  <h2>Done</h2>
+  <ul class="done" id="done"></ul>
+  <footer>Last updated 2026-12-14 by the Director. Roadmap: <a href="https://claude.ai/artifact/1EoPY98YxFq5QinFhE6xL3">claude.ai/artifact/1EoPY98YxFq5QinFhE6xL3</a></footer>
+</main>
+<script>
+{
+const now=[
+ {t:"Upload videos 02 and 03 to YouTube",w:"Ready now, about 20 minutes",s:["Open the upload sheet: <a href=\"https://claude.ai/artifact/WH8LZ6XE4W4TAr13EWYYDX\">Video uploads</a> (file paths, titles, descriptions, tags, chapters).","French first: 02 then 03; then the English versions.","YouTube Studio @Complice-ca: Create, Upload videos, choose the .mp4; paste title and description; thumbnail.png from the same folder; Not made for kids.","AI use: No (the description says the voice is synthetic and the business is made up).","Subtitles: upload the .srt, With timing. Visibility Public.","Send the Director the four links."],y:"Video 01 stays as published."},
+];
+const later=[
+ {t:"Lead the pilot calls",w:"When a pilot is accepted",s:["Two calls of about 20 minutes per pilot: one at the start, one at the end.","The team prepares the agenda and the questions (pilot playbook)."],y:"A person is needed on a call."},
+ {t:"Send support replies",w:"While pilots run",s:["The team drafts each reply to support@.","You send it from Outlook (about 10 minutes a day), until a support agent has its own access."],y:""},
+ {t:"Google Search Console",w:"Launch day",s:["Sign in at search.google.com/search-console with the Complice Google account.","Add each domain property; the Director adds the DNS record you copy from Google."],y:"The SEO specialist is preparing the exact steps."},
+ {t:"Professional liability (E&O) insurance",w:"At the first revenue",s:["Ask two brokers for a quote for a small SaaS giving information, not legal advice.","The Director prepares the description of the business for the broker."],y:"No lawyer for now (your decision 2026-12-14): insurance and strong terms protect you."}
+];
+const done=["Microsoft 365 licence and the support@complicequebec.ca mailbox","Stripe live keys and a real test payment","Google OAuth client created and stored","Google sign-in published to everyone","Video 01 published on YouTube, French and English","Stripe public details: Complice, support@complicequebec.ca, COMPLICE","Test payment refunded","Google sign-in checked with a Gmail address outside the test list","Email addresses privacy@ and support@ on both domains, in one mailbox"];
+const card=x=>`<section class="task"><div><h3>${x.t}</h3><div class="when">${x.w}</div></div><div><ol>${x.s.map(s=>`<li>${s}</li>`).join("")}</ol>${x.y?`<p class="why">${x.y}</p>`:""}</div></section>`;
+document.getElementById("now").innerHTML=now.map(card).join("");
+document.getElementById("later").innerHTML=later.map(card).join("");
+document.getElementById("done").innerHTML=done.map(d=>`<li>${d}</li>`).join("");
+document.getElementById("count").textContent=now.length;
+}
+</script>
+</body>
+</html>

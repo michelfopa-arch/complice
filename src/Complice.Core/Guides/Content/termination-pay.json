@@ -8,7 +8,7 @@
   "obligations": [],
   "tools": ["/Tools/TerminationPay"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Termination of employment", "fr": "Guide de la Loi sur les normes d'emploi : licenciement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" },
+    { "en": "Your guide to the Employment Standards Act: Termination of employment", "fr": "Guide de la Loi sur les normes d'emploi : licenciement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" },
     { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
   ],
   "en": {
@@ -33,16 +33,16 @@
     "nextButton": "Calculate termination pay"
   },
   "fr": {
-    "title": "Indemnité de licenciement en Ontario : combien de préavis vous devez",
-    "description": "Le préavis minimal de licenciement en Ontario : 1 semaine sous un an, 2 semaines de 1 à 3 ans, puis une semaine par année jusqu'à 8 semaines. Ou une indemnité à la place.",
-    "answer": "Après 3 mois d'emploi, une personne licenciée en Ontario a droit à un préavis écrit ou à une indemnité de licenciement à la place : 1 semaine sous 1 an, 2 semaines de 1 an à moins de 3 ans, puis 1 semaine par année complète, jusqu'à 8 semaines.",
+    "title": "Indemnité de licenciement en Ontario : combien de préavis vous devez",
+    "description": "Le préavis minimal de licenciement en Ontario : 1 semaine pour moins de 1 an, 2 semaines de 1 à 3 ans, puis une semaine par année jusqu'à 8 semaines. Ou une indemnité à la place.",
+    "answer": "Après 3 mois d'emploi, une personne licenciée en Ontario a droit à un préavis écrit ou à une indemnité de licenciement à la place : 1 semaine pour moins de 1 an, 2 semaines de 1 an à moins de 3 ans, puis 1 semaine par année complète, jusqu'à 8 semaines.",
     "who": [
       "Les personnes employées depuis 3 mois ou plus sans interruption.",
       "Non dû dans certains cas, comme une inconduite délibérée ou un contrat à durée déterminée qui se termine comme prévu. Les licenciements collectifs de 50 personnes employées ou plus ont des préavis plus longs."
     ],
     "steps": [
       "Comptez les années et mois complets entre le premier et le dernier jour de travail.",
-      "Trouvez les semaines de préavis : 1 semaine sous 1 an, 2 semaines de 1 an à moins de 3 ans, 3 semaines à 3 ans, jusqu'à 8 semaines à 8 ans ou plus.",
+      "Trouvez les semaines de préavis : 1 semaine pour moins de 1 an, 2 semaines de 1 an à moins de 3 ans, 3 semaines à 3 ans, jusqu'à 8 semaines à 8 ans ou plus.",
       "Donnez un préavis écrit de cette durée, ou payez le salaire normal de ces semaines à la place, ou une combinaison des deux.",
       "Continuez de verser les cotisations aux régimes d'avantages sociaux pendant la période de préavis, même si vous payez à la place du préavis.",
       "Versez l'indemnité au plus tard 7 jours après la fin de l'emploi ou le jour de paie normal suivant, selon la date la plus tardive."

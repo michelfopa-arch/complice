@@ -8,6 +8,11 @@
     ViewData["Title"] = text.Title;
     ViewData["Description"] = text.Summary;
     ViewData["AlternatePath"] = $"/{other}/news/{item.SlugFor(other)}";
+    ViewData["OgType"] = "article";
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Core.Seo.JsonLd.Article("NewsArticle", item.Jurisdiction.ToUpperInvariant(),
+        Complice.Web.Seo.SeoEndpoints.Origin(HttpContext), Complice.Web.Seo.StructuredData.Url(HttpContext, $"/{culture}/news/{item.SlugFor(culture)}"),
+        culture, text.Title, text.Summary, item.Published, item.Published));
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Web.Seo.StructuredData.Breadcrumbs(HttpContext, T["NewsTitle"], "/news", text.Title));
 }
 
 <div class="row justify-content-center">

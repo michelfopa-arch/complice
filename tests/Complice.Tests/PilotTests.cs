@@ -163,7 +163,8 @@ public partial class PilotTests : IAsyncLifetime
     public void The_page_matches_the_pilot_terms(string file, string calls)
     {
         var texts = Texts(file);
-        Assert.Equal(calls, texts["PilotAsk2"]);
+        // The page uses a non-breaking space before ":" in French (typography); the terms file a plain one.
+        Assert.Equal(calls, texts["PilotAsk2"].Replace('\u00a0', ' '));
         Assert.Contains(calls, File.ReadAllText(Path.Combine(Root(), "docs", "marketing", "pilot-terms.md")));
         foreach (var key in KeysUsed().Where(texts.ContainsKey))
             Assert.DoesNotMatch(@"\b(15|30)[- ]minute", texts[key]);

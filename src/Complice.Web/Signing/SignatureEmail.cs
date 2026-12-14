@@ -21,7 +21,7 @@ public static class SignatureEmail
             var expires = t["SignEmailExpires"].Value;
             var footer = t["SignEmailFooter", businessName].Value;
 
-            var text = $"{intro}\n\n{button}: {link}\n\n{expires}\n\n{footer}\n";
+            var text = $"{intro}\n\n{button}{Cultures.Colon(language)}{link}\n\n{expires}\n\n{footer}\n";
             var html = $"""
                 <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
                   <p>{WebUtility.HtmlEncode(intro)}</p>

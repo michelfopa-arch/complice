@@ -60,6 +60,10 @@
     {
         <div class="alert alert-success">@T["SignaturesRequested", sent]</div>
     }
+    @if (Model.Message is { } message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
     @if (Model.Signatures.Count == 0)
     {
         <p>@T["NoEmployeesYet"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["AddEmployeesLink"]</a></p>
@@ -70,7 +74,8 @@
         <ul class="list-group mb-3">
             @foreach (var signature in Model.Signatures)
             {
-                <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+                <li class="list-group-item" id="employee-@signature.EmployeeId">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
                     <span>@signature.FullName
                         @if (signature.Email is null)
                         {
@@ -78,7 +83,12 @@
                         }
                     </span>
                     <span class="small">
-                        @if (signature.SignedUtc is { } signed)
+                        @if (signature.IsOnPaper)
+                        {
+                            <span class="badge text-bg-success" data-paper-signature>@T["PaperSignedOn", DateOnly.FromDateTime(signature.PaperSignedOn!.Value).ToLongText()]</span>
+                            <span class="text-muted ms-1">@T["PaperRecordedBy", signature.PaperRecordedBy ?? "", OntarioClock.FromUtc(signature.PaperRecordedUtc!.Value).ToLongText()]</span>
+                        }
+                        else if (signature.SignedUtc is { } signed)
                         {
                             <span class="badge text-bg-success">@T["SignedOn", OntarioClock.FromUtc(signed).ToLongText()]</span>
                             @if (signature.QuizAnswered)
@@ -95,6 +105,90 @@
                             }
                         }
                     </span>
+                    </div>
+                    @if (signature.IsOnPaper)
+                    {
+                        <div class="d-flex flex-wrap align-items-center gap-2 small mt-1">
+                            @if (signature.PaperHasFile)
+                            {
+                                <a asp-page-handler="Sheet" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-route-id="@signature.PaperSignatureId">@T["PaperSheetLink"]</a>
+                            }
+                            <form method="post" asp-page-handler="RemovePaper" asp-route-culture="@culture" asp-route-code="@Model.Code">
+                                <input type="hidden" name="paperSignatureId" value="@signature.PaperSignatureId" />
+                                <button type="submit" class="btn btn-link btn-sm p-0 text-danger">@T["PaperSignatureRemove"]</button>
+                            </form>
+                        </div>
+                    }
+                    else if (signature.SignedUtc is null && Model.CanCollect)
+                    {
+                        @if (Model.ShownLink is { } shown && shown.EmployeeId == signature.EmployeeId)
+                        {
+                            <div class="border rounded p-3 mt-2 bg-light" id="signing-link" data-signing-link>
+                                <p class="small mb-2">@T["SigningLinkIntro", shown.FullName]</p>
+                                <div class="d-flex flex-wrap gap-3 align-items-start">
+                                    <img src="@shown.QrDataUrl" alt="@T["SigningLinkQrAlt", shown.FullName]" class="signing-qr border bg-white" width="180" height="180" />
+                                    <div class="flex-grow-1">
+                                        <label class="form-label small" for="signing-link-url">@T["SigningLinkLabel"]</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" id="signing-link-url" value="@shown.Url" readonly data-select-all />
+                                            <button type="button" class="btn btn-outline-secondary" data-copy="#signing-link-url">@T["CopyButton"]</button>
+                                        </div>
+                                        <p class="small text-muted mt-1 mb-0" aria-live="polite" data-copy-status="#signing-link-url" data-copied-text="@T["CopiedMessage"]"></p>
+                                        <p class="small text-muted mt-2 mb-0">@T["SigningLinkValid", OntarioClock.FromUtc(shown.ExpiresUtc).ToLongText()]</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <details class="small mt-1" open="@(Model.PaperFormFor == signature.EmployeeId)">
+                            <summary>@T["OtherWaysToSign"]</summary>
+                            <div class="mt-2">
+                                <form method="post" asp-page-handler="Link" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-fragment="employee-@signature.EmployeeId" class="mb-3">
+                                    <input type="hidden" name="EmployeeId" value="@signature.EmployeeId" />
+                                    <p class="text-muted mb-1">@T["SigningLinkHint"]</p>
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">@T["SigningLinkButton"]</button>
+                                </form>
+                                <form method="post" enctype="multipart/form-data" asp-page-handler="Paper" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-fragment="employee-@signature.EmployeeId" data-paper-form>
+                                    <input type="hidden" name="EmployeeId" value="@signature.EmployeeId" />
+                                    <p class="text-muted mb-1">@T["PaperSignatureHint"] <a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-route-employee="@signature.EmployeeId">@T["SignOffSheetOne"]</a></p>
+                                    @{
+                                        var errorsHere = Model.PaperFormFor == signature.EmployeeId;
+                                        var dateValue = errorsHere && Model.SignedOn is { } d ? d : Model.Today;
+                                        var paperCulture = errorsHere && Model.PaperCulture is { } pc ? pc : signature.PreferredCulture;
+                                    }
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-auto">
+                                            <label class="form-label" for="signed-on-@signature.EmployeeId">@T["PaperSignedOnLabel"]</label>
+                                            <input type="date" class="form-control form-control-sm" id="signed-on-@signature.EmployeeId" name="SignedOn" required
+                                                   value="@dateValue.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(adopted.AdoptedOn).ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                                            @if (errorsHere)
+                                            {
+                                                <span asp-validation-for="SignedOn" class="text-danger small"></span>
+                                            }
+                                        </div>
+                                        <div class="col-auto">
+                                            <label class="form-label" for="paper-culture-@signature.EmployeeId">@T["PaperCultureLabel"]</label>
+                                            <select class="form-select form-select-sm" id="paper-culture-@signature.EmployeeId" name="PaperCulture">
+                                                <option value="en" selected="@(paperCulture == "en")">English</option>
+                                                <option value="fr" selected="@(paperCulture == "fr")">Français</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md">
+                                            <label class="form-label" for="signed-sheet-@signature.EmployeeId">@T["PaperSheetLabel"]</label>
+                                            <input type="file" class="form-control form-control-sm" id="signed-sheet-@signature.EmployeeId" name="SignedSheet" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                                            @if (errorsHere)
+                                            {
+                                                <span asp-validation-for="SignedSheet" class="text-danger small"></span>
+                                            }
+                                        </div>
+                                        <div class="col-auto">
+                                            <button type="submit" class="btn btn-sm text-white bg-brand">@T["PaperSignatureButton"]</button>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-1 mb-0">@T["PaperSignatureNote"]</p>
+                                </form>
+                            </div>
+                        </details>
+                    }
                 </li>
             }
         </ul>
@@ -112,9 +206,13 @@
                 <button type="submit" class="btn text-white bg-brand"><icon name="send" />@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>
             </form>
         }
-        @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null))
+        @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null) && Model.CanCollect)
         {
             <p class="small text-muted mt-2">@T["SignaturesNoEmailNote"]</p>
+        }
+        @if (Model.Signatures.Any(s => s.SignedUtc is null) && Model.CanCollect)
+        {
+            <p class="small mt-2"><a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code"><icon name="printer" />@T["SignOffSheetAll"]</a></p>
         }
         @if (Model.Questions.Count > 0)
         {

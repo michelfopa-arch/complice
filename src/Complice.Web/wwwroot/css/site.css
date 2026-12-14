@@ -901,3 +901,18 @@ main li + li {
 /* Pricing comparison (roadmap #71): on a phone the table keeps readable columns and scrolls in its own box. */
 .compare-table { min-width: 48rem; }
 .compare-table th[scope="row"] { min-width: 8rem; }
+
+/* Sign-off sheet for signing a policy on paper (QA-002): tall rows to sign in by hand. */
+.sign-off-table td {
+  height: 2.6rem;
+  vertical-align: middle;
+}
+
+.sign-off-table .w-40 {
+  width: 40%;
+}
+
+/* QR code of a signing link: crisp pixels when scaled. */
+.signing-qr {
+  image-rendering: pixelated;
+}

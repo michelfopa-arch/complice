@@ -61,3 +61,16 @@ document.addEventListener("keydown", event => {
     bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
     document.querySelector(`[data-bs-target="#${menu.id}"]`)?.focus();
 });
+
+// Copy buttons (data-copy="#field"): copy the field's text and say so in the matching data-copy-status line
+// (QA-002, a signing link to send by text message). Without the clipboard API the text stays selected to copy by hand.
+document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+    const field = document.querySelector(button.dataset.copy);
+    if (!field) return;
+    field.select();
+    const status = document.querySelector(`[data-copy-status="${button.dataset.copy}"]`);
+    try {
+        await navigator.clipboard.writeText(field.value);
+        if (status) status.textContent = status.dataset.copiedText ?? "";
+    } catch { /* clipboard blocked: the text is selected */ }
+}));

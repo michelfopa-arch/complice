@@ -66,7 +66,7 @@ public partial class PartnerPagesTests
         var en = Texts("SharedResource.resx");
         var fr = Texts("SharedResource.fr.resx");
         Assert.Equal("$149/month", en["PriceAccountant"]);
-        Assert.Equal("149 $/mois", fr["PriceAccountant"]);
+        Assert.Equal("149\u00a0$/mois", fr["PriceAccountant"]);
 
         // The page takes the prices and the number of clients from the same texts and constant as the Clients page.
         var page = Page("Accountants.cshtml");
@@ -84,9 +84,8 @@ public partial class PartnerPagesTests
     [Fact]
     public void Both_pages_are_in_the_sitemap()
     {
-        var seo = File.ReadAllText(Path.Combine(WebFolder(), "Seo", "SeoEndpoints.cs"));
-        Assert.Contains("\"/for-business-support\"", seo);
-        Assert.Contains("\"/for-accountants\"", seo);
+        Assert.Contains("/for-business-support", Complice.Core.Seo.Sitemap.CommonPaths);
+        Assert.Contains("/for-accountants", Complice.Core.Seo.Sitemap.CommonPaths);
         Assert.Contains("@page \"/for-business-support\"", Page("SupportOrganizations.cshtml"));
         Assert.Contains("@page \"/for-accountants\"", Page("Accountants.cshtml"));
     }

@@ -9,7 +9,7 @@
   "obligations": ["pay_equity"],
   "sources": [
     { "en": "Pay Equity Act", "fr": "Loi sur l'équité salariale", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/E-12.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-12.001" },
-    { "en": "CNESST: Your right to pay equity", "fr": "CNESST : Votre droit à l'équité salariale", "url": "https://www.cnesst.gouv.qc.ca/fr/equite-salariale/votre-droit-lequite-salariale" }
+    { "en": "CNESST: Your right to pay equity", "fr": "CNESST : Votre droit à l'équité salariale", "url": "https://www.cnesst.gouv.qc.ca/fr/equite-salariale/votre-droit-lequite-salariale" }
   ],
   "en": {
     "title": "Pay equity in Québec: does it apply to my business?",
@@ -30,12 +30,12 @@
     "nextButton": "See the rule"
   },
   "fr": {
-    "title": "Équité salariale au Québec : est-ce que ça s'applique à mon entreprise?",
+    "title": "Équité salariale au Québec : mon entreprise est-elle visée?",
     "description": "Une entreprise québécoise qui compte en moyenne 10 personnes salariées ou plus doit faire l'exercice d'équité salariale, en afficher les résultats, l'évaluer tous les 5 ans et produire une déclaration annuelle.",
     "answer": "Oui, si votre entreprise compte en moyenne 10 personnes salariées ou plus. Vous devez vous assurer que les emplois à prédominance féminine sont payés autant que les emplois de même valeur à prédominance masculine, afficher les résultats et évaluer de nouveau l'équité tous les 5 ans.",
     "who": [
       "Les entreprises québécoises qui comptent en moyenne 10 personnes salariées ou plus pendant une année.",
-      "Les étapes exactes dépendent de la taille de l'entreprise : la CNESST explique chaque cas."
+      "Les étapes exactes dépendent de la taille de l'entreprise : la CNESST explique chaque cas."
     ],
     "steps": [
       "Repérez les emplois à prédominance féminine et ceux à prédominance masculine.",

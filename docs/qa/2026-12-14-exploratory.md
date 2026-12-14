@@ -48,6 +48,7 @@ spot-checked.
 - **Screenshots:** `j1b-qc-fr-email-box-phone.png`, `j1b-qc-en-email-box-phone.png`, `j1-qc-fr-03-result-phone.png`
 
 ### QA-002: Staff without an email address cannot sign any policy
+- **Status:** Fixed in 1c068bb (copy link and QR code per employee, paper signature with optional signed sheet, printable sign-off sheet).
 - **Severity:** major (product gap on the core proof flow)
 - **Where:** all sites, `/{lang}/app/employees` → `/{lang}/app/policydocument/{code}`
 - **Steps:** add an employee and leave "Email (optional)" empty (Marc-André Gagné); open an adopted policy.
@@ -188,6 +189,7 @@ spot-checked.
   `SharedResource.fr.resx` has the English text. Expected: « Guide de la Loi sur les normes d'emploi : jours fériés »
   (the pattern of `VacSource`, `TermSourceTermination`).
 - **Screenshot:** `spot-on-fr-holiday-source-english-desk.png`
+- **Fixed in 5c4d7b3:** `HolSource` reads « Guide de la Loi sur les normes d’emploi : jours fériés ».
 
 ### QA-017: "Programme de prévention: Non exigée…": wrong agreement
 - **Severity:** wording
@@ -197,6 +199,7 @@ spot-checked.
   d'obligation selon vos réponses, mais conseillé » is still masculine; « Facultatif selon vos réponses : à
   envisager » works for all three (the editor decides). The same applies to "Non adoptée" next to "Plan d'action" and "Programme de prévention".
 - **Screenshot:** `j3-qc-fr-01-policies-desk.png`
+- **Fixed in 8f216be:** the badges read « Pas une obligation selon vos réponses, mais une bonne pratique » and « À adopter », with no agreement.
 
 ### QA-018: Missing space before ":" in French text emails
 - **Severity:** wording
@@ -205,6 +208,7 @@ spot-checked.
   …". `AccountEmails.cs`, `InvitationEmail.cs` and `SignatureEmail.cs` build the line as `{button}: {link}` in both
   languages.
 - **Expected:** "Lire et signer : https://…" (space before the colon in French).
+- **Fixed in 99628d7:** `Cultures.Colon(language)` joins label and link in every text email (sign-in, invitation, signature, reminder, trial, policy update, newsletter, tool result): a non-breaking space before the colon in French.
 
 ### QA-019: The colon can wrap to the start of a line
 - **Severity:** cosmetic
@@ -212,6 +216,7 @@ spot-checked.
   line breaks as "…de façon confidentielle / : seules les personnes…"
 - **Expected:** a non-breaking space (U+00A0 or U+202F) before ":", ";", "?", "!" so the sign stays with the word.
 - **Screenshot:** `j3-qc-fr-15-policydoc-print-desk.png`
+- **Fixed in 99628d7:** `_PolicyDocument.cshtml` draws a space before : ; ? ! » (and after «) as non-breaking. Display only: the signed text and its hash are unchanged. The interface texts, guides and seeds now carry the non-breaking spaces themselves (5c4d7b3, 3195fa6, d3be69a).
 
 ### QA-020: Masculine forms where the rule is gender-neutral
 - **Severity:** wording (the editor decides where the official legal term must stay)
@@ -224,6 +229,7 @@ spot-checked.
   - Ontario FR "Service à la clientèle accessible": "servir les clients handicapés" → « servir les personnes
     handicapées » or « la clientèle handicapée ».
 - **Screenshots:** `j1-qc-fr-04-emailed-desk.png`, `j1-on-fr-03-result-desk.png`
+- **Fixed in 5c4d7b3, 3195fa6 and d3be69a:** category « Représentation et comités de santé et de sécurité »; obligation titles and guides use « Déléguée ou délégué à la santé et à la sécurité », « Agente ou agent de liaison », « représentante ou représentant » (the legal term in full form, no parentheses); « servir les personnes handicapées … à la clientèle ». The adopted policy templates still use masculine generics: they are versioned documents, listed in docs/qa/french-review-2026-12.md for their next version.
 
 ### QA-021: Québec holiday guide: "Vendredi saint" capitalized in the middle of a list
 - **Severity:** wording
@@ -231,6 +237,7 @@ spot-checked.
 - **Actual:** "1er janvier; Vendredi saint ou lundi de Pâques…". Expected « vendredi saint ». Also "lundi précédant le 25
   mai" never names the holiday; the readers know it as « Journée nationale des patriotes ».
 - **Screenshot:** `j1-qc-fr-01-guide-phone.png`
+- **Fixed in 8f216be and 3195fa6, in part:** the lists now name « Journée nationale des patriotes (lundi précédant le 25 mai) » and « 24 juin (fête nationale du Québec) ». « Vendredi saint » keeps its capital V: the OQLF writes the day of Holy Week with a capital and *saint* in lower case (Vitrine linguistique, fiche « Vendredi saint »).
 
 ## What works well
 

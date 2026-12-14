@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-minimum-wage",
+  "slugFr": "salaire-minimum-ontario",
+  "group": "pay",
+  "order": 24,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Minimum wage", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Salaire minimum", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/salaire-minimum" },
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Minimum wage in Ontario: $17.95 an hour since October 1, 2026",
+    "description": "Ontario's general minimum wage is $17.95 an hour from October 1, 2026 to September 30, 2027, and $16.90 for students under 18. Who gets which rate.",
+    "answer": "From October 1, 2026 to September 30, 2027, Ontario's general minimum wage is $17.95 an hour. The student rate is $16.90 an hour and the homeworker rate is $19.70 an hour. The rates are indexed to inflation each year: Ontario publishes the new rate on or before April 1 and it takes effect on October 1, so the next change is expected on October 1, 2027.",
+    "who": [
+      "Most employees, whether full time, part time or casual, and whether paid by the hour, by commission, piece rate, flat rate or salary.",
+      "The student rate applies to students under 18 who work 28 hours a week or less while school is in session, or who work during a school break or summer holidays. Some jobs are exempt or have special rules: Ontario's special rule tool lists them."
+    ],
+    "steps": [
+      "Check the rate for each employee: $17.95 general, $16.90 for students under 18 as described above, $19.70 for homeworkers (people who do paid work in their own home, students included). Hunting, fishing and wilderness guides are paid by blocks of time instead.",
+      "Check each pay period: the pay must reach at least the minimum wage times the hours worked in that period, before deductions. Eating periods are not counted as hours worked.",
+      "For pay by commission, salary or piece rate, top up any pay period where the pay falls short of the minimum wage for the hours worked.",
+      "Room and meals you provide count toward the minimum wage only at the amounts Ontario sets (for example $2.55 a meal), and only if the employee actually received the meal or used the room.",
+      "Each spring, watch for the rate Ontario publishes by April 1. If a new rate starts partway through a pay period, treat it as two pay periods and pay at least the right rate in each."
+    ],
+    "notes": [
+      "Rates on this page are from ontario.ca, page updated September 28, 2026 and read on December 14, 2026. The previous rates, from October 1, 2025 to September 30, 2026, were $17.60 general, $16.60 student and $19.35 homeworker.",
+      "If an employee who regularly works more than 3 hours a day is sent home after less than 3 hours, Ontario's three-hour rule usually requires paying at least 3 hours at their regular rate."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Salaire minimum en Ontario : 17,95 $ l'heure depuis le 1er octobre 2026",
+    "description": "En Ontario, le salaire minimum général est de 17,95 $ l'heure du 1er octobre 2026 au 30 septembre 2027, et de 16,90 $ pour les élèves de moins de 18 ans.",
+    "answer": "Du 1er octobre 2026 au 30 septembre 2027, le salaire minimum général en Ontario est de 17,95 $ l'heure. Le taux pour les élèves et les étudiantes et étudiants est de 16,90 $ l'heure, et celui des personnes qui travaillent à domicile est de 19,70 $ l'heure. Les taux sont indexés à l'inflation chaque année : l'Ontario publie le taux au plus tard le 1er avril et il entre en vigueur le 1er octobre; le prochain changement est donc prévu le 1er octobre 2027.",
+    "who": [
+      "La plupart des membres du personnel, à temps plein, à temps partiel ou occasionnels, qu'ils soient payés à l'heure, à la commission, à la pièce, à forfait ou à salaire.",
+      "Le taux pour les élèves et les étudiantes et étudiants vise les personnes aux études de moins de 18 ans qui travaillent 28 heures par semaine ou moins pendant l'année scolaire, ou qui travaillent pendant un congé scolaire ou les vacances d'été. Certains emplois sont exemptés ou ont des règles particulières : l'outil des règles particulières de l'Ontario les énumère."
+    ],
+    "steps": [
+      "Vérifiez le taux de chaque personne : 17,95 $ en général, 16,90 $ pour les personnes aux études de moins de 18 ans décrites ci-dessus, 19,70 $ pour le travail à domicile (personnes qui font un travail rémunéré chez elles, y compris les personnes aux études). Les guides de chasse, de pêche et de plein air sont payés par blocs de temps.",
+      "Vérifiez chaque période de paie : la paie doit atteindre au moins le salaire minimum multiplié par les heures travaillées pendant la période, avant les retenues. Les pauses-repas ne comptent pas comme des heures travaillées.",
+      "Pour une paie à la commission, à salaire ou à la pièce, complétez toute période de paie où la paie n'atteint pas le salaire minimum pour les heures travaillées.",
+      "Le logement et les repas que vous fournissez comptent dans le salaire minimum seulement aux montants fixés par l'Ontario (par exemple 2,55 $ par repas), et seulement si la personne a vraiment pris le repas ou occupé le logement.",
+      "Chaque printemps, surveillez le taux que l'Ontario publie au plus tard le 1er avril. Si un taux change au milieu d'une période de paie, traitez-la comme deux périodes et payez au moins le bon taux dans chacune."
+    ],
+    "notes": [
+      "Les taux de cette page viennent d'ontario.ca, page mise à jour le 28 septembre 2026 et lue le 14 décembre 2026. Les taux précédents, du 1er octobre 2025 au 30 septembre 2026, étaient de 17,60 $ (général), 16,60 $ (élèves et étudiantes et étudiants) et 19,35 $ (travail à domicile).",
+      "Si une personne qui travaille habituellement plus de 3 heures par jour est renvoyée chez elle après moins de 3 heures, la règle des trois heures de l'Ontario exige en général de payer au moins 3 heures à son taux normal."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

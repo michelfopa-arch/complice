@@ -303,7 +303,7 @@ step('Where to get a person, per province', async () => {
   check(!ontario.includes('CNESST'), 'the Ontario page shows Québec services');
   const quebec = await (await open(quebecOwner.context, '/fr/help/where-to-get-a-person')).locator('main').innerText();
   check(quebec.includes('CNESST') && quebec.includes('Info Justice'), 'the Québec page does not list the CNESST and Info Justice');
-  check(!quebec.includes('1 800 531-5551'), 'the Québec page shows Ontario services');
+  check(!/1\s800\s531-5551/.test(quebec), 'the Québec page shows Ontario services');
 });
 
 step('Suggest a question', async () => {
@@ -468,7 +468,7 @@ step('Québec: free calculators and guides', async () => {
   check(ontario?.status() === 404, `the Ontario vacation calculator answered ${ontario?.status()} on the Québec site`);
 
   const guides = await open(quebecOwner.context, '/fr/guides');
-  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 17, 'the Québec guides page does not list the 17 Québec guides');
+  check(await guides.locator('main a[href*="/fr/guides/"]').count() === 22, 'the Québec guides page does not list the 22 Québec guides');
   const guidePage = await open(quebecOwner.context, '/fr/guides/jours-feries-quebec');
   const guide = await guidePage.locator('main').innerText();
   check(guide.includes('1/20'), 'the Québec holiday guide does not give the 1/20 rule');
@@ -540,6 +540,55 @@ step('Québec: email me this result, on a phone', async () => {
   } finally { await phone.close(); }
 });
 
+// Search engines (docs/seo/technical-audit-2026-12.md): a guide on each province's site names its canonical address
+// and its language alternates on its own domain only, says what it is in JSON-LD, and private pages say noindex.
+// The test app is a public site on its province hosts (no Seo:NoIndex), so robots.txt and sitemap.xml are open.
+step('Search engine head tags on a guide, per province', async () => {
+  const quebecVisitor = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  const sites = [
+    { context: visitor, origin: new URL(base).origin, other: quebecBase, path: '/en/guides/vacation-pay', alternate: '/fr/guides/paie-de-vacances', xDefault: 'en' },
+    { context: quebecVisitor, origin: quebecBase, other: new URL(base).origin, path: '/fr/guides/indemnite-de-vacances-quebec', alternate: '/en/guides/quebec-vacation-pay', xDefault: 'fr' },
+  ];
+  try {
+    for (const site of sites) {
+      const page = await open(site.context, site.path);
+      const head = await page.evaluate(() => ({
+        title: document.title,
+        description: document.querySelector('meta[name=description]')?.content ?? '',
+        robots: document.querySelector('meta[name=robots]')?.content ?? '',
+        canonical: document.querySelector('link[rel=canonical]')?.href ?? '',
+        alternates: Object.fromEntries([...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => [l.hreflang, l.href])),
+        ogUrl: document.querySelector('meta[property="og:url"]')?.content ?? '',
+        jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
+      }));
+      const where = `${site.origin}${site.path}`;
+      check(head.title.length > 10 && head.description.length >= 50 && head.description.length <= 160, `${where}: no proper title or description`);
+      check(!head.robots.includes('noindex'), `${where}: a public guide says noindex`);
+      check(head.canonical === where && head.ogUrl === where, `${where}: canonical is ${head.canonical}`);
+      const expected = { 'en-CA': site.path.startsWith('/en') ? where : site.origin + site.alternate,
+        'fr-CA': site.path.startsWith('/fr') ? where : site.origin + site.alternate };
+      expected['x-default'] = expected[`${site.xDefault}-CA`];
+      check(JSON.stringify(head.alternates) === JSON.stringify(expected), `${where}: hreflang ${JSON.stringify(head.alternates)}`);
+      const types = head.jsonLd.map(text => { try { return JSON.parse(text)['@type']; } catch { return 'invalid JSON'; } });
+      check(types.includes('Article') && types.includes('BreadcrumbList') && !types.includes('invalid JSON'), `${where}: JSON-LD is ${types.join(', ')}`);
+      check(!head.jsonLd.join(' ').includes(site.other) && !Object.values(head.alternates).some(h => h.startsWith(site.other)),
+        `${where}: names the other province's site`);
+
+      const robots = await page.goto('/robots.txt');
+      const robotsText = await robots.text();
+      check(robotsText.includes(`Sitemap: ${site.origin}/sitemap.xml`) && robotsText.includes('Disallow: /en/app'), `${site.origin}/robots.txt: ${robotsText}`);
+      const sitemap = await (await page.goto('/sitemap.xml')).text();
+      check(sitemap.includes(`<loc>${where}</loc>`) && !sitemap.includes(`${site.other}/`), `${site.origin}/sitemap.xml does not list only its own pages`);
+      check(!sitemap.includes('/account/') && !sitemap.includes('/app') && !sitemap.includes('/sign/'), `${site.origin}/sitemap.xml lists a private page`);
+
+      const signIn = await page.goto(`/${site.xDefault}/account/signin`);
+      check((signIn.headers()['x-robots-tag'] ?? '').includes('noindex')
+        && (await page.locator('meta[name=robots][content*=noindex]').count()) === 1
+        && (await page.locator('link[rel=canonical]').count()) === 0, `${site.origin}: the sign-in page can be listed`);
+    }
+  } finally { await quebecVisitor.close(); }
+});
+
 // Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
 // with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
 step('Partner pages, pricing and Québec law updates', async () => {
@@ -606,9 +655,9 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   await page.check(`${form} #incident0-risk-yes`);
   await submit(page, `${form} button[type=submit]`);
   await expectAlert(page, 'info');
-  check((await page.locator('main').innerText()).includes('Risque sérieux : avis à envoyer'), 'a serious incident without notices is not flagged');
+  check(/Risque sérieux\s: avis à envoyer/.test(await page.locator('main').innerText()), 'a serious incident without notices is not flagged');
   const dashboard = await (await open(quebecOwner.context, '/fr/app')).locator('main').innerText();
-  check(dashboard.includes('1 incident à évaluer ou à aviser'), 'the Québec dashboard does not count the incident to notify');
+  check(/Incidents à évaluer ou à signaler\s: 1/.test(dashboard), 'the Québec dashboard does not count the incident to notify');
 
   const template = await (await open(quebecOwner.context, '/fr/app/policy/privacy_policy')).locator('main').innerText();
   check(template.includes('Politique de protection des renseignements personnels'), 'the Québec privacy policy template does not open');
@@ -813,6 +862,67 @@ step('Send the new-hire information', async () => {
   await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
   await expectAlert(page, 'info');
   linkIn(await mailTo(sam.email, before, /\/en\/sign\//), '/en/sign/');
+}, ['Adopt the harassment policy', 'Add employees']);
+
+// QA-002: staff without an email address. The owner shows one person's link (to text, or as a QR code), records a
+// signature on paper with and without the signed sheet, and prints a sign-off sheet.
+step('Staff without email: copy link, QR code, paper signature', async () => {
+  const noEmail = [{ name: 'Marc-André Gagné', language: 'fr' }, { name: 'Lina Roy', language: 'en' }];
+  for (const person of noEmail) {
+    const page = await open(owner.context, '/en/app/employees');
+    const form = 'form[action*="handler=Add"]';
+    await page.fill(`${form} #FullName`, person.name);
+    await page.selectOption(`${form} #Language`, person.language);
+    await page.fill(`${form} #StartedOn`, '2024-05-01');
+    await submit(page, `${form} button[type=submit]`);
+    person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];
+    check(person.id, `adding ${person.name} without an email went to ${page.url()}`);
+  }
+  const [marc, lina] = noEmail;
+  const policyUrl = '/en/app/policydocument/harassment_policy';
+
+  // The employee page points to each policy to sign, instead of a dead end.
+  const employee = await open(owner.context, `/en/app/employee/${marc.id}`);
+  check(await employee.locator(`[data-no-email-ways] a[href*="/app/policydocument/harassment_policy#employee-${marc.id}"]`).count() === 1,
+    'the employee page without an email does not lead to the policy to sign');
+
+  // A link to copy, with its QR code; it opens the signing page in French, Marc's language.
+  let page = await open(owner.context, policyUrl);
+  await page.locator(`#employee-${marc.id} summary`).click();
+  await submit(page, `#employee-${marc.id} form[action*="handler=Link"] button[type=submit]`);
+  const box = page.locator(`#employee-${marc.id} [data-signing-link]`);
+  check(await box.count() === 1, 'no signing link shown after "Show the link and QR code"');
+  check((await box.locator('img.signing-qr').getAttribute('src'))?.startsWith('data:image/png;base64,'), 'the QR code is not rendered');
+  check(await box.locator('button[data-copy]').count() === 1, 'no copy button next to the link');
+  const link = await box.locator('#signing-link-url').inputValue();
+  check(link.includes('/fr/sign/'), `the link to copy is ${link}`);
+  const sign = await open(employeeBrowser, link);
+  check(await sign.locator('input[name=TypedName]').count() === 1, 'the copied link does not open the signing form');
+
+  // Paper, with the photographed sheet (Marc) and without (Lina).
+  for (const [person, sheet] of [[marc, png], [lina, null]]) {
+    page = await open(owner.context, policyUrl);
+    const item = page.locator(`#employee-${person.id}`);
+    await item.locator('summary').click();
+    await item.locator('input[name=SignedOn]').fill(today);
+    if (sheet) await item.locator('input[name=SignedSheet]').setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: sheet });
+    await submit(page, `#employee-${person.id} form[data-paper-form] button[type=submit]`);
+    check((await expectAlert(page)).includes(person.name), `no confirmation for ${person.name}'s paper signature`);
+    const after = page.locator(`#employee-${person.id}`);
+    check(await after.locator('[data-paper-signature]').count() === 1, `${person.name} is not shown as signed on paper`);
+    check((await after.innerText()).includes('recorded by'), `${person.name}'s paper signature does not say who recorded it`);
+    const sheetLink = after.locator('a[href*="handler=Sheet"]');
+    check(await sheetLink.count() === (sheet ? 1 : 0), `${person.name}: the signed sheet link is ${sheet ? 'missing' : 'shown without a file'}`);
+    if (sheet) await fetchAs(owner.context, await sheetLink.getAttribute('href'), 'image/png');
+  }
+
+  // A printable sign-off sheet: the policy, and a line for those who have not signed yet.
+  const sheet = await open(owner.context, '/en/app/signoffsheet/harassment_policy');
+  const text = await sheet.locator('[data-sign-off-sheet]').innerText();
+  check(text.includes('By signing below') && text.includes(sam.name), 'the sign-off sheet misses its statement or the unsigned employee');
+  check(!text.includes(marc.name), 'the sign-off sheet lists someone who already signed');
+  const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
+  check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with paper signatures is not a PDF');
 }, ['Adopt the harassment policy', 'Add employees']);
 
 step('Mark an obligation done', async () => {

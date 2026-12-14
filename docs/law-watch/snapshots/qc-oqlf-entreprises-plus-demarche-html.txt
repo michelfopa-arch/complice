@@ -1,0 +1,18 @@
+Office québécois de la langue française
+Commission de toponymie
+# Interruption de l’accès au site Web
+Veuillez réessayer plus tard.
+L’Office québécois de la langue française est désolé des inconvénients que cette situation pourrait occasionner.
+La Commission de toponymie est désolée des inconvénients que cette situation pourrait occasionner.
+Merci de votre compréhension!
+document.addEventListener("DOMContentLoaded", function() {
+var domaineActuel = window.location.hostname;
+if (domaineActuel.indexOf('oqlf.gouv.qc.ca') > -1) {
+document.getElementById('lien_oqlf').style.display = 'block';
+document.getElementById('txt_oqlf').style.display = 'block';
+} else {
+document.getElementById('lien_topo').style.display = 'block';
+document.getElementById('txt_topo').style.display = 'block';
+}
+});
+</script

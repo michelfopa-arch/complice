@@ -16,6 +16,12 @@ public static class Cultures
 
     public static bool IsSupported(string? language) => language is "en" or "fr";
 
+    /// <summary>
+    /// The colon that joins a label and a link in a text email: French puts a non-breaking space before it (OQLF),
+    /// "Lire et signer : https://…"; English does not.
+    /// </summary>
+    public static string Colon(string? language) => language == "fr" ? "\u00a0: " : ": ";
+
     /// <summary>The current request's language, "en" or "fr".</summary>
     public static string Current(HttpContext context) =>
         context.GetRouteValue(RouteKey) as string is { } value && IsSupported(value) ? value : "en";

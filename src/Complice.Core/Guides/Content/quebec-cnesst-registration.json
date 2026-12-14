@@ -8,8 +8,8 @@
   "next": { "page": "/Obligations/Detail", "slug": "cnesst-registration" },
   "obligations": ["cnesst_registration"],
   "sources": [
-    { "en": "CNESST: Registering with the CNESST", "fr": "CNESST : S'inscrire à la CNESST", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/inscription-cnesst" },
-    { "en": "CNESST: Obligation to declare wages", "fr": "CNESST : Obligation de déclarer les salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires" },
+    { "en": "CNESST: Registering with the CNESST", "fr": "CNESST : S'inscrire à la CNESST", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/inscription-cnesst" },
+    { "en": "CNESST: Obligation to declare wages", "fr": "CNESST : Obligation de déclarer les salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires" },
     { "en": "Act respecting industrial accidents and occupational diseases, section 290", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 290", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" }
   ],
   "en": {
@@ -41,7 +41,7 @@
       "Certaines personnes travailleuses autonomes qui travaillent pour vous peuvent être traitées comme du personnel par la CNESST."
     ],
     "steps": [
-      "Notez la première journée de travail de votre première embauche : le délai de 60 jours commence ce jour-là.",
+      "Notez la première journée de travail de votre première embauche : le délai de 60 jours commence ce jour-là.",
       "Remplissez le questionnaire d'inscription en ligne de la CNESST, en décrivant votre entreprise et ses activités.",
       "Conservez le numéro de dossier et l'unité de classification que la CNESST vous attribue; ils déterminent votre taux de prime.",
       "Chaque année, transmettez votre déclaration des salaires avant le 15 mars, même pour une année sans salaire versé, et payez votre prime comme la CNESST le demande."

@@ -59,7 +59,7 @@ public static class TrialEmailText
             foreach (var (item, link) in items) text.Append("- ").Append(item).Append("\n  ").Append(link).Append('\n');
             if (items.Count > 0) text.Append('\n');
             foreach (var paragraph in paragraphs) text.Append(paragraph).Append("\n\n");
-            text.Append(button).Append(": ").Append(buttonLink).Append("\n\n").Append(footer).Append('\n');
+            text.Append(button).Append(Cultures.Colon(language)).Append(buttonLink).Append("\n\n").Append(footer).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")

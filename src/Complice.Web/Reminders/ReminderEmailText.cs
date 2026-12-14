@@ -70,9 +70,9 @@ public static class ReminderEmailText
                 text.Append('\n');
             }
             if (missing is not null) text.Append(missing).Append("\n\n");
-            text.Append(button).Append(": ").Append(app).Append("\n\n").Append(footer).Append('\n');
-            if (unsubscribeUrl is not null) text.Append(stop).Append(": ").Append(unsubscribeUrl).Append('\n');
-            text.Append(manage).Append(": ").Append(account).Append('\n');
+            text.Append(button).Append(Cultures.Colon(language)).Append(app).Append("\n\n").Append(footer).Append('\n');
+            if (unsubscribeUrl is not null) text.Append(stop).Append(Cultures.Colon(language)).Append(unsubscribeUrl).Append('\n');
+            text.Append(manage).Append(Cultures.Colon(language)).Append(account).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")

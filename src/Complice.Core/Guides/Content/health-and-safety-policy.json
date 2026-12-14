@@ -8,7 +8,7 @@
   "obligations": ["ohs_policy"],
   "sources": [
     { "en": "Occupational Health and Safety Act, clause 25(2)(j)", "fr": "Loi sur la santé et la sécurité au travail, alinéa 25(2)j)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
-    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" }
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" }
   ],
   "en": {
     "title": "Written health and safety policy in Ontario: who needs one",
@@ -29,7 +29,7 @@
     "nextButton": "See the rule and its template"
   },
   "fr": {
-    "title": "Politique écrite de santé et sécurité en Ontario : qui en a besoin",
+    "title": "Politique écrite de santé et sécurité en Ontario : qui en a besoin",
     "description": "Les employeurs de l'Ontario qui emploient régulièrement plus de 5 travailleuses et travailleurs doivent rédiger une politique de santé et sécurité, l'afficher, la réviser chaque année et maintenir un programme pour l'appliquer.",
     "answer": "Si vous employez régulièrement plus de 5 travailleuses et travailleurs en Ontario, vous devez rédiger une politique de santé et sécurité, l'afficher au travail, la réviser au moins une fois par année et maintenir un programme pour l'appliquer.",
     "who": [
@@ -38,8 +38,8 @@
     ],
     "steps": [
       "Rédigez un court énoncé de votre engagement envers la santé et la sécurité, signé par la personne la plus haut placée de l'entreprise.",
-      "Précisez qui est responsable de quoi : personne propriétaire, personnes qui supervisent, personnel.",
-      "Mettez en place le programme : inspections, formation, signalement des dangers et des blessures.",
+      "Précisez qui est responsable de quoi : personne propriétaire, personnes qui supervisent, personnel.",
+      "Mettez en place le programme : inspections, formation, signalement des dangers et des blessures.",
       "Affichez la politique à la vue du personnel.",
       "Révisez-la au moins une fois par année et notez la date."
     ],

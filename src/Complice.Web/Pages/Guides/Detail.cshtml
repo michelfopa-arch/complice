@@ -8,6 +8,12 @@
     ViewData["ReportTopic"] = "rule";
     ViewData["Description"] = text.Description;
     ViewData["AlternatePath"] = $"/{(culture == "fr" ? "en" : "fr")}/guides/{guide.SlugFor(culture == "fr" ? "en" : "fr")}";
+    // Structured data: the guide as an Article with the date it was last checked, under the guides (docs/seo).
+    ViewData["OgType"] = "article";
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Core.Seo.JsonLd.Article("Article", guide.Jurisdiction,
+        Complice.Web.Seo.SeoEndpoints.Origin(HttpContext), Complice.Web.Seo.StructuredData.Url(HttpContext, $"/{culture}/guides/{guide.SlugFor(culture)}"),
+        culture, text.Title, text.Description, guide.Updated));
+    Complice.Web.Seo.StructuredData.Add(ViewData, Complice.Web.Seo.StructuredData.Breadcrumbs(HttpContext, T["GuidesTitle"], "/guides", text.Title));
 }
 
 <div class="row justify-content-center">
