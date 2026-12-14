@@ -60,7 +60,7 @@ public static class NewsletterEmails
         var stop = t["NlUnsubscribe"].Value;
         var sender = Sender(options, $"{site}/{language}/news");
         var disclaimer = t["PublicDisclaimer"].Value;
-        var colon = language == "fr" ? " : " : ": ";  // French puts a space before the colon
+        var colon = Cultures.Colon(language);
 
         var text = new StringBuilder().Append(content.Title).Append('\n').Append(dateLine).Append("\n\n");
         foreach (var paragraph in content.Body) text.Append(paragraph).Append("\n\n");

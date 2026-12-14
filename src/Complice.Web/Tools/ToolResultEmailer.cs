@@ -101,7 +101,7 @@ public sealed partial class ToolResultEmailer(
         var why = t["ToolEmailWhy"].Value;
         var sender = string.Join(" · ", new[] { options.SenderName, options.MailingAddress, $"{site}/{culture}/tools" }
             .Where(p => !string.IsNullOrWhiteSpace(p)));
-        var colon = culture == "fr" ? " : " : ": ";
+        var colon = Cultures.Colon(culture);
 
         var html = new StringBuilder()
             .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")

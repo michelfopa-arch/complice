@@ -29,7 +29,7 @@ public static class InvitationEmail
             var expires = t["InviteEmailExpires"].Value;
             var ignore = t["InviteEmailIgnore"].Value;
 
-            var text = $"{intro}\n\n{button}: {link}\n\n{expires}\n\n{ignore}\n";
+            var text = $"{intro}\n\n{button}{Cultures.Colon(language)}{link}\n\n{expires}\n\n{ignore}\n";
             var html = $"""
                 <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
                   <p>{WebUtility.HtmlEncode(intro)}</p>

@@ -10,12 +10,16 @@
     a filled blank cannot inject markup.
 *@
 @functions {
+    // A space before : ; ? ! » or after « is drawn non-breaking, so the sign never wraps to the start of a line
+    // (OQLF; QA-019). Display only: the signed text and its hash keep the template's own characters.
+    private static readonly System.Text.RegularExpressions.Regex BreakingSpace = new(@" (?=[:;?!»])|(?<=«) ");
+
     private IHtmlContent Line(DocumentBlock block)
     {
         var html = new StringBuilder();
         foreach (var segment in block.Segments)
         {
-            var text = Encoder.Encode(segment.Text);
+            var text = Encoder.Encode(BreakingSpace.Replace(segment.Text, " "));
             html.Append(segment switch
             {
                 { IsMissing: true } => $"<mark class=\"policy-blank\">{text}</mark>",
