@@ -95,7 +95,7 @@ public class QuebecComplaintKitTests
     {
         var quebec = Guides.Find(Complaints.GuideSlugFor("QC"), "QC");
         Assert.NotNull(quebec);
-        Assert.Equal("plainte-harcelement-quebec-etapes", quebec!.SlugFr);
+        Assert.Equal("plainte-harcelement-quebec", quebec!.SlugFr);
         Assert.Null(Guides.Find(Complaints.GuideSlugFor("QC"), "ON"));    // never on the Ontario domain
         Assert.Null(Guides.Find(Complaints.GuideSlugFor("ON"), "QC"));    // Ontario guidance never on the Québec site
         Assert.NotNull(Guides.Find(Complaints.GuideSlugFor("ON"), "ON"));
@@ -104,7 +104,7 @@ public class QuebecComplaintKitTests
     [Fact]
     public void The_Quebec_guide_gives_the_law_and_the_CNESST_dates_in_both_languages_from_Quebec_sources()
     {
-        var guide = Guides.Find("quebec-harassment-complaint-next-steps", "QC")!;
+        var guide = Guides.Find("quebec-harassment-complaint", "QC")!;
         Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/", s.Url));
         Assert.Contains("81.19", guide.Fr.Answer);
         Assert.Contains("81.19", guide.En.Answer);

@@ -77,6 +77,16 @@ $credentials = @(
     @{ name = "github-environment-$Environment"; subject = "repo:${Repository}:environment:$Environment"; description = "GitHub Actions, environment $Environment (deploy.yml)" },
     @{ name = "github-branch-main"; subject = "repo:${Repository}:ref:refs/heads/main"; description = "GitHub Actions, branch main" }
 )
+# GitHub now names the repository in the token with immutable ids: repo:<owner>@<owner id>/<repo>@<repo id>:...
+# (seen 2026-12-13). Trust both forms, so a rename or a change of format on either side keeps deploys working.
+$repoIds = @(& gh api "repos/$Repository" --jq ".owner.id, .id")
+if ($LASTEXITCODE -ne 0 -or $repoIds.Count -ne 2) { throw "Could not read the ids of $Repository with gh." }
+$owner, $name = $Repository.Split('/')
+$immutable = "$owner@$($repoIds[0])/$name@$($repoIds[1])"
+$credentials += @(
+    @{ name = "github-environment-$Environment-ids"; subject = "repo:${immutable}:environment:$Environment"; description = "GitHub Actions, environment $Environment (deploy.yml), id form" },
+    @{ name = "github-branch-main-ids"; subject = "repo:${immutable}:ref:refs/heads/main"; description = "GitHub Actions, branch main, id form" }
+)
 foreach ($credential in $credentials) {
     if ($existing -contains $credential.name) { Write-Host "Federated credential $($credential.name) is there." -ForegroundColor DarkGray; continue }
     $file = New-JsonFile @{ name = $credential.name; issuer = "https://token.actions.githubusercontent.com"; subject = $credential.subject; description = $credential.description; audiences = @("api://AzureADTokenExchange") }

@@ -4,6 +4,7 @@ using Complice.Core.Auth;
 using Complice.Core.Billing;
 using Complice.Web.Auth;
 using Complice.Web.Billing;
+using Complice.Web.Legal;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -16,7 +17,7 @@ namespace Complice.Web.Pages.App;
 /// sets clients up or is invited by them, and switches between them. Works with or without a business of one's own.
 /// </summary>
 public class ClientsModel(
-    PracticeData practices, AuthData auth, StripeBilling stripe, IStringLocalizer<SharedResource> t, ILogger<ClientsModel> logger) : PageModel
+    PracticeData practices, AuthData auth, BillingData billing, StripeBilling stripe, IStringLocalizer<SharedResource> t, ILogger<ClientsModel> logger) : PageModel
 {
     public const string MessageKey = "ClientsMessage";
 
@@ -97,13 +98,25 @@ public class ClientsModel(
         });
     }
 
-    public async Task<IActionResult> OnPostSubscribeAsync(string? interval, CancellationToken cancellationToken)
+    /// <summary>The purchase terms checkbox of the subscribe form; invalid after it was left empty.</summary>
+    public PurchaseTermsBox TermsBox { get; private set; } = new("terms-practice");
+
+    public async Task<IActionResult> OnPostSubscribeAsync(string? interval, bool acceptTerms, CancellationToken cancellationToken)
     {
         await LoadAsync(cancellationToken);
         if (Practice is null || !PaymentsReady) return RedirectToPage(new { culture = Culture });
         if (Practice.IsSubscribed) return await OnPostPortalAsync(cancellationToken);
+        interval = BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month;
+        if (!await billing.AcceptPracticeTermsAsync(
+            Practice.PracticeId, UserClaims.UserId(User), acceptTerms, $"{Practices.PlanCode}_{interval}", LegalInfo.TermsVersion, Culture, cancellationToken))
+        {
+            // No Checkout without the box ticked: the page again with the error (works without JavaScript).
+            TermsBox = TermsBox with { Invalid = true };
+            Error = t["PurchaseTermsRequired"].Value;
+            return Page();
+        }
         var url = await stripe.PracticeCheckoutUrlAsync(
-            Practice, RequestJurisdiction.Get(HttpContext), BillingIntervals.IsKnown(interval) ? interval! : BillingIntervals.Month, User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
+            Practice, RequestJurisdiction.Get(HttpContext), interval, User.FindFirstValue(ClaimTypes.Email) ?? "", Culture, ReturnUrl(), cancellationToken);
         return Redirect(url);
     }
 

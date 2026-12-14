@@ -12,7 +12,7 @@ namespace Complice.Web.Pages.Account;
 [EnableRateLimiting("signin")]
 public class SignInModel(
     AuthData auth, OutboxSignal outbox, IStringLocalizer<SharedResource> t,
-    IWebHostEnvironment environment, ILogger<SignInModel> logger) : PageModel
+    IWebHostEnvironment environment, ILogger<SignInModel> logger, SignInProviders providers) : PageModel
 {
     public const string EmailKey = "SignInEmail";
 
@@ -22,7 +22,20 @@ public class SignInModel(
     [BindProperty] public string? Email { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
 
+    /// <summary>After a "Continue with" round trip that did not sign in: <see cref="ExternalSignIn.Unverified"/> or <see cref="ExternalSignIn.Failed"/>.</summary>
+    [BindProperty(SupportsGet = true)] public string? External { get; set; }
+
+    /// <summary>The "Continue with" buttons: only the providers whose client id and secret are configured.</summary>
+    public IReadOnlyList<string> Providers => providers.Enabled;
+
     public void OnGet() { }
+
+    /// <summary>"Continue with Google / Microsoft": off to the provider; the language, province and return address come back in the protected state.</summary>
+    public IActionResult OnPostExternal(string? provider)
+    {
+        if (!providers.IsEnabled(provider)) return RedirectToPage("/Account/SignIn", new { culture = Cultures.Current(HttpContext), returnUrl = ReturnUrl });
+        return Challenge(ExternalSignIn.ChallengeProperties(HttpContext, ReturnUrl), provider!);
+    }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {

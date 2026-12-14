@@ -1,0 +1,40 @@
+{
+  "slug": "quebec-cnesst-wage-statement-due-march-2027",
+  "slugFr": "declaration-des-salaires-cnesst-mars-2027",
+  "jurisdiction": "QC",
+  "kind": "deadline",
+  "date": "2027-03-14",
+  "published": "2026-12-13",
+  "send": true,
+  "obligations": ["cnesst_registration"],
+  "guides": [],
+  "sources": [
+    { "en": "CNESST: Filing and sending the wage statement (in French)", "fr": "CNESST : Production et transmission de la Déclaration des salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission" }
+  ],
+  "en": {
+    "title": "CNESST wage statement: file it before March 15, 2027",
+    "summary": "Every employer registered with the CNESST files a wage statement each year before March 15, even if no wages were paid. Filing late can bring a penalty and interest.",
+    "body": [
+      "The CNESST asks every employer to send its wage statement (Déclaration des salaires) each year before March 15. You must file it even if you paid no wages during the year. Filing late can bring a penalty and interest.",
+      "The statement is filed online, in My CNESST Space or with the access codes the CNESST mails to you. The CNESST says its online filing service is closed for an update and should reopen on January 11, 2027."
+    ],
+    "steps": [
+      "Gather the wages you paid during the year from your payroll records.",
+      "File the statement online from January 11, 2027, and before March 15, 2027.",
+      "Keep the confirmation of filing with your records."
+    ]
+  },
+  "fr": {
+    "title": "Déclaration des salaires à la CNESST : à produire avant le 15 mars 2027",
+    "summary": "Chaque employeur inscrit à la CNESST transmet sa déclaration des salaires chaque année avant le 15 mars, même s'il n'a versé aucun salaire. Une déclaration en retard peut entraîner une pénalité et des intérêts.",
+    "body": [
+      "La CNESST demande à chaque employeur de lui transmettre sa déclaration des salaires chaque année avant le 15 mars. Vous devez la produire même si vous n'avez versé aucun salaire durant l'année. Une déclaration en retard peut entraîner une pénalité et des intérêts.",
+      "La déclaration se produit en ligne, dans Mon Espace CNESST ou avec les codes d'accès que la CNESST vous envoie par la poste. La CNESST indique que son service en ligne est fermé pour une mise à jour et devrait rouvrir le 11 janvier 2027."
+    ],
+    "steps": [
+      "Rassemblez les salaires versés durant l'année à partir de vos registres de paie.",
+      "Produisez la déclaration en ligne à partir du 11 janvier 2027 et avant le 15 mars 2027.",
+      "Conservez la confirmation de transmission avec vos dossiers."
+    ]
+  }
+}

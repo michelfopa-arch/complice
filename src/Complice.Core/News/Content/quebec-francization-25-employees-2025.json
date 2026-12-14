@@ -1,0 +1,41 @@
+{
+  "slug": "quebec-francization-25-employees-2025",
+  "slugFr": "francisation-entreprises-25-personnes-2025",
+  "jurisdiction": "QC",
+  "kind": "change",
+  "date": "2025-06-01",
+  "published": "2026-12-13",
+  "send": false,
+  "obligations": ["francization", "french_at_work"],
+  "guides": ["quebec-french-at-work"],
+  "sources": [
+    { "en": "Government of Québec: Obligations of businesses regarding the French language (in French)", "fr": "Gouvernement du Québec : Obligations des commerces et des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations", "urlFr": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
+    { "en": "Government of Québec: Timeline of the changes to the Charter of the French language (PDF, in French)", "fr": "Gouvernement du Québec : Ligne du temps des modifications à la Charte de la langue française (PDF)", "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf", "urlFr": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf" }
+  ],
+  "en": {
+    "title": "Francization now starts at 25 employees, since June 1, 2025",
+    "summary": "Since June 1, 2025, businesses employing 25 to 49 people are also subject to the francization process: a business with 25 or more employees over 6 months registers with the Office québécois de la langue française.",
+    "body": [
+      "Since June 1, 2025, the francization process of the Charter of the French language, which already applied to businesses with 50 or more employees, also applies to businesses employing 25 to 49 people.",
+      "A business that employs 25 or more people over a 6-month period must register with the Office québécois de la langue française within 6 months after the end of that period, to start its francization process. Whatever its size, a Québec employer writes job offers, individual employment contracts, documents on working conditions and written communications to staff in French."
+    ],
+    "steps": [
+      "Count the people you employed over the last 6 months.",
+      "At 25 or more, register with the Office québécois de la langue française within the next 6 months.",
+      "Check that your job offers, contracts and written communications to staff are in French."
+    ]
+  },
+  "fr": {
+    "title": "La francisation commence maintenant à 25 personnes, depuis le 1er juin 2025",
+    "summary": "Depuis le 1er juin 2025, les entreprises employant de 25 à 49 personnes sont aussi assujetties au processus de francisation : une entreprise qui emploie 25 personnes ou plus pendant 6 mois s'inscrit auprès de l'Office québécois de la langue française.",
+    "body": [
+      "Depuis le 1er juin 2025, le processus de francisation de la Charte de la langue française, qui visait déjà les entreprises de 50 personnes ou plus, vise aussi les entreprises employant de 25 à 49 personnes.",
+      "Une entreprise qui emploie 25 personnes ou plus durant une période de 6 mois doit s'inscrire auprès de l'Office québécois de la langue française dans les 6 mois suivant la fin de cette période, afin d'entamer une démarche de francisation. Peu importe sa taille, un employeur du Québec rédige en français les offres d'emploi, les contrats individuels de travail, les documents sur les conditions de travail et les communications écrites adressées au personnel."
+    ],
+    "steps": [
+      "Comptez le nombre de personnes à votre emploi au cours des 6 derniers mois.",
+      "À 25 ou plus, inscrivez-vous auprès de l'Office québécois de la langue française dans les 6 mois suivants.",
+      "Vérifiez que vos offres d'emploi, vos contrats et vos communications écrites au personnel sont en français."
+    ]
+  }
+}

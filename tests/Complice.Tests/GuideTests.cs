@@ -6,7 +6,7 @@ using Complice.Core.Rules;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 20 for Ontario and 9 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 20 for Ontario and 16 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -19,13 +19,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_20_Ontario_guides_and_the_9_Quebec_guides()
+    public void Loads_the_20_Ontario_guides_and_the_16_Quebec_guides()
     {
-        Assert.Equal(29, Library.All.Count);
+        Assert.Equal(36, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 20), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 9), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 16), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(58, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(72, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -71,6 +71,18 @@ public partial class GuideTests
         Assert.Equal(guide.Next.Page == "/Obligations/Detail", guide.Next.Slug is not null);
     }
 
+    [Theory]
+    [MemberData(nameof(Slugs))]
+    public void Each_Quebec_guide_is_gender_neutral_in_French(string slug)
+    {
+        var guide = Library.Find(slug)!;
+        if (guide.Jurisdiction != "QC") return; // The Ontario guides still quote the statutes' wording (legal review, roadmap #54).
+        var fr = guide.Fr;
+        var lines = new[] { fr.Title, fr.Description, fr.Answer, fr.NextText, fr.NextButton }.Concat(fr.Who).Concat(fr.Steps).Concat(fr.Notes ?? []);
+        var problems = lines.SelectMany(line => GenderNeutralFrenchTests.Problems(slug, line)).ToList();
+        Assert.True(problems.Count == 0, "Gendered French:\n" + string.Join("\n", problems));
+    }
+
     [Fact]
     public void Finds_guides_by_slug_and_by_obligation()
     {
@@ -81,7 +93,7 @@ public partial class GuideTests
         var harassment = Library.ForObligation("ON", "harassment_policy").Select(g => g.Slug).ToList();
         Assert.Contains("workplace-harassment-policy", harassment);
         Assert.Contains("harassment-complaint-next-steps", harassment);
-        Assert.Equal(["quebec-harassment-policy"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
+        Assert.Equal(["quebec-hiring-your-first-employee", "quebec-harassment-policy", "quebec-harassment-complaint"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
 
         // Each province's site finds only its own guides.
         Assert.NotNull(Library.Find("jours-feries-quebec", "QC"));
@@ -95,7 +107,7 @@ public partial class GuideTests
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(29, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(36, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

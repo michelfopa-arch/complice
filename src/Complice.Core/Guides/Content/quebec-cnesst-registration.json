@@ -1,0 +1,55 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-cnesst-registration",
+  "slugFr": "inscription-cnesst-quebec",
+  "group": "hiring",
+  "order": 10,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "cnesst-registration" },
+  "obligations": ["cnesst_registration"],
+  "sources": [
+    { "en": "CNESST: Registering with the CNESST", "fr": "CNESST : S'inscrire à la CNESST", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/inscription-cnesst" },
+    { "en": "CNESST: Obligation to declare wages", "fr": "CNESST : Obligation de déclarer les salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires" },
+    { "en": "Act respecting industrial accidents and occupational diseases, section 290", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 290", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" }
+  ],
+  "en": {
+    "title": "When must I register with the CNESST in Québec?",
+    "description": "A Québec employer registers with the CNESST within 60 days of the first day of work of its first worker, then files a statement of wages before March 15 each year so its premium can be set.",
+    "answer": "Within 60 days of your first worker's first day of work. Registering opens your workplace health and safety insurance file, which covers your workers if they are injured at work. You may register up to 30 days before the person starts. After 60 days, the CNESST charges late registration fees.",
+    "who": [
+      "Every employer with an establishment in Québec and at least one worker, full-time or part-time.",
+      "Some self-employed people who work for you may count as workers for the CNESST."
+    ],
+    "steps": [
+      "Note the first day of work of your first worker: the 60 days start then.",
+      "Fill in the CNESST online registration questionnaire, describing your business and its activities.",
+      "Keep the file number and the classification unit the CNESST gives you; they set your premium rate.",
+      "Each year, file your statement of wages before March 15, even for a year in which you paid no wages, and pay your premium as the CNESST asks."
+    ],
+    "notes": [
+      "A late statement of wages brings a penalty and interest; when your last worker leaves, the statement is due within 45 days."
+    ],
+    "nextText": "Complice adds CNESST registration to your list of Québec rules and reminds you of it.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Quand faut-il s'inscrire à la CNESST au Québec?",
+    "description": "L'employeur québécois s'inscrit à la CNESST dans les 60 jours suivant la première journée de travail de sa première embauche, puis transmet sa déclaration des salaires avant le 15 mars de chaque année.",
+    "answer": "Dans les 60 jours suivant la première journée de travail de la première personne que vous embauchez. L'inscription ouvre votre dossier d'assurance en santé et en sécurité du travail, qui protège votre personnel en cas de lésion professionnelle. Vous pouvez vous inscrire jusqu'à 30 jours avant l'arrivée en poste. Après 60 jours, la CNESST exige des frais de retard d'inscription.",
+    "who": [
+      "Tout employeur qui a un établissement au Québec et au moins une personne à son service, à temps plein ou à temps partiel.",
+      "Certaines personnes travailleuses autonomes qui travaillent pour vous peuvent être traitées comme du personnel par la CNESST."
+    ],
+    "steps": [
+      "Notez la première journée de travail de votre première embauche : le délai de 60 jours commence ce jour-là.",
+      "Remplissez le questionnaire d'inscription en ligne de la CNESST, en décrivant votre entreprise et ses activités.",
+      "Conservez le numéro de dossier et l'unité de classification que la CNESST vous attribue; ils déterminent votre taux de prime.",
+      "Chaque année, transmettez votre déclaration des salaires avant le 15 mars, même pour une année sans salaire versé, et payez votre prime comme la CNESST le demande."
+    ],
+    "notes": [
+      "Une déclaration des salaires en retard entraîne une pénalité et des intérêts; quand la dernière personne à votre service part, la déclaration est due dans les 45 jours suivant son départ."
+    ],
+    "nextText": "Complice ajoute l'inscription à la CNESST à votre liste de règles québécoises et vous la rappelle.",
+    "nextButton": "Voir la règle"
+  }
+}

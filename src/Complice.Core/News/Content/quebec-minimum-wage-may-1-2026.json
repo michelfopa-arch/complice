@@ -1,0 +1,42 @@
+{
+  "slug": "quebec-minimum-wage-may-1-2026",
+  "slugFr": "salaire-minimum-quebec-1er-mai-2026",
+  "jurisdiction": "QC",
+  "kind": "change",
+  "date": "2026-05-01",
+  "published": "2026-12-13",
+  "send": false,
+  "obligations": [],
+  "guides": [],
+  "sources": [
+    { "en": "CNESST: Minimum wage in Québec", "fr": "CNESST : Salaire minimum au Québec", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-minimum" },
+    { "en": "CNESST: Wages of employees receiving tips", "fr": "CNESST : Salaire des personnes salariées au pourboire", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips" },
+    { "en": "Government of Québec news release, January 22, 2026 (in French)", "fr": "Communiqué du gouvernement du Québec, 22 janvier 2026", "url": "https://www.quebec.ca/nouvelles/actualites/details/le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1er-mai-2026-68123", "urlFr": "https://www.quebec.ca/nouvelles/actualites/details/le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1er-mai-2026-68123" }
+  ],
+  "en": {
+    "title": "Québec minimum wage: $16.60 an hour since May 1, 2026",
+    "summary": "The general minimum wage in Québec rose by $0.50 to $16.60 an hour on May 1, 2026. The rate for employees who receive tips rose by $0.40 to $13.30 an hour.",
+    "body": [
+      "Since May 1, 2026, the general minimum wage in Québec is $16.60 an hour, up from $16.10. The government announced the new rate on January 22, 2026.",
+      "The minimum wage for employees who receive tips, which applies only to certain jobs, is $13.30 an hour, up $0.40. The CNESST explains which jobs it covers."
+    ],
+    "steps": [
+      "Check that every hourly rate in your payroll is at least $16.60, or $13.30 where the tip rate applies.",
+      "Check the pay for hours worked since May 1, 2026, and correct any shortfall on the next pay.",
+      "Keep the pay records: the CNESST can ask for them."
+    ]
+  },
+  "fr": {
+    "title": "Salaire minimum au Québec : 16,60 $ l'heure depuis le 1er mai 2026",
+    "summary": "Le taux général du salaire minimum au Québec a augmenté de 0,50 $ pour atteindre 16,60 $ l'heure le 1er mai 2026. Le taux des personnes salariées au pourboire a augmenté de 0,40 $ pour atteindre 13,30 $ l'heure.",
+    "body": [
+      "Depuis le 1er mai 2026, le taux général du salaire minimum au Québec est de 16,60 $ l'heure, au lieu de 16,10 $. Le gouvernement a annoncé ce nouveau taux le 22 janvier 2026.",
+      "Le salaire minimum des personnes salariées au pourboire, qui vise seulement certains emplois, est de 13,30 $ l'heure, en hausse de 0,40 $. La CNESST précise les emplois visés."
+    ],
+    "steps": [
+      "Vérifiez que chaque taux horaire de votre paie est d'au moins 16,60 $, ou 13,30 $ là où le taux au pourboire s'applique.",
+      "Vérifiez la paie des heures travaillées depuis le 1er mai 2026 et corrigez tout écart à la prochaine paie.",
+      "Conservez les registres de paie : la CNESST peut les demander."
+    ]
+  }
+}

@@ -29,4 +29,7 @@ BEGIN
            [CaiNotifiedOn], [PeopleNotifiedOn], [Measures], [CreatedUtc]
     FROM [tenant].[PrivacyIncident] WHERE [TenantId] = @TenantId ORDER BY [PrivacyIncidentId];
     SELECT * FROM [tenant].[OwnPolicy] WHERE [TenantId] = @TenantId ORDER BY [OwnPolicyId];
+    SELECT a.[AcceptedUtc], u.[Email], a.[Kind], a.[Item], a.[TermsVersion], a.[Culture]
+    FROM [billing].[PurchaseAcceptance] a JOIN [auth].[AppUser] u ON u.[UserId] = a.[UserId]
+    WHERE a.[TenantId] = @TenantId ORDER BY a.[PurchaseAcceptanceId];
 END;

@@ -41,7 +41,7 @@ public static class Complaints
 
     /// <summary>The guide whose steps the kit shows, on each province's site.</summary>
     public static string GuideSlugFor(string jurisdiction) =>
-        jurisdiction == "QC" ? "quebec-harassment-complaint-next-steps" : "harassment-complaint-next-steps";
+        jurisdiction == "QC" ? "quebec-harassment-complaint" : "harassment-complaint-next-steps";
 
     /// <summary>The forms of a province's kit: Ontario keeps its five, Québec has its own six.</summary>
     public static IReadOnlyList<string> FormsFor(string jurisdiction) => jurisdiction == "QC" ? QuebecForms : Forms;

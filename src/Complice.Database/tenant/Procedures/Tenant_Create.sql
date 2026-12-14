@@ -1,5 +1,7 @@
 -- Creates the signed-in user's business with its setup answers, and links the user to it.
 -- @AnswersJson: [{"q":"headcount","o":"n6_19"}, ...]. Every active question needs a valid option.
+-- @HeardFrom: the optional "How did you hear about Complice?" answer (roadmap #57). An unknown code is ignored, and it
+-- is not kept for a client an accountant sets up (the business itself did not sign up).
 -- Returns the user, now with a TenantId.
 -- @AsClient = 1: an accountant sets up a client of their practice (roadmap #24) instead; the business has no owner
 -- until the accountant hands it over, and it opens for them (AppUser.CurrentClientTenantId).
@@ -13,7 +15,8 @@ CREATE PROCEDURE [tenant].[Tenant_Create]
     @PreferredCulture CHAR(2),
     @AnswersJson      NVARCHAR(MAX),
     @AsClient         BIT = 0,
-    @MaxClients       INT = 25
+    @MaxClients       INT = 25,
+    @HeardFrom        VARCHAR(20) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -22,6 +25,9 @@ BEGIN
     SET @LegalName = LTRIM(RTRIM(@LegalName));
     IF @LegalName IS NULL OR @LegalName = N''
         THROW 50023, N'NAME_REQUIRED', 1;
+
+    IF @AsClient = 1 OR @HeardFrom NOT IN ('search', 'ai_assistant', 'accountant', 'word_of_mouth', 'social', 'association', 'other')
+        SET @HeardFrom = NULL;
 
     IF NOT EXISTS (SELECT 1 FROM [rules].[Jurisdiction] WHERE [JurisdictionCode] = @JurisdictionCode AND [IsActive] = 1)
         THROW 50021, N'JURISDICTION_NOT_OPEN', 1;
@@ -54,8 +60,8 @@ BEGIN
         THROW 50020, N'USER_HAS_BUSINESS', 1;
     END;
 
-    INSERT INTO [tenant].[Tenant] ([JurisdictionCode], [LegalName], [PreferredCulture])
-    VALUES (@JurisdictionCode, @LegalName, @PreferredCulture);
+    INSERT INTO [tenant].[Tenant] ([JurisdictionCode], [LegalName], [PreferredCulture], [HeardFrom])
+    VALUES (@JurisdictionCode, @LegalName, @PreferredCulture, @HeardFrom);
     DECLARE @TenantId INT = SCOPE_IDENTITY();
 
     INSERT INTO [tenant].[TenantProfileAnswer] ([TenantId], [JurisdictionCode], [QuestionCode], [OptionCode], [AnsweredByUserId])

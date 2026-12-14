@@ -24,6 +24,8 @@
     <div class="alert alert-warning">@message</div>
 }
 
+<partial name="_LegalPending" />
+
 <div class="border rounded p-4 bg-white mb-4">
     @if (plan.CoveredBy is { } practiceName && plan.Status is not ("active" or "trialing" or "past_due"))
     {
@@ -85,6 +87,7 @@
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-month" value="month" checked /><label class="form-check-label" for="interval-month">@T["BillingMonthly", Model.Price(offer)]</label></div>
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-year" value="year" /><label class="form-check-label" for="interval-year">@T["BillingYearly", Model.Price(offer, BillingIntervals.Year)]</label></div>
                     </fieldset>
+                    <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Subscribe)" />
                     <button type="submit" class="btn text-white bg-brand">@T["BillingSubscribe", T["PlanName_" + offer]]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>
@@ -119,33 +122,32 @@
         }
         else
         {
-            <ul class="list-group mb-3">
-                @foreach (var policy in Model.ToBuy)
-                {
-                    <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span>
-                            @policy.Title(culture)
-                            @if (policy.IsRequired)
-                            {
-                                <span class="small text-danger-emphasis d-block">@T["PolicyRequired"]</span>
-                            }
-                        </span>
-                        <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
-                            <input type="hidden" name="code" value="@policy.TemplateCode" />
-                            <button type="submit" class="btn btn-sm btn-outline-secondary">
+            @* One form, one terms box: each button sends its policy code; "every policy" sends none. *@
+            <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
+                <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Once)" />
+                <ul class="list-group mb-3">
+                    @foreach (var policy in Model.ToBuy)
+                    {
+                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span>
+                                @policy.Title(culture)
+                                @if (policy.IsRequired)
+                                {
+                                    <span class="small text-danger-emphasis d-block">@T["PolicyRequired"]</span>
+                                }
+                            </span>
+                            <button type="submit" name="code" value="@policy.TemplateCode" class="btn btn-sm btn-outline-secondary">
                                 @T[policy.BoughtUpdatesUntil is null ? "OnceBuy" : "OnceBuyAgain", T["PriceOnePolicy"]]
                             </button>
-                        </form>
-                    </li>
-                }
-            </ul>
-            @if (Model.OfferAll)
-            {
-                <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
+                        </li>
+                    }
+                </ul>
+                @if (Model.OfferAll)
+                {
                     <button type="submit" class="btn text-white bg-brand">@T["OnceAll", Model.Policies.Count, T["PriceAllPolicies"]]</button>
-                </form>
-                <p class="small text-muted mt-2 mb-0">@T["OnceAllHint"]</p>
-            }
+                    <p class="small text-muted mt-2 mb-0">@T["OnceAllHint"]</p>
+                }
+            </form>
         }
     </section>
 }

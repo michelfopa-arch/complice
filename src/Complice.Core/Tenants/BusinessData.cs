@@ -79,7 +79,8 @@ public sealed class BusinessData(SqlConnectionFactory connections)
     /// </summary>
     public async Task<CreateBusinessResult> CreateAsync(
         int userId, string jurisdictionCode, string legalName, string culture,
-        IReadOnlyDictionary<string, string> answers, CancellationToken cancellationToken = default, bool asClient = false)
+        IReadOnlyDictionary<string, string> answers, CancellationToken cancellationToken = default, bool asClient = false,
+        string? heardFrom = null)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
         try
@@ -94,6 +95,7 @@ public sealed class BusinessData(SqlConnectionFactory connections)
                     AnswersJson = ToJson(answers),
                     AsClient = asClient,
                     Practices.MaxClients,
+                    HeardFrom = asClient ? null : Tenants.HeardFrom.Clean(heardFrom),
                 }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new CreateBusinessResult(CreateBusinessStatus.Created, user);
         }

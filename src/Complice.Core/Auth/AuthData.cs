@@ -69,6 +69,18 @@ public sealed class AuthData(SqlConnectionFactory connections)
     public Task<VerifyResult> VerifyLinkAsync(string linkToken, CancellationToken cancellationToken = default) =>
         VerifyAsync("auth.LoginCode_VerifyLink", new { LinkTokenHash = LoginCodes.HashLinkToken(linkToken) }, cancellationToken);
 
+    /// <summary>
+    /// Signs in with an email a provider (Google, Microsoft) has verified: the user with that email, created on first
+    /// sign-in exactly as an email code does. The caller must have normalized the email (<see cref="LoginCodes.TryNormalizeEmail"/>).
+    /// </summary>
+    public async Task<SignedInUser> SignInVerifiedEmailAsync(string email, string culture, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenAsync(cancellationToken);
+        return await connection.QuerySingleAsync<SignedInUser>(new CommandDefinition(
+            "auth.AppUser_SignInVerifiedEmail", new { Email = email, Culture = culture },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
     /// <summary>Reads a user again, for example to refresh the sign-in cookie after their business changed.</summary>
     public async Task<SignedInUser?> GetUserAsync(int userId, CancellationToken cancellationToken = default)
     {

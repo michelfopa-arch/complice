@@ -1,0 +1,42 @@
+{
+  "slug": "quebec-prevention-mechanisms-october-2025",
+  "slugFr": "mecanismes-de-prevention-quebec-octobre-2025",
+  "jurisdiction": "QC",
+  "kind": "change",
+  "date": "2025-10-01",
+  "published": "2026-12-13",
+  "send": false,
+  "obligations": ["prevention_action_plan", "hs_liaison_officer", "prevention_program", "hs_committee"],
+  "guides": ["quebec-prevention-program-or-action-plan", "quebec-harassment-policy"],
+  "sources": [
+    { "en": "CNESST news release, October 1, 2025: a new regulation for prevention (in French)", "fr": "CNESST, communiqué du 1er octobre 2025 : un nouveau règlement favorisant la prévention", "url": "https://www.cnesst.gouv.qc.ca/fr/salle-presse/communiques/nouveau-reglement-prevention", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/salle-presse/communiques/nouveau-reglement-prevention" },
+    { "en": "CNESST: Establishments with 19 workers or fewer, prevention and participation mechanisms (PDF, in French)", "fr": "CNESST : Établissements de 19 travailleurs ou moins, mécanismes de prévention et de participation (PDF)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-19-travailleurs-ou-moins.pdf", "urlFr": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-19-travailleurs-ou-moins.pdf" },
+    { "en": "CNESST: Establishments with 20 workers or more, prevention and participation mechanisms (PDF, in French)", "fr": "CNESST : Établissements de 20 travailleurs ou plus, mécanismes de prévention et de participation (PDF)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-20-travailleurs-plus_0.pdf", "urlFr": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-20-travailleurs-plus_0.pdf" }
+  ],
+  "en": {
+    "title": "Health and safety prevention rules for every Québec workplace, since October 1, 2025",
+    "summary": "Since October 1, 2025, every Québec workplace has a written prevention plan: an action plan with 19 workers or fewer, a prevention program with 20 or more, updated every year.",
+    "body": [
+      "On October 1, 2025, the Regulation respecting prevention and participation mechanisms in an establishment came into force, and the new prevention rules of the Act respecting occupational health and safety now apply to every workplace in Québec.",
+      "In an establishment with 19 workers or fewer, the employer must develop an action plan, apply it without delay and update it every year, and the workers designate a health and safety liaison officer. In an establishment with 20 workers or more, the employer must develop and apply a prevention program and set up a health and safety committee, and the workers designate a health and safety representative. The count is the number of workers in the establishment over a one-year period."
+    ],
+    "steps": [
+      "Count the workers in each establishment over one year to know whether you need an action plan or a prevention program.",
+      "Write the plan or program: the risks, including psychosocial risks, and the measures to eliminate or control them, with who does what and by when.",
+      "Put it into practice and update it at least once a year."
+    ]
+  },
+  "fr": {
+    "title": "Mécanismes de prévention en santé et en sécurité pour tous les milieux de travail du Québec, depuis le 1er octobre 2025",
+    "summary": "Depuis le 1er octobre 2025, chaque milieu de travail du Québec a un plan de prévention écrit : un plan d'action à 19 travailleuses et travailleurs ou moins, un programme de prévention à 20 ou plus, mis à jour chaque année.",
+    "body": [
+      "Le 1er octobre 2025, le Règlement sur les mécanismes de prévention et de participation en établissement est entré en vigueur, et les nouvelles modalités de la Loi sur la santé et la sécurité du travail s'appliquent désormais à l'ensemble des milieux de travail du Québec.",
+      "Dans un établissement de 19 travailleuses et travailleurs ou moins, l'employeur doit élaborer un plan d'action, l'appliquer sans délai et le mettre à jour chaque année, et le personnel désigne un agent de liaison en santé et en sécurité. Dans un établissement de 20 travailleuses et travailleurs ou plus, l'employeur doit élaborer et appliquer un programme de prévention et mettre en place un comité de santé et de sécurité, et le personnel désigne un représentant en santé et en sécurité. On compte les travailleuses et travailleurs de l'établissement sur une période d'un an."
+    ],
+    "steps": [
+      "Comptez les travailleuses et travailleurs de chaque établissement sur un an pour savoir s'il vous faut un plan d'action ou un programme de prévention.",
+      "Rédigez le plan ou le programme : les risques, y compris les risques psychosociaux, et les mesures pour les éliminer ou les contrôler, avec les responsables et les échéances.",
+      "Mettez-le en œuvre et mettez-le à jour au moins une fois par année."
+    ]
+  }
+}

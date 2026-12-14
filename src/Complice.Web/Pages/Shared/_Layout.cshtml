@@ -74,7 +74,7 @@
                         {
                             <li class="nav-item"><a class="nav-link" aria-current="@Current("/Guides/Index")" asp-page="/Guides/Index" asp-route-culture="@language"><icon name="book" />@T["NavGuides"]</a></li>
                         }
-                        @if (RequestJurisdiction.Get(Context) == "ON")
+                        @if (RequestJurisdiction.Get(Context) is "ON" or "QC")
                         {
                             <li class="nav-item"><a class="nav-link" aria-current="@Current("/News/Index")" asp-page="/News/Index" asp-route-culture="@language"><icon name="newspaper" />@T["NavNews"]</a></li>
                         }
@@ -108,6 +108,8 @@
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language" asp-route-topic="@(ViewData["ReportTopic"] as string ?? "bug")"
                    asp-route-from="@Context.Request.Path.Value" asp-fragment="contact">@T["ReportProblemLink"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Partners/Accountants" asp-route-culture="@language">@T["FooterAccountants"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Partners/SupportOrganizations" asp-route-culture="@language">@T["FooterSupportNetworks"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Privacy" asp-route-culture="@language">@T["LegalPrivacyTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Disclaimer" asp-route-culture="@language">@T["LegalDisclaimerTitle"]</a>

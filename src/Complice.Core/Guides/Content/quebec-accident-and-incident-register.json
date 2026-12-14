@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-accident-and-incident-register",
+  "slugFr": "registre-accidents-incidents-quebec",
+  "group": "situations",
+  "order": 14,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "first-aid" },
+  "obligations": ["first_aid"],
+  "sources": [
+    { "en": "CNESST: Register of accidents, incidents and first aid", "fr": "CNESST : Registre d'accidents, d'incidents et de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/publications/registre-accidents-incidents-et-premiers-secours.pdf" },
+    { "en": "CNESST: What the employer does after a work accident", "fr": "CNESST : Démarche de l'employeur lors d'un accident du travail", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/demarche-lemployeur-lors-dun-accident-travail" },
+    { "en": "Act respecting industrial accidents and occupational diseases, section 280", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 280", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" },
+    { "en": "Regulation respecting minimum standards of first aid and first-aid services, section 15", "fr": "Règlement sur les normes minimales de premiers secours et de premiers soins, article 15", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010" }
+  ],
+  "en": {
+    "title": "Accident and incident register in Québec: what must I record?",
+    "description": "A Québec employer records in a register the work accidents that do not keep the worker off work beyond the day of the injury, and the first aid given. The CNESST strongly recommends recording incidents too.",
+    "answer": "Keep a register of accidents, incidents and first aid. The law requires you to record the work accidents in your establishment that do not keep the worker from their job beyond the day of the injury, and to have the worker sign to confirm the accident and its date. The first aider who helps an injured worker fills in the register. Record near misses as well: the CNESST strongly recommends it to prevent accidents.",
+    "who": [
+      "Every Québec employer, from the first worker.",
+      "Serious accidents (a death, the loss of a limb or its use, a major trauma, several workers off for more than a working day, or major material damage) must also be reported to the CNESST as quickly as possible."
+    ],
+    "steps": [
+      "Use the CNESST register or your own form, and keep it in a visible place, near the first aid kit.",
+      "For each event, record the person's name, the date, the time, the exact place, what happened, the injury or illness and the first aid given.",
+      "Have the entry signed by the first aider and the person who was helped.",
+      "Write down the corrective measures taken after the accident or incident, and review them in your action plan or prevention program.",
+      "Give the worker a copy of their entry if they ask, and show the register to the CNESST on request."
+    ],
+    "notes": [
+      "If the worker cannot finish the day, you pay the day of the accident in full; for an absence, the CNESST has its own forms and time limits."
+    ],
+    "nextText": "Complice adds first aid and its register to your list of Québec rules.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Registre des accidents et incidents au Québec : quoi y inscrire?",
+    "description": "L'employeur québécois inscrit dans un registre les accidents du travail qui n'empêchent pas la personne de travailler au-delà de la journée de la lésion, et les premiers secours donnés. La CNESST recommande fortement d'y inscrire aussi les incidents.",
+    "answer": "Tenez un registre d'accidents, d'incidents et de premiers secours. La loi vous oblige à y inscrire les accidents du travail survenus dans votre établissement qui ne rendent pas la travailleuse ou le travailleur incapable d'exercer son emploi au-delà de la journée de la lésion, et à faire signer la personne pour confirmer l'accident et sa date. La personne secouriste qui intervient remplit le registre. Inscrivez aussi les incidents : la CNESST le recommande fortement pour prévenir les accidents.",
+    "who": [
+      "Tout employeur québécois, dès la première embauche.",
+      "Les accidents graves (un décès, la perte d'un membre ou de son usage, un traumatisme important, plusieurs personnes absentes plus d'une journée de travail ou des dommages matériels importants) doivent aussi être déclarés à la CNESST le plus rapidement possible."
+    ],
+    "steps": [
+      "Utilisez le registre de la CNESST ou votre propre modèle, et gardez-le dans un endroit bien visible, près de la trousse de premiers secours.",
+      "Pour chaque événement, inscrivez le nom de la personne, la date, l'heure, le lieu précis, la description de l'événement, la blessure ou le malaise et les premiers secours donnés.",
+      "Faites signer l'inscription par la personne secouriste et par la personne secourue.",
+      "Notez les mesures correctrices prises après l'accident ou l'incident, et revoyez-les dans votre plan d'action ou votre programme de prévention.",
+      "Remettez à la personne une copie de son inscription si elle le demande, et présentez le registre à la CNESST sur demande."
+    ],
+    "notes": [
+      "Si la personne ne peut pas terminer sa journée, vous payez la journée de l'accident en entier; pour une absence, la CNESST a ses propres formulaires et délais."
+    ],
+    "nextText": "Complice ajoute les premiers secours et leur registre à votre liste de règles québécoises.",
+    "nextButton": "Voir la règle"
+  }
+}

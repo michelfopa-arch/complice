@@ -1,9 +1,9 @@
 {
   "jurisdiction": "QC",
-  "slug": "quebec-harassment-complaint-next-steps",
-  "slugFr": "plainte-harcelement-quebec-etapes",
+  "slug": "quebec-harassment-complaint",
+  "slugFr": "plainte-harcelement-quebec",
   "group": "situations",
-  "order": 9,
+  "order": 13,
   "updated": "2026-12-13",
   "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
   "obligations": ["harassment_policy"],
@@ -11,7 +11,7 @@
     { "en": "Act respecting labour standards, sections 81.18 to 81.20 and 123.6 to 123.16", "fr": "Loi sur les normes du travail, articles 81.18 à 81.20 et 123.6 à 123.16", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
     { "en": "CNESST: Psychological harassment prevention and complaint policy (required content, keeping documents at least 2 years)", "fr": "CNESST : Politique de prévention et de prise en charge du harcèlement psychologique (contenu exigé, conservation d'au moins 2 ans)", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement" },
     { "en": "CNESST: Help writing a harassment prevention policy (handling a complaint)", "fr": "CNESST : Aide à la rédaction d'une politique de prévention du harcèlement (prise en charge d'une plainte)", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement/aide-redaction-politique-prevention-harcelement" },
-    { "en": "CNESST: Complaint concerning psychological or sexual harassment", "fr": "CNESST : Plainte pour harcèlement psychologique ou sexuel (page en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-psychological-or-sexual" },
+    { "en": "CNESST: Complaint concerning psychological or sexual harassment", "fr": "CNESST : Plainte pour harcèlement psychologique ou sexuel", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-psychological-or-sexual", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-harcelement-psychologique-sexuel" },
     { "en": "CNESST interpretation guide: section 123.7 (2-year time limit)", "fr": "Guide d'interprétation de la CNESST : article 123.7, délai de 2 ans (page en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-v-recourses-section-98-135/division-ii-recourse-against-psychological/section-1237" },
     { "en": "CNESST: Complaint concerning a prohibited practice (reprisals, 45 days)", "fr": "CNESST : Plainte pour pratique interdite, représailles, 45 jours (page en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice" }
   ],

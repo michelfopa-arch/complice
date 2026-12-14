@@ -7,8 +7,8 @@ public static class SecurityHeaders
 {
     /// <summary>
     /// Content security policy: scripts, styles, fonts and images come from this site only, with no inline script or style
-    /// (pages use classes and wwwroot/js/page.js). Forms may lead to Stripe, because the billing buttons post here and are
-    /// then sent on to Stripe Checkout or the Stripe customer portal. No site may show these pages in a frame.
+    /// (pages use classes and wwwroot/js/page.js). Forms may lead to Stripe (the billing buttons post here and are
+    /// then sent on to Stripe Checkout or the customer portal) and to Google or Microsoft (sign-in buttons). No site may show these pages in a frame.
     /// </summary>
     /// <param name="development">Adds the websocket that "dotnet watch" uses to refresh the browser.</param>
     public static string ContentSecurityPolicy(bool development = false) => string.Join("; ",
@@ -21,7 +21,8 @@ public static class SecurityHeaders
         "object-src 'none'",
         "base-uri 'self'",
         "frame-ancestors 'none'",
-        "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
+        // The sign-in buttons post here and are sent on to Google or Microsoft (docs/design/sign-in-providers.md).
+        "form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://accounts.google.com https://login.microsoftonline.com https://login.live.com",
         "upgrade-insecure-requests");
 
     /// <summary>The headers every response carries, with their values.</summary>

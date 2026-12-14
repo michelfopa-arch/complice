@@ -1,0 +1,57 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-health-and-safety-liaison-officer",
+  "slugFr": "agent-de-liaison-sante-securite-quebec",
+  "group": "policies",
+  "order": 12,
+  "updated": "2026-12-13",
+  "next": { "page": "/Obligations/Detail", "slug": "hs-liaison-officer" },
+  "obligations": ["hs_liaison_officer", "prevention_action_plan"],
+  "sources": [
+    { "en": "CNESST: Health and safety liaison officer", "fr": "CNESST : Agent de liaison en santé et en sécurité", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-participation/agent-liaison-sante-securite" },
+    { "en": "Québec: New prevention regulation from October 1, 2025", "fr": "Québec : un nouveau règlement favorisant la prévention dès le 1er octobre 2025", "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137" },
+    { "en": "Act respecting occupational health and safety", "fr": "Loi sur la santé et la sécurité du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1" }
+  ],
+  "en": {
+    "title": "Health and safety liaison officer: who needs one in Québec?",
+    "description": "Under the modernized Québec health and safety regime, an establishment with 19 workers or fewer during the year has a health and safety liaison officer, chosen by the workers, who helps with the action plan.",
+    "answer": "Every establishment with 19 workers or fewer during the year needs a health and safety liaison officer. The workers choose the person, not the employer. The liaison officer passes health and safety information between you and the staff, helps with the action plan and may make written recommendations, to which you answer within 30 days.",
+    "who": [
+      "Every Québec establishment with 19 workers or fewer during the year, under the prevention and participation mechanisms in force since October 1, 2025.",
+      "Any worker may be chosen: full-time, part-time, occasional or seasonal."
+    ],
+    "steps": [
+      "Tell your staff that they must choose a liaison officer; if several people are interested, they decide by consensus or vote, and if only one comes forward, that person is named.",
+      "If nobody volunteers, take the necessary steps, for example by explaining their health and safety role to your staff.",
+      "Have the liaison officer take the CNESST health and safety liaison officer training.",
+      "Let the liaison officer leave their work for the time the role needs, with normal pay, give them what they reasonably need, and answer their written recommendations within 30 days.",
+      "Do not dismiss, suspend, transfer or penalize the liaison officer for doing the role."
+    ],
+    "notes": [
+      "The liaison officer may complain to the CNESST about a dangerous situation, or when a written recommendation gets no answer within 30 days."
+    ],
+    "nextText": "Complice adds the liaison officer and the action plan to your list of Québec rules.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Agent de liaison en santé et en sécurité : qui en a besoin au Québec?",
+    "description": "Selon le régime de santé et de sécurité modernisé, un établissement de 19 travailleuses et travailleurs ou moins au cours de l'année a un agent de liaison en santé et en sécurité, désigné par le personnel.",
+    "answer": "Tout établissement de 19 travailleuses et travailleurs ou moins au cours de l'année doit avoir un agent de liaison en santé et en sécurité. C'est le personnel qui désigne la personne, pas l'employeur. Cette personne fait circuler l'information en santé et en sécurité entre vous et le personnel, collabore au plan d'action et peut faire des recommandations écrites, auxquelles vous répondez dans les 30 jours.",
+    "who": [
+      "Tout établissement québécois de 19 travailleuses et travailleurs ou moins au cours de l'année, selon les mécanismes de prévention et de participation en vigueur depuis le 1er octobre 2025.",
+      "Toute personne du personnel peut être désignée : à temps plein, à temps partiel, occasionnelle ou saisonnière."
+    ],
+    "steps": [
+      "Informez le personnel qu'il doit désigner un agent de liaison en santé et en sécurité; si plusieurs personnes sont intéressées, la désignation se fait par consensus ou par vote, et si une seule se présente, elle est nommée.",
+      "Si personne ne se porte volontaire, prenez les moyens nécessaires, par exemple en expliquant au personnel son rôle en santé et en sécurité.",
+      "Faites suivre à la personne désignée la formation de la CNESST pour les agents de liaison en santé et en sécurité.",
+      "Permettez-lui de s'absenter de son travail le temps nécessaire, avec son salaire habituel, fournissez-lui ce qui est raisonnablement nécessaire et répondez à ses recommandations écrites dans les 30 jours.",
+      "Ne la congédiez pas, ne la suspendez pas, ne la déplacez pas et ne lui imposez aucune sanction parce qu'elle exerce ce rôle."
+    ],
+    "notes": [
+      "La personne désignée peut porter plainte à la CNESST pour une situation dangereuse, ou si une recommandation écrite reste sans réponse après 30 jours."
+    ],
+    "nextText": "Complice ajoute l'agent de liaison et le plan d'action à votre liste de règles québécoises.",
+    "nextButton": "Voir la règle"
+  }
+}

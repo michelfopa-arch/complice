@@ -17,7 +17,8 @@
 <h3 class="h6">People who use an account</h3>
 <ul>
     <li>Email address, name if given, preferred language, role (owner, manager or accountant), and for an accountant the name of their practice and its clients, when the account was created and last used.</li>
-    <li>The business's legal name and its answers to the questions about the business (for example its number of employees).</li>
+    <li>If you choose “Continue with Google” or “Continue with Microsoft” instead of an email code: Google or Microsoft confirms your email address to us, and that is all we keep. We do not keep your name, photo, contacts or any key to your Google or Microsoft account. Using that option is up to you; the email code always works.</li>
+    <li>The business's legal name and its answers to the questions about the business (for example its number of employees) and, if it chooses to answer, how it heard about Complice. We count these answers together to learn which ways of finding Complice work.</li>
     <li>What the business records: rules marked as done, adopted policies, notes, files and photos it uploads. For a harassment complaint, only a reference chosen by the owner and the date of each step: no names and no details.</li>
     <li>Billing: plan and subscription status, and the customer number given by Stripe. Stripe collects the payment card; we never see the full card number.</li>
 </ul>
@@ -51,6 +52,7 @@
 <h2 class="h5">5. Who processes it for us, and where</h2>
 <ul>
     <li><strong>Microsoft Azure</strong> hosts the app, the files and the email sending service in its Canada Central region (Toronto), and the database in its Canada East region (Québec City), with backup copies in Canada.@(qc ? " Part of this is outside Québec: before personal information is communicated outside Québec, we assess whether it will be adequately protected, as the law requires." : "")</li>
+    <li><strong>Google and Microsoft</strong>, only if you sign in with them: you sign in on their site, under their own privacy policies, and they learn that you use Complice. They are not our service providers and receive nothing else from us.</li>
     <li><strong>Stripe</strong> processes payments. Stripe may store and process information outside Canada, including in the United States, where it may be accessible to authorities under local law.</li>
 </ul>
 <p>These providers act on our instructions and must protect the information. We share personal information with no one else, unless the law requires it.</p>
@@ -71,7 +73,7 @@
 </table>
 
 <h2 class="h5">7. How we protect it</h2>
-<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords, and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. @(qc ? "We keep a register of confidentiality incidents. If an incident presents a risk of serious injury, we promptly notify the Commission d'accès à l'information and the people affected, as the law requires." : "If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.")</p>
+<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords (or, if you choose, your Google or Microsoft account), and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. @(qc ? "We keep a register of confidentiality incidents. If an incident presents a risk of serious injury, we promptly notify the Commission d'accès à l'information and the people affected, as the law requires." : "If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.")</p>
 
 <h2 class="h5">8. Your rights</h2>
 @if (qc)

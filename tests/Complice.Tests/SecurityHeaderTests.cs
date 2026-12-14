@@ -16,7 +16,7 @@ public class SecurityHeaderTests
         Assert.Contains("style-src 'self'", csp);
         Assert.Contains("frame-ancestors 'none'", csp);
         Assert.Contains("object-src 'none'", csp);
-        Assert.Contains("form-action 'self' https://checkout.stripe.com https://billing.stripe.com", csp);
+        Assert.Contains("form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://accounts.google.com https://login.microsoftonline.com https://login.live.com", csp);
         Assert.DoesNotContain("unsafe", csp);
         Assert.DoesNotContain("ws:", csp);
         Assert.Contains("connect-src 'self' ws: wss:", SecurityHeaders.ContentSecurityPolicy(development: true));

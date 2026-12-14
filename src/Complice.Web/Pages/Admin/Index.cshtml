@@ -6,6 +6,8 @@
     var o = Model.Overview!;
     var culture = Model.Culture;
     string When(DateTime utc) => utc.ToLongText();
+    // "3 (30%)" in English, "3 (30 %)" in French: how many of the row's sign-ups, and the rate.
+    string Rate(int part, int whole) => T["AdminRate", part, Complice.Core.Admin.FunnelRow.Percent(part, whole) ?? 0].Value;
     var openErrors = Model.Errors.Count(e => e.IsOpen);
     string[] events = ["account.created", "tool.used", "policy.adopted", "policy.updated", "ack.signed", "subscription.started", "subscription.canceled"];
 }
@@ -69,6 +71,62 @@
     </div>
 </section>
 
+<section class="mb-5" id="funnel">
+    <h2 class="h5">@T["AdminFunnelTitle"]</h2>
+    <p class="small text-muted">@T["AdminFunnelHelp"]</p>
+    @if (Model.Funnel.ByMonth.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle small" id="funnel-months">
+                        <thead><tr>
+                            <th scope="col">@T["AdminColMonth"]</th><th scope="col" class="text-end">@T["AdminColSignUps"]</th>
+                            <th scope="col" class="text-end">@T["AdminColActivated"]</th><th scope="col" class="text-end">@T["AdminColPaid"]</th>
+                        </tr></thead>
+                        <tbody>
+                            @foreach (var m in Model.Funnel.ByMonth)
+                            {
+                                <tr>
+                                    <th scope="row">@m.Month.ToString("MMMM yyyy", System.Globalization.CultureInfo.CurrentCulture)</th>
+                                    <td class="text-end">@m.SignUps</td>
+                                    <td class="text-end">@Rate(m.Activated, m.SignUps)</td>
+                                    <td class="text-end">@Rate(m.Paid, m.SignUps)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle small" id="funnel-sources">
+                        <thead><tr>
+                            <th scope="col">@T["AdminColHeardFrom"]</th><th scope="col" class="text-end">@T["AdminColSignUps"]</th>
+                            <th scope="col" class="text-end">@T["AdminColActivated"]</th><th scope="col" class="text-end">@T["AdminColPaid"]</th>
+                        </tr></thead>
+                        <tbody>
+                            @foreach (var s in Model.Funnel.BySource)
+                            {
+                                <tr>
+                                    <th scope="row">@(s.HeardFrom is { } code ? T["HeardFrom_" + code] : T["AdminHeardFromNone"])</th>
+                                    <td class="text-end">@s.SignUps</td>
+                                    <td class="text-end">@Rate(s.Activated, s.SignUps)</td>
+                                    <td class="text-end">@Rate(s.Paid, s.SignUps)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
 <section class="mb-5" id="businesses">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
         <h2 class="h5 mb-0">@T["AdminBusinessesTitle"]</h2>
@@ -84,6 +142,7 @@
                 <th scope="col">@T["AdminColBusiness"]</th><th scope="col">@T["AdminColOwner"]</th><th scope="col">@T["AdminColPlan"]</th>
                 <th scope="col" class="text-end">@T["AdminColUsers"]</th><th scope="col" class="text-end">@T["AdminColEmployees"]</th>
                 <th scope="col">@T["AdminColCreated"]</th><th scope="col">@T["AdminColLastSignIn"]</th>
+                <th scope="col">@T["AdminColExtendTrial"]</th>
             </tr></thead>
             <tbody>
                 @foreach (var b in Model.Businesses)
@@ -117,6 +176,22 @@
                         <td class="text-end">@b.Employees</td>
                         <td>@When(b.CreatedUtc)</td>
                         <td>@(b.LastSignInUtc is { } last ? When(last) : "—")</td>
+                        <td>
+                            @if (b.ClosedUtc is null && b.Access != "paid")
+                            {
+                                <form method="post" asp-page-handler="ExtendTrial" asp-route-culture="@culture" asp-route-search="@Model.Search" class="d-flex gap-1 extend-trial">
+                                    <input type="hidden" name="id" value="@b.TenantId" />
+                                    <label class="visually-hidden" for="days-@b.TenantId">@T["AdminExtendDays", b.LegalName]</label>
+                                    <select id="days-@b.TenantId" name="days" class="form-select form-select-sm">
+                                        @foreach (var days in new[] { 7, 14, 28, 56, 90 })
+                                        {
+                                            <option value="@days" selected="@(days == 28)">@T["AdminDays", days]</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary text-nowrap">@T["AdminExtend"]</button>
+                                </form>
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>
@@ -125,6 +200,26 @@
     @if (Model.Businesses.Count == 0)
     {
         <p class="text-muted small">@T["AdminNone"]</p>
+    }
+</section>
+
+<section class="mb-5" id="activity">
+    <h2 class="h5">@T["AdminActivityTitle"]</h2>
+    @if (Model.Activity.Count == 0)
+    {
+        <p class="text-muted small">@T["AdminNone"]</p>
+    }
+    else
+    {
+        <ul class="list-unstyled small">
+            @foreach (var a in Model.Activity)
+            {
+                <li class="border-bottom py-1">
+                    <span class="text-muted">@When(a.CreatedUtc)</span> ·
+                    @T["AdminActivityTrialExtended", a.OperatorEmail, a.LegalName ?? "—", a.TenantId, a.Days, When(a.PreviousEndsUtc), When(a.TrialEndsUtc)]
+                </li>
+            }
+        </ul>
     }
 </section>
 
