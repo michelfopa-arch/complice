@@ -62,6 +62,91 @@ public class ComplaintStepTests
     }
 }
 
+/// <summary>
+/// The Québec complaint kit (roadmap #70): its own guide, forms and letters on the Québec site only, complete in French
+/// and English, gender-neutral French. Ontario keeps its five forms and its Ontario guide.
+/// </summary>
+public class QuebecComplaintKitTests
+{
+    private static readonly Complice.Core.Guides.GuideLibrary Guides = new();
+
+    private static string Root()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Complice.slnx"))) dir = dir.Parent;
+        Assert.NotNull(dir);
+        return dir!.FullName;
+    }
+
+    private static string Partial(string name) => File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "App", name));
+
+    [Fact]
+    public void Quebec_has_its_own_forms_with_the_acknowledgement_and_Ontario_never_gets_them()
+    {
+        Assert.Equal(["complaint", "acknowledgement", "interview", "results-complainant", "results-respondent", "file-checklist"], Complaints.FormsFor("QC"));
+        Assert.True(Complaints.IsForm("acknowledgement", "QC"));
+        Assert.False(Complaints.IsForm("acknowledgement", "ON"));
+        Assert.False(Complaints.IsForm("acknowledgement"));
+        Assert.Equal(Complaints.Forms, Complaints.FormsFor("ON"));
+    }
+
+    [Fact]
+    public void Each_site_shows_the_steps_of_its_own_province()
+    {
+        var quebec = Guides.Find(Complaints.GuideSlugFor("QC"), "QC");
+        Assert.NotNull(quebec);
+        Assert.Equal("plainte-harcelement-quebec-etapes", quebec!.SlugFr);
+        Assert.Null(Guides.Find(Complaints.GuideSlugFor("QC"), "ON"));    // never on the Ontario domain
+        Assert.Null(Guides.Find(Complaints.GuideSlugFor("ON"), "QC"));    // Ontario guidance never on the Québec site
+        Assert.NotNull(Guides.Find(Complaints.GuideSlugFor("ON"), "ON"));
+    }
+
+    [Fact]
+    public void The_Quebec_guide_gives_the_law_and_the_CNESST_dates_in_both_languages_from_Quebec_sources()
+    {
+        var guide = Guides.Find("quebec-harassment-complaint-next-steps", "QC")!;
+        Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/", s.Url));
+        Assert.Contains("81.19", guide.Fr.Answer);
+        Assert.Contains("81.19", guide.En.Answer);
+        Assert.Contains(guide.Fr.Notes!, n => n.Contains("2 ans suivant la dernière manifestation") && n.Contains("123.7"));
+        Assert.Contains(guide.En.Notes!, n => n.Contains("2 years of the last incident") && n.Contains("123.7"));
+        Assert.Contains(guide.Fr.Notes!, n => n.Contains("45 jours"));
+        Assert.Contains(guide.Fr.Steps, s => s.Contains("au moins 2 ans"));
+        Assert.Contains(guide.En.Steps, s => s.Contains("at least 2 years"));
+        Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer + string.Join(" ", guide.Fr.Steps.Concat(guide.En.Steps)));
+        var french = string.Join("\n", new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes!));
+        Assert.Empty(GenderNeutralFrenchTests.Problems("guide", french));
+    }
+
+    [Fact]
+    public void The_Quebec_numbers_follow_the_CNESST()
+    {
+        Assert.Equal((2, 2, 45), (Complaints.QuebecKeepYears, Complaints.QuebecCnesstYears, Complaints.QuebecReprisalDays));
+        var closed = new ComplaintCase { ReceivedOn = new(2026, 9, 1), ResultsSentOn = new(2026, 11, 2) };
+        Assert.Equal(new DateOnly(2028, 11, 2), closed.KeepUntilQuebec);
+        Assert.Null(new ComplaintCase { ReceivedOn = new(2026, 9, 1) }.KeepUntilQuebec);
+    }
+
+    [Fact]
+    public void Each_Quebec_form_exists_in_French_and_English_and_the_French_is_gender_neutral()
+    {
+        var fr = Partial("_ComplaintFormQuebecFr.cshtml");
+        var en = Partial("_ComplaintFormQuebecEn.cshtml");
+        foreach (var code in Complaints.QuebecForms.Where(c => c != "file-checklist"))   // the checklist is the default case
+        {
+            Assert.Contains($"case \"{code}\":", fr);
+            Assert.Contains($"case \"{code}\":", en);
+        }
+        Assert.Contains("Accusé de réception", fr);
+        Assert.Contains("Acknowledgement of receipt", en);
+        Assert.Contains("CNESST", fr);
+        Assert.DoesNotContain("Ontario", fr + en);
+        Assert.DoesNotContain("32.0.7", fr + en);
+        var text = System.Text.RegularExpressions.Regex.Replace(fr, @"@\w+[^\s<]*|\b(Line|Box|Check)\(", " ");
+        Assert.Empty(GenderNeutralFrenchTests.Problems("_ComplaintFormQuebecFr", text));
+    }
+}
+
 /// <summary>Complaint cases in the database, for a new test business each time: owner only, paid only, dates checked.</summary>
 public class ComplaintDataTests : IAsyncLifetime
 {

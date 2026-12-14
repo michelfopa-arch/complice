@@ -1,0 +1,137 @@
+@model Complice.Web.Pages.App.ComplaintFormModel
+@using Complice.Core.Complaints
+@{
+    // The forms and letters of the Québec complaint kit, in English (roadmap #70), under the Act respecting labour
+    // standards (ss. 81.18 to 81.20, 123.6 and 123.7) and the CNESST page on the prevention and complaint policy.
+    // Keep in step with _ComplaintFormQuebecFr, which comes first.
+    void Line(string label, string? value = null)
+    {
+        <div class="row g-2 align-items-end mb-2">
+            <div class="col-sm-4 small fw-semibold">@label</div>
+            <div class="col-sm-8">@if (value is null) { <div class="fill-line"></div> } else { <div class="fill-line pt-1">@value</div> }</div>
+        </div>
+    }
+    void Box(string label, string? hint = null, bool tall = false)
+    {
+        <div class="mb-3">
+            <div class="small fw-semibold">@label</div>
+            @if (hint is not null) { <div class="small text-muted">@hint</div> }
+            <div class="fill-box @(tall ? "tall" : "")"></div>
+        </div>
+    }
+    void Check(string text)
+    {
+        <li class="mb-2"><span class="check-box" aria-hidden="true"></span>@text <span class="text-muted small">— date: ____________</span></li>
+    }
+    var business = Model.BusinessName;
+    var blank = new string('_', 24);
+}
+@switch (Model.Code)
+{
+    case "complaint":
+        <h1 class="h4">Psychological or sexual harassment complaint or report</h1>
+        <p class="small">Fill in what you can: you do not need every detail to complain. Give the form to the person named in the business's harassment prevention and complaint policy. You may also complain or report out loud.</p>
+        Line("Business", business); Line("Reference (no names)", Model.Reference); Line("Date received", Model.Received);
+        <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Complaint (it is happening to me) <span class="check-box ms-3" aria-hidden="true"></span>Report (I witnessed it)</div>
+        <h2>Person making the complaint or report</h2>
+        Line("Name"); Line("Job title"); Line("Phone or email");
+        <h2>Person or people the complaint is about</h2>
+        Line("Name or description"); Line("Role (co-worker, someone in authority, owner, customer, supplier, other)");
+        <h2>What happened</h2>
+        Box("Describe what was said or done, when and where. One event per paragraph, with dates if you can.", null, true);
+        Line("Date of the last incident"); Box("Witnesses: who saw or heard it, and how to reach them"); Box("Documents or other proof (messages, emails, photos, notes)"); Box("What would you like to happen? (optional)");
+        <h2>What happens next</h2>
+        <p class="small">The business will give you an acknowledgement of receipt and handle the situation under its policy, as soon as possible. Information is kept confidential, except where it is needed to handle the complaint, to stop the harassment, or as the law requires. No reprisals are tolerated against anyone who complains, reports or helps with a complaint.</p>
+        <p class="small">You may also, at any time, file a written complaint with the CNESST within @Complaints.QuebecCnesstYears years of the last incident of harassment (Act respecting labour standards, ss. 123.6 and 123.7). A unionized employee contacts the union.</p>
+        Line("Signature of the person complaining"); Line("Date"); Line("Received by (name and signature)"); Line("Date received");
+        break;
+
+    case "acknowledgement":
+        <h1 class="h4">Acknowledgement of receipt of your complaint</h1>
+        <p class="small text-muted">Give this to the person who complained or reported, as soon as possible after receiving it. A copy goes in the confidential file.</p>
+        Line("Date"); Line("To"); Line("Re: your complaint received on", Model.Received); Line("Reference", Model.Reference);
+        <p>We have received your complaint or report of psychological or sexual harassment. Thank you for telling us.</p>
+        <p>Your complaint will be handled as soon as possible, under the psychological harassment prevention and complaint policy of @(string.IsNullOrWhiteSpace(business) ? blank : business).</p>
+        Line("Person named to handle your complaint"); Line("How to reach them");
+        Box("Next steps planned (for example: a meeting, mediation, an investigation by someone inside or outside the business)");
+        Box("Support or protection offered in the meantime (if any)");
+        <p>What you tell us is kept confidential, except where it is needed to handle the complaint, to stop the harassment, or as the law requires. No reprisals will be tolerated against you or against anyone who helps with the complaint. If you believe you are facing reprisals, or the behaviour continues, tell us right away.</p>
+        <p>You may also, at any time, file a written complaint with the Commission des normes, de l’équité, de la santé et de la sécurité du travail (CNESST) within @Complaints.QuebecCnesstYears years of the last incident of harassment.</p>
+        Line("Name and title"); Line("Signature");
+        break;
+
+    case "interview":
+        <h1 class="h4">Investigation interview notes</h1>
+        Line("Business", business); Line("Reference (no names)", Model.Reference);
+        Line("Person interviewed");
+        <div class="mb-2 small"><span class="check-box" aria-hidden="true"></span>Person who complained <span class="check-box ms-3" aria-hidden="true"></span>Person complained about <span class="check-box ms-3" aria-hidden="true"></span>Witness</div>
+        Line("Date, time and place"); Line("Interviewer"); Line("Others present (support person, interpreter)");
+        <h2>Said at the start</h2>
+        <ul class="small">
+            <li>Why we are meeting, and that no conclusion has been reached.</li>
+            <li>What is said is kept confidential, except where needed for the investigation, the measures to take, or the law.</li>
+            <li>No reprisals are tolerated against anyone who takes part in good faith. Please do not discuss the interview with others.</li>
+            <li>The person complained about will hear each allegation and be able to answer it.</li>
+        </ul>
+        <h2>Questions and answers</h2>
+        Box("Write the questions asked and the answers, in the person's own words where you can.", null, true); Box("More notes", null, true);
+        Line("Documents received"); Line("Follow-up needed"); Line("Interviewer's signature and date"); Line("Person interviewed: read and signed (optional)");
+        break;
+
+    case "results-complainant":
+        <h1 class="h4">Conclusions: letter to the person who complained</h1>
+        <p class="small text-muted">Give a summary of the conclusions and what follows; the full investigation report does not have to be given. Keep a copy in the confidential file.</p>
+        Line("Date"); Line("To"); Line("Re: your complaint received on", Model.Received); Line("Reference", Model.Reference);
+        <p>We have finished handling your complaint of psychological or sexual harassment@(Model.Ended is { } ended ? $" (investigation ended on {ended})" : "").</p>
+        <p class="mb-1">We conclude that the complaint is:</p>
+        <ul class="list-unstyled ms-2">
+            <li><span class="check-box" aria-hidden="true"></span>founded</li>
+            <li><span class="check-box" aria-hidden="true"></span>partly founded</li>
+            <li><span class="check-box" aria-hidden="true"></span>not founded</li>
+        </ul>
+        Box("Summary of the conclusions"); Box("Measures taken or planned to stop the harassment and prevent it from happening again (if any)");
+        <p>No reprisals will be tolerated. If the behaviour continues, or you believe you are facing reprisals, tell @blank right away. We will follow up with you on ____________.</p>
+        <p>You may also file a written complaint with the CNESST within @Complaints.QuebecCnesstYears years of the last incident of harassment.</p>
+        Line("Name and title"); Line("Signature");
+        break;
+
+    case "results-respondent":
+        <h1 class="h4">Conclusions: letter to the person complained about</h1>
+        <p class="small text-muted">Send this when the person complained about works for the business. Keep a copy in the confidential file.</p>
+        Line("Date"); Line("To"); Line("Re: the complaint received on", Model.Received); Line("Reference", Model.Reference);
+        <p>We have finished handling the complaint of psychological or sexual harassment made about you@(Model.Ended is { } endedOn ? $" (investigation ended on {endedOn})" : "").</p>
+        <p class="mb-1">We conclude that the complaint is:</p>
+        <ul class="list-unstyled ms-2">
+            <li><span class="check-box" aria-hidden="true"></span>founded</li>
+            <li><span class="check-box" aria-hidden="true"></span>partly founded</li>
+            <li><span class="check-box" aria-hidden="true"></span>not founded</li>
+        </ul>
+        Box("Summary of the conclusions"); Box("Measures concerning you (if any)");
+        <p>Any reprisal against the person who complained or against witnesses is prohibited and will lead to further action. Please keep this matter confidential.</p>
+        Line("Name and title"); Line("Signature");
+        break;
+
+    default:
+        <h1 class="h4">Complaint file checklist</h1>
+        Line("Business", business); Line("Reference (no names)", Model.Reference); Line("Date received", Model.Received);
+        <ul class="list-unstyled mt-3">
+            @{
+                Check("Complaint or report received by the person named in the policy, and written down (complaint form).");
+                Check("Acknowledgement of receipt given to the person who complained.");
+                Check("Safety and support considered right away: temporary measures if needed (separate schedules or locations), without penalizing the person who complained.");
+                Check("Kind of action chosen by how serious it is: a meeting, mediation or an investigation.");
+                Check("Investigator chosen: impartial, with no authority link to the person complained about. Someone from outside mandated if the complaint is about the owner or someone with authority over the person named.");
+                Check("Both people told that an investigation is starting.");
+                Check("Person who complained interviewed (interview notes).");
+                Check("Person complained about told of each allegation and interviewed (interview notes).");
+                Check("Witnesses interviewed (interview notes).");
+                Check("Documents and other proof collected.");
+                Check("Conclusions and measures to stop the harassment decided.");
+                Check("Conclusions and what follows sent in writing to both people.");
+                Check("Follow-up done with the person who reported the situation.");
+                Check($"File kept confidential, apart from regular employee files, for at least {Complaints.QuebecKeepYears} years (under the policy)" + (Model.KeepUntil is { } keep ? $", at least until {keep}." : "."));
+                Check("Prevention and complaint policy reviewed: did it work as written?");
+            }
+        </ul>
+        break;
+}

@@ -22,6 +22,31 @@ public static class Complaints
     public static readonly string[] Forms = ["complaint", "interview", "results-complainant", "results-respondent", "file-checklist"];
 
     public static bool IsForm(string? code) => code is not null && Forms.Contains(code);
+
+    // Québec (roadmap #70). The Act respecting labour standards (s. 81.19) asks the employer to take reasonable action
+    // to stop harassment once it is aware of it and to apply its policy; it sets no deadline for the employer's
+    // investigation. The numbers below come from the CNESST pages listed in the Québec complaint guide.
+
+    /// <summary>The employer's policy keeps the documents of a harassment case for at least 2 years (CNESST, policy content).</summary>
+    public const int QuebecKeepYears = 2;
+
+    /// <summary>An employee's complaint to the CNESST: within 2 years of the last incident (LNT s. 123.7).</summary>
+    public const int QuebecCnesstYears = 2;
+
+    /// <summary>A complaint of reprisals (prohibited practice) to the CNESST: within 45 days of the sanction.</summary>
+    public const int QuebecReprisalDays = 45;
+
+    /// <summary>The Québec forms and letters, in the order they are used: Québec adds the acknowledgement of receipt.</summary>
+    public static readonly string[] QuebecForms = ["complaint", "acknowledgement", "interview", "results-complainant", "results-respondent", "file-checklist"];
+
+    /// <summary>The guide whose steps the kit shows, on each province's site.</summary>
+    public static string GuideSlugFor(string jurisdiction) =>
+        jurisdiction == "QC" ? "quebec-harassment-complaint-next-steps" : "harassment-complaint-next-steps";
+
+    /// <summary>The forms of a province's kit: Ontario keeps its five, Québec has its own six.</summary>
+    public static IReadOnlyList<string> FormsFor(string jurisdiction) => jurisdiction == "QC" ? QuebecForms : Forms;
+
+    public static bool IsForm(string? code, string jurisdiction) => code is not null && FormsFor(jurisdiction).Contains(code);
 }
 
 public enum ComplaintStep { StartInvestigation, FinishInvestigation, SendResults, Done }
@@ -58,6 +83,9 @@ public sealed record ComplaintCase
         ComplaintStep.SendResults => ResultsDueOn,
         _ => InvestigationTargetOn,
     };
+
+    /// <summary>Québec: the earliest day the closed file may be destroyed, 2 years after the conclusions were sent.</summary>
+    public DateOnly? KeepUntilQuebec => ResultsSentOn is { } sent ? DateOnly.FromDateTime(sent).AddYears(Complaints.QuebecKeepYears) : null;
 
     public bool IsLate(DateOnly today) => NextDueOn is { } due && due < today;
 }

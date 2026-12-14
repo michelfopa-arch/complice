@@ -22,11 +22,13 @@ public class ComplaintFormModel(ComplaintData complaints, BusinessData business,
     public ComplaintCase? Case { get; private set; }
     public IReadOnlyList<ComplaintCase> Cases { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
+    public string Jurisdiction => RequestJurisdiction.Get(HttpContext);
+    public bool IsQuebec => Jurisdiction == "QC";
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        if (!Complaints.IsForm(Code)) return NotFound();
+        if (!Complaints.IsForm(Code, Jurisdiction)) return NotFound();
         if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true)
         {
             TempData[ComplaintsModel.MessageKey] = t["ComplaintsPaidOnly"].Value;
@@ -42,4 +44,6 @@ public class ComplaintFormModel(ComplaintData complaints, BusinessData business,
     public string? Reference => Case?.Reference;
     public string? Received => Case?.ReceivedOn.ToLongText();
     public string? Ended => Case?.InvestigationEndedOn?.ToLongText();
+    public string? Sent => Case?.ResultsSentOn?.ToLongText();
+    public string? KeepUntil => Case?.KeepUntilQuebec?.ToLongText();
 }

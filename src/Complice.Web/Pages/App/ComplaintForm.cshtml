@@ -30,6 +30,6 @@
 </div>
 
 <article class="complaint-form" lang="@culture">
-    <partial name="@(culture == "fr" ? "_ComplaintFormFr" : "_ComplaintFormEn")" model="Model" />
+    <partial name="@((Model.IsQuebec ? "_ComplaintFormQuebec" : "_ComplaintForm") + (culture == "fr" ? "Fr" : "En"))" model="Model" />
     <p class="small text-muted mt-4 mb-0">@T["ComplaintFormFooter", Model.BusinessName]</p>
 </article>

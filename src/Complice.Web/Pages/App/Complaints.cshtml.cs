@@ -10,13 +10,15 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.App;
 
 /// <summary>
-/// The harassment complaint kit (roadmap #25): the steps and timelines for everyone, the printable forms and the case
+/// The harassment complaint kit (roadmap #25; Québec content on the Québec site, roadmap #70): the steps and timelines for everyone, the printable forms and the case
 /// tracker on paid plans and the trial. Cases hold a reference and dates only, and only the owner sees them.
 /// </summary>
 public class ComplaintsModel(ComplaintData complaints, BillingData billing, GuideLibrary guides, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "ComplaintsMessage";
-    public const string GuideSlug = "harassment-complaint-next-steps";
+    /// <summary>The province of the site: the Québec site shows the Québec kit (roadmap #70), never the Ontario domain.</summary>
+    public string Jurisdiction => RequestJurisdiction.Get(HttpContext);
+    public bool IsQuebec => Jurisdiction == "QC";
 
     [BindProperty] public int? CaseId { get; set; }
     [BindProperty] public string? Reference { get; set; }
@@ -27,6 +29,7 @@ public class ComplaintsModel(ComplaintData complaints, BillingData billing, Guid
     [BindProperty] public DateOnly? ResultsSentOn { get; set; }
 
     public GuideText? Guide { get; private set; }
+    public IReadOnlyList<GuideSource> Sources { get; private set; } = [];
     public bool HasPaidFeatures { get; private set; }
     public bool IsOwner => UserClaims.IsOwner(User);
     public IReadOnlyList<ComplaintCase> Cases { get; private set; } = [];
@@ -87,7 +90,9 @@ public class ComplaintsModel(ComplaintData complaints, BillingData billing, Guid
 
     private async Task LoadAsync(int tenantId, CancellationToken cancellationToken)
     {
-        Guide = guides.Find(GuideSlug)?.Text(Culture);
+        var guide = guides.Find(Complaints.GuideSlugFor(Jurisdiction), Jurisdiction);
+        Guide = guide?.Text(Culture);
+        Sources = guide?.Sources ?? [];
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         Cases = IsOwner ? await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken) : [];
     }

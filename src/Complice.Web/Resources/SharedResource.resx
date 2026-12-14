@@ -4199,4 +4199,49 @@
   <data name="PosterPackHint" xml:space="preserve">
     <value>One printable page per poster, with the link to the official version.</value>
   </data>
+  <data name="ComplaintsIntro__QC" xml:space="preserve">
+    <value>What to do when a psychological or sexual harassment complaint or report comes in, under the Act respecting labour standards and the prevention and complaint policy you adopted: the steps, the deadlines, letters to fill in and private tracking of the key dates. Information, not legal advice.</value>
+  </data>
+  <data name="ComplaintsQuebecPrompt" xml:space="preserve">
+    <value>Act as soon as possible: the law sets no deadline for the employer's investigation, but you must take reasonable action to stop the harassment as soon as it comes to your attention (s. 81.19).</value>
+  </data>
+  <data name="ComplaintsQuebecKeep" xml:space="preserve">
+    <value>Keep the complaint's documents confidential for at least {0} years, as the policy must provide (CNESST).</value>
+  </data>
+  <data name="ComplaintsQuebecCnesst" xml:space="preserve">
+    <value>The employee may file a written complaint with the CNESST within {0} years of the last incident of harassment (ss. 123.6 and 123.7), even while you are handling it.</value>
+  </data>
+  <data name="ComplaintsQuebecReprisal" xml:space="preserve">
+    <value>No reprisals: a person sanctioned for complaining, reporting or helping with a complaint can go to the CNESST within {0} days (prohibited practice).</value>
+  </data>
+  <data name="ComplaintsQuebecTargets" xml:space="preserve">
+    <value>The target dates of the cases below (investigation ended {0} days after the complaint, written conclusions {1} days after it ends) are planning targets from Complice, not deadlines in Québec law.</value>
+  </data>
+  <data name="ComplaintsSourcesTitle" xml:space="preserve">
+    <value>Official sources</value>
+  </data>
+  <data name="ComplaintsQuebecNotAdvice" xml:space="preserve">
+    <value>Information from these sources, not legal advice. Your policy and, if there is one, your collective agreement say how it is done.</value>
+  </data>
+  <data name="CaseKeepUntil" xml:space="preserve">
+    <value>Keep the file at least until {0}</value>
+  </data>
+  <data name="ComplaintForm_acknowledgement" xml:space="preserve">
+    <value>Acknowledgement of receipt of the complaint</value>
+  </data>
+  <data name="ComplaintForm_complaint__QC" xml:space="preserve">
+    <value>Complaint or report form</value>
+  </data>
+  <data name="ComplaintForm_results-complainant__QC" xml:space="preserve">
+    <value>Letter of conclusions to the person who complained</value>
+  </data>
+  <data name="ComplaintForm_results-respondent__QC" xml:space="preserve">
+    <value>Letter of conclusions to the person complained about</value>
+  </data>
+  <data name="ComplaintForm_file-checklist__QC" xml:space="preserve">
+    <value>Complaint file checklist</value>
+  </data>
+  <data name="CaseSentOn__QC" xml:space="preserve">
+    <value>Conclusions sent in writing</value>
+  </data>
 </root>
