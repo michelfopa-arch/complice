@@ -21,6 +21,7 @@ record, so that my Training page, binder and export show it like any other train
       hashes and `VersionLabel`, the business legal name, logo key and content type, the employee's existing
       `CourseCompletionId` for this token if used; sets `FirstOpenedUtc` once (only when status is ok).
 - [ ] `tenant.Course_Complete` as in the design, one transaction, `UPDLOCK, ROWLOCK` on the token:
+      - (Renumber: 50110 and 50111 are taken by ops.Admin_ExtendTrial since 2026-12-13; pick free numbers, e.g. 50140 to 50149, and check the database project first. 50130 to 50139 are reserved for epic 76.)
       - 50110 COURSE_LINK_INVALID: unknown, used, expired, other tenant, archived employee;
       - 50111 COURSE_VERSION_STALE: `@CourseVersionId` is neither current nor the version current at
         `FirstOpenedUtc`, or belongs to another course;
