@@ -1,13 +1,9 @@
-@* Shown where people pay while the lawyer's comments are being applied (Legal:Reviewed is false): the terms may still
-   change, with the 30 days' notice the terms promise. *@
-@inject Complice.Web.Legal.LegalInfo Legal
+@* Shown where people pay: Complice gives information and tools, not legal advice, and the buyer should read the terms
+   first. Always shown, whatever Legal:Reviewed says (roadmap #78). *@
 @{
     var culture = Cultures.Current(ViewContext.HttpContext);
 }
-@if (!Legal.Reviewed)
-{
-    <div class="alert alert-info small">
-        @T["LegalDraft"]
-        <a asp-page="/Legal/Terms" asp-route-culture="@culture">@T["LegalTermsTitle"]</a>
-    </div>
-}
+<div class="alert alert-info small">
+    @T["LegalDraft"]
+    <a asp-page="/Legal/Terms" asp-route-culture="@culture">@T["LegalTermsTitle"]</a>
+</div>

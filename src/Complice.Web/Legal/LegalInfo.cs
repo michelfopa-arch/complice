@@ -18,7 +18,8 @@ public sealed class LegalOptions
     /// <summary>Privacy address per province, for example "QC" → "confidentialite@complicequebec.ca": each province has its own domain (AD-34). Falls back to <see cref="PrivacyEmail"/>.</summary>
     public Dictionary<string, string> PrivacyEmails { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>True once a lawyer has reviewed the texts: removes the "draft" notice.</summary>
+    /// <summary>True once a lawyer has reviewed the texts. For the record only: the "information and tools, not legal
+    /// advice" notice (LegalDraft) always shows, reviewed or not (roadmap #78).</summary>
     public bool Reviewed { get; set; }
 }
 
@@ -26,7 +27,7 @@ public sealed class LegalOptions
 public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter, IHttpContextAccessor accessor)
 {
     /// <summary>Date of the current texts. Change it with every change to the terms or the privacy policy.</summary>
-    public static readonly DateOnly Updated = new(2026, 12, 13);
+    public static readonly DateOnly Updated = new(2026, 12, 14);
 
     /// <summary>The version of the terms a buyer accepts before paying (billing.PurchaseAcceptance.TermsVersion).</summary>
     public static string TermsVersion => Updated.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
