@@ -9,7 +9,7 @@
   "obligations": ["cnesst_registration"],
   "guides": [],
   "sources": [
-    { "en": "CNESST: Filing and sending the wage statement (in French)", "fr": "CNESST : Production et transmission de la Déclaration des salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission" }
+    { "en": "CNESST: Filing and sending the wage statement (in French)", "fr": "CNESST : Production et transmission de la Déclaration des salaires", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission" }
   ],
   "en": {
     "title": "CNESST wage statement: file it before March 15, 2027",
@@ -25,11 +25,11 @@
     ]
   },
   "fr": {
-    "title": "Déclaration des salaires à la CNESST : à produire avant le 15 mars 2027",
+    "title": "Déclaration des salaires à la CNESST : à produire avant le 15 mars 2027",
     "summary": "Chaque employeur inscrit à la CNESST transmet sa déclaration des salaires chaque année avant le 15 mars, même s'il n'a versé aucun salaire. Une déclaration en retard peut entraîner une pénalité et des intérêts.",
     "body": [
       "La CNESST demande à chaque employeur de lui transmettre sa déclaration des salaires chaque année avant le 15 mars. Vous devez la produire même si vous n'avez versé aucun salaire durant l'année. Une déclaration en retard peut entraîner une pénalité et des intérêts.",
-      "La déclaration se produit en ligne, dans Mon Espace CNESST ou avec les codes d'accès que la CNESST vous envoie par la poste. La CNESST indique que son service en ligne est fermé pour une mise à jour et devrait rouvrir le 11 janvier 2027."
+      "La déclaration se produit en ligne, dans Mon espace CNESST ou avec les codes d'accès que la CNESST vous envoie par la poste. La CNESST indique que son service en ligne est fermé pour une mise à jour et devrait rouvrir le 11 janvier 2027."
     ],
     "steps": [
       "Rassemblez les salaires versés durant l'année à partir de vos registres de paie.",

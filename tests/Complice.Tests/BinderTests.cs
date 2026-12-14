@@ -20,7 +20,7 @@ public class BinderTests
     [
         new("Politique sur le harcèlement", "Politique", "done", "Fait", "1 décembre 2026", "1 décembre 2027", "Modèle Complice v2026.1"),
         new("Affiche Santé et sécurité", "Affichage", "missing", "À faire", null, null, null),
-        new("Formation des superviseurs", "Formation", "review_due", "Révision due", "3 mars 2025", "3 mars 2026", null),
+        new("Formation des superviseurs", "Formation", "review_due", "Révision à faire", "3 mars 2025", "3 mars 2026", null),
     ];
 
     private static BinderPolicy Policy(string title, params BinderSignatureRow[] signatures) => new(

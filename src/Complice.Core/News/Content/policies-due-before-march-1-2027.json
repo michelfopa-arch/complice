@@ -9,8 +9,8 @@
   "obligations": ["disconnect_policy", "monitoring_policy"],
   "guides": ["right-to-disconnect-policy", "electronic-monitoring-policy", "reaching-25-employees"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Written policy on disconnecting from work", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la déconnexion du travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work" },
-    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
+    { "en": "Your guide to the Employment Standards Act: Written policy on disconnecting from work", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la déconnexion du travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work" },
+    { "en": "Your guide to the Employment Standards Act: Written policy on electronic monitoring", "fr": "Guide de la Loi sur les normes d'emploi : politique écrite sur la surveillance électronique", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees" }
   ],
   "en": {
     "title": "25 employees on January 1, 2027? Two written policies are due before March 1",
@@ -32,7 +32,7 @@
     "summary": "Comptez votre personnel le 1er janvier 2027. À 25 ou plus, il vous faut une politique écrite sur la déconnexion du travail et une sur la surveillance électronique avant le 1er mars 2027.",
     "body": [
       "L'Ontario regarde votre effectif une fois par année, le 1er janvier. Si vous avez 25 personnes employées ou plus en Ontario ce jour-là, vous devez avoir deux politiques écrites avant le 1er mars de la même année.",
-      "La première porte sur la déconnexion du travail : ne pas répondre aux courriels et aux appels en dehors des heures de travail. La seconde indique si et comment vous surveillez électroniquement votre personnel, et à quelles fins.",
+      "La première porte sur la déconnexion du travail : ne pas répondre aux courriels et aux appels en dehors des heures de travail. La seconde indique si et comment vous surveillez électroniquement votre personnel, et à quelles fins.",
       "Le personnel à temps partiel compte. Si vous avez déjà les deux politiques, vérifiez qu'elles décrivent toujours vos pratiques."
     ],
     "steps": [

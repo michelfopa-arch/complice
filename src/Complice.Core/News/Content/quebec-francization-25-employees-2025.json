@@ -9,8 +9,8 @@
   "obligations": ["francization", "french_at_work"],
   "guides": ["quebec-french-at-work"],
   "sources": [
-    { "en": "Government of Québec: Obligations of businesses regarding the French language (in French)", "fr": "Gouvernement du Québec : Obligations des commerces et des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations", "urlFr": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
-    { "en": "Government of Québec: Timeline of the changes to the Charter of the French language (PDF, in French)", "fr": "Gouvernement du Québec : Ligne du temps des modifications à la Charte de la langue française (PDF)", "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf", "urlFr": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf" }
+    { "en": "Government of Québec: Obligations of businesses regarding the French language (in French)", "fr": "Gouvernement du Québec : Obligations des commerces et des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations", "urlFr": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
+    { "en": "Government of Québec: Timeline of the changes to the Charter of the French language (PDF, in French)", "fr": "Gouvernement du Québec : Ligne du temps des modifications à la Charte de la langue française (PDF)", "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf", "urlFr": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf" }
   ],
   "en": {
     "title": "Francization now starts at 25 employees, since June 1, 2025",
@@ -27,7 +27,7 @@
   },
   "fr": {
     "title": "La francisation commence maintenant à 25 personnes, depuis le 1er juin 2025",
-    "summary": "Depuis le 1er juin 2025, les entreprises employant de 25 à 49 personnes sont aussi assujetties au processus de francisation : une entreprise qui emploie 25 personnes ou plus pendant 6 mois s'inscrit auprès de l'Office québécois de la langue française.",
+    "summary": "Depuis le 1er juin 2025, les entreprises employant de 25 à 49 personnes sont aussi assujetties au processus de francisation : une entreprise qui emploie 25 personnes ou plus pendant 6 mois s'inscrit auprès de l'Office québécois de la langue française.",
     "body": [
       "Depuis le 1er juin 2025, le processus de francisation de la Charte de la langue française, qui visait déjà les entreprises de 50 personnes ou plus, vise aussi les entreprises employant de 25 à 49 personnes.",
       "Une entreprise qui emploie 25 personnes ou plus durant une période de 6 mois doit s'inscrire auprès de l'Office québécois de la langue française dans les 6 mois suivant la fin de cette période, afin d'entamer une démarche de francisation. Peu importe sa taille, un employeur du Québec rédige en français les offres d'emploi, les contrats individuels de travail, les documents sur les conditions de travail et les communications écrites adressées au personnel."

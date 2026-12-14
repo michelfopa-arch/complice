@@ -48,11 +48,11 @@ public static class PolicyUpdateEmailText
             {
                 text.Append(s.Title).Append('\n');
                 foreach (var line in s.Lines) text.Append("- ").Append(line).Append('\n');
-                text.Append(s.LinkText).Append(": ").Append(s.Link).Append("\n\n");
+                text.Append(s.LinkText).Append(Cultures.Colon(language)).Append(s.Link).Append("\n\n");
             }
-            text.Append(button).Append(": ").Append(app).Append("/policies\n\n").Append(footer).Append('\n');
-            if (unsubscribeUrl is not null) text.Append(stop).Append(": ").Append(unsubscribeUrl).Append('\n');
-            text.Append(manage).Append(": ").Append(account).Append('\n');
+            text.Append(button).Append(Cultures.Colon(language)).Append(app).Append("/policies\n\n").Append(footer).Append('\n');
+            if (unsubscribeUrl is not null) text.Append(stop).Append(Cultures.Colon(language)).Append(unsubscribeUrl).Append('\n');
+            text.Append(manage).Append(Cultures.Colon(language)).Append(account).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")

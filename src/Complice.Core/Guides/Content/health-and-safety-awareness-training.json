@@ -7,8 +7,8 @@
   "next": { "page": "/Account/SignIn" },
   "obligations": ["awareness_training"],
   "sources": [
-    { "en": "O. Reg. 297/13: Occupational Health and Safety Awareness and Training", "fr": "Règl. de l'Ont. 297/13 : sensibilisation et formation en matière de santé et de sécurité au travail", "url": "https://www.ontario.ca/laws/regulation/130297", "urlFr": "https://www.ontario.ca/fr/lois/reglement/130297" },
-    { "en": "Ontario: Guide to basic awareness training requirements", "fr": "Ontario : guide sur la formation de base de sensibilisation", "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training" }
+    { "en": "O. Reg. 297/13: Occupational Health and Safety Awareness and Training", "fr": "Règl. de l'Ont. 297/13 : sensibilisation et formation en matière de santé et de sécurité au travail", "url": "https://www.ontario.ca/laws/regulation/130297", "urlFr": "https://www.ontario.ca/fr/lois/reglement/130297" },
+    { "en": "Ontario: Guide to basic awareness training requirements", "fr": "Ontario : guide sur la formation de base de sensibilisation", "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training" }
   ],
   "en": {
     "title": "Health and safety awareness training in Ontario: who must take it",
@@ -29,7 +29,7 @@
     "nextButton": "Create a free account"
   },
   "fr": {
-    "title": "Formation de sensibilisation à la santé et sécurité en Ontario : qui doit la suivre",
+    "title": "Formation de sensibilisation à la santé et sécurité en Ontario : qui doit la suivre",
     "description": "En Ontario, chaque travailleuse ou travailleur et chaque personne qui supervise doit suivre la formation de base de sensibilisation à la santé et à la sécurité. Les personnes qui supervisent la suivent dans la semaine. L'employeur conserve un registre.",
     "answer": "En Ontario, chaque travailleuse ou travailleur et chaque personne qui supervise doit suivre la formation de base de sensibilisation à la santé et à la sécurité. Le personnel la suit dès que possible, les personnes qui supervisent dans la semaine où elles commencent à superviser, et l'employeur conserve un registre de qui l'a suivie.",
     "who": [
@@ -37,7 +37,7 @@
       "Obligatoire depuis le 1er juillet 2014. Une personne qui l'a déjà suivie chez un autre employeur n'a pas à la reprendre si vous pouvez le confirmer."
     ],
     "steps": [
-      "Utilisez les modules en ligne gratuits du ministère : celui pour le personnel (4 étapes) et celui pour la supervision (5 étapes), ou un programme équivalent.",
+      "Utilisez les modules en ligne gratuits du ministère : celui pour le personnel (4 étapes) et celui pour la supervision (5 étapes), ou un programme équivalent.",
       "Faites suivre la formation au personnel dès que possible après l'arrivée.",
       "Faites suivre la leur aux personnes qui supervisent dans la semaine où elles commencent à superviser.",
       "Conservez le certificat ou un registre avec le nom de la personne et la date.",

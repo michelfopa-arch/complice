@@ -8,9 +8,9 @@
   "next": { "page": "/Tools/WhichRules" },
   "obligations": ["prevention_action_plan", "prevention_program"],
   "sources": [
-    { "en": "CNESST: Prevention and participation mechanisms in establishments", "fr": "CNESST : Mécanismes de prévention et de participation en établissement", "url": "https://www.cnesst.gouv.qc.ca/RegimeInterimaire" },
-    { "en": "CNESST: Prevention program for an establishment", "fr": "CNESST : Programme de prévention pour un établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention" },
-    { "en": "Québec: New prevention regulation from October 1, 2025", "fr": "Québec : un nouveau règlement favorisant la prévention dès le 1er octobre 2025", "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137" }
+    { "en": "CNESST: Prevention and participation mechanisms in establishments", "fr": "CNESST : Mécanismes de prévention et de participation en établissement", "url": "https://www.cnesst.gouv.qc.ca/RegimeInterimaire" },
+    { "en": "CNESST: Prevention program for an establishment", "fr": "CNESST : Programme de prévention pour un établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention" },
+    { "en": "Québec: New prevention regulation from October 1, 2025", "fr": "Québec : un nouveau règlement favorisant la prévention dès le 1er octobre 2025", "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137" }
   ],
   "en": {
     "title": "Prevention program or action plan: which one in Québec?",
@@ -31,9 +31,9 @@
     "nextButton": "See which rules apply"
   },
   "fr": {
-    "title": "Programme de prévention ou plan d'action : lequel au Québec?",
+    "title": "Programme de prévention ou plan d'action : lequel au Québec?",
     "description": "Depuis le 1er octobre 2025, un établissement québécois de 19 travailleuses et travailleurs ou moins doit avoir un plan d'action en santé et en sécurité, et un de 20 ou plus, un programme de prévention.",
-    "answer": "Cela dépend du nombre de travailleuses et travailleurs de l'établissement. Avec 19 ou moins, ayez un plan d'action écrit, préparé avec un agent de liaison en santé et en sécurité. Avec 20 ou plus, ayez un programme de prévention écrit, un comité de santé et de sécurité et un représentant désigné par les travailleuses et travailleurs.",
+    "answer": "Cela dépend du nombre de travailleuses et travailleurs de l'établissement. Avec 19 ou moins, ayez un plan d'action écrit, préparé avec une agente ou un agent de liaison en santé et en sécurité. Avec 20 ou plus, ayez un programme de prévention écrit, un comité de santé et de sécurité et une représentante ou un représentant en santé et en sécurité désigné par les travailleuses et travailleurs.",
     "who": [
       "Tout employeur québécois, par établissement, depuis le 1er octobre 2025.",
       "Les deux couvrent les risques psychosociaux, et votre politique contre le harcèlement en fait partie."

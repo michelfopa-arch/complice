@@ -8,9 +8,9 @@
   "next": { "page": "/Obligations/Detail", "slug": "training-1pct" },
   "obligations": ["training_1pct"],
   "sources": [
-    { "en": "Revenu Québec: Contribution to the Workforce Skills Development and Recognition Fund", "fr": "Revenu Québec : Cotisation au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre", "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/contribution-to-the-workforce-skills-development-and-recognition-fund/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/" },
+    { "en": "Revenu Québec: Contribution to the Workforce Skills Development and Recognition Fund", "fr": "Revenu Québec : Cotisation au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre", "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/contribution-to-the-workforce-skills-development-and-recognition-fund/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/" },
     { "en": "Act to promote workforce skills development and recognition", "fr": "Loi favorisant le développement et la reconnaissance des compétences de la main-d'œuvre", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/D-8.3", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/D-8.3" },
-    { "en": "CPMT: Guide to eligible training expenditures", "fr": "CPMT : Guide sur les dépenses de formation admissibles", "url": "https://www.cpmt.gouv.qc.ca/fileadmin/fichiers_cpmt/Publications/GUIDEP_formation_admissible_FDRCM.pdf" }
+    { "en": "CPMT: Guide to eligible training expenditures", "fr": "CPMT : Guide sur les dépenses de formation admissibles", "url": "https://www.cpmt.gouv.qc.ca/fileadmin/fichiers_cpmt/Publications/GUIDEP_formation_admissible_FDRCM.pdf" }
   ],
   "en": {
     "title": "The 1% training rule in Québec: does it apply to me?",
@@ -30,20 +30,20 @@
     "nextButton": "See the rule"
   },
   "fr": {
-    "title": "La règle du 1 % en formation au Québec : est-ce que ça me concerne?",
-    "description": "Seulement si votre masse salariale de l'année dépasse 2 millions de dollars. Vous consacrez alors au moins 1 % de celle-ci à de la formation admissible, sinon vous versez l'écart au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre.",
-    "answer": "Seulement si votre masse salariale totale d'une année civile dépasse 2 millions de dollars. Dans ce cas, consacrez au moins 1 % de cette masse salariale à des dépenses de formation admissibles pour votre main-d'œuvre. Si vos dépenses admissibles représentent moins de 1 %, versez la différence au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre par l'entremise de Revenu Québec. La plupart des petites entreprises sont sous le seuil.",
+    "title": "La règle du 1 % en formation au Québec : cette règle me concerne-t-elle?",
+    "description": "Seulement si votre masse salariale de l'année dépasse 2 millions de dollars. Vous consacrez alors au moins 1 % de celle-ci à de la formation admissible, sinon vous versez l'écart au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre.",
+    "answer": "Seulement si votre masse salariale totale d'une année civile dépasse 2 millions de dollars. Dans ce cas, consacrez au moins 1 % de cette masse salariale à des dépenses de formation admissibles pour votre main-d'œuvre. Si vos dépenses admissibles représentent moins de 1 %, versez la différence au Fonds de développement et de reconnaissance des compétences de la main-d'œuvre par l'entremise de Revenu Québec. La plupart des petites entreprises sont sous le seuil.",
     "who": [
       "Les employeurs québécois dont la masse salariale totale de l'année dépasse 2 millions de dollars.",
       "Pour cette règle, la masse salariale correspond généralement au montant déclaré à Revenu Québec pour le Fonds des services de santé."
     ],
     "steps": [
-      "Vérifiez votre masse salariale totale de l'année, telle que déclarée pour le Fonds des services de santé : la règle ne s'applique qu'au-delà de 2 millions de dollars.",
+      "Vérifiez votre masse salariale totale de l'année, telle que déclarée pour le Fonds des services de santé : la règle ne s'applique qu'au-delà de 2 millions de dollars.",
       "Suivez vos dépenses de formation admissibles pendant l'année, avec les pièces justificatives, selon le guide de la CPMT.",
-      "Comparez-les à 1 % de votre masse salariale dans le sommaire RLZ-1.S, produit au plus tard le dernier jour de février de l'année suivante.",
-      "Versez l'écart, s'il y en a un, comme cotisation au Fonds; un excédent au-delà de 1 % peut être reporté aux années suivantes."
+      "Comparez-les à 1 % de votre masse salariale dans le sommaire RLZ-1.S, produit au plus tard le dernier jour de février de l'année suivante.",
+      "Versez l'écart, s'il y en a un, comme cotisation au Fonds; un excédent au-delà de 1 % peut être reporté aux années suivantes."
     ],
-    "nextText": "Complice ajoute la règle du 1 % à votre liste de règles québécoises quand votre masse salariale dépasse 2 millions de dollars.",
+    "nextText": "Complice ajoute la règle du 1 % à votre liste de règles québécoises quand votre masse salariale dépasse 2 millions de dollars.",
     "nextButton": "Voir la règle"
   }
 }

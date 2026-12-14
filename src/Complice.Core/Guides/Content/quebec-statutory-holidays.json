@@ -9,7 +9,7 @@
   "obligations": [],
   "tools": ["/Tools/QuebecHolidayPay"],
   "sources": [
-    { "en": "CNESST: Statutory holidays", "fr": "CNESST : Jours fériés, chômés et payés", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries" }
+    { "en": "CNESST: Statutory holidays", "fr": "CNESST : Jours fériés, chômés et payés", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries" }
   ],
   "en": {
     "title": "Statutory holiday pay in Québec",
@@ -38,16 +38,16 @@
     "answer": "Les personnes salariées au Québec ont 8 jours fériés, chômés et payés. Pour chacun, l'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans compter les heures supplémentaires.",
     "who": [
       "Les personnes salariées à temps plein et à temps partiel, quel que soit leur statut, si elles ne s'absentent pas sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.",
-      "Pour le 24 juin, Fête nationale, il suffit d'être à l'emploi ce jour-là."
+      "Pour le 24 juin, fête nationale du Québec, il suffit d'être à l'emploi ce jour-là."
     ],
     "steps": [
-      "Notez les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (à votre choix); lundi précédant le 25 mai; 24 juin; 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.",
+      "Notez les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (à votre choix); Journée nationale des patriotes (lundi précédant le 25 mai); 24 juin (fête nationale du Québec); 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.",
       "Additionnez le salaire gagné par chaque personne pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires, et divisez par 20.",
       "Si la personne travaille ce jour-là, payez les heures travaillées comme d'habitude, plus l'indemnité ou un congé payé pris dans les 3 semaines avant ou après le jour férié.",
       "Si le congé tombe un jour où la personne ne travaille pas, ou pendant ses vacances, versez l'indemnité ou accordez un congé payé à une date convenue."
     ],
     "notes": [
-      "Le 24 juin a ses propres règles : s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.",
+      "Le 24 juin a ses propres règles : s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.",
       "Le jour du Souvenir et la Journée nationale de la vérité et de la réconciliation ne sont pas des jours fériés pour les employeurs québécois."
     ],
     "nextText": "Le calculateur gratuit donne l'indemnité pour un jour férié, et la paie si la personne travaille ce jour-là.",

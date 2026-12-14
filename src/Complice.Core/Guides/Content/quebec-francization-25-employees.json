@@ -9,9 +9,9 @@
   "obligations": ["francization", "french_at_work"],
   "sources": [
     { "en": "Charter of the French language", "fr": "Charte de la langue française", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" },
-    { "en": "Québec: Language obligations of businesses", "fr": "Québec : Obligations des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
-    { "en": "OQLF: Francization process for businesses", "fr": "OQLF : Démarche de francisation des entreprises", "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html" },
-    { "en": "Québec: Businesses with 25 to 49 employees are invited to register with the OQLF", "fr": "Québec : les entreprises employant de 25 à 49 personnes sont invitées à s'inscrire à l'OQLF", "url": "https://www.quebec.ca/nouvelles/actualites/details/demarche-de-francisation-les-entreprises-employant-de-25-a-49-personnes-sont-invitees-a-sinscrire-a-loffice-quebecois-de-la-langue-francaise-sans-attendre-55609" }
+    { "en": "Québec: Language obligations of businesses", "fr": "Québec : Obligations des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
+    { "en": "OQLF: Francization process for businesses", "fr": "OQLF : Démarche de francisation des entreprises", "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html" },
+    { "en": "Québec: Businesses with 25 to 49 employees are invited to register with the OQLF", "fr": "Québec : les entreprises employant de 25 à 49 personnes sont invitées à s'inscrire à l'OQLF", "url": "https://www.quebec.ca/nouvelles/actualites/details/demarche-de-francisation-les-entreprises-employant-de-25-a-49-personnes-sont-invitees-a-sinscrire-a-loffice-quebecois-de-la-langue-francaise-sans-attendre-55609" }
   ],
   "en": {
     "title": "25 employees in Québec: registering with the OQLF and francization",
@@ -34,9 +34,9 @@
     "nextButton": "See the rule"
   },
   "fr": {
-    "title": "25 personnes au Québec : l'inscription à l'OQLF et la francisation",
+    "title": "25 personnes au Québec : l'inscription à l'OQLF et la francisation",
     "description": "Une entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois doit s'inscrire à l'Office québécois de la langue française dans les 6 mois suivants et suivre la démarche de francisation. Depuis le 1er juin 2025, cela vise aussi les entreprises de 25 à 49 personnes.",
-    "answer": "Dès que votre entreprise compte 25 personnes ou plus à son service au Québec pendant une période de 6 mois, inscrivez-vous à l'Office québécois de la langue française (OQLF) au plus tard 6 mois après la fin de cette période. L'inscription lance la démarche de francisation : vous évaluez l'utilisation du français dans l'entreprise et, si le français n'est pas encore généralisé à tous les niveaux, l'OQLF vous demande un programme de francisation. Quand il l'est, l'OQLF délivre un certificat de francisation.",
+    "answer": "Dès que votre entreprise compte 25 personnes ou plus à son service au Québec pendant une période de 6 mois, inscrivez-vous à l'Office québécois de la langue française (OQLF) au plus tard 6 mois après la fin de cette période. L'inscription lance la démarche de francisation : vous évaluez l'utilisation du français dans l'entreprise et, si le français n'est pas encore généralisé à tous les niveaux, l'OQLF vous demande un programme de francisation. Quand il l'est, l'OQLF délivre un certificat de francisation.",
     "who": [
       "Toute entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois, depuis le 1er juin 2025 pour celles de 25 à 49 personnes.",
       "Les règles sur le français au travail (offres d'emploi, contrats, documents destinés au personnel) s'appliquent à tout employeur, quelle que soit sa taille."

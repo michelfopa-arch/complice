@@ -9,7 +9,7 @@
   "obligations": [],
   "tools": ["/Tools/QuebecVacationPay"],
   "sources": [
-    { "en": "CNESST: Annual vacation", "fr": "CNESST : Vacances annuelles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles" },
+    { "en": "CNESST: Annual vacation", "fr": "CNESST : Vacances annuelles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles" },
     { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
   ],
   "en": {
@@ -33,16 +33,16 @@
     "nextButton": "Calculate vacation pay"
   },
   "fr": {
-    "title": "Indemnité de vacances au Québec : 4 % ou 6 %?",
-    "description": "Au Québec, les vacances sont de 2 semaines à 4 % du salaire brut sous 3 ans de service continu, et de 3 semaines à 6 % à partir de 3 ans. Sous 1 an, 1 jour par mois complet.",
-    "answer": "À la fin de l'année de référence (habituellement le 30 avril), une personne qui a moins de 1 an de service continu a droit à 1 jour par mois complet de service, jusqu'à 2 semaines, et à 4 % du salaire brut. À partir de 1 an, c'est 2 semaines et 4 %; à partir de 3 ans, 3 semaines et 6 %.",
+    "title": "Indemnité de vacances au Québec : 4 % ou 6 %?",
+    "description": "Au Québec, les vacances sont de 2 semaines à 4 % du salaire brut avant 3 ans de service continu, et de 3 semaines à 6 % à partir de 3 ans. Avant 1 an, 1 jour par mois complet.",
+    "answer": "À la fin de l'année de référence (habituellement le 30 avril), une personne qui a moins de 1 an de service continu a droit à 1 jour par mois complet de service, jusqu'à 2 semaines, et à 4 % du salaire brut. À partir de 1 an, c'est 2 semaines et 4 %; à partir de 3 ans, 3 semaines et 6 %.",
     "who": [
       "Les personnes salariées à temps plein et à temps partiel visées par la Loi sur les normes du travail.",
       "Les années se comptent en service continu à la fin de l'année de référence, qui va du 1er mai au 30 avril dans la plupart des cas."
     ],
     "steps": [
-      "Établissez le service continu de chaque personne le dernier jour de l'année de référence : moins de 1 an, de 1 an à moins de 3 ans, ou 3 ans et plus.",
-      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence.",
+      "Établissez le service continu de chaque personne le dernier jour de l'année de référence : moins de 1 an, de 1 an à moins de 3 ans, ou 3 ans et plus.",
+      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence.",
       "Fixez les dates de vacances et avisez la personne au moins 4 semaines à l'avance; les vacances se prennent dans les 12 mois suivant la fin de l'année de référence.",
       "Versez l'indemnité de vacances en un seul versement avant le début des vacances, ou avec la paie habituelle qui couvre la période de vacances."
     ],

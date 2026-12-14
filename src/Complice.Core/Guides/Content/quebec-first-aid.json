@@ -9,8 +9,8 @@
   "obligations": ["first_aid"],
   "sources": [
     { "en": "Regulation respecting minimum standards of first aid and first-aid services", "fr": "Règlement sur les normes minimales de premiers secours et de premiers soins", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010" },
-    { "en": "CNESST: First aid equipment", "fr": "CNESST : Matériel de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours" },
-    { "en": "CNESST: Workplace first aider training (DC 100-543)", "fr": "CNESST : La formation des secouristes en milieu de travail (DC 100-543)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc-100-543.pdf" }
+    { "en": "CNESST: First aid equipment", "fr": "CNESST : Matériel de premiers secours", "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours" },
+    { "en": "CNESST: Workplace first aider training (DC 100-543)", "fr": "CNESST : La formation des secouristes en milieu de travail (DC 100-543)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc-100-543.pdf" }
   ],
   "en": {
     "title": "First aid in Québec: how many kits and first aiders do I need?",
@@ -33,9 +33,9 @@
     "nextButton": "See the rule"
   },
   "fr": {
-    "title": "Premiers secours au Québec : combien de trousses et de secouristes?",
+    "title": "Premiers secours au Québec : combien de trousses et de secouristes?",
     "description": "L'employeur québécois fournit des trousses près des lieux de travail et, à chaque quart, au moins une personne secouriste formée pour 50 travailleuses et travailleurs ou moins, 2 de 51 à 150, puis une de plus par centaine additionnelle.",
-    "answer": "Fournissez assez de trousses de premiers secours, faciles d'accès et près des lieux de travail : une petite trousse pour 1 à 25 travailleuses et travailleurs par quart, une moyenne (ou 2 petites) pour 26 à 50. À chaque quart de travail, ayez au moins une personne secouriste pour 50 travailleuses et travailleurs ou moins, 2 de 51 à 150, puis une de plus par centaine ou fraction de centaine additionnelle. Une personne secouriste a suivi la formation Secourisme en milieu de travail de 16 heures et la renouvelle tous les 3 ans.",
+    "answer": "Fournissez assez de trousses de premiers secours, faciles d'accès et près des lieux de travail : une petite trousse pour 1 à 25 travailleuses et travailleurs par quart, une moyenne (ou 2 petites) pour 26 à 50. À chaque quart de travail, ayez au moins une personne secouriste pour 50 travailleuses et travailleurs ou moins, 2 de 51 à 150, puis une de plus par centaine ou fraction de centaine additionnelle. Une personne secouriste a suivi la formation Secourisme en milieu de travail de 16 heures et la renouvelle tous les 3 ans.",
     "who": [
       "Tout employeur québécois, dès la première embauche, pour chaque établissement et chaque quart de travail.",
       "Sur un chantier de construction, le calcul des secouristes commence à 10 travailleuses et travailleurs; la foresterie et les lieux de plus de 100 personnes ont des règles additionnelles."

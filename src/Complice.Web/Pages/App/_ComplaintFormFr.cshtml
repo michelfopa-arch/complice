@@ -18,7 +18,7 @@
     }
     void Check(string text)
     {
-        <li class="mb-2"><span class="check-box" aria-hidden="true"></span>@text <span class="text-muted small">— date : ____________</span></li>
+        <li class="mb-2"><span class="check-box" aria-hidden="true"></span>@text <span class="text-muted small">— date : ____________</span></li>
     }
     var business = Model.BusinessName;
 }
@@ -34,7 +34,7 @@
         Line("Nom ou description"); Line("Rôle (collègue, gestionnaire, propriétaire, clientèle, autre)");
         <h2>Ce qui s’est passé</h2>
         Box("Décrivez ce qui a été dit ou fait, quand et où. Un événement par paragraphe, avec les dates si possible.", null, true);
-        Box("Témoins : qui a vu ou entendu, et comment les joindre"); Box("Documents ou autres preuves (messages, courriels, photos, notes)"); Line("Déjà signalé? À qui et quand?"); Box("Que souhaitez-vous qu’il arrive? (facultatif)");
+        Box("Témoins : qui a vu ou entendu, et comment les joindre"); Box("Documents ou autres preuves (messages, courriels, photos, notes)"); Line("Déjà signalé? À qui et quand?"); Box("Que souhaitez-vous qu’il arrive? (facultatif)");
         <h2>Prochaines étapes</h2>
         <p class="small">L’employeur veillera à ce que la plainte fasse l’objet d’une enquête adaptée aux circonstances et vous communiquera par écrit les résultats et toute mesure corrective. Les renseignements demeurent confidentiels, sauf s’ils sont nécessaires à l’enquête, à une mesure corrective ou si la loi l’exige. Aucune personne ne peut être pénalisée pour avoir porté plainte de bonne foi ou pour avoir participé à une enquête.</p>
         Line("Signature de la personne qui porte plainte"); Line("Date"); Line("Reçue par (nom et signature)"); Line("Date de réception");
@@ -50,18 +50,18 @@
         <ul class="small">
             <li>La raison de la rencontre, et qu’aucune conclusion n’a été tirée.</li>
             <li>Ce qui est dit reste confidentiel, sauf si c’est nécessaire à l’enquête, à une mesure corrective ou si la loi l’exige.</li>
-            <li>Personne ne peut être pénalisé pour avoir participé de bonne foi. Merci de ne pas discuter de l’entrevue avec d’autres personnes.</li>
+            <li>Aucune personne ne peut être pénalisée pour avoir participé de bonne foi. Merci de ne pas discuter de l’entrevue avec d’autres personnes.</li>
             <li>La personne visée prendra connaissance de chaque allégation et pourra y répondre.</li>
         </ul>
         <h2>Questions et réponses</h2>
         Box("Notez les questions posées et les réponses, dans les mots de la personne si possible.", null, true); Box("Autres notes", null, true);
-        Line("Documents reçus"); Line("Suivi à faire"); Line("Signature de la personne qui enquête et date"); Line("Personne rencontrée : lu et signé (facultatif)");
+        Line("Documents reçus"); Line("Suivi à faire"); Line("Signature de la personne qui enquête et date"); Line("Personne rencontrée : lu et signé (facultatif)");
         break;
 
     case "results-complainant":
-        <h1 class="h4">Résultats de l’enquête : lettre à la personne qui a porté plainte</h1>
+        <h1 class="h4">Résultats de l’enquête : lettre à la personne qui a porté plainte</h1>
         <p class="small text-muted">La loi exige que les résultats et toute mesure corrective soient communiqués par écrit. Un résumé des conclusions suffit; le rapport d’enquête complet n’a pas à être remis.</p>
-        Line("Date"); Line("Destinataire"); Line("Objet : votre plainte reçue le", Model.Received); Line("Référence", Model.Reference);
+        Line("Date"); Line("Destinataire"); Line("Objet : votre plainte reçue le", Model.Received); Line("Référence", Model.Reference);
         <p>Nous avons terminé l’enquête sur votre plainte de harcèlement au travail@(Model.Ended is { } ended ? $" (enquête terminée le {ended})" : "").</p>
         <p class="mb-1">L’enquête a conclu que les allégations étaient :</p>
         <ul class="list-unstyled ms-2">
@@ -75,9 +75,9 @@
         break;
 
     case "results-respondent":
-        <h1 class="h4">Résultats de l’enquête : lettre à la personne visée par la plainte</h1>
+        <h1 class="h4">Résultats de l’enquête : lettre à la personne visée par la plainte</h1>
         <p class="small text-muted">À envoyer lorsque la personne visée fait partie du personnel de l’entreprise. La loi exige que les résultats et toute mesure corrective soient communiqués par écrit.</p>
-        Line("Date"); Line("Destinataire"); Line("Objet : la plainte reçue le", Model.Received); Line("Référence", Model.Reference);
+        Line("Date"); Line("Destinataire"); Line("Objet : la plainte reçue le", Model.Received); Line("Référence", Model.Reference);
         <p>Nous avons terminé l’enquête sur la plainte de harcèlement au travail qui vous concerne@(Model.Ended is { } endedOn ? $" (enquête terminée le {endedOn})" : "").</p>
         <p class="mb-1">L’enquête a conclu que les allégations étaient :</p>
         <ul class="list-unstyled ms-2">
@@ -96,8 +96,8 @@
         <ul class="list-unstyled mt-3">
             @{
                 Check("Plainte reçue et consignée par écrit (formulaire de plainte).");
-                Check("Sécurité évaluée sans attendre : horaires ou lieux séparés au besoin, sans pénaliser la personne qui a porté plainte.");
-                Check("Personne enquêtrice choisie : impartiale et hors du contrôle de la personne visée. Si la personne visée est propriétaire ou gestionnaire de la personne enquêtrice, on fait appel à une personne enquêtrice externe.");
+                Check("Sécurité évaluée sans attendre : horaires ou lieux séparés au besoin, sans pénaliser la personne qui a porté plainte.");
+                Check("Personne enquêtrice choisie : impartiale et hors du contrôle de la personne visée. Si la personne visée est propriétaire ou gestionnaire de la personne enquêtrice, on fait appel à une personne enquêtrice externe.");
                 Check("Les deux personnes informées du début de l’enquête.");
                 Check("Entrevue avec la personne qui a porté plainte (notes d’entrevue).");
                 Check("Personne visée informée de chaque allégation et rencontrée (notes d’entrevue).");
@@ -107,7 +107,7 @@
                 Check("Conclusions et mesures correctives décidées.");
                 Check($"Résultats et mesures correctives envoyés par écrit aux deux personnes, idéalement dans les {Complice.Core.Complaints.Complaints.ResultsDays} jours suivant la fin de l’enquête.");
                 Check("Dossier gardé confidentiel, à part des dossiers habituels du personnel.");
-                Check("Programme contre le harcèlement revu : a-t-il fonctionné comme prévu?");
+                Check("Programme contre le harcèlement revu : a-t-il fonctionné comme prévu?");
             }
         </ul>
         break;

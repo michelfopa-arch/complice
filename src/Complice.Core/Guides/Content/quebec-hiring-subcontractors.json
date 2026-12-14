@@ -9,12 +9,12 @@
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
   "sources": [
-    { "en": "CNESST: Compliance of the employer's insurance premium file (leaflet DC100-2037-4, in French)", "fr": "CNESST : Conformité du dossier de l'employeur en matière de prime d'assurance (feuillet DC100-2037-4)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf", "urlFr": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf" },
-    { "en": "CNESST: Compliance verification services (in French)", "fr": "CNESST : Services de vérification de conformité", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite" },
-    { "en": "CNESST: Paying the premium owed by another employer (in French)", "fr": "CNESST : Paiement de la cotisation due par un autre employeur", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur" },
+    { "en": "CNESST: Compliance of the employer's insurance premium file (leaflet DC100-2037-4, in French)", "fr": "CNESST : Conformité du dossier de l'employeur en matière de prime d'assurance (feuillet DC100-2037-4)", "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf", "urlFr": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf" },
+    { "en": "CNESST: Compliance verification services (in French)", "fr": "CNESST : Services de vérification de conformité", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite" },
+    { "en": "CNESST: Paying the premium owed by another employer (in French)", "fr": "CNESST : Paiement de la cotisation due par un autre employeur", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur" },
     { "en": "Act respecting industrial accidents and occupational diseases, section 316", "fr": "Loi sur les accidents du travail et les maladies professionnelles, article 316", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001" },
-    { "en": "RBQ: Check a contractor's licence", "fr": "RBQ : Vérifier la licence d'un entrepreneur", "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/check-a-contractors-licence/", "urlFr": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/" },
-    { "en": "Revenu Québec: Construction contracts requiring an attestation de Revenu Québec", "fr": "Revenu Québec : Contrats de construction nécessitant l'attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/contracts-authorization-and-licence-requiring-an-attestation/construction-contracts/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/contrats-autorisation-et-permis-necessitant-lattestation/contrats-de-construction/" }
+    { "en": "RBQ: Check a contractor's licence", "fr": "RBQ : Vérifier la licence d'un entrepreneur", "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/check-a-contractors-licence/", "urlFr": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/" },
+    { "en": "Revenu Québec: Construction contracts requiring an attestation de Revenu Québec", "fr": "Revenu Québec : Contrats de construction nécessitant l'attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/contracts-authorization-and-licence-requiring-an-attestation/construction-contracts/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/contrats-autorisation-et-permis-necessitant-lattestation/contrats-de-construction/" }
   ],
   "en": {
     "title": "Hiring a subcontractor in Québec: the CNESST attestation de conformité",
@@ -39,12 +39,12 @@
     "nextButton": "See which rules apply"
   },
   "fr": {
-    "title": "Faire appel à la sous-traitance au Québec : l'attestation de conformité de la CNESST",
+    "title": "Faire appel à la sous-traitance au Québec : l'attestation de conformité de la CNESST",
     "description": "Au Québec, une entreprise qui retient les services d'un autre employeur pour un contrat peut devoir payer les cotisations que celui-ci doit à la CNESST. L'attestation de conformité, demandée à la fin de chaque contrat, vous en libère.",
     "answer": "Demandez l'attestation de conformité de la CNESST à la fin de chaque contrat. Si l'entreprise dont vous retenez les services est un employeur et ne paie pas ses cotisations à la CNESST, la CNESST peut vous en tenir responsable, pour un montant calculé selon le coût de la main-d'œuvre de votre contrat. Selon la CNESST, seule cette attestation, demandée pour chaque contrat, vous dégage de cette responsabilité.",
     "who": [
-      "Tout employeur québécois qui retient les services d'un autre employeur inscrit à la CNESST pour un contrat, dans tous les secteurs : entretien ménager, déneigement, rénovation, entretien, déménagement.",
-      "La règle suit la chaîne : si l'entreprise que vous engagez confie une partie des travaux en sous-traitance, elle devient donneuse d'ouvrage pour cette partie."
+      "Tout employeur québécois qui retient les services d'un autre employeur inscrit à la CNESST pour un contrat, dans tous les secteurs : entretien ménager, déneigement, rénovation, entretien, déménagement.",
+      "La règle suit la chaîne : si l'entreprise que vous engagez confie une partie des travaux en sous-traitance, elle devient donneuse d'ouvrage pour cette partie."
     ],
     "steps": [
       "Avant le contrat, demandez à l'entreprise sa validation de conformité de la CNESST. Elle seule peut la demander; ce document montre que son dossier était conforme à la date de la demande, mais il ne vous libère pas.",
@@ -54,8 +54,8 @@
       "Pour des travaux de construction ou de rénovation, vérifiez dans le Registre des détenteurs de licence de la RBQ que l'entreprise détient une licence valide pour ces travaux."
     ],
     "notes": [
-      "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique.",
-      "Le feuillet de la CNESST est un document d'information : il précise qu'il n'a aucune valeur juridique et ne remplace pas la loi."
+      "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique.",
+      "Le feuillet de la CNESST est un document d'information : il précise qu'il n'a aucune valeur juridique et ne remplace pas la loi."
     ],
     "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"

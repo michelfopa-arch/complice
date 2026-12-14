@@ -8,7 +8,7 @@
   "obligations": [],
   "tools": ["/Tools/VacationPay"],
   "sources": [
-    { "en": "Your guide to the Employment Standards Act: Vacation", "fr": "Guide de la Loi sur les normes d'emploi : vacances", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" }
+    { "en": "Your guide to the Employment Standards Act: Vacation", "fr": "Guide de la Loi sur les normes d'emploi : vacances", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" }
   ],
   "en": {
     "title": "Vacation pay in Ontario: 4% or 6%?",
@@ -29,21 +29,21 @@
     "nextButton": "Calculate vacation pay"
   },
   "fr": {
-    "title": "Paie de vacances en Ontario : 4 % ou 6 %?",
-    "description": "En Ontario, la paie de vacances est de 4 % du salaire brut et de 2 semaines de vacances sous 5 ans d'emploi, et de 6 % et 3 semaines à partir de 5 ans.",
-    "answer": "Sous 5 ans d'emploi, une personne employée en Ontario a droit à au moins 2 semaines de vacances et à 4 % du salaire brut en paie de vacances. À partir de 5 ans, c'est au moins 3 semaines et 6 %.",
+    "title": "Indemnité de vacances en Ontario : 4 % ou 6 %?",
+    "description": "En Ontario, l'indemnité de vacances est de 4 % du salaire brut, avec 2 semaines de vacances, avant 5 ans d'emploi, et de 6 %, avec 3 semaines, à partir de 5 ans.",
+    "answer": "Avant 5 ans d'emploi, une personne employée en Ontario a droit à au moins 2 semaines de vacances et à 4 % du salaire brut en indemnité de vacances. À partir de 5 ans, c'est au moins 3 semaines et 6 %.",
     "who": [
-      "La plupart des personnes employées : temps plein, temps partiel, temporaires et étudiantes. Certains emplois ont des règles particulières.",
+      "La plupart des personnes employées : temps plein, temps partiel, temporaires et étudiantes. Certains emplois ont des règles particulières.",
       "Les 5 ans se comptent depuis le début de l'emploi, pas depuis une date du calendrier."
     ],
     "steps": [
-      "Vérifiez depuis combien de temps la personne travaille pour vous : moins de 5 ans, ou 5 ans et plus.",
-      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence, sans compter la paie de vacances elle-même.",
+      "Vérifiez depuis combien de temps la personne travaille pour vous : moins de 5 ans, ou 5 ans et plus.",
+      "Appliquez 4 % ou 6 % au salaire brut gagné pendant l'année de référence, sans compter l'indemnité de vacances elle-même.",
       "Versez-la avant les vacances, ou à chaque paie si la personne l'accepte par écrit, avec le montant indiqué sur le relevé de paie.",
       "Placez les vacances dans les 10 mois suivant la fin de l'année où elles ont été acquises.",
-      "Versez toute paie de vacances encore due à la fin de l'emploi."
+      "Versez toute indemnité de vacances encore due à la fin de l'emploi."
     ],
-    "nextText": "Le calculateur gratuit donne les semaines de vacances et la paie de vacances à partir du salaire brut.",
-    "nextButton": "Calculer la paie de vacances"
+    "nextText": "Le calculateur gratuit donne les semaines de vacances et l'indemnité de vacances à partir du salaire brut.",
+    "nextButton": "Calculer l'indemnité de vacances"
   }
 }

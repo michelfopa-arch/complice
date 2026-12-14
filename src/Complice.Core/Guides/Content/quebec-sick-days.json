@@ -9,11 +9,11 @@
   "obligations": [],
   "tools": ["/Tools/QuebecHolidayPay"],
   "sources": [
-    { "en": "CNESST: Non-work-related accident or illness", "fr": "CNESST : Maladie ou accident non lié au travail", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/accidents-maladies/maladie-accident-non-lie-au-travail" },
-    { "en": "CNESST: Family or parental obligations", "fr": "CNESST : Obligations parentales ou familiales", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/obligations-parentales-familiales" },
-    { "en": "CNESST interpretation guide: Act respecting labour standards, section 79.1", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 79.1 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-791", "urlFr": null },
-    { "en": "CNESST interpretation guide: Act respecting labour standards, section 79.2", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 79.2 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-792", "urlFr": null },
-    { "en": "Gouvernement du Québec: Reducing doctors' paperwork (medical notes for short absences, in French)", "fr": "Gouvernement du Québec : Réduction de la paperasse des médecins", "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/systeme-quebecois-de-sante-et-de-services-sociaux/reduction-paperasse-medecins", "urlFr": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/systeme-quebecois-de-sante-et-de-services-sociaux/reduction-paperasse-medecins" },
+    { "en": "CNESST: Non-work-related accident or illness", "fr": "CNESST : Maladie ou accident non lié au travail", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/accidents-maladies/maladie-accident-non-lie-au-travail" },
+    { "en": "CNESST: Family or parental obligations", "fr": "CNESST : Obligations parentales ou familiales", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/obligations-parentales-familiales" },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 79.1", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 79.1 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-791", "urlFr": null },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 79.2", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 79.2 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-792", "urlFr": null },
+    { "en": "Gouvernement du Québec: Reducing doctors' paperwork (medical notes for short absences, in French)", "fr": "Gouvernement du Québec : Réduction de la paperasse des médecins", "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/systeme-quebecois-de-sante-et-de-services-sociaux/reduction-paperasse-medecins", "urlFr": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/systeme-quebecois-de-sante-et-de-services-sociaux/reduction-paperasse-medecins" },
     { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
   ],
   "en": {
@@ -40,12 +40,12 @@
     "nextButton": "See which rules apply"
   },
   "fr": {
-    "title": "Congés de maladie au Québec : les 2 journées payées et le billet médical",
+    "title": "Congés de maladie au Québec : les 2 journées payées et le billet médical",
     "description": "Au Québec, une personne salariée peut s'absenter pour maladie jusqu'à 26 semaines sur 12 mois. Après 3 mois de service, 2 jours par année sont payés. Depuis 2025, pas de billet médical pour les 3 premières absences courtes.",
-    "answer": "Une personne salariée peut s'absenter pour une maladie ou un accident non lié au travail jusqu'à 26 semaines sur une période de 12 mois, et vous ne pouvez pas la sanctionner pour cette absence. Dès qu'elle a 3 mois de service continu, les 2 premières journées d'absence de l'année civile sont payées. Ces 2 journées payées sont partagées avec les absences pour obligations familiales : 2 au total par année, et non 2 par motif. Selon la CNESST, vous ne pouvez pas exiger de document, comme un billet médical, pour les 3 premières périodes d'absence de 3 jours de suite ou moins par période de 12 mois.",
+    "answer": "Une personne salariée peut s'absenter pour une maladie ou un accident non lié au travail jusqu'à 26 semaines sur une période de 12 mois, et vous ne pouvez pas la sanctionner pour cette absence. Dès qu'elle a 3 mois de service continu, les 2 premières journées d'absence de l'année civile sont payées. Ces 2 journées payées sont partagées avec les absences pour obligations familiales : 2 au total par année, et non 2 par motif. Selon la CNESST, vous ne pouvez pas exiger de document, comme un billet médical, pour les 3 premières périodes d'absence de 3 jours de suite ou moins par période de 12 mois.",
     "who": [
       "Les personnes salariées visées par la Loi sur les normes du travail, à temps plein ou à temps partiel.",
-      "Les 2 journées payées : les personnes qui ont 3 mois ou plus de service continu. Une lésion professionnelle (accident du travail ou maladie professionnelle) suit d'autres règles."
+      "Les 2 journées payées : les personnes qui ont 3 mois ou plus de service continu. Une lésion professionnelle (accident du travail ou maladie professionnelle) suit d'autres règles."
     ],
     "steps": [
       "Demandez à la personne de vous aviser de son absence le plus tôt possible, avec le motif (maladie ou accident). Selon la CNESST, l'avis n'a pas à être écrit.",
@@ -57,7 +57,7 @@
     "notes": [
       "Le fractionnement des 2 journées payées n'est pas prévu par la loi. Selon la CNESST, vous pouvez l'autoriser; sans votre accord, une absence d'une partie de journée n'est pas payée et la personne garde ses 2 journées payées complètes.",
       "Au-delà des 2 journées payées, la loi n'oblige pas à payer l'absence. La CNESST rappelle qu'une assurance collective ou privée peut verser des indemnités de remplacement du revenu.",
-      "Les pages de la CNESST sont de l'information générale : elles précisent que la loi a préséance."
+      "Les pages de la CNESST sont de l'information générale : elles précisent que la loi a préséance."
     ],
     "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
