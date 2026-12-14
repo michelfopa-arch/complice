@@ -4,7 +4,7 @@
   "slugFr": "plainte-harcelement-quebec",
   "group": "situations",
   "order": 13,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
   "obligations": ["harassment_policy"],
   "sources": [
@@ -26,8 +26,8 @@
     "steps": [
       "Recevoir : la personne désignée dans votre politique reçoit la plainte ou le signalement, verbal ou écrit, et remet un accusé de réception.",
       "Protéger : offrez du soutien et, au besoin, des mesures temporaires (horaires ou lieux séparés) sans pénaliser la personne qui a porté plainte. Aucunes représailles.",
-      "Intervenir ou enquêter : selon la gravité, rencontre, médiation ou enquête. Confiez l'enquête à une personne impartiale, à l'externe si la plainte vise la personne propriétaire ou une personne en autorité sur la personne désignée.",
-      "Décider : concluez si la plainte est fondée, prenez les mesures pour faire cesser le harcèlement et informez par écrit les deux personnes des conclusions et des suites.",
+      "Intervenir ou enquêter : selon la gravité, rencontre, médiation ou enquête. Une enquête se mène sans tarder, de façon objective, neutre et impartiale; confiez-la à une personne externe si vos ressources internes ne sont pas disponibles ou n'ont pas les compétences requises.",
+      "Décider : concluez si la plainte est fondée, prenez les mesures pour faire cesser le harcèlement et informez les personnes concernées des conclusions.",
       "Consigner et suivre : conservez le dossier de façon confidentielle au moins 2 ans, faites un suivi auprès de la personne qui a dénoncé la situation et révisez votre politique."
     ],
     "notes": [
@@ -50,8 +50,8 @@
     "steps": [
       "Receive: the person named in your policy receives the complaint or report, spoken or written, and gives an acknowledgement of receipt.",
       "Protect: offer support and, if needed, temporary measures (separate schedules or locations) without penalizing the person who complained. No reprisals.",
-      "Act or investigate: depending on how serious it is, a meeting, mediation or an investigation. Give the investigation to an impartial person, from outside if the complaint is about the owner or someone with authority over the person named.",
-      "Decide: conclude whether the complaint is founded, take the measures to stop the harassment, and tell both people the conclusions and what follows, in writing.",
+      "Act or investigate: depending on how serious it is, a meeting, mediation or an investigation. An investigation is done without delay, objectively, neutrally and impartially; give it to someone from outside if your internal resources are not available or do not have the skills.",
+      "Decide: conclude whether the complaint is founded, take the measures to stop the harassment, and inform the people concerned of the conclusions.",
       "Record and follow up: keep the file confidential for at least 2 years, follow up with the person who reported the situation, and review your policy."
     ],
     "notes": [
