@@ -46,3 +46,12 @@ needed", the site address, and a link to the next video in the order above.
   ("C N E S S T", "P D F") so the voice reads them letter by letter.
 - APP scenes give the path after the site address and the exact labels on screen in that language.
 - Scene durations are estimates from the narration length; adjust them to the voice.
+
+## Published
+
+| Video | Language | YouTube id | Published |
+|---|---|---|---|
+| 01 What a Québec employer must have in place | FR | OA6iy1bn8rs | 2026-12-14 |
+| 01 What a Québec employer must have in place | EN | pVp08VS7SMw | 2026-12-14 |
+
+In the app, a published video loads from youtube-nocookie.com only after a click (#64), on the Québec site only.
