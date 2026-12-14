@@ -1295,6 +1295,16 @@ step('Export the business data', async () => {
   check(body.length > 500, `the export is ${body.length} bytes`);
 }, ['Sign up and set up the business']);
 
+// "Sign out everywhere else" ends the other sessions (at their next recheck) and keeps this browser signed in.
+step('Sign out everywhere else', async () => {
+  const page = await open(owner.context, '/en/app/account');
+  await submit(page, 'form[action*="handler=SignOutEverywhere" i] button[type=submit]');
+  check(page.url().includes('/app/account'), `signing out everywhere else went to ${page.url()}`);
+  check((await expectAlert(page, 'info')).includes('every other'), 'no message after signing out everywhere else');
+  const app = await owner.context.request.get('/en/app', { maxRedirects: 0 });
+  check(app.status() === 200, `this browser was signed out too (the app answered ${app.status()})`);
+}, ['Sign up and set up the business']);
+
 step('Sign out and back in', async () => {
   const page = await open(owner.context, '/en/app');
   const menu = page.locator('.navbar-toggler');   // the signed-in menu folds behind "Menu" below 1400 px

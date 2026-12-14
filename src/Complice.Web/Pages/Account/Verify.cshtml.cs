@@ -52,6 +52,9 @@ public class VerifyModel(AuthData auth, IStringLocalizer<SharedResource> t, IWeb
             case VerifyStatus.Invalid:
                 ModelState.AddModelError(nameof(Code), t["CodeInvalid"]);
                 return Page();
+            case VerifyStatus.Locked:
+                ModelState.AddModelError(nameof(Code), t["CodeLocked"]);
+                return Page();
             default:
                 ModelState.AddModelError(nameof(Code), t["CodeExpired"]);
                 return Page();

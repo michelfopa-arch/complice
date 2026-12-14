@@ -23,6 +23,9 @@ CREATE TABLE [auth].[AppUser]
     -- An accountant (roadmap #24) working on one of their practice's clients: the business the app opens instead of
     -- TenantId. auth.fn_SignedInUser checks it is still an active client.
     [CurrentClientTenantId] INT         NULL,
+    -- Kept in the sign-in cookie and compared at each recheck: raising it ends every session of the user (signing out,
+    -- "sign out everywhere", an email change). auth.AppUser_EndSessions raises it.
+    [SessionVersion]   INT              NOT NULL CONSTRAINT [DF_AppUser_SessionVersion] DEFAULT (1),
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),

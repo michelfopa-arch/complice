@@ -66,6 +66,9 @@
   <data name="CodeExpired" xml:space="preserve">
     <value>This code has expired or was tried too many times. Ask for a new code.</value>
   </data>
+  <data name="CodeLocked" xml:space="preserve">
+    <value>Too many wrong codes were entered for this address today. To protect your account, typed codes are refused for 24 hours: sign in with the link in the email instead. If that link no longer works, ask for a new code and use the link in the new email.</value>
+  </data>
   <data name="UseAnotherEmail" xml:space="preserve">
     <value>Use another email or get a new code</value>
   </data>
@@ -2711,6 +2714,18 @@
   </data>
   <data name="AccountEmailsAlways" xml:space="preserve">
     <value>Always sent, because Complice needs them to work: sign-in codes, invitations, and notices about your account.</value>
+  </data>
+  <data name="AccountSessionsTitle" xml:space="preserve">
+    <value>Signed-in computers and phones</value>
+  </data>
+  <data name="AccountSessionsHelp" xml:space="preserve">
+    <value>Signed in on a shared, lost or stolen computer or phone? Sign out everywhere else: within a minute, every other browser has to sign in again. This browser stays signed in. Signing out from the menu also signs you out everywhere.</value>
+  </data>
+  <data name="AccountSessionsButton" xml:space="preserve">
+    <value>Sign out everywhere else</value>
+  </data>
+  <data name="AccountSessionsEnded" xml:space="preserve">
+    <value>You are signed out on every other computer and phone (within a minute). This browser stays signed in.</value>
   </data>
   <data name="HelpTitle" xml:space="preserve">
     <value>Help</value>

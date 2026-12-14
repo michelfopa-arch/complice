@@ -1,5 +1,6 @@
 -- Confirms an email change: the user signs in with the new address from now on, the old address gets the notice
--- (@Subject/@HtmlBody/@TextBody, built by the app) and its unused sign-in codes stop working.
+-- (@Subject/@HtmlBody/@TextBody, built by the app), its unused sign-in codes stop working and the user's other
+-- sessions end (AppUser.SessionVersion).
 -- Returns Status: 'changed' (with UserId), 'invalid' (unknown, used, cancelled or expired link) or 'in_use'
 -- (another account has the new address; nothing changes).
 CREATE PROCEDURE [auth].[EmailChange_Confirm]
@@ -40,7 +41,8 @@ BEGIN
         RETURN;
     END;
 
-    UPDATE [auth].[AppUser] SET [Email] = @NewEmail WHERE [UserId] = @UserId;
+    -- Every session made with the old address ends (the confirming browser is signed in again by the app).
+    UPDATE [auth].[AppUser] SET [Email] = @NewEmail, [SessionVersion] += 1 WHERE [UserId] = @UserId;
     UPDATE [auth].[EmailChange] SET [ConfirmedUtc] = @Now WHERE [EmailChangeId] = @EmailChangeId;
     UPDATE [auth].[EmailChange] SET [CancelledUtc] = @Now
     WHERE [UserId] = @UserId AND [ConfirmedUtc] IS NULL AND [CancelledUtc] IS NULL;

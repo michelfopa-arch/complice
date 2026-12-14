@@ -24,7 +24,7 @@ namespace Complice.Web.Pages.App;
 /// or, for the owner, close the business. Works with or without a business.
 /// </summary>
 public class AccountModel(
-    AccountData account, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export, PracticeData practices,
+    AccountData account, AuthData auth, BusinessData business, BillingData billing, StripeBilling stripe, BusinessExport export, PracticeData practices,
     NewsletterData newsletter, NewsletterSignup newsletterSignup, NewsletterOptions newsletterOptions,
     OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<AccountModel> logger) : PageModel
 {
@@ -103,6 +103,24 @@ public class AccountModel(
             TempData[MessageKey] = t["AccountNewsletterStopped"].Value;
         }
         return RedirectToPage(null, null, new { culture = Culture }, "emails");
+    }
+
+    /// <summary>
+    /// Signs the user out on every other computer and phone (at their next recheck, within a minute); this browser
+    /// stays signed in with the new session version.
+    /// </summary>
+    public async Task<IActionResult> OnPostSignOutEverywhereAsync(CancellationToken cancellationToken)
+    {
+        var userId = UserClaims.UserId(User);
+        if (await auth.EndSessionsAsync(userId, cancellationToken) is null
+            || await auth.GetUserAsync(userId, cancellationToken) is not { } user)
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return SignedOut();
+        }
+        await UserClaims.SignInAsync(HttpContext, user);
+        TempData[MessageKey] = t["AccountSessionsEnded"].Value;
+        return RedirectToPage(new { culture = Culture });
     }
 
     /// <summary>The owner gets the whole business as a ZIP; anyone else gets what Complice keeps about them.</summary>

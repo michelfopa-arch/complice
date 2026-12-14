@@ -15,6 +15,8 @@ public static class UserClaims
     public const string RoleType = "complice:role";
     public const string ClientNameType = "complice:client";
     public const string PracticeType = "complice:practice";
+    /// <summary>The user's session version when the cookie was made (auth.AppUser.SessionVersion).</summary>
+    public const string SessionType = "complice:session";
 
     /// <summary>How long the cookie is trusted before the user's business and role are read again.</summary>
     public static readonly TimeSpan RecheckAfter = TimeSpan.FromMinutes(1);
@@ -69,6 +71,7 @@ public static class UserClaims
             new(ClaimTypes.Name, user.DisplayName ?? user.Email),
             new(PublicIdType, user.PublicId.ToString()),
             new(RoleType, user.Role),
+            new(SessionType, user.SessionVersion.ToString(CultureInfo.InvariantCulture)),
         };
         if (user.TenantId is { } tenantId) claims.Add(new(TenantIdType, tenantId.ToString(CultureInfo.InvariantCulture)));
         if (user.ClientName is { } clientName) claims.Add(new(ClientNameType, clientName));
@@ -79,7 +82,9 @@ public static class UserClaims
 
     /// <summary>
     /// Reads the user again at most every <see cref="RecheckAfter"/>: a manager the owner removed loses the business
-    /// within a minute, and a role change shows without signing out.
+    /// within a minute, and a role change shows without signing out. A cookie made before the user's sessions were
+    /// ended (sign out, "sign out everywhere", an email change) is signed out; one from before session versions
+    /// existed counts as the first version and is given it.
     /// </summary>
     public static async Task ValidateAsync(CookieValidatePrincipalContext context)
     {
@@ -94,7 +99,7 @@ public static class UserClaims
 
         var user = await context.HttpContext.RequestServices.GetRequiredService<AuthData>()
             .GetUserAsync(userId, context.HttpContext.RequestAborted);
-        if (user is null)
+        if (user is null || !user.AcceptsSession(SessionVersion(principal)))
         {
             context.RejectPrincipal();
             await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
@@ -102,11 +107,15 @@ public static class UserClaims
         }
         if (TenantId(principal) != user.TenantId || principal.FindFirstValue(RoleType) != user.Role
             || principal.FindFirstValue(ClaimTypes.Email) != user.Email || ClientName(principal) != user.ClientName
-            || HasPractice(principal) != user.HasPractice)
+            || HasPractice(principal) != user.HasPractice || SessionVersion(principal) != user.SessionVersion)
             context.ReplacePrincipal(Principal(user, Method(principal)));
         context.Properties.Items[CheckedKey] = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture);
         context.ShouldRenew = true;
     }
+
+    /// <summary>The session version in the cookie, or null for a cookie made before session versions existed.</summary>
+    public static int? SessionVersion(ClaimsPrincipal user) =>
+        int.TryParse(user.FindFirstValue(SessionType), NumberStyles.None, CultureInfo.InvariantCulture, out var version) ? version : null;
 
     public static int UserId(ClaimsPrincipal user) => int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!, CultureInfo.InvariantCulture);
 
