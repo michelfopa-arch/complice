@@ -5,7 +5,8 @@
 .DESCRIPTION
   Database
   1. Point-in-time restore of Complice, as it was 15 minutes ago (or -PointInTime), into a NEW database
-     Complice-drill-<yyyyMMddHHmm> on the same server (Basic). Production is never written to.
+     Complice-drill-<yyyyMMddHHmm> on the same server (Basic). Production is never written to (except the
+     two markers of -ProveRpo, below).
   2. Waits until the copy is online and prints how long it took: that is our real restore time.
   3. Read-only checks on the copy, compared with production: row counts of key tables (reference data must match),
      latest timestamps (none after the restore point), number of tables, Row-Level Security on (no tenant row visible
@@ -20,10 +21,19 @@
      a deleted blob is kept as a version for 30 days; "undelete" alone does not bring back the current blob), checks
      its content, then deletes it (its old versions go 30 days later by the lifecycle rule).
 
+  Data-loss proof (-ProveRpo)
+  Before step 1, writes marker A into production (ops.DrillMarker_Write: one row in ops.DrillMarker, no business or
+  personal data; the only write the drill ever makes), waits -RpoWaitMinutes (5), writes marker B, and restores to
+  30 seconds after A. The copy must hold A (a change made about 5 minutes before the restore request is not lost) and
+  must not hold B (the copy really is the database as it was at the restore point). If production does not have
+  ops.DrillMarker yet (the DACPAC that adds it is not deployed), the proof is skipped with a message and the usual
+  drill runs.
+
   Ends with the timings and a PASS/FAIL summary. Exit code 1 on FAIL. No secret, key or token is printed.
 
 .EXAMPLE
   ./scripts/azure-restore-drill.ps1
+  ./scripts/azure-restore-drill.ps1 -ProveRpo                                       # about 5 minutes longer
   ./scripts/azure-restore-drill.ps1 -PointInTime "2026-12-14T15:00:00Z" -Keep      # first step of a real restore
   ./scripts/azure-restore-drill.ps1 -SkipStorage
 #>
@@ -33,8 +43,11 @@ param(
     [switch]$Keep,                # keep the restored copy (a real restore, or to look at it)
     [switch]$SkipStorage,
     [switch]$SkipDatabase,
+    [switch]$ProveRpo,            # write a marker, wait, restore to just after it, find it in the copy
+    [int]$RpoWaitMinutes = 5,
     [int]$TimeoutMinutes = 90
 )
+if ($ProveRpo -and ($PointInTime -or $SkipDatabase)) { throw "-ProveRpo chooses the restore point itself: do not combine it with -PointInTime or -SkipDatabase." }
 
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
@@ -66,6 +79,43 @@ $rg = $n.ResourceGroup
 $sqlHost = "$($n.SqlServer).database.windows.net"
 $timings = [ordered]@{}
 $runStart = Get-Date
+$notes = New-Object System.Collections.Generic.List[string]
+
+# ------------------------------------------------------------------ Data-loss proof: markers in production
+$markerA = $null; $markerB = $null; $markerAUtc = $null; $markerBUtc = $null
+if ($ProveRpo) {
+    Write-Step "Data-loss proof: marker in $($n.Database), then $RpoWaitMinutes minutes' wait"
+    $rpoRule = $null
+    try {
+        $rpoRule = Open-SqlFirewallForMe $n.SqlServer $rg
+        $token = Get-SqlAccessToken
+        $hasMarker = (Invoke-SqlWithToken $sqlHost $n.Database $token "SELECT CASE WHEN OBJECT_ID(N'ops.DrillMarker_Write', N'P') IS NULL OR OBJECT_ID(N'ops.DrillMarker_Find', N'P') IS NULL THEN 0 ELSE 1 END AS [Ready];").Rows[0].Ready
+        if ([int]$hasMarker -ne 1) {
+            $msg = "Data-loss proof skipped: production has no ops.DrillMarker yet (it comes with the next deploy of the DACPAC). The usual drill runs."
+            Write-Host "  $msg" -ForegroundColor Yellow
+            $notes.Add($msg)
+        }
+        else {
+            # Random GUIDs made here, so nothing from outside goes into the SQL text.
+            $a = [guid]::NewGuid()
+            $markerAUtc = [datetime](Invoke-SqlWithToken $sqlHost $n.Database $token "EXEC [ops].[DrillMarker_Write] @Marker = '$a';").Rows[0].WrittenUtc
+            $markerA = $a
+            Write-Host "  Marker A written at $($markerAUtc.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')); waiting $RpoWaitMinutes minutes" -ForegroundColor DarkGray
+            Close-SqlFirewallForMe $n.SqlServer $rg $rpoRule; $rpoRule = $null
+            $token = $null
+            Start-Sleep -Seconds ($RpoWaitMinutes * 60)
+            $rpoRule = Open-SqlFirewallForMe $n.SqlServer $rg
+            $token = Get-SqlAccessToken
+            $b = [guid]::NewGuid()
+            $markerBUtc = [datetime](Invoke-SqlWithToken $sqlHost $n.Database $token "EXEC [ops].[DrillMarker_Write] @Marker = '$b';").Rows[0].WrittenUtc
+            $markerB = $b
+            $PointInTime = $markerAUtc.AddSeconds(30).ToString("yyyy-MM-ddTHH:mm:ssZ")
+            Write-Host "  Marker B written at $($markerBUtc.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')); restore point $PointInTime (30 s after A)" -ForegroundColor DarkGray
+        }
+        $token = $null
+    }
+    finally { Close-SqlFirewallForMe $n.SqlServer $rg $rpoRule }
+}
 
 # ------------------------------------------------------------------ Database
 if (-not $SkipDatabase) {
@@ -100,6 +150,7 @@ if (-not $SkipDatabase) {
     $restoreStarted = $false
     $rule = $null
     try {
+        $restoreRequestedUtc = (Get-Date).ToUniversalTime()
         Invoke-AzChecked sql db restore --resource-group $rg --server $n.SqlServer --name $n.Database --dest-name $drill `
             --time $pitText --edition Basic --service-objective Basic --no-wait | Out-Null
         $restoreStarted = $true
@@ -183,6 +234,15 @@ SELECT
 
         $health = (Invoke-SqlWithToken $sqlHost $drill $token "EXEC [ops].[Health_Check];").Rows[0]
         Add-Result "ops.Health_Check" (($health.DatabaseName -eq $drill) -and ([int]$health.ActiveJurisdictionCount -gt 0)) "database $($health.DatabaseName), active jurisdictions $($health.ActiveJurisdictionCount)"
+
+        if ($markerA) {
+            $foundA = (Invoke-SqlWithToken $sqlHost $drill $token "EXEC [ops].[DrillMarker_Find] @Marker = '$markerA';").Rows.Count
+            $foundB = (Invoke-SqlWithToken $sqlHost $drill $token "EXEC [ops].[DrillMarker_Find] @Marker = '$markerB';").Rows.Count
+            $lag = $restoreRequestedUtc - $markerAUtc
+            Add-Result "Data loss (recovery point)" ($foundA -eq 1) $(if ($foundA -eq 1) { "marker A, written $(Format-Duration $lag) before the restore request, is in the copy" } else { "marker A, written $(Format-Duration $lag) before the restore request, is NOT in the copy" })
+            Add-Result "Copy stops at the restore point" ($foundB -eq 0) $(if ($foundB -eq 0) { "marker B, written after the restore point, is not in the copy" } else { "marker B, written after the restore point, is in the copy" })
+            $timings["Marker A to restore request"] = Format-Duration $lag
+        }
         $token = $null
     }
     catch {
@@ -277,6 +337,7 @@ if (-not $SkipStorage) {
 $timings["Whole drill"] = Format-Duration ((Get-Date) - $runStart)
 Write-Step "Summary ($((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm')) UTC)"
 foreach ($k in $timings.Keys) { Write-Host ("  {0,-38} {1}" -f $k, $timings[$k]) }
+foreach ($note in $notes) { Write-Host "  Note: $note" -ForegroundColor Yellow }
 $results | Format-Table Result, Check, Detail -AutoSize -Wrap | Out-String | Write-Host
 $failed = @($results | Where-Object Result -eq "FAIL")
 if ($failed.Count -eq 0 -and $results.Count -gt 0) {
