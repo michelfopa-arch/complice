@@ -1,0 +1,66 @@
+-- Emails each person one link for every policy they have to sign (roadmap #87, AD-9), and queues the emails.
+-- Replaces the one-policy requests: the link covers what is pending when it is opened (tenant.fn_PendingSignatures).
+-- @RequestsJson: [{"employeeId":1,"tokenHash":"<64 hex>","subject":"...","html":"...","text":"..."}].
+-- Skips people who are archived, have no email, belong to another business, or have nothing pending; with
+-- @AdoptedPolicyId (the policy page's button), people who have nothing pending for that policy.
+-- Earlier unused emailed links of the same people stop working (links shown to the owner keep working).
+-- The link records how it was sent (Channel 'email') and the address (SentTo). Returns the number of emails queued.
+-- Errors: 50052 POLICY_NOT_IN_FORCE (@AdoptedPolicyId given and not in force), 50060 PLAN_REQUIRED (a paid feature).
+CREATE PROCEDURE [tenant].[SigningBundle_Send]
+    @TenantId        INT,
+    @ActorUserId     INT,
+    @AdoptedPolicyId INT = NULL,
+    @RequestsJson    NVARCHAR(MAX),
+    @ValidDays       INT = 30
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    IF @AdoptedPolicyId IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) WHERE [AdoptedPolicyId] = @AdoptedPolicyId)
+        THROW 50052, N'POLICY_NOT_IN_FORCE', 1;
+
+    IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
+        THROW 50060, N'PLAN_REQUIRED', 1;
+
+    DECLARE @Pending TABLE ([EmployeeId] INT, [AdoptedPolicyId] INT, PRIMARY KEY ([EmployeeId], [AdoptedPolicyId]));
+    INSERT INTO @Pending SELECT [EmployeeId], [AdoptedPolicyId] FROM [tenant].[fn_PendingSignatures](@TenantId);
+
+    DECLARE @Request TABLE
+    (
+        [EmployeeId] INT PRIMARY KEY, [Email] NVARCHAR(256), [TokenHash] BINARY(32),
+        [Subject] NVARCHAR(400), [HtmlBody] NVARCHAR(MAX), [TextBody] NVARCHAR(MAX)
+    );
+    INSERT INTO @Request
+    SELECT r.[employeeId], e.[Email], CONVERT(BINARY(32), r.[tokenHash], 2), r.[subject], r.[html], r.[text]
+    FROM OPENJSON(@RequestsJson) WITH
+        ([employeeId] INT, [tokenHash] CHAR(64), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX)) r
+    JOIN [tenant].[Employee] e ON e.[EmployeeId] = r.[employeeId] AND e.[TenantId] = @TenantId
+    WHERE e.[IsArchived] = 0 AND e.[Email] IS NOT NULL
+      AND EXISTS (SELECT 1 FROM @Pending p
+                  WHERE p.[EmployeeId] = e.[EmployeeId] AND (@AdoptedPolicyId IS NULL OR p.[AdoptedPolicyId] = @AdoptedPolicyId));
+
+    DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
+
+    BEGIN TRANSACTION;
+
+    -- The new link covers everything, so earlier emailed links (one-policy or per-person) end.
+    UPDATE s SET [ExpiresUtc] = DATEADD(SECOND, -1, @Now)  -- whole seconds round: stay safely in the past
+    FROM [auth].[SigningToken] s
+    JOIN @Request r ON r.[EmployeeId] = s.[EmployeeId]
+    WHERE s.[TenantId] = @TenantId AND s.[IsShownLink] = 0 AND s.[UsedUtc] IS NULL AND s.[ExpiresUtc] > @Now;
+
+    INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId], [Channel], [SentTo])
+    SELECT [TokenHash], @TenantId, [EmployeeId], NULL, DATEADD(DAY, @ValidDays, @Now), @ActorUserId, 'email', [Email]
+    FROM @Request;
+
+    -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
+    SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
+    FROM @Request;
+
+    COMMIT TRANSACTION;
+
+    SELECT COUNT(*) AS [Queued] FROM @Request;
+END;

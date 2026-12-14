@@ -471,12 +471,6 @@
   <data name="SignaturesKpiNone" xml:space="preserve">
     <value>Aucune politique adoptée pour l'instant</value>
   </data>
-  <data name="SignEmailSubject" xml:space="preserve">
-    <value>À lire et signer : {0}</value>
-  </data>
-  <data name="SignEmailIntro" xml:space="preserve">
-    <value>{0} vous demande de lire et de signer le document suivant : {1}. Cela prend environ deux minutes, sur votre téléphone ou votre ordinateur.</value>
-  </data>
   <data name="SignEmailButton" xml:space="preserve">
     <value>Lire et signer</value>
   </data>
@@ -524,6 +518,63 @@
   </data>
   <data name="SignRecordNote" xml:space="preserve">
     <value>Votre nom, la date et l'heure, ainsi qu'une empreinte du texte que vous avez lu, sont conservés comme preuve.</value>
+  </data>
+  <data name="SignBundleEmailSubject" xml:space="preserve">
+    <value>{0} : {1} {1:plural:politique|politiques} à lire et à signer</value>
+  </data>
+  <data name="SignBundleEmailIntro" xml:space="preserve">
+    <value>{0} vous demande de lire et de signer {1} {1:plural:politique|politiques}, sur votre téléphone ou votre ordinateur. Cela prend environ {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="SignProgress" xml:space="preserve">
+    <value>Politique {0} sur {1}</value>
+  </data>
+  <data name="SignListTitle" xml:space="preserve">
+    <value>Voir les {0} politiques</value>
+  </data>
+  <data name="SignListSigned" xml:space="preserve">
+    <value>Signée</value>
+  </data>
+  <data name="SignJustSigned" xml:space="preserve">
+    <value>Signée : {0}</value>
+  </data>
+  <data name="SignAndContinue" xml:space="preserve">
+    <value>Signer et continuer</value>
+  </data>
+  <data name="SignIntroMany" xml:space="preserve">
+    <value>{0} vous demande de lire chacune de ces politiques et de confirmer que vous l'avez lue.</value>
+  </data>
+  <data name="SignAllDone" xml:space="preserve">
+    <value>Tout est signé ({0} {0:plural:politique|politiques}). Merci, {1}.</value>
+  </data>
+  <data name="SignSignedAt" xml:space="preserve">
+    <value>signée le {0} à {1}</value>
+  </data>
+  <data name="SignNothingLeft" xml:space="preserve">
+    <value>Il ne reste rien à signer : toutes les politiques que {0} vous a demandé de signer sont signées. Vous pouvez fermer cette page.</value>
+  </data>
+  <data name="SignTextChanged" xml:space="preserve">
+    <value>Cette politique a été mise à jour pendant votre lecture. Veuillez lire la nouvelle version.</value>
+  </data>
+  <data name="SignContinueOffer" xml:space="preserve">
+    <value>Il vous reste {0} {0:plural:politique|politiques} à signer.</value>
+  </data>
+  <data name="SignContinueButton" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="RequestSignaturesHint" xml:space="preserve">
+    <value>Chaque personne reçoit un seul courriel, avec un seul lien pour toutes les politiques qu'il lui reste à signer.</value>
+  </data>
+  <data name="BinderLinkEmailed" xml:space="preserve">
+    <value>au moyen du lien envoyé par courriel à {0} le {1}</value>
+  </data>
+  <data name="BinderLinkShown" xml:space="preserve">
+    <value>au moyen d'un lien affiché par {0} (code QR ou texto)</value>
+  </data>
+  <data name="BinderLinkShownNoName" xml:space="preserve">
+    <value>au moyen d'un lien affiché dans Complice (code QR ou texto)</value>
+  </data>
+  <data name="BinderLinkContinued" xml:space="preserve">
+    <value>au moyen d'un lien ouvert après la signature d'une autre politique</value>
   </data>
   <data name="BinderTitle" xml:space="preserve">
     <value>Cahier de conformité en milieu de travail</value>
@@ -1970,9 +2021,6 @@
   </data>
   <data name="PackEmailPoliciesTitle" xml:space="preserve">
     <value>Nos politiques à lire et à signer</value>
-  </data>
-  <data name="PackEmailExpires" xml:space="preserve">
-    <value>Les liens sont valides 30 jours et vous sont personnels. Ne transférez pas ce courriel.</value>
   </data>
   <data name="ReminderNewHires" xml:space="preserve">
     <value>Nouvelles embauches</value>

@@ -77,13 +77,13 @@ public class TenantIsolationTests : IAsyncLifetime
         {
             await using var connection = await Connections.OpenAsync();
             await connection.ExecuteAsync("""
-                DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
                 UPDATE auth.AppUser SET TenantId = NULL WHERE TenantId = @TenantId;
                 EXEC sp_set_session_context N'TenantId', @TenantId;
                 DELETE FROM tenant.NewHireStep WHERE TenantId = @TenantId;
                 DELETE FROM tenant.PosterRecord WHERE TenantId = @TenantId;
                 DELETE FROM tenant.TrainingRecord WHERE TenantId = @TenantId;
                 DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
+                DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
                 DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
                 DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
                 DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;

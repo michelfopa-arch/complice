@@ -71,7 +71,8 @@ public class EmployeeModel(
         return RedirectToPage("/App/Employees", new { culture = Culture });
     }
 
-    /// <summary>Emails the pack: the employment standards poster (Ontario) or workers' rights (Québec), and a signing link for each policy not signed yet.</summary>
+    /// <summary>Emails the pack: the employment standards poster (Ontario) or workers' rights (Québec), and one signing
+    /// link for every policy not signed yet (roadmap #87).</summary>
     public async Task<IActionResult> OnPostSendPackAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
@@ -80,12 +81,11 @@ public class EmployeeModel(
 
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var language = Current.PreferredCulture;
-        var links = ToSign.Select(p => (Policy: p, Token: Complice.Core.Auth.LoginCodes.GenerateLinkToken())).ToList();
+        var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
         var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.JurisdictionCode, profile.LegalName, Current.FullName,
-            links.Select(l => (l.Policy.Title(language), $"{Request.Scheme}://{Request.Host}/{language}/sign/{l.Token}")).ToList());
+            ToSign.Select(p => p.Title(language)).ToList(), $"{Request.Scheme}://{Request.Host}/{language}/sign/{token}");
 
-        var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text,
-            links.Select(l => new PackLink(l.Policy.AdoptedPolicyId!.Value, l.Token)), cancellationToken);
+        var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text, token, cancellationToken);
         switch (status)
         {
             case SendPackStatus.Sent:

@@ -2,6 +2,8 @@
 -- DocumentHash is the SHA-256 of the exact text shown, in the language read (Culture),
 -- so the binder can prove what was signed.
 -- QuizJson: the quiz questions and the answers given, as shown in that language (NULL when the policy had no quiz).
+-- SigningTokenId (roadmap #87): the link used, so the binder can say how it reached the person (its Channel, SentTo,
+-- CreatedByUserId and CreatedUtc). NULL for signatures made before #87 (never backfilled: insert-only).
 CREATE TABLE [tenant].[Acknowledgment]
 (
     [AcknowledgmentId] INT            IDENTITY (1, 1) NOT NULL,
@@ -15,13 +17,18 @@ CREATE TABLE [tenant].[Acknowledgment]
     [IpAddress]        VARCHAR(45)    NULL,
     [UserAgent]        NVARCHAR(500)  NULL,
     [QuizJson]         NVARCHAR(4000) NULL,
+    [SigningTokenId]   INT            NULL,
     CONSTRAINT [PK_Acknowledgment] PRIMARY KEY CLUSTERED ([AcknowledgmentId]),
     CONSTRAINT [FK_Acknowledgment_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_Acknowledgment_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_Acknowledgment_AdoptedPolicy] FOREIGN KEY ([AdoptedPolicyId]) REFERENCES [tenant].[AdoptedPolicy] ([AdoptedPolicyId]),
+    CONSTRAINT [FK_Acknowledgment_SigningToken] FOREIGN KEY ([SigningTokenId]) REFERENCES [auth].[SigningToken] ([SigningTokenId]),
     CONSTRAINT [CK_Acknowledgment_Culture] CHECK ([Culture] IN ('en', 'fr')),
     CONSTRAINT [CK_Acknowledgment_QuizJson] CHECK ([QuizJson] IS NULL OR ISJSON([QuizJson]) = 1)
 );
 GO
 
 CREATE NONCLUSTERED INDEX [IX_Acknowledgment_Policy] ON [tenant].[Acknowledgment] ([TenantId], [AdoptedPolicyId], [EmployeeId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_Acknowledgment_SigningToken] ON [tenant].[Acknowledgment] ([SigningTokenId]) WHERE [SigningTokenId] IS NOT NULL;

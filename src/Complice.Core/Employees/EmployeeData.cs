@@ -28,10 +28,13 @@ public sealed record Employee
 /// (QA-002); the Paper* values then say when it was signed, who recorded it (a name, or null) and when. Null for an electronic signature.</param>
 /// <param name="LastRequestedUtc">When Complice last emailed them a signing link.</param>
 /// <param name="LastLinkUtc">When the owner was last shown a link for them to pass on (QA2-009): nothing was sent.</param>
+/// <param name="LinkChannel">How the link behind the electronic signature reached them (roadmap #87): email, shown or
+/// continue; null for signatures made before #87. <paramref name="LinkSentTo"/> is the address it was emailed to,
+/// <paramref name="LinkCreatedBy"/> the name of the person who made it (null when the account has none).</param>
 public sealed record PolicySignature(
     int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false,
     int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false,
-    DateTime? LastLinkUtc = null)
+    DateTime? LastLinkUtc = null, string? LinkChannel = null, string? LinkSentTo = null, DateTime? LinkCreatedUtc = null, string? LinkCreatedBy = null)
 {
     public bool IsOnPaper => SignedUtc is not null && PaperSignatureId is not null;
 }
@@ -47,19 +50,53 @@ public enum SignatureActionStatus { Done, PolicyNotInForce, EmployeeInvalid, Alr
 
 public sealed record SignatureSummary(int Expected, int Signed);
 
-/// <summary>One email to send with a signing link. The token itself never reaches the database.</summary>
+/// <summary>One email to send with a per-person signing link (roadmap #87). The token itself never reaches the database.</summary>
 public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody);
 
 public enum SaveEmployeeStatus { Saved, NameRequired, EmailTaken, NotFound, InvalidDate }
 
 public sealed record SaveEmployeeResult(SaveEmployeeStatus Status, int? EmployeeId = null);
 
-/// <summary>What an employee sees on the signing page.</summary>
-public sealed record SigningPage
+/// <summary>One policy on the signing page (roadmap #87): to sign, signed through this link, or the policy of a
+/// one-policy link made before #87.</summary>
+public sealed record SigningPolicy
+{
+    public int AdoptedPolicyId { get; init; }
+    public string TemplateCode { get; init; } = "";
+    public int? TemplateVersionId { get; init; }
+    public string ValuesJson { get; init; } = "{}";
+    public DateTime AdoptedOn { get; init; }
+    /// <summary>Set for a policy the business wrote itself (roadmap #40), with its text below.</summary>
+    public int? OwnPolicyId { get; init; }
+    public string TitleEn { get; init; } = "";
+    public string TitleFr { get; init; } = "";
+    public string? BodyEn { get; init; }
+    public string? BodyFr { get; init; }
+    /// <summary>The employee still has to sign it.</summary>
+    public bool IsPending { get; init; }
+    /// <summary>False when the business has adopted the policy again since (only for a one-policy link).</summary>
+    public bool IsInForce { get; init; } = true;
+    public bool SignedThroughLink { get; init; }
+    /// <summary>When the employee's signature that counts was made, if any.</summary>
+    public DateTime? SignedUtc { get; init; }
+
+    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+
+    public Dictionary<string, string?> Values =>
+        JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
+}
+
+/// <summary>What an employee sees on the signing page: who they are, the business, and the policies (roadmap #87).</summary>
+public sealed record SigningBundle
 {
     public int TenantId { get; init; }
     public int EmployeeId { get; init; }
-    public int AdoptedPolicyId { get; init; }
+    /// <summary>Set for a one-policy link made before #87; null for a per-person link.</summary>
+    public int? LinkPolicyId { get; init; }
+    /// <summary>ok, used (for a per-person link: everything was signed) or expired.</summary>
+    public string LinkStatus { get; init; } = "ok";
+    /// <summary>The link's expiry date has passed (a used link says "used" whatever its date).</summary>
+    public bool IsPastExpiry { get; init; }
     public string FullName { get; init; } = "";
     public string PreferredCulture { get; init; } = "en";
     public string LegalName { get; init; } = "";
@@ -67,28 +104,31 @@ public sealed record SigningPage
     /// <summary>The business's logo (roadmap #33), shown above the policy.</summary>
     public string? LogoFileKey { get; init; }
     public string? LogoContentType { get; init; }
-    public string TemplateCode { get; init; } = "";
-    public int? TemplateVersionId { get; init; }
-    public string ValuesJson { get; init; } = "{}";
-    public DateTime AdoptedOn { get; init; }
-    /// <summary>Set for a policy the business wrote itself (roadmap #40), with its text below.</summary>
-    public int? OwnPolicyId { get; init; }
-    public string? TitleEn { get; init; }
-    public string? TitleFr { get; init; }
-    public string? BodyEn { get; init; }
-    public string? BodyFr { get; init; }
-    public DateTime? SignedUtc { get; init; }
-    public string LinkStatus { get; init; } = "ok";
-    /// <summary>False when the business has adopted the policy again since the link was sent.</summary>
-    public bool IsInForce { get; init; } = true;
+    /// <summary>The name typed for the last signature through this link: the next one starts with it.</summary>
+    public string? LastTypedName { get; init; }
+    /// <summary>In the suggested order (template order, then the business's own policies).</summary>
+    public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
 
-    public Dictionary<string, string?> Values =>
-        JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
+    public bool IsPerPerson => LinkPolicyId is null;
+    public IReadOnlyList<SigningPolicy> Pending => Policies.Where(p => p.IsPending).ToList();
+    public IReadOnlyList<SigningPolicy> SignedThroughLink => Policies.Where(p => p.SignedThroughLink).ToList();
+    /// <summary>The policy of a one-policy link; null for a per-person link.</summary>
+    public SigningPolicy? LinkPolicy => Policies.FirstOrDefault(p => p.AdoptedPolicyId == LinkPolicyId);
 }
 
-public enum SignStatus { Signed, LinkInvalid, NameRequired, QuizNotPassed }
+public enum SignStatus
+{
+    Signed, LinkInvalid, NameRequired, QuizNotPassed,
+    /// <summary>This employee's signature of the policy already counts (another tab): nothing was added.</summary>
+    AlreadySigned,
+    /// <summary>The text changed while the person was reading: nothing was added.</summary>
+    TextChanged,
+}
 
-internal sealed record SigningLink(int TenantId, int EmployeeId, int AdoptedPolicyId, DateTime? UsedUtc, string Status);
+internal sealed record SigningLink(int SigningTokenId, int TenantId, int EmployeeId, int? AdoptedPolicyId, DateTime? UsedUtc, DateTime ExpiresUtc, string? Channel, string Status);
+
+/// <summary>A policy someone still has to sign (tenant.fn_PendingSignatures).</summary>
+public sealed record PendingSignature(int EmployeeId, int AdoptedPolicyId);
 
 /// <summary>Employees, signature requests and signatures (AD-7, AD-9).</summary>
 public sealed class EmployeeData(SqlConnectionFactory connections)
@@ -178,10 +218,11 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             "tenant.Signature_Summary", new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
-    /// <summary>Creates signing links and queues their emails. Returns how many were queued.
+    /// <summary>Emails each person one link for every policy they have to sign (roadmap #87). Returns how many were
+    /// queued. <paramref name="adoptedPolicyId"/>: only people who have that policy to sign (the policy page's button).
     /// Throws <see cref="Billing.PlanRequiredException"/> on the free plan.</summary>
     public async Task<int> RequestSignaturesAsync(
-        int tenantId, int actorUserId, int adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default)
+        int tenantId, int actorUserId, int? adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default)
     {
         var json = JsonSerializer.Serialize(requests.Select(r => new
         {
@@ -194,9 +235,9 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
-            return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SignatureRequest_Create", new
+            return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SigningBundle_Send", new
             {
-                TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json,
+                TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json, ValidDays = LinkValidDays,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         }
         catch (SqlException ex) when (Billing.BillingData.IsPlanRequired(ex))
@@ -206,11 +247,13 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     }
 
     /// <summary>
-    /// Makes one employee's signing link without emailing it (QA-002), for the owner to text or show as a QR code.
-    /// <paramref name="token"/> is the secret in the link; only its hash reaches the database. Earlier links keep working.
+    /// Makes one employee's per-person signing link without emailing it (QA-002, roadmap #87), for the owner to text or
+    /// show as a QR code. It covers every policy they have to sign. <paramref name="adoptedPolicyId"/>: the policy the
+    /// owner asked from, which must still be theirs to sign; null: anything pending. <paramref name="token"/> is the
+    /// secret in the link; only its hash reaches the database. Earlier links keep working.
     /// </summary>
     public async Task<(SignatureActionStatus Status, DateTime? ExpiresUtc)> CreateSigningLinkAsync(
-        int tenantId, int actorUserId, int adoptedPolicyId, int employeeId, string token, CancellationToken cancellationToken = default)
+        int tenantId, int actorUserId, int? adoptedPolicyId, int employeeId, string token, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -277,11 +320,19 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
         _ => null,
     };
 
+    /// <summary>Every policy someone still has to sign, for the emails (roadmap #87).</summary>
+    public async Task<IReadOnlyList<PendingSignature>> PendingAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return (await connection.QueryAsync<PendingSignature>(new CommandDefinition("tenant.PendingSignature_List", new { TenantId = tenantId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
+    }
+
     /// <summary>
     /// Finds a signing link. Two steps: the token (no business yet), then the page on a connection
     /// for the token's business only (AD-4). Null when the token does not exist.
     /// </summary>
-    public async Task<SigningPage?> GetSigningPageAsync(string token, CancellationToken cancellationToken = default)
+    public async Task<SigningBundle?> GetSigningBundleAsync(string token, CancellationToken cancellationToken = default)
     {
         SigningLink? link;
         await using (var connection = await connections.OpenAsync(cancellationToken))
@@ -293,24 +344,33 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
         if (link is null) return null;
 
         await using var tenantConnection = await connections.OpenForTenantAsync(link.TenantId, cancellationToken);
-        var page = await tenantConnection.QuerySingleOrDefaultAsync<SigningPage>(new CommandDefinition(
-            "tenant.SigningPage_Get", new { link.TenantId, link.EmployeeId, link.AdoptedPolicyId },
+        using var results = await tenantConnection.QueryMultipleAsync(new CommandDefinition(
+            "tenant.SigningBundle_Get", new { link.TenantId, link.EmployeeId, link.SigningTokenId },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-        return page is null ? null : page with
+        var bundle = await results.ReadSingleOrDefaultAsync<SigningBundle>();
+        var policies = (await results.ReadAsync<SigningPolicy>()).AsList();
+        return bundle is null ? null : bundle with
         {
-            TenantId = link.TenantId, EmployeeId = link.EmployeeId, AdoptedPolicyId = link.AdoptedPolicyId, LinkStatus = link.Status,
+            TenantId = link.TenantId, EmployeeId = link.EmployeeId, LinkPolicyId = link.AdoptedPolicyId, LinkStatus = link.Status,
+            IsPastExpiry = DateTime.SpecifyKind(link.ExpiresUtc, DateTimeKind.Utc) <= DateTime.UtcNow, Policies = policies,
         };
     }
 
-    /// <summary>Records the signature for the exact text shown (<paramref name="documentText"/>, hashed here).</summary>
+    /// <summary>
+    /// Records the signature of one policy for the exact text shown (<paramref name="documentText"/>, hashed here).
+    /// <paramref name="adoptedPolicyId"/>: the policy signed; required for a per-person link, optional for a one-policy
+    /// link made before #87. <paramref name="shownHash"/>: the hash of the text the page showed; when it is not the hash
+    /// of <paramref name="documentText"/>, nothing is recorded (<see cref="SignStatus.TextChanged"/>).
+    /// </summary>
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
-        IReadOnlyDictionary<string, string>? quizAnswers = null, CancellationToken cancellationToken = default)
+        IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
+        CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
-            await connection.ExecuteAsync(new CommandDefinition("tenant.Acknowledgment_Sign", new
+            var result = await connection.QuerySingleAsync<string>(new CommandDefinition("tenant.Acknowledgment_Sign", new
             {
                 TenantId = tenantId,
                 TokenHash = LoginCodes.HashLinkToken(token),
@@ -320,8 +380,15 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 IpAddress = ipAddress,
                 UserAgent = userAgent,
                 QuizAnswers = quizAnswers is null ? null : JsonSerializer.Serialize(quizAnswers),
+                AdoptedPolicyId = adoptedPolicyId,
+                ShownHash = shownHash,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-            return SignStatus.Signed;
+            return result switch
+            {
+                "already" => SignStatus.AlreadySigned,
+                "changed" => SignStatus.TextChanged,
+                _ => SignStatus.Signed,
+            };
         }
         catch (SqlException ex) when (ex.Number is LinkInvalidError or NameRequiredError or QuizNotPassedError)
         {
@@ -332,6 +399,21 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 _ => SignStatus.NameRequired,
             };
         }
+    }
+
+    /// <summary>
+    /// "Continue with the rest" after signing through a one-policy link made before #87: makes a per-person link for
+    /// the same person. <paramref name="newToken"/> is its secret; only its hash is stored. False when the old link
+    /// cannot lead on (unknown, past its date, archived employee, nothing left to sign).
+    /// </summary>
+    public async Task<bool> ContinueAsync(int tenantId, string oldToken, string newToken, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SigningLink_Continue", new
+        {
+            TenantId = tenantId, OldTokenHash = LoginCodes.HashLinkToken(oldToken), NewTokenHash = LoginCodes.HashLinkToken(newToken),
+            ValidDays = LinkValidDays,
+        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) == 1;
     }
 
     /// <summary>SHA-256 of the document text as UTF-8: the fingerprint kept with each signature.</summary>

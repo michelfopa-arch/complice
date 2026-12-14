@@ -24,7 +24,7 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 /// owner can show one person's link to copy or scan, or record a signature made on paper.</summary>
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
-    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
     public const string MessageKey = "SignaturesMessage";
@@ -79,20 +79,18 @@ public class PolicyDocumentModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
 
-        var profile = await business.GetAsync(UserClaims.TenantId(User)!.Value, cancellationToken);
-        var requests = ToAsk.Select(employee =>
-        {
-            var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
-            var link = SigningUrl(employee.PreferredCulture, token);
-            var (subject, html, text) = SignatureEmail.Build(t, employee.PreferredCulture, profile!.LegalName, Version!.Title(employee.PreferredCulture), link, profile.JurisdictionCode);
-            return new SignatureRequest(employee.EmployeeId, token, subject, html, text);
-        }).ToList();
+        // Roadmap #87: one email and one link per person who has not signed this policy; the link covers everything
+        // they have to sign, and the email lists it.
+        var tenantId = UserClaims.TenantId(User)!.Value;
+        var profile = (await business.GetAsync(tenantId, cancellationToken))!;
+        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, SigningUrl,
+            Adopted!.AdoptedPolicyId, cancellationToken);
 
         int queued;
         try
         {
             queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
-                UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Adopted!.AdoptedPolicyId, requests, cancellationToken);
+                tenantId, UserClaims.UserId(User), Adopted.AdoptedPolicyId, requests, cancellationToken);
         }
         catch (PlanRequiredException)
         {
@@ -104,7 +102,8 @@ public class PolicyDocumentModel(
         return RedirectToPage(new { culture = Culture, code = Code });
     }
 
-    /// <summary>Makes one employee's signing link and shows it with its QR code, on this answer only (QA-002).</summary>
+    /// <summary>Makes one employee's signing link and shows it with its QR code, on this answer only (QA-002). The link
+    /// covers every policy they have to sign (roadmap #87), this one included.</summary>
     public async Task<IActionResult> OnPostLinkAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;

@@ -1,18 +1,28 @@
--- An employee signs through their link. Inserts the acknowledgment (AD-7) and uses up the link.
--- Runs on a connection for the token's business. Errors: 50053 SIGNING_LINK_INVALID (unknown, used,
--- expired, for another business, or for a policy replaced by a newer adoption), 50023 NAME_REQUIRED,
--- 50054 QUIZ_NOT_PASSED (the policy has a quiz and an answer is missing or wrong).
+-- An employee signs one policy through their link (AD-7). Inserts the acknowledgment, with the link used
+-- (SigningTokenId, roadmap #87). Runs on a connection for the token's business.
+-- A per-person link (token AdoptedPolicyId NULL) signs @AdoptedPolicyId, which must be pending for the token's own
+-- employee (tenant.fn_PendingSignatures): a changed form cannot sign another person's or another business's policy.
+-- The link is used up only when nothing is left pending for that employee. A one-policy link made before #87 signs
+-- its own policy as before and is used up at once (@AdoptedPolicyId, if given, must be that policy).
+-- @ShownHash: the hash of the text the page showed. When it differs from @DocumentHash (the text as it is now, for
+-- example the business changed its name while the person was reading), nothing is inserted.
+-- Returns Result: 'signed'; 'already' when this employee's signature of that policy already counts (another tab),
+-- nothing inserted; 'changed' when the text changed, nothing inserted.
+-- Errors: 50053 SIGNING_LINK_INVALID (unknown, used, expired, for another business, archived employee, a policy not
+-- in force or not this person's), 50023 NAME_REQUIRED, 50054 QUIZ_NOT_PASSED (an answer is missing or wrong).
 -- @QuizAnswers: JSON object of question code to choice code, for example {"online":"a"}.
 -- The questions and the answers given are kept with the signature, in the language read.
 CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
-    @TenantId     INT,
-    @TokenHash    BINARY(32),
-    @TypedName    NVARCHAR(200),
-    @Culture      CHAR(2),
-    @DocumentHash BINARY(32),
-    @IpAddress    VARCHAR(45)    = NULL,
-    @UserAgent    NVARCHAR(500)  = NULL,
-    @QuizAnswers  NVARCHAR(4000) = NULL
+    @TenantId        INT,
+    @TokenHash       BINARY(32),
+    @TypedName       NVARCHAR(200),
+    @Culture         CHAR(2),
+    @DocumentHash    BINARY(32),
+    @IpAddress       VARCHAR(45)    = NULL,
+    @UserAgent       NVARCHAR(500)  = NULL,
+    @QuizAnswers     NVARCHAR(4000) = NULL,
+    @AdoptedPolicyId INT            = NULL,
+    @ShownHash       BINARY(32)     = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -25,20 +35,51 @@ BEGIN
         SET @QuizAnswers = N'{}';
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
-    DECLARE @SigningTokenId INT, @EmployeeId INT, @AdoptedPolicyId INT;
+    DECLARE @SigningTokenId INT, @EmployeeId INT, @LinkPolicyId INT;
 
     BEGIN TRANSACTION;
 
-    SELECT @SigningTokenId = [SigningTokenId], @EmployeeId = [EmployeeId], @AdoptedPolicyId = [AdoptedPolicyId]
+    -- UPDLOCK: two tabs posting through the same link sign one after the other, never the same policy twice.
+    SELECT @SigningTokenId = [SigningTokenId], @EmployeeId = [EmployeeId], @LinkPolicyId = [AdoptedPolicyId]
     FROM [auth].[SigningToken] WITH (UPDLOCK, ROWLOCK)
     WHERE [TokenHash] = @TokenHash AND [TenantId] = @TenantId AND [UsedUtc] IS NULL AND [ExpiresUtc] > @Now;
 
     IF @SigningTokenId IS NULL OR NOT EXISTS
         (SELECT 1 FROM [tenant].[Employee] WHERE [TenantId] = @TenantId AND [EmployeeId] = @EmployeeId AND [IsArchived] = 0)
-       OR NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) WHERE [AdoptedPolicyId] = @AdoptedPolicyId)
+       OR (@LinkPolicyId IS NOT NULL AND @AdoptedPolicyId IS NOT NULL AND @AdoptedPolicyId <> @LinkPolicyId)
+       OR (@LinkPolicyId IS NULL AND @AdoptedPolicyId IS NULL)
     BEGIN
         ROLLBACK TRANSACTION;
         THROW 50053, N'SIGNING_LINK_INVALID', 1;
+    END;
+
+    IF @LinkPolicyId IS NOT NULL
+    BEGIN
+        SET @AdoptedPolicyId = @LinkPolicyId;
+        IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) WHERE [AdoptedPolicyId] = @AdoptedPolicyId)
+        BEGIN
+            ROLLBACK TRANSACTION;
+            THROW 50053, N'SIGNING_LINK_INVALID', 1;
+        END;
+    END
+    ELSE IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId)
+                        WHERE [EmployeeId] = @EmployeeId AND [AdoptedPolicyId] = @AdoptedPolicyId)
+    BEGIN
+        ROLLBACK TRANSACTION;
+        IF EXISTS (SELECT 1 FROM [tenant].[fn_SignaturesInForce](@TenantId)
+                   WHERE [EmployeeId] = @EmployeeId AND [AdoptedPolicyId] = @AdoptedPolicyId)
+        BEGIN
+            SELECT 'already' AS [Result];
+            RETURN;
+        END;
+        THROW 50053, N'SIGNING_LINK_INVALID', 1;
+    END;
+
+    IF @ShownHash IS NOT NULL AND @ShownHash <> @DocumentHash
+    BEGIN
+        ROLLBACK TRANSACTION;
+        SELECT 'changed' AS [Result];
+        RETURN;
     END;
 
     -- An own policy (roadmap #40) has no template, so no quiz: @TemplateCode stays NULL.
@@ -79,12 +120,24 @@ BEGIN
 
     DECLARE @UsageDetail VARCHAR(60) = ISNULL(@TemplateCode, 'own');
 
-    INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson])
-    VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson);
-
-    UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
+    INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson], [SigningTokenId])
+    VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson, @SigningTokenId);
 
     EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @UsageDetail;
 
+    IF @LinkPolicyId IS NOT NULL
+        UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
+    ELSE IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId)
+    BEGIN
+        -- Nothing left to sign: the per-person link is used up. Counted with how many were signed through it.
+        UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
+        DECLARE @SignedThrough INT =
+            (SELECT COUNT(*) FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId AND [SigningTokenId] = @SigningTokenId);
+        DECLARE @DoneDetail VARCHAR(60) = CASE WHEN @SignedThrough >= 9 THEN '9+' ELSE CAST(@SignedThrough AS VARCHAR(2)) END;
+        EXEC [ops].[Usage_Count] @EventCode = 'sign.link_done', @JurisdictionCode = @JurisdictionCode, @Detail = @DoneDetail;
+    END;
+
     COMMIT TRANSACTION;
+
+    SELECT 'signed' AS [Result];
 END;

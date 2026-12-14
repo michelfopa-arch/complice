@@ -52,10 +52,10 @@ public class OwnPolicyTests : IAsyncLifetime
         await using var connection = await Connections.OpenAsync();
         await connection.ExecuteAsync("""
             DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
-            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
+            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.OwnPolicy WHERE TenantId = @TenantId;
@@ -176,11 +176,11 @@ public class OwnPolicyTests : IAsyncLifetime
         var token = LoginCodes.GenerateLinkToken();
         Assert.Equal(1, await _employees.RequestSignaturesAsync(_tenantId, _userId, adoptedPolicyId,
             [new SignatureRequest(employee, token, "Sign", "<p>link</p>", "link")]));
-        var page = (await _employees.GetSigningPageAsync(token))!;
-        Assert.Equal((code, saved.OwnPolicyId, "Version one.", true), (page.TemplateCode, page.OwnPolicyId, page.BodyEn, page.IsInForce));
+        var policy = Assert.Single((await _employees.GetSigningBundleAsync(token))!.Pending);
+        Assert.Equal((code, saved.OwnPolicyId, "Version one.", true), (policy.TemplateCode, policy.OwnPolicyId, policy.BodyEn, policy.IsInForce));
 
         // No quiz for an own policy.
-        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, token, "Ana", "en", "Version one.", null, null));
+        Assert.Equal(SignStatus.Signed, await _employees.SignAsync(_tenantId, token, "Ana", "en", "Version one.", null, null, adoptedPolicyId: adoptedPolicyId));
         Assert.NotNull(Assert.Single((await _employees.SignaturesForPolicyAsync(_tenantId, code)).Employees).SignedUtc);
 
         // Same wording saved again: the signature still counts. New wording: a new signature is needed.

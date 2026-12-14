@@ -211,6 +211,7 @@
         {
             <form method="post" asp-page-handler="RequestSignatures">
                 <button type="submit" class="btn text-white bg-brand"><icon name="send" />@T["RequestSignaturesButton", Model.ToAsk.Count()]</button>
+                <p class="small text-muted mt-1 mb-0">@T["RequestSignaturesHint"]</p>
             </form>
         }
         @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null) && Model.CanCollect)

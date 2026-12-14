@@ -58,6 +58,7 @@ builder.Services.AddSingleton<Complice.Web.Legal.LegalInfo>();
 builder.Services.AddScoped<Complice.Web.Account.BusinessExport>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterSignup>();
 builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
+builder.Services.AddSingleton<Complice.Web.Signing.SigningRequests>();
 builder.Services.AddHostedService<NewsletterWorker>();
 builder.Services.AddHostedService<RetentionWorker>();
 // The support agent (roadmap #80): off unless Support:Mailbox is set.

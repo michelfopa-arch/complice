@@ -11,6 +11,7 @@ namespace Complice.Web.Signing;
 /// The welcome email of the new-hire pack, in the employee's language: the employment standards poster (Ontario) or
 /// the CNESST page on workers' rights (Québec), and the policies to sign. The texts follow the business's province,
 /// not the address the owner is on, so the Québec text has its own key rather than a "__QC" one.
+/// The policies are listed with one button to the employee's per-person signing link (roadmap #87).
 /// </summary>
 public static class NewHirePackEmail
 {
@@ -24,7 +25,7 @@ public static class NewHirePackEmail
 
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string jurisdictionCode, string businessName, string employeeName,
-        IReadOnlyList<(string Title, string Link)> policies)
+        IReadOnlyList<string> policies, string? link)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -38,7 +39,8 @@ public static class NewHirePackEmail
             var posterTitle = t["PackEmailPosterTitle"].Value;
             var posterText = t[jurisdictionCode == "QC" ? "PackEmailRightsTextQuebec" : "PackEmailPosterText"].Value;
             var policiesTitle = t["PackEmailPoliciesTitle"].Value;
-            var expires = t["PackEmailExpires"].Value;
+            var button = t["SignEmailButton"].Value;
+            var expires = t["SignEmailExpires"].Value;
             var footer = t["SignEmailFooter", businessName].Value;
 
             var text = new StringBuilder()
@@ -51,17 +53,20 @@ public static class NewHirePackEmail
                 .Append("<p>").Append(Encode(posterText)).Append("<br><a style='color:").Append(brand).Append("' href='").Append(Encode(posterUrl)).Append("'>")
                 .Append(Encode(posterUrl)).Append("</a></p>");
 
-            if (policies.Count > 0)
+            if (policies.Count > 0 && link is not null)
             {
                 text.Append(policiesTitle).Append('\n');
-                html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>2. ").Append(Encode(policiesTitle)).Append("</h3><ul style='padding-left:18px;margin:0'>");
-                foreach (var (title, link) in policies)
+                html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>2. ").Append(Encode(policiesTitle)).Append("</h3><ul style='padding-left:18px;margin:0 0 12px'>");
+                foreach (var title in policies)
                 {
-                    text.Append("- ").Append(title).Append("\n  ").Append(link).Append('\n');
-                    html.Append("<li style='margin-bottom:6px'><a style='color:").Append(brand).Append("' href='").Append(Encode(link)).Append("'>").Append(Encode(title)).Append("</a></li>");
+                    text.Append("- ").Append(title).Append('\n');
+                    html.Append("<li style='margin-bottom:4px'>").Append(Encode(title)).Append("</li>");
                 }
-                text.Append('\n').Append(expires).Append("\n\n");
-                html.Append("</ul><p style='color:#5d6b75;font-size:13px'>").Append(Encode(expires)).Append("</p>");
+                text.Append('\n').Append(button).Append(Cultures.Colon(language)).Append(link).Append("\n\n").Append(expires).Append("\n\n");
+                html.Append("</ul><p><a href='").Append(Encode(link)).Append("' style='").Append(Complice.Core.Email.EmailBrand.ButtonStyle(jurisdictionCode)).Append("'>")
+                    .Append(Encode(button)).Append("</a></p>")
+                    .Append("<p style='font-size:13px'><a style='color:").Append(brand).Append("' href='").Append(Encode(link)).Append("'>").Append(Encode(link)).Append("</a></p>")
+                    .Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(expires)).Append("</p>");
             }
             text.Append(footer).Append('\n');
             html.Append("<p style='color:#5d6b75;font-size:13px'>").Append(Encode(footer)).Append("</p></div>");

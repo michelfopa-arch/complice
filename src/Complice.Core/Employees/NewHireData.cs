@@ -1,5 +1,4 @@
 using System.Data;
-using System.Text.Json;
 using Complice.Core.Auth;
 using Complice.Core.Data;
 using Dapper;
@@ -46,9 +45,6 @@ public sealed record NewHireStatus(NewHire Employee, IReadOnlyList<NewHireTask> 
     public IEnumerable<NewHireTask> Open => Tasks.Where(t => !t.IsDone);
     public bool IsComplete => Tasks.All(t => t.IsDone);
 }
-
-/// <summary>One signing link in a new-hire pack: the policy and the token behind the link in the email.</summary>
-public sealed record PackLink(int AdoptedPolicyId, string Token);
 
 public enum SendPackStatus { Sent, Invalid, PlanRequired }
 
@@ -131,23 +127,21 @@ public sealed class NewHireData(SqlConnectionFactory connections)
         }
     }
 
-    /// <summary>Queues the pack email (one sensitive message) and creates its signing links. Only token hashes are stored.</summary>
-    public async Task<(SendPackStatus Status, int Links)> SendPackAsync(
-        int tenantId, int actorUserId, int employeeId, string subject, string html, string text, IEnumerable<PackLink> links,
+    /// <summary>Queues the pack email (one sensitive message) and creates its per-person signing link (roadmap #87),
+    /// made only when something is pending. <paramref name="token"/> is the link's secret: only its hash is stored.
+    /// Returns how many policies the employee has to sign.</summary>
+    public async Task<(SendPackStatus Status, int Pending)> SendPackAsync(
+        int tenantId, int actorUserId, int employeeId, string subject, string html, string text, string token,
         CancellationToken cancellationToken = default)
     {
-        var json = JsonSerializer.Serialize(links.Select(l => new
-        {
-            adoptedPolicyId = l.AdoptedPolicyId,
-            tokenHash = Convert.ToHexString(LoginCodes.HashLinkToken(l.Token)),
-        }));
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
             var created = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.NewHirePack_Send", new
             {
                 TenantId = tenantId, ActorUserId = actorUserId, EmployeeId = employeeId,
-                Subject = subject, HtmlBody = html, TextBody = text, LinksJson = json,
+                Subject = subject, HtmlBody = html, TextBody = text, TokenHash = LoginCodes.HashLinkToken(token),
+                ValidDays = EmployeeData.LinkValidDays,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return (SendPackStatus.Sent, created);
         }

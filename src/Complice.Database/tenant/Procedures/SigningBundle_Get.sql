@@ -1,0 +1,64 @@
+-- What an employee sees on their signing page (roadmap #87). Runs on a connection for the token's business
+-- (Row-Level Security); the app passes only the token's TenantId, EmployeeId and SigningTokenId.
+-- Result 1: the employee and the business (with its logo, roadmap #33), and the name typed for the last signature
+-- through this link (the next one starts with it). No row for an unknown employee.
+-- Result 2: the policies the page deals with, in the suggested order (template SortOrder, then the business's own
+-- policies): every policy this employee still has to sign (IsPending), the ones signed through this link
+-- (SignedThroughLink), and for a one-policy link made before #87 that link's policy, even if it was replaced since
+-- (IsInForce 0). SignedUtc: the signature of that policy that counts for the employee, if any (an earlier signature
+-- of the same wording counts). For an own policy (roadmap #40) TemplateCode is "own-{OwnPolicyId}" and the text comes with it.
+CREATE PROCEDURE [tenant].[SigningBundle_Get]
+    @TenantId       INT,
+    @EmployeeId     INT,
+    @SigningTokenId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT e.[FullName], e.[PreferredCulture], tn.[LegalName], tn.[JurisdictionCode], tn.[LogoFileKey], tn.[LogoContentType],
+           (SELECT TOP (1) k.[TypedName] FROM [tenant].[Acknowledgment] k
+            WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = @EmployeeId AND k.[SigningTokenId] = @SigningTokenId
+            ORDER BY k.[AcknowledgmentId] DESC) AS [LastTypedName]
+    FROM [tenant].[Employee] e
+    JOIN [tenant].[Tenant] tn ON tn.[TenantId] = e.[TenantId]
+    WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId;
+
+    DECLARE @LinkPolicyId INT =
+        (SELECT [AdoptedPolicyId] FROM [auth].[SigningToken]
+         WHERE [SigningTokenId] = @SigningTokenId AND [TenantId] = @TenantId AND [EmployeeId] = @EmployeeId);
+
+    DECLARE @Pending TABLE ([AdoptedPolicyId] INT PRIMARY KEY);
+    INSERT INTO @Pending SELECT [AdoptedPolicyId] FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId;
+
+    DECLARE @ThroughLink TABLE ([AdoptedPolicyId] INT PRIMARY KEY, [SignedUtc] DATETIME2(0));
+    INSERT INTO @ThroughLink
+    SELECT [AdoptedPolicyId], MIN([SignedUtc]) FROM [tenant].[Acknowledgment]
+    WHERE [TenantId] = @TenantId AND [EmployeeId] = @EmployeeId AND [SigningTokenId] = @SigningTokenId
+    GROUP BY [AdoptedPolicyId];
+
+    SELECT a.[AdoptedPolicyId],
+           COALESCE(t.[TemplateCode], 'own-' + CAST(a.[OwnPolicyId] AS VARCHAR(20))) AS [TemplateCode],
+           a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
+           COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]) AS [TitleEn],
+           COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]) AS [TitleFr],
+           a.[BodyEn], a.[BodyFr],
+           CAST(CASE WHEN p.[AdoptedPolicyId] IS NULL THEN 0 ELSE 1 END AS BIT) AS [IsPending],
+           CAST(CASE WHEN EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) f
+                                  WHERE f.[AdoptedPolicyId] = a.[AdoptedPolicyId]) THEN 1 ELSE 0 END AS BIT) AS [IsInForce],
+           CAST(CASE WHEN l.[AdoptedPolicyId] IS NULL THEN 0 ELSE 1 END AS BIT) AS [SignedThroughLink],
+           COALESCE(
+               l.[SignedUtc],
+               (SELECT MIN(k.[SignedUtc]) FROM [tenant].[Acknowledgment] k
+                WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = @EmployeeId AND k.[AdoptedPolicyId] = a.[AdoptedPolicyId]),
+               (SELECT s.[SignedUtc] FROM [tenant].[fn_SignaturesInForce](@TenantId) s
+                WHERE s.[EmployeeId] = @EmployeeId AND s.[AdoptedPolicyId] = a.[AdoptedPolicyId])) AS [SignedUtc]
+    FROM [tenant].[AdoptedPolicy] a
+    LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = a.[TemplateVersionId]
+    LEFT JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+    LEFT JOIN @Pending p ON p.[AdoptedPolicyId] = a.[AdoptedPolicyId]
+    LEFT JOIN @ThroughLink l ON l.[AdoptedPolicyId] = a.[AdoptedPolicyId]
+    WHERE a.[TenantId] = @TenantId
+      AND (p.[AdoptedPolicyId] IS NOT NULL OR l.[AdoptedPolicyId] IS NOT NULL OR a.[AdoptedPolicyId] = @LinkPolicyId)
+      AND EXISTS (SELECT 1 FROM [tenant].[Employee] e WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId)
+    ORDER BY CASE WHEN t.[SortOrder] IS NULL THEN 1 ELSE 0 END, t.[SortOrder], a.[OwnPolicyId], a.[AdoptedPolicyId];
+END;
