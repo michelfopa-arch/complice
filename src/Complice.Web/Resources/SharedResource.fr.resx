@@ -4741,6 +4741,7 @@
   </data>
   <data name="AdminPilotTitle" xml:space="preserve">
     <value>Demandes au programme pilote</value>
+  </data>
   <data name="PolicyVersionLine" xml:space="preserve">
     <value>Version {0}, publiée le {1}</value>
   </data>
