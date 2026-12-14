@@ -108,6 +108,7 @@
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language">@T["HelpTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Help" asp-route-culture="@language" asp-route-topic="@(ViewData["ReportTopic"] as string ?? "bug")"
                    asp-route-from="@Context.Request.Path.Value" asp-fragment="contact">@T["ReportProblemLink"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Pricing" asp-route-culture="@language">@T["FooterPricing"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Partners/Accountants" asp-route-culture="@language">@T["FooterAccountants"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Partners/SupportOrganizations" asp-route-culture="@language">@T["FooterSupportNetworks"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·

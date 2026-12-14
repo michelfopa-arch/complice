@@ -407,7 +407,7 @@ step('Québec: free calculators and guides', async () => {
 
 // Roadmaps #59, #63 and #65: the pages for support organizations and accountants, and the Québec law updates, each
 // with its own province's content: no Ontario on the Québec site, no Québec on the Ontario site.
-step('Partner pages and Québec law updates', async () => {
+step('Partner pages, pricing and Québec law updates', async () => {
   for (const [context, site, other] of [[quebecOwner.context, 'Québec', 'Ontario'], [visitor, 'Ontario', 'Québec']]) {
     for (const language of ['fr', 'en']) {
       const support = await (await open(context, `/${language}/for-business-support`)).locator('main').innerText();
@@ -420,6 +420,29 @@ step('Partner pages and Québec law updates', async () => {
       check(await lastPage.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} accountants page has no start link`);
     }
   }
+  // Roadmap #71: the pricing page says "no contract" and compares kinds of tools, naming no product; each province
+  // links its own government models; at 360 px the table scrolls in its box instead of widening the page.
+  for (const [context, site, other, official] of [[quebecOwner.context, 'Québec', 'Ontario', 'cnesst.gouv.qc.ca'], [visitor, 'Ontario', 'Québec', 'ontario.ca']]) {
+    for (const [language, noContract, cancel] of [['fr', 'Aucun contrat', 'Annulez en tout temps'], ['en', 'No contract', 'Cancel any time']]) {
+      const pricing = await open(context, `/${language}/pricing`);
+      const text = await pricing.locator('main').innerText();
+      check(text.includes(noContract) && text.includes(cancel), `the ${site} pricing page (${language}) does not say "${noContract}"`);
+      check(/29/.test(text) && /59/.test(text), `the ${site} pricing page (${language}) does not give the $29 and $59 plans`);
+      check(!text.includes(other), `the ${site} pricing page (${language}) names ${other}`);
+      check(!/Peninsula|BrightHR|Citation|PolicyPro|Employment Hero|Humi|Folks|Nethris|DocuSign|CFIB|FCEI/i.test(text), `the ${site} pricing page (${language}) names a product`);
+      check(await pricing.locator('#compare table thead th').count() === 5, `the ${site} pricing table (${language}) does not have 5 kinds of tools`);
+      check(await pricing.locator('#compare table tbody tr').count() >= 6, `the ${site} pricing table (${language}) has fewer than 6 rows`);
+      check(await pricing.locator(`#better-choice a[href*="${official}"]`).count() >= 1, `the ${site} pricing page (${language}) does not link to ${official}`);
+      check(await pricing.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} pricing page has no start link`);
+    }
+  }
+  const narrow = await browser.newPage({ viewport: { width: 360, height: 800 }, ignoreHTTPSErrors: true });
+  await narrow.goto(`${base}/en/pricing`, { waitUntil: 'load' });
+  const width = await narrow.evaluate(() => document.documentElement.scrollWidth);
+  await narrow.close();
+  check(width <= 360, `the pricing page is ${width} px wide at 360 px`);
+  check(await (await open(visitor, '/en')).locator('main a[href="/en/pricing"]').count() === 1, 'the home page has no link to the pricing page');
+
   const news = await open(quebecOwner.context, '/fr/news');
   const list = await news.locator('main').innerText();
   check(list.includes('droit québécois') && !list.includes('Ontario'), 'the Québec news page is not about Québec law');

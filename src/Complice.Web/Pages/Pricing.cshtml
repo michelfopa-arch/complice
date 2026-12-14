@@ -1,0 +1,110 @@
+@page "/pricing"
+@using Complice.Core.Billing
+@using Complice.Core.Pricing
+@{
+    // Roadmap #71: the plans, "no contract" in the words of the terms (section 4) and of the Stripe portal settings
+    // (scripts/stripe-setup.ps1: cancel at period end), and an honest comparison by kind of tool, naming no product.
+    // Each province's site shows its own wording and sources (Québec content never on the Ontario domain).
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var jurisdiction = RequestJurisdiction.Get(ViewContext.HttpContext);
+    ViewData["Title"] = T["PrTitle"];
+    ViewData["Description"] = T["PrDescription", T["PriceEssentials"]].Value;
+    var start = Url.Page("/App/Index", new { culture });
+    object[] Args(string row, string column) => (row, column) switch
+    {
+        ("Price", "Complice") => [T["PriceEssentials"], T["PricePlus"], T["PriceOnePolicy"]],
+        _ => [],
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <h1 class="h3 mb-2">@T["PrTitle"]</h1>
+        <p class="lead fs-6">@T["PrIntro"]</p>
+
+        <section class="row g-3 mt-1" aria-label="@T["PrPlansLabel"]">
+            @foreach (var (code, monthly, yearly) in new[] { ("essentials", "PriceEssentials", "PriceEssentialsYearly"), ("plus", "PricePlus", "PricePlusYearly") })
+            {
+                <div class="col-md-6">
+                    <div class="border rounded p-4 bg-white h-100" id="plan-@code">
+                        <h2 class="h5 mb-1">@T["PlanName_" + code]</h2>
+                        <p class="fs-5 fw-semibold mb-0">@T[monthly]</p>
+                        <p class="small text-muted">@T["PrOrYearly", T[yearly]]</p>
+                        <p class="small">@T["PlanFor_" + code]</p>
+                        <ul class="small mb-0">
+                            <li>@T["PlanFeaturePolicies"]</li>
+                            <li>@T["PlanFeatureSignatures"]</li>
+                            <li>@T["PlanFeatureBinder"]</li>
+                            <li>@T["PlanFeatureReminders"]</li>
+                        </ul>
+                    </div>
+                </div>
+            }
+        </section>
+        <p class="small mt-3 mb-1">@T["PrOnce", T["PriceOnePolicy"], T["PriceAllPolicies"], Purchases.UpdateMonths]</p>
+        <p class="small mb-3">@T["PrFree"] <a asp-page="/Partners/Accountants" asp-route-culture="@culture">@T["PrAccountants", T["PriceAccountant"]]</a></p>
+        <p>
+            <a class="btn text-white bg-brand d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start">@T["PrStart", PlanInfo.TrialDays]</a>
+        </p>
+
+        <section class="mt-4 border rounded p-4 bg-white border-brand" id="no-contract" aria-labelledby="no-contract-title">
+            <h2 id="no-contract-title" class="h5">@T["PrNoContractTitle"]</h2>
+            <ul class="mb-2">
+                <li>@T["PrNoContractMonthYear"]</li>
+                <li>@T["PrNoContractCancel"]</li>
+                <li>@T["PrNoContractTrial", PlanInfo.TrialDays]</li>
+                <li>@T["PrNoContractExport"]</li>
+            </ul>
+            <p class="small text-muted mb-0">@T["PrNoContractRefund"] <a asp-page="/Legal/Terms" asp-route-culture="@culture">@T["PrTermsLink"]</a></p>
+        </section>
+
+        <section class="mt-5" id="compare">
+            <h2 id="compare-title" class="h5">@T["PrCompareTitle"]</h2>
+            <p class="small">@T["PrCompareIntro"] <span class="d-md-none">@T["PrCompareScroll"]</span></p>
+            <div class="table-responsive" tabindex="0" role="region" aria-labelledby="compare-title">
+                <table class="table table-sm table-bordered small align-top bg-white compare-table" aria-describedby="compare-note">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            @foreach (var column in ToolComparison.Columns)
+                            {
+                                <th scope="col" class="@(column == "Complice" ? "bg-light" : null)">@T["CmpCol" + column]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in ToolComparison.Rows)
+                        {
+                            <tr>
+                                <th scope="row">@T["Cmp" + row]</th>
+                                @foreach (var column in ToolComparison.Columns)
+                                {
+                                    <td class="@(column == "Complice" ? "bg-light fw-semibold" : null)">@T[ToolComparison.CellKey(row, column), Args(row, column)]</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted" id="compare-note">@T["PrCompareCaption"]</p>
+        </section>
+
+        <section class="mt-4" id="better-choice" aria-labelledby="better-title">
+            <h2 id="better-title" class="h5">@T["PrBetterTitle"]</h2>
+            <h3 class="h6 mt-3">@T["PrBetterGovTitle"]</h3>
+            <p class="small mb-1">@T["PrBetterGov"]</p>
+            <ul class="small">
+                @foreach (var (label, url) in ToolComparison.GovernmentSources(jurisdiction))
+                {
+                    <li><a href="@url" rel="noopener" target="_blank">@T[label]</a></li>
+                }
+            </ul>
+            <h3 class="h6 mt-3">@T["PrBetterConsultantTitle"]</h3>
+            <p class="small">@T["PrBetterConsultant"] <a asp-page="/GetAPerson" asp-route-culture="@culture">@T["PeopleTitle"]</a></p>
+            <h3 class="h6 mt-3">@T["PrBetterCompliceTitle"]</h3>
+            <p class="small">@T["PrBetterComplice"]</p>
+        </section>
+
+        <p class="small text-muted mt-4 mb-0">@T["PrNotAdvice"] <a asp-page="/Legal/Disclaimer" asp-route-culture="@culture">@T["LegalDisclaimerTitle"]</a></p>
+    </div>
+</div>

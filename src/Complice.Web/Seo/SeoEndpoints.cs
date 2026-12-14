@@ -31,7 +31,7 @@ public static class SeoEndpoints
             var jurisdiction = RequestJurisdiction.Get(context);
             var list = await obligations.PublicListAsync(jurisdiction, cancellationToken: context.RequestAborted);
 
-            var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply", "/terms", "/privacy", "/disclaimer", "/help", "/help/where-to-get-a-person", "/for-business-support", "/for-accountants" };
+            var paths = new List<string> { "", "/obligations", "/tools/which-rules-apply", "/terms", "/privacy", "/disclaimer", "/help", "/help/where-to-get-a-person", "/for-business-support", "/for-accountants", "/pricing" };
             if (jurisdiction == "ON")
                 paths.AddRange(["/tools", "/tools/job-posting-checker", "/tools/termination-pay-calculator", "/tools/vacation-pay-calculator", "/tools/public-holiday-pay-calculator", "/guides"]);
             else if (jurisdiction == "QC")
