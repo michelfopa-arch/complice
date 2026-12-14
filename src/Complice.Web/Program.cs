@@ -171,11 +171,13 @@ if (operatorOptions.RequiredMethodMissing(signInProviders.IsEnabled))
 }
 
 // Security headers on every response, error pages included (roadmap #21, AD-27).
-// Seo:NoIndex keeps the whole site out of search engines while it is private (scripts/azure-provision.ps1).
-var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(
-    app.Environment.IsDevelopment(), app.Configuration.GetValue("Seo:NoIndex", false));
+// Seo:NoIndex keeps the site out of search engines while it is private (scripts/azure-provision.ps1), except the page
+// groups Seo:IndexAllowList opens on one province's domain: the X-Robots-Tag header is decided per request below.
+var securityHeaders = Complice.Core.Security.SecurityHeaders.ForEveryResponse(app.Environment.IsDevelopment());
 var seoOptions = app.Services.GetRequiredService<Complice.Core.Seo.SeoOptions>();
 var jurisdictionOptions = app.Services.GetRequiredService<Complice.Core.Jurisdictions.JurisdictionOptions>();
+foreach (var unknown in Complice.Core.Seo.SeoRules.UnknownGroups(seoOptions))
+    app.Logger.LogWarning("Seo:IndexAllowList names {Group}, which is not a page group: it opens nothing.", unknown);
 app.Use(async (context, next) =>
 {
     context.Response.OnStarting(() =>
@@ -183,9 +185,9 @@ app.Use(async (context, next) =>
         var headers = context.Response.Headers;
         foreach (var (name, value) in securityHeaders) headers[name] = value;
         // Never listed, launch or not: private addresses (the app, account and token links) and any address that is
-        // not a province domain (the azurewebsites.net name), whose pages would copy the real sites (docs/seo).
-        if (Complice.Core.Seo.SeoRules.IsPrivatePath(context.Request.Path.Value)
-            || !Complice.Core.Seo.SeoRules.IsPublicHost(seoOptions, jurisdictionOptions, context.Request.Host.Host))
+        // not a province domain (the azurewebsites.net name), whose pages would copy the real sites (docs/seo). While
+        // the site is private, every page but those of the province's Seo:IndexAllowList.
+        if (!Complice.Core.Seo.SeoRules.IsIndexable(seoOptions, jurisdictionOptions, context.Request.Host.Host, context.Request.Path.Value))
             headers["X-Robots-Tag"] = "noindex, nofollow";
         if (Complice.Core.Security.SecurityHeaders.NoStore(
                 context.Request.Path, context.User.Identity?.IsAuthenticated == true, headers.ContainsKey("Cache-Control")))

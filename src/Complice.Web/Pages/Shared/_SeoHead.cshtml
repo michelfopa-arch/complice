@@ -1,13 +1,20 @@
 @using Complice.Core.Seo
+@inject SeoOptions SeoOptions
+@inject Complice.Core.Jurisdictions.JurisdictionOptions JurisdictionOptions
 @{
     // What search engines read (docs/seo/technical-audit-2026-12.md): title, description, robots, the canonical address
     // and the language alternates on this province's own domain, Open Graph, and the page's structured data.
     // A private page (the app, account and token links, ViewData["NoIndex"], an error) says noindex and names no
-    // canonical or alternates. While the whole site is private (Seo:NoIndex), the X-Robots-Tag header says noindex too.
+    // canonical or alternates. While the site is private (Seo:NoIndex), the X-Robots-Tag header says noindex too, and on
+    // a province domain so does this tag, except on the pages Seo:IndexAllowList opens there (they keep their canonical
+    // and alternates, which stay on the same domain and in the same groups in both languages).
     var language = Cultures.Current(Context);
     var jurisdiction = RequestJurisdiction.Get(Context);
     var path = Context.Request.Path.Value ?? "/";
-    var noIndex = ViewData["NoIndex"] is true || SeoRules.IsPrivatePath(path) || Context.Response.StatusCode >= 400;
+    var host = Context.Request.Host.Host;
+    var privateSite = SeoOptions.NoIndex && JurisdictionOptions.Hosts.ContainsKey(host)
+        && !SeoRules.IsIndexable(SeoOptions, JurisdictionOptions, host, path);
+    var noIndex = ViewData["NoIndex"] is true || SeoRules.IsPrivatePath(path) || Context.Response.StatusCode >= 400 || privateSite;
     var title = SeoRules.PageTitle(ViewData["Title"]?.ToString());
     var description = SeoRules.MetaDescription(ViewData["Description"]?.ToString());
     var links = noIndex ? null : PageLinks.For(Complice.Web.Seo.SeoEndpoints.Origin(Context), jurisdiction, language, path, ViewData["AlternatePath"] as string);

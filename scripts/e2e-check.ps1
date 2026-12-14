@@ -7,7 +7,9 @@
     https://localhost:5199 and runs tools/browser/paths.mjs: a new customer from the first visit to closing the
     business (free tools, newsletter, contact, sign-up, employees, a policy signed by an employee from the email
     link, training, posters, calendar, binder, team, reminders, billing up to Stripe's door, admin, export).
-    Then it stops the app and deletes every business, user, email and file the run created.
+    Then it stops the app and deletes every business, user, email and file the run created. Last, it starts the app
+    once more on the next port as the site is before the public launch (Seo:NoIndex with Seo:IndexAllowList:QC) and
+    runs tools/browser/seo-preview.mjs: only the Québec public pages can be listed.
 
     Needs Node.js (the first run installs Playwright in tools/browser/node_modules). Takes about 2 minutes. Exits
     with 1 when a path fails; tools/browser/paths-report.json has the results and tools/browser/failures/ a
@@ -36,6 +38,7 @@ if (-not $SkipBuild) { Build-TestApp $root }
 Remove-TestData $Server $Database $business 'e2e-check-'   # what a crashed run left
 
 $app = $null
+$preview = $null
 $exit = 1
 try {
     $app = Start-TestApp $Port @($owner)   # the owner is also an operator, for the admin page
@@ -46,8 +49,24 @@ try {
         $exit = $LASTEXITCODE
     }
     finally { Pop-Location }
+    Stop-TestApp $app
+    $app = $null
+
+    # The site before the public launch, as on Azure (docs/seo/search-console-steps.md): private, except the Québec
+    # public pages. Its own app on the next port, started once the first is stopped (never two apps on the database).
+    $env:Seo__NoIndex = 'true'
+    $env:Seo__IndexAllowList__QC = 'home,pilot,guides,tools,pricing,accountants,user-guide'
+    try { $preview = Start-TestApp ($Port + 1) }
+    finally { Remove-Item env:Seo__NoIndex, env:Seo__IndexAllowList__QC -ErrorAction SilentlyContinue }
+    Push-Location $BrowserTools
+    try {
+        node seo-preview.mjs "https://localhost:$($Port + 1)" (Join-Path $BrowserTools 'seo-preview-report.json') | Out-Host
+        if ($LASTEXITCODE -ne 0) { $exit = 1 }
+    }
+    finally { Pop-Location }
 }
 finally {
+    Stop-TestApp $preview
     Stop-TestApp $app
     Remove-TestData $Server $Database $business 'e2e-check-'
 }
