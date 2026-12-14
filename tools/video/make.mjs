@@ -129,7 +129,7 @@ if (filmed.length && !noApp) {
   const recipeFile = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), 'recipes', `${script.id}.mjs`);
   recipe = (await import(pathToFileURL(recipeFile))).default;
   const newContext = (options = {}) => browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, locale: script.lang === 'fr' ? 'fr-CA' : 'en-CA',
-    viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, ...options }).then(async c => { c.setDefaultTimeout(10000); await c.addInitScript(pointerScript); return c; });
+    viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, ...options }).then(async c => { c.setDefaultTimeout(20000); c.setDefaultNavigationTimeout(60000); await c.addInitScript(pointerScript); return c; });
   state = await recipe.setup({ browser, base, mail, lang: script.lang, newContext, log });
 }
 
