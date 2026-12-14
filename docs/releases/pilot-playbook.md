@@ -19,7 +19,7 @@ here; the Director may refuse it). No deploys from Dec 24 to Jan 2, so no pilot 
 | Customer support is staffed (section 8) | The acceptance email is the first support conversation. |
 | An Ontario sender exists | support@compliceontario.ca is not created yet (#66). An Ontario pilot must not get mail from the Québec domain. Until it exists, accept Ontario pilots only once the address works. |
 | Stripe is live | Done: Stripe takes real payments since 2026-12-13 (the owner tested a real payment). Pilots who choose a plan at the end pay through the normal page. |
-| Google sign-in | In Testing mode until launch. Director decision 2026-12-14: the day the first pilot is accepted, the owner clicks **Publish app** on the Google consent screen (openid and email only: no Google review needed). Until then pilots use the email code or Microsoft. |
+| Google sign-in | Done: the Google consent screen was published (In production) on 2026-12-14; anyone can use "Continue with Google" (openid and email only, no Google review needed). |
 
 ## 2. Picking the pilots (about 5 minutes per application)
 
