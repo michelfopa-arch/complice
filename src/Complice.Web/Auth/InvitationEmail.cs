@@ -11,7 +11,7 @@ public static class InvitationEmail
 {
     public static EmailMessage Build(
         IStringLocalizer<SharedResource> t, string language, string to, string businessName, string inviter, string link,
-        string kind = Complice.Core.Auth.InvitationKinds.Manager)
+        string jurisdictionCode, string kind = Complice.Core.Auth.InvitationKinds.Manager)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -33,7 +33,7 @@ public static class InvitationEmail
             var html = $"""
                 <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
                   <p>{WebUtility.HtmlEncode(intro)}</p>
-                  <p><a href="{WebUtility.HtmlEncode(link)}" style="display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">{WebUtility.HtmlEncode(button)}</a></p>
+                  <p><a href="{WebUtility.HtmlEncode(link)}" style="{EmailBrand.ButtonStyle(jurisdictionCode)}">{WebUtility.HtmlEncode(button)}</a></p>
                   <p style="font-size:13px">{WebUtility.HtmlEncode(link)}</p>
                   <p style="color:#5d6b75;font-size:13px">{WebUtility.HtmlEncode(expires)}<br>{WebUtility.HtmlEncode(ignore)}</p>
                 </div>

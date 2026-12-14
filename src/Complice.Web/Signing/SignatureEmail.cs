@@ -9,7 +9,7 @@ namespace Complice.Web.Signing;
 public static class SignatureEmail
 {
     public static (string Subject, string Html, string Text) Build(
-        IStringLocalizer<SharedResource> t, string language, string businessName, string policyTitle, string link)
+        IStringLocalizer<SharedResource> t, string language, string businessName, string policyTitle, string link, string jurisdictionCode)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -25,7 +25,7 @@ public static class SignatureEmail
             var html = $"""
                 <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:520px">
                   <p>{WebUtility.HtmlEncode(intro)}</p>
-                  <p><a href="{WebUtility.HtmlEncode(link)}" style="display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">{WebUtility.HtmlEncode(button)}</a></p>
+                  <p><a href="{WebUtility.HtmlEncode(link)}" style="{Complice.Core.Email.EmailBrand.ButtonStyle(jurisdictionCode)}">{WebUtility.HtmlEncode(button)}</a></p>
                   <p style="font-size:13px">{WebUtility.HtmlEncode(link)}</p>
                   <p style="color:#5d6b75;font-size:13px">{WebUtility.HtmlEncode(expires)}<br>{WebUtility.HtmlEncode(footer)}</p>
                 </div>

@@ -93,7 +93,7 @@ public class HelpModel(ContactData contact, SupportOptions support, OutboxSignal
             <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:620px">
               <p><b>From:</b> {WebUtility.HtmlEncode(who)}<br><b>Topic:</b> {WebUtility.HtmlEncode(m.Topic)}<br><b>Language:</b> {m.Culture}<br>
               <b>Account:</b> {WebUtility.HtmlEncode(account)}<br><b>Page:</b> {WebUtility.HtmlEncode(m.PagePath ?? "-")}<br><b>Reference:</b> {WebUtility.HtmlEncode(m.Reference ?? "-")}</p>
-              <p style="white-space:pre-wrap;border-left:3px solid #0f6e6a;padding-left:12px">{WebUtility.HtmlEncode(m.Message)}</p>
+              <p style="white-space:pre-wrap;border-left:3px solid {Complice.Core.Email.EmailBrand.Color(m.JurisdictionCode)};padding-left:12px">{WebUtility.HtmlEncode(m.Message)}</p>
               <p>Reply to <a href="mailto:{WebUtility.HtmlEncode(m.Email)}">{WebUtility.HtmlEncode(m.Email)}</a>.</p>
             </div>
             """;

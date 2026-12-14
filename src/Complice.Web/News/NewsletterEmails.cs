@@ -21,7 +21,8 @@ public static class NewsletterEmails
         $"{baseUrl.TrimEnd('/')}/{language}/news/unsubscribe/{token}";
 
     public static EmailMessage Confirmation(
-        IStringLocalizer<SharedResource> t, NewsletterOptions options, string language, string email, string confirmUrl, string siteUrl)
+        IStringLocalizer<SharedResource> t, NewsletterOptions options, string language, string email, string confirmUrl, string siteUrl,
+        string jurisdictionCode)
     {
         using var _ = new LanguageScope(language);
         var subject = t["NlConfirmSubject"].Value;
@@ -36,7 +37,7 @@ public static class NewsletterEmails
             .Append("<div style='").Append(Style).Append("'>")
             .Append("<p>").Append(Encode(intro)).Append("</p>")
             .Append("<p>").Append(Encode(action)).Append("</p>")
-            .Append("<p><a style='display:inline-block;background:#0f6e6a;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none' href='")
+            .Append("<p><a style='").Append(EmailBrand.ButtonStyle(jurisdictionCode)).Append("' href='")
             .Append(Encode(confirmUrl)).Append("'>").Append(Encode(button)).Append("</a></p>")
             .Append("<p style='color:#55646c'>").Append(Encode(ignore)).Append("</p>")
             .Append("<p style='color:#55646c;font-size:12px;border-top:1px solid #e2e8e6;padding-top:10px'>").Append(Encode(sender)).Append("</p>")
@@ -78,7 +79,7 @@ public static class NewsletterEmails
         html.Append("<h3 style='font-size:15px;margin:18px 0 6px'>").Append(Encode(stepsTitle)).Append("</h3><ul style='padding-left:18px;margin:0'>");
         foreach (var step in content.Steps) html.Append("<li style='margin-bottom:4px'>").Append(Encode(step)).Append("</li>");
         html.Append("</ul>")
-            .Append("<p style='margin-top:18px'><a style='color:#0f6e6a;font-weight:600' href='").Append(Encode(link)).Append("'>")
+            .Append("<p style='margin-top:18px'><a style='color:").Append(EmailBrand.Color(item.Jurisdiction)).Append(";font-weight:600' href='").Append(Encode(link)).Append("'>")
             .Append(Encode(readMore)).Append("</a></p>")
             .Append("<p style='color:#55646c;font-size:12px'>").Append(Encode(disclaimer)).Append("</p>")
             .Append("<p style='color:#55646c;font-size:12px;border-top:1px solid #e2e8e6;padding-top:10px'>")
