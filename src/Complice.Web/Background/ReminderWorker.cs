@@ -9,9 +9,12 @@ namespace Complice.Web.Background;
 /// businesses due for a check (at most daily, emails at most weekly; see ops.fn_ReminderIsDue) and queues their
 /// emails in the outbox. Safe with several app instances: ops.Reminder_Record lets only one handle a business.
 /// Then sends the trial emails that are due (roadmap #50): each goes once, ops.TrialEmail_Record makes sure of it.
+/// Last, the policy update notices (roadmap #72): one email per business when templates it adopted have a new version,
+/// never twice for a version (ops.PolicyUpdateEmail_Record).
 /// </summary>
 public sealed class ReminderWorker(
     ReminderData reminders, ReminderService service, Complice.Core.Billing.TrialEmailData trialEmails, TrialEmailService trial,
+    Complice.Core.Policies.PolicyUpdateEmailData policyUpdates, PolicyUpdateEmailService policyUpdate,
     ILogger<ReminderWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
@@ -64,6 +67,34 @@ public sealed class ReminderWorker(
         }
 
         await SendTrialEmailsAsync(cancellationToken);
+        await SendPolicyUpdatesAsync(cancellationToken);
+    }
+
+    private async Task SendPolicyUpdatesAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<int> due;
+        try
+        {
+            due = await policyUpdates.ListDueAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the businesses due for a policy update notice; trying again at the next run.");
+            return;
+        }
+
+        foreach (var tenantId in due)
+        {
+            try
+            {
+                if (await policyUpdate.RunAsync(tenantId, cancellationToken: cancellationToken) is > 0 and var queued)
+                    logger.LogInformation("Policy update notice for business {TenantId}: {Queued} email(s).", tenantId, queued);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Policy update notice for business {TenantId} failed; it will be tried again at the next run.", tenantId);
+            }
+        }
     }
 
     private async Task SendTrialEmailsAsync(CancellationToken cancellationToken)

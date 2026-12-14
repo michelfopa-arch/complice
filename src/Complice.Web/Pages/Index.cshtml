@@ -15,6 +15,8 @@
         <a class="btn btn-lg btn-link" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["TrialLink"]</a>
     </p>
     <p class="small text-muted mb-0">@T["HomeQuizHint"]</p>
+    @* Roadmap #72: a promise about updates, never about compliance. *@
+    <p class="text-muted small mx-auto mt-3" data-promise>@T["HomePromise"]</p>
     <p class="mt-4 mb-1"><a asp-page="/Obligations/Index" asp-route-culture="@culture">@T["HomeRules", Model.JurisdictionName]</a></p>
     @if (Model.JurisdictionCode == "ON")
     {

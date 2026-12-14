@@ -22,6 +22,11 @@ public sealed record PolicySummary
     public int? AdoptedPolicyId { get; init; }
     public DateTime? AdoptedOn { get; init; }
     public string? AdoptedVersionLabel { get; init; }
+    /// <summary>When the version the business adopted was published (roadmap #72).</summary>
+    public DateTime? AdoptedPublishedOn { get; init; }
+    /// <summary>What the current version changed, in plain words (shown when the adopted one is older).</summary>
+    public string? CurrentChangeSummaryEn { get; init; }
+    public string? CurrentChangeSummaryFr { get; init; }
     public bool IsOutdated { get; init; }
     /// <summary>Bought once (roadmap #23): new versions published up to this date are included.</summary>
     public DateTime? BoughtUpdatesUntil { get; init; }
@@ -31,6 +36,7 @@ public sealed record PolicySummary
     public bool IsOwn { get; init; }
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+    public string? CurrentChangeSummary(string culture) => culture == "fr" ? CurrentChangeSummaryFr : CurrentChangeSummaryEn;
 }
 
 /// <param name="IsTranslatable">The answer is words to translate (a job title, a description): the business can give

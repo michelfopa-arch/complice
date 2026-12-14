@@ -192,21 +192,22 @@ highlighted "to be completed" marker, which is a no-go item for launch, not for 
 |---|---|---|
 | Database, point in time | Every change, restorable to any minute of the last 7 days (Basic maximum) | 7 days: set by provision |
 | Database, long term | Weekly 5 weeks, monthly 12 months, yearly 7 years (matches the privacy policy) | set by provision |
-| Database, region loss | Backups are geo-redundant: copies in the paired region, Canada East | set by provision |
+| Database, region loss | Backups are geo-redundant: the SQL server is in Canada East (Canada Central refused it), copies go to the paired region, Canada Central | set by provision |
 | Files (documents, sign-in keys) | Storage GRS (copy in Canada East), soft delete 30 days, old versions deleted after 30 days | set by provision |
 | Code | git (GitHub) and the last 10 deploy packages on the laptop | |
 
 **Drill** (monthly, and after any change to the database tier): `./scripts/azure-restore-drill.ps1` restores the
-database as it was 15 minutes ago into `Complice-drill`, checks reference data, Row-Level Security, the AppExecutor
-role and the app's user, runs `ops.Health_Check`, and deletes the copy. Note the minutes it took: that is the real
-restore time.
+database as it was 15 minutes ago into `Complice-drill-<yyyyMMddHHmm>`, compares row counts with production, checks
+Row-Level Security, the AppExecutor role and the app's user, runs `ops.Health_Check`, deletes the copy, and restores
+a deleted test file. Note the minutes it took: that is the real restore time. Details and results:
+[restore-drill.md](restore-drill.md) (first drill 2026-12-14: PASS, database restored in 1 min 55 s).
 
-**Restore for real** (a bad data change; commands from memory, check each with `--help` first):
+**Restore for real** (a bad data change; step 1 tested, the rest from memory, check each with `--help` first):
 
 1. `./scripts/azure-restore-drill.ps1 -PointInTime <UTC time before the problem> -Keep` (checks the copy, keeps it).
 2. `az webapp stop --name <web app> --resource-group rg-complice-on`
 3. `az sql db rename --server <sql server> --resource-group rg-complice-on --name Complice --new-name Complice-bad`
-4. `az sql db rename --server <sql server> --resource-group rg-complice-on --name Complice-drill --new-name Complice`
+4. `az sql db rename --server <sql server> --resource-group rg-complice-on --name Complice-drill-<stamp> --new-name Complice`
 5. `./scripts/azure-provision.ps1 -AlertEmail <alert address>` (puts back Geo backups, long-term backups, alerts on the
    renamed database), then `./scripts/azure-deploy.ps1 -SkipTests` (database access), then `az webapp start`.
 6. Keep `Complice-bad` a few days for comparison, then delete it.

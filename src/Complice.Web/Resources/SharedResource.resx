@@ -2659,7 +2659,7 @@
     <value>Weekly reminder</value>
   </data>
   <data name="AccountRemindersHelp" xml:space="preserve">
-    <value>What is due, what is late and who has not signed, at most once a week.</value>
+    <value>What is due, what is late and who has not signed, at most once a week, and an email when a template you adopted changes.</value>
   </data>
   <data name="AccountRemindersBusinessOff" xml:space="preserve">
     <value>The owner turned reminders off for the whole business on the dashboard.</value>
@@ -4582,5 +4582,53 @@
   </data>
   <data name="FooterSupportNetworks" xml:space="preserve">
     <value>For business support organizations</value>
+  </data>
+  <data name="PolicyVersionLine" xml:space="preserve">
+    <value>Version {0}, published {1}</value>
+  </data>
+  <data name="PolicyWhatChanged" xml:space="preserve">
+    <value>Updated: {0}</value>
+  </data>
+  <data name="PolicyAdoptNewVersion" xml:space="preserve">
+    <value>Review and adopt version {0}</value>
+  </data>
+  <data name="PolUpdSubject" xml:space="preserve">
+    <value>{0}: updated policy templates</value>
+  </data>
+  <data name="PolUpdIntro" xml:space="preserve">
+    <value>We published new versions of policy templates that {0} adopted. Your adopted policies do not change on their own: read what changed, then adopt the new version when it suits you.</value>
+  </data>
+  <data name="PolUpdItemVersions" xml:space="preserve">
+    <value>Your version {0} (adopted on {1}), new version {2} (published on {3})</value>
+  </data>
+  <data name="PolUpdItemChanged" xml:space="preserve">
+    <value>What changed: {0}</value>
+  </data>
+  <data name="PolUpdItemSign" xml:space="preserve">
+    <value>Who will be asked to sign the new version once you adopt it ({0}): {1}</value>
+  </data>
+  <data name="PolUpdItemNoneToSign" xml:space="preserve">
+    <value>Nobody will be asked to sign again: the signatures in force still count.</value>
+  </data>
+  <data name="PolUpdItemLink" xml:space="preserve">
+    <value>See what changed and adopt it</value>
+  </data>
+  <data name="PolUpdWhoMore" xml:space="preserve">
+    <value>and {0} more</value>
+  </data>
+  <data name="PolUpdButton" xml:space="preserve">
+    <value>See my policies</value>
+  </data>
+  <data name="PolUpdFooter" xml:space="preserve">
+    <value>You get this email because you sign in for {0} and a template it adopted changed. General information and tools, not legal advice.</value>
+  </data>
+  <data name="PolUpdStop" xml:space="preserve">
+    <value>Stop reminder emails</value>
+  </data>
+  <data name="HomePromise" xml:space="preserve">
+    <value>When the law changes, we publish an updated template and email you what changed and who must sign again. Information and tools, not legal advice.</value>
+  </data>
+  <data name="PlanFeatureUpdates" xml:space="preserve">
+    <value>An email when a template you adopted changes: what changed and who must sign again</value>
   </data>
 </root>
