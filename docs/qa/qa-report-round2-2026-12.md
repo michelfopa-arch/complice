@@ -52,7 +52,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 ## Issues
 
 ### QA2-001: The "first day" is filled in with today, so every person added by hand becomes a late "new hire"
-- **Status:** Fixed in COMMIT1. The add form leaves « Premier jour de travail » / "First day of work" empty and requires it (browser and server); the hint says an approximate date is fine for someone on staff for a while. Editing an employee keeps it optional, so people imported without a date can still be saved. The 30-day rule is unchanged.
+- **Status:** Fixed in 5645bc6. The add form leaves « Premier jour de travail » / "First day of work" empty and requires it (browser and server); the hint says an approximate date is fine for someone on staff for a while. Editing an employee keeps it optional, so people imported without a date can still be saved. The 30-day rule is unchanged.
 - **Severity:** Major. QA-003 comes back for every owner who does not change a field that is already filled in.
 - **Province / language / width:** both / both / all
 - **Steps:** on `/{lang}/app/employees`, add an existing employee by name and email only. Leave "First day of
@@ -68,7 +68,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   docs/qa/round2/qa2-001-dashboard-new-hires-phone.png (Seán O'Brien was added without touching the date)
 
 ### QA2-002: Québec trial emails have a green-teal button, not terracotta
-- **Status:** Fixed in COMMIT1. The welcome, day 7 and ending emails take the business's province: the button uses EmailBrand.ButtonStyle and the list links EmailBrand.Color (Québec #a4461f, Ontario #0f6e6a). New test: any colour written in the web app's code must be a grey (red, green and blue within 40 of each other), so a brand colour typed by hand, whatever its value, fails.
+- **Status:** Fixed in 5645bc6. The welcome, day 7 and ending emails take the business's province: the button uses EmailBrand.ButtonStyle and the list links EmailBrand.Color (Québec #a4461f, Ontario #0f6e6a). New test: any colour written in the web app's code must be a grey (red, green and blue within 40 of each other), so a brand colour typed by hand, whatever its value, fails.
 - **Severity:** Major. It breaks the rule "Québec terracotta, never the teal" (7da333d) in the first email of every
   Québec trial.
 - **Province / language / width:** Québec (Ontario too: the colour is not Ontario's brand colour either) / both /
@@ -83,7 +83,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Screenshot:** docs/qa/round2/qa2-002-qc-welcome-email-teal.png
 
 ### QA2-003: A paper signature says "recorded by" and the login email, not a name
-- **Status:** Fixed in COMMIT1. The line and the binder name the person only when their account has a name ("recorded by Pat Owner on …"); otherwise "recorded on …" / « consignée le … ». The sign-in email never shows.
+- **Status:** Fixed in 5645bc6. The line and the binder name the person only when their account has a name ("recorded by Pat Owner on …"); otherwise "recorded on …" / « consignée le … ». The sign-in email never shows.
 - **Severity:** Minor (the same as QA-005, which was fixed for "adopted by")
 - **Province / language / width:** both / both / all
 - **Steps:** record a paper signature on `/{lang}/app/policydocument/{code}`.
@@ -92,7 +92,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** the owner's name (for example the "Adopted by" name), or no name.
 
 ### QA2-004: Counts of 0 and 1 still take the plural
-- **Status:** Fixed in COMMIT1. « 1 sur 5 a signé », « 1 sur 4 terminée », « 0 sur 7 notée comme affichée », "0 of 1 policy signed" (TextFormat plural syntax).
+- **Status:** Fixed in 5645bc6. « 1 sur 5 a signé », « 1 sur 4 terminée », « 0 sur 7 notée comme affichée », "0 of 1 policy signed" (TextFormat plural syntax).
 - **Severity:** Minor (wording, follows QA-014)
 - **Province / language / width:** both / both / all
 - **Actual:**
@@ -104,7 +104,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Screenshot:** docs/qa/round2/qa2-004-link-qr-1-sur-5-phone.png
 
 ### QA2-005: The sign-off sheet calls every document "the policy"
-- **Status:** Fixed in COMMIT1. The sheet now says "the document "…"" / « le document « … » », and its footer "with the document".
+- **Status:** Fixed in 5645bc6. The sheet now says "the document "…"" / « le document « … » », and its footer "with the document".
 - **Severity:** Minor (the employee signs this sentence)
 - **Province / language / width:** both / both / print
 - **Steps:** open `/{lang}/app/signoffsheet/prevention_action_plan` (Québec) or the sheet of any template.
@@ -114,7 +114,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** a neutral word such as « le document « … » » / "the document "…"", or the title alone.
 
 ### QA2-006: An import date written as dd/mm/yyyy skips the person, with the wrong reason
-- **Status:** Fixed in COMMIT1. A date the import cannot read gets its own reason: « la date d'embauche n'a pas pu être lue : écrivez-la sous la forme année-mois-jour, par exemple 2025-03-14 (une date comme 15/03/2024 peut se lire de deux façons) ». Product decision: the row is still skipped rather than guessed (15/03/2024 is unambiguous, 05/03/2024 is not, and the first day decides who is a new hire); the out-of-range message is now only for dates that were read.
+- **Status:** Fixed in 5645bc6. A date the import cannot read gets its own reason: « la date d'embauche n'a pas pu être lue : écrivez-la sous la forme année-mois-jour, par exemple 2025-03-14 (une date comme 15/03/2024 peut se lire de deux façons) ». Product decision: the row is still skipped rather than guessed (15/03/2024 is unambiguous, 05/03/2024 is not, and the first day decides who is a new hire); the out-of-range message is now only for dates that were read.
 - **Severity:** Minor
 - **Province / language / width:** both / both / all
 - **Steps:** import an .xlsx whose "Date d'embauche" cell holds the text `15/03/2024` (a usual way to write a date in Québec).
@@ -126,7 +126,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   well.
 
 ### QA2-007: The import preview hides the "first day" column on a phone
-- **Status:** Fixed in COMMIT1. On a phone each person to add is a card with the first day on its own line; from medium screens up the table puts the first day right after the name.
+- **Status:** Fixed in 5645bc6. On a phone each person to add is a card with the first day on its own line; from medium screens up the table puts the first day right after the name.
 - **Severity:** Minor (the same kind of table as QA-008)
 - **Province / language / width:** both / both / 360 and 390
 - **Actual:** the "À ajouter" table is 577 px wide in a 390 px screen. Language, job title and first day sit past the
@@ -135,7 +135,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Screenshot:** docs/qa/round2/qa2-006-import-preview-phone.png
 
 ### QA2-008: Pricing page on a phone: the Complice column of the comparison is off-screen
-- **Status:** Fixed in COMMIT1. Complice is now the first column of the comparison, in view at 360 px (browser path checks it).
+- **Status:** Fixed in 5645bc6. Complice is now the first column of the comparison, in view at 360 px (browser path checks it).
 - **Severity:** Minor
 - **Province / language / width:** both / both / 360 and 390
 - **Actual:** "Complice et les autres types d'outils" is a 6-column table (768 px) in a 328 px scroll box. Complice is
@@ -146,7 +146,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Screenshot:** docs/qa/round2/qa2-007-pricing-table-360.png
 
 ### QA2-009: "Request sent" for a person who was sent nothing
-- **Status:** Fixed in COMMIT1. A link shown to the owner is marked as such (auth.SigningToken.IsShownLink); the line reads « lien créé le … » / "link created on …". "Request sent" stays only for links Complice emailed.
+- **Status:** Fixed in 5645bc6. A link shown to the owner is marked as such (auth.SigningToken.IsShownLink); the line reads « lien créé le … » / "link created on …". "Request sent" stays only for links Complice emailed.
 - **Severity:** Minor
 - **Province / language / width:** both / both / all
 - **Steps:** for Élodie (no email), open "Autres façons de signer", then "Afficher le lien et le code QR".
@@ -155,7 +155,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** « lien créé le … » / "link created on …", or no date.
 
 ### QA2-010: The pilot page does not match the pilot terms
-- **Status:** Fixed in COMMIT1. The page now uses the words of docs/marketing/pilot-terms.md (version 2026-12-14): reports and suggestions read first, 4 weeks counted from the first call with every paid feature, quotes without the name (by name only with a separate written OK), the steps we look at, and a new "At the end of the 4 weeks" section (no automatic charge, the 3 choices, either side can end it). The testimonial line is gone. A test compares the page's texts with the terms file.
+- **Status:** Fixed in 5645bc6. The page now uses the words of docs/marketing/pilot-terms.md (version 2026-12-14): reports and suggestions read first, 4 weeks counted from the first call with every paid feature, quotes without the name (by name only with a separate written OK), the steps we look at, and a new "At the end of the 4 weeks" section (no automatic charge, the 3 choices, either side can end it). The testimonial line is gone. A test compares the page's texts with the terms file.
 - **Severity:** Minor (the page is the offer people apply to; the terms are what they agree to)
 - **Province / language / width:** both / both / all (`/{lang}/pilot`, compared with docs/marketing/pilot-terms.md,
   version 2026-12-14)
@@ -172,7 +172,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
     "Report a problem", not legal advice).
 
 ### QA2-011: The pricing, billing and employees pages still say signatures are by email only
-- **Status:** Fixed in COMMIT1. Pricing, billing, the comparison row, the employees page and the user guide now say: a link sent by email or text message, a QR code, or paper.
+- **Status:** Fixed in 5645bc6. Pricing, billing, the comparison row, the employees page and the user guide now say: a link sent by email or text message, a QR code, or paper.
 - **Severity:** Minor
 - **Province / language / width:** both / both / all
 - **Actual:** pricing and billing: « Signatures du personnel au moyen d'un lien envoyé par courriel » / "Employee
@@ -181,7 +181,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   restaurant and seasonal staff the pilot targets). The pages undersell this, and they seem to exclude people without email.
 
 ### QA2-012: The welcome email asks for steps already done, in the same minute as the first weekly reminder
-- **Status:** Fixed in COMMIT1. The welcome email lists only the steps left (or says the business is set up). The weekly reminder is not sent on the day the business was set up; the first one comes from day 2.
+- **Status:** Fixed in 5645bc6. The welcome email lists only the steps left (or says the business is set up). The weekly reminder is not sent on the day the business was set up; the first one comes from day 2.
 - **Severity:** Minor
 - **Province / language / width:** both / both / email
 - **Actual:** the reminder worker sends the welcome email, not the sign-up. Here it came 15 minutes after the owner had adopted a policy,
@@ -191,7 +191,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** list only the steps left (as the day 7 email does). Send the first weekly reminder from day 2 or later.
 
 ### QA2-013: The Ontario site names a Québec requirement on the incident register page
-- **Status:** Fixed in COMMIT1. On Ontario the intro says only that it is good practice. Product decision: no Ontario legal reason is given (it would need an official source; noted in docs/legal-review.md).
+- **Status:** Fixed in 5645bc6. On Ontario the intro says only that it is good practice. Product decision: no Ontario legal reason is given (it would need an official source; noted in docs/legal-review.md).
 - **Severity:** Minor (rule: each province's content stays on its own site)
 - **Province / language / width:** Ontario / both / all (`/{lang}/app/incidents`)
 - **Actual:** "It is good practice, and it is required of businesses in Québec." / « … c'est obligatoire pour les
@@ -199,7 +199,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** on Ontario, the good-practice line only (or the Ontario reason).
 
 ### QA2-014: Straight and curly apostrophes mixed on the same French page
-- **Status:** Fixed in COMMIT1. Every curly apostrophe in the interface texts (both resource files) and the complaint forms is now the straight one used by the guides and policies; a test keeps it so.
+- **Status:** Fixed in 5645bc6. Every curly apostrophe in the interface texts (both resource files) and the complaint forms is now the straight one used by the guides and policies; a test keeps it so.
 - **Severity:** Polish
 - **Province / language / width:** both / French / all
 - **Actual:** sign-in: « M'envoyer un code » next to « Rien d’autre de ce compte… ». Footer: « Conditions
@@ -213,7 +213,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   50 à 99. The eligibility says 5 to 49, but a 5-person business is "1 à 5" in the app.
 
 ### QA2-016: The policy title differs between the signing email and the document
-- **Status:** Fixed in COMMIT1. The Québec harassment template's title is now the document's own heading: « Politique de prévention et de prise en charge des situations de harcèlement psychologique » / "Psychological harassment prevention and complaint processing policy" (the seed updates existing databases). The other Québec titles already matched. The video scripts that show this title were updated.
+- **Status:** Fixed in 5645bc6. The Québec harassment template's title is now the document's own heading: « Politique de prévention et de prise en charge des situations de harcèlement psychologique » / "Psychological harassment prevention and complaint processing policy" (the seed updates existing databases). The other Québec titles already matched. The video scripts that show this title were updated.
 - **Severity:** Polish
 - **Province / language / width:** Québec / both / email
 - **Actual:** FR subject « À lire et signer : Politique de prévention et de prise en charge du harcèlement
@@ -222,7 +222,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   Processing Policy". An employee who searches the email for the document title will not find it.
 
 ### QA2-017: The employee page's policy links land on a closed "Autres façons de signer"
-- **Status:** Fixed in COMMIT1. A link to #employee-N opens that person's « Autres façons de signer » (page.js, at load and on an anchor change).
+- **Status:** Fixed in 5645bc6. A link to #employee-N opens that person's « Autres façons de signer » (page.js, at load and on an anchor change).
 - **Severity:** Polish
 - **Province / language / width:** both / both / all
 - **Steps:** on a no-email employee's page, follow « ouvrez chaque politique ci-dessous… ».
@@ -230,13 +230,13 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
 - **Expected:** open the section named in the link.
 
 ### QA2-018: Language names differ between two forms
-- **Status:** Fixed in COMMIT1. The paper form uses the same names as the employee form (« Anglais / Français », "English / French").
+- **Status:** Fixed in 5645bc6. The paper form uses the same names as the employee form (« Anglais / Français », "English / French").
 - **Severity:** Polish
 - **Actual:** paper signature, « Langue du texte lu »: "English / Français". The employee form: « Anglais / Français ». Use the
   same words on a French page.
 
 ### QA2-019: Microsoft sign-in opens in the browser's language, not the site's
-- **Status:** Fixed in COMMIT1. The request to Microsoft carries ui_locales (fr-CA or en-CA, the page's language); Google gets ui_locales and hl. Not tried against the real providers (no test accounts).
+- **Status:** Fixed in 5645bc6. The request to Microsoft carries ui_locales (fr-CA or en-CA, the page's language); Google gets ui_locales and hl. Not tried against the real providers (no test accounts).
 - **Severity:** Polish
 - **Province / language / width:** both / French / all
 - **Actual:** the request to login.microsoftonline.com carries no `ui_locales` (and no `hl` for Google). On a French page
@@ -245,7 +245,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   (quebec.dev.localhost or localhost), and `prompt=select_account` is set.
 
 ### QA2-020: Pricing: two plans with identical lists, and "la" after "toutes les politiques"
-- **Status:** Fixed in COMMIT1. Plus says "The same features as Essentials, for a larger team." (pricing and billing pages); FR « vous les remplissez, les adoptez et les imprimez, et vous recevez leurs nouvelles versions ».
+- **Status:** Fixed in 5645bc6. Plus says "The same features as Essentials, for a larger team." (pricing and billing pages); FR « vous les remplissez, les adoptez et les imprimez, et vous recevez leurs nouvelles versions ».
 - **Severity:** Polish
 - **Province / language / width:** both / both / all
 - **Actual:** Essentiel and Plus show the same 5 lines, and only the size line differs. A sentence such as "Same features; for
@@ -254,7 +254,7 @@ links to a copy that downloads without signing in until then (EN and FR, both pr
   read « vous les remplissez » or name one policy only.
 
 ### QA2-021: "(0)" after "each policy not signed yet" when no policy is adopted
-- **Status:** Fixed in COMMIT1. With no policy to sign: « … Aucune politique à signer pour l'instant : adoptez-en une d'abord. » / "No policy to sign yet: adopt one first."
+- **Status:** Fixed in 5645bc6. With no policy to sign: « … Aucune politique à signer pour l'instant : adoptez-en une d'abord. » / "No policy to sign yet: adopt one first."
 - **Severity:** Polish
 - **Province / language / width:** both / both / all (`/{lang}/app/employee/{id}`, "Trousse d'accueil")
 - **Actual:** « …un lien pour signer chaque politique qu'elle n'a pas encore signée (0). » / "(0)" in English, before any
