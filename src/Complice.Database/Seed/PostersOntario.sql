@@ -8,7 +8,7 @@ USING (VALUES
     ('ohs_poster', 'ohs_poster', NULL, 10,
         N'Health and safety poster', N'Affiche sur la santé et la sécurité',
         N'The ministry''s "Health & Safety at Work: Prevention Starts Here" poster, where workers can see it. Post it in English and in the language most workers use, if different. A readily accessible electronic copy also counts.',
-        N'L''affiche du ministère « Santé et sécurité au travail : La prévention commence ici », là où le personnel peut la voir. Affichez-la en anglais et dans la langue de la majorité du personnel, si elle est différente. Une copie électronique facilement accessible compte aussi.',
+        N'L''affiche du ministère « Santé et sécurité au travail : La prévention commence ici », là où le personnel peut la voir. Affichez-la en anglais et dans la langue de la majorité du personnel, si elle est différente. Une copie électronique facilement accessible compte aussi.',
         @Posters, NULL),
     ('ohs_act', 'ohs_poster', NULL, 20,
         N'Copy of the Occupational Health and Safety Act', N'Copie de la Loi sur la santé et la sécurité au travail',
@@ -36,7 +36,7 @@ USING (VALUES
         N'Affichez le nom et le lieu de travail des membres du comité mixte sur la santé et la sécurité là où le personnel peut les voir.',
         NULL, NULL),
     ('form_82', 'first_aid', NULL, 70,
-        N'"In Case of Injury at Work" poster (WSIB Form 82)', N'Affiche « En cas de lésion au travail » (formulaire 82 de la CSPAAT)',
+        N'"In Case of Injury at Work" poster (WSIB Form 82)', N'Affiche « En cas de lésion au travail » (formulaire 82 de la CSPAAT)',
         N'If your business is covered by WSIB, post WSIB''s Form 82 where workers can see it.',
         N'Si votre entreprise est couverte par la CSPAAT, affichez le formulaire 82 de la CSPAAT là où le personnel peut le voir.',
         N'https://www.wsib.ca/en/firstaid', NULL)

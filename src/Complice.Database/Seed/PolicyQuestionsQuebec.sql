@@ -16,22 +16,22 @@ INSERT INTO @QcQuestion VALUES
     N'The designated person who receives complaints is involved in the situation. What do you do?',
     N'La personne désignée pour recevoir les plaintes est visée par la situation. Que faites-vous?',
     N'See "Designated persons": in that case, contact the second designated person.',
-    N'Voir « Personnes désignées » : dans ce cas, adressez-vous à la deuxième personne désignée.'),
+    N'Voir « Personnes désignées » : dans ce cas, adressez-vous à la deuxième personne désignée.'),
 ('harassment_policy', 'social', 20,
     N'Does the policy apply at the team''s holiday party?',
     N'La politique s''applique-t-elle au party des Fêtes de l''équipe?',
     N'See "Work-related social activities": it applies at parties, team meals, outside training and business trips.',
-    N'Voir « Activités sociales liées au travail » : elle s''applique aux fêtes, aux repas d''équipe, aux formations à l''extérieur et aux déplacements.'),
+    N'Voir « Activités sociales liées au travail » : elle s''applique aux fêtes, aux repas d''équipe, aux formations à l''extérieur et aux déplacements.'),
 ('harassment_policy', 'sexual', 30,
     N'A coworker keeps sending you jokes of a sexual nature by text message. Is that covered by the policy?',
-    N'Une personne collègue vous envoie sans cesse des blagues à caractère sexuel par texto. Est-ce visé par la politique?',
+    N'Une ou un collègue vous envoie sans cesse des blagues à caractère sexuel par texto. Est-ce visé par la politique?',
     N'See "Conduct of a sexual nature": jokes and messages of a sexual nature are never tolerated, including by text message.',
-    N'Voir « Conduites à caractère sexuel » : les blagues et les messages à caractère sexuel ne sont jamais tolérés, y compris par texto.'),
+    N'Voir « Conduites à caractère sexuel » : les blagues et les messages à caractère sexuel ne sont jamais tolérés, y compris par texto.'),
 ('harassment_policy', 'reprisal', 40,
     N'Can you be punished for making a complaint in good faith?',
     N'Pouvez-vous subir une sanction pour avoir fait une plainte de bonne foi?',
     N'See "Protecting the people involved": no one suffers reprisals for a complaint or a report made in good faith.',
-    N'Voir « Protection des personnes concernées » : personne ne subit de représailles pour une plainte ou un signalement fait de bonne foi.');
+    N'Voir « Protection des personnes concernées » : personne ne subit de représailles pour une plainte ou un signalement fait de bonne foi.');
 
 INSERT INTO @QcChoice VALUES
 ('harassment_policy', 'alternate', 'a', N'Say nothing', N'Ne rien dire', 0),

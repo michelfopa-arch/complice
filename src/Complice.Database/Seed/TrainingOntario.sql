@@ -3,7 +3,7 @@ MERGE [rules].[TrainingCourse] AS target
 USING (VALUES
     ('awareness_worker', 'awareness_training', 10, N'Worker health and safety awareness', N'Sensibilisation du personnel à la santé et à la sécurité',
         N'Every worker completes it as soon as possible after starting. Ontario''s free online course "Worker Health and Safety Awareness in 4 Steps" gives a certificate.',
-        N'Chaque travailleuse ou travailleur la suit dès que possible après son entrée en fonction. Le cours en ligne gratuit de l''Ontario « Sensibilisation des travailleurs à la santé et à la sécurité en 4 étapes » donne un certificat.',
+        N'Chaque travailleuse ou travailleur la suit dès que possible après son entrée en fonction. Le cours en ligne gratuit de l''Ontario « Sensibilisation des travailleurs à la santé et à la sécurité en 4 étapes » donne un certificat.',
         NULL, 1),
     ('awareness_supervisor', 'awareness_training', 20, N'Supervisor health and safety awareness', N'Sensibilisation des personnes qui supervisent à la santé et à la sécurité',
         N'Each supervisor completes it within one week of starting to supervise. Ontario offers a free online course with a certificate.',
