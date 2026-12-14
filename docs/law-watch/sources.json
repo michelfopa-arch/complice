@@ -1,0 +1,3180 @@
+{
+  "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
+  "built": "2026-12-14",
+  "userAgent": "Complice law watch (+https://complicequebec.ca)",
+  "sources": [
+    {
+      "id": "qc-feed-cnesst-communiques",
+      "province": "QC",
+      "title": "CNESST: news releases (salle de presse, communiqués)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/salle-presse/communiques",
+      "extract": {
+        "type": "html-links",
+        "select": [
+          "main",
+          "body"
+        ],
+        "hrefPattern": "/fr/salle-presse/communiques/[^/?#]+$",
+        "match": [
+          "normes du travail",
+          "santé et (la |de la )?sécurité du travail",
+          "accidents du travail",
+          "maladies professionnelles",
+          "équité salariale",
+          "langue française",
+          "francisation",
+          "renseignements personnels",
+          "salaire minimum",
+          "harcèlement",
+          "CNESST",
+          "premiers secours",
+          "premiers soins",
+          "jours fériés",
+          "congés?",
+          "vacances",
+          "main-d.œuvre",
+          "employeurs?",
+          "personnes? salariées?",
+          "travailleu(r|se)s?",
+          "prévention",
+          "régime de santé",
+          "relations du travail"
+        ],
+        "relevantByDefault": true
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "qc-feed-gazette-officielle-partie-2",
+      "province": "QC",
+      "title": "Gazette officielle du Québec, Partie 2: Lois et règlements (latest issues)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/gazette-officielle/partie-2-lois-et-reglements/",
+      "extract": {
+        "type": "gazette-qc",
+        "issues": 3,
+        "match": [
+          "normes du travail",
+          "santé et (la |de la )?sécurité du travail",
+          "accidents du travail",
+          "maladies professionnelles",
+          "équité salariale",
+          "langue française",
+          "francisation",
+          "renseignements personnels",
+          "salaire minimum",
+          "harcèlement",
+          "CNESST",
+          "premiers secours",
+          "premiers soins",
+          "jours fériés",
+          "congés?",
+          "vacances",
+          "main-d.œuvre",
+          "employeurs?",
+          "personnes? salariées?",
+          "travailleu(r|se)s?",
+          "prévention",
+          "régime de santé",
+          "relations du travail"
+        ]
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "qc-feed-legisquebec-mises-a-jour",
+      "province": "QC",
+      "title": "LégisQuébec: consolidated laws and regulations (home page, update date)",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr",
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-feed-elaws-recent-regulations",
+      "province": "ON",
+      "title": "Ontario e-Laws: most recently amended regulations",
+      "url": "https://www.ontario.ca/laws?type=regulation",
+      "extract": {
+        "type": "elaws-recent",
+        "result": "regulation",
+        "pageSize": 50,
+        "match": [
+          "Employment Standards",
+          "Occupational Health and Safety",
+          "Workplace Safety and Insurance",
+          "WSIB",
+          "Pay Equity",
+          "Accessibility for Ontarians",
+          "Human Rights Code",
+          "Working for Workers",
+          "minimum wage",
+          "workplace",
+          "employers?",
+          "employees?",
+          "workers?",
+          "harassment",
+          "public holidays?",
+          "first aid",
+          "labour",
+          "job postings?"
+        ]
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-feed-elaws-recent-statutes",
+      "province": "ON",
+      "title": "Ontario e-Laws: most recently amended statutes",
+      "url": "https://www.ontario.ca/laws?type=statute",
+      "extract": {
+        "type": "elaws-recent",
+        "result": "statute",
+        "pageSize": 50,
+        "match": [
+          "Employment Standards",
+          "Occupational Health and Safety",
+          "Workplace Safety and Insurance",
+          "WSIB",
+          "Pay Equity",
+          "Accessibility for Ontarians",
+          "Human Rights Code",
+          "Working for Workers",
+          "minimum wage",
+          "workplace",
+          "employers?",
+          "employees?",
+          "workers?",
+          "harassment",
+          "public holidays?",
+          "first aid",
+          "labour",
+          "job postings?"
+        ]
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-feed-regulatory-registry",
+      "province": "ON",
+      "title": "Ontario Regulatory Registry: news (new and updated proposals, approved regulations)",
+      "url": "https://www.regulatoryregistry.gov.on.ca/api/api/rss?type=news&lang=en",
+      "extract": {
+        "type": "rss",
+        "match": [
+          "Employment Standards",
+          "Occupational Health and Safety",
+          "Workplace Safety and Insurance",
+          "WSIB",
+          "Pay Equity",
+          "Accessibility for Ontarians",
+          "Human Rights Code",
+          "Working for Workers",
+          "minimum wage",
+          "workplace",
+          "employers?",
+          "employees?",
+          "workers?",
+          "harassment",
+          "public holidays?",
+          "first aid",
+          "labour",
+          "job postings?"
+        ]
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-feed-ministry-of-labour-news",
+      "province": "ON",
+      "title": "Ontario Ministry of Labour, Immigration, Training and Skills Development: news",
+      "url": "https://news.ontario.ca/mlitsd/en/rss/news.rss",
+      "extract": {
+        "type": "rss",
+        "match": [
+          "Employment Standards",
+          "Occupational Health and Safety",
+          "Workplace Safety and Insurance",
+          "WSIB",
+          "Pay Equity",
+          "Accessibility for Ontarians",
+          "Human Rights Code",
+          "Working for Workers",
+          "minimum wage",
+          "workplace",
+          "employers?",
+          "employees?",
+          "workers?",
+          "harassment",
+          "public holidays?",
+          "first aid",
+          "labour",
+          "job postings?"
+        ],
+        "relevantByDefault": true
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-feed-wsib-newsroom",
+      "province": "ON",
+      "title": "WSIB: newsroom (news releases)",
+      "url": "https://www.wsib.ca/en/newsroom",
+      "extract": {
+        "type": "html-links",
+        "select": [
+          "main",
+          "body"
+        ],
+        "hrefPattern": "/en/news-release/[^/?#]+$",
+        "match": [
+          "Employment Standards",
+          "Occupational Health and Safety",
+          "Workplace Safety and Insurance",
+          "WSIB",
+          "Pay Equity",
+          "Accessibility for Ontarians",
+          "Human Rights Code",
+          "Working for Workers",
+          "minimum wage",
+          "workplace",
+          "employers?",
+          "employees?",
+          "workers?",
+          "harassment",
+          "public holidays?",
+          "first aid",
+          "labour",
+          "job postings?"
+        ],
+        "relevantByDefault": true
+      },
+      "kind": "feed",
+      "dependsOn": {
+        "all": [
+          "every guide, rule and template of the province"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-2024-12-mlitsd-info-about-how-and-ot-en-2024-12-12-pdf",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Information for Employees About Hours of Work and Overtime Pay (information sheet)",
+      "url": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-en-2024-12-12.pdf",
+      "urlAlt": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-fr-2024-12-12.pdf",
+      "dependsOn": {
+        "guides": [
+          "ontario-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "on-ontario-accessibility-rules-businesses-and-non-profits",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Accessibility rules for businesses and non-profits",
+      "url": "https://www.ontario.ca/page/accessibility-rules-businesses-and-non-profits",
+      "dependsOn": {
+        "news": [
+          "accessibility-report-due-december-31-2026"
+        ],
+        "obligations": [
+          "ON/aoda_customer_service",
+          "ON/aoda_report"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-code-practice-address-workplace-harassment",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Code of practice to address workplace harassment",
+      "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment",
+      "dependsOn": {
+        "guides": [
+          "harassment-complaint-next-steps",
+          "workplace-harassment-policy"
+        ],
+        "obligations": [
+          "ON/harassment_policy"
+        ],
+        "templates": [
+          "ON/harassment_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-esaposter",
+      "province": "ON",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.ontario.ca/ESAposter",
+      "dependsOn": {
+        "pages": [
+          "src/Complice.Web/Signing/NewHirePackEmail.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-filing-workplace-health-and-safety-complaint",
+      "province": "ON",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.ontario.ca/page/filing-workplace-health-and-safety-complaint",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-guide-health-and-safety-committees-and-representatives",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Guide for health and safety committees and representatives",
+      "url": "https://www.ontario.ca/page/guide-health-and-safety-committees-and-representatives",
+      "dependsOn": {
+        "guides": [
+          "health-and-safety-representative-or-committee",
+          "reaching-25-employees"
+        ],
+        "obligations": [
+          "ON/hs_representative",
+          "ON/jhsc"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-guide-occupational-health-and-safety-act-requirements-basic-awareness",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Guide to basic awareness training requirements",
+      "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training",
+      "dependsOn": {
+        "guides": [
+          "health-and-safety-awareness-training"
+        ],
+        "obligations": [
+          "ON/awareness_training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-ministry-labour-immigration-training-skills-development",
+      "province": "ON",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-posters-required-workplace",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Posters required in the workplace",
+      "url": "https://www.ontario.ca/page/posters-required-workplace",
+      "dependsOn": {
+        "guides": [
+          "health-and-safety-policy",
+          "hiring-your-first-employee",
+          "required-workplace-posters"
+        ],
+        "obligations": [
+          "ON/ohs_policy",
+          "ON/ohs_poster"
+        ],
+        "posters": [
+          "ON/ohs_poster"
+        ],
+        "templates": [
+          "ON/ohs_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-understand-law-workplace-violence-and-harassment",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Understand the law on workplace violence and harassment",
+      "url": "https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment",
+      "dependsOn": {
+        "guides": [
+          "workplace-violence-policy"
+        ],
+        "obligations": [
+          "ON/violence_policy"
+        ],
+        "templates": [
+          "ON/violence_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-workplace-harassment-investigations",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Workplace harassment investigations",
+      "url": "https://www.ontario.ca/page/workplace-harassment-investigations",
+      "dependsOn": {
+        "guides": [
+          "harassment-complaint-next-steps"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0",
+      "dependsOn": {
+        "guides": [
+          "hiring-your-first-employee",
+          "reaching-25-employees"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/_HelpEn.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-hours-work",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Hours of work",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail",
+      "dependsOn": {
+        "guides": [
+          "ontario-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-mandatory-information-employees",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Mandatory information for employees",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees",
+      "dependsOn": {
+        "guides": [
+          "new-employee-written-information"
+        ],
+        "news": [
+          "new-hire-written-information-2025"
+        ],
+        "obligations": [
+          "ON/new_hire_info"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-mandatory-poster-and-informatio",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Mandatory poster and information sheets",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-poster-and-information-sheets",
+      "dependsOn": {
+        "guides": [
+          "new-employee-written-information",
+          "required-workplace-posters"
+        ],
+        "obligations": [
+          "ON/esa_poster"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-overtime-pay",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Overtime pay",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-supplementaires",
+      "dependsOn": {
+        "guides": [
+          "ontario-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-public-holidays",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Public holidays",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+      "dependsOn": {
+        "guides": [
+          "public-holiday-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/HolidayPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-requirements-related-publicly-a",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Publicly advertised job postings",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job",
+      "dependsOn": {
+        "guides": [
+          "ai-in-hiring-disclosure",
+          "canadian-experience-in-job-postings",
+          "ontario-job-posting-rules",
+          "pay-ranges-in-job-postings"
+        ],
+        "news": [
+          "job-posting-rules-in-force-2026"
+        ],
+        "obligations": [
+          "ON/ai_disclosure",
+          "ON/job_postings"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/JobPostingChecker.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-severance-pay",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Severance pay",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/severance-pay",
+      "dependsOn": {
+        "guides": [
+          "severance-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/TerminationPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-sick-leave",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Sick leave",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/sick-leave",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conge-de-maladie",
+      "dependsOn": {
+        "guides": [
+          "ontario-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-termination-employment",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Termination of employment",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+      "dependsOn": {
+        "guides": [
+          "termination-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/TerminationPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-vacation",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Vacation",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
+      "dependsOn": {
+        "guides": [
+          "vacation-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/VacationPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-written-policy-disconnecting-fr",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Written policy on disconnecting from work",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work",
+      "dependsOn": {
+        "guides": [
+          "right-to-disconnect-policy"
+        ],
+        "news": [
+          "policies-due-before-march-1-2027"
+        ],
+        "obligations": [
+          "ON/disconnect_policy"
+        ],
+        "templates": [
+          "ON/disconnect_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-written-policy-electronic-monit",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Your guide to the Employment Standards Act: Written policy on electronic monitoring",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees",
+      "dependsOn": {
+        "guides": [
+          "electronic-monitoring-policy"
+        ],
+        "news": [
+          "policies-due-before-march-1-2027"
+        ],
+        "obligations": [
+          "ON/monitoring_policy"
+        ],
+        "templates": [
+          "ON/monitoring_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-payequity-i-hire-in-ontario",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Pay Equity Office: I hire in Ontario",
+      "url": "https://payequity.gov.on.ca/i-hire-in-ontario/",
+      "dependsOn": {
+        "obligations": [
+          "ON/pay_equity"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-clearancefaqs",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB: Questions and answers about clearances",
+      "url": "https://www.wsib.ca/en/clearancefaqs",
+      "dependsOn": {
+        "guides": [
+          "wsib-clearance-certificate"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-firstaid",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB: First aid program",
+      "url": "https://www.wsib.ca/en/firstaid",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ],
+        "obligations": [
+          "ON/first_aid"
+        ],
+        "posters": [
+          "ON/form_82"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-operational-policy-manual-clearance-certificate",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB operational policy 14-02-04: Clearance Certificate",
+      "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate",
+      "urlAlt": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge",
+      "dependsOn": {
+        "guides": [
+          "wsib-clearance-certificate"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-operational-policy-manual-clearance-certificate-construction",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB operational policy 14-02-19: Clearance Certificate in Construction",
+      "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate-construction",
+      "urlAlt": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge-dans-lindustrie-construction",
+      "dependsOn": {
+        "guides": [
+          "wsib-clearance-certificate"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-premiums-and-payment-clearances",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB: Clearances",
+      "url": "https://www.wsib.ca/en/businesses/premiums-and-payment/clearances",
+      "urlAlt": "https://www.wsib.ca/fr/entreprises/primes-et-paiement/certificats-decharge",
+      "dependsOn": {
+        "guides": [
+          "wsib-clearance-certificate"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-registration-and-coverage-registration-faqs",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB: Registration questions and answers",
+      "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/registration-faqs",
+      "dependsOn": {
+        "guides": [
+          "hiring-your-first-employee"
+        ],
+        "obligations": [
+          "ON/wsib_registration"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-statute-00e41",
+      "province": "ON",
+      "kind": "law",
+      "title": "Employment Standards Act, section 41.1.1",
+      "url": "https://www.ontario.ca/laws/statute/00e41",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/00e41",
+      "dependsOn": {
+        "guides": [
+          "electronic-monitoring-policy",
+          "ontario-overtime-pay",
+          "ontario-sick-days",
+          "public-holiday-pay",
+          "right-to-disconnect-policy",
+          "severance-pay",
+          "termination-pay"
+        ],
+        "obligations": [
+          "ON/disconnect_policy",
+          "ON/monitoring_policy"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/_HelpFr.cshtml"
+        ],
+        "templates": [
+          "ON/disconnect_policy",
+          "ON/monitoring_policy"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/00e41"
+      }
+    },
+    {
+      "id": "on-ontario-statute-90o01",
+      "province": "ON",
+      "kind": "law",
+      "title": "Occupational Health and Safety Act, section 32.0.7",
+      "url": "https://www.ontario.ca/laws/statute/90o01",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/90o01",
+      "dependsOn": {
+        "guides": [
+          "harassment-complaint-next-steps",
+          "health-and-safety-policy",
+          "health-and-safety-representative-or-committee",
+          "workplace-harassment-policy",
+          "workplace-violence-policy"
+        ],
+        "obligations": [
+          "ON/harassment_policy",
+          "ON/hs_representative",
+          "ON/jhsc",
+          "ON/ohs_policy",
+          "ON/ohs_poster",
+          "ON/violence_policy"
+        ],
+        "posters": [
+          "ON/ohs_act"
+        ],
+        "templates": [
+          "ON/harassment_policy",
+          "ON/ohs_policy",
+          "ON/violence_policy"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/90o01"
+      }
+    },
+    {
+      "id": "on-ontario-statute-90p07",
+      "province": "ON",
+      "kind": "law",
+      "title": "Pay Equity Act",
+      "url": "https://www.ontario.ca/laws/statute/90p07",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/90p07",
+      "dependsOn": {
+        "obligations": [
+          "ON/pay_equity"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/90p07"
+      }
+    },
+    {
+      "id": "on-ontario-statute-97w16",
+      "province": "ON",
+      "kind": "law",
+      "title": "Workplace Safety and Insurance Act, 1997, section 141",
+      "url": "https://www.ontario.ca/laws/statute/97w16",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/97w16",
+      "dependsOn": {
+        "guides": [
+          "wsib-clearance-certificate"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/97w16"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-130297",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "O. Reg. 297/13: Occupational Health and Safety Awareness and Training",
+      "url": "https://www.ontario.ca/laws/regulation/130297",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/130297",
+      "dependsOn": {
+        "guides": [
+          "health-and-safety-awareness-training"
+        ],
+        "obligations": [
+          "ON/awareness_training",
+          "ON/working_at_heights"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/130297"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-901101",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "R.R.O. 1990, Reg. 1101: First Aid Requirements",
+      "url": "https://www.ontario.ca/laws/regulation/901101",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/901101",
+      "dependsOn": {
+        "obligations": [
+          "ON/first_aid"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/901101"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-r24476",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "O. Reg. 476/24: Job postings",
+      "url": "https://www.ontario.ca/laws/regulation/r24476",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/r24476",
+      "dependsOn": {
+        "guides": [
+          "ai-in-hiring-disclosure",
+          "canadian-experience-in-job-postings",
+          "ontario-job-posting-rules",
+          "pay-ranges-in-job-postings"
+        ],
+        "news": [
+          "job-posting-rules-in-force-2026"
+        ],
+        "obligations": [
+          "ON/job_postings"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/JobPostingChecker.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/r24476"
+      }
+    },
+    {
+      "id": "qc-cdn-contenu-quebec-modernisation-07-ligne-temps-charte-napperon-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Government of Québec: Timeline of the changes to the Charter of the French language (PDF, in French)",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/langue-francaise/fr/publications/modernisation/07_ligne-temps-charte_napperon.pdf",
+      "dependsOn": {
+        "news": [
+          "quebec-francization-25-employees-2025"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-accidents-maladies-maladie-accident-non-lie-au-travail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Non-work-related accident or illness",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/accidents-maladies/maladie-accident-non-lie-au-travail",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/accidents-and-illnesses/non-work-related-accident-or-illness",
+      "dependsOn": {
+        "guides": [
+          "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-communiques-nouveau-reglement-prevention",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST news release, October 1, 2025: a new regulation for prevention (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/salle-presse/communiques/nouveau-reglement-prevention",
+      "dependsOn": {
+        "news": [
+          "quebec-prevention-mechanisms-october-2025"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-conformite-paiement-cotisation-due-autre-employeur",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Paying the premium owed by another employer (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/dossier-dassurance-lemployeur/conformite/paiement-cotisation-due-autre-employeur",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-subcontractors"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-conformite-services-verification-conformite",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Compliance verification services (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/gestion-dossier-dassurance/conformite/services-verification-conformite",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-subcontractors"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-conges-jours-feries",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Statutory holidays",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays",
+      "dependsOn": {
+        "guides": [
+          "quebec-statutory-holidays"
+        ],
+        "pages": [
+          "src/Complice.Web/Tools/QuebecSources.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-conges-vacances-annuelles",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Annual vacation",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation",
+      "dependsOn": {
+        "guides": [
+          "quebec-vacation-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Tools/QuebecSources.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-declaration-salaires-obligation-declarer-salaires",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Obligation to declare wages",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-registration"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-declaration-salaires-production-transmission",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Filing and sending the wage statement (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission",
+      "dependsOn": {
+        "news": [
+          "quebec-cnesst-wage-statement-due-march-2027"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-ii-hours-work-section-52-5901-section-55",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 55",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-ii-hours-work-section-52-5901/section-55",
+      "dependsOn": {
+        "guides": [
+          "quebec-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-ii-recourse-against-psychological-section-1237",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: section 123.7 (2-year time limit)",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-v-recourses-section-98-135/division-ii-recourse-against-psychological/section-1237",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-791",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 79.1",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-791",
+      "dependsOn": {
+        "guides": [
+          "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-792",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 79.2",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v01-absences-owing-sickness-organ-or/section-792",
+      "dependsOn": {
+        "guides": [
+          "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-dc-100-543-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Workplace first aider training (DC 100-543)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc-100-543.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-first-aid"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-etablissements-19-travailleurs-ou-moins-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Establishments with 19 workers or fewer, prevention and participation mechanisms (PDF, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-19-travailleurs-ou-moins.pdf",
+      "dependsOn": {
+        "news": [
+          "quebec-prevention-mechanisms-october-2025"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-etablissements-20-travailleurs-plus-0-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Establishments with 20 workers or more, prevention and participation mechanisms (PDF, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/etablissements-20-travailleurs-plus_0.pdf",
+      "dependsOn": {
+        "news": [
+          "quebec-prevention-mechanisms-october-2025"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-feuillet-conformite-employeur-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Compliance of the employer's insurance premium file (leaflet DC100-2037-4, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/feuillet-conformite-employeur.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-subcontractors"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-droit-refus-droit-refuser-faire-heures-supplementaires",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Right to refuse to work overtime",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/droit-refus/droit-refuser-faire-heures-supplementaires",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/right-refuse-work/right-refuse-work-overtime",
+      "dependsOn": {
+        "guides": [
+          "quebec-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-droits-obligations-employeurs",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Employer rights and obligations",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/droits-obligations-employeurs",
+      "dependsOn": {
+        "obligations": [
+          "QC/cnesst_registration"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-droits-obligations-travailleuses-travailleurs",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/fr/droits-obligations-travailleuses-travailleurs",
+      "dependsOn": {
+        "pages": [
+          "src/Complice.Web/Signing/NewHirePackEmail.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-employeurs-demarche-lemployeur-lors-dun-accident-travail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: What the employer does after a work accident",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/demarche-lemployeur-lors-dun-accident-travail",
+      "dependsOn": {
+        "guides": [
+          "quebec-accident-and-incident-register"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-employeurs-inscription-cnesst",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Registering with the CNESST",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/inscription-cnesst",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-registration",
+          "quebec-hiring-your-first-employee"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-entrevues-declaration-employeur-equite-salariale",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Employer's pay equity statement (DEMES)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/entrevues/declaration-employeur-equite-salariale",
+      "dependsOn": {
+        "obligations": [
+          "QC/pay_equity"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-equite-salariale-votre-droit-lequite-salariale",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Your right to pay equity",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/equite-salariale/votre-droit-lequite-salariale",
+      "dependsOn": {
+        "guides": [
+          "quebec-pay-equity"
+        ],
+        "obligations": [
+          "QC/pay_equity"
+        ],
+        "posters": [
+          "QC/pay_equity_results"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-faire-un-programme-prevention-programme-prevention",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Prevention program for an establishment",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/faire-un-programme-prevention/programme-prevention",
+      "dependsOn": {
+        "guides": [
+          "quebec-prevention-program-or-action-plan"
+        ],
+        "obligations": [
+          "QC/prevention_program"
+        ],
+        "templates": [
+          "QC/prevention_program"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-fin-demploi-avis-cessation-demploi-indemnite",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Notice of termination of employment and indemnity",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/fin-demploi/avis-cessation-demploi-indemnite",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/termination-employment/notice-termination-employment-and-indemnity",
+      "dependsOn": {
+        "guides": [
+          "quebec-notice-of-termination"
+        ],
+        "pages": [
+          "src/Complice.Web/Tools/QuebecSources.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-harcelement-au-travail-politique-prevention-prise-en-charge-harcelemen",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Psychological harassment prevention and complaint policy (required content, keeping documents at least 2 years)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint",
+          "quebec-harassment-policy"
+        ],
+        "obligations": [
+          "QC/harassment_policy"
+        ],
+        "templates": [
+          "QC/harassment_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-horaire-travail-etalement-heures-travail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Staggered work hours",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/etalement-heures-travail",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/staggered-work-hours",
+      "dependsOn": {
+        "guides": [
+          "quebec-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-labour-standards-complaints-complaint-concerning-prohibited-practice",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Complaint concerning a prohibited practice (reprisals, 45 days)",
+      "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-lies-famille-obligations-parentales-familiales",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Family or parental obligations",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/obligations-parentales-familiales",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/family-or-parental-obligations",
+      "dependsOn": {
+        "guides": [
+          "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-mecanismes-participation-agent-liaison-sante-securite",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Health and safety liaison officer",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-participation/agent-liaison-sante-securite",
+      "dependsOn": {
+        "guides": [
+          "quebec-health-and-safety-liaison-officer"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-node-3196",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Names of the first aiders",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/node/3196/",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training",
+      "dependsOn": {
+        "obligations": [
+          "QC/first_aid"
+        ],
+        "posters": [
+          "QC/first_aiders"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-plaintes-en-normes-travail-plainte-pour-harcelement-psychologique-sexu",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Complaint concerning psychological or sexual harassment",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-harcelement-psychologique-sexuel",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-psychological-or-sexual",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-politique-prevention-prise-en-charge-harcelement-aide-redaction-politi",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Help writing a harassment prevention policy (handling a complaint)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement/aide-redaction-politique-prevention-harcelement",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-publications-registre-accidents-incidents-et-premiers-secours-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Register of accidents, incidents and first aid",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/publications/registre-accidents-incidents-et-premiers-secours.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-accident-and-incident-register"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-regimeinterimaire",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Prevention and participation mechanisms in establishments",
+      "url": "https://www.cnesst.gouv.qc.ca/RegimeInterimaire",
+      "dependsOn": {
+        "guides": [
+          "quebec-prevention-program-or-action-plan"
+        ],
+        "obligations": [
+          "QC/hs_committee",
+          "QC/hs_liaison_officer",
+          "QC/prevention_action_plan"
+        ],
+        "templates": [
+          "QC/prevention_action_plan"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-salaire-heures-supplementaires",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Overtime",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/heures-supplementaires",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/overtime",
+      "dependsOn": {
+        "guides": [
+          "quebec-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-salaire-salaire-minimum",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Minimum wage in Québec",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/salaire/salaire-minimum",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage",
+      "dependsOn": {
+        "news": [
+          "quebec-minimum-wage-may-1-2026"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-secourisme-materiel-premiers-secours",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: First aid equipment",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/secourisme/materiel-premiers-secours",
+      "dependsOn": {
+        "guides": [
+          "quebec-first-aid"
+        ],
+        "obligations": [
+          "QC/first_aid"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-wages-wages-employees-receiving-tips",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Wages of employees receiving tips",
+      "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/wages-employees-receiving-tips",
+      "dependsOn": {
+        "news": [
+          "quebec-minimum-wage-may-1-2026"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cpmt-publications-guidep-formation-admissible-fdrcm-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CPMT: Guide to eligible training expenditures",
+      "url": "https://www.cpmt.gouv.qc.ca/fileadmin/fichiers_cpmt/Publications/GUIDEP_formation_admissible_FDRCM.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-1-percent-training-rule"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-educaloi-actualites-juridiques-droits-linguistiques-de-nouvelles-regles-pour",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Éducaloi: Language rights, new rules for enterprises",
+      "url": "https://educaloi.qc.ca/actualites-juridiques/droits-linguistiques-de-nouvelles-regles-pour-les-entreprises/",
+      "urlAlt": "https://educaloi.qc.ca/en/legal-news/language-rights-new-rules-for-enterprises-in-quebec/",
+      "dependsOn": {
+        "obligations": [
+          "QC/french_at_work"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-oqlf-entreprises-plus-demarche-html",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "OQLF: Francization process for businesses",
+      "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html",
+      "dependsOn": {
+        "guides": [
+          "quebec-francization-25-employees"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-details-demarche-de-francisation-les-entreprises-employant-de-25-a-49",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec: Businesses with 25 to 49 employees are invited to register with the OQLF",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/demarche-de-francisation-les-entreprises-employant-de-25-a-49-personnes-sont-invitees-a-sinscrire-a-loffice-quebecois-de-la-langue-francaise-sans-attendre-55609",
+      "dependsOn": {
+        "guides": [
+          "quebec-francization-25-employees"
+        ],
+        "obligations": [
+          "QC/francization"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-details-le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1e",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Government of Québec news release, January 22, 2026 (in French)",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1er-mai-2026-68123",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "news": [
+          "quebec-minimum-wage-may-1-2026"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-details-loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-u",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec: New prevention regulation from October 1, 2025",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137",
+      "dependsOn": {
+        "guides": [
+          "quebec-health-and-safety-liaison-officer",
+          "quebec-prevention-program-or-action-plan"
+        ],
+        "obligations": [
+          "QC/prevention_action_plan"
+        ],
+        "templates": [
+          "QC/prevention_action_plan"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-exercer-droits-langue-francaise-obligations",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec: Language obligations of businesses",
+      "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations",
+      "dependsOn": {
+        "guides": [
+          "quebec-francization-25-employees",
+          "quebec-hiring-your-first-employee"
+        ],
+        "news": [
+          "quebec-francization-25-employees-2025"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-systeme-quebecois-de-sante-et-de-services-sociaux-reduction-paperasse",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Gouvernement du Québec: Reducing doctors' paperwork (medical notes for short absences, in French)",
+      "url": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/systeme-quebecois-de-sante-et-de-services-sociaux/reduction-paperasse-medecins",
+      "dependsOn": {
+        "guides": [
+          "quebec-sick-days"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-rbq-citizen-check-a-contractors-licence",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "RBQ: Check a contractor's licence",
+      "url": "https://www.rbq.gouv.qc.ca/en/you-are/citizen/check-a-contractors-licence/",
+      "urlAlt": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-subcontractors"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-calcul-des-retenues-et-des-cotisations-fonds-de-developpement-et",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Contribution to the Workforce Skills Development and Recognition Fund",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/contribution-to-the-workforce-skills-development-and-recognition-fund/",
+      "dependsOn": {
+        "guides": [
+          "quebec-1-percent-training-rule"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Contribution to the Workforce Skills Development and Recognition Fund",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur/fonds-de-developpement-et-de-reconnaissance-des-competences-de-la-main-doeuvre/",
+      "dependsOn": {
+        "obligations": [
+          "QC/training_1pct"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-contrats-autorisation-et-permis-necessitant-lattestation-contrat",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Construction contracts requiring an attestation de Revenu Québec",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/contrats-autorisation-et-permis-necessitant-lattestation/contrats-de-construction/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/contracts-authorization-and-licence-requiring-an-attestation/construction-contracts/",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-subcontractors"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-embauche-dun-e",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Hiring an employee",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/embauche-dun-employe/",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-your-first-employee"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-inscription-au",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Registering for source deductions",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/inscription-au-fichier-des-retenues-a-la-source/",
+      "dependsOn": {
+        "guides": [
+          "quebec-hiring-your-first-employee"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-a-3-001",
+      "province": "QC",
+      "kind": "law",
+      "title": "Act respecting industrial accidents and occupational diseases, section 280",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001",
+      "dependsOn": {
+        "guides": [
+          "quebec-accident-and-incident-register",
+          "quebec-cnesst-registration",
+          "quebec-hiring-subcontractors"
+        ],
+        "obligations": [
+          "QC/cnesst_registration"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-c-11",
+      "province": "QC",
+      "kind": "law",
+      "title": "Charter of the French language",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+      "dependsOn": {
+        "guides": [
+          "quebec-francization-25-employees",
+          "quebec-french-at-work"
+        ],
+        "obligations": [
+          "QC/francization",
+          "QC/french_at_work"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-d-8-3",
+      "province": "QC",
+      "kind": "law",
+      "title": "Act to promote workforce skills development and recognition",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/D-8.3",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/D-8.3",
+      "dependsOn": {
+        "guides": [
+          "quebec-1-percent-training-rule"
+        ],
+        "obligations": [
+          "QC/training_1pct"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-e-12-001",
+      "province": "QC",
+      "kind": "law",
+      "title": "Pay Equity Act",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-12.001",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/E-12.001",
+      "dependsOn": {
+        "guides": [
+          "quebec-pay-equity"
+        ],
+        "obligations": [
+          "QC/pay_equity"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-n-1-1",
+      "province": "QC",
+      "kind": "law",
+      "title": "Act respecting labour standards, sections 81.18 to 81.20 and 123.6 to 123.16",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-complaint",
+          "quebec-harassment-policy",
+          "quebec-hiring-your-first-employee",
+          "quebec-notice-of-termination",
+          "quebec-overtime-pay",
+          "quebec-sick-days",
+          "quebec-vacation-pay"
+        ],
+        "obligations": [
+          "QC/harassment_policy"
+        ],
+        "templates": [
+          "QC/harassment_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-p-39-1",
+      "province": "QC",
+      "kind": "law",
+      "title": "Act respecting the protection of personal information in the private sector",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+      "dependsOn": {
+        "guides": [
+          "quebec-law-25-personal-information"
+        ],
+        "obligations": [
+          "QC/privacy_officer"
+        ],
+        "templates": [
+          "QC/privacy_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-s-2-1",
+      "province": "QC",
+      "kind": "law",
+      "title": "Act respecting occupational health and safety",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1",
+      "dependsOn": {
+        "guides": [
+          "quebec-health-and-safety-liaison-officer"
+        ],
+        "obligations": [
+          "QC/hs_committee",
+          "QC/prevention_program"
+        ],
+        "templates": [
+          "QC/prevention_program"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-rc-a-3-001-r-10",
+      "province": "QC",
+      "kind": "regulation",
+      "title": "Regulation respecting minimum standards of first aid and first-aid services, section 15",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-3.001,%20r.%2010",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-3.001,%20r.%2010",
+      "dependsOn": {
+        "guides": [
+          "quebec-accident-and-incident-register",
+          "quebec-first-aid"
+        ],
+        "obligations": [
+          "QC/first_aid"
+        ],
+        "posters": [
+          "QC/first_aid_signs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    }
+  ]
+}
