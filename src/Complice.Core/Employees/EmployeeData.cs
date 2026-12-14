@@ -24,8 +24,23 @@ public sealed record Employee
 }
 
 /// <summary>An active employee and where they stand on one policy in force.</summary>
+/// <param name="PaperSignatureId">Set when the signature that counts was made on paper and recorded by the owner
+/// (QA-002); the Paper* values then say when it was signed, who recorded it and when. Null for an electronic signature.</param>
 public sealed record PolicySignature(
-    int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false);
+    int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false,
+    int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false)
+{
+    public bool IsOnPaper => SignedUtc is not null && PaperSignatureId is not null;
+}
+
+/// <summary>The scanned or photographed sheet of a paper signature (AD-8 file key).</summary>
+public sealed record PaperSignatureFile(string FileKey, string FileName, string ContentType);
+
+/// <summary>A signature on paper to record (QA-002). <paramref name="Culture"/>: the language of the text read.</summary>
+public sealed record NewPaperSignature(int AdoptedPolicyId, int EmployeeId, DateOnly SignedOn, string Culture, PaperSignatureFile? File);
+
+/// <summary>Why a signing link could not be made, or a paper signature recorded.</summary>
+public enum SignatureActionStatus { Done, PolicyNotInForce, EmployeeInvalid, AlreadySigned, InvalidDate, PlanRequired }
 
 public sealed record SignatureSummary(int Expected, int Signed);
 
@@ -81,6 +96,12 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     private const int LinkInvalidError = 50053;
     private const int QuizNotPassedError = 50054;
     private const int InvalidDateError = 50031;
+    private const int PolicyNotInForceError = 50052;
+    private const int SignatureEmployeeInvalidError = 50055;
+    private const int AlreadySignedError = 50056;
+
+    /// <summary>Days a signing link works, emailed or copied.</summary>
+    public const int LinkValidDays = 30;
 
     public async Task<IReadOnlyList<Employee>> ListAsync(int tenantId, bool includeArchived = false, CancellationToken cancellationToken = default)
     {
@@ -180,6 +201,78 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             throw new Billing.PlanRequiredException();
         }
     }
+
+    /// <summary>
+    /// Makes one employee's signing link without emailing it (QA-002), for the owner to text or show as a QR code.
+    /// <paramref name="token"/> is the secret in the link; only its hash reaches the database. Earlier links keep working.
+    /// </summary>
+    public async Task<(SignatureActionStatus Status, DateTime? ExpiresUtc)> CreateSigningLinkAsync(
+        int tenantId, int actorUserId, int adoptedPolicyId, int employeeId, string token, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var expires = await connection.QuerySingleAsync<DateTime>(new CommandDefinition("tenant.SigningLink_Create", new
+            {
+                TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, EmployeeId = employeeId,
+                TokenHash = LoginCodes.HashLinkToken(token), ValidDays = LinkValidDays,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return (SignatureActionStatus.Done, DateTime.SpecifyKind(expires, DateTimeKind.Utc));
+        }
+        catch (SqlException ex) when (ActionStatus(ex) is { } status)
+        {
+            return (status, null);
+        }
+    }
+
+    /// <summary>Records a signature on paper (QA-002); it then counts like a signature made through a link.</summary>
+    public async Task<SignatureActionStatus> RecordPaperSignatureAsync(
+        int tenantId, int actorUserId, NewPaperSignature paper, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            await connection.ExecuteAsync(new CommandDefinition("tenant.PaperSignature_Record", new
+            {
+                TenantId = tenantId, ActorUserId = actorUserId, paper.AdoptedPolicyId, paper.EmployeeId,
+                SignedOn = paper.SignedOn.ToDateTime(TimeOnly.MinValue), paper.Culture,
+                paper.File?.FileKey, paper.File?.FileName, paper.File?.ContentType,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return SignatureActionStatus.Done;
+        }
+        catch (SqlException ex) when (ActionStatus(ex) is { } status)
+        {
+            return status;
+        }
+    }
+
+    /// <summary>Marks a paper signature recorded by mistake as removed. False when there was none to remove.</summary>
+    public async Task<bool> RemovePaperSignatureAsync(int tenantId, int actorUserId, int paperSignatureId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.PaperSignature_Remove",
+            new { TenantId = tenantId, ActorUserId = actorUserId, PaperSignatureId = paperSignatureId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) == 1;
+    }
+
+    /// <summary>The signed sheet of a paper signature of this business; null when there is none.</summary>
+    public async Task<PaperSignatureFile?> GetPaperSignatureFileAsync(int tenantId, int paperSignatureId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleOrDefaultAsync<PaperSignatureFile>(new CommandDefinition("tenant.PaperSignature_GetFile",
+            new { TenantId = tenantId, PaperSignatureId = paperSignatureId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    private static SignatureActionStatus? ActionStatus(SqlException ex) => ex.Number switch
+    {
+        PolicyNotInForceError => SignatureActionStatus.PolicyNotInForce,
+        SignatureEmployeeInvalidError => SignatureActionStatus.EmployeeInvalid,
+        AlreadySignedError => SignatureActionStatus.AlreadySigned,
+        InvalidDateError => SignatureActionStatus.InvalidDate,
+        _ when Billing.BillingData.IsPlanRequired(ex) => SignatureActionStatus.PlanRequired,
+        _ => null,
+    };
 
     /// <summary>
     /// Finds a signing link. Two steps: the token (no business yet), then the page on a connection

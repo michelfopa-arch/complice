@@ -48,6 +48,7 @@ spot-checked.
 - **Screenshots:** `j1b-qc-fr-email-box-phone.png`, `j1b-qc-en-email-box-phone.png`, `j1-qc-fr-03-result-phone.png`
 
 ### QA-002: Staff without an email address cannot sign any policy
+- **Status:** Fixed in 1c068bb (copy link and QR code per employee, paper signature with optional signed sheet, printable sign-off sheet).
 - **Severity:** major (product gap on the core proof flow)
 - **Where:** all sites, `/{lang}/app/employees` → `/{lang}/app/policydocument/{code}`
 - **Steps:** add an employee and leave "Email (optional)" empty (Marc-André Gagné); open an adopted policy.

@@ -788,6 +788,67 @@ step('Send the new-hire information', async () => {
   linkIn(await mailTo(sam.email, before, /\/en\/sign\//), '/en/sign/');
 }, ['Adopt the harassment policy', 'Add employees']);
 
+// QA-002: staff without an email address. The owner shows one person's link (to text, or as a QR code), records a
+// signature on paper with and without the signed sheet, and prints a sign-off sheet.
+step('Staff without email: copy link, QR code, paper signature', async () => {
+  const noEmail = [{ name: 'Marc-André Gagné', language: 'fr' }, { name: 'Lina Roy', language: 'en' }];
+  for (const person of noEmail) {
+    const page = await open(owner.context, '/en/app/employees');
+    const form = 'form[action*="handler=Add"]';
+    await page.fill(`${form} #FullName`, person.name);
+    await page.selectOption(`${form} #Language`, person.language);
+    await page.fill(`${form} #StartedOn`, '2024-05-01');
+    await submit(page, `${form} button[type=submit]`);
+    person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];
+    check(person.id, `adding ${person.name} without an email went to ${page.url()}`);
+  }
+  const [marc, lina] = noEmail;
+  const policyUrl = '/en/app/policydocument/harassment_policy';
+
+  // The employee page points to each policy to sign, instead of a dead end.
+  const employee = await open(owner.context, `/en/app/employee/${marc.id}`);
+  check(await employee.locator(`[data-no-email-ways] a[href*="/app/policydocument/harassment_policy#employee-${marc.id}"]`).count() === 1,
+    'the employee page without an email does not lead to the policy to sign');
+
+  // A link to copy, with its QR code; it opens the signing page in French, Marc's language.
+  let page = await open(owner.context, policyUrl);
+  await page.locator(`#employee-${marc.id} summary`).click();
+  await submit(page, `#employee-${marc.id} form[action*="handler=Link"] button[type=submit]`);
+  const box = page.locator(`#employee-${marc.id} [data-signing-link]`);
+  check(await box.count() === 1, 'no signing link shown after "Show the link and QR code"');
+  check((await box.locator('img.signing-qr').getAttribute('src'))?.startsWith('data:image/png;base64,'), 'the QR code is not rendered');
+  check(await box.locator('button[data-copy]').count() === 1, 'no copy button next to the link');
+  const link = await box.locator('#signing-link-url').inputValue();
+  check(link.includes('/fr/sign/'), `the link to copy is ${link}`);
+  const sign = await open(employeeBrowser, link);
+  check(await sign.locator('input[name=TypedName]').count() === 1, 'the copied link does not open the signing form');
+
+  // Paper, with the photographed sheet (Marc) and without (Lina).
+  for (const [person, sheet] of [[marc, png], [lina, null]]) {
+    page = await open(owner.context, policyUrl);
+    const item = page.locator(`#employee-${person.id}`);
+    await item.locator('summary').click();
+    await item.locator('input[name=SignedOn]').fill(today);
+    if (sheet) await item.locator('input[name=SignedSheet]').setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: sheet });
+    await submit(page, `#employee-${person.id} form[data-paper-form] button[type=submit]`);
+    check((await expectAlert(page)).includes(person.name), `no confirmation for ${person.name}'s paper signature`);
+    const after = page.locator(`#employee-${person.id}`);
+    check(await after.locator('[data-paper-signature]').count() === 1, `${person.name} is not shown as signed on paper`);
+    check((await after.innerText()).includes('recorded by'), `${person.name}'s paper signature does not say who recorded it`);
+    const sheetLink = after.locator('a[href*="handler=Sheet"]');
+    check(await sheetLink.count() === (sheet ? 1 : 0), `${person.name}: the signed sheet link is ${sheet ? 'missing' : 'shown without a file'}`);
+    if (sheet) await fetchAs(owner.context, await sheetLink.getAttribute('href'), 'image/png');
+  }
+
+  // A printable sign-off sheet: the policy, and a line for those who have not signed yet.
+  const sheet = await open(owner.context, '/en/app/signoffsheet/harassment_policy');
+  const text = await sheet.locator('[data-sign-off-sheet]').innerText();
+  check(text.includes('By signing below') && text.includes(sam.name), 'the sign-off sheet misses its statement or the unsigned employee');
+  check(!text.includes(marc.name), 'the sign-off sheet lists someone who already signed');
+  const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
+  check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with paper signatures is not a PDF');
+}, ['Adopt the harassment policy', 'Add employees']);
+
 step('Mark an obligation done', async () => {
   const page = await open(owner.context, '/en/app/obligation/wsib_registration');
   await page.fill('input[name=CompletedOn]', today);

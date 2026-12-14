@@ -24,6 +24,7 @@ BEGIN
     DELETE FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
