@@ -17,6 +17,17 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 -- Law changes made with scripts/law-change.ps1 (generated): after the files above, which they extend.
 :r ./LawChanges.sql
 
+-- Roadmap #72: every version says what it is. The first version of a template has nothing to compare with, so it gets
+-- a neutral line; later versions carry their own summary (scripts/law-change.ps1 requires one).
+UPDATE v
+SET [ChangeSummaryEn] = COALESCE(v.[ChangeSummaryEn], N'First version of this template.'),
+    [ChangeSummaryFr] = COALESCE(v.[ChangeSummaryFr], N'Première version de ce modèle.')
+FROM [rules].[TemplateVersion] v
+WHERE (v.[ChangeSummaryEn] IS NULL OR v.[ChangeSummaryFr] IS NULL)
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] e
+                  WHERE e.[TemplateId] = v.[TemplateId] AND (e.[PublishedOn] < v.[PublishedOn]
+                        OR (e.[PublishedOn] = v.[PublishedOn] AND e.[TemplateVersionId] < v.[TemplateVersionId])));
+
 IF '$(SeedTestData)' = '1'
 BEGIN
     PRINT 'Loading test data (SeedTestData = 1).';
