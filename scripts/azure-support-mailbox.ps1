@@ -26,7 +26,8 @@
         Exchange can take up to 2 hours to apply a new role assignment.
 
     ./scripts/azure-support-mailbox.ps1 -Enable [-ReplyFromAlias]
-        Turns the agent on in the web app (Support__Mailbox, Support__PollMinutes; with -ReplyFromAlias the sender per
+        Turns the agent on in the web app (Support__Mailbox, Support__PollMinutes, Ai__Endpoint and Ai__Deployment when
+        scripts/azure-ai.ps1 made the Azure OpenAI deployment; with -ReplyFromAlias the sender per
         province). -Disable turns it off again.
 
   Nothing in this script sends an email; the app never sends a reply: a person sends each draft from Outlook.
@@ -90,8 +91,10 @@ else {
 }
 
 Write-Step "Azure OpenAI (drafts)"
+$aiDeployment = Invoke-AzQuiet cognitiveservices account deployment list --name $n.OpenAI --resource-group $rg --query "[0].name" -o tsv --only-show-errors
 $ai = Invoke-AzQuiet webapp config appsettings list --name $n.WebApp --resource-group $rg --query "[?name=='Ai__Endpoint'].value | [0]" -o tsv --only-show-errors
 if ($ai) { Write-Host "  Ai__Endpoint is set ($ai)." -ForegroundColor Green }
+elseif ($aiDeployment) { Write-Host "  $($n.OpenAI) is ready (deployment $aiDeployment); -Enable sets it in the web app." -ForegroundColor Green }
 else { Write-Host "  Not set up: run ./scripts/azure-ai.ps1 (without it, only acknowledgements are drafted)." -ForegroundColor Yellow }
 
 if ($Grant) {
@@ -179,6 +182,10 @@ if ($Enable -or $Disable) {
         @{ name = "Support__Mailbox"; value = $Mailbox; slotSetting = $false },
         @{ name = "Support__PollMinutes"; value = "$PollMinutes"; slotSetting = $false }
     )
+    if ($aiDeployment) {
+        $settings += @{ name = "Ai__Endpoint"; value = "https://$($n.OpenAI).openai.azure.com/"; slotSetting = $false }
+        $settings += @{ name = "Ai__Deployment"; value = $aiDeployment; slotSetting = $false }
+    }
     if ($ReplyFromAlias) {
         $settings += @{ name = "Support__ReplyFrom__QC"; value = "support@complicequebec.ca"; slotSetting = $false }
         $settings += @{ name = "Support__ReplyFrom__ON"; value = "support@compliceontario.ca"; slotSetting = $false }
