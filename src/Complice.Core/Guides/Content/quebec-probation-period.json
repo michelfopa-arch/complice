@@ -1,0 +1,64 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-probation-period",
+  "slugFr": "periode-de-probation-quebec",
+  "group": "hiring",
+  "order": 21,
+  "updated": "2026-12-14",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "tools": ["/Tools/QuebecTerminationNotice"],
+  "sources": [
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 82.1", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 82.1 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-821", "urlFr": null },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 82", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 82 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-82", "urlFr": null },
+    { "en": "CNESST interpretation guide: Act respecting labour standards, section 93", "fr": "CNESST, guide d'interprétation : Loi sur les normes du travail, article 93 (en anglais)", "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-ix-effect-labour-standards-section-93-97/section-93", "urlFr": null },
+    { "en": "CNESST: Complaint concerning a prohibited practice", "fr": "CNESST : Plainte pour pratique interdite", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-pratique-interdite" },
+    { "en": "CNESST: Complaint concerning dismissal without just and sufficient cause", "fr": "CNESST : Plainte pour congédiement sans une cause juste et suffisante", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-dismissal-without-just-and", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-congediement-sans-une-cause-juste" },
+    { "en": "CNESST: Time worked, breaks and 3-hour indemnity (trial periods)", "fr": "CNESST : Temps travaillé, pauses et indemnité de présence de 3 heures (périodes d'essai)", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/presence-work-breaks-and-weekly-rest-period", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/horaire-travail/presence-au-travail-pauses-repos-hebdomadaire" },
+    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Probation in Québec: no notice before 3 months, and its limits",
+    "description": "In Québec, the notice to end employment applies from 3 months of uninterrupted service. A longer probation in a contract does not change that rule.",
+    "answer": "Under the Act respecting labour standards, what counts is uninterrupted service, not the word \"probation\". An employee with less than 3 months of uninterrupted service is not entitled to the written notice of termination. From 3 months, you must give written notice (1 week under 1 year of service, then more) or pay an indemnity instead. A contract clause that gives less than this standard is null, so a 6-month probation in a contract does not remove the notice after 3 months. Even during the first months, you may not dismiss someone for a reason the Act prohibits.",
+    "who": [
+      "Employees covered by the Act respecting labour standards, from their first day.",
+      "The notice is not owed when a fixed-term or specific-task contract expires, after a serious fault, or in a case of superior force. The complaint for dismissal without just and sufficient cause is open to employees with at least 2 years with the same employer."
+    ],
+    "steps": [
+      "Pay every hour from the first day: the CNESST says any trial or training period you require must be paid.",
+      "Count uninterrupted service from hiring. It keeps running during paid or unpaid leave and sick leave, as long as the contract of employment is not ended.",
+      "Before 3 months of uninterrupted service, the Act does not require notice. Raise any concern with the person early, and keep a note of what was said and decided.",
+      "From 3 months, give the notice in writing: a verbal notice or a posted notice does not meet the Act unless the employee admits receiving it in time. Without enough notice, pay the indemnity. The notice calculator gives the number of weeks.",
+      "Never dismiss or sanction someone because they exercised a right under the Act, were absent on sick leave or for family obligations, are pregnant, or speak only French. The person has 45 days to file a prohibited-practice complaint with the CNESST."
+    ],
+    "notes": [
+      "The CNESST says the notice under section 82 is not an exclusive recourse: an employee may also have rights under the Civil Code of Québec. Whether a probation clause affects those rights is a question for a lawyer, not for this guide.",
+      "Keeping notes is our advice: the CNESST says that in a dispute after a dismissal, the employer must be able to show just and sufficient grounds (for employees with 2 years of service)."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Période de probation au Québec : pas d'avis avant 3 mois, et ses limites",
+    "description": "Au Québec, l'avis de cessation d'emploi s'applique dès 3 mois de service continu. Une probation plus longue au contrat n'y change rien.",
+    "answer": "Selon la Loi sur les normes du travail, ce qui compte est le service continu, pas le mot « probation ». Une personne salariée qui a moins de 3 mois de service continu n'a pas droit à l'avis écrit de cessation d'emploi. À partir de 3 mois, vous devez donner un avis écrit (1 semaine avant 1 an de service, puis davantage) ou verser une indemnité à la place. Une clause de contrat qui donne moins que cette norme est nulle : une probation de 6 mois prévue au contrat n'enlève donc pas l'avis après 3 mois. Même pendant les premiers mois, vous ne pouvez pas congédier une personne pour un motif que la loi interdit.",
+    "who": [
+      "Les personnes salariées visées par la Loi sur les normes du travail, dès leur premier jour.",
+      "L'avis n'est pas dû quand un contrat à durée déterminée ou pour une entreprise déterminée arrive à terme, après une faute grave ou en cas de force majeure. La plainte pour congédiement sans cause juste et suffisante est ouverte aux personnes qui ont au moins 2 ans chez le même employeur."
+    ],
+    "steps": [
+      "Payez chaque heure dès le premier jour : selon la CNESST, toute période d'essai ou de formation exigée par l'employeur doit être payée.",
+      "Comptez le service continu depuis l'embauche. Il continue de courir pendant un congé payé ou non payé et un congé de maladie, tant que le contrat de travail n'est pas rompu.",
+      "Avant 3 mois de service continu, la loi n'exige pas d'avis. Parlez tôt à la personne de toute difficulté, et gardez une note de ce qui a été dit et décidé.",
+      "À partir de 3 mois, donnez l'avis par écrit : un avis verbal ou affiché ne respecte pas la loi, sauf si la personne admet l'avoir reçu à temps. Sans avis suffisant, versez l'indemnité. Le calculateur d'avis donne le nombre de semaines.",
+      "Ne congédiez et ne sanctionnez jamais une personne parce qu'elle a exercé un droit prévu par la loi, s'est absentée pour maladie ou pour des obligations familiales, est enceinte ou parle seulement le français. La personne a 45 jours pour déposer une plainte pour pratique interdite à la CNESST."
+    ],
+    "notes": [
+      "Selon la CNESST, l'avis de l'article 82 n'est pas un recours exclusif : une personne salariée peut aussi avoir des droits selon le Code civil du Québec. Savoir si une clause de probation touche ces droits est une question pour une avocate ou un avocat, pas pour ce guide.",
+      "Garder des notes est notre conseil : selon la CNESST, en cas de litige après un congédiement, l'employeur doit pouvoir démontrer des motifs justes et suffisants (pour les personnes qui ont 2 ans de service)."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
