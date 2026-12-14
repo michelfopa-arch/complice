@@ -36,7 +36,7 @@ These are business choices written into the terms. Change any of them before rev
 | Acknowledgement before purchase | The confirmation recorded in billing.PurchaseAcceptance (date, terms version) is part of the contract | Terms §4 |
 | Reporting errors | "Report a problem" link; known errors corrected within a reasonable time, without creating liability | Terms §7 |
 | No guarantee | "As is"; no warranty of accuracy, completeness, being up to date, fitness, or that Complice makes a business compliant or avoids fines, claims or inspections | Terms §9.1 |
-| Liability cap | Fees paid in the 12 months before the claim (zero if nothing was paid); no indirect, consequential, special or punitive damages, lost profits, or fines and penalties imposed on the business; all "to the extent permitted by law", with liability the law does not allow to exclude kept | Terms §9.2 |
+| Liability cap | The greater of the fees paid in the 12 months before the claim and $100 (Director 2026-12-14: a zero cap for free accounts risked the whole clause being set aside); no indirect, consequential, special or punitive damages, lost profits, or fines and penalties imposed on the business; all "to the extent permitted by law", with liability the law does not allow to exclude kept | Terms §9.2 |
 | Indemnity | The business indemnifies Complice for misuse, for the documents it adopts and for its employment decisions, except for Complice's own fault | Terms §9.3 |
 | General terms | Entire agreement (terms, disclaimer, privacy policy, prices, purchase confirmation), severability, no waiver, transfer | Terms §13 |
 | Closing an account | A copy of the data on request within 30 days; deletion within 90 days, except backups | Terms §10, Privacy §6 |
