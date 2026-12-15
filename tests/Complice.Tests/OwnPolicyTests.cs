@@ -54,6 +54,8 @@ public class OwnPolicyTests : IAsyncLifetime
             DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;

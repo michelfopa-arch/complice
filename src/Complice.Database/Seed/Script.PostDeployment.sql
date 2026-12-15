@@ -38,3 +38,13 @@ BEGIN
     PRINT 'Loading test data (SeedTestData = 1).';
     :r ./TestData.sql
 END;
+
+-- Roadmap #93: every business has a journal chain head (tenant.Tenant_Create makes it for new ones). An existing
+-- business starts with an empty journal: no backfill of history. Row-Level Security hides every business from a
+-- session with no tenant, so this reads them as the operator, then clears it.
+EXEC sp_set_session_context @key = N'Operator', @value = 1;
+INSERT INTO [ops].[ProofChainHead] ([TenantId], [LastSeq], [LastHash])
+SELECT t.[TenantId], 0, CONVERT(BINARY(32), 0x00)
+FROM [tenant].[Tenant] t
+WHERE NOT EXISTS (SELECT 1 FROM [ops].[ProofChainHead] h WHERE h.[TenantId] = t.[TenantId]);
+EXEC sp_set_session_context @key = N'Operator', @value = NULL;

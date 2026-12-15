@@ -10,6 +10,8 @@
 -- nothing inserted; 'changed' when the text changed, nothing inserted.
 -- Errors: 50053 SIGNING_LINK_INVALID (unknown, used, expired, for another business, archived employee, a policy not
 -- in force or not this person's), 50023 NAME_REQUIRED, 50054 QUIZ_NOT_PASSED (an answer is missing or wrong).
+-- @EmployerSignedIn (roadmap #93): 1 when the signing browser is also signed in to Complice as a user of this business;
+-- kept only in the journal entry ('policy.signed').
 -- @QuizAnswers: JSON object of question code to choice code, for example {"online":"a"}.
 -- The questions and the answers given are kept with the signature, in the language read.
 CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
@@ -22,7 +24,8 @@ CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
     @UserAgent       NVARCHAR(500)  = NULL,
     @QuizAnswers     NVARCHAR(4000) = NULL,
     @AdoptedPolicyId INT            = NULL,
-    @ShownHash       BINARY(32)     = NULL
+    @ShownHash       BINARY(32)     = NULL,
+    @EmployerSignedIn BIT           = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -122,6 +125,7 @@ BEGIN
 
     INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson], [SigningTokenId])
     VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson, @SigningTokenId);
+    DECLARE @AcknowledgmentId INT = CAST(SCOPE_IDENTITY() AS INT);
 
     EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @UsageDetail;
 
@@ -136,6 +140,19 @@ BEGIN
         DECLARE @DoneDetail VARCHAR(60) = CASE WHEN @SignedThrough >= 9 THEN '9+' ELSE CAST(@SignedThrough AS VARCHAR(2)) END;
         EXEC [ops].[Usage_Count] @EventCode = 'sign.link_done', @JurisdictionCode = @JurisdictionCode, @Detail = @DoneDetail;
     END;
+
+    -- Roadmap #93: the journal entry, with the fingerprint of the signature, the version and language signed, how the
+    -- link reached the person (its Channel), and whether the employer's account was open in the signing browser.
+    DECLARE @LogDetail NVARCHAR(400) =
+        (SELECT CONCAT(ISNULL(t.[TemplateCode], 'own'), N' v' + v.[VersionLabel], N' ', @Culture, N' ' + s.[Channel])
+         FROM [tenant].[AdoptedPolicy] ap
+         LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+         LEFT JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+         LEFT JOIN [auth].[SigningToken] s ON s.[SigningTokenId] = @SigningTokenId
+         WHERE ap.[TenantId] = @TenantId AND ap.[AdoptedPolicyId] = @AdoptedPolicyId);
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'policy.signed', @ActorEmployeeId = @EmployeeId,
+        @SubjectKind = 'adopted_policy', @SubjectId = @AdoptedPolicyId, @EmployeeId = @EmployeeId, @Detail = @LogDetail,
+        @RecordKind = 'acknowledgment', @RecordId = @AcknowledgmentId, @EmployerSignedIn = @EmployerSignedIn;
 
     COMMIT TRANSACTION;
 

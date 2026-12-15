@@ -5,6 +5,7 @@
 -- Errors: 50052 POLICY_NOT_IN_FORCE, 50055 SIGNATURE_EMPLOYEE_INVALID (unknown or archived employee),
 -- 50031 DATE_INVALID (before the policy was adopted, or in the future), 50056 ALREADY_SIGNED (a signature already
 -- counts), 50060 PLAN_REQUIRED (collecting signatures is a paid feature).
+-- @FileHash (roadmap #93): SHA-256 of the scan as uploaded. Writes 'paper.recorded' in the journal.
 CREATE PROCEDURE [tenant].[PaperSignature_Record]
     @TenantId        INT,
     @ActorUserId     INT,
@@ -14,7 +15,8 @@ CREATE PROCEDURE [tenant].[PaperSignature_Record]
     @Culture         CHAR(2)       = NULL,
     @FileKey         NVARCHAR(400) = NULL,
     @FileName        NVARCHAR(200) = NULL,
-    @ContentType     VARCHAR(100)  = NULL
+    @ContentType     VARCHAR(100)  = NULL,
+    @FileHash        BINARY(32)    = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -58,15 +60,26 @@ BEGIN
     END;
 
     INSERT INTO [tenant].[PaperSignature]
-        ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedOn], [Culture], [FileKey], [FileName], [ContentType], [RecordedByUserId])
+        ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedOn], [Culture], [FileKey], [FileName], [ContentType], [FileHash], [RecordedByUserId])
     VALUES
         (@TenantId, @EmployeeId, @AdoptedPolicyId, @SignedOn, @Culture,
          @FileKey, CASE WHEN @FileKey IS NULL THEN NULL ELSE @FileName END, CASE WHEN @FileKey IS NULL THEN NULL ELSE @ContentType END,
-         @ActorUserId);
+         CASE WHEN @FileKey IS NULL THEN NULL ELSE @FileHash END, @ActorUserId);
 
     DECLARE @PaperSignatureId INT = CAST(SCOPE_IDENTITY() AS INT);
 
     EXEC [ops].[Usage_Count] @EventCode = 'ack.paper', @JurisdictionCode = @JurisdictionCode, @Detail = @TemplateCode;
+
+    -- Roadmap #93: the journal entry, with the fingerprint of the record (scan fingerprint included).
+    DECLARE @LogDetail NVARCHAR(400) =
+        (SELECT CONCAT(ISNULL(t.[TemplateCode], 'own'), N' v' + v.[VersionLabel], N' ', @Culture)
+         FROM [tenant].[AdoptedPolicy] ap
+         LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+         LEFT JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+         WHERE ap.[TenantId] = @TenantId AND ap.[AdoptedPolicyId] = @AdoptedPolicyId);
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'paper.recorded', @ActorUserId = @ActorUserId,
+        @SubjectKind = 'adopted_policy', @SubjectId = @AdoptedPolicyId, @EmployeeId = @EmployeeId, @Detail = @LogDetail,
+        @RecordKind = 'paper', @RecordId = @PaperSignatureId;
 
     COMMIT TRANSACTION;
 

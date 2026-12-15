@@ -172,7 +172,7 @@ public class SignaturesModel(
         {
             var profile = await business.GetAsync(tenantId, cancellationToken);
             var (key, name, contentType) = await ProofUpload.SaveAsync(upload, files, profile!.PublicId, PolicyDocumentModel.PaperFolder, cancellationToken);
-            scan = new PaperSignatureFile(key, name, contentType);
+            scan = new PaperSignatureFile(key, name, contentType, upload.Sha256);
         }
 
         var (status, recorded) = await employees.RecordPaperSheetAsync(tenantId, UserClaims.UserId(User),

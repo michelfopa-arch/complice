@@ -9,6 +9,7 @@
 -- (tenant.Employee.NewLinkAskedUtc).
 -- Returns Outcome: 'sent' (new link emailed), 'owners' (note to the owners) or 'none' (nothing to do). The page shows
 -- the same message in every case, so it never tells whether an address is on file.
+-- 'sent' and 'owners' write a 'link.renewed' journal entry by the employee, detail 'email' or 'owners' (roadmap #93).
 -- Errors: 50124 RENEW_LIMIT (asked too often).
 CREATE PROCEDURE [tenant].[SigningLink_Renew]
     @TenantId       INT,
@@ -71,6 +72,8 @@ BEGIN
         VALUES (@Email, @Subject, @Html, @Text, 1, @JurisdictionCode);
 
         EXEC [ops].[Usage_Count] @EventCode = 'link.renewed', @JurisdictionCode = @JurisdictionCode, @Detail = 'email';
+        EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.renewed', @ActorEmployeeId = @EmployeeId,
+            @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = N'email';
 
         COMMIT TRANSACTION;
         SELECT 'sent' AS [Outcome];
@@ -100,6 +103,8 @@ BEGIN
     WHERE u.[TenantId] = @TenantId AND u.[DeletedUtc] IS NULL AND (@HasOwner = 0 OR u.[Role] = 'owner');
 
     EXEC [ops].[Usage_Count] @EventCode = 'link.renewed', @JurisdictionCode = @JurisdictionCode, @Detail = 'owners';
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.renewed', @ActorEmployeeId = @EmployeeId,
+        @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = N'owners';
 
     COMMIT TRANSACTION;
     SELECT 'owners' AS [Outcome];
