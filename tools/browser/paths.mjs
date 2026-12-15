@@ -91,6 +91,14 @@ async function expectAlert(page, kind = 'success') {
   return (await alert.innerText()).trim();
 }
 
+// QT-04: adding a person returns to the staff list, which names them and links to their page. Returns their id.
+async function addedId(page, name) {
+  check(/\/app\/employees$/.test(new URL(page.url()).pathname), `adding ${name} went to ${page.url()}`);
+  const added = page.locator('[data-added]');
+  check(await added.count() === 1 && (await added.innerText()).includes(name), `the staff list does not confirm that ${name} was added`);
+  return added.getAttribute('data-added');
+}
+
 // The newest email to `to` sent after `after` whose text matches `pattern`; waits for the outbox worker.
 async function mailTo(to, after, pattern = /./) {
   for (let i = 0; i < 60; i++) {
@@ -466,7 +474,9 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await page.check(`${form} #hire-new`);   // roadmap #87: a new hire, not someone already working here
   await page.fill(`${form} #StartedOn`, daysAgo(1));
   await submit(page, `${form} button[type=submit]`);
-  check(/\/app\/employee\/\d+/.test(page.url()), `adding the Québec employee went to ${page.url()}`);
+  const leaId = await addedId(page, hire.name);
+  check(await page.isChecked(`${form} #hire-new`), 'after adding a new hire, the next person is not "a new hire" by default');   // QT-01
+  await page.goto(`/fr/app/employee/${leaId}`, { waitUntil: 'load' });
   const text = await page.locator('main').innerText();
   check(text.includes('Information en santé et en sécurité') && !text.includes("normes d'emploi"), 'the Québec new-hire steps are not the Québec ones');
 
@@ -790,7 +800,7 @@ step('Phone and desktop layout of the signed-in pages', async () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/fr/app');
     check(await page.locator('#site-menu').isVisible() && await page.locator('.navbar-toggler').isHidden(), 'the signed-in menu is not open at 1440 px');
-    const tops = await page.$$eval('#site-menu .nav-item', items => [...new Set(items.map(i => Math.round(i.getBoundingClientRect().top)))]);
+    const tops = await page.$$eval('#site-menu .nav-item', items => [...new Set(items.filter(i => i.offsetParent !== null).map(i => Math.round(i.getBoundingClientRect().top)))]);   // the binder entry is only in the folded menu
     check(tops.length === 1, `the French signed-in menu is on ${tops.length} rows at 1440 px`);
   } finally { await page.close(); }
 }, ['Sign up and set up the business']);
@@ -803,7 +813,9 @@ step('Adopt the harassment policy', async () => {
     if (await box.isVisible() && !(await box.getAttribute('lang')) && !(await box.inputValue())) await box.fill('Test value');
   const oneOf = page.locator('.one-of input').first();
   check(await oneOf.count() === 1 && await oneOf.evaluate(b => b.required && !b.checkValidity()), 'an empty job title (both languages) is not marked required');
-  check((await page.locator('.one-of .form-text').first().innerText()).startsWith('Required in at least one language'), 'the job title hint does not say it is required');
+  // QT-12: the hint about the EN and FR boxes is said once above the form, not under each box.
+  check(await page.locator('[data-translate-hint]').count() === 1 && (await page.locator('[data-translate-hint]').innerText()).includes('one language is enough'), 'the form does not say once that one language is enough');
+  check(!(await page.locator('#policy-form').innerText()).includes('Required in at least one language'), 'the hint is still repeated under each box');
   await page.click('#policy-form button[formaction*="handler=Adopt"]');
   check(page.url().includes('/app/policy/harassment_policy'), `the form was sent without a job title: ${page.url()}`);
   for (const box of await page.locator(boxes).all())
@@ -811,6 +823,12 @@ step('Adopt the harassment policy', async () => {
   await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
   check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
   await expectAlert(page);
+  // QT-13: no "#form-errors" left in the address. QT-05: the next step is the main button, above the text; Print is secondary.
+  check(!page.url().includes('form-errors'), `the address after adopting is ${page.url()}`);
+  const next = page.locator('[data-just-adopted] a[data-next-step]');
+  check(await next.count() === 1 && (await next.getAttribute('href')).includes('/app/employees') && (await next.getAttribute('class')).includes('bg-brand'),
+    'after adopting with no staff, the next step is not "Add employees" as the main button');
+  check(!(await page.locator('[data-print]').getAttribute('class')).includes('bg-brand'), 'Print is still the main button');
   // QA-005: "adopted on ... by" names the person typed in the form, not the login email.
   const adoptedLine = squash(await page.locator('[data-adopted-by]').innerText());
   check(adoptedLine.endsWith('by Test value') && !adoptedLine.includes('@'), `the adopted-by line reads "${adoptedLine}"`);
@@ -940,10 +958,13 @@ step('Add employees', async () => {
   await empty.check(`${addForm} #hire-new`);
   check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding a new hire');
   await empty.fill(`${addForm} #FullName`, 'No Date Given');
-  await empty.evaluate(() => document.getElementById('StartedOn').removeAttribute('required'));   // the server checks too
+  // QT-01: no browser bubble only: the form is sent, and the error is written next to the date, which gets the focus.
   await submit(empty, `${addForm} button[type=submit]`);
-  check(!/\/app\/employee\/\d+/.test(empty.url()) && (await empty.locator('main').innerText()).includes("first day of work"),
-    `adding someone without a first day was not refused: ${empty.url()}`);
+  check(await empty.locator('[data-added]').count() === 0 && await empty.locator(`${addForm} [data-field-error="StartedOn"]`).isVisible()
+    && (await empty.locator(`${addForm} [data-field-error="StartedOn"]`).innerText()).includes('first day of work'),
+    `adding a new hire without a first day was not refused next to the date: ${empty.url()}`);
+  check(await empty.evaluate(() => document.activeElement?.id === 'StartedOn' && document.activeElement.getAttribute('aria-invalid') === 'true'),
+    'the missing first day does not get the focus');
   // Dana already works here and gives an approximate date 10 days ago; Sam is a new hire who started 3 days ago.
   for (const [person, language, started, hire] of [[dana, 'fr', daysAgo(10), 'existing'], [sam, 'en', daysAgo(3), 'new']]) {
     const page = await open(owner.context, '/en/app/employees');
@@ -955,9 +976,11 @@ step('Add employees', async () => {
     await page.selectOption(`${form} #Language`, language);
     await page.fill(`${form} #StartedOn`, started);
     await submit(page, `${form} button[type=submit]`);
-    person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];
-    check(person.id, `adding ${person.name} went to ${page.url()}`);
+    person.id = await addedId(page, person.name);
+    // QT-01: the next person keeps the choice just made: "already working here" after Dana, "a new hire" after Sam.
+    check(await page.isChecked(`${form} #hire-${hire}`), `after adding ${person.name}, the form is not on "${hire}"`);
   }
+  check(await (await open(owner.context, '/en/app/employees')).isChecked(`${addForm} #hire-existing`), 'a new visit to the staff page is not on "already working here"');
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
@@ -1063,6 +1086,37 @@ step('Ask for signatures; the employee signs three policies from one link on a p
 
   await page.reload({ waitUntil: 'load' });
   check(await page.locator(`li:has-text("${dana.name}") .badge.text-bg-success`).count() === 1, 'the owner does not see the signature');
+  // QT-06: the count above the text links down to the list; each signature shows the date, the time and how.
+  check(await page.locator('[data-signatures-glance] a[href="#signatures"]').count() === 1, 'the policy has no signatures summary above its text');
+  const proof = squash(await page.locator(`#employee-${dana.id} [data-proof]`).innerText());
+  check(/\d{1,2}:\d{2}/.test(proof) && proof.includes('through the link emailed to'), `Dana's signature on the policy page reads "${proof}"`);
+
+  // QT-02: from the staff list, "3 of 3 policies signed" opens Dana's page at her signatures, each with its proof.
+  const staff = await open(owner.context, '/en/app/employees');
+  const count = staff.locator(`a[data-signed-count][href*="/app/employee/${dana.id}#signatures"]`);
+  check(await count.count() === 1 && squash(await count.innerText()) === '3 of 3 policies signed', 'the staff list does not link "3 of 3 policies signed" to her signatures');
+  const person = await open(owner.context, `/en/app/employee/${dana.id}`);
+  const rows = person.locator('#signatures [data-policy]');
+  check(await rows.count() === 3, `Dana's page lists ${await rows.count()} policies, not 3`);
+  for (const row of await rows.all()) {
+    check(/\d{1,2}:\d{2}/.test(await row.locator('[data-proof]').innerText()), "a line on Dana's page has no time of signature");
+    check((await row.locator('a').first().getAttribute('href')).includes(`#employee-${dana.id}`), "a line on Dana's page does not link to the proof");
+  }
+  const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
+  check((await samPage.locator('#signatures').innerText()).includes('Not signed'), "Sam's page does not say what he has not signed");
+
+  // QT-03: one tap from the dashboard, and in the menu, to a read-only "Who has not signed": Sam with his 3 policies, not Dana.
+  const dashboard = await open(owner.context, '/en/app');
+  check(squash(await dashboard.locator('[data-signatures-progress]').innerText()).includes('person still to sign'), 'the dashboard does not say how many people still have to sign');
+  await Promise.all([dashboard.waitForURL(/\/app\/unsigned/), dashboard.locator('[data-see-unsigned]').click()]);
+  await dashboard.waitForLoadState('load');
+  check(await dashboard.locator(`[data-person="${sam.id}"]`).count() === 1 && await dashboard.locator(`[data-person="${dana.id}"]`).count() === 0,
+    'Who has not signed does not list only Sam');
+  check(await dashboard.locator(`[data-person="${sam.id}"] li`).count() === 3 && await dashboard.locator(`[data-person="${sam.id}"] li`).first().isVisible(),
+    "Sam's 3 policies are not shown open");
+  check(await dashboard.locator('main input, main button[type=submit]').count() === 0, 'Who has not signed has sending controls');
+  check(await dashboard.locator('a[data-send-link][href*="/app/signatures"]').count() === 1, 'Who has not signed does not lead to the sending page');
+  check(await dashboard.locator('[data-nav-signatures][href*="/app/unsigned"]').count() === 1, 'the menu has no Signatures entry');
 }, ['Adopt the harassment policy', 'Add employees']);
 
 step('Send the new-hire information', async () => {
@@ -1084,8 +1138,7 @@ step('Send all unsigned policies to everyone from Signatures by person', async (
   await add.fill(`${form} #FullName`, kim.name);
   await add.fill(`${form} #Email`, kim.email);
   await submit(add, `${form} button[type=submit]`);
-  kim.id = add.url().match(/\/app\/employee\/(\d+)/)?.[1];
-  check(kim.id, `adding ${kim.name} went to ${add.url()}`);
+  kim.id = await addedId(add, kim.name);
 
   for (const from of ['/en/app/policies', '/en/app/employees', '/en/app/policydocument/harassment_policy'])
     check(await (await open(owner.context, from)).locator('[data-send-all] a[href*="/app/signatures"]').count() === 1, `${from} has no "Send all unsigned policies" button`);
@@ -1121,8 +1174,7 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     await page.check(`${form} #hire-existing`);
     await page.fill(`${form} #StartedOn`, '2024-05-01');
     await submit(page, `${form} button[type=submit]`);
-    person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];
-    check(person.id, `adding ${person.name} without an email went to ${page.url()}`);
+    person.id = await addedId(page, person.name);
   }
   const [marc, lina] = noEmail;
   const policyUrl = '/en/app/policydocument/harassment_policy';
@@ -1160,6 +1212,7 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     page = await open(owner.context, policyUrl);
     const item = page.locator(`#employee-${person.id}`);
     await item.locator('summary').click();
+    check((await item.locator(`#signed-on-hint-${person.id}`).innerText()).includes('the day this version was adopted'), 'the paper date does not say which dates it takes');   // QT-15
     await item.locator('input[name=SignedOn]').fill(today);
     if (sheet) await item.locator('input[name=SignedSheet]').setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: sheet });
     await submit(page, `#employee-${person.id} form[data-paper-form] button[type=submit]`);
@@ -1194,8 +1247,7 @@ step('Staff without email, per person: one QR code, one sheet, recorded once', a
   await add.fill(`${form} #FullName`, noah.name);
   await add.selectOption(`${form} #Language`, noah.language);
   await submit(add, `${form} button[type=submit]`);
-  noah.id = add.url().match(/\/app\/employee\/(\d+)/)?.[1];
-  check(noah.id, `adding ${noah.name} went to ${add.url()}`);
+  noah.id = await addedId(add, noah.name);
 
   // From his own page: one link for every policy, with its QR code, never kept in a cache.
   const employee = await open(owner.context, `/en/app/employee/${noah.id}`);

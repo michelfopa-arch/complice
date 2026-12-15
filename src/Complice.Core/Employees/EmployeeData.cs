@@ -19,6 +19,9 @@ public sealed record Employee
     public bool IsArchived { get; init; }
     /// <summary>Their first day; starts the new-hire deadlines. Null for employees added before it was asked.</summary>
     public DateTime? StartedOn { get; init; }
+    /// <summary>The owner's answer when adding the person by hand (roadmap #87): false already working here, never a new
+    /// hire; null when not asked (imported, or added before it was asked).</summary>
+    public bool? AddedAsNewHire { get; init; }
     public int SignedCount { get; init; }
     public int PolicyCount { get; init; }
 }

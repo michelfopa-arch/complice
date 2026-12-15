@@ -1983,8 +1983,71 @@
   <data name="NewHirePackResend" xml:space="preserve">
     <value>Email the pack again</value>
   </data>
-  <data name="NewHireAddedBanner" xml:space="preserve">
-    <value>Employee added. Email them the new-hire pack below.</value>
+  <data name="EmployeePoliciesTitle" xml:space="preserve">
+    <value>Policies and signatures</value>
+  </data>
+  <data name="EmployeePoliciesNone" xml:space="preserve">
+    <value>No policy adopted yet. Each policy you adopt is listed here, with this person's signature.</value>
+  </data>
+  <data name="SignatureReceived" xml:space="preserve">
+    <value>Signed</value>
+  </data>
+  <data name="EmployeeAdded" xml:space="preserve">
+    <value>{0} added to your staff.</value>
+  </data>
+  <data name="EmployeeAddedNewHire" xml:space="preserve">
+    <value>{0} added as a new hire. Their page shows what to give them and by when, with the new-hire pack to email.</value>
+  </data>
+  <data name="EmployeeAddedOpen" xml:space="preserve">
+    <value>Open their page</value>
+  </data>
+  <data name="UnsignedTitle" xml:space="preserve">
+    <value>Who has not signed</value>
+  </data>
+  <data name="UnsignedIntro" xml:space="preserve">
+    <value>Everyone who still has policies to sign, and which ones. This page sends nothing: you can show it as it is during an inspection.</value>
+  </data>
+  <data name="SignaturesProgress" xml:space="preserve">
+    <value>{0} of {1} {1:plural:signature|signatures} · {2} {2:plural:person|people} still to sign</value>
+  </data>
+  <data name="SignaturesAllSigned" xml:space="preserve">
+    <value>Everyone has signed every policy in force.</value>
+  </data>
+  <data name="UnsignedNotSent" xml:space="preserve">
+    <value>no link sent yet</value>
+  </data>
+  <data name="UnsignedSendLink" xml:space="preserve">
+    <value>Send or resend signing links</value>
+  </data>
+  <data name="NavSignatures" xml:space="preserve">
+    <value>Signatures</value>
+  </data>
+  <data name="NavBinder" xml:space="preserve">
+    <value>Inspection binder</value>
+  </data>
+  <data name="DashSeeUnsigned" xml:space="preserve">
+    <value>See who has not signed</value>
+  </data>
+  <data name="SignaturesSeeList" xml:space="preserve">
+    <value>See the signatures</value>
+  </data>
+  <data name="PolicyNextSend" xml:space="preserve">
+    <value>Next step: have your staff sign it.</value>
+  </data>
+  <data name="PolicyNextAddStaff" xml:space="preserve">
+    <value>Next step: add your staff, then send them this policy to sign.</value>
+  </data>
+  <data name="PaperSignedOnRange" xml:space="preserve">
+    <value>From {0} (the day this version was adopted) to today.</value>
+  </data>
+  <data name="LegalInfoOnly" xml:space="preserve">
+    <value>Complice gives information and tools, not legal advice.</value>
+  </data>
+  <data name="TranslateHintOnce" xml:space="preserve">
+    <value>Where a box marked EN or FR is required, one language is enough. Writing it in both lets each version read well.</value>
+  </data>
+  <data name="HistoryRecordedOn" xml:space="preserve">
+    <value>Recorded on {0}</value>
   </data>
   <data name="NewHireNoEmail" xml:space="preserve">
     <value>Add an email address to send the pack.</value>
@@ -5586,7 +5649,7 @@
     <value>Start with the list [[ChecklistTitle]]. Each step has its button, such as [[ChecklistGo_adopt]] or [[ChecklistGo_employees]]. Once the four steps are done, you can click [[ChecklistHide]].</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Read the three boxes: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]].</value>
+    <value>Read the three boxes: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[UnsignedTitle]]: each person and the policies they still have to sign, ready to show an inspector. It is also in the menu, under [[NavSignatures]].</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
     <value>Below them is the list of obligations for your business. Each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
@@ -5640,7 +5703,7 @@
     <value>For a new hire, enter the [[StartedOnLabel]]: Complice then tracks what to give them, and by when. For someone already working here, the date is optional and an approximate one is fine; they are not counted as a new hire.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Click [[AddButton]]. The person's page opens.</value>
+    <value>Click [[AddButton]]. The person is added to the list below and the form is ready for the next one; [[EmployeeAddedOpen]] opens their page. On a person's page, [[EmployeePoliciesTitle]] shows each policy and when and how they signed it.</value>
   </data>
   <data name="UgStaffStep6" xml:space="preserve">
     <value>On the staff page, click [[ImportLink]]. Choose your file and click [[ImportPreviewButton]].</value>
@@ -5748,7 +5811,7 @@
     <value>Check the [[AdoptedOnLabel]], then click [[AdoptButton]].</value>
   </data>
   <data name="UgPolicyStep7" xml:space="preserve">
-    <value>The adopted policy opens. Click [[PrintButton]] to post it at work. To have it signed, click [[SendAllButton|3]]; the next pages of this guide show how.</value>
+    <value>The adopted policy opens. At the top, [[SendAllButton|3]] sends it to your staff to sign; the next pages of this guide show how. Click [[PrintButton]] to post it at work.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
     <value>Version: each template has a version number, such as 2026.2. Your list of policies shows the version you adopted and when.</value>
@@ -5796,7 +5859,7 @@
     <value>Each person opens the link, reads each policy in their language, answers a few short questions if there are any, and clicks [[SignAndContinue]], then [[SignButton]] on the last one. They do not need an account.</value>
   </data>
   <data name="UgSignaturesStep5" xml:space="preserve">
-    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed. On each policy's page, each name shows [[SignedOn|…]] or [[NotSigned]].</value>
+    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed. On each policy's page, each name shows [[SignatureReceived]] with the date, the time and how they signed, or [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
     <value>Someone has not signed after a few days? Click [[SendAllConfirm]] again: they get a new link, and the link emailed before stops working. A link works for 30 days. The weekly reminder also lists the policies not signed by everyone.</value>
@@ -6225,7 +6288,7 @@
     <value>link emailed on {0}</value>
   </data>
   <data name="PersonEmailedRecently" xml:space="preserve">
-    <value>link emailed on {0}: not checked, so it is not sent twice</value>
+    <value>link emailed on {0}</value>
   </data>
   <data name="PersonReminders" xml:space="preserve">
     <value>reminded {0} {0:plural:time|times}</value>
@@ -6237,7 +6300,7 @@
     <value>Send to the people checked</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>The link works for 30 days. A link emailed to them before stops working.</value>
+    <value>People emailed in the last 24 hours start unchecked, so nobody gets the same email twice. The link works for 30 days. A link emailed to them before stops working.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Sent to {0} {0:plural:person|people}.</value>

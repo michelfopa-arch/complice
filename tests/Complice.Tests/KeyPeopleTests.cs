@@ -358,6 +358,9 @@ public class KeyPeopleTests : IAsyncLifetime
         Assert.DoesNotContain(list, h => h.EmployeeId == noDate);
         var open = await newHires.OpenAsync(_tenantOn, "ON", jobInfoApplies: false);
         Assert.DoesNotContain(open, s => s.Employee.EmployeeId == existing);
+        // QT-04: the staff list carries the answer, so the person's page shows no new-hire box for staff added without a date.
+        var staff = await employees.ListAsync(_tenantOn);
+        Assert.Equal([false, true, false, null], new[] { existing, hired, noDate, imported }.Select(id => staff.Single(e => e.EmployeeId == id).AddedAsNewHire));
 
         // Editing keeps the answer given when the person was added.
         Assert.Equal(SaveEmployeeStatus.Saved, (await employees.SaveAsync(_tenantOn, existing, "Already Here", null, "Cook", "en", recent)).Status);

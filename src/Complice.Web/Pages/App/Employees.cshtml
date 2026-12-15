@@ -11,11 +11,20 @@
 {
     <div class="alert alert-success">@message</div>
 }
+@if (Model.JustAdded is { } added)
+{
+    <div class="alert alert-success" role="status" data-added="@added.Id">
+        @T[added.IsNewHire ? "EmployeeAddedNewHire" : "EmployeeAdded", added.Name]
+        <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@added.Id" class="alert-link">@T["EmployeeAddedOpen"]</a>
+    </div>
+}
 @* Roadmap #87: every unsigned policy to everyone, in one click. *@
 <partial name="_SendAll" model="Model.SendAll" />
 <p class="small"><a asp-page="/App/EmployeeImport" asp-route-culture="@culture" id="import-link">@T["ImportLink"]</a></p>
 
-<form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4">
+@* QT-01: novalidate, so a missing field is said in words next to it (from the server), not only in the browser's
+   bubble, which is easy to miss on a phone. *@
+<form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4" novalidate id="add-employee">
     <h2 class="h6">@T["AddEmployeeTitle"]</h2>
     <div class="row g-2 align-items-start">
         <partial name="_EmployeeFields" model="Model" view-data="@(new ViewDataDictionary(ViewData) { ["RequireStartedOn"] = true })" />
@@ -48,7 +57,9 @@ else
                 <div class="d-flex align-items-center gap-3">
                     @if (!employee.IsArchived && employee.PolicyCount > 0)
                     {
-                        <span class="small @(employee.SignedCount == employee.PolicyCount ? "text-success" : "")">@T["SignedCountLabel", employee.SignedCount, employee.PolicyCount]</span>
+                        @* QT-02: the count opens the person's signatures. *@
+                        <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@employee.EmployeeId" asp-fragment="signatures" data-signed-count
+                           class="small @(employee.SignedCount == employee.PolicyCount ? "text-success" : "")">@T["SignedCountLabel", employee.SignedCount, employee.PolicyCount]</a>
                     }
                     <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@employee.EmployeeId" class="small">@T["EditLink"]</a>
                     <form method="post" asp-page-handler="Archive" class="d-inline">

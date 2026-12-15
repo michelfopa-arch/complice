@@ -13,7 +13,21 @@
     <p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
     @if (Model.JustAdopted)
     {
-        <div class="alert alert-success">@T["PolicyAdoptedMessage"] @T["PostReminder"]</div>
+        @* QT-05: the next step, as the main button, above the text. *@
+        <div class="alert alert-success" id="adopted" data-just-adopted>
+            <p class="mb-2">@T["PolicyAdoptedMessage"] @T["PostReminder"]</p>
+            @if (Model.Signatures.Count == 0)
+            {
+                <p class="fw-semibold mb-2">@T["PolicyNextAddStaff"]</p>
+                <a asp-page="/App/Employees" asp-route-culture="@culture" class="btn text-white bg-brand" data-next-step><icon name="people" />@T["AddEmployeesLink"]</a>
+            }
+            else if (Model.HasPaidFeatures && Model.SendAll.WithEmail + Model.SendAll.WithoutEmail > 0)
+            {
+                <p class="fw-semibold mb-2">@T["PolicyNextSend"]</p>
+                <a asp-page="/App/Signatures" asp-route-culture="@culture" class="btn text-white bg-brand" data-next-step><icon name="send" />@(Model.SendAll.WithEmail > 0
+                    ? T["SendAllButton", Model.SendAll.WithEmail] : T["SendAllNoEmailLink", Model.SendAll.WithoutEmail])</a>
+            }
+        </div>
     }
     @if (Model.IsOutdated)
     {
@@ -40,13 +54,21 @@
             {
                 <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@Model.Code" class="btn btn-sm btn-outline-secondary">@T["PolicyUpdate"]</a>
             }
-            <button type="button" class="btn btn-sm text-white bg-brand" data-print><icon name="printer" />@T["PrintButton"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-print><icon name="printer" />@T["PrintButton"]</button>
         </span>
     </div>
     @* Roadmap #87: send every unsigned policy to everyone, above the text. *@
-    @if (Model.HasPaidFeatures)
+    @if (Model.HasPaidFeatures && !Model.JustAdopted)
     {
         <partial name="_SendAll" model="Model.SendAll" />
+    }
+    @* QT-06: the signatures at a glance, above the policy text. *@
+    @if (Model.Signatures.Count > 0)
+    {
+        <p class="small mb-3" data-signatures-glance>
+            <icon name="pen" />@T["SignaturesCount", Model.Signatures.Count(s => s.SignedUtc is not null), Model.Signatures.Count]
+            · <a href="#signatures">@T["SignaturesSeeList"]</a>
+        </p>
     }
 </div>
 
@@ -59,7 +81,7 @@
 </div>
 <p class="small text-muted mt-2">@(version.IsOwn ? T["OwnPolicyDisclaimer"].Value : $"{T["TemplateVersionLabel", version.VersionLabel]} · {T["PolicyDisclaimer"]}")</p>
 
-<section class="d-print-none mt-4">
+<section class="d-print-none mt-4" id="signatures">
     <h2 class="h5">@T["SignaturesTitle"]</h2>
     @if (Model.JustRequested is { } sent)
     {
@@ -88,20 +110,12 @@
                         }
                     </span>
                     <span class="small">
-                        @if (signature.IsOnPaper)
+                        @* QT-06: the same proof as the binder: date and time, quiz, and how (link, paper, shown link).
+                           QA2-003: a paper signature names who recorded it when the account has a name, never the sign-in email. *@
+                        @if (Complice.Web.Signing.SignatureProof.Text(T, signature) is { } proof)
                         {
-                            <span class="badge text-bg-success" data-paper-signature>@T["PaperSignedOn", DateOnly.FromDateTime(signature.PaperSignedOn!.Value).ToLongText()]</span>
-                            @* QA2-003: the recorder's name when the account has one, never the sign-in email. *@
-                            var recordedOn = OntarioClock.FromUtc(signature.PaperRecordedUtc!.Value).ToLongText();
-                            <span class="text-muted ms-1">@(signature.PaperRecordedBy is { } recorder ? T["PaperRecordedBy", recorder, recordedOn] : T["PaperRecordedOn", recordedOn])</span>
-                        }
-                        else if (signature.SignedUtc is { } signed)
-                        {
-                            <span class="badge text-bg-success">@T["SignedOn", OntarioClock.FromUtc(signed).ToLongText()]</span>
-                            @if (signature.QuizAnswered)
-                            {
-                                <span class="badge text-bg-light border ms-1">@T["SignQuizAnsweredBadge"]</span>
-                            }
+                            <span class="badge text-bg-success" data-paper-signature="@(signature.IsOnPaper ? "true" : null)">@T["SignatureReceived"]</span>
+                            <span class="text-muted ms-1" data-proof>@proof</span>
                         }
                         else
                         {
@@ -180,7 +194,9 @@
                                         <div class="col-auto">
                                             <label class="form-label" for="signed-on-@signature.EmployeeId">@T["PaperSignedOnLabel"]</label>
                                             <input type="date" class="form-control form-control-sm" id="signed-on-@signature.EmployeeId" name="SignedOn" required
-                                                   value="@dateValue.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(adopted.AdoptedOn).ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                                                   value="@dateValue.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(adopted.AdoptedOn).ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")"
+                                                   aria-describedby="signed-on-hint-@signature.EmployeeId" />
+                                            <div class="form-text" id="signed-on-hint-@signature.EmployeeId">@T["PaperSignedOnRange", DateOnly.FromDateTime(adopted.AdoptedOn).ToLongText()]</div>
                                             @if (errorsHere)
                                             {
                                                 <span asp-validation-for="SignedOn" class="text-danger small"></span>

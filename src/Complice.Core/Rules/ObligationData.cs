@@ -92,7 +92,8 @@ public sealed record PublicObligation
 
 /// <summary>One recorded change of an obligation's status (insert-only, AD-7).</summary>
 public sealed record EvidenceEntry(
-    int EvidenceId, bool IsDone, DateTime? CompletedOn, string? Note, DateTime RecordedUtc, string RecordedBy, DateTime RuleVersionFrom);
+    int EvidenceId, bool IsDone, DateTime? CompletedOn, string? Note, DateTime RecordedUtc, string RecordedBy, DateTime RuleVersionFrom,
+    string? RecordedByName = null);
 
 public enum RecordEvidenceStatus { Recorded, NotApplicable, InvalidDate }
 

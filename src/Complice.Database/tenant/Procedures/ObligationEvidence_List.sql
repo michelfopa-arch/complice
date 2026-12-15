@@ -7,7 +7,8 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT ev.[EvidenceId], ev.[IsDone], ev.[CompletedOn], ev.[Note], ev.[RecordedUtc],
-           COALESCE(u.[DisplayName], u.[Email]) AS [RecordedBy], version.[EffectiveFrom] AS [RuleVersionFrom]
+           COALESCE(u.[DisplayName], u.[Email]) AS [RecordedBy], version.[EffectiveFrom] AS [RuleVersionFrom],
+           u.[DisplayName] AS [RecordedByName]   -- QT-14: the page shows a name, never the sign-in email
     FROM [tenant].[ObligationEvidence] ev
     JOIN [rules].[Obligation] version ON version.[ObligationId] = ev.[ObligationId]
     JOIN [tenant].[Tenant] t ON t.[TenantId] = ev.[TenantId] AND t.[JurisdictionCode] = version.[JurisdictionCode]

@@ -120,7 +120,10 @@
                         <div class="fw-semibold">
                             @(entry.IsDone ? T["HistoryDone", entry.CompletedOn!.Value.ToLongText()] : T["HistoryUndone"])
                         </div>
-                        <div class="text-muted">@T["HistoryBy", entry.RecordedBy, Complice.Web.Localization.OntarioClock.FromUtc(entry.RecordedUtc).ToString("g")]</div>
+                        @* QT-14: the account's name when it has one, never the sign-in email, and the date written out. *@
+                        <div class="text-muted">@(entry.RecordedByName is { } recorder
+                            ? T["HistoryBy", recorder, Complice.Web.Signing.SignatureProof.SignedText(entry.RecordedUtc)]
+                            : T["HistoryRecordedOn", Complice.Web.Signing.SignatureProof.SignedText(entry.RecordedUtc)])</div>
                         @if (entry.Note is { } note)
                         {
                             <div>@note</div>

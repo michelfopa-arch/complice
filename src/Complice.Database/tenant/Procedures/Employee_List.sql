@@ -1,4 +1,5 @@
 -- The business's employees, with how many policies in force each has signed.
+-- AddedAsNewHire: the owner's answer when adding the person by hand (0: already working here; QT-04).
 CREATE PROCEDURE [tenant].[Employee_List]
     @TenantId        INT,
     @IncludeArchived BIT = 0
@@ -12,7 +13,7 @@ BEGIN
     DECLARE @Signed TABLE ([AdoptedPolicyId] INT, [EmployeeId] INT, PRIMARY KEY ([EmployeeId], [AdoptedPolicyId]));
     INSERT INTO @Signed SELECT [AdoptedPolicyId], [EmployeeId] FROM [tenant].[fn_SignaturesInForce](@TenantId);
 
-    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[JobTitle], e.[PreferredCulture], e.[IsArchived], e.[StartedOn],
+    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[JobTitle], e.[PreferredCulture], e.[IsArchived], e.[StartedOn], e.[AddedAsNewHire],
            (SELECT COUNT(*) FROM @Signed s WHERE s.[EmployeeId] = e.[EmployeeId]) AS [SignedCount],
            @PolicyCount AS [PolicyCount]
     FROM [tenant].[Employee] e

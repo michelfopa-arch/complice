@@ -94,7 +94,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         {
             case AdoptStatus.Adopted:
                 TempData[AdoptedKey] = true;
-                return RedirectToPage("/App/PolicyDocument", new { culture = Culture, code = Code });
+                // QT-13: a fragment of its own, so the URL does not keep the form's "#form-errors"; it opens on the next step (QT-05).
+                return RedirectToPage("/App/PolicyDocument", null, new { culture = Culture, code = Code }, "adopted");
             case AdoptStatus.InvalidDate:
                 ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
                 return Page();

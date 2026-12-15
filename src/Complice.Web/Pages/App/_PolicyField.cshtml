@@ -38,7 +38,7 @@
                    required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)" />
         }
     </div>
-    @if (field.IsTranslatable && field.IsRequired)
+    @if (field.IsTranslatable && field.IsRequired && ViewData["TranslateHintAbove"] is not true)
     {
         <div class="form-text">@T["TranslateHintRequired"]</div>
     }

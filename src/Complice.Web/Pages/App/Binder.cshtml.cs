@@ -64,16 +64,11 @@ public class BinderModel(
             var version = await policies.VersionOfAsync(profile.JurisdictionCode, summary.TemplateCode, adopted, cancellationToken);
             if (version is null) continue;
 
+            // The same proof as on the screens (QT-02, QT-06). A signature on paper (QA-002) is never printed as an
+            // electronic one: it says who recorded it and when.
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
-                // A signature on paper (QA-002) is never printed as an electronic one: it says who recorded it and when.
-                .Select(s => s.IsOnPaper
-                    // QA2-003: the recorder's name when the account has one, never the sign-in email.
-                    ? new BinderSignatureRow(s.FullName, true, s.PaperRecordedBy is { } recorder
-                        ? t["BinderPaperSigned", DateOnly.FromDateTime(s.PaperSignedOn!.Value).ToLongText(), recorder, OntarioClock.FromUtc(s.PaperRecordedUtc!.Value).ToLongText()]
-                        : t["BinderPaperSignedNoName", DateOnly.FromDateTime(s.PaperSignedOn!.Value).ToLongText(), OntarioClock.FromUtc(s.PaperRecordedUtc!.Value).ToLongText()])
-                    : s.SignedUtc is { } signed
-                    ? new BinderSignatureRow(s.FullName, true, string.Join(" · ",
-                        new[] { SignedText(signed), s.QuizAnswered ? t["BinderQuizAnswered"].Value : null, LinkText(s) }.OfType<string>()))
+                .Select(s => SignatureProof.Text(t, s) is { } proof
+                    ? new BinderSignatureRow(s.FullName, true, proof)
                     : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
                 .ToList();
 
@@ -142,29 +137,5 @@ public class BinderModel(
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
         Response.Headers.CacheControl = "no-store";
         return File(pdf, "application/pdf");
-    }
-
-    /// <summary>How the link behind an electronic signature reached the person (roadmap #87); null before #87.</summary>
-    private string? LinkText(PolicySignature s) => s.LinkChannel switch
-    {
-        "email" or "reminder" or "renew" when s.LinkSentTo is { } to && s.LinkCreatedUtc is { } sent =>
-            t["BinderLinkEmailed", MaskEmail(to), OntarioClock.FromUtc(sent).ToLongText()].Value,
-        "shown" => s.LinkCreatedBy is { } by ? t["BinderLinkShown", by].Value : t["BinderLinkShownNoName"].Value,
-        "continue" => t["BinderLinkContinued"].Value,
-        _ => null,
-    };
-
-    /// <summary>"d…@example.com": the binder shows only the first letter of the address; the export has it whole.</summary>
-    public static string MaskEmail(string email)
-    {
-        var at = email.IndexOf('@');
-        return at <= 0 ? "…" : $"{email[0]}…{email[at..]}";
-    }
-
-    /// <summary>The date and Toronto time of a signature: "December 10, 2026, 14:32".</summary>
-    private static string SignedText(DateTime utc)
-    {
-        var local = OntarioClock.FromUtc(utc);
-        return $"{local.ToLongText()}, {local:HH:mm}";
     }
 }

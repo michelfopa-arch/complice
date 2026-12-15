@@ -25,7 +25,6 @@ public class EmployeeModel(
     public const string MessageKey = "EmployeeMessage";
 
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
-    [BindProperty(SupportsGet = true)] public bool Added { get; set; }
     [BindProperty] public string? FullName { get; set; }
     [BindProperty] public string? Email { get; set; }
     [BindProperty] public string? JobTitle { get; set; }
@@ -41,6 +40,8 @@ public class EmployeeModel(
     public bool ExistingStaff { get; private set; }
     /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
     public IReadOnlyList<PolicySummary> ToSign { get; private set; } = [];
+    /// <summary>Every policy in force that applies to the person, with where they stand on it (QT-02).</summary>
+    public IReadOnlyList<(PolicySummary Policy, PolicySignature Signature)> Policies { get; private set; } = [];
     public string? Message { get; private set; }
     /// <summary>The link just made for this person (roadmap #87), shown on this answer only: the token is never stored.</summary>
     public ShownSigningLink? ShownLink { get; private set; }
@@ -157,7 +158,8 @@ public class EmployeeModel(
         if (Current.IsArchived) return true;
         // QA-003: staff who were already working when added have no new-hire steps.
         var withStart = (await newHires.ListAsync(tenantId, Id, cancellationToken)).FirstOrDefault();
-        if (withStart is not null && !NewHireData.IsNewHire(withStart))
+        // QT-04: added as "already working here" without a first day is existing staff too.
+        if ((withStart is not null && !NewHireData.IsNewHire(withStart)) || (withStart is null && Current.AddedAsNewHire == false))
         {
             ExistingStaff = true;
         }
@@ -168,13 +170,14 @@ public class EmployeeModel(
             NewHire = NewHireData.Tasks(hire, profile.JurisdictionCode, jobInfoApplies);
         }
 
-        var toSign = new List<PolicySummary>();
+        var rows = new List<(PolicySummary, PolicySignature)>();
         foreach (var policy in await policies.InForceAsync(tenantId, cancellationToken))
         {
             var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
-            if (signatures.Any(s => s.EmployeeId == Id && s.SignedUtc is null)) toSign.Add(policy);
+            if (signatures.FirstOrDefault(s => s.EmployeeId == Id) is { } signature) rows.Add((policy, signature));
         }
-        ToSign = toSign;
+        Policies = rows;
+        ToSign = rows.Where(r => r.Item2.SignedUtc is null).Select(r => r.Item1).ToList();
         return true;
     }
 }

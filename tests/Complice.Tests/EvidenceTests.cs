@@ -143,6 +143,7 @@ public class EvidenceTests : IAsyncLifetime
         Assert.True(history[1].IsDone);
         Assert.Equal("Committee of 2", history[1].Note);
         Assert.Equal(_email, history[1].RecordedBy);
+        Assert.Null(history[1].RecordedByName);   // QT-14: no name on the account: the page says "Recorded on", never the email
     }
 
     [Fact]

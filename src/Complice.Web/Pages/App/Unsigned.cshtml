@@ -1,0 +1,77 @@
+@page "/app/unsigned"
+@model Complice.Web.Pages.App.UnsignedModel
+@{
+    ViewData["Title"] = T["UnsignedTitle"];
+    var culture = Model.Culture;
+}
+
+<h1 class="h3">@T["UnsignedTitle"]</h1>
+<p class="text-muted">@T["UnsignedIntro"]</p>
+
+@if (Model.Summary.Expected == 0)
+{
+    @* No policy in force, or nobody on staff: nothing to sign yet. *@
+    <p data-unsigned-empty>
+        @if (!Model.HasEmployees)
+        {
+            @T["NoEmployeesYet"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["AddEmployeesLink"]</a>
+        }
+        else
+        {
+            @T["SignaturesKpiNone"] <a asp-page="/App/Policies" asp-route-culture="@culture">@T["PoliciesTitle"]</a>
+        }
+    </p>
+}
+else
+{
+    <p class="fw-semibold" data-unsigned-summary>@T["SignaturesProgress", Model.Summary.Signed, Model.Summary.Expected, Model.People.Count]</p>
+    @if (Model.People.Count == 0)
+    {
+        <div class="alert alert-success" data-all-signed>@T["SignaturesAllSigned"]</div>
+    }
+    else
+    {
+        <ul class="list-group mb-3" data-unsigned-list>
+            @foreach (var person in Model.People)
+            {
+                var (statusKey, statusUtc) = Model.Status(person);
+                <li class="list-group-item" data-person="@person.EmployeeId">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@person.EmployeeId" asp-fragment="signatures" class="fw-semibold">@person.FullName</a>
+                        <span class="small">
+                            <span class="badge text-bg-secondary">@T["PersonPendingCount", person.Pending]</span>
+                            <span class="text-muted ms-1">@(statusUtc is { } utc ? T[statusKey, OntarioClock.FromUtc(utc).ToLongText()] : T[statusKey])</span>
+                        </span>
+                    </div>
+                    <ul class="small mb-0 mt-1">
+                        @foreach (var policy in person.Policies)
+                        {
+                            <li>
+                                @if (Model.Codes.GetValueOrDefault(policy.AdoptedPolicyId) is { } code)
+                                {
+                                    <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@code" asp-fragment="employee-@person.EmployeeId">@policy.Title(culture)</a>
+                                }
+                                else
+                                {
+                                    @policy.Title(culture)
+                                }
+                            </li>
+                        }
+                    </ul>
+                </li>
+            }
+        </ul>
+    }
+}
+
+<div class="d-flex flex-wrap gap-2 d-print-none">
+    @if (Model.People.Count > 0)
+    {
+        @* The sending stays on "Signatures by person": a separate, secondary step. *@
+        <a asp-page="/App/Signatures" asp-route-culture="@culture" class="btn btn-outline-secondary" data-send-link><icon name="send" />@T["UnsignedSendLink"]</a>
+    }
+    @if (Model.Summary.Expected > 0)
+    {
+        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-outline-secondary"><icon name="folder2-open" />@T["BinderDownload"]</a>
+    }
+</div>

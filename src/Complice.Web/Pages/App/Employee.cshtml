@@ -11,9 +11,53 @@
 {
     <div class="alert alert-info small" role="status">@message</div>
 }
-@if (Model.Added && Model.NewHire is not null && Model.Current?.Email is not null)
+@* QT-02: near the top, every policy that applies to the person: signed, with the same proof as the binder (date and
+   time, how), or not yet. Each line leads to the proof on the policy page. *@
+@if (Model.Current is { IsArchived: false })
 {
-    <div class="alert alert-success small">@T["NewHireAddedBanner"]</div>
+    <section class="mt-2 mb-4 border rounded p-3" id="signatures" data-person-signatures>
+        <h2 class="h5">@T["EmployeePoliciesTitle"]</h2>
+        @if (Model.Policies.Count == 0)
+        {
+            <p class="small text-muted mb-0">@T["EmployeePoliciesNone"] <a asp-page="/App/Policies" asp-route-culture="@Model.Culture">@T["PoliciesTitle"]</a></p>
+        }
+        else
+        {
+            <p class="small text-muted mb-1">@T["SignedCountLabel", Model.Policies.Count - Model.ToSign.Count, Model.Policies.Count]</p>
+            <ul class="list-group list-group-flush small mb-0">
+                @foreach (var (policy, signature) in Model.Policies)
+                {
+                    <li class="list-group-item px-0" data-policy="@policy.TemplateCode">
+                        <a asp-page="/App/PolicyDocument" asp-route-culture="@Model.Culture" asp-route-code="@policy.TemplateCode" asp-fragment="employee-@Model.Id" class="fw-semibold">@policy.Title(Model.Culture)</a>
+                        <div>
+                            @if (Complice.Web.Signing.SignatureProof.Text(T, signature) is { } proof)
+                            {
+                                <span class="badge text-bg-success me-1">@T["SignatureReceived"]</span><span data-proof>@proof</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary me-1">@T["NotSigned"]</span>
+                                @if (signature.LastRequestedUtc is { } asked && (signature.LastLinkUtc is null || asked >= signature.LastLinkUtc))
+                                {
+                                    <span class="text-muted">@T["RequestedOn", OntarioClock.FromUtc(asked).ToLongText()]</span>
+                                }
+                                else if (signature.LastLinkUtc is { } linked)
+                                {
+                                    <span class="text-muted">@T["LinkCreatedOn", OntarioClock.FromUtc(linked).ToLongText()]</span>
+                                }
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+            @if (Model.Current.Email is null && Model.NewHire is null && Model.ToSign.Count > 0)
+            {
+                <div class="mt-3" id="to-sign">
+                    <partial name="_NoEmailWays" model="Model" />
+                </div>
+            }
+        }
+    </section>
 }
 
 @* QA-003: no "new employee" section for someone who was already on staff when added (first day well before). *@
@@ -83,13 +127,6 @@
                 </form>
             }
         }
-    </section>
-}
-@if (Model.Current is { IsArchived: false, Email: null } && Model.NewHire is null && Model.ToSign.Count > 0)
-{
-    <section class="mt-2 mb-4 border rounded p-3" id="to-sign">
-        <h2 class="h5">@T["SignaturesTitle"]</h2>
-        <partial name="_NoEmailWays" model="Model" />
     </section>
 }
 
