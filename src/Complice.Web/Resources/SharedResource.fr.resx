@@ -697,7 +697,7 @@
     <value>{0} : vérifiez que ce que vous avez respecte toujours la nouvelle règle</value>
   </data>
   <data name="ReminderUnsigned" xml:space="preserve">
-    <value>Politiques qui attendent encore des signatures</value>
+    <value>Personnes qui ont encore des politiques à signer</value>
   </data>
   <data name="ReminderMissing" xml:space="preserve">
     <value>Obligations encore à faire : {0}.</value>

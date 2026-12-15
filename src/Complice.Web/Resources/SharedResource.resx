@@ -697,7 +697,7 @@
     <value>{0}: check that what you have still meets the new rule</value>
   </data>
   <data name="ReminderUnsigned" xml:space="preserve">
-    <value>Policies not signed by everyone</value>
+    <value>People who still have policies to sign</value>
   </data>
   <data name="ReminderMissing" xml:space="preserve">
     <value>{0} {0:plural:obligation is|obligations are} still to do.</value>
