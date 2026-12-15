@@ -6138,7 +6138,7 @@
     <value>Signatures par personne</value>
   </data>
   <data name="SignaturesByPersonIntro" xml:space="preserve">
-    <value>Toutes les personnes qui ont encore des politiques à signer. Chaque personne reçoit un seul lien pour toutes ses politiques et signe chacune à son tour.</value>
+    <value>Toutes les personnes qui ont encore des politiques à signer. Chaque personne reçoit un seul lien pour toutes ses politiques et les signe l'une après l'autre.</value>
   </data>
   <data name="SignaturesByPersonNone" xml:space="preserve">
     <value>Personne n'a de politique à signer.</value>
@@ -6153,7 +6153,7 @@
     <value>Sans adresse courriel ({0})</value>
   </data>
   <data name="SignaturesNoEmailHint" xml:space="preserve">
-    <value>Montrez-leur un lien ou un code QR pour toutes leurs politiques, ou imprimez les politiques avec une seule feuille de signature, puis enregistrez la feuille signée en une fois.</value>
+    <value>Montrez-leur un lien ou un code QR pour toutes leurs politiques, ou imprimez les politiques avec une seule feuille de signature, puis enregistrez la feuille signée en une seule fois.</value>
   </data>
   <data name="PersonPendingCount" xml:space="preserve">
     <value>{0} {0:plural:politique|politiques} à signer</value>
@@ -6174,13 +6174,13 @@
     <value>Envoyer aux personnes cochées</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>Le lien est valide 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
+    <value>Le lien est valide pendant 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Envoyé à {0} {0:plural:personne|personnes}.</value>
   </data>
   <data name="SendAllNoEmail" xml:space="preserve">
-    <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : donnez-leur un code QR ou une feuille.</value>
+    <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : donnez-leur un code QR ou une feuille de signature.</value>
   </data>
   <data name="SendAllButton" xml:space="preserve">
     <value>Envoyer toutes les politiques non signées à votre personnel ({0} {0:plural:personne|personnes})</value>
@@ -6216,7 +6216,7 @@
     <value>Enregistrer la feuille</value>
   </data>
   <data name="PersonSheetRecordNote" xml:space="preserve">
-    <value>Une signature sur papier par politique cochée, avec la même date et la même copie numérisée. Vérifiez que chaque version et chaque empreinte correspondent à la feuille imprimée.</value>
+    <value>Une signature sur papier par politique cochée, avec la même date et la même copie numérisée. Vérifiez que les versions et les empreintes correspondent à celles de la feuille imprimée.</value>
   </data>
   <data name="PersonSheetNoneTicked" xml:space="preserve">
     <value>Cochez au moins une politique paraphée sur la feuille.</value>
@@ -6228,13 +6228,13 @@
     <value>Rien n'a été enregistré pour {0} : une politique a été adoptée de nouveau après l'impression de la feuille. Imprimez une nouvelle feuille.</value>
   </data>
   <data name="PersonSheetAlreadySigned" xml:space="preserve">
-    <value>Rien n'a été enregistré pour {0} : une de ces politiques est déjà signée. La liste est maintenant à jour.</value>
+    <value>Rien n'a été enregistré pour {0} : l'une de ces politiques est déjà signée. La liste est maintenant à jour.</value>
   </data>
   <data name="PersonSheetOtherLanguage" xml:space="preserve">
     <value>Imprimer plutôt en anglais</value>
   </data>
   <data name="PersonSheetHint" xml:space="preserve">
-    <value>Remettez à {0} les politiques à lire ({1}), puis la feuille à parapher et à signer. Enregistrez ensuite la feuille signée dans Signatures par personne.</value>
+    <value>Remettez à {0} les politiques à lire ({1}), puis la feuille à parapher et à signer. Enregistrez ensuite la feuille signée dans « Signatures par personne ».</value>
   </data>
   <data name="PersonSheetColPolicy" xml:space="preserve">
     <value>Politique</value>
@@ -6252,7 +6252,7 @@
     <value>Initiales</value>
   </data>
   <data name="PersonSheetStatement" xml:space="preserve">
-    <value>En inscrivant mes initiales à côté de chaque politique ci-dessus et en signant ci-dessous, je confirme avoir reçu et lu chacune des politiques où figurent mes initiales, dans la version indiquée, et pouvoir poser des questions à leur sujet.</value>
+    <value>En inscrivant mes initiales à côté de chaque politique ci-dessus et en signant ci-dessous, je confirme avoir reçu et lu chacune des politiques où figurent mes initiales, dans la version indiquée, et savoir que je peux poser des questions à leur sujet.</value>
   </data>
   <data name="PersonSheetFooter" xml:space="preserve">
     <value>L'entreprise conserve cette feuille avec les politiques. L'empreinte relie chaque ligne au texte exact imprimé.</value>
