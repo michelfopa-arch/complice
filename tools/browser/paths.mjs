@@ -1036,7 +1036,7 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     await sign.goto(link, { waitUntil: 'load' });
     check(await sign.getAttribute('html', 'lang') === 'fr-CA', 'the signing page is not in French');
     for (let n = 1; n <= 3; n++) {
-      check(squash(await sign.locator('[data-progress] p').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
+      check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
       check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
       if (n > 1) {
         check(await sign.locator('[data-just-signed]').count() === 1, `policy ${n}: the policy just signed is not named`);
@@ -1203,7 +1203,7 @@ step('Staff without email, per person: one QR code, one sheet, recorded once', a
   const link = await employee.locator('#signing-link-url').inputValue();
   check(link.includes('/fr/sign/'), `the link is ${link}`);
   const sign = await open(employeeBrowser, link);
-  check(squash(await sign.locator('[data-progress] p').first().innerText()) === 'Politique 1 sur 3', 'the link does not open the first of the 3 policies');
+  check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === 'Politique 1 sur 3', 'the link does not open the first of the 3 policies');
 
   // The same from Signatures by person.
   let page = await open(owner.context, '/en/app/signatures');

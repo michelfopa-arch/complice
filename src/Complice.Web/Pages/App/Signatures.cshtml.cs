@@ -86,7 +86,7 @@ public class SignaturesModel(
         if (chosen.Count > 0)
         {
             var profile = (await business.GetAsync(tenantId, cancellationToken))!;
-            var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, SigningUrl,
+            var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
                 cancellationToken: cancellationToken, onlyPeople: chosen);
             try
             {
@@ -119,7 +119,8 @@ public class SignaturesModel(
         if (status == SignatureActionStatus.PlanRequired) return PlanRequired();
         if (status != SignatureActionStatus.Done) return RedirectToPage(new { culture = Culture });
 
-        ShownLink = ShownSigningLink.For(person.EmployeeId, person.FullName, SigningUrl(person.PreferredCulture, token), expires!.Value);
+        var province = (await business.GetAsync(UserClaims.TenantId(User)!.Value, cancellationToken))!.JurisdictionCode;
+        ShownLink = ShownSigningLink.For(person.EmployeeId, person.FullName, SiteLinks.Signing(HttpContext, province, person.PreferredCulture, token), expires!.Value);
         // The page holds a secret that signs: do not keep it in caches or history.
         Response.Headers.CacheControl = "no-store";
         return Page();
@@ -182,7 +183,6 @@ public class SignaturesModel(
         }
     }
 
-    private string SigningUrl(string culture, string token) => $"{Request.Scheme}://{Request.Host}/{culture}/sign/{token}";
 
     private RedirectToPageResult PlanRequired()
     {

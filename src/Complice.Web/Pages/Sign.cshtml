@@ -74,7 +74,7 @@
         {
             var current = Model.Current!;
             var last = !link.IsPerPerson || Model.Position >= all.Count;
-            @if (Model.JustSigned is { } justSigned)
+            @if (Model.JustSigned is { } justSigned && !(link.IsPerPerson && all.Count > 1))
             {
                 <div class="alert alert-success py-2" data-just-signed>@T["SignJustSigned", justSigned.Title(culture)]</div>
             }
@@ -84,11 +84,18 @@
             }
             @if (link.IsPerPerson && all.Count > 1)
             {
+                @* One line for where the employee is: the position, the policy just signed, and the list on demand. *@
                 <div class="mb-3" data-progress>
-                    <p class="fw-semibold mb-1">@T["SignProgress", Model.Position, all.Count]</p>
                     <progress class="sign-progress mb-2" value="@(Model.Position - 1)" max="@all.Count" aria-label="@T["SignProgress", Model.Position, all.Count]"></progress>
                     <details class="sign-list">
-                        <summary class="small">@T["SignListTitle", all.Count]</summary>
+                        <summary class="sign-status">
+                            <span class="fw-semibold" data-position>@T["SignProgress", Model.Position, all.Count]</span>
+                            @if (Model.JustSigned is { } signedNow)
+                            {
+                                <span class="small text-success" data-just-signed><icon name="check2-circle" />@T["SignJustSigned", signedNow.Title(culture)]</span>
+                            }
+                            <span class="small sign-list-toggle">@T["SignListTitle", all.Count]</span>
+                        </summary>
                         <ol class="small mt-2 mb-0 ps-3">
                             @foreach (var policy in all)
                             {

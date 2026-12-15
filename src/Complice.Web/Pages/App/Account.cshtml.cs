@@ -213,7 +213,7 @@ public class AccountModel(
             await files.SaveAsync(copyKey, copy, "application/zip", cancellationToken);
         var token = LoginCodes.GenerateLinkToken();
         // Built by hand like the signing links: the routing writes lowercase URLs, and the token is case-sensitive.
-        var link = $"{Request.Scheme}://{Request.Host}/{Culture}/closed-download/{token}";
+        var link = $"{Complice.Web.Signing.SiteLinks.Origin(HttpContext, profile.JurisdictionCode)}/{Culture}/closed-download/{token}";
         var message = AccountEmails.Closing(t, Culture, User.FindFirstValue(ClaimTypes.Email) ?? "", profile.LegalName,
             DateTime.UtcNow.AddDays(AccountData.ClosedKeepDays), AccountData.ClosedKeepDays, link, profile.JurisdictionCode);
 

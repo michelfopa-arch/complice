@@ -85,7 +85,7 @@ public class EmployeeModel(
         var language = Current.PreferredCulture;
         var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
         var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.JurisdictionCode, profile.LegalName, Current.FullName,
-            ToSign.Select(p => p.Title(language)).ToList(), $"{Request.Scheme}://{Request.Host}/{language}/sign/{token}");
+            ToSign.Select(p => p.Title(language)).ToList(), SiteLinks.Signing(HttpContext, profile.JurisdictionCode, language, token));
 
         var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text, token, cancellationToken);
         switch (status)
@@ -119,8 +119,9 @@ public class EmployeeModel(
 
         (FullName, Email, JobTitle, Language) = (Current.FullName, Current.Email, Current.JobTitle, Current.PreferredCulture);
         StartedOn = Current.StartedOn is { } started ? DateOnly.FromDateTime(started) : null;
+        var province = (await business.GetAsync(tenantId, cancellationToken))!.JurisdictionCode;
         ShownLink = ShownSigningLink.For(Id, Current.FullName,
-            $"{Request.Scheme}://{Request.Host}/{Current.PreferredCulture}/sign/{token}", expires!.Value);
+            SiteLinks.Signing(HttpContext, province, Current.PreferredCulture, token), expires!.Value);
         // The page holds a secret that signs: do not keep it in caches or history.
         Response.Headers.CacheControl = "no-store";
         return Page();

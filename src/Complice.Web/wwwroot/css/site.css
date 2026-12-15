@@ -956,3 +956,10 @@ main li + li {
 .sign-progress::-webkit-progress-bar { background: #e9ecef; }
 .sign-progress::-webkit-progress-value { background: var(--brand); }
 .sign-progress::-moz-progress-bar { background: var(--brand); }
+
+/* Signing page (roadmap #87): the position, the policy just signed and the list toggle on one line; it wraps on
+   narrow screens without breaking words apart. */
+.sign-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; list-style: none; font-weight: 400; }
+.sign-status::-webkit-details-marker { display: none; }
+.sign-list-toggle { margin-left: auto; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.sign-list[open] .sign-list-toggle { text-decoration: none; }

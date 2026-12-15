@@ -90,7 +90,7 @@ public class PolicyDocumentModel(
         // they have to sign, and the email lists it.
         var tenantId = UserClaims.TenantId(User)!.Value;
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
-        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, SigningUrl,
+        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
             Adopted!.AdoptedPolicyId, cancellationToken);
 
         int queued;
@@ -123,7 +123,8 @@ public class PolicyDocumentModel(
         if (status == SignatureActionStatus.PlanRequired) return PlanRequired();
         if (status != SignatureActionStatus.Done) return RedirectToPage(new { culture = Culture, code = Code });
 
-        var url = SigningUrl(employee.PreferredCulture, token);
+        var province = (await business.GetAsync(UserClaims.TenantId(User)!.Value, cancellationToken))!.JurisdictionCode;
+        var url = SiteLinks.Signing(HttpContext, province, employee.PreferredCulture, token);
         ShownLink = ShownSigningLink.For(employee.EmployeeId, employee.FullName, url, expires!.Value);
         // The page holds a secret that works once: do not keep it in caches or history.
         Response.Headers.CacheControl = "no-store";
@@ -200,7 +201,6 @@ public class PolicyDocumentModel(
         return File(stream, file.ContentType, file.FileName);
     }
 
-    private string SigningUrl(string culture, string token) => $"{Request.Scheme}://{Request.Host}/{culture}/sign/{token}";
 
     private RedirectToPageResult PlanRequired()
     {

@@ -8,6 +8,8 @@
     // The province picks the brand colour (CSS variables under :root[data-province] in site.css, roadmap #34).
     var province = RequestJurisdiction.Get(Context).ToLowerInvariant();
     string? Current(params string[] pages) => pages.Contains(currentPage) ? "page" : null;
+    // The signing page is the employee's: no app or site menu on it, signed in or not.
+    var employeeView = currentPage is "/Sign";
     // Roadmap #58: a small banner for the pilot programme on public pages only: not in the signed-in app, not on the
     // pages people reach from an email link (signing, preferences) and not on the pilot page itself. page.js shows it
     // unless the visitor closed it (remembered in the browser only), so it stays hidden without script.
@@ -39,6 +41,19 @@
                 </div>
             </div>
         }
+        @if (employeeView)
+        {
+            @* The page an employee signs on, maybe on the owner's phone or tablet: the name and the language only, never
+               the owner's menu, even when the owner is signed in on that device. *@
+            <nav class="navbar navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
+                <div class="container">
+                    <span class="navbar-brand fw-bold text-brand">Complice</span>
+                    <a class="nav-link fw-semibold ms-auto" href="@(ViewData["AlternatePath"] as string ?? Cultures.AlternatePath(Context))" lang="@(language == "fr" ? "en" : "fr")"><icon name="translate" />@T["LanguageSwitch"]</a>
+                </div>
+            </nav>
+        }
+        else
+        {
         <nav class="navbar @(signedIn ? "navbar-expand-xxl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold text-brand" asp-page="/Index" asp-route-culture="@language">Complice</a>
@@ -101,6 +116,7 @@
                 </div>
             </div>
         </nav>
+        }
     </header>
     <div class="container">
         @if (signedIn && Complice.Web.Auth.UserClaims.ClientName(User) is { } clientName)
