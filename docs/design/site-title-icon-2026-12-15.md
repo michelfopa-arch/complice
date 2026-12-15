@@ -148,15 +148,10 @@ I agree with Sally on the tab icon and the title order, and disagree on two plac
 
 ## Step 3: for the Director
 
-- **Agree:** add a tab icon now, made from the existing check-square header mark, flat at small sizes (readable at 16 px
-  on light and dark tabs, rendered); keep "Page · Complice" (tabs cut from the right) and fix "Connexion à Complice ·
-  Complice"; no business logo beside "Complice" on the signing page; no image logo in emails; no manifest yet.
-- **Disagree 1, colour:** Sally: per province, matching each site's header (S). Clio: one Complice colour outside the
-  sites (channel avatar, social), ideally one icon everywhere (S, same work).
-- **Disagree 2, PDFs:** Sally: no change. Clio: a muted text line "Prepared with Complice" in the binder and receipt
-  footer (S; legal checker to read it, it must not suggest we approved the content).
-- **Option A, tab icon set:** SVG + ICO (16/32) + 180 px touch icon + `theme-color`, per province or one, link tags in
-  the layout, `/favicon.ico` answered per host, a test that each page links them (S, about 2 hours).
-- **Option B, add the manifest (192/512) now:** S, but no user need seen yet.
-- **Option C, YouTube avatar PNG from the same mark:** S for us, then one upload by the owner.
+- **Agree:** tab icon now, from the header's check-square mark, flat at 16 px (readable light and dark, rendered); keep
+  "Page · Complice", fix "Connexion à Complice · Complice"; no business logo beside ours; no email logo; no manifest yet.
+- **Disagree, colour:** Sally per province, matching each header; Clio one Complice colour, at least off the sites (S either way).
+- **Disagree, PDFs:** Sally no change; Clio a muted "Prepared with Complice" footer line, read by the legal checker (S).
+- **A:** SVG + ICO 16/32 + 180 px touch icon + `theme-color`, link tags, `/favicon.ico` per host, a test (S, about 2 h).
+- **B:** manifest with 192/512 icons now (S, no user need seen). **C:** YouTube avatar PNG, owner uploads (S).
 - Seen in passing: the signing page may open scrolled to the quiz, hiding the business name (QA to confirm).
