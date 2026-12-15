@@ -262,6 +262,13 @@ From Winston's design (docs/design/proof-that-holds-up.md), 2026-12-15. **All ar
   6. Receipts and paper notices are transactional messages about a job task, with no unsubscribe link: confirm they
      are not commercial electronic messages under Canada's anti-spam legislation (S.C. 2010, c. 23).
 
+- **Certificate and receipt as built (#93 slices 1 and 2, 2026-12-15).** Questions added by the developer, all to check:
+  1. The certificate wording: "What Complice recorded for this signature, taken from the business's records", the facts listed and the "How to check" steps. It never says legally valid, never mentions courts, never says the business complies (a test blocks those words).
+  2. Paper signatures: the certificate prints the rebuilt text of that version and states the signed sheet is the original; the scan fingerprint is the one taken at upload when it exists, otherwise today's file hash, and it says which.
+  3. The receipt is downloadable while the link is valid (30 days) or printed by the owner from the person's page; nothing proves the employee received it until the receipt email (slice 3). Is offering it enough as "giving a copy"?
+  4. The certificate shows the IP address and browser (the receipt does not). Should it say what the IP address is used for (Law 25)?
+  5. For links, the certificate states only whether the employer's Complice account was open in the browser used to sign, and that Complice does not know whose device it was. Check this wording, and whether recording it helps or hurts.
+
 ## 3. Settings to fill in
 
 Until each value is set, the pages show a highlighted *[to be completed: …]* placeholder.
