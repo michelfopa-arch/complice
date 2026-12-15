@@ -919,6 +919,15 @@ main li + li {
   width: 40%;
 }
 
+/* One person's sheet (roadmap #87): each policy and the sheet start on a new printed page; a box for initials. */
+.print-new-page {
+  break-before: page;
+}
+
+.sign-off-table .initials-box {
+  width: 6rem;
+}
+
 /* QR code of a signing link: crisp pixels when scaled. */
 .signing-qr {
   image-rendering: pixelated;

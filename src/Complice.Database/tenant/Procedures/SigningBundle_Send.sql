@@ -5,13 +5,16 @@
 -- @AdoptedPolicyId (the policy page's button), people who have nothing pending for that policy.
 -- Earlier unused emailed links of the same people stop working (links shown to the owner keep working).
 -- The link records how it was sent (Channel 'email') and the address (SentTo). Returns the number of emails queued.
+-- @SkipEmailedAfterUtc (roadmap #87, "Send all"): the time the owner's page was shown; people Complice emailed a link
+-- after it are skipped, so a double click or a second tab sends nothing twice.
 -- Errors: 50052 POLICY_NOT_IN_FORCE (@AdoptedPolicyId given and not in force), 50060 PLAN_REQUIRED (a paid feature).
 CREATE PROCEDURE [tenant].[SigningBundle_Send]
     @TenantId        INT,
     @ActorUserId     INT,
     @AdoptedPolicyId INT = NULL,
     @RequestsJson    NVARCHAR(MAX),
-    @ValidDays       INT = 30
+    @ValidDays       INT = 30,
+    @SkipEmailedAfterUtc DATETIME2(0) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -23,6 +26,8 @@ BEGIN
 
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
         THROW 50060, N'PLAN_REQUIRED', 1;
+
+    DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
 
     DECLARE @Pending TABLE ([EmployeeId] INT, [AdoptedPolicyId] INT, PRIMARY KEY ([EmployeeId], [AdoptedPolicyId]));
     INSERT INTO @Pending SELECT [EmployeeId], [AdoptedPolicyId] FROM [tenant].[fn_PendingSignatures](@TenantId);
@@ -39,9 +44,11 @@ BEGIN
     JOIN [tenant].[Employee] e ON e.[EmployeeId] = r.[employeeId] AND e.[TenantId] = @TenantId
     WHERE e.[IsArchived] = 0 AND e.[Email] IS NOT NULL
       AND EXISTS (SELECT 1 FROM @Pending p
-                  WHERE p.[EmployeeId] = e.[EmployeeId] AND (@AdoptedPolicyId IS NULL OR p.[AdoptedPolicyId] = @AdoptedPolicyId));
-
-    DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
+                  WHERE p.[EmployeeId] = e.[EmployeeId] AND (@AdoptedPolicyId IS NULL OR p.[AdoptedPolicyId] = @AdoptedPolicyId))
+      AND (@SkipEmailedAfterUtc IS NULL OR NOT EXISTS
+           (SELECT 1 FROM [auth].[SigningToken] s
+            WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[Channel] = 'email'
+              AND s.[CreatedUtc] > @SkipEmailedAfterUtc));
 
     BEGIN TRANSACTION;
 

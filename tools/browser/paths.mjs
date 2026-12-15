@@ -1070,6 +1070,42 @@ step('Send the new-hire information', async () => {
   linkIn(await mailTo(sam.email, before, /\/en\/sign\//), '/en/sign/');
 }, ['Adopt the harassment policy', 'Add employees']);
 
+// Roadmap #87, slice D: "Send all unsigned policies to your staff" from the policies list opens "Signatures by person".
+// Sam got the new-hire pack minutes ago, so he starts unchecked with the date shown; Kim, just added, is checked.
+// The owner checks Sam too: one click sends each of them one email with one link for the three policies.
+const kim = { name: 'Kim Nadeau', email: `e2e-check-kim-${suffix}@example.com` };
+step('Send all unsigned policies to everyone from Signatures by person', async () => {
+  const add = await open(owner.context, '/en/app/employees');
+  const form = 'form[action*="handler=Add"]';
+  await add.check(`${form} #hire-existing`);
+  await add.fill(`${form} #FullName`, kim.name);
+  await add.fill(`${form} #Email`, kim.email);
+  await submit(add, `${form} button[type=submit]`);
+  kim.id = add.url().match(/\/app\/employee\/(\d+)/)?.[1];
+  check(kim.id, `adding ${kim.name} went to ${add.url()}`);
+
+  for (const from of ['/en/app/policies', '/en/app/employees', '/en/app/policydocument/harassment_policy'])
+    check(await (await open(owner.context, from)).locator('[data-send-all] a[href*="/app/signatures"]').count() === 1, `${from} has no "Send all unsigned policies" button`);
+  const list = await open(owner.context, '/en/app/policies');
+  await Promise.all([list.waitForURL(/\/app\/signatures/), list.locator('[data-send-all] a').click()]);
+  await list.waitForLoadState('load');
+  check(await list.locator(`#person-${dana.id}`).count() === 0, 'Dana, who signed everything, is listed');
+  check(await list.isChecked(`#send-${kim.id}`), 'Kim, never emailed, is not checked');
+  check(!(await list.isChecked(`#send-${sam.id}`)), 'Sam, emailed minutes ago, is checked');
+  check(await list.locator(`#person-${sam.id} [data-last-emailed]`).count() === 1, "Sam's last email is not shown");
+  await list.check(`#send-${sam.id}`);
+  const before = Date.now();
+  await submit(list, '#send-form button[type=submit]');
+  check((await expectAlert(list)).startsWith('Sent to 2 people'), 'the page does not say 2 people were sent the policies');
+  for (const person of [kim, sam]) {
+    const mail = await mailTo(person.email, before, /\/en\/sign\//);
+    check(/3 policies/.test(mail), `the email to ${person.name} does not list 3 policies`);
+    check(new Set(mail.match(/https?:\/\/[^\s"<>']*\/en\/sign\/[^\s"<>']*/g)).size === 1, `the email to ${person.name} has more than one link`);
+  }
+  // Right after sending, both start unchecked: a second click does not send them the same email again.
+  check(!(await list.isChecked(`#send-${kim.id}`)) && !(await list.isChecked(`#send-${sam.id}`)), 'people just emailed are checked again');
+}, ['Ask for signatures; the employee signs three policies from one link on a phone, in French', 'Send the new-hire information']);
+
 // QA-002: staff without an email address. The owner shows one person's link (to text, or as a QR code), records a
 // signature on paper with and without the signed sheet, and prints a sign-off sheet.
 step('Staff without email: copy link, QR code, paper signature', async () => {
@@ -1144,6 +1180,67 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
   const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
   check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with paper signatures is not a PDF');
 }, ['Adopt the harassment policy', 'Add employees']);
+
+// Roadmap #87, slice F: an employee without email gets one link and QR code for all three policies, one printed
+// sheet (the three policies, then one page to initial and sign, in French, his language), recorded in one action.
+step('Staff without email, per person: one QR code, one sheet, recorded once', async () => {
+  const noah = { name: 'Noah Côté', language: 'fr' };
+  const add = await open(owner.context, '/en/app/employees');
+  const form = 'form[action*="handler=Add"]';
+  await add.check(`${form} #hire-existing`);
+  await add.fill(`${form} #FullName`, noah.name);
+  await add.selectOption(`${form} #Language`, noah.language);
+  await submit(add, `${form} button[type=submit]`);
+  noah.id = add.url().match(/\/app\/employee\/(\d+)/)?.[1];
+  check(noah.id, `adding ${noah.name} went to ${add.url()}`);
+
+  // From his own page: one link for every policy, with its QR code, never kept in a cache.
+  const employee = await open(owner.context, `/en/app/employee/${noah.id}`);
+  check((await employee.locator('[data-no-email-ways] [data-show-link]').innerText()).includes('3 policies'), 'the employee page does not offer one link for the 3 policies');
+  const shown = await submit(employee, '[data-no-email-ways] [data-show-link]');
+  check((shown.headers()['cache-control'] ?? '').includes('no-store'), 'the page with the link can be cached');
+  check((await employee.locator('[data-signing-link] img.signing-qr').getAttribute('src'))?.startsWith('data:image/png;base64,'), 'no QR code on the employee page');
+  const link = await employee.locator('#signing-link-url').inputValue();
+  check(link.includes('/fr/sign/'), `the link is ${link}`);
+  const sign = await open(employeeBrowser, link);
+  check(squash(await sign.locator('[data-progress] p').first().innerText()) === 'Politique 1 sur 3', 'the link does not open the first of the 3 policies');
+
+  // The same from Signatures by person.
+  let page = await open(owner.context, '/en/app/signatures');
+  const row = `#person-${noah.id}`;
+  await submit(page, `${row} [data-show-link]`);
+  check(await page.locator(`${row} [data-signing-link] img.signing-qr`).count() === 1, 'no QR code on Signatures by person');
+
+  // One printed document: the three policies in French, then one sheet with a line and a fingerprint per policy.
+  page = await open(owner.context, '/en/app/signatures');
+  const sheetUrl = await page.locator(`${row} [data-print-sheet]`).getAttribute('href');
+  check(sheetUrl === `/fr/app/signoffsheet/person/${noah.id}`, `the sheet is ${sheetUrl}, not in Noah's language`);
+  const sheet = await open(owner.context, sheetUrl);
+  check(await sheet.locator('[data-sheet-policy]').count() === 3, 'the sheet does not print the 3 policies');
+  const sheetText = await sheet.locator('[data-sign-off-sheet]').innerText();
+  check(sheetText.includes('En inscrivant mes initiales') && sheetText.includes(noah.name), 'the sheet misses its statement or the name');
+  const fingerprints = await sheet.locator('[data-sign-off-sheet] code').allInnerTexts();
+  check(fingerprints.length === 3 && fingerprints.every(f => /^[0-9a-f]{8}$/.test(f.trim())), `the fingerprints are ${fingerprints}`);
+  const printed = await sheet.pdf({ format: 'Letter' });
+  check(printed.subarray(0, 5).toString() === '%PDF-', 'the sheet does not print to PDF');
+
+  // Recorded once: three ticks, the date, the photo of the signed sheet.
+  page = await open(owner.context, '/en/app/signatures');
+  await page.locator(`${row} [data-record-sheet] summary`).click();
+  const boxes = page.locator(`${row} [data-sheet-form] input[name=Initialled]`);
+  check(await boxes.count() === 3, 'the record form does not list the 3 policies');
+  for (const box of await boxes.all()) check(await box.isChecked(), 'a policy is not ticked by default');
+  check((await page.locator(`${row} [data-sheet-form]`).innerText()).includes(fingerprints[0].trim()),
+    'the record form does not show the fingerprint printed on the sheet');
+  await page.locator(`${row} [data-sheet-form] input[name=SignedSheet]`).setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: png });
+  await submit(page, `${row} [data-sheet-form] button[type=submit]`);
+  const saved = await expectAlert(page);
+  check(saved.includes(noah.name) && saved.includes('3 policies'), `the confirmation reads "${saved}"`);
+  check(await page.locator(row).count() === 0, 'Noah is still listed after his sheet was recorded');
+  const policy = await open(owner.context, '/en/app/policydocument/ohs_policy');
+  check(await policy.locator(`#employee-${noah.id} [data-paper-signature]`).count() === 1, 'the policy does not show the paper signature');
+  check(await policy.locator(`#employee-${noah.id} [data-remove-sheet]`).count() === 1, 'the policy does not offer to remove the whole sheet');
+}, ['Ask for signatures; the employee signs three policies from one link on a phone, in French']);
 
 step('Mark an obligation done', async () => {
   const page = await open(owner.context, '/en/app/obligation/wsib_registration');

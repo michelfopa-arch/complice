@@ -11,6 +11,8 @@
 {
     <div class="alert alert-success">@message</div>
 }
+@* Roadmap #87: every unsigned policy to everyone, in one click. *@
+<partial name="_SendAll" model="Model.SendAll" />
 <p class="small"><a asp-page="/App/EmployeeImport" asp-route-culture="@culture" id="import-link">@T["ImportLink"]</a></p>
 
 <form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4">

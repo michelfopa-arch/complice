@@ -17,7 +17,12 @@ namespace Complice.Web.Pages.App;
 public sealed record UntranslatedAnswers(string Culture, int Employees, IReadOnlyList<TemplateField> Fields);
 
 /// <summary>A signing link made for one employee (QA-002), shown once to copy into a text message or scan as a QR code.</summary>
-public sealed record ShownSigningLink(int EmployeeId, string FullName, string Url, string QrDataUrl, DateTime ExpiresUtc);
+public sealed record ShownSigningLink(int EmployeeId, string FullName, string Url, string QrDataUrl, DateTime ExpiresUtc)
+{
+    /// <summary>The link with its QR code drawn as a PNG data address.</summary>
+    public static ShownSigningLink For(int employeeId, string fullName, string url, DateTime expiresUtc) =>
+        new(employeeId, fullName, url, "data:image/png;base64," + Convert.ToBase64String(Complice.Core.Posters.PosterPackDocument.QrPng(url)), expiresUtc);
+}
 
 /// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
 /// Also shows who signed it and sends signing links to the others. For staff without an email address (QA-002), the
@@ -57,6 +62,8 @@ public class PolicyDocumentModel(
     public ShownSigningLink? ShownLink { get; private set; }
     /// <summary>The employee whose paper signature form had an error, so it opens again.</summary>
     public int? PaperFormFor { get; private set; }
+    /// <summary>Who has anything to sign, for "Send all unsigned policies" at the top (roadmap #87).</summary>
+    public SendAllSummary SendAll { get; private set; } = new(0, 0);
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
 
@@ -117,8 +124,7 @@ public class PolicyDocumentModel(
         if (status != SignatureActionStatus.Done) return RedirectToPage(new { culture = Culture, code = Code });
 
         var url = SigningUrl(employee.PreferredCulture, token);
-        ShownLink = new ShownSigningLink(employee.EmployeeId, employee.FullName, url,
-            "data:image/png;base64," + Convert.ToBase64String(Complice.Core.Posters.PosterPackDocument.QrPng(url)), expires!.Value);
+        ShownLink = ShownSigningLink.For(employee.EmployeeId, employee.FullName, url, expires!.Value);
         // The page holds a secret that works once: do not keep it in caches or history.
         Response.Headers.CacheControl = "no-store";
         return Page();
@@ -174,11 +180,12 @@ public class PolicyDocumentModel(
         }
     }
 
-    /// <summary>Removes a paper signature recorded by mistake; the record stays as history.</summary>
-    public async Task<IActionResult> OnPostRemovePaperAsync(int paperSignatureId, CancellationToken cancellationToken)
+    /// <summary>Removes a paper signature recorded by mistake; the record stays as history. <paramref name="wholeSheet"/>:
+    /// every record made from the same combined sheet (roadmap #87).</summary>
+    public async Task<IActionResult> OnPostRemovePaperAsync(int paperSignatureId, bool wholeSheet, CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        if (await employees.RemovePaperSignatureAsync(tenantId, UserClaims.UserId(User), paperSignatureId, cancellationToken))
+        if (await employees.RemovePaperSignatureAsync(tenantId, UserClaims.UserId(User), paperSignatureId, cancellationToken, wholeSheet))
             TempData[MessageKey] = t["PaperSignatureRemoved"].Value;
         return RedirectToPage(new { culture = Culture, code = Code });
     }
@@ -232,6 +239,7 @@ public class PolicyDocumentModel(
             .OrderBy(u => u.Culture)
             .ToList();
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
+        SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
         return null;
     }
 }

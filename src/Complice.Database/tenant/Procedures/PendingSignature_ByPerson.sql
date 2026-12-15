@@ -1,0 +1,47 @@
+-- The page "Signatures by person" (roadmap #87): who still has policies to sign (tenant.fn_PendingSignatures).
+-- Result 1: one row per active employee with something pending: name, email (NULL: none), language, how many policies,
+-- when Complice last emailed them a signing link (LastEmailedUtc: 'email', 'reminder', 'renew', or a link emailed
+-- before #87), when the owner was last shown a link for them (LastShownUtc), and how many automatic reminders went
+-- out since the last link the owner emailed (Reminders; slice G).
+-- Result 2: the pending policies of each person, in the list's order (template SortOrder, then own policies).
+-- Run on a connection for the business.
+CREATE PROCEDURE [tenant].[PendingSignature_ByPerson]
+    @TenantId INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @Pending TABLE ([EmployeeId] INT, [AdoptedPolicyId] INT, PRIMARY KEY ([EmployeeId], [AdoptedPolicyId]));
+    INSERT INTO @Pending SELECT [EmployeeId], [AdoptedPolicyId] FROM [tenant].[fn_PendingSignatures](@TenantId);
+
+    DECLARE @Links TABLE ([EmployeeId] INT PRIMARY KEY, [LastEmailedUtc] DATETIME2(0), [LastOwnerEmailUtc] DATETIME2(0), [LastShownUtc] DATETIME2(0));
+    INSERT INTO @Links
+    SELECT s.[EmployeeId],
+           MAX(CASE WHEN s.[Channel] IN ('email', 'reminder', 'renew') OR (s.[Channel] IS NULL AND s.[IsShownLink] = 0) THEN s.[CreatedUtc] END),
+           MAX(CASE WHEN s.[Channel] = 'email' OR (s.[Channel] IS NULL AND s.[IsShownLink] = 0) THEN s.[CreatedUtc] END),
+           MAX(CASE WHEN s.[Channel] = 'shown' OR (s.[Channel] IS NULL AND s.[IsShownLink] = 1) THEN s.[CreatedUtc] END)
+    FROM [auth].[SigningToken] s
+    WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] IN (SELECT [EmployeeId] FROM @Pending)
+    GROUP BY s.[EmployeeId];
+
+    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[PreferredCulture],
+           (SELECT COUNT(*) FROM @Pending p WHERE p.[EmployeeId] = e.[EmployeeId]) AS [Pending],
+           l.[LastEmailedUtc], l.[LastShownUtc],
+           (SELECT COUNT(*) FROM [auth].[SigningToken] r
+            WHERE r.[TenantId] = @TenantId AND r.[EmployeeId] = e.[EmployeeId] AND r.[Channel] = 'reminder'
+              AND r.[CreatedUtc] >= ISNULL(l.[LastOwnerEmailUtc], '19000101')) AS [Reminders]
+    FROM [tenant].[Employee] e
+    LEFT JOIN @Links l ON l.[EmployeeId] = e.[EmployeeId]
+    WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0
+      AND EXISTS (SELECT 1 FROM @Pending p WHERE p.[EmployeeId] = e.[EmployeeId])
+    ORDER BY e.[FullName], e.[EmployeeId];
+
+    SELECT p.[EmployeeId], p.[AdoptedPolicyId],
+           COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]) AS [TitleEn],
+           COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]) AS [TitleFr]
+    FROM @Pending p
+    JOIN [tenant].[AdoptedPolicy] a ON a.[TenantId] = @TenantId AND a.[AdoptedPolicyId] = p.[AdoptedPolicyId]
+    LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = a.[TemplateVersionId]
+    LEFT JOIN [rules].[Template] t ON t.[TemplateId] = v.[TemplateId]
+    ORDER BY p.[EmployeeId], CASE WHEN t.[SortOrder] IS NULL THEN 1 ELSE 0 END, t.[SortOrder], a.[OwnPolicyId], a.[AdoptedPolicyId];
+END;

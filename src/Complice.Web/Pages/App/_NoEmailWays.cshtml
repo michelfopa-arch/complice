@@ -1,8 +1,21 @@
 @model Complice.Web.Pages.App.EmployeeModel
-@* QA-002: an employee without an email address signs through a link the owner texts, a QR code, or on paper,
-   from each policy's page. *@
+@* QA-002, roadmap #87 (slice F): an employee without an email address signs every policy from one link the owner
+   texts or shows as a QR code, or on paper from one printed sheet, recorded once on "Signatures by person".
+   Each policy's page still offers its own link and sheet. *@
 <div data-no-email-ways>
-    <p class="small mb-1">@T["NewHireNoEmailWays"]</p>
+    <p class="small mb-2">@T["NewHireNoEmailWays"]</p>
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+        <form method="post" asp-page-handler="Link" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-fragment="signing-link">
+            <button type="submit" class="btn btn-sm btn-outline-secondary" data-show-link>@T["PersonLinkButton", Model.ToSign.Count]</button>
+        </form>
+        <a class="btn btn-sm btn-outline-secondary" data-print-sheet href="/@(Model.Current!.PreferredCulture)/app/signoffsheet/person/@Model.Id"><icon name="printer" />@T["PersonSheetPrint"]</a>
+        <a class="small" asp-page="/App/Signatures" asp-route-culture="@Model.Culture" asp-fragment="person-@Model.Id" data-record-sheet-link>@T["PersonSheetRecordTitle"]</a>
+    </div>
+    @if (Model.ShownLink is { } shown)
+    {
+        <partial name="_ShownSigningLink" model="shown" />
+    }
+    <p class="small mt-2 mb-1">@T["PersonOnePolicyAtATime"]</p>
     <ul class="small mb-0">
         @foreach (var policy in Model.ToSign)
         {

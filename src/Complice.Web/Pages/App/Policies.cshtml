@@ -14,6 +14,8 @@
 }
 @* Roadmap #87: the people named in the policies, asked once. *@
 <p class="small" id="key-people-link"><icon name="people" /><a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["KeyPeopleLink"]</a> · @T["KeyPeopleLinkHint"]</p>
+@* Roadmap #87: every unsigned policy to everyone, in one click. *@
+<partial name="_SendAll" model="Model.SendAll" />
 
 @if (Model.Policies.Any(p => !p.CanAdopt))
 {

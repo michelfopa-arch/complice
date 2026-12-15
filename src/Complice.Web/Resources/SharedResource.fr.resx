@@ -5331,7 +5331,7 @@
     <value>Imprimez aussi la politique, pour que chaque personne la lise avant de signer. Consignez ensuite chaque signature à partir de la page de la politique, sous le nom de la personne.</value>
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
-    <value>Pas d'adresse courriel : ouvrez chaque politique ci-dessous pour lui texter son lien de signature, afficher un code QR ou consigner une signature sur papier.</value>
+    <value>Pas d'adresse courriel : montrez-lui un lien ou un code QR pour toutes ses politiques, ou imprimez les politiques avec une seule feuille de signature.</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
     <value>Complice Ontario : règles du travail pour petites entreprises</value>
@@ -6133,5 +6133,134 @@
   </data>
   <data name="StartedOnExistingHint" xml:space="preserve">
     <value>Facultatif : une date approximative suffit. Une personne qui travaille déjà ici n'est pas comptée comme une nouvelle embauche.</value>
+  </data>
+  <data name="SignaturesByPersonTitle" xml:space="preserve">
+    <value>Signatures par personne</value>
+  </data>
+  <data name="SignaturesByPersonIntro" xml:space="preserve">
+    <value>Toutes les personnes qui ont encore des politiques à signer. Chaque personne reçoit un seul lien pour toutes ses politiques et signe chacune à son tour.</value>
+  </data>
+  <data name="SignaturesByPersonNone" xml:space="preserve">
+    <value>Personne n'a de politique à signer.</value>
+  </data>
+  <data name="SignaturesByEmailTitle" xml:space="preserve">
+    <value>Par courriel ({0})</value>
+  </data>
+  <data name="SignaturesByEmailHint" xml:space="preserve">
+    <value>Chaque personne cochée reçoit un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer. Les personnes qui ont reçu un courriel dans les 24 dernières heures ne sont pas cochées, pour éviter un envoi en double.</value>
+  </data>
+  <data name="SignaturesNoEmailTitle" xml:space="preserve">
+    <value>Sans adresse courriel ({0})</value>
+  </data>
+  <data name="SignaturesNoEmailHint" xml:space="preserve">
+    <value>Montrez-leur un lien ou un code QR pour toutes leurs politiques, ou imprimez les politiques avec une seule feuille de signature, puis enregistrez la feuille signée en une fois.</value>
+  </data>
+  <data name="PersonPendingCount" xml:space="preserve">
+    <value>{0} {0:plural:politique|politiques} à signer</value>
+  </data>
+  <data name="PersonEmailedOn" xml:space="preserve">
+    <value>lien envoyé par courriel le {0}</value>
+  </data>
+  <data name="PersonEmailedRecently" xml:space="preserve">
+    <value>lien envoyé par courriel le {0} : case non cochée pour éviter un envoi en double</value>
+  </data>
+  <data name="PersonReminders" xml:space="preserve">
+    <value>{0} {0:plural:rappel envoyé|rappels envoyés}</value>
+  </data>
+  <data name="PersonPoliciesSummary" xml:space="preserve">
+    <value>Politiques à signer</value>
+  </data>
+  <data name="SendAllConfirm" xml:space="preserve">
+    <value>Envoyer aux personnes cochées</value>
+  </data>
+  <data name="SendAllConfirmHint" xml:space="preserve">
+    <value>Le lien est valide 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
+  </data>
+  <data name="SendAllSent" xml:space="preserve">
+    <value>Envoyé à {0} {0:plural:personne|personnes}.</value>
+  </data>
+  <data name="SendAllNoEmail" xml:space="preserve">
+    <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : donnez-leur un code QR ou une feuille.</value>
+  </data>
+  <data name="SendAllButton" xml:space="preserve">
+    <value>Envoyer toutes les politiques non signées à votre personnel ({0} {0:plural:personne|personnes})</value>
+  </data>
+  <data name="SendAllNoEmailLink" xml:space="preserve">
+    <value>Signatures par personne : {0} sans adresse courriel</value>
+  </data>
+  <data name="PersonLinkButton" xml:space="preserve">
+    <value>Afficher un lien et un code QR ({0} {0:plural:politique|politiques})</value>
+  </data>
+  <data name="PersonSheetPrint" xml:space="preserve">
+    <value>Imprimer les politiques et une feuille de signature</value>
+  </data>
+  <data name="PersonSheetRecordTitle" xml:space="preserve">
+    <value>Enregistrer la feuille signée</value>
+  </data>
+  <data name="PersonSheetInitialled" xml:space="preserve">
+    <value>Politiques paraphées sur la feuille</value>
+  </data>
+  <data name="PersonSheetVersion" xml:space="preserve">
+    <value>version {0}</value>
+  </data>
+  <data name="PersonSheetOwnVersion" xml:space="preserve">
+    <value>votre propre politique</value>
+  </data>
+  <data name="PersonSheetAdoptedOn" xml:space="preserve">
+    <value>adoptée le {0}</value>
+  </data>
+  <data name="PersonSheetFingerprints" xml:space="preserve">
+    <value>empreinte EN {0} · FR {1}</value>
+  </data>
+  <data name="PersonSheetRecordButton" xml:space="preserve">
+    <value>Enregistrer la feuille</value>
+  </data>
+  <data name="PersonSheetRecordNote" xml:space="preserve">
+    <value>Une signature sur papier par politique cochée, avec la même date et la même copie numérisée. Vérifiez que chaque version et chaque empreinte correspondent à la feuille imprimée.</value>
+  </data>
+  <data name="PersonSheetNoneTicked" xml:space="preserve">
+    <value>Cochez au moins une politique paraphée sur la feuille.</value>
+  </data>
+  <data name="PersonSheetSaved" xml:space="preserve">
+    <value>Feuille enregistrée pour {0} : {1} {1:plural:politique signée|politiques signées} sur papier.</value>
+  </data>
+  <data name="PersonSheetPolicyChanged" xml:space="preserve">
+    <value>Rien n'a été enregistré pour {0} : une politique a été adoptée de nouveau après l'impression de la feuille. Imprimez une nouvelle feuille.</value>
+  </data>
+  <data name="PersonSheetAlreadySigned" xml:space="preserve">
+    <value>Rien n'a été enregistré pour {0} : une de ces politiques est déjà signée. La liste est maintenant à jour.</value>
+  </data>
+  <data name="PersonSheetOtherLanguage" xml:space="preserve">
+    <value>Imprimer plutôt en anglais</value>
+  </data>
+  <data name="PersonSheetHint" xml:space="preserve">
+    <value>Remettez à {0} les politiques à lire ({1}), puis la feuille à parapher et à signer. Enregistrez ensuite la feuille signée dans Signatures par personne.</value>
+  </data>
+  <data name="PersonSheetColPolicy" xml:space="preserve">
+    <value>Politique</value>
+  </data>
+  <data name="PersonSheetColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="PersonSheetColAdopted" xml:space="preserve">
+    <value>Adoptée le</value>
+  </data>
+  <data name="PersonSheetColFingerprint" xml:space="preserve">
+    <value>Empreinte du texte</value>
+  </data>
+  <data name="PersonSheetColInitials" xml:space="preserve">
+    <value>Initiales</value>
+  </data>
+  <data name="PersonSheetStatement" xml:space="preserve">
+    <value>En inscrivant mes initiales à côté de chaque politique ci-dessus et en signant ci-dessous, je confirme avoir reçu et lu chacune des politiques où figurent mes initiales, dans la version indiquée, et pouvoir poser des questions à leur sujet.</value>
+  </data>
+  <data name="PersonSheetFooter" xml:space="preserve">
+    <value>L'entreprise conserve cette feuille avec les politiques. L'empreinte relie chaque ligne au texte exact imprimé.</value>
+  </data>
+  <data name="PaperSheetRemoveAll" xml:space="preserve">
+    <value>Retirer toute la feuille ({0} {0:plural:politique|politiques})</value>
+  </data>
+  <data name="PersonOnePolicyAtATime" xml:space="preserve">
+    <value>Ou une politique à la fois :</value>
   </data>
 </root>

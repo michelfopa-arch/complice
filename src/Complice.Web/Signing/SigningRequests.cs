@@ -14,6 +14,26 @@ public sealed record PolicyToRead(int AdoptedPolicyId, string TitleEn, string Ti
 }
 
 /// <summary>
+/// A policy on one person's combined sign-off sheet (roadmap #87): its adopted text in each language and the
+/// fingerprint printed beside it, which ties the paper to the exact text (the same hash as an electronic signature).
+/// </summary>
+public sealed record SheetPolicy(string TemplateCode, TemplateVersion Version, AdoptedPolicy Adopted)
+{
+    /// <summary>Characters of the fingerprint printed on the sheet.</summary>
+    public const int FingerprintLength = 8;
+
+    public int AdoptedPolicyId => Adopted.AdoptedPolicyId;
+    public string Title(string culture) => Version.Title(culture);
+
+    public IReadOnlyList<DocumentBlock> Document(string culture) =>
+        PolicyText.Render(Version, Adopted.Values, Adopted.LegalName, Adopted.AdoptedOn, culture);
+
+    /// <summary>The first characters of the SHA-256 of the text in <paramref name="culture"/>, in lower case.</summary>
+    public string Fingerprint(string culture) =>
+        Convert.ToHexString(EmployeeData.HashDocument(TemplateRenderer.ToPlainText(Document(culture))))[..FingerprintLength].ToLowerInvariant();
+}
+
+/// <summary>
 /// Builds the per-person "read and sign" emails (roadmap #87): one email and one link per person, listing what they
 /// have to sign (tenant.fn_PendingSignatures). The tokens stay here; only their hashes reach the database.
 /// </summary>
@@ -41,13 +61,33 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
     }
 
     /// <summary>
+    /// The policies in force with their adopted text, in the list's order, for one person's combined sign-off sheet
+    /// (roadmap #87). <paramref name="only"/>: keep these adopted policies (the ones the person has to sign).
+    /// </summary>
+    public async Task<IReadOnlyList<SheetPolicy>> SheetPoliciesAsync(
+        int tenantId, string jurisdictionCode, IReadOnlyCollection<int> only, CancellationToken cancellationToken = default)
+    {
+        var result = new List<SheetPolicy>();
+        foreach (var summary in await policies.InForceAsync(tenantId, cancellationToken))
+        {
+            if (summary.AdoptedPolicyId is not { } id || !only.Contains(id)) continue;
+            var adopted = await policies.GetLatestAdoptionAsync(tenantId, summary.TemplateCode, cancellationToken);
+            if (adopted is null || adopted.AdoptedPolicyId != id) continue;
+            var version = await policies.VersionOfAsync(jurisdictionCode, summary.TemplateCode, adopted, cancellationToken);
+            if (version is not null) result.Add(new SheetPolicy(summary.TemplateCode, version, adopted));
+        }
+        return result;
+    }
+
+    /// <summary>
     /// One email per active person with an email address and something to sign; with <paramref name="onlyForPolicy"/>,
     /// only the people who have that policy to sign (their email still lists everything they have to sign).
     /// <paramref name="linkFor"/> makes the address of the signing page from the employee's language and the token.
+    /// <paramref name="onlyPeople"/>: only these employees (the people checked on "Signatures by person").
     /// </summary>
     public async Task<IReadOnlyList<SignatureRequest>> BuildAsync(
         int tenantId, string jurisdictionCode, string businessName, Func<string, string, string> linkFor, int? onlyForPolicy = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, IReadOnlySet<int>? onlyPeople = null)
     {
         var people = (await employees.ListAsync(tenantId, cancellationToken: cancellationToken))
             .Where(e => e.Email is not null).ToDictionary(e => e.EmployeeId);
@@ -59,6 +99,7 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
         foreach (var person in pending.GroupBy(p => p.EmployeeId))
         {
             if (!people.TryGetValue(person.Key, out var employee)) continue;
+            if (onlyPeople is not null && !onlyPeople.Contains(person.Key)) continue;
             if (onlyForPolicy is { } only && person.All(p => p.AdoptedPolicyId != only)) continue;
             var list = person.Select(p => toRead.GetValueOrDefault(p.AdoptedPolicyId)).OfType<PolicyToRead>().OrderBy(p => p.Order).ToList();
             if (list.Count == 0) continue;
