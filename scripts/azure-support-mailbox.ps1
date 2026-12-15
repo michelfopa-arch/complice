@@ -115,6 +115,15 @@ if ($Grant) {
         if (-not $box) { throw "The mailbox $Mailbox does not exist yet. Create it in the Microsoft 365 admin center (Users > Active users, or a shared mailbox), then run this again." }
         Write-Host "  Mailbox $Mailbox found ($($box.RecipientTypeDetails))." -ForegroundColor Green
 
+        # A new Microsoft 365 organization starts compact: scopes, role assignments and retention policies are
+        # refused until this one-time step has run. Exchange can take a while to finish it.
+        $justCustomized = $false
+        if ((Get-OrganizationConfig).IsDehydrated) {
+            Enable-OrganizationCustomization -ErrorAction Stop
+            $justCustomized = $true
+            Write-Host "  Organization customization turned on (one time)." -ForegroundColor Green
+        }
+
         $accepted = @(Get-AcceptedDomain | ForEach-Object { "$($_.DomainName)".ToLowerInvariant() })
         $addresses = @($box.EmailAddresses | ForEach-Object { "$_".ToLowerInvariant() -replace '^smtp:', '' })
         foreach ($alias in $Aliases) {
@@ -132,23 +141,27 @@ if ($Grant) {
             Write-Host "  The web app's identity is registered in Exchange." -ForegroundColor Green
         }
         if (-not (Get-ManagementScope -Identity $ScopeName -ErrorAction SilentlyContinue)) {
-            New-ManagementScope -Name $ScopeName -RecipientRestrictionFilter "PrimarySmtpAddress -eq '$Mailbox'" | Out-Null
+            try { New-ManagementScope -Name $ScopeName -RecipientRestrictionFilter "PrimarySmtpAddress -eq '$Mailbox'" -ErrorAction Stop | Out-Null }
+            catch {
+                if ($justCustomized) { throw "Exchange is still finishing the one-time organization step. Nothing was granted. Run this again in about 1 hour." }
+                throw
+            }
             Write-Host "  Scope '$ScopeName': only $Mailbox." -ForegroundColor Green
         }
         if (-not (Get-ManagementRoleAssignment -Identity $AssignmentName -ErrorAction SilentlyContinue)) {
-            New-ManagementRoleAssignment -Name $AssignmentName -App $appId -Role "Application Mail.ReadWrite" -CustomResourceScope $ScopeName | Out-Null
+            New-ManagementRoleAssignment -Name $AssignmentName -App $appId -Role "Application Mail.ReadWrite" -CustomResourceScope $ScopeName -ErrorAction Stop | Out-Null
             Write-Host "  Role 'Application Mail.ReadWrite' given on that scope only." -ForegroundColor Green
         }
 
         # The privacy policy says the support emails are deleted after 1 year.
         if (-not (Get-RetentionPolicyTag -Identity $RetentionTag -ErrorAction SilentlyContinue)) {
-            New-RetentionPolicyTag -Name $RetentionTag -Type All -AgeLimitForRetention 365 -RetentionAction DeleteAndAllowRecovery -RetentionEnabled $true | Out-Null
+            New-RetentionPolicyTag -Name $RetentionTag -Type All -AgeLimitForRetention 365 -RetentionAction DeleteAndAllowRecovery -RetentionEnabled $true -ErrorAction Stop | Out-Null
         }
         if (-not (Get-RetentionPolicy -Identity $RetentionPolicy -ErrorAction SilentlyContinue)) {
-            New-RetentionPolicy -Name $RetentionPolicy -RetentionPolicyTagLinks $RetentionTag | Out-Null
+            New-RetentionPolicy -Name $RetentionPolicy -RetentionPolicyTagLinks $RetentionTag -ErrorAction Stop | Out-Null
         }
         if ("$($box.RetentionPolicy)" -ne $RetentionPolicy) {
-            Set-Mailbox -Identity $Mailbox -RetentionPolicy $RetentionPolicy
+            Set-Mailbox -Identity $Mailbox -RetentionPolicy $RetentionPolicy -ErrorAction Stop
             Write-Host "  Emails of $Mailbox are deleted after 1 year (retention policy '$RetentionPolicy')." -ForegroundColor Green
         }
 
@@ -158,7 +171,7 @@ if ($Grant) {
         }
 
         Write-Step "Test"
-        Test-ServicePrincipalAuthorization -Identity $appId -Resource $Mailbox | Format-Table RoleName, GrantedPermissions, AllowedResourceScope, InScope -AutoSize
+        Test-ServicePrincipalAuthorization -Identity $appId -Resource $Mailbox -ErrorAction Stop | Format-Table RoleName, GrantedPermissions, AllowedResourceScope, InScope -AutoSize
         $other = Get-Mailbox -ResultSize 5 | Where-Object { $_.PrimarySmtpAddress -ne $Mailbox } | Select-Object -First 1
         if ($other) {
             Write-Host "Another mailbox, which must show InScope False:" -ForegroundColor DarkGray
