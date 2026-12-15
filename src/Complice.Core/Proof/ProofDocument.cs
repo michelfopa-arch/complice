@@ -1,0 +1,214 @@
+using Complice.Core.Text;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
+namespace Complice.Core.Proof;
+
+/// <summary>One line of facts: a label and its value, already in the reader's language.</summary>
+public sealed record ProofFact(string Label, string Value);
+
+/// <summary>One signature as printed: its facts, the quiz, and the exact text (null when it cannot be shown as signed).</summary>
+public sealed record ProofSection(
+    string Heading, IReadOnlyList<ProofFact> Facts, IReadOnlyList<(string Question, string Answer)> Quiz, string? AnnexText, string AnnexNote,
+    string AnnexFileName);
+
+/// <summary>A certificate or a receipt, every word already written out.</summary>
+public sealed record ProofContent(
+    ProofMode Mode, string Title, string BusinessName, string Intro, IReadOnlyList<ProofSection> Sections,
+    string QuizTitle, string CheckTitle, string AnnexTitle, string Footer, string Page, string Of);
+
+/// <summary>
+/// The signature certificate the owner prints and the receipt the employee keeps (roadmap #93): for each signature a
+/// page of facts, then the exact text signed as an annex. One builder for both; the receipt leaves out the IP address
+/// and the browser and shows the employee's own address in full. Wording states what Complice recorded, nothing more:
+/// no promise about what a court or an inspector will make of it.
+/// </summary>
+public static class ProofDocument
+{
+    private static readonly string Ink = Colors.Grey.Darken4;
+    private static readonly string Muted = Colors.Grey.Darken1;
+    private static readonly string Rule = Colors.Grey.Lighten2;
+
+    static ProofDocument()
+    {
+        // Free for businesses under USD 1M in annual revenue: see questpdf.com/license.
+        QuestPDF.Settings.License = LicenseType.Community;
+    }
+
+    /// <summary>The words and facts of a certificate or a receipt, in <paramref name="culture"/> (the reader's language).</summary>
+    public static ProofContent Build(IReadOnlyList<ProofSignature> signatures, ProofMode mode, ProofWords t, string culture, DateTime nowUtc)
+    {
+        var certificate = mode == ProofMode.Certificate;
+        var business = signatures.Count > 0 ? signatures[0].Record.LegalName : "";
+        var generated = ProofWording.SignedText(nowUtc, culture);
+        return new ProofContent(
+            mode,
+            t(certificate ? "ProofCertificateTitle" : "ProofReceiptTitle"),
+            business,
+            t(certificate ? "ProofCertificateIntro" : "ProofReceiptIntro"),
+            signatures.Select(s => Section(s, mode, t, culture)).ToList(),
+            t("ProofQuizTitle"),
+            t("ProofCheckTitle"),
+            t("ProofAnnexTitle"),
+            $"{t("ProofGenerated", generated)} {t("BinderDisclaimer")}",
+            t("BinderPage"),
+            t("BinderOf"));
+    }
+
+    private static ProofSection Section(ProofSignature signature, ProofMode mode, ProofWords t, string culture)
+    {
+        var r = signature.Record;
+        var certificate = mode == ProofMode.Certificate;
+        var facts = new List<ProofFact>
+        {
+            new(t("ProofBusiness"), r.LegalName),
+            new(t("ProofEmployee"), r.EmployeeName),
+        };
+        if (r.TypedName is { } typed) facts.Add(new(t("ProofTypedName"), typed));
+        facts.Add(new(t("ProofPolicy"), r.Title(culture)));
+        facts.Add(new(t("ProofVersion"), r.IsOwnPolicy ? t("ProofVersionOwn") : t("ProofVersionTemplate", r.TemplateCode, r.VersionLabel ?? "")));
+        facts.Add(new(t("ProofAdoptedOn"), LongDate.Format(r.AdoptedOn, culture)));
+
+        if (r.IsOnPaper)
+        {
+            facts.Add(new(t("ProofHow"), ProofWording.PaperText(t, r.SignedUtc, r.PaperRecordedBy, r.PaperRecordedUtc!.Value, culture)));
+            facts.Add(new(t("ProofScan"), r.PaperFileName is { } file
+                ? t("ProofScanYes", file, signature.ScanSha256 ?? "—")
+                : t("ProofScanNo")));
+        }
+        else
+        {
+            facts.Add(new(t("ProofSignedAt"), t("ProofSignedAtValue", ProofWording.SignedText(r.SignedUtc, culture), $"{r.SignedUtc:yyyy-MM-dd HH:mm:ss}")));
+            facts.Add(new(t("ProofHow"),
+                ProofWording.LinkText(t, r.LinkChannel, r.LinkSentTo, r.LinkCreatedUtc, r.LinkCreatedBy, mask: certificate, culture)
+                ?? t("ProofLinkNotRecorded")));
+            // A link shown on the owner's screen may be opened on any device: Complice only knows what it recorded.
+            if (r.LinkChannel == "shown" || (r.LinkChannel is null && r.LinkIsShown == true))
+                facts.Add(new(t("ProofDevice"), t("ProofDeviceNotRecorded")));
+        }
+        facts.Add(new(t("ProofLanguage"), t(r.Culture == "fr" ? "LanguageFrench" : "LanguageEnglish")));
+
+        if (certificate && !r.IsOnPaper)
+        {
+            facts.Add(new(t("ProofIp"), r.IpAddress ?? "—"));
+            facts.Add(new(t("ProofBrowser"), r.UserAgent ?? "—"));
+        }
+
+        facts.Add(new(t(r.IsOnPaper ? "ProofFingerprintPaper" : "ProofFingerprint"), ProofText.Hex(signature.Fingerprint)));
+        // From slice 4 on: the journal entry that recorded the signature (tenant.ActivityLog Seq and EntryHash), in
+        // both modes. Null until the activity log is written.
+        if (signature.Journal is { } journal)
+            facts.Add(new(t("ProofJournal"), t("ProofJournalValue", journal.Seq, ProofText.Hex(journal.EntryHash))));
+
+        var fileName = ProofText.FileName(signature.Fingerprint);
+        facts.Add(new(t("ProofCheckTitle"), t("ProofCheckSteps", fileName)));
+
+        return new ProofSection(
+            r.Title(culture),
+            facts,
+            r.Quiz,
+            signature.TextMatches ? signature.Text : null,
+            signature.TextMatches ? t(r.IsOnPaper ? "ProofAnnexNotePaper" : "ProofAnnexNote", fileName) : t("ProofAnnexMismatch"),
+            fileName);
+    }
+
+    public static byte[] Generate(ProofContent content) =>
+        Document.Create(document => document.Page(page => Page(page, content)))
+            .WithMetadata(new DocumentMetadata
+            {
+                Title = $"{content.Title} · {content.BusinessName}",
+                Author = content.BusinessName,
+                Creator = "Complice",
+            })
+            .GeneratePdf();
+
+    private static void Page(PageDescriptor page, ProofContent content)
+    {
+        page.Size(PageSizes.Letter);
+        page.Margin(54);
+        page.DefaultTextStyle(style => style.FontSize(10).FontColor(Ink).LineHeight(1.3f));
+
+        page.Header().PaddingBottom(12).Row(row =>
+        {
+            row.RelativeItem().Text(content.BusinessName).FontSize(8).FontColor(Muted);
+            row.RelativeItem().AlignRight().Text(content.Title).FontSize(8).FontColor(Muted);
+        });
+
+        page.Footer().PaddingTop(8).Row(row =>
+        {
+            row.RelativeItem().Text(content.Footer).FontSize(7).FontColor(Muted);
+            row.ConstantItem(80).AlignRight().Text(text =>
+            {
+                text.DefaultTextStyle(style => style.FontSize(8).FontColor(Muted));
+                text.Span($"{content.Page} ");
+                text.CurrentPageNumber();
+                text.Span($" {content.Of} ");
+                text.TotalPages();
+            });
+        });
+
+        page.Content().Column(column =>
+        {
+            var first = true;
+            foreach (var section in content.Sections)
+            {
+                if (!first) column.Item().PageBreak();
+                first = false;
+                Facts(column, content, section);
+                column.Item().PageBreak();
+                Annex(column, content, section);
+            }
+        });
+    }
+
+    private static void Facts(ColumnDescriptor column, ProofContent content, ProofSection section)
+    {
+        column.Item().Text(content.Title).FontSize(20).Bold();
+        column.Item().PaddingTop(2).Text(section.Heading).FontSize(13);
+        column.Item().PaddingTop(6).PaddingBottom(10).Text(content.Intro).FontSize(9).FontColor(Muted);
+
+        column.Item().Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(2.2f);
+                columns.RelativeColumn(5);
+            });
+            foreach (var fact in section.Facts)
+            {
+                table.Cell().Element(Cell).Text(fact.Label).FontSize(9).SemiBold().FontColor(Muted);
+                table.Cell().Element(Cell).Text(fact.Value).FontSize(9);
+            }
+        });
+
+        if (section.Quiz.Count > 0)
+        {
+            column.Item().PaddingTop(14).Text(content.QuizTitle).FontSize(11).Bold();
+            var n = 1;
+            foreach (var (question, answer) in section.Quiz)
+            {
+                column.Item().PaddingTop(4).Text($"{n++}. {question}").FontSize(9);
+                column.Item().PaddingLeft(12).Text($"→ {answer}").FontSize(9).FontColor(Muted);
+            }
+        }
+    }
+
+    private static void Annex(ColumnDescriptor column, ProofContent content, ProofSection section)
+    {
+        column.Item().Text(content.AnnexTitle).FontSize(14).Bold();
+        column.Item().PaddingTop(2).Text(section.Heading).FontSize(11);
+        column.Item().PaddingTop(4).PaddingBottom(10).Text(section.AnnexNote).FontSize(8).FontColor(Muted);
+        if (section.AnnexText is not { } text) return;
+
+        // Each line of the plain text as it was hashed (headings, paragraphs and "- " list items are lines).
+        column.Item().BorderLeft(1).BorderColor(Rule).PaddingLeft(10).Column(lines =>
+        {
+            foreach (var line in text.Split('\n').Where(l => l.Length > 0))
+                lines.Item().PaddingBottom(3).Text(line).FontSize(9);
+        });
+    }
+
+    private static IContainer Cell(IContainer container) =>
+        container.BorderBottom(0.5f).BorderColor(Rule).PaddingVertical(4).PaddingRight(6);
+}

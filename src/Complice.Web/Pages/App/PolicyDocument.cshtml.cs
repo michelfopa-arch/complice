@@ -29,7 +29,8 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 /// owner can show one person's link to copy or scan, or record a signature made on paper.</summary>
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
-    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.ProofData proof,
+    IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
     public const string MessageKey = "SignaturesMessage";
@@ -168,7 +169,8 @@ public class PolicyDocumentModel(
         switch (status)
         {
             case SignatureActionStatus.Done:
-                TempData[MessageKey] = t["PaperSignatureSaved", employee.FullName].Value;
+                // Roadmap #93: the employee keeps a copy of what they signed.
+                TempData[MessageKey] = $"{t["PaperSignatureSaved", employee.FullName].Value} {t["PaperGiveCopy", employee.FullName].Value}";
                 return RedirectToPage(new { culture = Culture, code = Code });
             case SignatureActionStatus.PlanRequired:
                 return PlanRequired();
@@ -201,6 +203,20 @@ public class PolicyDocumentModel(
         return File(stream, file.ContentType, file.FileName);
     }
 
+
+    /// <summary>Roadmap #93: the signature certificate of one signature of this business (?ack= electronic, ?paper= on paper).</summary>
+    public async Task<IActionResult> OnGetCertificateAsync(int? ack, int? paper, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        return await ProofFiles.DownloadAsync(this, proof, files, t, tenantId, ack, paper, Complice.Core.Proof.ProofMode.Certificate, asText: false, null, cancellationToken);
+    }
+
+    /// <summary>The exact text signed, as a .txt file whose SHA-256 is the fingerprint.</summary>
+    public async Task<IActionResult> OnGetSignedTextAsync(int? ack, int? paper, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        return await ProofFiles.DownloadAsync(this, proof, files, t, tenantId, ack, paper, Complice.Core.Proof.ProofMode.Certificate, asText: true, null, cancellationToken);
+    }
 
     private RedirectToPageResult PlanRequired()
     {

@@ -19,7 +19,7 @@ namespace Complice.Web.Pages;
 [EnableRateLimiting("signing")]
 public class SignModel(
     EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
-    Complice.Core.Email.OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Email.OutboxSignal outbox, Complice.Core.Proof.ProofData proof, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
     /// <summary>The policy to show (a title picked in the list) or the one signed by the form.</summary>
@@ -60,6 +60,14 @@ public class SignModel(
     public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false } link && Current is null && link.Pending.Count > 0;
     /// <summary>"Ask for a new link" (slice G): an expired link of a person who still has something to sign.</summary>
     public bool CanRenew => Link is { LinkStatus: "expired" } link && Current is null && link.Pending.Count > 0 && !Renewed;
+    /// <summary>
+    /// "Download your receipt" (roadmap #93): something was signed through this link and the link is not past its
+    /// date. The receipt holds only this link's own signatures.
+    /// </summary>
+    public bool CanDownloadReceipt => Link is { IsPastExpiry: false } link && link.SignedThroughLink.Count > 0;
+    /// <summary>The receipt's address: tokens are case-sensitive, so never through lowercase page URLs.</summary>
+    public string ReceiptUrl(string handler = "Receipt") => $"/{Culture}/sign/{Uri.EscapeDataString(Token)}?handler={handler}";
+
     /// <summary>A new link was asked for: the page says the same thing whatever happened.</summary>
     [BindProperty(SupportsGet = true, Name = "renewed")] public bool Renewed { get; set; }
 
@@ -125,6 +133,23 @@ public class SignModel(
             default:
                 return Back();
         }
+    }
+
+    /// <summary>
+    /// The employee's receipt (roadmap #93): every signature made through this link, with the exact texts, and no IP
+    /// address. Only while the link is valid; 404 otherwise, the same as for an unknown link.
+    /// </summary>
+    public async Task<IActionResult> OnGetReceiptAsync(CancellationToken cancellationToken)
+    {
+        if (await proof.ForLinkAsync(Token, cancellationToken) is not { Count: > 0 } signed) return NotFound();
+        return ProofFiles.Pdf(this, t, signed, Complice.Core.Proof.ProofMode.Receipt);
+    }
+
+    /// <summary>The exact text of one policy signed through this link, as a .txt file whose SHA-256 is the fingerprint.</summary>
+    public async Task<IActionResult> OnGetReceiptTextAsync(int policy, CancellationToken cancellationToken)
+    {
+        var signed = (await proof.ForLinkAsync(Token, cancellationToken))?.FirstOrDefault(s => s.Record.AdoptedPolicyId == policy);
+        return signed is null ? NotFound() : ProofFiles.Text(this, signed);
     }
 
     /// <summary>After signing through a one-policy link: a per-person link for the rest, then its page (roadmap #87).</summary>

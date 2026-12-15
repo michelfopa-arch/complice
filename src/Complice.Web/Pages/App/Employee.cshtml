@@ -33,6 +33,12 @@
                             @if (Complice.Web.Signing.SignatureProof.Text(T, signature) is { } proof)
                             {
                                 <span class="badge text-bg-success me-1">@T["SignatureReceived"]</span><span data-proof>@proof</span>
+                                @* Roadmap #93: the certificate (everything recorded), the exact text, and the person's own receipt. *@
+                                <div class="d-flex flex-wrap gap-2 mt-1" data-proof-links>
+                                    <a asp-page-handler="Certificate" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" target="_blank" data-certificate><icon name="file-earmark-text" />@T["ProofCertificateLink"]</a>
+                                    <a asp-page-handler="SignedText" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" data-signed-text>@T["ProofTextLink"]</a>
+                                    <a asp-page-handler="Receipt" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" target="_blank" data-receipt>@T["ProofReceiptLink"]</a>
+                                </div>
                             }
                             else
                             {
@@ -50,6 +56,10 @@
                     </li>
                 }
             </ul>
+            @if (Model.Current.Email is null && Model.ToSign.Count < Model.Policies.Count)
+            {
+                <p class="small text-muted mt-2 mb-0" data-receipt-hint>@T["ProofReceiptHint"]</p>
+            }
             @if (Model.Current.Email is null && Model.NewHire is null && Model.ToSign.Count > 0)
             {
                 <div class="mt-3" id="to-sign">

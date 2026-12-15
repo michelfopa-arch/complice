@@ -507,6 +507,15 @@
   <data name="SignDoneNote" xml:space="preserve">
     <value>You can close this page. Ask {0} if you would like a copy.</value>
   </data>
+  <data name="SignReceiptDownload" xml:space="preserve">
+    <value>Download your receipt (PDF)</value>
+  </data>
+  <data name="SignReceiptText" xml:space="preserve">
+    <value>the exact text (.txt)</value>
+  </data>
+  <data name="SignReceiptHint" xml:space="preserve">
+    <value>It shows what you signed and when, with the exact text. Save it, or forward it to a personal address.</value>
+  </data>
   <data name="SignLinkExpired" xml:space="preserve">
     <value>This link has expired or was replaced by a newer one. Ask your employer to send you a new one.</value>
   </data>
@@ -572,6 +581,126 @@
   </data>
   <data name="BinderLinkContinued" xml:space="preserve">
     <value>through a link opened after signing another policy</value>
+  </data>
+  <data name="ProofCertificateTitle" xml:space="preserve">
+    <value>Signature certificate</value>
+  </data>
+  <data name="ProofReceiptTitle" xml:space="preserve">
+    <value>Signature receipt</value>
+  </data>
+  <data name="ProofCertificateIntro" xml:space="preserve">
+    <value>What Complice recorded for this signature, taken from the business's records. The exact text signed follows as an annex.</value>
+  </data>
+  <data name="ProofReceiptIntro" xml:space="preserve">
+    <value>Your copy of what you signed and when. Save it, or forward it to a personal address, so you keep it if you change jobs.</value>
+  </data>
+  <data name="ProofBusiness" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="ProofEmployee" xml:space="preserve">
+    <value>Person on file</value>
+  </data>
+  <data name="ProofTypedName" xml:space="preserve">
+    <value>Name typed to sign</value>
+  </data>
+  <data name="ProofPolicy" xml:space="preserve">
+    <value>Policy</value>
+  </data>
+  <data name="ProofVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ProofVersionTemplate" xml:space="preserve">
+    <value>Complice template {0}, version {1}</value>
+  </data>
+  <data name="ProofVersionOwn" xml:space="preserve">
+    <value>The business's own policy</value>
+  </data>
+  <data name="ProofAdoptedOn" xml:space="preserve">
+    <value>Adopted on</value>
+  </data>
+  <data name="ProofSignedAt" xml:space="preserve">
+    <value>Signed on</value>
+  </data>
+  <data name="ProofSignedAtValue" xml:space="preserve">
+    <value>{0} (Toronto time) · {1} UTC</value>
+  </data>
+  <data name="ProofHow" xml:space="preserve">
+    <value>How</value>
+  </data>
+  <data name="ProofLinkNotRecorded" xml:space="preserve">
+    <value>through a signing link (how the link reached the person was not recorded at the time)</value>
+  </data>
+  <data name="ProofDevice" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="ProofDeviceNotRecorded" xml:space="preserve">
+    <value>Not recorded. Complice does not record which device was used to sign.</value>
+  </data>
+  <data name="ProofScan" xml:space="preserve">
+    <value>Signed sheet</value>
+  </data>
+  <data name="ProofScanYes" xml:space="preserve">
+    <value>uploaded: {0} · SHA-256 of the file as stored today: {1}</value>
+  </data>
+  <data name="ProofScanNo" xml:space="preserve">
+    <value>not uploaded</value>
+  </data>
+  <data name="ProofLanguage" xml:space="preserve">
+    <value>Language of the text</value>
+  </data>
+  <data name="ProofIp" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="ProofBrowser" xml:space="preserve">
+    <value>Browser (user agent)</value>
+  </data>
+  <data name="ProofFingerprint" xml:space="preserve">
+    <value>SHA-256 fingerprint of the text signed</value>
+  </data>
+  <data name="ProofFingerprintPaper" xml:space="preserve">
+    <value>SHA-256 fingerprint of the text of this version</value>
+  </data>
+  <data name="ProofJournal" xml:space="preserve">
+    <value>Journal entry</value>
+  </data>
+  <data name="ProofJournalValue" xml:space="preserve">
+    <value>Entry {0} · fingerprint {1}</value>
+  </data>
+  <data name="ProofQuizTitle" xml:space="preserve">
+    <value>Questions answered before signing</value>
+  </data>
+  <data name="ProofCheckTitle" xml:space="preserve">
+    <value>How to check</value>
+  </data>
+  <data name="ProofCheckSteps" xml:space="preserve">
+    <value>Save the text file {0}, then run certutil -hashfile {0} SHA256 (Windows) or shasum -a 256 {0} (Mac, Linux). The result equals the fingerprint above when the file holds the text signed.</value>
+  </data>
+  <data name="ProofAnnexTitle" xml:space="preserve">
+    <value>Annex: exact text signed</value>
+  </data>
+  <data name="ProofAnnexNote" xml:space="preserve">
+    <value>The text whose SHA-256 is the fingerprint recorded with the signature, line by line. To check it, use the file {0}: a copy taken from this PDF may change spaces or line breaks.</value>
+  </data>
+  <data name="ProofAnnexNotePaper" xml:space="preserve">
+    <value>The text of this version in the language recorded, rebuilt by Complice from the adoption. The signed paper sheet is the original. A Complice sign-off sheet prints the first characters of the same fingerprint. The file {0} holds this text.</value>
+  </data>
+  <data name="ProofAnnexMismatch" xml:space="preserve">
+    <value>The text rebuilt today does not give the fingerprint recorded with the signature, so it is not printed here. The fingerprint above is still the one recorded. Write to Complice support.</value>
+  </data>
+  <data name="ProofGenerated" xml:space="preserve">
+    <value>Generated by Complice on {0} (Toronto time).</value>
+  </data>
+  <data name="ProofCertificateLink" xml:space="preserve">
+    <value>Certificate (PDF)</value>
+  </data>
+  <data name="ProofTextLink" xml:space="preserve">
+    <value>Text signed (.txt)</value>
+  </data>
+  <data name="ProofReceiptLink" xml:space="preserve">
+    <value>Receipt for the person</value>
+  </data>
+  <data name="ProofReceiptHint" xml:space="preserve">
+    <value>Staff without email: print the receipt, or show it on screen so the person can photograph it.</value>
   </data>
   <data name="BinderTitle" xml:space="preserve">
     <value>Workplace compliance binder</value>
@@ -5300,6 +5429,9 @@
   <data name="PaperSignatureSaved" xml:space="preserve">
     <value>Signature on paper recorded for {0}.</value>
   </data>
+  <data name="PaperGiveCopy" xml:space="preserve">
+    <value>Give {0} a copy of the signed sheet to keep.</value>
+  </data>
   <data name="SigningLinkIntro" xml:space="preserve">
     <value>Personal signing link for {0}. Send it by text message or WhatsApp, or show them the code to scan with their phone.</value>
   </data>
@@ -5862,7 +5994,7 @@
     <value>Only one policy to send? On its page, under [[SignaturesTitle]], [[RequestSignaturesButton|4]] emails a link for that policy alone.</value>
   </data>
   <data name="UgSignaturesNote3" xml:space="preserve">
-    <value>Each signature keeps the person's name, the date and time and a fingerprint of the text they read, as proof.</value>
+    <value>Each signature keeps the person's name, the date and time and a fingerprint of the text they read. Under each signed name, on the policy's page and on the person's page, [[ProofCertificateLink]] prints the signature certificate with the exact text signed as an annex, and [[ProofTextLink]] downloads that text to check the fingerprint. After signing, the person can download their own receipt from the signing page while the link is valid.</value>
   </data>
   <data name="UgSignaturesNote4" xml:space="preserve">
     <value>Collecting signatures is part of the paid plans and of the free trial.</value>
@@ -5901,7 +6033,7 @@
     <value>Send a link only to its person: anyone holding it can sign in their name. It works once, for 30 days, and Complice does not keep it: make a new one if needed.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
-    <value>Each policy left checked gets its own paper signature, with the same date and the same scan. A paper signature always shows as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet.</value>
+    <value>Each policy left checked gets its own paper signature, with the same date and the same scan. A paper signature always shows as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet and give the person a copy. For a signature made by link, [[ProofReceiptLink]] on the person's page prints their receipt, or shows it on screen for them to photograph.</value>
   </data>
   <data name="UgNoEmailNote4" xml:space="preserve">
     <value>One policy at a time is still possible: on a policy's page, open [[OtherWaysToSign]] under a name, or click [[SignOffSheetAll]]. Recorded by mistake? On the policy's page, click [[PaperSignatureRemove]].</value>
