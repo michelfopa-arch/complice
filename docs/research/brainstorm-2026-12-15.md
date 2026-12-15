@@ -185,3 +185,17 @@ checker before anything is built.
 - Target idea: 5 Québec pilots by the end of January, in 2 or 3 industries.
 - A pilot kit could be prepared (one-page offer FR/EN, accountant email and call script, list of chambers and
   development offices, a group post, a tracking page); the first conversations need a real person.
+
+## 12. Reviews
+
+- Google reviews need a Google Business Profile, meant for businesses that meet customers in person; online-only
+  businesses are not eligible (from memory, check Google's current rules).
+- Instead: software review sites (Capterra, GetApp, G2), which rank on Google for software searches; testimonials on
+  our own site (owner's first name, business type, city, written permission); one line from an accountant.
+- Timing: after the pilots; ask right after a good outcome (first complete binder, a month with nothing missed), one
+  click.
+- Rules: never fake or buy reviews (Competition Act, from memory); ask every customer, never only happy ones
+  (no review gating); disclose any incentive; written permission for testimonials, never an employee's name or a
+  complaint.
+- Order: pilot testimonials on the site first, then Capterra and GetApp at about 10 paying customers, then G2 if
+  accountants use it.
