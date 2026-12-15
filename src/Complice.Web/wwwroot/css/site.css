@@ -984,3 +984,9 @@ main li + li {
 .sign-status::-webkit-details-marker { display: none; }
 .sign-list-toggle { margin-left: auto; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .sign-list[open] .sign-list-toggle { text-decoration: none; }
+
+/* NH-14: on a phone, "Policy 1 of 2" stays on one line and the policy just signed takes its own full line, short. */
+.sign-status [data-position] { white-space: nowrap; }
+@media (max-width: 575.98px) {
+  .sign-status [data-just-signed] { flex: 1 1 100%; order: 3; }
+}

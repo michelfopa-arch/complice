@@ -81,6 +81,7 @@
         }
         else
         {
+            var noEmail = Model.Current.Email is null;
             <p class="small mb-2">
                 @T["NewHireStarted", DateOnly.FromDateTime(hire.Employee.StartedOn).ToLongText()]
                 @if (hire.Employee.PackSentOn is { } sent)
@@ -91,12 +92,15 @@
             <ul class="list-group list-group-flush small mb-3">
                 @foreach (var task in hire.Tasks)
                 {
-                    <li class="list-group-item px-0">
+                    var poster = task.StepCode == Complice.Core.Employees.NewHireSteps.EsaPoster;
+                    <li class="list-group-item px-0" data-step="@task.StepCode">
                         <div class="d-flex flex-wrap gap-2 align-items-center">
                             <span class="fw-semibold">@T["NewHireStep_" + task.StepCode]</span>
                             @if (task.DoneOn is { } done)
                             {
-                                <span class="badge text-bg-success">@T["NewHireDoneOn", done.ToLongText()]</span>
+                                <span class="badge text-bg-success" data-step-done>@(poster && hire.Employee.EsaPosterMethod is { } how
+                                    ? T["NewHirePosterGivenOn", done.ToLongText(), T["NewHirePosterHow_" + how]]
+                                    : T["NewHireDoneOn", done.ToLongText()])</span>
                             }
                             else if (task.IsOverdue(Model.Today))
                             {
@@ -107,38 +111,81 @@
                                 <span class="badge text-bg-warning">@T["NewHireDueOn", task.DueOn.ToLongText()]</span>
                             }
                         </div>
-                        <div class="text-muted">@T["NewHireStepHint_" + task.StepCode]</div>
-                        <form method="post" asp-page-handler="Step" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" class="d-flex flex-wrap gap-2 align-items-center mt-1">
-                            <input type="hidden" name="step" value="@task.StepCode" />
-                            <label class="visually-hidden" for="done-@task.StepCode">@T["NewHireDoneDate"]</label>
-                            <input type="date" class="form-control form-control-sm w-auto" id="done-@task.StepCode" name="doneOn" value="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" />
-                            <button type="submit" class="btn btn-sm btn-outline-secondary">@T[task.IsDone ? "NewHireRecordAgain" : "NewHireRecordDone"]</button>
-                        </form>
+                        @if (poster)
+                        {
+                            @* NH-04: what the texts say, the source, and what Complice did; "given" only when the owner records it. *@
+                            <div class="text-muted">@T["NewHireStepHint_esa_poster"] <a href="@Complice.Web.Signing.NewHirePackEmail.EsaPosterSourceUrl" target="_blank" rel="noopener">ontario.ca</a></div>
+                            <div class="text-muted">@T[noEmail ? "NewHirePosterPathNoEmail" : "NewHirePosterPathEmail"]</div>
+                            @if (hire.Employee.EsaPosterLinkOn is { } linked)
+                            {
+                                <div data-poster-emailed>@T["NewHirePosterEmailedOn", DateOnly.FromDateTime(linked).ToLongText()]</div>
+                            }
+                            @if (hire.Employee.EsaPosterOpenedOn is { } opened)
+                            {
+                                <div data-poster-opened>@T["NewHirePosterOpenedOn", DateOnly.FromDateTime(opened).ToLongText()]</div>
+                            }
+                            <form method="post" asp-page-handler="Step" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" class="d-flex flex-wrap gap-2 align-items-center mt-1" data-poster-given>
+                                <input type="hidden" name="step" value="@task.StepCode" />
+                                <label class="small" for="done-@task.StepCode">@T[task.IsDone ? "NewHireRecordAgain" : "NewHirePosterRecordHow"]</label>
+                                <input type="date" class="form-control form-control-sm w-auto" id="done-@task.StepCode" name="doneOn" value="@Model.DefaultDoneOn(task.StepCode)" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                                @foreach (var how in Complice.Core.Employees.NewHireSteps.PosterMethods)
+                                {
+                                    <button type="submit" name="method" value="@how" class="btn btn-sm btn-outline-secondary" data-poster-method="@how">@T["NewHirePosterHowButton_" + how]</button>
+                                }
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="text-muted">@T["NewHireStepHint_" + task.StepCode]</div>
+                            <form method="post" asp-page-handler="Step" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" class="d-flex flex-wrap gap-2 align-items-center mt-1">
+                                <input type="hidden" name="step" value="@task.StepCode" />
+                                <label class="visually-hidden" for="done-@task.StepCode">@T["NewHireDoneDate"]</label>
+                                <input type="date" class="form-control form-control-sm w-auto" id="done-@task.StepCode" name="doneOn" value="@Model.DefaultDoneOn(task.StepCode)" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">@T[task.IsDone ? "NewHireRecordAgain" : "NewHireRecordDone"]</button>
+                            </form>
+                        }
                     </li>
                 }
             </ul>
             <h3 class="h6">@T["NewHirePackTitle"]</h3>
-            @* QA2-021: no "(0)" before any policy is adopted. *@
-            <p class="small text-muted mb-2">@(Model.ToSign.Count == 0
-                ? T[Model.IsQuebec ? "NewHirePackHintNoPolicyQuebec" : "NewHirePackHintNoPolicy"]
-                : T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count])</p>
-            @if (Model.Current.Email is null && Model.ToSign.Count > 0)
+            @* QA2-021: no "(0)" before any policy is adopted. NH-12: everything signed is not "adopt one first". *@
+            <p class="small text-muted mb-2" data-pack-hint>@(Model.ToSign.Count > 0
+                ? T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count]
+                : Model.Policies.Count > 0
+                    ? T[Model.IsQuebec ? "NewHirePackHintAllSignedQuebec" : "NewHirePackHintAllSigned"]
+                    : T[Model.IsQuebec ? "NewHirePackHintNoPolicyQuebec" : "NewHirePackHintNoPolicy"])</p>
+            @if (noEmail && Model.ToSign.Count > 0)
             {
                 <partial name="_NoEmailWays" model="Model" />
             }
-            else if (Model.Current.Email is null)
+            else if (noEmail)
             {
                 <p class="small text-muted mb-0">@T["NewHireNoEmail"]</p>
+            }
+            else if (Model.ConfirmResend && Model.RecentPackUtc is { } recent)
+            {
+                @* NH-02: sent less than 24 hours ago; a new email ends the first one's link. *@
+                <div class="alert alert-warning small mb-0" role="alert" data-confirm-resend>
+                    <p class="mb-2" data-focus-on-load>@T["NewHirePackResendConfirm", Model.Current.FullName, Complice.Core.Proof.ProofWording.SignedText(recent, Model.Culture)]</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <form method="post" asp-page-handler="SendPack" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id">
+                            <input type="hidden" name="confirmed" value="true" />
+                            <button type="submit" class="btn btn-sm text-white bg-brand" data-resend-yes>@T["NewHirePackResendYes"]</button>
+                        </form>
+                        <a class="btn btn-sm btn-outline-secondary" asp-page="/App/Employee" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" data-resend-no>@T["NewHirePackResendNo"]</a>
+                    </div>
+                </div>
             }
             else
             {
                 <form method="post" asp-page-handler="SendPack" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id">
-                    <button type="submit" class="btn btn-sm text-white bg-brand">@T[hire.Employee.PackSentOn is null ? "NewHirePackSend" : "NewHirePackResend"]</button>
+                    <button type="submit" class="btn btn-sm text-white bg-brand" data-send-pack>@(hire.Employee.PackSentOn is null ? T["NewHirePackSendTo", Model.Current.FullName] : T["NewHirePackResend"])</button>
                 </form>
             }
         }
     </section>
 }
+
 
 <form method="post" class="border rounded p-3">
     <div class="row g-2 align-items-start">

@@ -1,8 +1,11 @@
 -- What was done for a new employee, and when. Insert-only (AD-7): the latest row per step counts.
--- StepCode: 'pack_sent' (the new-hire pack was emailed), 'esa_poster' (Ontario: the owner recorded the
--- employment standards poster as given; before NH-04 it was also recorded when the pack was emailed),
--- 'esa_poster_link' (Ontario: the pack email carried the link to the poster; the owner still confirms it was given), 'job_info' (Ontario: they were given the written job information),
--- 'safety_info' (Québec: they were told about the risks of their work and how to work safely).
+-- StepCode: 'pack_sent' (the new-hire pack was emailed), 'esa_poster' (Ontario: the owner recorded the employment
+-- standards poster as given, and how: Method; before NH-04 it was also recorded when the pack was emailed, Method
+-- NULL), 'esa_poster_link' (Ontario: the pack email linked to the poster PDF; never "given" by itself, NH-04),
+-- 'esa_poster_open' (Ontario: the person opened the poster through Complice's link, the first time only; no user,
+-- RecordedByUserId NULL), 'job_info' (Ontario: they were given the written job information), 'safety_info' (Québec:
+-- they were told about the risks of their work and how to work safely).
+-- Method ('esa_poster' only): 'printed' (a printed copy), 'email' (by email) or 'link' (a link to the poster).
 CREATE TABLE [tenant].[NewHireStep]
 (
     [NewHireStepId]    INT           IDENTITY (1, 1) NOT NULL,
@@ -11,12 +14,15 @@ CREATE TABLE [tenant].[NewHireStep]
     [StepCode]         VARCHAR(20)   NOT NULL,
     [DoneOn]           DATE          NOT NULL,
     [RecordedUtc]      DATETIME2(0)  NOT NULL CONSTRAINT [DF_NewHireStep_RecordedUtc] DEFAULT (SYSUTCDATETIME()),
-    [RecordedByUserId] INT           NOT NULL,
+    [RecordedByUserId] INT           NULL,
+    [Method]           VARCHAR(10)   NULL,
     CONSTRAINT [PK_NewHireStep] PRIMARY KEY CLUSTERED ([NewHireStepId]),
     CONSTRAINT [FK_NewHireStep_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_NewHireStep_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_NewHireStep_RecordedBy] FOREIGN KEY ([RecordedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
-    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'esa_poster_link', 'job_info', 'safety_info'))
+    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'esa_poster_link', 'esa_poster_open', 'job_info', 'safety_info')),
+    CONSTRAINT [CK_NewHireStep_Method] CHECK ([Method] IS NULL OR [Method] IN ('printed', 'email', 'link')),
+    CONSTRAINT [CK_NewHireStep_RecordedBy] CHECK ([RecordedByUserId] IS NOT NULL OR [StepCode] = 'esa_poster_open')
 );
 GO
 

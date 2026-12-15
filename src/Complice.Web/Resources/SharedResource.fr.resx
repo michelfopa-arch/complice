@@ -516,6 +516,9 @@
   <data name="SignNameRequired" xml:space="preserve">
     <value>Tapez votre nom.</value>
   </data>
+  <data name="SignNameDiffers" xml:space="preserve">
+    <value>Ce nom ne ressemble pas à celui inscrit à votre dossier chez {1} ({0}). S'il s'agit bien de votre nom, appuyez de nouveau sur le bouton pour signer avec ce nom.</value>
+  </data>
   <data name="SignDone" xml:space="preserve">
     <value>Merci, {0}. Votre signature a été enregistrée le {1}.</value>
   </data>
@@ -525,6 +528,18 @@
   <data name="SignReceiptDownload" xml:space="preserve">
     <value>Télécharger votre reçu (PDF)</value>
   </data>
+  <data name="SignReceiptSoFar" xml:space="preserve">
+    <value>Reçu de ce que vous avez signé jusqu'ici (PDF)</value>
+  </data>
+  <data name="SignRightsText" xml:space="preserve">
+    <value>Avant les politiques, {0} vous remet l'affiche sur les normes d'emploi en Ontario. Elle explique vos droits selon la Loi de 2000 sur les normes d'emploi.</value>
+  </data>
+  <data name="SignRightsTextQuebec" xml:space="preserve">
+    <value>La CNESST explique vos droits et vos obligations au travail, notamment en santé et en sécurité.</value>
+  </data>
+  <data name="SignRightsCnesst" xml:space="preserve">
+    <value>CNESST : vos droits et vos obligations au travail</value>
+  </data>
   <data name="SignReceiptText" xml:space="preserve">
     <value>le texte exact (.txt)</value>
   </data>
@@ -532,7 +547,7 @@
     <value>Il indique ce que vous avez signé et quand, avec le texte exact. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
   </data>
   <data name="SignLinkExpired" xml:space="preserve">
-    <value>Ce lien a expiré ou a été remplacé par un plus récent. Demandez à votre employeur de vous en envoyer un nouveau.</value>
+    <value>Ce lien de {0} a expiré. Demandez à {0} de vous en envoyer un nouveau.</value>
   </data>
   <data name="SignLinkUnknown" xml:space="preserve">
     <value>Ce lien ne fonctionne pas. Vérifiez que vous l'avez copié au complet.</value>
@@ -557,6 +572,9 @@
   </data>
   <data name="SignJustSigned" xml:space="preserve">
     <value>Signée : {0}</value>
+  </data>
+  <data name="SignJustSignedShort" xml:space="preserve">
+    <value>Politique {0} signée</value>
   </data>
   <data name="SignAndContinue" xml:space="preserve">
     <value>Signer et continuer</value>
@@ -617,6 +635,12 @@
   </data>
   <data name="ProofTypedName" xml:space="preserve">
     <value>Nom saisi pour signer</value>
+  </data>
+  <data name="ProofTypedNameKept" xml:space="preserve">
+    <value>Nom saisi à la première politique et conservé</value>
+  </data>
+  <data name="ProofNameConfirmed" xml:space="preserve">
+    <value>Nom confirmé pour signer</value>
   </data>
   <data name="ProofPolicy" xml:space="preserve">
     <value>Politique</value>
@@ -2095,7 +2119,46 @@
     <value>Renseignements écrits sur l'emploi</value>
   </data>
   <data name="NewHireStepHint_esa_poster" xml:space="preserve">
-    <value>Remettez une copie de l'affiche la plus récente dans les 30 jours suivant le premier jour. Le courriel de la trousse l'inclut.</value>
+    <value>La Loi de 2000 sur les normes d'emploi (art. 2, par. 5 et 7) prévoit que l'employeur remet à chaque personne employée une copie de la plus récente affiche sur les normes d'emploi dans les 30 jours suivant le début de son emploi. Le guide de l'Ontario mentionne une copie imprimée, une pièce jointe à un courriel ou un lien vers l'affiche, à certaines conditions (accès à un appareil et à une imprimante). Source :</value>
+  </data>
+  <data name="NewHirePosterPathEmail" xml:space="preserve">
+    <value>Le courriel de la trousse contient le lien vers l'affiche en PDF. L'envoi ne la note pas comme remise : notez-la ci-dessous une fois remise.</value>
+  </data>
+  <data name="NewHirePosterPathNoEmail" xml:space="preserve">
+    <value>Sans adresse courriel : le lien de signature et le code QR présentent d'abord l'affiche, et l'ensemble imprimé commence par son lien et son code QR. Notez ci-dessous comment elle a été remise.</value>
+  </data>
+  <data name="NewHirePosterEmailedOn" xml:space="preserve">
+    <value>Affiche envoyée par courriel le {0} (lien vers l'affiche en PDF)</value>
+  </data>
+  <data name="NewHirePosterOpenedOn" xml:space="preserve">
+    <value>Ouverte depuis la page de signature le {0}</value>
+  </data>
+  <data name="NewHirePosterRecordHow" xml:space="preserve">
+    <value>Date de remise, puis comment :</value>
+  </data>
+  <data name="NewHirePosterHowButton_printed" xml:space="preserve">
+    <value>Copie imprimée</value>
+  </data>
+  <data name="NewHirePosterHowButton_email" xml:space="preserve">
+    <value>Pièce jointe à un courriel</value>
+  </data>
+  <data name="NewHirePosterHowButton_link" xml:space="preserve">
+    <value>Lien vers l'affiche</value>
+  </data>
+  <data name="NewHirePosterHow_printed" xml:space="preserve">
+    <value>copie imprimée</value>
+  </data>
+  <data name="NewHirePosterHow_email" xml:space="preserve">
+    <value>pièce jointe à un courriel</value>
+  </data>
+  <data name="NewHirePosterHow_link" xml:space="preserve">
+    <value>lien vers l'affiche</value>
+  </data>
+  <data name="NewHirePosterGivenOn" xml:space="preserve">
+    <value>remise le {0} ({1})</value>
+  </data>
+  <data name="NewHirePosterHowRequired" xml:space="preserve">
+    <value>Choisissez comment l'affiche a été remise.</value>
   </data>
   <data name="NewHireStepHint_job_info" xml:space="preserve">
     <value>À partir de 25 personnes employées : avant le premier jour si possible, remettez par écrit le nom et les coordonnées de l'entreprise, le salaire de départ, la période et le jour de paie, et les heures prévues.</value>
@@ -2122,16 +2185,28 @@
     <value>Trousse d'accueil</value>
   </data>
   <data name="NewHirePackHint" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : l'affiche sur les normes d'emploi et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
+    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
   </data>
   <data name="NewHirePackHintNoPolicy" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : l'affiche sur les normes d'emploi. Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
+    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF). Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
   </data>
-  <data name="NewHirePackSend" xml:space="preserve">
-    <value>Envoyer la trousse</value>
+  <data name="NewHirePackHintAllSigned" xml:space="preserve">
+    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF). Toutes ses politiques sont signées.</value>
+  </data>
+  <data name="NewHirePackSendTo" xml:space="preserve">
+    <value>Envoyer la trousse d'accueil à {0}</value>
   </data>
   <data name="NewHirePackResend" xml:space="preserve">
     <value>Renvoyer la trousse</value>
+  </data>
+  <data name="NewHirePackResendConfirm" xml:space="preserve">
+    <value>Une trousse a été envoyée à {0} le {1}. L'envoyer de nouveau? Le premier lien cessera de fonctionner.</value>
+  </data>
+  <data name="NewHirePackResendYes" xml:space="preserve">
+    <value>L'envoyer de nouveau</value>
+  </data>
+  <data name="NewHirePackResendNo" xml:space="preserve">
+    <value>Annuler</value>
   </data>
   <data name="EmployeePoliciesTitle" xml:space="preserve">
     <value>Politiques et signatures</value>
@@ -2146,7 +2221,10 @@
     <value>{0} fait maintenant partie de votre personnel.</value>
   </data>
   <data name="EmployeeAddedNewHire" xml:space="preserve">
-    <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche. Sa fiche indique quoi lui remettre et à quelle date, avec la trousse d'accueil à envoyer.</value>
+    <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche. Prochaine étape : lui envoyer la trousse d'accueil. Sa fiche indique quoi lui remettre et à quelle date.</value>
+  </data>
+  <data name="EmployeeAddedNewHireNoEmail" xml:space="preserve">
+    <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche, sans adresse courriel. Sa fiche indique quoi lui remettre et à quelle date, avec un lien, un code QR ou un ensemble imprimé à signer.</value>
   </data>
   <data name="EmployeeAddedOpen" xml:space="preserve">
     <value>Ouvrir sa fiche</value>
@@ -2203,7 +2281,7 @@
     <value>Ajoutez une adresse courriel pour envoyer la trousse.</value>
   </data>
   <data name="NewHirePackSent" xml:space="preserve">
-    <value>Trousse envoyée. L'affiche est notée comme remise aujourd'hui.</value>
+    <value>Trousse envoyée à {0}. Le lien vers l'affiche est noté comme envoyé aujourd'hui; notez ci-dessous comment l'affiche a été remise.</value>
   </data>
   <data name="NewHireStepSaved" xml:space="preserve">
     <value>Étape enregistrée.</value>
@@ -2223,14 +2301,26 @@
   <data name="PackEmailIntro" xml:space="preserve">
     <value>Bienvenue chez {0}. Voici ce que la loi nous demande de vous remettre à votre arrivée.</value>
   </data>
+  <data name="PackEmailFirstDay" xml:space="preserve">
+    <value>Votre premier jour : le {0}.</value>
+  </data>
   <data name="PackEmailPosterTitle" xml:space="preserve">
     <value>Vos droits au travail</value>
   </data>
   <data name="PackEmailPosterText" xml:space="preserve">
-    <value>L'affiche du ministère du Travail de l'Ontario explique vos droits selon la Loi sur les normes d'emploi. Consultez-la ou téléchargez-la ici :</value>
+    <value>L'affiche sur les normes d'emploi en Ontario, publiée par le gouvernement de l'Ontario, explique vos droits selon la Loi de 2000 sur les normes d'emploi. Consultez-la ou téléchargez-la (PDF) :</value>
+  </data>
+  <data name="PackEmailPosterPdf_en" xml:space="preserve">
+    <value>Affiche sur les normes d'emploi, version anglaise (PDF)</value>
+  </data>
+  <data name="PackEmailPosterPdf_fr" xml:space="preserve">
+    <value>Affiche sur les normes d'emploi, version française (PDF)</value>
   </data>
   <data name="PackEmailPoliciesTitle" xml:space="preserve">
     <value>Nos politiques à lire et à signer</value>
+  </data>
+  <data name="PackEmailContact" xml:space="preserve">
+    <value>Des questions sur ces documents ou sur votre premier jour? Communiquez directement avec {0}. Complice envoie ce courriel pour {0}; les réponses à cette adresse ne sont pas lues.</value>
   </data>
   <data name="ReminderNewHires" xml:space="preserve">
     <value>Nouvelles embauches</value>
@@ -2256,8 +2346,11 @@
   <data name="NewHirePackHintNoPolicyQuebec" xml:space="preserve">
     <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail. Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
   </data>
+  <data name="NewHirePackHintAllSignedQuebec" xml:space="preserve">
+    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail. Toutes ses politiques sont signées.</value>
+  </data>
   <data name="NewHirePackSentQuebec" xml:space="preserve">
-    <value>Trousse envoyée.</value>
+    <value>Trousse envoyée à {0}.</value>
   </data>
   <data name="PackEmailIntroQuebec" xml:space="preserve">
     <value>Bienvenue chez {0}. Voici de l'information pour vos premiers jours et nos politiques à lire.</value>
@@ -5478,7 +5571,7 @@
     <value>Copié.</value>
   </data>
   <data name="SigningLinkValid" xml:space="preserve">
-    <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il fonctionne une fois, jusqu'au {0}. Complice ne le conserve pas; créez-en un nouveau au besoin.</value>
+    <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il peut être rouvert jusqu'à ce que tout soit signé, au plus tard le {0}. Complice ne le conserve pas : s'il est perdu, créez-en un nouveau (celui-ci continue de fonctionner).</value>
   </data>
   <data name="OtherWaysToSign" xml:space="preserve">
     <value>Autres façons de signer : texto, code QR, papier</value>
@@ -5551,6 +5644,12 @@
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
     <value>Pas d'adresse courriel : montrez-lui un lien ou un code QR pour toutes ses politiques, ou imprimez les politiques avec une seule feuille de signature.</value>
+  </data>
+  <data name="NewHireNoEmailRights" xml:space="preserve">
+    <value>Le lien présente d'abord l'affiche sur les normes d'emploi (PDF). Sur papier, l'ensemble imprimé commence par le lien et le code QR de l'affiche; remettez aussi l'affiche.</value>
+  </data>
+  <data name="NewHireNoEmailRightsQuebec" xml:space="preserve">
+    <value>Le lien et l'ensemble imprimé commencent par la page de la CNESST sur les droits au travail (information à lire).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
     <value>Complice Ontario : règles du travail pour petites entreprises</value>
@@ -5874,10 +5973,10 @@
     <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer au moyen d'un lien que vous lui envoyez par texto, d'un code QR ou sur papier, comme l'explique la page « Personnel sans courriel » de ce guide.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
-    <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec l'affiche sur les normes d'emploi et un lien pour signer chaque politique.</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[NewHirePackSendTo|Sam]] : un seul courriel avec un lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique. L'envoi ne compte pas comme la remise de l'affiche : sur sa page, indiquez en un clic comment vous l'avez remise (imprimée, par courriel ou par lien).</value>
   </data>
   <data name="UgStaffNote3__QC" xml:space="preserve">
-    <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[NewHirePackSendTo|Sam]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
     <value>Une fois vos politiques adoptées, le bouton [[SendAllButton|3]] en haut de la page du personnel envoie à chaque personne un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer.</value>
@@ -6060,7 +6159,7 @@
     <value>Les mêmes boutons se trouvent sur la page de la personne : cliquez sur [[NavEmployees]], puis sur [[EditLink]] à côté de son nom.</value>
   </data>
   <data name="UgNoEmailNote2" xml:space="preserve">
-    <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne une fois, pendant 30 jours, et Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
+    <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne jusqu'à ce que tout soit signé, pendant 30 jours au plus, et Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
     <value>Chaque politique laissée cochée reçoit sa propre signature sur papier, avec la même date et la même copie numérisée. Une signature sur papier paraît toujours comme consignée par vous, jamais comme signature électronique. Conservez la feuille signée et remettez-en une copie à la personne. Pour une signature faite par lien, [[ProofReceiptLink]], sur la page de la personne, permet d'imprimer son reçu ou de l'afficher à l'écran pour qu'elle le photographie.</value>
@@ -6515,6 +6614,21 @@
   <data name="PersonSheetHint" xml:space="preserve">
     <value>Remettez à {0} les politiques à lire ({1}), puis la feuille à parapher et à signer. Enregistrez ensuite la feuille signée dans « Signatures par personne ».</value>
   </data>
+  <data name="PersonSheetPosterOwner" xml:space="preserve">
+    <value>Remettez à {0} une copie de l'affiche sur les normes d'emploi avec ces politiques : imprimez le PDF indiqué à la première page, puis notez sur sa fiche comment elle a été remise.</value>
+  </data>
+  <data name="PersonSheetRightsOwnerQuebec" xml:space="preserve">
+    <value>La première page donne à {0} le lien vers la page de la CNESST sur les droits au travail.</value>
+  </data>
+  <data name="PersonSheetPoster" xml:space="preserve">
+    <value>{0} vous remet une copie de l'affiche sur les normes d'emploi en Ontario avec ces politiques. Elle explique vos droits selon la Loi de 2000 sur les normes d'emploi. Elle est aussi en ligne :</value>
+  </data>
+  <data name="PersonSheetRightsQuebec" xml:space="preserve">
+    <value>La CNESST explique vos droits et vos obligations au travail, notamment en santé et en sécurité. Balayez le code ou tapez l'adresse :</value>
+  </data>
+  <data name="PersonSheetRightsQrAlt" xml:space="preserve">
+    <value>Code QR : {0}</value>
+  </data>
   <data name="PersonSheetColPolicy" xml:space="preserve">
     <value>Politique</value>
   </data>
@@ -6615,10 +6729,19 @@
     <value>Voir les signatures par personne</value>
   </data>
   <data name="SignLinkExpiredRenew" xml:space="preserve">
-    <value>Ce lien a expiré ou a été remplacé par un plus récent.</value>
+    <value>Ce lien de {0} a expiré.</value>
+  </data>
+  <data name="SignLinkReplacedByEmail" xml:space="preserve">
+    <value>{0} vous a envoyé un lien plus récent par courriel.</value>
+  </data>
+  <data name="SignLinkReplacedHint" xml:space="preserve">
+    <value>Utilisez le courriel le plus récent de {0} : ce lien-ci ne fonctionne plus.</value>
   </data>
   <data name="SignRenewButton" xml:space="preserve">
     <value>Demander un nouveau lien</value>
+  </data>
+  <data name="SignRenewNotFound" xml:space="preserve">
+    <value>Vous ne le trouvez pas? Demandez un nouveau lien</value>
   </data>
   <data name="SignRenewDone" xml:space="preserve">
     <value>Si votre adresse courriel est enregistrée, un nouveau lien vous a été envoyé. Sinon, nous avons informé {0} de votre demande.</value>

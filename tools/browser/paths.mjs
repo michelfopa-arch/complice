@@ -447,7 +447,7 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
   check(/équité salariale/i.test(await rules.locator('main').innerText()), 'the Québec rules page does not list pay equity');
   const before = Date.now();
   const page = await signIn(quebecOwner, 'fr');
-  await mailTo(quebecOwner.email, before, /^From: no-reply@quebec\.complice\.local\s*$/m);   // AD-34: sent from the Québec domain
+  await mailTo(quebecOwner.email, before, /^From: Complice <no-reply@quebec\.complice\.local>\s*$/m);   // AD-34: sent from the Québec domain, named "Complice" to owners
   check(page.url().includes('/app/business'), `a new Québec user landed on ${page.url()}`);
   check(await page.locator('input[name="Answers[payroll_2m]"]').count() > 0, 'the Québec set-up does not ask about the $2M payroll');
   await setUpBusiness(page, quebecBusiness, 'fr');
@@ -1049,6 +1049,9 @@ step('Add employees', async () => {
     await page.fill(`${form} #StartedOn`, started);
     await submit(page, `${form} button[type=submit]`);
     person.id = await addedId(page, person.name);
+    if (hire === 'new')
+      check(await page.locator(`[data-added="${person.id}"] [data-added-send-pack]`).count() === 1 && await page.locator('[data-send-all]').count() === 0,
+        `after adding the new hire ${person.name}, the main button does not send the new-hire pack`);
     // QT-01: the next person keeps the choice just made: "already working here" after Dana, "a new hire" after Sam.
     check(await page.isChecked(`${form} #hire-${hire}`), `after adding ${person.name}, the form is not on "${hire}"`);
   }
@@ -1136,6 +1139,29 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     for (let n = 1; n <= 3; n++) {
       check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
       check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
+      if (n === 1) {
+        check(await sign.inputValue('input[name=TypedName]') === '', 'policy 1: the name box is filled in before the person types');
+        // NH-01: one wrong answer; the page comes back on the quiz, with the message read first.
+        let wrong = false;
+        for (const question of await sign.locator('form [id^="q-"]:has(input[type=radio])').all()) {
+          const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
+          const right = answers.find(a => squash(a.prompt) === prompt);
+          check(right, `no right answer found for "${prompt}"`);
+          if (wrong) { await question.getByLabel(right.answer, { exact: true }).check(); continue; }
+          for (const radio of await question.locator('input[type=radio]').all()) {
+            const label = squash(await sign.locator(`label[for="${await radio.getAttribute('id')}"]`).innerText());
+            if (label !== squash(right.answer)) { await radio.check(); wrong = true; break; }
+          }
+        }
+        await sign.check('input[type=checkbox][name=Confirmed]');
+        await sign.fill('input[name=TypedName]', dana.name);
+        await submit(sign, 'main form button[type=submit]');
+        await sign.waitForTimeout(300);
+        check(await sign.locator('[data-quiz-error]').isVisible(), 'a wrong answer shows no message on the quiz');
+        check(await sign.evaluate(() => !!document.activeElement?.closest('[data-quiz-error], #quiz')), 'a wrong answer does not move the focus to the quiz');
+        check(await sign.evaluate(() => { const r = document.getElementById('quiz').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }),
+          'a wrong answer does not show the quiz on the phone');
+      }
       if (n > 1) {
         check(await sign.locator('[data-just-signed]').count() === 1, `policy ${n}: the policy just signed is not named`);
         check(await sign.inputValue('input[name=TypedName]') === dana.name, `policy ${n}: the name typed before is not filled in`);
@@ -1222,9 +1248,40 @@ step('Ask for signatures; the employee signs three policies from one link on a p
 step('Send the new-hire information', async () => {
   const before = Date.now();
   const page = await open(owner.context, `/en/app/employee/${sam.id}`);
+  check(squash(await page.locator('[data-send-pack]').innerText()).includes(sam.name), 'the pack button does not name the new hire');
   await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
   await expectAlert(page, 'info');
-  linkIn(await mailTo(sam.email, before, /\/en\/sign\//), '/en/sign/');
+  const mail = await mailTo(sam.email, before, /\/en\/sign\//);
+  const firstLink = linkIn(mail, '/en/sign/');
+  check(/mlitsd-employment-standards-poster-en/.test(mail.replace(/=\r?\n/g, '')), 'the pack email does not link the poster PDF itself');
+  // NH-04: sending the email is not giving the poster; the owner records how, with one tap.
+  check(await page.locator('[data-poster-emailed]').count() === 1, 'the page does not say the poster link was emailed');
+  check(await page.locator('[data-poster-given]').count() === 1, 'the poster is counted as given because the pack was emailed');
+
+  // The signing page shows the poster through our link, which records the first open.
+  const signPage = await open(owner.context, firstLink);
+  const poster = signPage.locator('[data-rights-link]').first();
+  check(await poster.count() === 1, 'the new hire\'s signing page does not show the poster');
+  const posterHref = new URL(await poster.getAttribute('href'), base).href;
+  const opened = await owner.context.request.get(posterHref, { maxRedirects: 0 });
+  check(opened.status() === 302 && (opened.headers()['location'] ?? '').includes('ontario.ca'), `the poster link ${posterHref} does not lead to the poster on ontario.ca`);
+  await open(owner.context, `/en/app/employee/${sam.id}`);   // open() reuses the tab: back to Sam's page
+  check(await page.locator('[data-poster-opened]').count() === 1, `the first open of the poster through ${posterHref} is not shown`);
+
+  // NH-02: a second pack within a day asks first; the old link then names the business and the newer email.
+  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
+  check(await page.locator('[data-confirm-resend]').isVisible(), 'sending the pack again within a day does not ask first');
+  const again = Date.now();
+  await submit(page, '[data-resend-yes]');
+  await expectAlert(page, 'info');
+  await mailTo(sam.email, again, /\/en\/sign\//);
+  const old = await open(owner.context, firstLink);
+  const replaced = old.locator('[data-link-replaced]');
+  check(await replaced.count() === 1 && (await replaced.innerText()).includes(business), 'the replaced link does not say a newer one was emailed by the business');
+
+  await open(owner.context, `/en/app/employee/${sam.id}`);
+  await submit(page, '[data-poster-method="email"]');
+  check(await page.locator('[data-step="esa_poster"] [data-step-done]').count() === 1, 'recording how the poster was given does not mark it given');
 }, ['Adopt the harassment policy', 'Add employees']);
 
 // Roadmap #87, slice D: "Send all unsigned policies to your staff" from the policies list opens "Signatures by person".

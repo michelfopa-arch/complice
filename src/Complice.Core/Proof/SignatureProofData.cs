@@ -40,6 +40,9 @@ public sealed record SignatureRecord
     /// <summary>The language of the text read.</summary>
     public string Culture { get; init; } = "en";
     public string? TypedName { get; init; }
+    /// <summary>NH-05: "typed" (typed in an empty box), "kept" (typed on an earlier policy of the same link and kept); null
+    /// for an electronic signature made before 2026-12-15, while the box was prefilled (the certificate says "confirmed").</summary>
+    public string? NameEntry { get; init; }
     /// <summary>SHA-256 of the exact text shown, kept with the electronic signature. Null on paper.</summary>
     public byte[]? DocumentHash { get; init; }
     public string? IpAddress { get; init; }

@@ -37,7 +37,7 @@ param(
     [string]$Prefix = "complice-on",
     [string]$Domain = "compliceontario.ca",
     [ValidateSet("ON", "QC")] [string]$Jurisdiction = "ON",
-    [string]$DisplayName = "",   # the sender name; default "Complice Ontario" or "Complice Québec"
+    [string]$DisplayName = "Complice",   # the sender name on every email (NH-07: "Complice", never "Complice Ontario" or "Complice Québec")
     [string[]]$MailExchangers = @(),
     [switch]$Microsoft365,       # Microsoft 365 mailboxes on this domain (the domain is already added to the organization)
     [string]$PrivacyAddress = "", # Legal:PrivacyEmails:<province>, an address at this domain (needs -MailExchangers to be read)
@@ -51,7 +51,6 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-if (-not $DisplayName) { $DisplayName = if ($Jurisdiction -eq "QC") { "Complice Qu$([char]0xE9)bec" } else { "Complice Ontario" } }
 . (Join-Path $PSScriptRoot "azure/AzureNames.ps1")
 
 function Invoke-Az {
@@ -318,6 +317,10 @@ if (-not $SkipEmail) {
         $sender = Invoke-AzQuiet communication email domain sender-username show @emailArgs --sender-username noreply --query name -o tsv --only-show-errors
         if (-not $sender) {
             Invoke-Az communication email domain sender-username create @emailArgs --sender-username noreply --username noreply --display-name $DisplayName | Out-Null
+        }
+        else {
+            # NH-07: Azure Communication Services takes the display name from the sender address, not from each email.
+            Invoke-Az communication email domain sender-username update @emailArgs --sender-username noreply --display-name $DisplayName | Out-Null
         }
         $acs = Invoke-Az communication show --name $n.Communication --resource-group $rg -o json | ConvertFrom-Json
         $linked = @($acs.linkedDomains | Where-Object { $_ })

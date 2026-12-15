@@ -14,7 +14,7 @@ BEGIN
     SELECT [TenantId], [LastSeq], [LastHash] FROM [ops].[ProofChainHead] WHERE [TenantId] = @TenantId;
 
     SELECT [AcknowledgmentId], [TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash],
-           [IpAddress], [UserAgent], [QuizJson], [SigningTokenId]
+           [IpAddress], [UserAgent], [QuizJson], [SigningTokenId], [NameEntry]
     FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
 
     SELECT [PaperSignatureId], [TenantId], [EmployeeId], [AdoptedPolicyId], [SignedOn], [Culture], [FileKey], [FileName],

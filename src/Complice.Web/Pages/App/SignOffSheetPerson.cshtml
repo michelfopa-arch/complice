@@ -14,11 +14,35 @@
         <a href="/@Model.OtherCulture/app/signoffsheet/person/@person.EmployeeId" hreflang="@Model.OtherCulture" data-other-language>@T["PersonSheetOtherLanguage"]</a>
     </div>
     <p class="small text-muted mt-2 mb-0">@T["PersonSheetHint", person.FullName, Model.Policies.Count]</p>
+    @if (Model.Rights.Count > 0)
+    {
+        @* NH-03: on paper too, the rights information comes first; for Ontario the owner hands over the poster itself. *@
+        <p class="small mt-2 mb-0" data-sheet-owner-poster>@T[Model.IsQuebec ? "PersonSheetRightsOwnerQuebec" : "PersonSheetPosterOwner", person.FullName]</p>
+    }
 </div>
+
+@if (Model.Rights.Count > 0)
+{
+    <article class="border rounded p-4 bg-white mb-3" lang="@culture" data-sheet-rights>
+        <p class="text-muted small mb-1">@Model.LegalName</p>
+        <h2 class="h4">@T["PackEmailPosterTitle"]</h2>
+        <p>@T[Model.IsQuebec ? "PersonSheetRightsQuebec" : "PersonSheetPoster", Model.LegalName]</p>
+        <div class="d-flex flex-wrap gap-4">
+            @foreach (var (label, url, qr) in Model.Rights)
+            {
+                <div class="sheet-rights-item">
+                    <img src="@qr" alt="@T["PersonSheetRightsQrAlt", label]" width="140" height="140" class="border bg-white d-block mb-1" />
+                    <div class="small fw-semibold">@label</div>
+                    <div class="small text-break"><a href="@url">@url</a></div>
+                </div>
+            }
+        </div>
+    </article>
+}
 
 @foreach (var (policy, index) in Model.Policies.Select((p, i) => (p, i)))
 {
-    <article class="border rounded p-4 bg-white mb-3 @(index > 0 ? "print-new-page" : "")" lang="@culture" data-sheet-policy="@policy.AdoptedPolicyId">
+    <article class="border rounded p-4 bg-white mb-3 @(index > 0 || Model.Rights.Count > 0 ? "print-new-page" : "")" lang="@culture" data-sheet-policy="@policy.AdoptedPolicyId">
         @if (Model.LogoDataUrl is { } logo)
         {
             <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />

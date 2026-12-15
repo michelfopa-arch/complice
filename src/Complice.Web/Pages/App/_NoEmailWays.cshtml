@@ -4,6 +4,11 @@
    Each policy's page still offers its own link and sheet. *@
 <div data-no-email-ways>
     <p class="small mb-2">@T["NewHireNoEmailWays"]</p>
+    @if (Model.NewHire is not null)
+    {
+        @* NH-03: the link and the printed set carry the rights information first, as the pack email does. *@
+        <p class="small mb-2" data-no-email-rights>@T[Model.IsQuebec ? "NewHireNoEmailRightsQuebec" : "NewHireNoEmailRights"]</p>
+    }
     <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
         <form method="post" asp-page-handler="Link" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-fragment="signing-link">
             <button type="submit" class="btn btn-sm btn-outline-secondary" data-show-link>@T["PersonLinkButton", Model.ToSign.Count]</button>

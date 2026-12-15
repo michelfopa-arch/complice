@@ -516,6 +516,9 @@
   <data name="SignNameRequired" xml:space="preserve">
     <value>Type your name.</value>
   </data>
+  <data name="SignNameDiffers" xml:space="preserve">
+    <value>This does not look like the name {1} has on file for you ({0}). If it is your name, tap the button again to sign with it.</value>
+  </data>
   <data name="SignDone" xml:space="preserve">
     <value>Thank you, {0}. Your signature was recorded on {1}.</value>
   </data>
@@ -525,6 +528,18 @@
   <data name="SignReceiptDownload" xml:space="preserve">
     <value>Download your receipt (PDF)</value>
   </data>
+  <data name="SignReceiptSoFar" xml:space="preserve">
+    <value>Receipt of what you signed so far (PDF)</value>
+  </data>
+  <data name="SignRightsText" xml:space="preserve">
+    <value>Before the policies, {0} gives you the "Employment Standards in Ontario" poster. It explains your rights under the Employment Standards Act, 2000.</value>
+  </data>
+  <data name="SignRightsTextQuebec" xml:space="preserve">
+    <value>The CNESST explains your rights and obligations at work, including health and safety.</value>
+  </data>
+  <data name="SignRightsCnesst" xml:space="preserve">
+    <value>CNESST: your rights and obligations at work (page in French)</value>
+  </data>
   <data name="SignReceiptText" xml:space="preserve">
     <value>the exact text (.txt)</value>
   </data>
@@ -532,7 +547,7 @@
     <value>It shows what you signed and when, with the exact text. Save it, or forward it to a personal address.</value>
   </data>
   <data name="SignLinkExpired" xml:space="preserve">
-    <value>This link has expired or was replaced by a newer one. Ask your employer to send you a new one.</value>
+    <value>This link from {0} has expired. Ask {0} to send you a new one.</value>
   </data>
   <data name="SignLinkUnknown" xml:space="preserve">
     <value>This link does not work. Check that you copied all of it.</value>
@@ -557,6 +572,9 @@
   </data>
   <data name="SignJustSigned" xml:space="preserve">
     <value>Signed: {0}</value>
+  </data>
+  <data name="SignJustSignedShort" xml:space="preserve">
+    <value>Policy {0} signed</value>
   </data>
   <data name="SignAndContinue" xml:space="preserve">
     <value>Sign and continue</value>
@@ -617,6 +635,12 @@
   </data>
   <data name="ProofTypedName" xml:space="preserve">
     <value>Name typed to sign</value>
+  </data>
+  <data name="ProofTypedNameKept" xml:space="preserve">
+    <value>Name typed on the first policy and kept</value>
+  </data>
+  <data name="ProofNameConfirmed" xml:space="preserve">
+    <value>Name confirmed to sign</value>
   </data>
   <data name="ProofPolicy" xml:space="preserve">
     <value>Policy</value>
@@ -2095,7 +2119,46 @@
     <value>Written job information</value>
   </data>
   <data name="NewHireStepHint_esa_poster" xml:space="preserve">
-    <value>Give a copy of the latest poster within 30 days of the first day. The pack email includes it.</value>
+    <value>The Employment Standards Act, 2000 (s. 2(5) and (7)) has employers provide each employee with a copy of the most recent employment standards poster within 30 days of the day they become an employee. Ontario's guide lists a printed copy, an email attachment or a link to the poster as ways to provide it, with conditions (access to a device and a printer). Source:</value>
+  </data>
+  <data name="NewHirePosterPathEmail" xml:space="preserve">
+    <value>The pack email links to the poster PDF. Sending it does not record the poster as given: record it below once it is given.</value>
+  </data>
+  <data name="NewHirePosterPathNoEmail" xml:space="preserve">
+    <value>No email address: the signing link and QR code show the poster first, and the printed set starts with its link and QR code. Record below how it was given.</value>
+  </data>
+  <data name="NewHirePosterEmailedOn" xml:space="preserve">
+    <value>Poster sent by email on {0} (link to the poster PDF)</value>
+  </data>
+  <data name="NewHirePosterOpenedOn" xml:space="preserve">
+    <value>Opened from the signing page on {0}</value>
+  </data>
+  <data name="NewHirePosterRecordHow" xml:space="preserve">
+    <value>Date given, then how:</value>
+  </data>
+  <data name="NewHirePosterHowButton_printed" xml:space="preserve">
+    <value>Printed copy</value>
+  </data>
+  <data name="NewHirePosterHowButton_email" xml:space="preserve">
+    <value>Email attachment</value>
+  </data>
+  <data name="NewHirePosterHowButton_link" xml:space="preserve">
+    <value>Link to the poster</value>
+  </data>
+  <data name="NewHirePosterHow_printed" xml:space="preserve">
+    <value>printed copy</value>
+  </data>
+  <data name="NewHirePosterHow_email" xml:space="preserve">
+    <value>email attachment</value>
+  </data>
+  <data name="NewHirePosterHow_link" xml:space="preserve">
+    <value>link to the poster</value>
+  </data>
+  <data name="NewHirePosterGivenOn" xml:space="preserve">
+    <value>given on {0} ({1})</value>
+  </data>
+  <data name="NewHirePosterHowRequired" xml:space="preserve">
+    <value>Choose how the poster was given.</value>
   </data>
   <data name="NewHireStepHint_job_info" xml:space="preserve">
     <value>With 25 or more employees: before the first day if possible, give in writing your business name and contact details, the starting pay, the pay period and pay day, and the expected hours.</value>
@@ -2122,16 +2185,28 @@
     <value>New-hire pack</value>
   </data>
   <data name="NewHirePackHint" xml:space="preserve">
-    <value>One email to the employee, in their language: the employment standards poster and a link to sign each policy they have not signed ({0}).</value>
+    <value>One email to the employee, in their language: the link to the employment standards poster (PDF) and a link to sign each policy they have not signed ({0}).</value>
   </data>
   <data name="NewHirePackHintNoPolicy" xml:space="preserve">
-    <value>One email to the employee, in their language: the employment standards poster. No policy to sign yet: adopt one first.</value>
+    <value>One email to the employee, in their language: the link to the employment standards poster (PDF). No policy to sign yet: adopt one first.</value>
   </data>
-  <data name="NewHirePackSend" xml:space="preserve">
-    <value>Email the pack</value>
+  <data name="NewHirePackHintAllSigned" xml:space="preserve">
+    <value>One email to the employee, in their language: the link to the employment standards poster (PDF). All their policies are signed.</value>
+  </data>
+  <data name="NewHirePackSendTo" xml:space="preserve">
+    <value>Send the new-hire pack to {0}</value>
   </data>
   <data name="NewHirePackResend" xml:space="preserve">
     <value>Email the pack again</value>
+  </data>
+  <data name="NewHirePackResendConfirm" xml:space="preserve">
+    <value>A pack was emailed to {0} on {1}. Send it again? The first link will stop working.</value>
+  </data>
+  <data name="NewHirePackResendYes" xml:space="preserve">
+    <value>Send it again</value>
+  </data>
+  <data name="NewHirePackResendNo" xml:space="preserve">
+    <value>Cancel</value>
   </data>
   <data name="EmployeePoliciesTitle" xml:space="preserve">
     <value>Policies and signatures</value>
@@ -2146,7 +2221,10 @@
     <value>{0} added to your staff.</value>
   </data>
   <data name="EmployeeAddedNewHire" xml:space="preserve">
-    <value>{0} added as a new hire. Their page shows what to give them and by when, with the new-hire pack to email.</value>
+    <value>{0} added as a new hire. Next: send them the new-hire pack. Their page shows what to give them and by when.</value>
+  </data>
+  <data name="EmployeeAddedNewHireNoEmail" xml:space="preserve">
+    <value>{0} added as a new hire, without an email address. Their page shows what to give them and by when, with a link, a QR code or a printed set to sign.</value>
   </data>
   <data name="EmployeeAddedOpen" xml:space="preserve">
     <value>Open their page</value>
@@ -2203,7 +2281,7 @@
     <value>Add an email address to send the pack.</value>
   </data>
   <data name="NewHirePackSent" xml:space="preserve">
-    <value>Pack sent. The poster is marked as given today.</value>
+    <value>Pack emailed to {0}. The poster link is noted as emailed today; record below how the poster was given.</value>
   </data>
   <data name="NewHireStepSaved" xml:space="preserve">
     <value>Step saved.</value>
@@ -2223,14 +2301,26 @@
   <data name="PackEmailIntro" xml:space="preserve">
     <value>Welcome to {0}. Here is what the law asks us to give you when you start.</value>
   </data>
+  <data name="PackEmailFirstDay" xml:space="preserve">
+    <value>Your first day: {0}.</value>
+  </data>
   <data name="PackEmailPosterTitle" xml:space="preserve">
     <value>Your rights at work</value>
   </data>
   <data name="PackEmailPosterText" xml:space="preserve">
-    <value>The Ontario Ministry of Labour poster explains your rights under the Employment Standards Act. Read or download it here:</value>
+    <value>The "Employment Standards in Ontario" poster, published by the Government of Ontario, explains your rights under the Employment Standards Act, 2000. Open or download it (PDF):</value>
+  </data>
+  <data name="PackEmailPosterPdf_en" xml:space="preserve">
+    <value>Employment standards poster, English (PDF)</value>
+  </data>
+  <data name="PackEmailPosterPdf_fr" xml:space="preserve">
+    <value>Employment standards poster, French (PDF)</value>
   </data>
   <data name="PackEmailPoliciesTitle" xml:space="preserve">
     <value>Our policies to read and sign</value>
+  </data>
+  <data name="PackEmailContact" xml:space="preserve">
+    <value>Questions about these documents or your first day? Contact {0} directly. Complice sends this email for {0}; replies to this address are not read.</value>
   </data>
   <data name="ReminderNewHires" xml:space="preserve">
     <value>New employees</value>
@@ -2256,8 +2346,11 @@
   <data name="NewHirePackHintNoPolicyQuebec" xml:space="preserve">
     <value>One email to the employee, in their language: a link to the CNESST page on workers' rights. No policy to sign yet: adopt one first.</value>
   </data>
+  <data name="NewHirePackHintAllSignedQuebec" xml:space="preserve">
+    <value>One email to the employee, in their language: a link to the CNESST page on workers' rights. All their policies are signed.</value>
+  </data>
   <data name="NewHirePackSentQuebec" xml:space="preserve">
-    <value>Pack sent.</value>
+    <value>Pack emailed to {0}.</value>
   </data>
   <data name="PackEmailIntroQuebec" xml:space="preserve">
     <value>Welcome to {0}. Here is information for your first days and our policies to read.</value>
@@ -5478,7 +5571,7 @@
     <value>Copied.</value>
   </data>
   <data name="SigningLinkValid" xml:space="preserve">
-    <value>Send it only to this person: anyone holding the link can sign in their name. It works once, until {0}. Complice does not keep it; make a new one if you need it again.</value>
+    <value>Send it only to this person: anyone holding the link can sign in their name. It can be opened again until everything is signed, at the latest on {0}. Complice does not keep it: if it is lost, make a new one (this one keeps working).</value>
   </data>
   <data name="OtherWaysToSign" xml:space="preserve">
     <value>Other ways to sign: text message, QR code, paper</value>
@@ -5551,6 +5644,12 @@
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
     <value>No email address: show them one link or QR code for all their policies, or print the policies with one sign-off sheet.</value>
+  </data>
+  <data name="NewHireNoEmailRights" xml:space="preserve">
+    <value>The link opens the employment standards poster first (PDF). On paper, the printed set starts with the poster's link and QR code; hand over the poster too.</value>
+  </data>
+  <data name="NewHireNoEmailRightsQuebec" xml:space="preserve">
+    <value>The link and the printed set start with the CNESST page on workers' rights (information to read).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
     <value>Complice Ontario: workplace rules for small businesses</value>
@@ -5874,10 +5973,10 @@
     <value>No email address? Add the person anyway: they can sign from a link you text them, a QR code or on paper, as the page “Staff without email” of this guide shows.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
-    <value>For a new hire with an email address, their page offers [[NewHirePackSend]]: one email with the employment standards poster and a link to sign each policy.</value>
+    <value>Right after you add a new hire with an email address, the main button is [[NewHirePackSendTo|Sam]]: one email with a link to the employment standards poster (PDF) and a link to sign each policy. Sending it does not count as giving the poster: on their page, record how you gave it (printed, by email or by link) with one click.</value>
   </data>
   <data name="UgStaffNote3__QC" xml:space="preserve">
-    <value>For a new hire with an email address, their page offers [[NewHirePackSend]]: one email with a link to the CNESST page on rights at work and a link to sign each policy.</value>
+    <value>Right after you add a new hire with an email address, the main button is [[NewHirePackSendTo|Sam]]: one email with a link to the CNESST page on rights at work and a link to sign each policy.</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
     <value>Once your policies are adopted, the button [[SendAllButton|3]] at the top of the staff page sends each person one email with one link for all the policies they have to sign.</value>
@@ -6060,7 +6159,7 @@
     <value>The same buttons are on the person's page: click [[NavEmployees]], then [[EditLink]] next to their name.</value>
   </data>
   <data name="UgNoEmailNote2" xml:space="preserve">
-    <value>Send a link only to its person: anyone holding it can sign in their name. It works once, for 30 days, and Complice does not keep it: make a new one if needed.</value>
+    <value>Send a link only to its person: anyone holding it can sign in their name. It works until everything is signed, for 30 days at most, and Complice does not keep it: make a new one if needed.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
     <value>Each policy left checked gets its own paper signature, with the same date and the same scan. A paper signature always shows as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet and give the person a copy. For a signature made by link, [[ProofReceiptLink]] on the person's page prints their receipt, or shows it on screen for them to photograph.</value>
@@ -6515,6 +6614,21 @@
   <data name="PersonSheetHint" xml:space="preserve">
     <value>Give {0} the policies to read ({1}), then the sheet to initial and sign. Record the signed sheet afterwards on Signatures by person.</value>
   </data>
+  <data name="PersonSheetPosterOwner" xml:space="preserve">
+    <value>Give {0} a copy of the employment standards poster with these policies: print the PDF shown on the first page, then record on their page how it was given.</value>
+  </data>
+  <data name="PersonSheetRightsOwnerQuebec" xml:space="preserve">
+    <value>The first page gives {0} the link to the CNESST page on workers' rights.</value>
+  </data>
+  <data name="PersonSheetPoster" xml:space="preserve">
+    <value>{0} gives you a copy of the "Employment Standards in Ontario" poster with these policies. It explains your rights under the Employment Standards Act, 2000. It is also online:</value>
+  </data>
+  <data name="PersonSheetRightsQuebec" xml:space="preserve">
+    <value>The CNESST explains your rights and obligations at work, including health and safety. Scan the code or type the address:</value>
+  </data>
+  <data name="PersonSheetRightsQrAlt" xml:space="preserve">
+    <value>QR code: {0}</value>
+  </data>
   <data name="PersonSheetColPolicy" xml:space="preserve">
     <value>Policy</value>
   </data>
@@ -6615,10 +6729,19 @@
     <value>Open Signatures by person</value>
   </data>
   <data name="SignLinkExpiredRenew" xml:space="preserve">
-    <value>This link has expired or was replaced by a newer one.</value>
+    <value>This link from {0} has expired.</value>
+  </data>
+  <data name="SignLinkReplacedByEmail" xml:space="preserve">
+    <value>{0} emailed you a newer link.</value>
+  </data>
+  <data name="SignLinkReplacedHint" xml:space="preserve">
+    <value>Use the latest email from {0}: this link no longer works.</value>
   </data>
   <data name="SignRenewButton" xml:space="preserve">
     <value>Ask for a new link</value>
+  </data>
+  <data name="SignRenewNotFound" xml:space="preserve">
+    <value>Can't find it? Ask for a new link</value>
   </data>
   <data name="SignRenewDone" xml:space="preserve">
     <value>If we have your email address, a new link is on its way. Otherwise, we told {0}.</value>

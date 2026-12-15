@@ -65,7 +65,9 @@ public static class ProofDocument
             new(t("ProofBusiness"), r.LegalName),
             new(t("ProofEmployee"), r.EmployeeName),
         };
-        if (r.TypedName is { } typed) facts.Add(new(t("ProofTypedName"), typed));
+        // NH-05: only a name typed in an empty box is "typed"; signatures made while the box was prefilled say "confirmed".
+        if (r.TypedName is { } typed)
+            facts.Add(new(t(r.NameEntry switch { "typed" => "ProofTypedName", "kept" => "ProofTypedNameKept", _ => "ProofNameConfirmed" }), typed));
         facts.Add(new(t("ProofPolicy"), r.Title(culture)));
         facts.Add(new(t("ProofVersion"), r.IsOwnPolicy ? t("ProofVersionOwn") : t("ProofVersionTemplate", r.TemplateCode, r.VersionLabel ?? "")));
         facts.Add(new(t("ProofAdoptedOn"), LongDate.Format(r.AdoptedOn, culture)));

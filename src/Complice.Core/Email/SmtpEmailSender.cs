@@ -12,7 +12,9 @@ public sealed class SmtpEmailSender(SmtpOptions options, string from) : IEmailSe
 {
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
-        using var mail = new MailMessage(message.From ?? from, message.To) { Subject = message.Subject, Body = message.TextBody };
+        // NH-07: the display name ("{Business} via Complice"); MailAddress encodes it.
+        var sender = new MailAddress(message.From ?? from, message.FromName, System.Text.Encoding.UTF8);
+        using var mail = new MailMessage(sender, new MailAddress(message.To)) { Subject = message.Subject, Body = message.TextBody };
         mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, null, MediaTypeNames.Text.Html));
         if (message.ListUnsubscribeUrl is not null)
         {

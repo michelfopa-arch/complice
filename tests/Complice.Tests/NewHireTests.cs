@@ -188,7 +188,10 @@ public class NewHireDataTests : IAsyncLifetime
             Assert.True(Assert.Single(queued));
         }
         var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
-        Assert.Equal((Today, Today), (DateOnly.FromDateTime(hire.PackSentOn!.Value), DateOnly.FromDateTime(hire.EsaPosterOn!.Value)));
+        // NH-04: the email linked to the poster; it is not recorded as given.
+        Assert.Equal((Today, Today), (DateOnly.FromDateTime(hire.PackSentOn!.Value), DateOnly.FromDateTime(hire.EsaPosterLinkOn!.Value)));
+        Assert.Null(hire.EsaPosterOn);
+        Assert.True(hire.PackSentUtc > DateTime.UtcNow.AddMinutes(-5));
         // Roadmap #87: one per-person link, emailed, with the address it went to.
         var bundle = (await _employees.GetSigningBundleAsync(first))!;
         Assert.Equal(("ok", true), (bundle.LinkStatus, bundle.IsPerPerson));
@@ -203,7 +206,9 @@ public class NewHireDataTests : IAsyncLifetime
         // Sending again replaces the unused link.
         var second = LoginCodes.GenerateLinkToken();
         Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, second));
-        Assert.NotEqual("ok", (await _employees.GetSigningBundleAsync(first))?.LinkStatus);
+        var replaced = (await _employees.GetSigningBundleAsync(first))!;
+        Assert.Equal(("expired", true), (replaced.LinkStatus, replaced.NewerLinkEmailed));   // NH-02: the old page says a newer email came
+        Assert.False((await _employees.GetSigningBundleAsync(second))!.NewerLinkEmailed);
 
         // Once signed, the policy is no longer in the pack, and no link is made.
         var page = (await _employees.GetSigningBundleAsync(second))!;
@@ -291,5 +296,58 @@ public class NewHireDataTests : IAsyncLifetime
                 new { TenantId = _tenantId });
 
         Assert.Equal(SendPackStatus.PlanRequired, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+    }
+
+    [Fact]   // NH-04: the poster is "given" only when the owner says how; opening it through our link is recorded once.
+    public async Task The_poster_is_given_only_when_the_owner_records_how_and_the_first_open_is_kept()
+    {
+        var ann = await HireAsync("Ann");
+        var token = LoginCodes.GenerateLinkToken();
+        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, token)).Status);
+        Assert.Contains(NewHireSteps.EsaPoster, Assert.Single(await _newHires.OpenAsync(_tenantId, "ON", jobInfoApplies: false)).Open.Select(t => t.StepCode));
+
+        var link = (await _employees.GetSigningBundleAsync(token))!;   // as the signing page does
+        await _newHires.PosterOpenedAsync(link.TenantId, link.EmployeeId);
+        await _newHires.PosterOpenedAsync(link.TenantId, link.EmployeeId);   // a second open is not recorded
+        await using (var connection = await Connections.OpenForTenantAsync(_tenantId))
+        {
+            var opens = await connection.QueryAsync<int?>(
+                "SELECT RecordedByUserId FROM tenant.NewHireStep WHERE TenantId = @T AND EmployeeId = @E AND StepCode = 'esa_poster_open'", new { T = _tenantId, E = ann });
+            Assert.Null(Assert.Single(opens));   // once, and by no user: the person opened it
+        }
+        var opened = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
+        Assert.Equal((Today, (DateTime?)null), (DateOnly.FromDateTime(opened.EsaPosterOpenedOn!.Value), opened.EsaPosterOn));
+
+        Assert.False(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.EsaPoster, Today, method: "fax"));
+        Assert.True(await _newHires.RecordStepAsync(_tenantId, _userId, ann, NewHireSteps.EsaPoster, Today, method: "printed"));
+        var given = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
+        Assert.Equal((Today, "printed"), (DateOnly.FromDateTime(given.EsaPosterOn!.Value), given.EsaPosterMethod));
+        Assert.Empty(await _newHires.OpenAsync(_tenantId, "ON", jobInfoApplies: false));
+    }
+
+    [Fact]   // NH-07: the pack email is sent for the business (its name becomes "{Business} via Complice").
+    public async Task The_pack_email_names_the_business_as_its_sender()
+    {
+        var ann = await HireAsync("Ann");
+        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+        await using var connection = await Connections.OpenAsync();
+        Assert.Equal("New Hire Test", await connection.QuerySingleAsync<string>(
+            "SELECT FromName FROM ops.EmailOutbox WHERE ToAddress = @To", new { To = Email("ann") }));
+    }
+
+    [Fact]   // NH-03: the signing page shows a new hire's rights first, whatever way the link came; not to staff already there.
+    public async Task The_signing_link_of_a_new_hire_shows_their_rights()
+    {
+        var ann = await HireAsync("Ann", started: Today.AddDays(6));
+        var token = LoginCodes.GenerateLinkToken();
+        Assert.Equal(SignatureActionStatus.Done, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, null, ann, token)).Status);
+        var bundle = (await _employees.GetSigningBundleAsync(token))!;
+        Assert.True(bundle.ShowsRights(Today));
+        Assert.False(bundle.ShowsRights(Today.AddDays(6 + NewHireData.EsaPosterDays + 1)));
+
+        var old = await HireAsync("Olga", started: Today.AddYears(-3));
+        var oldToken = LoginCodes.GenerateLinkToken();
+        Assert.Equal(SignatureActionStatus.Done, (await _employees.CreateSigningLinkAsync(_tenantId, _userId, null, old, oldToken)).Status);
+        Assert.False((await _employees.GetSigningBundleAsync(oldToken))!.ShowsRights(Today));
     }
 }

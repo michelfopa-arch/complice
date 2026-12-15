@@ -18,7 +18,7 @@ namespace Complice.Web.Pages;
 /// </summary>
 [EnableRateLimiting("signing")]
 public class SignModel(
-    EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
+    EmployeeData employees, NewHireData newHires, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
     Complice.Core.Email.OutboxSignal outbox, Complice.Core.Proof.SignatureProofData proof, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
@@ -28,6 +28,8 @@ public class SignModel(
     [BindProperty(SupportsGet = true, Name = "done")] public int? DoneId { get; set; }
     [BindProperty] public bool Confirmed { get; set; }
     [BindProperty] public string? TypedName { get; set; }
+    /// <summary>NH-05: the name the person already chose to keep after "this does not look like the name on file".</summary>
+    [BindProperty] public string? NameChecked { get; set; }
     /// <summary>The template code of the policy the form showed: finds the new adoption if it was adopted again meanwhile.</summary>
     [BindProperty(Name = "code")] public string? PostedCode { get; set; }
     /// <summary>The SHA-256 (hex) of the text the form showed: a signature is refused when the text changed since.</summary>
@@ -47,6 +49,10 @@ public class SignModel(
     public IReadOnlyList<string> WrongAnswers { get; private set; } = [];
     /// <summary>The text changed while the person was reading: the new text is shown with a notice.</summary>
     public bool TextChanged { get; private set; }
+    /// <summary>NH-05: the name typed shares nothing with the name on file; the page asks once, and signing again keeps it.</summary>
+    public bool NameDiffers { get; private set; }
+    /// <summary>NH-01: after a refused try, the part of the form to show and focus: "quiz", "confirm" or "name".</summary>
+    public string? FocusOn { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     /// <summary>The policies of a per-person link: signed through it, then still to sign. Empty for a one-policy link.</summary>
@@ -74,7 +80,9 @@ public class SignModel(
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         await LoadAsync(PolicyId, cancellationToken);
-        TypedName ??= Link?.LastTypedName ?? Link?.FullName;
+        // NH-05: the box starts empty: the person types their own name. On a later policy of the same link it starts with
+        // what this person typed on the earlier one; never with the name the owner entered.
+        TypedName ??= Link?.LastTypedName;
         return Page();
     }
 
@@ -103,27 +111,43 @@ public class SignModel(
             return Page();
         }
 
-        if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
-        var name = TypedName?.Trim() ?? "";
-        if (name.Length == 0) ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+        var name = string.Join(' ', (TypedName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
         WrongAnswers = PolicyQuiz.Wrong(Questions, Answers);
         if (WrongAnswers.Count > 0) ModelState.AddModelError(nameof(Answers), t[Answers.Count < Questions.Count ? "SignQuizAnswerAll" : "SignQuizTryAgain"]);
+        if (!Confirmed) ModelState.AddModelError(nameof(Confirmed), t["SignConfirmRequired"]);
+        if (name.Length == 0) ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+        // NH-01: the page comes back at the first thing to fix, in the order of the form.
+        FocusOn = WrongAnswers.Count > 0 ? "quiz" : !Confirmed ? "confirm" : name.Length == 0 ? "name" : null;
         if (!ModelState.IsValid) return Page();
+        // NH-05: a name with nothing in common with the name on file is asked about once; signing again keeps it.
+        if (!TypedNames.Resembles(name, link.FullName) && !string.Equals(NameChecked, name, StringComparison.Ordinal))
+        {
+            NameDiffers = true;
+            NameChecked = name;
+            FocusOn = "name";
+            return Page();
+        }
 
         // The hash covers exactly the text this page showed, in this language.
         var text = TemplateRenderer.ToPlainText(Document);
-        var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
+        var typed = name[..Math.Min(name.Length, 200)];
+        // NH-05: "kept" when the name is the one this person typed on an earlier policy of this link (the box started
+        // with it); "typed" when they typed it in the empty box, or changed it.
+        var nameEntry = link.LastTypedName is { } earlier && string.Equals(earlier, typed, StringComparison.Ordinal) ? "kept" : "typed";
+        var result = await employees.SignAsync(link.TenantId, Token, typed, Culture, text,
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
             Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
             current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken,
-            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId);
+            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId, nameEntry: nameEntry);
         switch (result)
         {
             case SignStatus.QuizNotPassed:
                 ModelState.AddModelError(nameof(Answers), t["SignQuizTryAgain"]);
+                FocusOn = "quiz";
                 return Page();
             case SignStatus.NameRequired:
                 ModelState.AddModelError(nameof(TypedName), t["SignNameRequired"]);
+                FocusOn = "name";
                 return Page();
             case SignStatus.TextChanged:
                 await LoadAsync(current.AdoptedPolicyId, cancellationToken);
@@ -152,6 +176,28 @@ public class SignModel(
         var signed = (await proof.ForLinkAsync(Token, cancellationToken))?.FirstOrDefault(s => s.Record.AdoptedPolicyId == policy);
         return signed is null ? NotFound() : ProofFiles.Text(this, signed);
     }
+
+    /// <summary>
+    /// NH-04: the Ontario employment standards poster, opened from the signing page. Records the first open for the
+    /// owner ("opened on {date}"; never "given") and sends the person to the PDF on ontario.ca. Only the signing page
+    /// links here, not the email, so a mail scanner that follows links does not record an open. Any link that
+    /// exists may record it, even past its date (the person still gets the poster).
+    /// </summary>
+    public async Task<IActionResult> OnGetPosterAsync(string? doc, CancellationToken cancellationToken)
+    {
+        var url = doc == "fr" ? NewHirePackEmail.EsaPosterPdfFr : NewHirePackEmail.EsaPosterPdfEn;
+        if (await employees.GetSigningBundleAsync(Token, cancellationToken) is { JurisdictionCode: "ON" } link)
+            await newHires.PosterOpenedAsync(link.TenantId, link.EmployeeId, cancellationToken);
+        return Redirect(url);
+    }
+
+    /// <summary>NH-03: a new hire's rights, shown first on the page: the Ontario poster PDFs (English, and French for a
+    /// French reader; opened through <see cref="OnGetPosterAsync"/>) or the CNESST page (information, not a required step).</summary>
+    public IReadOnlyList<(string Label, string Url)> Rights => Link is { } link && link.ShowsRights(OntarioClock.Today)
+        ? link.JurisdictionCode == "QC"
+            ? [(t["SignRightsCnesst"].Value, NewHirePackEmail.QuebecRightsUrl)]
+            : NewHirePackEmail.EsaPosters(Culture).Select(p => (t["PackEmailPosterPdf_" + p.Language].Value, ReceiptUrl("Poster") + "&doc=" + p.Language)).ToList()
+        : [];
 
     /// <summary>After signing through a one-policy link: a per-person link for the rest, then its page (roadmap #87).</summary>
     public async Task<IActionResult> OnPostContinueAsync(CancellationToken cancellationToken)

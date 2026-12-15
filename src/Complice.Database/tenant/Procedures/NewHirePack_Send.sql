@@ -45,8 +45,9 @@ BEGIN
     END;
 
     -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
-    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
+    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId),
+            (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
 
     INSERT INTO [tenant].[NewHireStep] ([TenantId], [EmployeeId], [StepCode], [DoneOn], [RecordedByUserId])
     SELECT @TenantId, @EmployeeId, s.[StepCode], @Today, @ActorUserId

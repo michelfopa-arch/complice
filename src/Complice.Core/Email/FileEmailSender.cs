@@ -18,11 +18,17 @@ public sealed class FileEmailSender : IEmailSender
         Directory.CreateDirectory(_folder);
     }
 
+    /// <summary>The From header, with the display name encoded (RFC 2047) when there is one (NH-07).</summary>
+    public static string FromHeader(string? name, string address) =>
+        name is null ? address
+        : name.All(c => char.IsAsciiLetterOrDigit(c) || c == ' ') ? $"{name} <{address}>"   // a plain name as it is, such as "Complice"
+        : $"=?utf-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(name))}?= <{address}>";
+
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
         var boundary = "complice-" + Guid.NewGuid().ToString("N");
         var eml = new StringBuilder()
-            .AppendLine($"From: {message.From ?? _from}")
+            .AppendLine($"From: {FromHeader(message.FromName, message.From ?? _from)}")
             .AppendLine($"To: {message.To}")
             .AppendLine($"Subject: =?utf-8?B?{Convert.ToBase64String(Encoding.UTF8.GetBytes(message.Subject))}?=")
             .AppendLine($"Date: {DateTimeOffset.UtcNow:R}")

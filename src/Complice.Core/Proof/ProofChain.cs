@@ -51,6 +51,8 @@ public sealed class AcknowledgmentRow
     public string? UserAgent { get; init; }
     public string? QuizJson { get; init; }
     public int? SigningTokenId { get; init; }
+    /// <summary>NH-05: "typed" or "kept"; null before 2026-12-15. In the canonical form only when set.</summary>
+    public string? NameEntry { get; init; }
 }
 
 /// <summary>A signature on paper (tenant.PaperSignature).</summary>
@@ -176,9 +178,13 @@ public static class ProofChain
         e.Action, e.SubjectKind, Int(e.SubjectId), Int(e.EmployeeId), e.Detail, Int(e.RecordId), Bit(e.EmployerSignedIn),
         Hex(e.RecordHash));
 
-    public static string AcknowledgmentCanonical(AcknowledgmentRow a) => Canonical(
-        Version, "acknowledgment", Int(a.AcknowledgmentId), Int(a.TenantId), Int(a.EmployeeId), Int(a.AdoptedPolicyId),
-        Time(a.SignedUtc), a.TypedName, a.Culture, Hex(a.DocumentHash), a.IpAddress, a.UserAgent, a.QuizJson, Int(a.SigningTokenId));
+    /// <summary>NameEntry (NH-05) is a last field only when set, so the signatures made before keep their form.</summary>
+    public static string AcknowledgmentCanonical(AcknowledgmentRow a)
+    {
+        string?[] fields = [Version, "acknowledgment", Int(a.AcknowledgmentId), Int(a.TenantId), Int(a.EmployeeId), Int(a.AdoptedPolicyId),
+            Time(a.SignedUtc), a.TypedName, a.Culture, Hex(a.DocumentHash), a.IpAddress, a.UserAgent, a.QuizJson, Int(a.SigningTokenId)];
+        return Canonical(a.NameEntry is null ? fields : [.. fields, a.NameEntry]);
+    }
 
     /// <summary>A paper signature as recorded (its removal is a separate form).</summary>
     public static string PaperCanonical(PaperSignatureRow p) => Canonical(
