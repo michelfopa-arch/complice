@@ -34,4 +34,18 @@ public static class ToolComparison
             ("PrGovSourceOnHarassment", "https://www.ontario.ca/page/code-practice-address-workplace-harassment"),
             ("PrGovSourceOnTraining", "https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training"),
         ];
+
+    /// <summary>
+    /// Ontario only (roadmap #91): the free Business Safety Portal of the Canadian Centre for Occupational Health and
+    /// Safety, free for WSIB-registered businesses. The pricing page says only what these two official pages say, as
+    /// read on <see cref="OntarioPortalCheckedOn"/> (docs/legal-review.md).
+    /// </summary>
+    public static IReadOnlyList<(string LabelKey, string Url)> OntarioPortalSources { get; } =
+    [
+        ("PrPortalSourceCcohs", "https://www.ccohs.ca/products/business-portal"),
+        ("PrPortalSourceWsib", "https://www.wsib.ca/en/businesses/health-and-safety/sign-business-safety-portal"),
+    ];
+
+    /// <summary>The day the portal's official pages were last read; the page shows it.</summary>
+    public static readonly DateOnly OntarioPortalCheckedOn = new(2026, 12, 15);
 }

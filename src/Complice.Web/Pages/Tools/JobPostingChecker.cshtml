@@ -98,7 +98,7 @@
         <section class="mt-5 p-4 rounded bg-brand-soft">
             <h2 class="h5">@T["JobCheckCtaTitle"]</h2>
             <p>@T["JobCheckCtaText"]</p>
-            <a class="btn text-white bg-brand" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["JobCheckCtaButton"]</a>
+            <a class="btn text-white bg-brand" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-trial="true">@T["JobCheckCtaButton"]</a>
         </section>
 
         @await Component.InvokeAsync("Related", new { tool = "/Tools/JobPostingChecker" })

@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Tagline" xml:space="preserve">
-    <value>Votre complice en conformité pour les employeurs de l'{0}.</value>
-  </data>
   <data name="NavSignIn" xml:space="preserve">
     <value>Se connecter</value>
   </data>
@@ -5085,7 +5082,7 @@
     <value>Quand nous mettons à jour un modèle à la suite d&apos;un changement de la loi, vous recevez la nouvelle version; seule une politique dont le texte a changé est signée de nouveau</value>
   </data>
   <data name="CmpSignaturesGov" xml:space="preserve">
-    <value>Non : vous imprimez, faites signer et classez</value>
+    <value>Non : vous imprimez, faites signer et classez (sur papier, ou dans l&apos;espace en ligne du portail gratuit du CCHST)</value>
   </data>
   <data name="CmpSignaturesTemplates" xml:space="preserve">
     <value>Rarement</value>
@@ -6325,5 +6322,56 @@
   </data>
   <data name="PersonOnePolicyAtATime" xml:space="preserve">
     <value>Ou une politique à la fois :</value>
+  </data>
+  <data name="HomeHeadline" xml:space="preserve">
+    <value>Vos politiques obligatoires, signées par votre personnel, avec la preuve</value>
+  </data>
+  <data name="HomeGetPolicies" xml:space="preserve">
+    <value>Politiques sur le harcèlement au travail, sur la violence au travail, et de santé et de sécurité : remplies à partir de vos réponses</value>
+  </data>
+  <data name="HomeGetPolicies__QC" xml:space="preserve">
+    <value>Politique contre le harcèlement, plan d&apos;action ou programme de prévention, politique de la Loi 25 : remplis à partir de vos réponses</value>
+  </data>
+  <data name="HomeGetSign" xml:space="preserve">
+    <value>Votre personnel signe sur son téléphone à partir d&apos;un lien : sans compte ni mot de passe</value>
+  </data>
+  <data name="HomeGetBinder" xml:space="preserve">
+    <value>La preuve de chaque signature, réunie dans un seul cahier PDF</value>
+  </data>
+  <data name="HomeOffer" xml:space="preserve">
+    <value>À partir de {0}. Aucun contrat : annulez en ligne en tout temps. Essai gratuit de {1} jours, sans carte de crédit.</value>
+  </data>
+  <data name="SignInTrialTitle" xml:space="preserve">
+    <value>Commencez votre essai gratuit de {0} jours</value>
+  </data>
+  <data name="SignInTrialLead" xml:space="preserve">
+    <value>Aucune carte de crédit. Aucun contrat.</value>
+  </data>
+  <data name="SignInTrialIntro" xml:space="preserve">
+    <value>Entrez votre courriel : nous vous envoyons un code à 6 chiffres, sans mot de passe. Ensuite, nommez votre entreprise, et votre essai commence. Vous avez déjà un compte? Le même courriel vous connecte.</value>
+  </data>
+  <data name="PrPortalTitle" xml:space="preserve">
+    <value>Le portail gratuit Business Safety Portal (CCHST, par la CSPAAT)</value>
+  </data>
+  <data name="PrPortalText" xml:space="preserve">
+    <value>Selon les pages officielles lues le {0}, une entreprise inscrite à la CSPAAT peut utiliser gratuitement le Business Safety Portal du Centre canadien d&apos;hygiène et de sécurité au travail (CCHST). Le portail offre des modèles et des guides, des cours en ligne à suivre et à attribuer, et un espace en ligne pour conserver vos politiques et plans de santé et de sécurité, vos certificats de formation et d&apos;autres dossiers. Ces pages ne parlent pas de la signature du personnel.</value>
+  </data>
+  <data name="PrPortalSourceCcohs" xml:space="preserve">
+    <value>CCHST : Business Safety Portal (page en anglais)</value>
+  </data>
+  <data name="PrPortalSourceWsib" xml:space="preserve">
+    <value>CSPAAT : inscription au Business Safety Portal (page en anglais)</value>
+  </data>
+  <data name="PrPortalAngleQuestion" xml:space="preserve">
+    <value>Vous utilisez déjà les modèles gratuits?</value>
+  </data>
+  <data name="PrPortalAngle" xml:space="preserve">
+    <value>Complice obtient la signature de chaque membre du personnel et garde la preuve dans un seul cahier : ajoutez votre document comme votre propre politique.</value>
+  </data>
+  <data name="PrPortalOwnPolicyLink" xml:space="preserve">
+    <value>Comment ajouter votre propre politique</value>
+  </data>
+  <data name="CmpSignaturesGov__QC" xml:space="preserve">
+    <value>Non : vous imprimez, faites signer et classez</value>
   </data>
 </root>

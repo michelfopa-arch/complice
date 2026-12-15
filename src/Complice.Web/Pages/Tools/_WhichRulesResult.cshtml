@@ -48,7 +48,7 @@ else
             <h2 class="h5">@T["QuizCtaTitle"]</h2>
             <p>@T["QuizCtaText"]</p>
             <a class="btn text-white bg-brand" asp-page="/Account/SignIn" asp-route-culture="@culture"
-               asp-route-returnUrl="@Model.SetupUrl">@T["JobCheckCtaButton"]</a>
+               asp-route-returnUrl="@Model.SetupUrl" asp-route-trial="true">@T["JobCheckCtaButton"]</a>
             <p class="small text-muted mt-2 mb-0">@T["QuizCtaHint"]</p>
         </section>
     }

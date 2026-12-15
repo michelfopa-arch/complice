@@ -45,7 +45,7 @@
         <p class="small mt-3 mb-1">@T["PrOnce", T["PriceOnePolicy"], T["PriceAllPolicies"], Purchases.UpdateMonths]</p>
         <p class="small mb-3">@T["PrFree"] <a asp-page="/Partners/Accountants" asp-route-culture="@culture">@T["PrAccountants", T["PriceAccountant"]]</a></p>
         <p>
-            <a class="btn text-white bg-brand d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start">@T["PrStart", PlanInfo.TrialDays]</a>
+            <a class="btn text-white bg-brand d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start" asp-route-trial="true">@T["PrStart", PlanInfo.TrialDays]</a>
         </p>
 
         <section class="mt-4 border rounded p-4 bg-white border-brand" id="no-contract" aria-labelledby="no-contract-title">
@@ -100,6 +100,11 @@
                     <li><a href="@url" rel="noopener" target="_blank">@T[label]</a></li>
                 }
             </ul>
+            @if (jurisdiction == "ON")
+            {
+                @* Roadmap #91: the free Ontario portal, said only as its official pages say it (Ontario site only). *@
+                <partial name="_PricingPortalOn" />
+            }
             <h3 class="h6 mt-3">@T["PrBetterConsultantTitle"]</h3>
             <p class="small">@T["PrBetterConsultant"] <a asp-page="/GetAPerson" asp-route-culture="@culture">@T["PeopleTitle"]</a></p>
             <h3 class="h6 mt-3">@T["PrBetterCompliceTitle"]</h3>

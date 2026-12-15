@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Tagline" xml:space="preserve">
-    <value>Your workplace compliance sidekick for {0} employers.</value>
-  </data>
   <data name="NavSignIn" xml:space="preserve">
     <value>Sign in</value>
   </data>
@@ -5085,7 +5082,7 @@
     <value>When we update a template for a change in the law, you get the new version; only a policy whose text changed is signed again</value>
   </data>
   <data name="CmpSignaturesGov" xml:space="preserve">
-    <value>No: you print, have it signed and file it</value>
+    <value>No: you print, have it signed and file it (on paper, or in the online records of the free CCOHS portal)</value>
   </data>
   <data name="CmpSignaturesTemplates" xml:space="preserve">
     <value>Rarely</value>
@@ -6325,5 +6322,56 @@
   </data>
   <data name="PersonOnePolicyAtATime" xml:space="preserve">
     <value>Or one policy at a time:</value>
+  </data>
+  <data name="HomeHeadline" xml:space="preserve">
+    <value>Your required workplace policies, signed by your employees, with the proof</value>
+  </data>
+  <data name="HomeGetPolicies" xml:space="preserve">
+    <value>Workplace harassment, workplace violence, and health and safety policies: filled in from your answers</value>
+  </data>
+  <data name="HomeGetPolicies__QC" xml:space="preserve">
+    <value>Harassment policy, action plan or prevention program, Law 25 privacy policy: filled in from your answers</value>
+  </data>
+  <data name="HomeGetSign" xml:space="preserve">
+    <value>Your employees sign on their phone from a link: no account, no password</value>
+  </data>
+  <data name="HomeGetBinder" xml:space="preserve">
+    <value>The proof of every signature, gathered in one PDF binder</value>
+  </data>
+  <data name="HomeOffer" xml:space="preserve">
+    <value>From {0}. No contract: cancel online any time. Try it free for {1} days, no credit card.</value>
+  </data>
+  <data name="SignInTrialTitle" xml:space="preserve">
+    <value>Start your free {0}-day trial</value>
+  </data>
+  <data name="SignInTrialLead" xml:space="preserve">
+    <value>No credit card. No contract.</value>
+  </data>
+  <data name="SignInTrialIntro" xml:space="preserve">
+    <value>Enter your email: we send you a 6-digit code, no password needed. Then name your business, and your trial starts. Already have an account? The same email signs you in.</value>
+  </data>
+  <data name="PrPortalTitle" xml:space="preserve">
+    <value>The free Business Safety Portal (CCOHS, through the WSIB)</value>
+  </data>
+  <data name="PrPortalText" xml:space="preserve">
+    <value>As read on {0}, the official pages say that a business registered with the WSIB can use the Business Safety Portal of the Canadian Centre for Occupational Health and Safety (CCOHS) for free. The portal offers templates and guides, online courses you can take and assign, and online storage for your health and safety policies, plans, training certificates and other records. These pages do not mention employee signatures.</value>
+  </data>
+  <data name="PrPortalSourceCcohs" xml:space="preserve">
+    <value>CCOHS: Business Safety Portal</value>
+  </data>
+  <data name="PrPortalSourceWsib" xml:space="preserve">
+    <value>WSIB: Sign up for the Business Safety Portal</value>
+  </data>
+  <data name="PrPortalAngleQuestion" xml:space="preserve">
+    <value>Already using the free templates?</value>
+  </data>
+  <data name="PrPortalAngle" xml:space="preserve">
+    <value>Complice gets every employee&apos;s signature and keeps the proof in one binder: add your document as your own policy.</value>
+  </data>
+  <data name="PrPortalOwnPolicyLink" xml:space="preserve">
+    <value>How to add your own policy</value>
+  </data>
+  <data name="CmpSignaturesGov__QC" xml:space="preserve">
+    <value>No: you print, have it signed and file it</value>
   </data>
 </root>
