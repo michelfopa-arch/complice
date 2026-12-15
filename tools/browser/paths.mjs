@@ -897,6 +897,9 @@ step('User guide from the Help button on the policies page', async () => {
     await page.waitForLoadState();
     check(new URL(page.url()).pathname.startsWith(language === 'en' ? '/en/user-guide/' : '/fr/guide-utilisation/'), `the next-page button went to ${page.url()}`);
   }
+  // Roadmap #87: the key people page has its own guide page.
+  const keyPeople = await open(owner.context, '/en/app/key-people');
+  check(await keyPeople.locator('#page-help').getAttribute('href') === '/en/user-guide/name-your-key-people', 'the Help button on the key people page does not open its guide page');
   const contents = await open(visitor, '/fr/guide-utilisation');
   check(await contents.locator('main ol a[href^="/fr/guide-utilisation/"]').count() >= 12, 'the French user guide contents lists fewer than 12 pages');
   const wrong = await contents.goto('/fr/user-guide/add-your-staff');

@@ -119,7 +119,9 @@ public partial class UserGuideTests
         // A key named on a page: T["Key"], or a quoted key chosen on the page, such as T[sent ? "KeyA" : "KeyB"].
         var used = pages.SelectMany(p => Regex.Matches(p, @"""([A-Za-z0-9_]+)""").Select(m => m.Groups[1].Value)).ToHashSet();
         // Keys built from a prefix on the page, such as T["SignInContinueWith" + provider] or T["Status_" + status].
-        var prefixes = pages.SelectMany(p => Regex.Matches(p, @"T\[""([A-Za-z0-9_]+)""\s*\+").Select(m => m.Groups[1].Value)).ToHashSet();
+        // Also interpolated, such as T[$"KeyPersonRole_{role}"].
+        var prefixes = pages.SelectMany(p => Regex.Matches(p, @"T\[""([A-Za-z0-9_]+)""\s*\+|T\[\$""([A-Za-z0-9_]+)\{")
+            .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value)).ToHashSet();
 
         var problems = new List<string>();
         foreach (var language in Languages)
@@ -221,11 +223,16 @@ public partial class UserGuideTests
         Assert.Equal("/en/user-guide/adopt-a-policy", UserGuide.HelpPath("/App/Policies", "en"));
         Assert.Equal("/fr/guide-utilisation/adopter-une-politique", UserGuide.HelpPath("/App/Policies", "fr"));
         Assert.Equal("/fr/guide-utilisation/personnel-sans-courriel", UserGuide.HelpPath("/App/SignOffSheet", "fr"));
+        // Roadmap #87: key people, signatures by person and the sheet for one person have their guide pages.
+        Assert.Equal("/en/user-guide/name-your-key-people", UserGuide.HelpPath("/App/KeyPeople", "en"));
+        Assert.Equal("/fr/guide-utilisation/nommer-vos-personnes-cles", UserGuide.HelpPath("/App/KeyPeople", "fr"));
+        Assert.Equal("/en/user-guide/signatures-by-email", UserGuide.HelpPath("/App/Signatures", "en"));
+        Assert.Equal("/fr/guide-utilisation/personnel-sans-courriel", UserGuide.HelpPath("/App/SignOffSheetPerson", "fr"));
         Assert.Equal("/en/user-guide", UserGuide.HelpPath("/App/Posters", "en"));
         Assert.Equal("/fr/guide-utilisation", UserGuide.HelpPath(null, "fr"));
         // The main screens of the tasks each have their own page, not the contents.
         foreach (var page in new[] { "/App/Index", "/App/Business", "/App/Employees", "/App/EmployeeImport", "/App/Policies", "/App/Policy",
-                     "/App/PolicyDocument", "/App/Training", "/App/Billing", "/App/Account" })
+                     "/App/PolicyDocument", "/App/KeyPeople", "/App/Signatures", "/App/Training", "/App/Billing", "/App/Account" })
             Assert.NotNull(UserGuide.ForAppPage(page));
     }
 
