@@ -1,6 +1,6 @@
 {
   "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "userAgent": "Complice law watch (+https://complicequebec.ca)",
   "sources": [
     {
@@ -303,6 +303,54 @@
       }
     },
     {
+      "id": "on-files-ontario-mltsd-2-mltsd-prevention-poster-en-2020-07-22-pdf",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Download: \"Health & Safety at Work: Prevention Starts Here\" poster (PDF, February 2020 version)",
+      "url": "https://files.ontario.ca/mltsd_2/mltsd-prevention-poster-en-2020-07-22.pdf",
+      "urlAlt": "https://files.ontario.ca/mltsd_2/mltsd-prevention-poster-fr-2020-07-22.pdf",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "on-files-ontario-moh-sfo-signs-pdfs-2020-moh-sfo-tobacco-and-electronic-cigarett",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Download: Tobacco and Electronic Cigarette Sign for Employers (PDF, April 1, 2020)",
+      "url": "https://files.ontario.ca/moh-sfo-signs-pdfs-2020/moh-sfo-tobacco-and-electronic-cigarette-signs-en-2020-04-20.pdf",
+      "urlAlt": "https://files.ontario.ca/moh-sfo-signs-pdfs-2020/moh-sfo-tobacco-and-electronic-cigarette-signs-fr-2020-04-20.pdf",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "on-ontario-2024-11-mlitsd-employment-standards-poster-en-2023-08-28-pdf",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Download: \"Employment Standards in Ontario\" poster (PDF, version 9.0)",
+      "url": "https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-en-2023-08-28.pdf",
+      "urlAlt": "https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-fr-2023-08-28.pdf",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
       "id": "on-ontario-2024-12-mlitsd-info-about-how-and-ot-en-2024-12-12-pdf",
       "province": "ON",
       "kind": "guidance",
@@ -535,11 +583,41 @@
       }
     },
     {
+      "id": "on-ontario-no-smoking-no-vaping-signs-businesses",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: No smoking, no vaping signs for businesses",
+      "url": "https://www.ontario.ca/page/no-smoking-no-vaping-signs-businesses",
+      "urlAlt": "https://www.ontario.ca/fr/page/affiches-interdiction-de-fumer-et-de-vapoter-pour-les-entreprises",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-posters-required-workplace",
       "province": "ON",
       "kind": "guidance",
       "title": "Ontario: Posters required in the workplace",
       "url": "https://www.ontario.ca/page/posters-required-workplace",
+      "urlAlt": "https://www.ontario.ca/fr/page/affiches-requises-en-milieu-de-travail",
       "dependsOn": {
         "guides": [
           "health-and-safety-policy",
@@ -1240,6 +1318,22 @@
       }
     },
     {
+      "id": "on-wsib-2026-03-0082a-eng-1234poster202601-8-5x11-pdf",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Download: \"In Case of Injury at Work\" poster, WSIB Form 82 (PDF, version 01/2026)",
+      "url": "https://www.wsib.ca/sites/default/files/2026-03/0082a_eng_1234poster202601_8-5x11.pdf",
+      "urlAlt": "https://www.wsib.ca/sites/default/files/2026-03/0082b_fre_1234poster202601_8-5x11.pdf",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
       "id": "on-wsib-clearancefaqs",
       "province": "ON",
       "kind": "guidance",
@@ -1280,6 +1374,33 @@
         ],
         "posters": [
           "ON/form_82"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-wsib-injuryposter",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "WSIB: \"In Case of Injury\" poster (Form 82), to order a full-size copy",
+      "url": "https://www.wsib.ca/en/injuryposter",
+      "urlAlt": "https://www.wsib.ca/fr/affichelesion",
+      "dependsOn": {
+        "guides": [
+          "required-workplace-posters"
         ]
       },
       "extract": {
@@ -1475,6 +1596,7 @@
           "harassment-complaint-next-steps",
           "health-and-safety-policy",
           "health-and-safety-representative-or-committee",
+          "required-workplace-posters",
           "workplace-harassment-policy",
           "workplace-violence-policy"
         ],
@@ -2063,6 +2185,34 @@
       }
     },
     {
+      "id": "qc-cnesst-documents-affichage-10-49-0-docx",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Download: CNESST posting template for businesses with 10 to 49 workers (Word, in French only, published 2022-03-31)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/affichage-10-49_0.docx",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-documents-dc-100-543-pdf",
       "province": "QC",
       "kind": "guidance",
@@ -2071,6 +2221,21 @@
       "dependsOn": {
         "guides": [
           "quebec-first-aid"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-dc900-801web-1-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Download: CNESST \"Premiers secours\" poster to fill in, DC900-801 (PDF, in French only, published 2021-01-18)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc900-801web_1.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
         ]
       },
       "extract": {
@@ -2120,6 +2285,34 @@
       },
       "extract": {
         "type": "hash"
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-modele-politique-harcelement-docx",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Download: CNESST model harassment policy, DC1000-304-2 (Word, in French only, published 2025-09-03)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/modele-politique-harcelement.docx",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
       }
     },
     {
@@ -2327,6 +2520,62 @@
       }
     },
     {
+      "id": "qc-cnesst-evaluation-maintien-afficher-resultats-evaluation-maintien",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Posting the results of the pay equity maintenance evaluation",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/realiser-travaux/evaluation-maintien/afficher-resultats-evaluation-maintien",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-exercice-initial-resultats-entreprises-10-49-travailleurs",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Posting the results, businesses with 10 to 49 workers",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/realiser-travaux/exercice-initial/resultats-entreprises-10-49-travailleurs",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-faire-programme-prevention-programme-prevention-etablissement",
       "province": "QC",
       "kind": "guidance",
@@ -2401,7 +2650,8 @@
       "dependsOn": {
         "guides": [
           "quebec-harassment-complaint",
-          "quebec-harassment-policy"
+          "quebec-harassment-policy",
+          "quebec-required-workplace-posters"
         ],
         "obligations": [
           "QC/harassment_policy"
@@ -2834,10 +3084,13 @@
       "id": "qc-cnesst-secourisme-en-milieu-travail-formation-secourisme-en-milieu-travail",
       "province": "QC",
       "kind": "guidance",
-      "title": "Names of the first aiders",
+      "title": "CNESST: Workplace first aid training and the employer's first aid obligations",
       "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/secourisme-en-milieu-travail/formation-secourisme-en-milieu-travail",
       "urlAlt": "https://www.cnesst.gouv.qc.ca/en/prevention-and-safety/first-aid-workplace/first-aid-workplace-training",
       "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ],
         "obligations": [
           "QC/first_aid"
         ],
@@ -3037,6 +3290,48 @@
       "dependsOn": {
         "guides": [
           "quebec-francization-25-employees"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-publications-msss-2019-19-534-03w-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Download: MSSS \"Interdiction de fumer et de vapoter\" poster, 19-534-03W (PDF, 8.5 x 11, in French, last updated September 26, 2019)",
+      "url": "https://publications.msss.gouv.qc.ca/msss/fichiers/2019/19-534-03W.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-publications-msss-sujets-loi-concernant-la-lutte-contre-le-tabagisme",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "MSSS: Posters and stickers for the Tobacco Control Act",
+      "url": "https://publications.msss.gouv.qc.ca/msss/sujets/loi-concernant-la-lutte-contre-le-tabagisme/?type=affiche",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
         ]
       },
       "extract": {
@@ -3617,10 +3912,38 @@
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/E-12.001",
       "dependsOn": {
         "guides": [
-          "quebec-pay-equity"
+          "quebec-pay-equity",
+          "quebec-required-workplace-posters"
         ],
         "obligations": [
           "QC/pay_equity"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-l-6-2",
+      "province": "QC",
+      "kind": "law",
+      "title": "Tobacco Control Act, sections 2 and 10",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/L-6.2",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/L-6.2",
+      "dependsOn": {
+        "guides": [
+          "quebec-required-workplace-posters"
         ]
       },
       "extract": {
@@ -3656,6 +3979,7 @@
           "quebec-notice-of-termination",
           "quebec-overtime-pay",
           "quebec-probation-period",
+          "quebec-required-workplace-posters",
           "quebec-sick-days",
           "quebec-tips-and-tip-sharing",
           "quebec-vacation-pay"
@@ -3724,7 +4048,8 @@
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1",
       "dependsOn": {
         "guides": [
-          "quebec-health-and-safety-liaison-officer"
+          "quebec-health-and-safety-liaison-officer",
+          "quebec-required-workplace-posters"
         ],
         "obligations": [
           "QC/hs_committee",
@@ -3759,7 +4084,8 @@
       "dependsOn": {
         "guides": [
           "quebec-accident-and-incident-register",
-          "quebec-first-aid"
+          "quebec-first-aid",
+          "quebec-required-workplace-posters"
         ],
         "obligations": [
           "QC/first_aid"

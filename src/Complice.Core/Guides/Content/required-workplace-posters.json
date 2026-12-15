@@ -3,54 +3,73 @@
   "slugFr": "affiches-obligatoires",
   "group": "policies",
   "order": 10,
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "next": { "page": "/Account/SignIn" },
   "obligations": ["ohs_poster", "esa_poster", "first_aid", "jhsc"],
   "sources": [
-    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" },
+    { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : Affiches requises en milieu de travail", "url": "https://www.ontario.ca/page/posters-required-workplace", "urlFr": "https://www.ontario.ca/fr/page/affiches-requises-en-milieu-de-travail" },
+    { "en": "Download: \"Health & Safety at Work: Prevention Starts Here\" poster (PDF, February 2020 version)", "fr": "Télécharger : affiche « Santé et sécurité au travail : La prévention commence ici » (PDF, version de février 2020)", "url": "https://files.ontario.ca/mltsd_2/mltsd-prevention-poster-en-2020-07-22.pdf", "urlFr": "https://files.ontario.ca/mltsd_2/mltsd-prevention-poster-fr-2020-07-22.pdf" },
+    { "en": "Download: \"In Case of Injury at Work\" poster, WSIB Form 82 (PDF, version 01/2026)", "fr": "Télécharger : affiche « En cas de lésion au travail », document 82 de la WSIB (PDF, version 01/2026)", "url": "https://www.wsib.ca/sites/default/files/2026-03/0082a_eng_1234poster202601_8-5x11.pdf", "urlFr": "https://www.wsib.ca/sites/default/files/2026-03/0082b_fre_1234poster202601_8-5x11.pdf" },
+    { "en": "WSIB: \"In Case of Injury\" poster (Form 82), to order a full-size copy", "fr": "WSIB : affiche « En cas de lésion au travail » (document 82), pour commander un exemplaire grand format", "url": "https://www.wsib.ca/en/injuryposter", "urlFr": "https://www.wsib.ca/fr/affichelesion" },
+    { "en": "Occupational Health and Safety Act (e-Laws, to print or link)", "fr": "Loi sur la santé et la sécurité au travail (Lois-en-ligne, à imprimer ou à mettre en lien)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Download: \"Employment Standards in Ontario\" poster (PDF, version 9.0)", "fr": "Télécharger : affiche « Les normes d'emploi en Ontario » (PDF, version 9.0)", "url": "https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-en-2023-08-28.pdf", "urlFr": "https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-fr-2023-08-28.pdf" },
     { "en": "Your guide to the Employment Standards Act: Mandatory poster and information sheets", "fr": "Guide de la Loi sur les normes d'emploi : affiche et fiches d'information obligatoires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees" },
+    { "en": "Ontario: No smoking, no vaping signs for businesses", "fr": "Ontario : Affiches « Interdiction de fumer et de vapoter » pour les entreprises", "url": "https://www.ontario.ca/page/no-smoking-no-vaping-signs-businesses", "urlFr": "https://www.ontario.ca/fr/page/affiches-interdiction-de-fumer-et-de-vapoter-pour-les-entreprises" },
+    { "en": "Download: Tobacco and Electronic Cigarette Sign for Employers (PDF, April 1, 2020)", "fr": "Télécharger : affiche interdisant la consommation de tabac et cigarettes électroniques destinée aux employeurs (PDF, 1er avril 2020)", "url": "https://files.ontario.ca/moh-sfo-signs-pdfs-2020/moh-sfo-tobacco-and-electronic-cigarette-signs-en-2020-04-20.pdf", "urlFr": "https://files.ontario.ca/moh-sfo-signs-pdfs-2020/moh-sfo-tobacco-and-electronic-cigarette-signs-fr-2020-04-20.pdf" },
     { "en": "WSIB: First aid program", "fr": "CSPAAT : programme de premiers soins", "url": "https://www.wsib.ca/en/firstaid" }
   ],
   "en": {
-    "title": "Required workplace posters in Ontario: the complete list",
-    "description": "The posters and documents Ontario employers must post at work: health and safety poster, the Act, policies, committee members and WSIB's Form 82, plus the employment standards poster for each employee.",
-    "answer": "Every Ontario workplace must post the health and safety poster and a copy of the Occupational Health and Safety Act. Depending on your size and coverage, you also post your health and safety, violence and harassment policies, your committee members' names and WSIB's \"In Case of Injury\" poster.",
+    "title": "Required workplace posters in Ontario: the complete list, with official downloads",
+    "description": "What Ontario employers must post at work, who must post it and where, with a direct link to each free official poster on ontario.ca and wsib.ca.",
+    "answer": "Every workplace covered by the Occupational Health and Safety Act posts the \"Health & Safety at Work: Prevention Starts Here\" poster and a copy of the Act. Depending on your size and coverage, you also post your health and safety, violence and harassment policies, your joint committee members' names, WSIB's \"In Case of Injury at Work\" poster (Form 82) and no smoking, no vaping signs. The \"Employment Standards in Ontario\" poster is not posted: you give a copy to each employee. Every poster is free from the official links under \"Sources\" below; ontario.ca says posters sold by private companies do not meet the legal posting requirements.",
     "who": [
-      "Every employer: the \"Health & Safety at Work: Prevention Starts Here\" poster and the Occupational Health and Safety Act.",
-      "More than 5 workers: the written health and safety, workplace violence and workplace harassment policies.",
-      "20 or more workers: the names and work locations of the joint health and safety committee members.",
-      "Businesses covered by WSIB: the \"In Case of Injury at Work\" poster (Form 82).",
-      "Every employer, for each employee: a copy of the latest \"Employment Standards in Ontario\" poster within 30 days of hiring."
+      "Every workplace covered by the Occupational Health and Safety Act: the \"Health & Safety at Work: Prevention Starts Here\" poster (current version dated February 2020), in English and in the majority language of the workplace, printed on paper at least 8.5 x 11 inches (colour or black and white).",
+      "Every workplace covered by the Occupational Health and Safety Act: a copy of the Act, printed from e-Laws or offered as a readily accessible electronic copy.",
+      "More than 5 regularly employed workers: your written health and safety, workplace violence and workplace harassment policies, reviewed at least once a year. Ontario has no official poster for these: you write them and post them.",
+      "Workplaces that must have a joint health and safety committee (generally 20 or more regularly employed workers): the names and work locations of the committee members, for example in the lunch room. You make this list yourself.",
+      "Businesses covered by WSIB: the \"In Case of Injury at Work\" poster (Form 82, current version 01/2026), displayed prominently, and WSIB's annual summary if you asked WSIB for one.",
+      "Employers and owners of an enclosed workplace: no smoking and no vaping signs (the official tobacco and e-cigarette signs dated April 1, 2020) at each entrance, exit and washroom.",
+      "Every employer covered by the Employment Standards Act: give each employee a copy of the latest \"Employment Standards in Ontario\" poster (current version 9.0) within 30 days of hiring. Posting it on the wall is no longer required."
     ],
     "steps": [
-      "Download the current posters from ontario.ca and wsib.ca: older versions do not count.",
-      "Post them where workers will see them, such as near the time clock or break room. Readily accessible electronic copies are allowed for some items.",
-      "Post the English version, plus the version in the majority language of the workplace if it is available.",
-      "Give each new employee the employment standards poster within 30 days.",
-      "Check the posters each year and replace them when a new version comes out."
+      "Download each poster from the official links under \"Sources\" below (free, in English and French; ontario.ca also offers other languages). Do not buy posters from private sellers.",
+      "Post the health and safety poster, the Act, Form 82 and, if they apply, your policies and committee members' names in a conspicuous place, such as near the time clock or break room. An electronic copy counts for the Occupational Health and Safety Act documents only if workers can readily open it at work and you tell them where and how.",
+      "Put the no smoking, no vaping signs at each entrance, exit and washroom. If you resize the PDF, keep the minimum size the regulation sets: 15 cm high by 20 cm wide for the combined sign, 10 cm by 10 cm for a single sign.",
+      "Give each new employee the employment standards poster within 30 days of hiring.",
+      "Once a year, compare the version on your wall with the version date shown here and on the official page, and replace any poster that has changed."
     ],
-    "nextText": "Complice gives you a poster checklist for your business, with an optional photo as proof for an inspection.",
+    "notes": [
+      "Versions checked on ontario.ca and wsib.ca on December 15, 2026: health and safety poster dated February 2020, employment standards poster version 9.0, WSIB Form 82 version 01/2026, no smoking and no vaping signs dated April 1, 2020. Printed copies of the health and safety and employment standards posters can also be ordered free from ServiceOntario Publications, and Form 82 from WSIB.",
+      "Complice links to the official files and never hosts copies: a government poster can change, and the official site always has the current version."
+    ],
+    "nextText": "Create a free account: Complice gives you the checklist of posters for your business and a printable pack that points to each official download, with an optional photo as proof for an inspection.",
     "nextButton": "Create a free account"
   },
   "fr": {
-    "title": "Affiches obligatoires en milieu de travail en Ontario : la liste complète",
-    "description": "Les affiches et documents que les employeurs de l'Ontario doivent afficher au travail : affiche de santé et sécurité, la Loi, les politiques, les membres du comité et le formulaire 82 de la CSPAAT, plus l'affiche sur les normes d'emploi pour chaque membre du personnel.",
-    "answer": "Tout lieu de travail en Ontario doit afficher l'affiche sur la santé et la sécurité et un exemplaire de la Loi sur la santé et la sécurité au travail. Selon votre taille et votre couverture, vous affichez aussi vos politiques de santé et sécurité, de violence et de harcèlement, le nom des membres de votre comité et l'affiche « En cas de blessure » de la CSPAAT.",
+    "title": "Affiches obligatoires en milieu de travail en Ontario : la liste complète, avec les téléchargements officiels",
+    "description": "Ce que les employeurs de l'Ontario doivent afficher au travail, qui doit l'afficher et où, avec un lien direct vers chaque affiche officielle gratuite.",
+    "answer": "Tout lieu de travail visé par la Loi sur la santé et la sécurité au travail affiche l'affiche « Santé et sécurité au travail : La prévention commence ici » et un exemplaire de la Loi. Selon votre taille et votre couverture, vous affichez aussi vos politiques de santé et sécurité, sur la violence et sur le harcèlement, le nom des membres de votre comité mixte, l'affiche « En cas de lésion au travail » de la WSIB (document 82) et les affiches d'interdiction de fumer et de vapoter. L'affiche « Les normes d'emploi en Ontario » ne s'affiche pas : vous en remettez un exemplaire à chaque membre du personnel. Chaque affiche est gratuite à partir des liens officiels de la section « Sources » ci-dessous; selon ontario.ca, les affiches vendues par des entreprises privées ne respectent pas les exigences d'affichage prévues par la loi.",
     "who": [
-      "Tout employeur : l'affiche officielle sur la santé et la sécurité au travail et la Loi sur la santé et la sécurité au travail.",
-      "Plus de 5 travailleuses et travailleurs : les politiques écrites de santé et sécurité, sur la violence et sur le harcèlement au travail.",
-      "20 travailleuses et travailleurs ou plus : le nom et le lieu de travail des membres du comité mixte sur la santé et la sécurité.",
-      "Entreprises couvertes par la CSPAAT : l'affiche « En cas de blessure au travail » (formulaire 82).",
-      "Tout employeur, pour chaque membre du personnel : un exemplaire de la plus récente affiche « Les normes d'emploi en Ontario » dans les 30 jours suivant l'embauche."
+      "Tout lieu de travail visé par la Loi sur la santé et la sécurité au travail : l'affiche « Santé et sécurité au travail : La prévention commence ici » (version actuelle de février 2020), en anglais et dans la langue de la majorité du personnel, imprimée sur du papier d'au moins 8,5 x 11 pouces (en couleurs ou en noir et blanc).",
+      "Tout lieu de travail visé par la Loi sur la santé et la sécurité au travail : un exemplaire de la Loi, imprimé à partir de Lois-en-ligne ou offert dans un format électronique facile d'accès.",
+      "Plus de 5 personnes employées régulièrement : vos politiques écrites de santé et sécurité, sur la violence et sur le harcèlement au travail, revues au moins une fois par année. L'Ontario n'a pas d'affiche officielle pour celles-ci : vous les rédigez et les affichez.",
+      "Lieux de travail qui doivent avoir un comité mixte sur la santé et la sécurité (en général 20 personnes employées régulièrement ou plus) : le nom et le lieu de travail des membres du comité, par exemple dans le coin-repas. Vous dressez cette liste vous-même.",
+      "Entreprises couvertes par la WSIB : l'affiche « En cas de lésion au travail » (document 82, version actuelle 01/2026), placée bien en vue, et le résumé annuel de la WSIB si vous l'avez demandé.",
+      "Employeurs et propriétaires d'un lieu de travail fermé : les affiches d'interdiction de fumer et de vapoter (affiches officielles du 1er avril 2020) à chaque entrée, à chaque sortie et dans les salles de bains.",
+      "Tout employeur visé par la Loi sur les normes d'emploi : remettez à chaque membre du personnel un exemplaire de la plus récente affiche « Les normes d'emploi en Ontario » (version actuelle 9.0) dans les 30 jours suivant l'embauche. Il n'est plus obligatoire de l'afficher au mur."
     ],
     "steps": [
-      "Téléchargez les affiches à jour sur ontario.ca et wsib.ca : les anciennes versions ne comptent pas.",
-      "Affichez-les à la vue du personnel, par exemple près de l'horodateur ou de la salle de pause. Une copie électronique facilement accessible est permise pour certains documents.",
-      "Affichez la version anglaise, et la version dans la langue majoritaire du lieu de travail si elle existe.",
+      "Téléchargez chaque affiche à partir des liens officiels de la section « Sources » ci-dessous (gratuit, en anglais et en français; ontario.ca offre aussi d'autres langues). N'achetez pas d'affiches à des entreprises privées.",
+      "Affichez l'affiche de santé et sécurité, la Loi, le document 82 et, s'il y a lieu, vos politiques et le nom des membres du comité dans un endroit bien en vue, par exemple près de l'horodateur ou de la salle de pause. Une copie électronique compte pour les documents de la Loi sur la santé et la sécurité au travail seulement si le personnel peut l'ouvrir facilement au travail et que vous lui indiquez où et comment.",
+      "Placez les affiches d'interdiction de fumer et de vapoter à chaque entrée, à chaque sortie et dans les salles de bains. Si vous redimensionnez le PDF, respectez la taille minimale fixée par le règlement : 15 cm de hauteur sur 20 cm de largeur pour l'affiche combinée, 10 cm sur 10 cm pour une affiche simple.",
       "Remettez l'affiche sur les normes d'emploi à chaque personne nouvellement embauchée dans les 30 jours.",
-      "Vérifiez les affiches chaque année et remplacez-les quand une nouvelle version paraît."
+      "Une fois par année, comparez la version au mur avec la date de version indiquée ici et sur la page officielle, et remplacez toute affiche qui a changé."
     ],
-    "nextText": "Complice vous donne la liste des affiches pour votre entreprise, avec une photo facultative comme preuve en cas d'inspection.",
+    "notes": [
+      "Versions vérifiées sur ontario.ca et wsib.ca le 15 décembre 2026 : affiche de santé et sécurité de février 2020, affiche sur les normes d'emploi version 9.0, document 82 de la WSIB version 01/2026, affiches d'interdiction de fumer et de vapoter du 1er avril 2020. Des exemplaires imprimés des affiches de santé et sécurité et sur les normes d'emploi peuvent aussi être commandés gratuitement auprès de Publications ServiceOntario, et le document 82 auprès de la WSIB.",
+      "Complice fait un lien vers les fichiers officiels et n'en héberge jamais de copie : une affiche gouvernementale peut changer, et le site officiel a toujours la version à jour."
+    ],
+    "nextText": "Créez un compte gratuit : Complice vous donne la liste des affiches pour votre entreprise et une trousse imprimable qui renvoie à chaque téléchargement officiel, avec une photo facultative comme preuve en cas d'inspection.",
     "nextButton": "Créer un compte gratuit"
   }
 }
