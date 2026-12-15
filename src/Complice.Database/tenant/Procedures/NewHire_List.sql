@@ -1,4 +1,6 @@
 -- Active employees who have a start date, with the latest date of each new-hire step (NULL: not done).
+-- PackSentUtc: when the latest pack was emailed (NH-02: sending again within 24 hours asks first).
+-- EsaPosterLinkOn: the day a pack email linked to the Ontario poster (NH-04: not "given" until the owner says so).
 -- AddedUtc: when the employee was added to Complice (NewHireData.IsNewHire compares it with the first day).
 -- AddedAsNewHire: the owner's answer when adding the person by hand (0: already working here, never a new hire).
 -- @EmployeeId: only that employee.
@@ -11,6 +13,8 @@ BEGIN
 
     SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[StartedOn], e.[CreatedUtc] AS [AddedUtc], e.[AddedAsNewHire],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_sent') AS [PackSentOn],
+           (SELECT MAX(s.[RecordedUtc]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_sent') AS [PackSentUtc],
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster_link') AS [EsaPosterLinkOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster') AS [EsaPosterOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'safety_info') AS [SafetyInfoOn]

@@ -1,6 +1,7 @@
 -- What was done for a new employee, and when. Insert-only (AD-7): the latest row per step counts.
--- StepCode: 'pack_sent' (the new-hire pack was emailed), 'esa_poster' (Ontario: they were given the employment
--- standards poster: by the pack, or by hand), 'job_info' (Ontario: they were given the written job information),
+-- StepCode: 'pack_sent' (the new-hire pack was emailed), 'esa_poster' (Ontario: the owner recorded the
+-- employment standards poster as given; before NH-04 it was also recorded when the pack was emailed),
+-- 'esa_poster_link' (Ontario: the pack email carried the link to the poster; the owner still confirms it was given), 'job_info' (Ontario: they were given the written job information),
 -- 'safety_info' (Québec: they were told about the risks of their work and how to work safely).
 CREATE TABLE [tenant].[NewHireStep]
 (
@@ -15,7 +16,7 @@ CREATE TABLE [tenant].[NewHireStep]
     CONSTRAINT [FK_NewHireStep_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_NewHireStep_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_NewHireStep_RecordedBy] FOREIGN KEY ([RecordedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
-    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'job_info', 'safety_info'))
+    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'esa_poster_link', 'job_info', 'safety_info'))
 );
 GO
 
