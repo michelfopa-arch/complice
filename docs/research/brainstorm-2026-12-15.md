@@ -150,3 +150,25 @@ checker before anything is built.
 - Message: not "AI-powered compliance" but "Answers with their sources. Proof that holds up."
 - Start: the AI law watch first (protects the product), then "Ask Complice" (the visible difference). Both rest on
   one asset worth building now: a clean, versioned library of the official texts we rely on.
+
+## 10. Law 25: where our edge comes from
+
+- Competitors (not yet scanned; Mary to list the Law 25 tools and kits for small Québec businesses with names,
+  prices and sources before more Law 25 is built): privacy consultants and law firms (thorough, costly), dedicated
+  Law 25 software (built for privacy officers in mid-size companies), free kits (CFIB, the government register
+  model).
+- Our edge is Law 25 built into what a small employer already does in Complice, not a separate tool:
+  1. the staff privacy notice is signed in the same one-link checklist as the policies, with the same proof;
+  2. what is already in the account (staff, policies, access, subcontractors) pre-fills the person in charge, the
+     inventory and the retention schedule;
+  3. the assessment for data sent outside Québec, pre-filled from the software the owner ticks (Microsoft 365,
+     QuickBooks, a US scheduling app), sourced, reviewed and kept by the owner;
+  4. deadlines that remind themselves: a 30-day clock on access and correction requests, an incident starting the
+     register entry and the notify-or-not questions, a yearly privacy policy review (#92);
+  5. proof of every step in the same binder, for a CAI inspection as for a CNESST one;
+  6. we practise what we sell: Complice's own Law 25 setup is public;
+  7. native Québec French and CAI sources with dates, never "you must";
+  8. included in the plan, not sold separately.
+- Not our market: large organisations, complex assessments, breach investigations, health data; we say "get a
+  privacy specialist" and link the directories.
+- Message: "Law 25 for a 10-person business: done in the same place as your policies, with the proof."
