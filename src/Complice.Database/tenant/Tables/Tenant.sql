@@ -19,6 +19,9 @@ CREATE TABLE [tenant].[Tenant]
     -- "How did you hear about Complice?" at sign-up (roadmap #57): optional, one code of a short fixed list. Business
     -- data, not personal; the admin page counts sign-ups, activation and paid plans by it.
     [HeardFrom]        VARCHAR(20)      NULL,
+    -- Automatic reminders to staff 3 and 7 days after a signing link was emailed (roadmap #87, slice G). On unless the
+    -- owner turns it off on the business page; tenant.StaffReminder_Send checks it.
+    [StaffRemindersEnabled] BIT         NOT NULL CONSTRAINT [DF_Tenant_StaffRemindersEnabled] DEFAULT (1),
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
     CONSTRAINT [CK_Tenant_HeardFrom] CHECK ([HeardFrom] IS NULL OR [HeardFrom] IN
         ('search', 'ai_assistant', 'accountant', 'word_of_mouth', 'social', 'association', 'other')),

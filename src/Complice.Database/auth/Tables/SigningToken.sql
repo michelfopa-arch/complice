@@ -24,15 +24,24 @@ CREATE TABLE [auth].[SigningToken]
     [Channel]          VARCHAR(10)    NULL,
     -- The address the email went to, copied when it was sent: the proof stays right if the address changes later.
     [SentTo]           NVARCHAR(256)  NULL,
+    -- Set on an automatic reminder (roadmap #87, slice G): the emailed link it follows up. Reminders go 3 and 7 days
+    -- after a link was emailed, 2 at most a link (ops.StaffReminder_ListDue); earlier links keep working.
+    [ReminderOfTokenId] INT           NULL,
     CONSTRAINT [PK_SigningToken] PRIMARY KEY CLUSTERED ([SigningTokenId]),
     CONSTRAINT [UQ_SigningToken_Hash] UNIQUE ([TokenHash]),
     CONSTRAINT [FK_SigningToken_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_SigningToken_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_SigningToken_AdoptedPolicy] FOREIGN KEY ([AdoptedPolicyId]) REFERENCES [tenant].[AdoptedPolicy] ([AdoptedPolicyId]),
+    CONSTRAINT [FK_SigningToken_ReminderOf] FOREIGN KEY ([ReminderOfTokenId]) REFERENCES [auth].[SigningToken] ([SigningTokenId]),
     CONSTRAINT [FK_SigningToken_AppUser] FOREIGN KEY ([CreatedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
     CONSTRAINT [CK_SigningToken_Channel] CHECK ([Channel] IS NULL OR [Channel] IN ('email', 'shown', 'continue', 'reminder', 'renew'))
 );
 GO
 
 CREATE NONCLUSTERED INDEX [IX_SigningToken_Employee] ON [auth].[SigningToken] ([TenantId], [EmployeeId], [CreatedUtc])
-    INCLUDE ([Channel], [UsedUtc], [ExpiresUtc]);
+    INCLUDE ([Channel], [UsedUtc], [ExpiresUtc], [ReminderOfTokenId]);
+GO
+
+-- The reminders of one emailed link (ops.StaffReminder_ListDue, tenant.StaffReminder_Send).
+CREATE NONCLUSTERED INDEX [IX_SigningToken_ReminderOf] ON [auth].[SigningToken] ([ReminderOfTokenId])
+    INCLUDE ([CreatedUtc], [UsedUtc]) WHERE [ReminderOfTokenId] IS NOT NULL;

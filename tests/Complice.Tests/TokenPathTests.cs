@@ -20,6 +20,7 @@ public class TokenPathTests
     [Theory]
     [InlineData("/en/sign/" + Token, "/en/sign/{token}")]
     [InlineData("/fr/sign/" + Token + "?handler=Sign", "/fr/sign/{token}?handler=Sign")]
+    [InlineData("/fr/sign/" + Token + "?handler=Renew", "/fr/sign/{token}?handler=Renew")]
     [InlineData("/fr/email-preferences/" + Token, "/fr/email-preferences/{token}")]
     [InlineData("/calendar/" + Token + ".ics", "/calendar/{token}.ics")]
     [InlineData("/calendar/" + Token + ".ics?lang=fr", "/calendar/{token}.ics?lang=fr")]

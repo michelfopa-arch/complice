@@ -110,6 +110,10 @@ else
         <section class="mb-4" aria-labelledby="by-email-title">
             <h2 class="h5" id="by-email-title">@T["SignaturesByEmailTitle", Model.WithEmail.Count()]</h2>
             <p class="small text-muted">@T["SignaturesByEmailHint"]</p>
+            <p class="small text-muted" data-staff-reminders>
+                @(Model.StaffRemindersOn ? T["StaffRemindersOnNote"] : T["StaffRemindersOffNote"])
+                <a asp-page="/App/Business" asp-route-culture="@culture" asp-fragment="staff-reminders">@T["StaffRemindersChange"]</a>
+            </p>
             <ul class="list-group mb-3">
                 @foreach (var person in Model.WithEmail)
                 {
@@ -127,10 +131,16 @@ else
                             {
                                 <span data-last-emailed>@T[recent ? "PersonEmailedRecently" : "PersonEmailedOn", OntarioClock.FromUtc(sent).ToLongText()]</span>
                             }
-                            @if (person.Reminders > 0)
+                            @if (person.Reminders > 0 && person.LastRemindedUtc is { } reminded)
                             {
-                                <span>· @T["PersonReminders", person.Reminders]</span>
+                                <span data-reminded>· @T["PersonRemindedOn", OntarioClock.FromUtc(reminded).ToLongText(), person.Reminders]</span>
                             }
+                            <form method="post" asp-page-handler="Remind" asp-route-culture="@culture" asp-fragment="person-@person.EmployeeId" class="d-inline ms-1">
+                                <input type="hidden" name="EmployeeId" value="@person.EmployeeId" />
+                                <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
+                                <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" data-remind
+                                        aria-label="@T["PersonRemindLabel", person.FullName]">@T["PersonRemindButton"]</button>
+                            </form>
                             <details class="mt-1">
                                 <summary>@T["PersonPoliciesSummary"]</summary>
                                 <span>@Titles(person)</span>

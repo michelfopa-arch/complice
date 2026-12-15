@@ -17,7 +17,9 @@ namespace Complice.Web.Pages;
 /// used up when nothing is left. A one-policy link made before #87 signs its policy as before, then offers to continue.
 /// </summary>
 [EnableRateLimiting("signing")]
-public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+public class SignModel(
+    EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
+    Complice.Core.Email.OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
     /// <summary>The policy to show (a title picked in the list) or the one signed by the form.</summary>
@@ -56,6 +58,10 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
     public SigningPolicy? JustSigned => DoneId is { } done ? Link?.SignedThroughLink.FirstOrDefault(p => p.AdoptedPolicyId == done) : null;
     /// <summary>A one-policy link may lead on to a per-person link for the rest (roadmap #87).</summary>
     public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false } link && Current is null && link.Pending.Count > 0;
+    /// <summary>"Ask for a new link" (slice G): an expired link of a person who still has something to sign.</summary>
+    public bool CanRenew => Link is { LinkStatus: "expired" } link && Current is null && link.Pending.Count > 0 && !Renewed;
+    /// <summary>A new link was asked for: the page says the same thing whatever happened.</summary>
+    [BindProperty(SupportsGet = true, Name = "renewed")] public bool Renewed { get; set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
@@ -129,6 +135,27 @@ public class SignModel(EmployeeData employees, PolicyData policies, PolicyQuiz q
         var next = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
         if (!await employees.ContinueAsync(Link.TenantId, Token, next, cancellationToken)) return Back();
         return LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(next)}");
+    }
+
+    /// <summary>
+    /// "Ask for a new link" from an expired link (roadmap #87, slice G). The new link goes only to the address on file,
+    /// never on screen; without an address, the owners are told. The answer is the same in every case (sent, owners
+    /// told, too many asks, nothing to sign), so the page never says whether an address is on file.
+    /// </summary>
+    public async Task<IActionResult> OnPostRenewAsync(CancellationToken cancellationToken)
+    {
+        Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
+        if (Link is not { LinkStatus: "expired" } link || link.Pending.Count == 0) return Back();
+
+        var request = (await signingRequests.BuildAsync(link.TenantId, link.JurisdictionCode, link.LegalName,
+            (c, k) => SiteLinks.Signing(HttpContext, link.JurisdictionCode, c, k), cancellationToken: cancellationToken,
+            onlyPeople: new HashSet<int> { link.EmployeeId }, kind: SigningEmailKind.Renew)).FirstOrDefault();
+        var notes = request is null
+            ? RenewOwnerNote.Build(t, link.JurisdictionCode, link.LegalName, link.FullName, SiteLinks.Origin(HttpContext, link.JurisdictionCode))
+            : [];
+        var outcome = await employees.RenewLinkAsync(link.TenantId, Token, request, notes, cancellationToken);
+        if (outcome is RenewOutcome.Sent or RenewOutcome.OwnersTold) outbox.Notify();
+        return LocalRedirect($"/{Culture}/sign/{Uri.EscapeDataString(Token)}?renewed=true");
     }
 
     // Not RedirectToPage: lowercase URLs would lowercase the token, and tokens are case-sensitive.

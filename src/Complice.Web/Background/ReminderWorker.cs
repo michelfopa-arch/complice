@@ -11,10 +11,13 @@ namespace Complice.Web.Background;
 /// Then sends the trial emails that are due (roadmap #50): each goes once, ops.TrialEmail_Record makes sure of it.
 /// Last, the policy update notices (roadmap #72): one email per business when templates it adopted have a new version,
 /// never twice for a version (ops.PolicyUpdateEmail_Record).
+/// Then the automatic reminders to staff (roadmap #87, slice G): 3 and 7 days after a signing link was emailed, only on
+/// weekdays between 9:00 and 17:00 in Toronto (StaffReminderSchedule); tenant.StaffReminder_Send never sends one twice.
 /// </summary>
 public sealed class ReminderWorker(
     ReminderData reminders, ReminderService service, Complice.Core.Billing.TrialEmailData trialEmails, TrialEmailService trial,
     Complice.Core.Policies.PolicyUpdateEmailData policyUpdates, PolicyUpdateEmailService policyUpdate,
+    StaffReminderData staffReminders, StaffReminderService staffReminder,
     ILogger<ReminderWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
@@ -68,6 +71,34 @@ public sealed class ReminderWorker(
 
         await SendTrialEmailsAsync(cancellationToken);
         await SendPolicyUpdatesAsync(cancellationToken);
+        if (StaffReminderSchedule.IsSendingTime(OntarioClock.Now)) await SendStaffRemindersAsync(cancellationToken);
+    }
+
+    private async Task SendStaffRemindersAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<DueStaffReminder> due;
+        try
+        {
+            due = await staffReminders.ListDueAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the staff reminders due; trying again at the next run.");
+            return;
+        }
+
+        foreach (var business in due.GroupBy(d => d.TenantId))
+        {
+            try
+            {
+                if (await staffReminder.RunAsync(business.Key, business.ToList(), cancellationToken) is > 0 and var queued)
+                    logger.LogInformation("Staff reminders for business {TenantId}: {Queued} email(s).", business.Key, queued);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Staff reminders for business {TenantId} failed; they will be tried again at the next run.", business.Key);
+            }
+        }
     }
 
     private async Task SendPolicyUpdatesAsync(CancellationToken cancellationToken)

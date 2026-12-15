@@ -4,14 +4,19 @@ using Complice.Core.Training;
 
 namespace Complice.Core.Reminders;
 
-/// <summary>A policy in force that some active employees have not signed.</summary>
-public sealed record UnsignedPolicy(string TemplateCode, string TitleEn, string TitleFr, int Unsigned, int Employees)
+/// <summary>
+/// An active employee with policies in force still to sign (roadmap #87, slice G: the weekly email groups by person).
+/// <paramref name="LinkSentUtc"/>: when a link was last emailed at the owner's request; <paramref name="RemindedUtc"/>:
+/// the last automatic reminder since.
+/// </summary>
+public sealed record UnsignedPerson(int EmployeeId, string FullName, IReadOnlyList<int> AdoptedPolicyIds, DateTime? LinkSentUtc = null, DateTime? RemindedUtc = null)
 {
-    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+    public int Policies => AdoptedPolicyIds.Count;
 }
 
-/// <summary>A policy in force whose template has a newer version, usually after a law change.</summary>
-public sealed record OutdatedPolicy(string TemplateCode, string TitleEn, string TitleFr, string VersionLabel)
+/// <summary>A policy in force whose template has a newer version, usually after a law change.
+/// <paramref name="AdoptedPolicyId"/>: the adoption in force, whose signatures are no longer chased.</summary>
+public sealed record OutdatedPolicy(string TemplateCode, string TitleEn, string TitleFr, string VersionLabel, int? AdoptedPolicyId = null)
 {
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
@@ -35,9 +40,18 @@ public sealed record ReminderDigest(
     IReadOnlyList<Obligation> Upcoming,
     IReadOnlyList<Obligation> Changed,
     IReadOnlyList<OutdatedPolicy> Outdated,
-    IReadOnlyList<UnsignedPolicy> Unsigned,
+    IReadOnlyList<UnsignedPerson> UnsignedPeople,
     int MissingCount)
 {
+    /// <summary>People named in the email; the rest are counted ("and 4 more") and seen on "Signatures by person".</summary>
+    public const int PeopleShown = 10;
+
+    /// <summary>The people named in the email, at most <see cref="PeopleShown"/>.</summary>
+    public IReadOnlyList<UnsignedPerson> PeopleNamed => UnsignedPeople.Take(PeopleShown).ToList();
+
+    /// <summary>How many more people have something to sign ("and 4 more").</summary>
+    public int PeopleNotNamed => Math.Max(0, UnsignedPeople.Count - PeopleShown);
+
     /// <summary>Days ahead that a review counts as coming up.</summary>
     public const int UpcomingDays = 30;
 
@@ -59,16 +73,17 @@ public sealed record ReminderDigest(
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + Unsigned.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + Complaints.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + UnsignedPeople.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + Complaints.Count + (MissingCount > 0 ? 1 : 0);
 
+    /// <param name="people">Who has policies to sign (tenant.PendingSignature_ByPerson), in the order to list them.</param>
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>
     public static ReminderDigest Build(
-        IReadOnlyList<Obligation> obligations, IEnumerable<UnsignedPolicy> policies, DateOnly today,
+        IReadOnlyList<Obligation> obligations, IEnumerable<UnsignedPerson> people, DateOnly today,
         IReadOnlyList<OutdatedPolicy>? outdated = null, IEnumerable<CourseStatus>? training = null, int postersMissing = 0,
         IEnumerable<NewHireStatus>? newHires = null)
     {
         outdated ??= [];
-        var replaced = outdated.Select(p => p.TemplateCode).ToHashSet(StringComparer.Ordinal);
+        var replaced = outdated.Select(p => p.AdoptedPolicyId).OfType<int>().ToHashSet();
         var horizon = today.AddDays(UpcomingDays).ToDateTime(TimeOnly.MinValue);
         var start = today.ToDateTime(TimeOnly.MinValue);
         var deadlineHorizon = today.AddDays(DeadlineDays).ToDateTime(TimeOnly.MinValue);
@@ -79,7 +94,8 @@ public sealed record ReminderDigest(
                 .OrderBy(o => o.NextReviewOn).ToList(),
             obligations.Where(o => o.Status == ObligationStatus.Changed).ToList(),
             outdated,
-            policies.Where(p => p.Unsigned > 0 && !replaced.Contains(p.TemplateCode)).ToList(),
+            people.Select(p => p with { AdoptedPolicyIds = p.AdoptedPolicyIds.Where(id => !replaced.Contains(id)).ToList() })
+                .Where(p => p.Policies > 0).ToList(),
             obligations.Count(o => o.Status == ObligationStatus.Missing && !(o.DueOn is { } due && due <= deadlineHorizon)))
         {
             Training = (training ?? [])

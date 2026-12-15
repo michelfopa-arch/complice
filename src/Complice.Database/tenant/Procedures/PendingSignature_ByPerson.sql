@@ -1,8 +1,9 @@
 -- The page "Signatures by person" (roadmap #87): who still has policies to sign (tenant.fn_PendingSignatures).
 -- Result 1: one row per active employee with something pending: name, email (NULL: none), language, how many policies,
 -- when Complice last emailed them a signing link (LastEmailedUtc: 'email', 'reminder', 'renew', or a link emailed
--- before #87), when the owner was last shown a link for them (LastShownUtc), and how many automatic reminders went
--- out since the last link the owner emailed (Reminders; slice G).
+-- before #87), when a link was last emailed at the owner's request (LastRequestedUtc: 'email' or before #87), when the owner
+-- was last shown a link for them (LastShownUtc), and how many automatic reminders went
+-- out for the latest link emailed at the owner's request (Reminders; slice G) and when the last one went (LastRemindedUtc).
 -- Result 2: the pending policies of each person, in the list's order (template SortOrder, then own policies).
 -- Run on a connection for the business.
 CREATE PROCEDURE [tenant].[PendingSignature_ByPerson]
@@ -26,12 +27,16 @@ BEGIN
 
     SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[PreferredCulture],
            (SELECT COUNT(*) FROM @Pending p WHERE p.[EmployeeId] = e.[EmployeeId]) AS [Pending],
-           l.[LastEmailedUtc], l.[LastShownUtc],
-           (SELECT COUNT(*) FROM [auth].[SigningToken] r
-            WHERE r.[TenantId] = @TenantId AND r.[EmployeeId] = e.[EmployeeId] AND r.[Channel] = 'reminder'
-              AND r.[CreatedUtc] >= ISNULL(l.[LastOwnerEmailUtc], '19000101')) AS [Reminders]
+           l.[LastEmailedUtc], l.[LastShownUtc], l.[LastOwnerEmailUtc] AS [LastRequestedUtc],
+           r.[Reminders], r.[LastRemindedUtc]
     FROM [tenant].[Employee] e
     LEFT JOIN @Links l ON l.[EmployeeId] = e.[EmployeeId]
+    -- The reminders of the latest link emailed at the owner's request (a new request starts the count again).
+    OUTER APPLY (SELECT COUNT(*) AS [Reminders], MAX(r.[CreatedUtc]) AS [LastRemindedUtc]
+                 FROM [auth].[SigningToken] r
+                 WHERE r.[ReminderOfTokenId] = (SELECT TOP (1) s.[SigningTokenId] FROM [auth].[SigningToken] s
+                                                WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[Channel] = 'email'
+                                                ORDER BY s.[CreatedUtc] DESC, s.[SigningTokenId] DESC)) r
     WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0
       AND EXISTS (SELECT 1 FROM @Pending p WHERE p.[EmployeeId] = e.[EmployeeId])
     ORDER BY e.[FullName], e.[EmployeeId];

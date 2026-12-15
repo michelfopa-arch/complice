@@ -646,7 +646,7 @@
     <value>off</value>
   </data>
   <data name="RemindersHint" xml:space="preserve">
-    <value>At most once a week: deadlines and reviews coming up, rules that changed, policies not signed by everyone, training to renew and posters to put up.</value>
+    <value>At most once a week: deadlines and reviews coming up, rules that changed, people with policies to sign, training to renew and posters to put up.</value>
   </data>
   <data name="RemindersTurnOff" xml:space="preserve">
     <value>Turn off</value>
@@ -698,9 +698,6 @@
   </data>
   <data name="ReminderUnsigned" xml:space="preserve">
     <value>Policies not signed by everyone</value>
-  </data>
-  <data name="ReminderUnsignedItem" xml:space="preserve">
-    <value>{0}: {1} of {2} employees have not signed</value>
   </data>
   <data name="ReminderMissing" xml:space="preserve">
     <value>{0} {0:plural:obligation is|obligations are} still to do.</value>
@@ -5793,10 +5790,10 @@
     <value>Each person opens the link, reads each policy in their language, answers a few short questions if there are any, and clicks [[SignAndContinue]], then [[SignButton]] on the last one. They do not need an account.</value>
   </data>
   <data name="UgSignaturesStep5" xml:space="preserve">
-    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed. On each policy's page, each name shows [[SignedOn|…]] or [[NotSigned]].</value>
+    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed and when they were last reminded. On each policy's page, each name shows [[SignedOn|…]] or [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Someone has not signed after a few days? Click [[SendAllConfirm]] again: they get a new link, and the link emailed before stops working. A link works for 30 days. The weekly reminder also lists the policies not signed by everyone.</value>
+    <value>Someone has not signed yet? Complice reminds them by email 3 days and 7 days after your request, on weekdays, until everything is signed; you can turn this off on the business page under [[StaffRemindersTitle]]. To remind someone now, click [[PersonRemindButton]] beside their name: they get a new link, and the link emailed before stops working. A link works for 30 days; from an expired link, the person can ask for a new one. The weekly email also lists who still has policies to sign.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
     <value>Only one policy to send? On its page, under [[SignaturesTitle]], [[RequestSignaturesButton|4]] emails a link for that policy alone.</value>
@@ -5877,7 +5874,7 @@
     <value>Click [[NavCalendar]] in the menu to see your review dates and the new rules coming. You can subscribe to it from your own calendar app.</value>
   </data>
   <data name="UgRemindersNote1" xml:space="preserve">
-    <value>The email lists deadlines and reviews coming up, rules that changed, policies not signed by everyone, training to renew and posters to put up.</value>
+    <value>The email lists deadlines and reviews coming up, rules that changed, the people who still have policies to sign, training to renew and posters to put up. Your staff get their own reminders to sign, separately (see the page on signatures).</value>
   </data>
   <data name="UgRemindersNote2" xml:space="preserve">
     <value>When a template you adopted changes, you also get an email that says what changed and who must sign again.</value>
@@ -6224,9 +6221,6 @@
   <data name="PersonEmailedRecently" xml:space="preserve">
     <value>link emailed on {0}: not checked, so it is not sent twice</value>
   </data>
-  <data name="PersonReminders" xml:space="preserve">
-    <value>reminded {0} {0:plural:time|times}</value>
-  </data>
   <data name="PersonPoliciesSummary" xml:space="preserve">
     <value>Policies to sign</value>
   </data>
@@ -6373,5 +6367,83 @@
   </data>
   <data name="CmpSignaturesGov__QC" xml:space="preserve">
     <value>No: you print, have it signed and file it</value>
+  </data>
+  <data name="StaffReminderEmailSubject" xml:space="preserve">
+    <value>{0}: reminder, {1} {1:plural:policy|policies} to sign</value>
+  </data>
+  <data name="StaffReminderEmailIntro" xml:space="preserve">
+    <value>A reminder: you still have {1} {1:plural:policy|policies} to read and sign for {0}. It takes about {2} {2:plural:minute|minutes}, on your phone or computer. {0} asked Complice to send you this reminder.</value>
+  </data>
+  <data name="RenewEmailSubject" xml:space="preserve">
+    <value>{0}: your new link to sign {1} {1:plural:policy|policies}</value>
+  </data>
+  <data name="RenewEmailIntro" xml:space="preserve">
+    <value>Here is the new link you asked for. {0} asks you to read and sign {1} {1:plural:policy|policies}. It takes about {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="RenewNoteSubject" xml:space="preserve">
+    <value>{0} asked for a new signing link</value>
+  </data>
+  <data name="RenewNoteBody" xml:space="preserve">
+    <value>{0} opened an expired signing link and asked for a new one. There is no email address on file for this person, so nothing was sent to them. Give them a link or QR code, or print a sign-off sheet, from Signatures by person.</value>
+  </data>
+  <data name="RenewNoteButton" xml:space="preserve">
+    <value>Open Signatures by person</value>
+  </data>
+  <data name="SignLinkExpiredRenew" xml:space="preserve">
+    <value>This link has expired or was replaced by a newer one.</value>
+  </data>
+  <data name="SignRenewButton" xml:space="preserve">
+    <value>Ask for a new link</value>
+  </data>
+  <data name="SignRenewDone" xml:space="preserve">
+    <value>If we have your email address, a new link is on its way. Otherwise, we told {0}.</value>
+  </data>
+  <data name="ReminderPersonItem" xml:space="preserve">
+    <value>{0}: {1} {1:plural:policy|policies} to sign</value>
+  </data>
+  <data name="ReminderPersonLinkSent" xml:space="preserve">
+    <value>link sent {0}</value>
+  </data>
+  <data name="ReminderPersonReminded" xml:space="preserve">
+    <value>reminded {0}</value>
+  </data>
+  <data name="ReminderPeopleMore" xml:space="preserve">
+    <value>And {0} more {0:plural:person|people}: see and remind them</value>
+  </data>
+  <data name="ReminderPeopleSee" xml:space="preserve">
+    <value>See and remind them</value>
+  </data>
+  <data name="PersonRemindedOn" xml:space="preserve">
+    <value>reminded {0} ({1} {1:plural:reminder|reminders})</value>
+  </data>
+  <data name="PersonRemindButton" xml:space="preserve">
+    <value>Remind</value>
+  </data>
+  <data name="PersonRemindLabel" xml:space="preserve">
+    <value>Remind {0}</value>
+  </data>
+  <data name="PersonRemindSent" xml:space="preserve">
+    <value>Reminder sent to {0}.</value>
+  </data>
+  <data name="PersonRemindSkipped" xml:space="preserve">
+    <value>Nothing was sent to {0}: a link was just emailed, or nothing is left to sign.</value>
+  </data>
+  <data name="StaffRemindersTitle" xml:space="preserve">
+    <value>Automatic reminders to staff</value>
+  </data>
+  <data name="StaffRemindersHint" xml:space="preserve">
+    <value>Remind my staff automatically, 3 and 7 days after a request to sign, if they still have something to sign. Sent by Complice on your behalf, in each person's language, on weekdays between 9:00 and 17:00. They stop as soon as everything is signed.</value>
+  </data>
+  <data name="StaffRemindersOnNote" xml:space="preserve">
+    <value>Automatic reminders are on: people who have not signed get one 3 days and 7 days after a link is emailed.</value>
+  </data>
+  <data name="StaffRemindersOffNote" xml:space="preserve">
+    <value>Automatic reminders to staff are off.</value>
+  </data>
+  <data name="StaffRemindersChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="StaffRemindersTurnedOn" xml:space="preserve">
+    <value>Automatic reminders to staff are on.</value>
   </data>
 </root>

@@ -59,6 +59,9 @@ INSERT @x EXEC tenant.PosterRecord_Add @TenantId = @t, @ActorUserId = @u, @Poste
 INSERT @x EXEC tenant.TrainingRecord_Add @TenantId = @t, @ActorUserId = @u, @EmployeeId = @emp, @TrainingCode = 'awareness_worker', @CompletedOn = @today;
 INSERT auth.SigningToken (TokenHash, TenantId, EmployeeId, AdoptedPolicyId, ExpiresUtc, CreatedByUserId)
 VALUES (HASHBYTES('SHA2_256', CAST('$token' AS VARCHAR(100))), @t, @emp, (SELECT Id FROM @a), DATEADD(DAY, 7, SYSUTCDATETIME()), @u);
+-- Roadmap #87, slice G: an expired per-person link, whose page offers "Ask for a new link".
+INSERT auth.SigningToken (TokenHash, TenantId, EmployeeId, AdoptedPolicyId, ExpiresUtc, CreatedByUserId, Channel, SentTo)
+VALUES (HASHBYTES('SHA2_256', CAST('${token}exp' AS VARCHAR(100))), @t, @emp, NULL, DATEADD(DAY, -1, SYSUTCDATETIME()), @u, 'email', 'a11y-check-emp-$suffix@example.com');
 -- Roadmap #24: the owner is also an accountant with one client, so the Clients page and the client bar are scanned.
 EXEC sp_set_session_context N'TenantId', NULL;
 INSERT auth.Practice (OwnerUserId, Name) VALUES (@u, N'A11y check — Cabinet Comptable');

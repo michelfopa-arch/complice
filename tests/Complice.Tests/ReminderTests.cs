@@ -45,12 +45,12 @@ public class ReminderDigestTests
             Item("todo1", ObligationStatus.Missing),
             Item("todo2", ObligationStatus.Missing),
         ],
-        [new UnsignedPolicy("a", "A", "A", 2, 3), new UnsignedPolicy("b", "B", "B", 0, 3)], Today);
+        [new UnsignedPerson(1, "Ana", [11, 12]), new UnsignedPerson(2, "Ben", [])], Today);
 
         Assert.Equal(["late"], digest.Overdue.Select(o => o.ObligationCode));
         Assert.Equal(["soon"], digest.Upcoming.Select(o => o.ObligationCode));  // 30 days ahead is the last day included
         Assert.Equal(["rule"], digest.Changed.Select(o => o.ObligationCode));
-        Assert.Equal(["a"], digest.Unsigned.Select(p => p.TemplateCode));
+        Assert.Equal(["Ana"], digest.UnsignedPeople.Select(p => p.FullName));
         Assert.Equal(2, digest.MissingCount);
         Assert.Equal(5, digest.ItemCount);
     }
@@ -59,11 +59,12 @@ public class ReminderDigestTests
     public void A_policy_with_a_newer_version_is_listed_and_its_signatures_are_not_chased()
     {
         var digest = ReminderDigest.Build([],
-            [new UnsignedPolicy("a", "A", "A", 2, 3), new UnsignedPolicy("b", "B", "B", 1, 3)], Today,
-            [new OutdatedPolicy("a", "A", "A", "2027.1")]);
+            [new UnsignedPerson(1, "Ana", [11]), new UnsignedPerson(2, "Ben", [11, 12])], Today,
+            [new OutdatedPolicy("a", "A", "A", "2027.1", 11)]);
 
         Assert.Equal(["a"], digest.Outdated.Select(p => p.TemplateCode));
-        Assert.Equal(["b"], digest.Unsigned.Select(p => p.TemplateCode));
+        Assert.Equal(["Ben"], digest.UnsignedPeople.Select(p => p.FullName));
+        Assert.Equal([12], digest.UnsignedPeople[0].AdoptedPolicyIds);   // only the policy still current is chased
         Assert.Equal(2, digest.ItemCount);
     }
 
@@ -88,7 +89,7 @@ public class ReminderDigestTests
     {
         var digest = ReminderDigest.Build(
             [Item("done", ObligationStatus.Done, new DateTime(2027, 6, 1)), Item("once", ObligationStatus.Done)],
-            [new UnsignedPolicy("a", "A", "A", 0, 2)], Today);
+            [new UnsignedPerson(1, "Ana", [])], Today);
 
         Assert.True(digest.IsEmpty);
     }

@@ -98,6 +98,19 @@
                 <p class="small text-muted">@T["KeyPeopleLinkHint"]</p>
                 <a asp-page="/App/KeyPeople" asp-route-culture="@culture" class="btn btn-outline-secondary"><icon name="people" />@T["KeyPeopleLink"]</a>
             </section>
+            @* Roadmap #87, slice G: automatic reminders to staff who have not signed yet. *@
+            <section id="staff-reminders" class="border rounded p-4 bg-white mt-5" aria-labelledby="staff-reminders-title">
+                <h2 id="staff-reminders-title" class="h5">@T["StaffRemindersTitle"] · @(Model.StaffRemindersOn ? T["RemindersOn"] : T["RemindersOff"])</h2>
+                <p class="small text-muted">@T["StaffRemindersHint"]</p>
+                @if (Model.StaffRemindersMessage is { } staffMessage)
+                {
+                    <div class="alert alert-success small" role="status">@staffMessage</div>
+                }
+                <form method="post" asp-page-handler="StaffReminders" asp-route-culture="@culture" asp-fragment="staff-reminders">
+                    <input type="hidden" name="enabled" value="@(Model.StaffRemindersOn ? "false" : "true")" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary" data-staff-reminders-toggle>@(Model.StaffRemindersOn ? T["RemindersTurnOff"] : T["RemindersTurnOn"])</button>
+                </form>
+            </section>
             <section id="logo" class="border rounded p-4 bg-white mt-5" aria-labelledby="logo-title">
                 <h2 id="logo-title" class="h5">@T["LogoTitle"]</h2>
                 <p class="small text-muted">@T["LogoHint", Complice.Core.Storage.LogoFile.MaxBytes / 1024 / 1024]</p>
