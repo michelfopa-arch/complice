@@ -5622,7 +5622,7 @@
     <value>Add your staff</value>
   </data>
   <data name="UgStaffDescription" xml:space="preserve">
-    <value>Add the people who work for you, one by one or from a spreadsheet, so they can sign your policies by link (email, text or QR code) or on paper.</value>
+    <value>Add the people who work for you, one by one or from a spreadsheet, say who is a new hire, and have them sign by email link, QR code or on paper.</value>
   </data>
   <data name="UgStaffPurpose" xml:space="preserve">
     <value>Each person you add can get your policies to sign, with no account to create.</value>
@@ -5631,25 +5631,28 @@
     <value>Click [[NavEmployees]] in the menu.</value>
   </data>
   <data name="UgStaffStep2" xml:space="preserve">
-    <value>Under [[AddEmployeeTitle]], type the [[FullNameLabel]] and the email address: it is needed to send signing links by email. Choose the [[LanguageLabel]] the person reads and signs in.</value>
+    <value>Under [[AddEmployeeTitle]], choose [[HireKindExisting]] or [[HireKindNew]].</value>
   </data>
   <data name="UgStaffStep3" xml:space="preserve">
-    <value>Add the [[StartedOnLabel]] if you know it: Complice then tracks what to give a new hire, and by when.</value>
+    <value>Type the [[FullNameLabel]] and the email address: it is needed to send signing links by email. Choose the [[LanguageLabel]] the person reads and signs in.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>Click [[AddButton]]. The person's page opens.</value>
+    <value>For a new hire, enter the [[StartedOnLabel]]: Complice then tracks what to give them, and by when. For someone already working here, the date is optional and an approximate one is fine; they are not counted as a new hire.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Have a list? On the staff page, click [[ImportLink]]. Choose your file and click [[ImportPreviewButton]].</value>
+    <value>Click [[AddButton]]. The person's page opens.</value>
   </data>
   <data name="UgStaffStep6" xml:space="preserve">
+    <value>On the staff page, click [[ImportLink]]. Choose your file and click [[ImportPreviewButton]].</value>
+  </data>
+  <data name="UgStaffStep7" xml:space="preserve">
     <value>Check who will be added, and who is skipped and why. Nothing is saved until you click [[ImportConfirm|2]].</value>
   </data>
   <data name="UgStaffNote1" xml:space="preserve">
     <value>In your file, the first row names the columns: name (or first name and last name), email, language (en or fr), job title, start date. Only the name is required. [[ImportTemplateLink]] gives you a file to start from.</value>
   </data>
   <data name="UgStaffNote2" xml:space="preserve">
-    <value>No email address? Add the person anyway: they can sign by text message, QR code or on paper (page 7 of this guide).</value>
+    <value>No email address? Add the person anyway: they can sign from a link you text them, a QR code or on paper, as the page “Staff without email” of this guide shows.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
     <value>For a new hire with an email address, their page offers [[NewHirePackSend]]: one email with the employment standards poster and a link to sign each policy.</value>
@@ -5658,22 +5661,70 @@
     <value>For a new hire with an email address, their page offers [[NewHirePackSend]]: one email with a link to the CNESST page on rights at work and a link to sign each policy.</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
+    <value>Once your policies are adopted, the button [[SendAllButton|3]] at the top of the staff page sends each person one email with one link for all the policies they have to sign.</value>
+  </data>
+  <data name="UgStaffNote5" xml:space="preserve">
     <value>Someone left? Click [[ArchiveButton]]. Their records are kept, and you can click [[RestoreButton]] later.</value>
   </data>
   <data name="UgStaffNext" xml:space="preserve">
-    <value>Next, adopt your first policy.</value>
+    <value>Next, name your key people once: every policy form is filled in from them.</value>
   </data>
   <data name="UgStaffShot1" xml:space="preserve">
-    <value>The form to add one person.</value>
+    <value>The form to add one person: already working here or a new hire.</value>
   </data>
   <data name="UgStaffShot2" xml:space="preserve">
     <value>The import check: who will be added and who is skipped.</value>
+  </data>
+  <data name="UgKeyPeopleTitle" xml:space="preserve">
+    <value>Name your key people once</value>
+  </data>
+  <data name="UgKeyPeopleDescription" xml:space="preserve">
+    <value>Name once who signs your policies, who receives complaints and a second person to go to: every Complice policy form is filled in from them.</value>
+  </data>
+  <data name="UgKeyPeopleDescription__QC" xml:space="preserve">
+    <value>Name once who signs your policies, who receives complaints, a second person and your privacy officer: every policy form is filled in from them.</value>
+  </data>
+  <data name="UgKeyPeoplePurpose" xml:space="preserve">
+    <value>Your policies name the same people again and again. Name them here once, and every policy form is filled in from them.</value>
+  </data>
+  <data name="UgKeyPeopleStep1" xml:space="preserve">
+    <value>Click [[NavPolicies]] in the menu, then [[KeyPeopleLink]] at the top of the list.</value>
+  </data>
+  <data name="UgKeyPeopleStep2" xml:space="preserve">
+    <value>Under [[KeyPersonRole_signer]], type the [[KeyPeopleName]] and the [[KeyPeoplePosition]]. Pick a position from the list: it fills both languages. Or type your own, then give it in the other language in the box below it, or tick [[KeyPeopleSameInBothLanguages]].</value>
+  </data>
+  <data name="UgKeyPeopleStep3" xml:space="preserve">
+    <value>Under [[KeyPersonRole_complaints]], name that person, who also answers questions about your policies, or tick [[KeyPeopleSameAsSigner]].</value>
+  </data>
+  <data name="UgKeyPeopleStep4" xml:space="preserve">
+    <value>Under [[KeyPersonRole_alternate]], name someone people can go to if the first person is involved. They should not report to that person.</value>
+  </data>
+  <data name="UgKeyPeopleStep5" xml:space="preserve">
+    <value>Click [[KeyPeopleSave]].</value>
+  </data>
+  <data name="UgKeyPeopleStep5__QC" xml:space="preserve">
+    <value>Under [[KeyPersonRole_privacy_officer]], name the person (by default, the one with the highest authority in the business) or tick [[KeyPeopleSameAsSigner]], and fill in [[KeyPeopleContact]]: it is published in your privacy policy. Then click [[KeyPeopleSave]].</value>
+  </data>
+  <data name="UgKeyPeopleNote1" xml:space="preserve">
+    <value>In each policy form, the boxes filled in from this page say [[FromKeyPeople]]. You can still change an answer in one policy; the link [[FromKeyPeopleChange]] next to it opens this page.</value>
+  </data>
+  <data name="UgKeyPeopleNote2" xml:space="preserve">
+    <value>Adopted policies before naming key people? The page is first filled in from those policies: check it, then save.</value>
+  </data>
+  <data name="UgKeyPeopleNote3" xml:space="preserve">
+    <value>A key person changed? Adopted policies never change by themselves: the list of policies shows [[PolicyNamesChanged]] next to each one that still names the person before: open it and adopt it again.</value>
+  </data>
+  <data name="UgKeyPeopleNext" xml:space="preserve">
+    <value>Next, adopt your first policy.</value>
+  </data>
+  <data name="UgKeyPeopleShot1" xml:space="preserve">
+    <value>Key people: each name and position once, for every policy.</value>
   </data>
   <data name="UgPolicyTitle" xml:space="preserve">
     <value>Adopt a policy</value>
   </data>
   <data name="UgPolicyDescription" xml:space="preserve">
-    <value>Fill in a Complice policy template, preview it in English and French and adopt it. What the version number and the Updated note mean.</value>
+    <value>Fill in a Complice policy template, with names from your key people, preview it in English and French and adopt it. What the version and Updated mean.</value>
   </data>
   <data name="UgPolicyPurpose" xml:space="preserve">
     <value>Adopting a policy fills a template with your answers and records its obligation as done.</value>
@@ -5685,13 +5736,19 @@
     <value>Click [[PolicyFillIn]] next to a policy.</value>
   </data>
   <data name="UgPolicyStep3" xml:space="preserve">
-    <value>Fill in the blanks on the left. Click [[PreviewButton]] to see the policy with your answers on the right; [[PreviewInOther]] shows the other language.</value>
+    <value>Fill in the blanks on the left. Names and positions marked [[FromKeyPeople]] come from your key people: you can change them for this policy only.</value>
   </data>
   <data name="UgPolicyStep4" xml:space="preserve">
-    <value>Check the [[AdoptedOnLabel]], then click [[AdoptButton]].</value>
+    <value>Each box for words is in your page's language. To give the wording in the other language too, open the line under the box. One language is enough to adopt the policy.</value>
   </data>
   <data name="UgPolicyStep5" xml:space="preserve">
-    <value>The adopted policy opens. Click [[PrintButton]] to post it at work, then ask your staff to sign it (next page of this guide).</value>
+    <value>Click [[PreviewButton]] to see the policy with your answers on the right; [[PreviewInOther]] shows the other language.</value>
+  </data>
+  <data name="UgPolicyStep6" xml:space="preserve">
+    <value>Check the [[AdoptedOnLabel]], then click [[AdoptButton]].</value>
+  </data>
+  <data name="UgPolicyStep7" xml:space="preserve">
+    <value>The adopted policy opens. Click [[PrintButton]] to post it at work. To have it signed, click [[SendAllButton|3]]; the next pages of this guide show how.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
     <value>Version: each template has a version number, such as 2026.2. Your list of policies shows the version you adopted and when.</value>
@@ -5709,91 +5766,97 @@
     <value>A template is information, not legal advice: adapt it to your workplace.</value>
   </data>
   <data name="UgPolicyNext" xml:space="preserve">
-    <value>Next, send the policy to your staff to sign.</value>
+    <value>Next, send your policies to your staff to sign.</value>
   </data>
   <data name="UgPolicyShot1" xml:space="preserve">
-    <value>Fill in the blanks on the left; the preview on the right shows your policy.</value>
+    <value>Fill in the blanks on the left, with names from your key people; the preview on the right shows your policy.</value>
   </data>
   <data name="UgPolicyShot2" xml:space="preserve">
     <value>The list of policies: required ones first, with the version you adopted.</value>
   </data>
   <data name="UgSignaturesTitle" xml:space="preserve">
-    <value>Get signatures by email</value>
+    <value>Get your policies signed by email</value>
   </data>
   <data name="UgSignaturesDescription" xml:space="preserve">
-    <value>Send a policy to your staff to sign by email: each person gets a personal link, reads the policy and signs. You see who signed.</value>
+    <value>Send every unsigned policy in one click: each person gets one email with one link for all their policies and signs each in turn. You see who signed.</value>
   </data>
   <data name="UgSignaturesPurpose" xml:space="preserve">
-    <value>Each person signs with a personal link sent by email, and you keep the proof.</value>
+    <value>Each person gets one email with one personal link for all the policies they have to sign, and you keep the proof.</value>
   </data>
   <data name="UgSignaturesStep1" xml:space="preserve">
-    <value>Open the policy: click [[NavPolicies]], then [[PolicyView]].</value>
+    <value>Click [[SendAllButton|3]]. It is at the top of the list of policies, of each adopted policy and of the staff page. The page [[SignaturesByPersonTitle]] opens.</value>
   </data>
   <data name="UgSignaturesStep2" xml:space="preserve">
-    <value>Under [[SignaturesTitle]], click [[RequestSignaturesButton|4]]. Each person with an email address who has not signed gets a personal link.</value>
+    <value>Under [[SignaturesByEmailTitle|3]], each line shows how many policies the person has to sign; [[PersonPoliciesSummary]] lists them.</value>
   </data>
   <data name="UgSignaturesStep3" xml:space="preserve">
-    <value>Each person opens the link, reads the policy in their language, answers a few short questions if there are any, and clicks [[SignButton]]. They do not need an account.</value>
+    <value>Everyone is checked, except people emailed in the last 24 hours, so nobody gets the same email twice. Uncheck anyone you want to leave out, then click [[SendAllConfirm]].</value>
   </data>
   <data name="UgSignaturesStep4" xml:space="preserve">
-    <value>Back on the policy page, each name shows [[SignedOn|…]], or [[NotSigned]] with the date you asked.</value>
+    <value>Each person opens the link, reads each policy in their language, answers a few short questions if there are any, and clicks [[SignAndContinue]], then [[SignButton]] on the last one. They do not need an account.</value>
+  </data>
+  <data name="UgSignaturesStep5" xml:space="preserve">
+    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed. On each policy's page, each name shows [[SignedOn|…]] or [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Someone has not signed after a few days? Click the button again: it emails a new link to those who have not signed. The weekly reminder also lists the policies not signed by everyone.</value>
+    <value>Someone has not signed after a few days? Click [[SendAllConfirm]] again: they get a new link, and the link emailed before stops working. A link works for 30 days. The weekly reminder also lists the policies not signed by everyone.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
-    <value>Each signature keeps the person's name, the date and time and a fingerprint of the text they read, as proof.</value>
+    <value>Only one policy to send? On its page, under [[SignaturesTitle]], [[RequestSignaturesButton|4]] emails a link for that policy alone.</value>
   </data>
   <data name="UgSignaturesNote3" xml:space="preserve">
+    <value>Each signature keeps the person's name, the date and time and a fingerprint of the text they read, as proof.</value>
+  </data>
+  <data name="UgSignaturesNote4" xml:space="preserve">
     <value>Collecting signatures is part of the paid plans and of the free trial.</value>
   </data>
   <data name="UgSignaturesNext" xml:space="preserve">
     <value>Some people have no email address? The next page shows the other ways to sign.</value>
   </data>
   <data name="UgSignaturesShot1" xml:space="preserve">
-    <value>Who signed and who has not, with the button that emails the links.</value>
+    <value>Signatures by person: one line per person, checked to get one email for all their policies.</value>
   </data>
   <data name="UgNoEmailTitle" xml:space="preserve">
     <value>Staff without email: link, QR code or paper</value>
   </data>
   <data name="UgNoEmailDescription" xml:space="preserve">
-    <value>Get a policy signed by staff without email: text them their link, show a QR code, or record a paper signature with the printable sign-off sheet.</value>
+    <value>Staff without email sign all their policies from one link or QR code, or on paper: one printed set with one sign-off sheet, recorded once.</value>
   </data>
   <data name="UgNoEmailPurpose" xml:space="preserve">
-    <value>People without an email address can sign by text message, by scanning a QR code, or on paper.</value>
+    <value>People without an email address sign all their policies from one link you text them or a QR code, or on paper with one sheet.</value>
   </data>
   <data name="UgNoEmailStep1" xml:space="preserve">
-    <value>Open the policy (click [[NavPolicies]], then [[PolicyView]]). Under the person's name, click [[OtherWaysToSign]].</value>
+    <value>Open [[SignaturesByPersonTitle]]: click [[SendAllButton|3]] at the top of the list of policies or of the staff page. People without email are under [[SignaturesNoEmailTitle|1]].</value>
   </data>
   <data name="UgNoEmailStep2" xml:space="preserve">
-    <value>To send the link yourself, click [[SigningLinkButton]]. Click [[CopyButton]] and paste the link in a text message or WhatsApp, or let the person scan the QR code with their phone.</value>
+    <value>By link: click [[PersonLinkButton|3]]. Click [[CopyButton]] and paste the link in a text message or WhatsApp, or let the person scan the QR code with their phone. They sign each policy in turn, as with an email link.</value>
   </data>
   <data name="UgNoEmailStep3" xml:space="preserve">
-    <value>The person signs the same way as with an email link.</value>
+    <value>On paper: click [[PersonSheetPrint]]. The page has each policy to read, then one sheet where the person initials each policy and signs once. Click [[PrintButton]]; [[PersonSheetOtherLanguage]] prints it in the other language.</value>
   </data>
   <data name="UgNoEmailStep4" xml:space="preserve">
-    <value>To sign on paper, click [[SignOffSheetAll]] (or [[SignOffSheetOne]] under one name), then [[PrintButton]]. Print the policy too, so each person reads it before signing.</value>
-  </data>
-  <data name="UgNoEmailStep5" xml:space="preserve">
-    <value>Once the sheet is signed, open [[OtherWaysToSign]] under each name, enter the [[PaperSignedOnLabel]], add a photo or scan of the sheet if you wish, and click [[PaperSignatureButton]].</value>
+    <value>Once the sheet is signed, open [[PersonSheetRecordTitle]] under the person's name. Leave checked the policies initialled on the sheet, enter the [[PaperSignedOnLabel]] and the [[PaperCultureLabel]], add a photo or scan of the sheet if you wish, and click [[PersonSheetRecordButton]].</value>
   </data>
   <data name="UgNoEmailNote1" xml:space="preserve">
-    <value>Send a link only to its person: anyone holding it can sign in their name. It works once, for 30 days. Complice does not keep it: make a new one if needed.</value>
+    <value>The same buttons are on the person's page: click [[NavEmployees]], then [[EditLink]] next to their name.</value>
   </data>
   <data name="UgNoEmailNote2" xml:space="preserve">
-    <value>A paper signature counts as signed. It always shows as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet.</value>
+    <value>Send a link only to its person: anyone holding it can sign in their name. It works once, for 30 days, and Complice does not keep it: make a new one if needed.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
-    <value>Recorded by mistake? Click [[PaperSignatureRemove]].</value>
+    <value>Each policy left checked gets its own paper signature, with the same date and the same scan. A paper signature always shows as signed on paper and recorded by you, never as an electronic signature. Keep the signed sheet.</value>
+  </data>
+  <data name="UgNoEmailNote4" xml:space="preserve">
+    <value>One policy at a time is still possible: on a policy's page, open [[OtherWaysToSign]] under a name, or click [[SignOffSheetAll]]. Recorded by mistake? On the policy's page, click [[PaperSignatureRemove]].</value>
   </data>
   <data name="UgNoEmailNext" xml:space="preserve">
     <value>Next, let Complice remind you of what is due.</value>
   </data>
   <data name="UgNoEmailShot1" xml:space="preserve">
-    <value>The signing link and its QR code, for one person.</value>
+    <value>One link and QR code for all the policies one person has to sign.</value>
   </data>
   <data name="UgNoEmailShot2" xml:space="preserve">
-    <value>The sign-off sheet, ready to print.</value>
+    <value>The sign-off sheet: one line per policy to initial, and one signature.</value>
   </data>
   <data name="UgRemindersTitle" xml:space="preserve">
     <value>Reminders and the weekly email</value>

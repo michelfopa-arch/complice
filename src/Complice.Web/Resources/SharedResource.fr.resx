@@ -5622,7 +5622,7 @@
     <value>Ajouter votre personnel</value>
   </data>
   <data name="UgStaffDescription" xml:space="preserve">
-    <value>Ajoutez votre personnel, une personne à la fois ou d'une feuille de calcul, pour qu'il signe vos politiques par lien (courriel, texto, QR) ou sur papier.</value>
+    <value>Ajoutez votre personnel, une personne à la fois ou d'une feuille de calcul, indiquez les nouvelles embauches, et faites signer par lien, code QR ou papier.</value>
   </data>
   <data name="UgStaffPurpose" xml:space="preserve">
     <value>Chaque personne ajoutée peut recevoir vos politiques à signer, sans compte à créer.</value>
@@ -5631,25 +5631,28 @@
     <value>Cliquez sur [[NavEmployees]] dans le menu.</value>
   </data>
   <data name="UgStaffStep2" xml:space="preserve">
-    <value>Sous [[AddEmployeeTitle]], tapez le [[FullNameLabel]] et l'adresse courriel : elle sert à envoyer les liens de signature par courriel. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
+    <value>Sous [[AddEmployeeTitle]], choisissez [[HireKindExisting]] ou [[HireKindNew]].</value>
   </data>
   <data name="UgStaffStep3" xml:space="preserve">
-    <value>Ajoutez le [[StartedOnLabel]] si vous le connaissez : Complice suit alors ce qu'il faut remettre à une personne nouvellement embauchée, et pour quand.</value>
+    <value>Tapez le [[FullNameLabel]] et l'adresse courriel : elle sert à envoyer les liens de signature par courriel. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>Cliquez sur [[AddButton]]. La page de la personne s'ouvre.</value>
+    <value>Pour une nouvelle embauche, entrez le [[StartedOnLabel]] : Complice suit alors ce qu'il faut lui remettre, et pour quand. Pour une personne qui travaille déjà ici, la date est facultative et une date approximative suffit; elle n'est pas comptée comme une nouvelle embauche.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Vous avez une liste? Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>
+    <value>Cliquez sur [[AddButton]]. La page de la personne s'ouvre.</value>
   </data>
   <data name="UgStaffStep6" xml:space="preserve">
+    <value>Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>
+  </data>
+  <data name="UgStaffStep7" xml:space="preserve">
     <value>Vérifiez qui sera ajouté, et qui sera ignoré et pourquoi. Rien n'est enregistré avant que vous cliquiez sur [[ImportConfirm|2]].</value>
   </data>
   <data name="UgStaffNote1" xml:space="preserve">
     <value>Dans votre fichier, la première ligne nomme les colonnes : nom (ou prénom et nom), courriel, langue (fr ou en), poste, date d'embauche. Seul le nom est obligatoire. [[ImportTemplateLink]] vous donne un fichier de départ.</value>
   </data>
   <data name="UgStaffNote2" xml:space="preserve">
-    <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer par texto, par code QR ou sur papier (page 7 de ce guide).</value>
+    <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer au moyen d'un lien que vous lui envoyez par texto, d'un code QR ou sur papier, comme l'explique la page « Personnel sans courriel » de ce guide.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
     <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec l'affiche sur les normes d'emploi et un lien pour signer chaque politique.</value>
@@ -5658,22 +5661,70 @@
     <value>Pour une nouvelle embauche qui a une adresse courriel, sa page offre [[NewHirePackSend]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
+    <value>Une fois vos politiques adoptées, le bouton [[SendAllButton|3]] en haut de la page du personnel envoie à chaque personne un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer.</value>
+  </data>
+  <data name="UgStaffNote5" xml:space="preserve">
     <value>Une personne est partie? Cliquez sur [[ArchiveButton]]. Son dossier est conservé, et vous pourrez cliquer sur [[RestoreButton]] plus tard.</value>
   </data>
   <data name="UgStaffNext" xml:space="preserve">
-    <value>Adoptez ensuite votre première politique.</value>
+    <value>Nommez ensuite vos personnes clés une seule fois : chaque formulaire de politique est rempli à partir de ces renseignements.</value>
   </data>
   <data name="UgStaffShot1" xml:space="preserve">
-    <value>Le formulaire pour ajouter une personne.</value>
+    <value>Le formulaire pour ajouter une personne : déjà en poste ou nouvelle embauche.</value>
   </data>
   <data name="UgStaffShot2" xml:space="preserve">
     <value>La vérification de l'importation : qui sera ajouté et qui sera ignoré.</value>
+  </data>
+  <data name="UgKeyPeopleTitle" xml:space="preserve">
+    <value>Nommer vos personnes clés une seule fois</value>
+  </data>
+  <data name="UgKeyPeopleDescription" xml:space="preserve">
+    <value>Nommez une seule fois qui signe vos politiques, qui reçoit les plaintes et une deuxième personne : chaque formulaire de politique est rempli pour vous.</value>
+  </data>
+  <data name="UgKeyPeopleDescription__QC" xml:space="preserve">
+    <value>Nommez une seule fois qui signe vos politiques, qui reçoit les plaintes, une deuxième personne et la personne responsable des renseignements personnels.</value>
+  </data>
+  <data name="UgKeyPeoplePurpose" xml:space="preserve">
+    <value>Vos politiques nomment souvent les mêmes personnes. Nommez-les ici une seule fois, et chaque formulaire de politique est rempli à partir de ces renseignements.</value>
+  </data>
+  <data name="UgKeyPeopleStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavPolicies]] dans le menu, puis sur [[KeyPeopleLink]] en haut de la liste.</value>
+  </data>
+  <data name="UgKeyPeopleStep2" xml:space="preserve">
+    <value>Sous [[KeyPersonRole_signer]], tapez le [[KeyPeopleName]] et le [[KeyPeoplePosition]]. Choisissez un poste dans la liste : il remplit les deux langues. Ou écrivez le vôtre, puis donnez-le dans l'autre langue dans la case en dessous, ou cochez [[KeyPeopleSameInBothLanguages]].</value>
+  </data>
+  <data name="UgKeyPeopleStep3" xml:space="preserve">
+    <value>Sous [[KeyPersonRole_complaints]], nommez cette personne, qui répond aussi aux questions sur vos politiques, ou cochez [[KeyPeopleSameAsSigner]].</value>
+  </data>
+  <data name="UgKeyPeopleStep4" xml:space="preserve">
+    <value>Sous [[KeyPersonRole_alternate]], nommez une personne à qui s'adresser si la première est en cause. Elle ne devrait pas relever de cette personne.</value>
+  </data>
+  <data name="UgKeyPeopleStep5" xml:space="preserve">
+    <value>Cliquez sur [[KeyPeopleSave]].</value>
+  </data>
+  <data name="UgKeyPeopleStep5__QC" xml:space="preserve">
+    <value>Sous [[KeyPersonRole_privacy_officer]], nommez la personne (par défaut, celle qui a la plus haute autorité dans l'entreprise) ou cochez [[KeyPeopleSameAsSigner]], et remplissez la case [[KeyPeopleContact]] : ce renseignement est publié dans votre politique de confidentialité. Cliquez ensuite sur [[KeyPeopleSave]].</value>
+  </data>
+  <data name="UgKeyPeopleNote1" xml:space="preserve">
+    <value>Dans chaque formulaire de politique, les cases remplies à partir de cette page affichent [[FromKeyPeople]]. Vous pouvez quand même modifier une réponse dans une politique; le lien [[FromKeyPeopleChange]] à côté ouvre cette page.</value>
+  </data>
+  <data name="UgKeyPeopleNote2" xml:space="preserve">
+    <value>Vous avez adopté des politiques avant de nommer vos personnes clés? La page est d'abord remplie à partir de ces politiques : vérifiez-la, puis enregistrez.</value>
+  </data>
+  <data name="UgKeyPeopleNote3" xml:space="preserve">
+    <value>Une personne clé a changé? Les politiques adoptées ne changent jamais d'elles-mêmes : la liste des politiques affiche [[PolicyNamesChanged]] à côté de chacune qui nomme encore la personne précédente : ouvrez-la et adoptez-la de nouveau.</value>
+  </data>
+  <data name="UgKeyPeopleNext" xml:space="preserve">
+    <value>Adoptez ensuite votre première politique.</value>
+  </data>
+  <data name="UgKeyPeopleShot1" xml:space="preserve">
+    <value>Les personnes clés : chaque nom et chaque poste une seule fois, pour toutes les politiques.</value>
   </data>
   <data name="UgPolicyTitle" xml:space="preserve">
     <value>Adopter une politique</value>
   </data>
   <data name="UgPolicyDescription" xml:space="preserve">
-    <value>Remplissez un modèle de politique de Complice, prévisualisez-le en français et en anglais, et adoptez-le. Le sens de la version et de la mise à jour.</value>
+    <value>Remplissez un modèle de politique de Complice avec vos personnes clés, prévisualisez-le dans les deux langues et adoptez-le. Le sens de la version.</value>
   </data>
   <data name="UgPolicyPurpose" xml:space="preserve">
     <value>Adopter une politique remplit un modèle avec vos réponses et indique que son obligation est faite.</value>
@@ -5685,13 +5736,19 @@
     <value>Cliquez sur [[PolicyFillIn]] à côté d'une politique.</value>
   </data>
   <data name="UgPolicyStep3" xml:space="preserve">
-    <value>Remplissez les espaces à gauche. Cliquez sur [[PreviewButton]] pour voir la politique avec vos réponses à droite; [[PreviewInOther]] montre l'autre langue.</value>
+    <value>Remplissez les espaces à gauche. Les noms et les postes marqués [[FromKeyPeople]] viennent de vos personnes clés : vous pouvez les modifier pour cette politique seulement.</value>
   </data>
   <data name="UgPolicyStep4" xml:space="preserve">
-    <value>Vérifiez la [[AdoptedOnLabel]], puis cliquez sur [[AdoptButton]].</value>
+    <value>Chaque case de texte est dans la langue de la page. Pour donner aussi le texte dans l'autre langue, ouvrez la ligne sous la case. Une seule langue suffit pour adopter la politique.</value>
   </data>
   <data name="UgPolicyStep5" xml:space="preserve">
-    <value>La politique adoptée s'ouvre. Cliquez sur [[PrintButton]] pour l'afficher au travail, puis faites-la signer par votre personnel (page suivante de ce guide).</value>
+    <value>Cliquez sur [[PreviewButton]] pour voir la politique avec vos réponses à droite; [[PreviewInOther]] montre l'autre langue.</value>
+  </data>
+  <data name="UgPolicyStep6" xml:space="preserve">
+    <value>Vérifiez la [[AdoptedOnLabel]], puis cliquez sur [[AdoptButton]].</value>
+  </data>
+  <data name="UgPolicyStep7" xml:space="preserve">
+    <value>La politique adoptée s'ouvre. Cliquez sur [[PrintButton]] pour l'afficher au travail. Pour la faire signer, cliquez sur [[SendAllButton|3]]; les pages suivantes de ce guide expliquent comment.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
     <value>Version : chaque modèle a un numéro de version, par exemple 2026.2. Votre liste de politiques indique la version adoptée et sa date.</value>
@@ -5709,91 +5766,97 @@
     <value>Un modèle est de l'information, et non un avis juridique : adaptez-le à votre milieu de travail.</value>
   </data>
   <data name="UgPolicyNext" xml:space="preserve">
-    <value>Envoyez ensuite la politique à votre personnel pour signature.</value>
+    <value>Envoyez ensuite vos politiques à votre personnel pour signature.</value>
   </data>
   <data name="UgPolicyShot1" xml:space="preserve">
-    <value>Remplissez les espaces à gauche; l'aperçu à droite montre votre politique.</value>
+    <value>Remplissez les espaces à gauche, avec les noms de vos personnes clés; l'aperçu à droite montre votre politique.</value>
   </data>
   <data name="UgPolicyShot2" xml:space="preserve">
     <value>La liste des politiques : les obligatoires en premier, avec la version adoptée.</value>
   </data>
   <data name="UgSignaturesTitle" xml:space="preserve">
-    <value>Obtenir les signatures par courriel</value>
+    <value>Faire signer vos politiques par courriel</value>
   </data>
   <data name="UgSignaturesDescription" xml:space="preserve">
-    <value>Envoyez une politique à signer par courriel : chaque personne reçoit un lien personnel, lit la politique et signe. Vous voyez qui a signé.</value>
+    <value>Envoyez toutes les politiques non signées en un clic : chaque personne reçoit un seul courriel, avec un lien pour toutes ses politiques.</value>
   </data>
   <data name="UgSignaturesPurpose" xml:space="preserve">
-    <value>Chaque personne signe au moyen d'un lien personnel envoyé par courriel, et vous gardez la preuve.</value>
+    <value>Chaque personne reçoit un seul courriel, avec un lien personnel pour toutes les politiques qu'elle doit signer, et vous gardez la preuve.</value>
   </data>
   <data name="UgSignaturesStep1" xml:space="preserve">
-    <value>Ouvrez la politique : cliquez sur [[NavPolicies]], puis sur [[PolicyView]].</value>
+    <value>Cliquez sur [[SendAllButton|3]]. Ce bouton se trouve en haut de la liste des politiques, de chaque politique adoptée et de la page du personnel. La page [[SignaturesByPersonTitle]] s'ouvre.</value>
   </data>
   <data name="UgSignaturesStep2" xml:space="preserve">
-    <value>Sous [[SignaturesTitle]], cliquez sur [[RequestSignaturesButton|4]]. Chaque personne qui a une adresse courriel et qui n'a pas signé reçoit un lien personnel.</value>
+    <value>Sous [[SignaturesByEmailTitle|3]], chaque ligne indique combien de politiques la personne doit signer; [[PersonPoliciesSummary]] en donne la liste.</value>
   </data>
   <data name="UgSignaturesStep3" xml:space="preserve">
-    <value>Chaque personne ouvre le lien, lit la politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignButton]]. Elle n'a pas besoin de compte.</value>
+    <value>Toutes les personnes sont cochées, sauf celles qui ont reçu un courriel dans les 24 dernières heures, pour éviter un envoi en double. Décochez les personnes à laisser de côté, puis cliquez sur [[SendAllConfirm]].</value>
   </data>
   <data name="UgSignaturesStep4" xml:space="preserve">
-    <value>De retour sur la page de la politique, chaque nom affiche [[SignedOn|…]], ou [[NotSigned]] avec la date de la demande.</value>
+    <value>Chaque personne ouvre le lien, lit chaque politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignAndContinue]], puis sur [[SignButton]] pour la dernière. Elle n'a pas besoin de compte.</value>
+  </data>
+  <data name="UgSignaturesStep5" xml:space="preserve">
+    <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien. Sur la page de chaque politique, chaque nom affiche [[SignedOn|…]] ou [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Une personne n'a pas signé après quelques jours? Cliquez de nouveau sur le bouton : un nouveau lien est envoyé aux personnes qui n'ont pas signé. Le rappel hebdomadaire nomme aussi les politiques qui attendent des signatures.</value>
+    <value>Une personne n'a pas signé après quelques jours? Cliquez de nouveau sur [[SendAllConfirm]] : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours. Le rappel hebdomadaire nomme aussi les politiques qui attendent des signatures.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
-    <value>Chaque signature conserve le nom de la personne, la date et l'heure, ainsi qu'une empreinte du texte lu, comme preuve.</value>
+    <value>Une seule politique à envoyer? Sur sa page, sous [[SignaturesTitle]], [[RequestSignaturesButton|4]] envoie un lien pour cette politique seulement.</value>
   </data>
   <data name="UgSignaturesNote3" xml:space="preserve">
+    <value>Chaque signature conserve le nom de la personne, la date et l'heure, ainsi qu'une empreinte du texte lu, comme preuve.</value>
+  </data>
+  <data name="UgSignaturesNote4" xml:space="preserve">
     <value>La collecte de signatures fait partie des forfaits payants et de l'essai gratuit.</value>
   </data>
   <data name="UgSignaturesNext" xml:space="preserve">
     <value>Des personnes n'ont pas d'adresse courriel? La page suivante montre les autres façons de signer.</value>
   </data>
   <data name="UgSignaturesShot1" xml:space="preserve">
-    <value>Qui a signé et qui n'a pas signé, avec le bouton qui envoie les liens.</value>
+    <value>Signatures par personne : une ligne par personne, cochée pour recevoir un seul courriel pour toutes ses politiques.</value>
   </data>
   <data name="UgNoEmailTitle" xml:space="preserve">
     <value>Personnel sans courriel : lien, code QR ou papier</value>
   </data>
   <data name="UgNoEmailDescription" xml:space="preserve">
-    <value>Faites signer une politique par le personnel sans courriel : texto du lien, code QR, ou signature sur papier avec la feuille de signature à imprimer.</value>
+    <value>Le personnel sans courriel signe toutes ses politiques au moyen d'un lien ou d'un code QR, ou sur papier avec une seule feuille de signature.</value>
   </data>
   <data name="UgNoEmailPurpose" xml:space="preserve">
-    <value>Les personnes sans adresse courriel peuvent signer par texto, en balayant un code QR, ou sur papier.</value>
+    <value>Les personnes sans adresse courriel signent toutes leurs politiques au moyen d'un lien envoyé par texto ou d'un code QR, ou sur papier avec une seule feuille.</value>
   </data>
   <data name="UgNoEmailStep1" xml:space="preserve">
-    <value>Ouvrez la politique (cliquez sur [[NavPolicies]], puis sur [[PolicyView]]). Sous le nom de la personne, cliquez sur [[OtherWaysToSign]].</value>
+    <value>Ouvrez [[SignaturesByPersonTitle]] : cliquez sur [[SendAllButton|3]] en haut de la liste des politiques ou de la page du personnel. Les personnes sans courriel figurent sous [[SignaturesNoEmailTitle|1]].</value>
   </data>
   <data name="UgNoEmailStep2" xml:space="preserve">
-    <value>Pour envoyer le lien vous-même, cliquez sur [[SigningLinkButton]]. Cliquez sur [[CopyButton]] et collez le lien dans un texto ou WhatsApp, ou faites balayer le code QR avec le téléphone de la personne.</value>
+    <value>Par lien : cliquez sur [[PersonLinkButton|3]]. Cliquez sur [[CopyButton]] et collez le lien dans un texto ou WhatsApp, ou faites balayer le code QR avec le téléphone de la personne. Elle signe chaque politique à son tour, comme avec un lien reçu par courriel.</value>
   </data>
   <data name="UgNoEmailStep3" xml:space="preserve">
-    <value>La personne signe de la même façon qu'avec un lien reçu par courriel.</value>
+    <value>Sur papier : cliquez sur [[PersonSheetPrint]]. La page présente chaque politique à lire, puis une seule feuille où la personne inscrit ses initiales à côté de chaque politique et signe une fois. Cliquez sur [[PrintButton]]; [[PersonSheetOtherLanguage]] l'imprime dans l'autre langue.</value>
   </data>
   <data name="UgNoEmailStep4" xml:space="preserve">
-    <value>Pour signer sur papier, cliquez sur [[SignOffSheetAll]] (ou [[SignOffSheetOne]] sous un nom), puis sur [[PrintButton]]. Imprimez aussi la politique, pour que chaque personne la lise avant de signer.</value>
-  </data>
-  <data name="UgNoEmailStep5" xml:space="preserve">
-    <value>Une fois la feuille signée, ouvrez [[OtherWaysToSign]] sous chaque nom, entrez la [[PaperSignedOnLabel]], ajoutez une photo ou une numérisation de la feuille si vous le voulez, et cliquez sur [[PaperSignatureButton]].</value>
+    <value>Une fois la feuille signée, ouvrez [[PersonSheetRecordTitle]] sous le nom de la personne. Laissez cochées les politiques paraphées sur la feuille, entrez la [[PaperSignedOnLabel]] et la [[PaperCultureLabel]], ajoutez une photo ou une numérisation de la feuille si vous le voulez, et cliquez sur [[PersonSheetRecordButton]].</value>
   </data>
   <data name="UgNoEmailNote1" xml:space="preserve">
-    <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne une fois, pendant 30 jours. Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
+    <value>Les mêmes boutons se trouvent sur la page de la personne : cliquez sur [[NavEmployees]], puis sur [[EditLink]] à côté de son nom.</value>
   </data>
   <data name="UgNoEmailNote2" xml:space="preserve">
-    <value>Une signature sur papier compte comme signée. Elle paraît toujours comme signature sur papier consignée par vous, jamais comme signature électronique. Conservez la feuille signée.</value>
+    <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne une fois, pendant 30 jours, et Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
-    <value>Consignée par erreur? Cliquez sur [[PaperSignatureRemove]].</value>
+    <value>Chaque politique laissée cochée reçoit sa propre signature sur papier, avec la même date et la même copie numérisée. Une signature sur papier paraît toujours comme consignée par vous, jamais comme signature électronique. Conservez la feuille signée.</value>
+  </data>
+  <data name="UgNoEmailNote4" xml:space="preserve">
+    <value>Une politique à la fois reste possible : sur la page d'une politique, ouvrez [[OtherWaysToSign]] sous un nom, ou cliquez sur [[SignOffSheetAll]]. Consignée par erreur? Sur la page de la politique, cliquez sur [[PaperSignatureRemove]].</value>
   </data>
   <data name="UgNoEmailNext" xml:space="preserve">
     <value>Laissez ensuite Complice vous rappeler ce qui est à faire.</value>
   </data>
   <data name="UgNoEmailShot1" xml:space="preserve">
-    <value>Le lien de signature et son code QR, pour une personne.</value>
+    <value>Un seul lien et un code QR pour toutes les politiques qu'une personne doit signer.</value>
   </data>
   <data name="UgNoEmailShot2" xml:space="preserve">
-    <value>La feuille de signature, prête à imprimer.</value>
+    <value>La feuille de signature : une ligne par politique à parapher, et une seule signature.</value>
   </data>
   <data name="UgRemindersTitle" xml:space="preserve">
     <value>Les rappels et le courriel hebdomadaire</value>
