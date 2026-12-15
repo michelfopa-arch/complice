@@ -36,11 +36,15 @@ public static class ProofWording
             : t("BinderPaperSignedNoName", signed, recorded);
     }
 
-    /// <summary>The date and Toronto time of a signature: "December 10, 2026, 14:32".</summary>
+    /// <summary>The date and Toronto time of a signature: "December 10, 2026, 14:32"; in French the Québec form
+    /// « 10 décembre 2026, 14 h 32 » (OQLF).</summary>
     public static string SignedText(DateTime utc, string culture)
     {
         var local = LongDate.EasternTime(utc);
-        return $"{LongDate.Format(local, culture)}, {local:HH:mm}";
+        var time = culture.StartsWith("fr", StringComparison.OrdinalIgnoreCase)
+            ? $"{local.Hour}\u00A0h\u00A0{local:mm}"
+            : $"{local:HH:mm}";
+        return $"{LongDate.Format(local, culture)}, {time}";
     }
 
     /// <summary>"d…@example.com": only the first letter of the address is shown; the export has it whole.</summary>
