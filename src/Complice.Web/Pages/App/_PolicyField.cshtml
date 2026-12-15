@@ -1,43 +1,50 @@
 @using Complice.Core.Policies
 @model Complice.Web.Pages.App.PolicyFieldInput
 @{
-    // One box, or for words to translate one box per language, the page's language first.
+    // One box. For words to translate, the box of the page's language, and the other language's box folded below
+    // (roadmap #87, slice C): it opens when it already has an answer or an error. A position picked from the key
+    // people list fills both languages, so its other box stays folded and shows its wording in the summary.
     var field = Model.Field;
     var culture = Model.Culture;
-    var boxes = field.IsTranslatable
-        ? PolicyValues.Languages.OrderBy(c => c == culture ? 0 : 1).Select(c => (Key: PolicyValues.Key(field.FieldCode, c), Language: (string?)c)).ToList()
-        : [(Key: field.FieldCode, Language: (string?)null)];
+    var other = culture == "fr" ? "en" : "fr";
+    var shownKey = field.IsTranslatable ? PolicyValues.Key(field.FieldCode, culture) : field.FieldCode;
+    var otherKey = PolicyValues.Key(field.FieldCode, other);
     string Id(string key) => "field-" + key.Replace(':', '-');
-    var errors = boxes.Select(b => b.Key).Prepend(field.FieldCode).Distinct()
-        .SelectMany(key => ViewData.ModelState[$"Values[{key}]"]?.Errors ?? [])
-        .Select(e => e.ErrorMessage).Distinct();
+    string LanguageName(string language) => language == "fr" ? "Français" : "English";
+    var keys = field.IsTranslatable ? new[] { field.FieldCode, shownKey, otherKey } : new[] { field.FieldCode };
+    var errors = keys.SelectMany(key => ViewData.ModelState[$"Values[{key}]"]?.Errors ?? []).Select(e => e.ErrorMessage).Distinct().ToList();
+    var otherValue = Model.Values.GetValueOrDefault(otherKey);
+    var open = PolicyValues.OtherLanguageOpen(field, Model.Values, culture, errors.Count > 0, Model.FromList);
+    var multiLine = field.MaxLength > PolicyValues.MultiLineFrom;
 }
 @* QA-006: a required field with one box per language needs an answer in at least one of them. page.js marks the
    first box required while both are empty (.one-of), so the browser asks before sending; the server checks too.
    A class, not a data- attribute: Razor writes data- attributes even when their value is null. *@
-<div class="mb-3 @(field.IsRequired && field.IsTranslatable ? "one-of" : "")">
-    <label for="@Id(boxes[0].Key)" class="form-label small fw-semibold">@field.Label(culture)</label>
-    @foreach (var box in boxes)
+<div class="mb-3 @(field.IsRequired && field.IsTranslatable ? "one-of" : "") @(Model.FromList ? "from-list" : "")">
+    <label for="@Id(shownKey)" class="form-label small fw-semibold">@field.Label(culture)</label>
+    <div class="@(field.IsTranslatable ? "input-group" : "")">
+        @if (field.IsTranslatable)
+        {
+            <span class="input-group-text small" title="@LanguageName(culture)">@culture.ToUpperInvariant()</span>
+        }
+        @if (multiLine)
+        {
+            <textarea id="@Id(shownKey)" name="Values[@shownKey]" class="form-control" rows="4" maxlength="@field.MaxLength"
+                      required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)">@Model.Values.GetValueOrDefault(shownKey)</textarea>
+        }
+        else
+        {
+            <input id="@Id(shownKey)" name="Values[@shownKey]" value="@Model.Values.GetValueOrDefault(shownKey)" class="form-control" maxlength="@field.MaxLength"
+                   required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)" />
+        }
+    </div>
+    @if (field.IsTranslatable && field.IsRequired)
     {
-        var name = $"Values[{box.Key}]";
-        var value = Model.Values.GetValueOrDefault(box.Key);
-        var required = field.IsRequired && box.Language is null;
-        <div class="@(box.Language is null ? "" : "input-group mb-1")">
-            @if (box.Language is { } language)
-            {
-                <span class="input-group-text small" title="@(language == "fr" ? "Français" : "English")">@language.ToUpperInvariant()</span>
-            }
-            @if (field.MaxLength > Complice.Core.Policies.PolicyValues.MultiLineFrom)
-            {
-                <textarea id="@Id(box.Key)" name="@name" class="form-control" rows="4" maxlength="@field.MaxLength" required="@required"
-                          lang="@box.Language" aria-label="@(box.Language is null ? null : $"{field.Label(culture)} ({(box.Language == "fr" ? "Français" : "English")})")">@value</textarea>
-            }
-            else
-            {
-                <input id="@Id(box.Key)" name="@name" value="@value" class="form-control" maxlength="@field.MaxLength" required="@required"
-                       lang="@box.Language" aria-label="@(box.Language is null ? null : $"{field.Label(culture)} ({(box.Language == "fr" ? "Français" : "English")})")" />
-            }
-        </div>
+        <div class="form-text">@T["TranslateHintRequired"]</div>
+    }
+    @if (Model.FromKeyPeople)
+    {
+        <div class="form-text" data-from-key-people="@field.FieldCode">@T["FromKeyPeople"] · <a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["FromKeyPeopleChange"]</a></div>
     }
     @if (field.Hint(culture) is { } hint)
     {
@@ -45,7 +52,28 @@
     }
     @if (field.IsTranslatable)
     {
-        <div class="form-text">@T[field.IsRequired ? "TranslateHintRequired" : "TranslateHint"]</div>
+        <details class="mt-1" open="@open" data-other-language="@other">
+            <summary class="small" data-add-text="@T[other == "fr" ? "AddFrenchWording" : "AddEnglishWording"]">@(Model.FromList && !string.IsNullOrWhiteSpace(otherValue)
+                ? T[other == "fr" ? "FrenchWordingIs" : "EnglishWordingIs", otherValue!]
+                : T[other == "fr" ? "AddFrenchWording" : "AddEnglishWording"])</summary>
+            <div class="input-group mt-1">
+                <span class="input-group-text small" title="@LanguageName(other)">@other.ToUpperInvariant()</span>
+                @if (multiLine)
+                {
+                    <textarea id="@Id(otherKey)" name="Values[@otherKey]" class="form-control" rows="4" maxlength="@field.MaxLength"
+                              lang="@other" aria-label="@($"{field.Label(culture)} ({LanguageName(other)})")">@otherValue</textarea>
+                }
+                else
+                {
+                    <input id="@Id(otherKey)" name="Values[@otherKey]" value="@otherValue" class="form-control" maxlength="@field.MaxLength"
+                           lang="@other" aria-label="@($"{field.Label(culture)} ({LanguageName(other)})")" />
+                }
+            </div>
+            @if (!field.IsRequired)
+            {
+                <div class="form-text">@T["TranslateHint"]</div>
+            }
+        </details>
     }
     @foreach (var error in errors)
     {

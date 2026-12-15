@@ -1926,9 +1926,6 @@
   <data name="StartedOnRequired" xml:space="preserve">
     <value>Enter the person's first day of work: it tells whether they are a new hire.</value>
   </data>
-  <data name="StartedOnApproximate" xml:space="preserve">
-    <value>For someone on staff for a while, an approximate date is fine.</value>
-  </data>
   <data name="NewHireTitle" xml:space="preserve">
     <value>New employee</value>
   </data>
@@ -6019,5 +6016,122 @@
   </data>
   <data name="UgHelpShot2" xml:space="preserve">
     <value>The help page: answers to common questions, then the contact form below.</value>
+  </data>
+  <data name="FromKeyPeople" xml:space="preserve">
+    <value>From key people</value>
+  </data>
+  <data name="FromKeyPeopleChange" xml:space="preserve">
+    <value>change</value>
+  </data>
+  <data name="AddFrenchWording" xml:space="preserve">
+    <value>+ Add the French wording</value>
+  </data>
+  <data name="AddEnglishWording" xml:space="preserve">
+    <value>+ Add the English wording</value>
+  </data>
+  <data name="FrenchWordingIs" xml:space="preserve">
+    <value>French: {0}</value>
+  </data>
+  <data name="EnglishWordingIs" xml:space="preserve">
+    <value>English: {0}</value>
+  </data>
+  <data name="KeyPeopleTitle" xml:space="preserve">
+    <value>Key people</value>
+  </data>
+  <data name="KeyPeopleIntro" xml:space="preserve">
+    <value>Name these people once. Every policy form is filled in from them, and you can still change an answer in one policy.</value>
+  </data>
+  <data name="KeyPeopleSuggested" xml:space="preserve">
+    <value>We filled this in from the policies you adopted. Check it, then save.</value>
+  </data>
+  <data name="KeyPersonRole_signer" xml:space="preserve">
+    <value>Who adopts and signs the policies</value>
+  </data>
+  <data name="KeyPersonRole_complaints" xml:space="preserve">
+    <value>Who receives reports and complaints</value>
+  </data>
+  <data name="KeyPersonRole_alternate" xml:space="preserve">
+    <value>Second person</value>
+  </data>
+  <data name="KeyPersonRole_privacy_officer" xml:space="preserve">
+    <value>Person in charge of the protection of personal information</value>
+  </data>
+  <data name="KeyPersonRoleHint_signer" xml:space="preserve">
+    <value>Usually the owner or the person who runs the business.</value>
+  </data>
+  <data name="KeyPersonRoleHint_complaints" xml:space="preserve">
+    <value>Also answers questions about your policies.</value>
+  </data>
+  <data name="KeyPersonRoleHint_alternate" xml:space="preserve">
+    <value>Someone to go to if the first person is involved. They should not report to that person.</value>
+  </data>
+  <data name="KeyPersonRoleHint_privacy_officer" xml:space="preserve">
+    <value>By default, the person with the highest authority in the business. Their title and contact are published.</value>
+  </data>
+  <data name="KeyPeopleSameAsSigner" xml:space="preserve">
+    <value>Same person as above</value>
+  </data>
+  <data name="KeyPeopleName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="KeyPeoplePosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="KeyPeoplePositionHint" xml:space="preserve">
+    <value>Pick one from the list (it fills both languages) or type your own.</value>
+  </data>
+  <data name="KeyPeoplePositionInFrench" xml:space="preserve">
+    <value>The position in French (optional)</value>
+  </data>
+  <data name="KeyPeoplePositionInEnglish" xml:space="preserve">
+    <value>The position in English (optional)</value>
+  </data>
+  <data name="KeyPeopleSameInBothLanguages" xml:space="preserve">
+    <value>Same in both languages</value>
+  </data>
+  <data name="KeyPeopleAlternateSame" xml:space="preserve">
+    <value>The second person is the same as the person who receives complaints. Name someone else, so people have another person to go to.</value>
+  </data>
+  <data name="KeyPeopleContact" xml:space="preserve">
+    <value>Email address or phone number to publish</value>
+  </data>
+  <data name="KeyPeopleContactHint" xml:space="preserve">
+    <value>This is published in your privacy policy.</value>
+  </data>
+  <data name="KeyPeopleSave" xml:space="preserve">
+    <value>Save key people</value>
+  </data>
+  <data name="KeyPeopleSignerRequired" xml:space="preserve">
+    <value>Enter the name of the person who adopts and signs the policies.</value>
+  </data>
+  <data name="KeyPeopleInvalid" xml:space="preserve">
+    <value>These answers could not be saved. Check the position and the lengths, then try again.</value>
+  </data>
+  <data name="KeyPeopleSaved" xml:space="preserve">
+    <value>Key people saved. The next policy forms you open are filled in with them.</value>
+  </data>
+  <data name="KeyPeopleLink" xml:space="preserve">
+    <value>Key people</value>
+  </data>
+  <data name="KeyPeopleLinkHint" xml:space="preserve">
+    <value>Name who signs, who receives complaints and the second person once: every policy form is filled in from them.</value>
+  </data>
+  <data name="PolicyNamesChanged" xml:space="preserve">
+    <value>Names changed: review</value>
+  </data>
+  <data name="HireKindLegend" xml:space="preserve">
+    <value>This person is</value>
+  </data>
+  <data name="HireKindExisting" xml:space="preserve">
+    <value>Already working here</value>
+  </data>
+  <data name="HireKindNew" xml:space="preserve">
+    <value>A new hire</value>
+  </data>
+  <data name="HireKindRequired" xml:space="preserve">
+    <value>Say whether this person already works here or is a new hire.</value>
+  </data>
+  <data name="StartedOnExistingHint" xml:space="preserve">
+    <value>Optional: an approximate date is fine. Someone already working here is not counted as a new hire.</value>
   </data>
 </root>

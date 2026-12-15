@@ -31,7 +31,7 @@ public static class UserGuide
         new("Setup", "set-up-your-business", "configurer-votre-entreprise", ["/App/Business"], ["business"]),
         new("Dashboard", "dashboard-and-checklist", "tableau-de-bord-et-liste", ["/App/Index", "/App/Obligation"], ["checklist", "obligations"]),
         new("Staff", "add-your-staff", "ajouter-votre-personnel", ["/App/Employees", "/App/Employee", "/App/EmployeeImport"], ["add-employee", "import"]),
-        new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/PolicyUpdate"], ["policies", "policy-form"]),
+        new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/PolicyUpdate", "/App/KeyPeople"], ["policies", "policy-form"]),
         new("Signatures", "signatures-by-email", "signatures-par-courriel", ["/App/PolicyDocument"], ["signatures"]),
         new("NoEmail", "staff-without-email", "personnel-sans-courriel", ["/App/SignOffSheet"], ["other-ways", "sign-off-sheet"]),
         new("Reminders", "reminders-and-weekly-email", "rappels-et-courriel-hebdomadaire", ["/App/Calendar"], ["reminders", "emails"]),

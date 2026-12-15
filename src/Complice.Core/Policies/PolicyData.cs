@@ -34,6 +34,8 @@ public sealed record PolicySummary
     public bool CanAdopt { get; init; } = true;
     /// <summary>A policy the business wrote itself (roadmap #40): TemplateCode is "own-{id}", there is no version.</summary>
     public bool IsOwn { get; init; }
+    /// <summary>Key people were saved after this policy was adopted and one of them differs from it (roadmap #87).</summary>
+    public bool NamesChanged { get; init; }
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string? CurrentChangeSummary(string culture) => culture == "fr" ? CurrentChangeSummaryFr : CurrentChangeSummaryEn;
@@ -41,9 +43,12 @@ public sealed record PolicySummary
 
 /// <param name="IsTranslatable">The answer is words to translate (a job title, a description): the business can give
 /// it in English and in French. Otherwise one answer serves both languages (a name, a phone number).</param>
+/// <param name="KeyPersonRole">The key person who fills this blank (<see cref="KeyPersonRoles"/>), if any (roadmap #87).</param>
+/// <param name="KeyPersonPart">Which part of them: <see cref="KeyPersonParts"/>.</param>
 public sealed record TemplateField(
     string FieldCode, int SortOrder, string LabelEn, string LabelFr, string? HintEn, string? HintFr,
-    bool IsRequired, int MaxLength, string? DefaultValue, bool IsTranslatable = false)
+    bool IsRequired, int MaxLength, string? DefaultValue, bool IsTranslatable = false,
+    string? KeyPersonRole = null, string? KeyPersonPart = null)
 {
     public string Label(string culture) => culture == "fr" ? LabelFr : LabelEn;
     public string? Hint(string culture) => culture == "fr" ? HintFr : HintEn;
@@ -211,6 +216,19 @@ public static class PolicyValues
     }
 
     /// <summary>
+    /// Roadmap #87 (slice C): a field to translate shows the box of the page's language; the other language's box is
+    /// folded. It opens when it already has an answer or an error, except for a position picked from the list
+    /// (<paramref name="fromList"/>), which fills both languages: that one stays folded.
+    /// </summary>
+    public static bool OtherLanguageOpen(TemplateField field, IReadOnlyDictionary<string, string?> values, string culture, bool hasError, bool fromList)
+    {
+        if (!field.IsTranslatable) return false;
+        if (hasError) return true;
+        var other = culture == "fr" ? "en" : "fr";
+        return !fromList && !string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(field.FieldCode, other)));
+    }
+
+    /// <summary>
     /// Fields to translate that have an answer, but none written in <paramref name="culture"/>: the text in that
     /// language shows them in the other language.
     /// </summary>
@@ -226,6 +244,16 @@ public static class PolicyValues
 }
 
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);
+
+/// <summary>
+/// How long adopting took, to measure roadmap #87: when the form was first shown (UTC) and the way it was adopted,
+/// "form" (the policy page) or "guided" (the guided pass). A measure, not evidence.
+/// </summary>
+public sealed record AdoptTiming(DateTime? FormOpenedUtc, string Via = AdoptTiming.Form)
+{
+    public const string Form = "form";
+    public const string Guided = "guided";
+}
 
 /// <summary>SHA-256 of the policy text in each language, without its adoption date (see tenant.AdoptedPolicy).</summary>
 public sealed record ContentHashes(byte[] En, byte[] Fr);
@@ -294,13 +322,15 @@ public sealed partial class PolicyData(SqlConnectionFactory connections)
     /// <param name="hashes">The wording in each language: employees who signed the same wording before keep their signature.</param>
     public async Task<AdoptResult> AdoptAsync(
         int tenantId, int actorUserId, int templateVersionId, IReadOnlyDictionary<string, string> values, DateOnly adoptedOn,
-        ContentHashes? hashes = null, CancellationToken cancellationToken = default)
+        ContentHashes? hashes = null, CancellationToken cancellationToken = default, AdoptTiming? timing = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
             var id = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.Policy_Adopt", new
             {
+                FormOpenedUtc = timing?.FormOpenedUtc,
+                AdoptedVia = timing?.Via,
                 TenantId = tenantId,
                 ActorUserId = actorUserId,
                 TemplateVersionId = templateVersionId,

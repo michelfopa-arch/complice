@@ -15,6 +15,8 @@ public sealed record NewHire
     public DateTime StartedOn { get; init; }
     /// <summary>When the employee was added to Complice (UTC).</summary>
     public DateTime AddedUtc { get; init; }
+    /// <summary>The owner's answer when adding the person by hand (roadmap #87): false "already working here". Null: not asked.</summary>
+    public bool? AddedAsNewHire { get; init; }
     public DateTime? PackSentOn { get; init; }
     public DateTime? EsaPosterOn { get; init; }
     public DateTime? JobInfoOn { get; init; }
@@ -65,9 +67,13 @@ public sealed class NewHireData(SqlConnectionFactory connections)
     /// </summary>
     public const int NewHireWindowDays = 30;
 
-    /// <summary>True when the employee started at most <see cref="NewHireWindowDays"/> days before being added (or starts later).</summary>
+    /// <summary>
+    /// True when the employee started at most <see cref="NewHireWindowDays"/> days before being added (or starts later).
+    /// Never for someone the owner added as "already working here" (roadmap #87): their date may be approximate.
+    /// </summary>
     public static bool IsNewHire(NewHire hire) =>
-        DateOnly.FromDateTime(hire.StartedOn) >= DateOnly.FromDateTime(hire.AddedUtc).AddDays(-NewHireWindowDays);
+        hire.AddedAsNewHire is not false
+        && DateOnly.FromDateTime(hire.StartedOn) >= DateOnly.FromDateTime(hire.AddedUtc).AddDays(-NewHireWindowDays);
 
     private const int InvalidDateError = 50031;
     private const int InvalidError = 50073;

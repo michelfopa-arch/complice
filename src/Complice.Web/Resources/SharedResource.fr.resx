@@ -1926,9 +1926,6 @@
   <data name="StartedOnRequired" xml:space="preserve">
     <value>Entrez le premier jour de travail de la personne : il indique si elle vient d'être embauchée.</value>
   </data>
-  <data name="StartedOnApproximate" xml:space="preserve">
-    <value>Pour une personne en poste depuis un moment, une date approximative suffit.</value>
-  </data>
   <data name="NewHireTitle" xml:space="preserve">
     <value>Nouvelle embauche</value>
   </data>
@@ -6019,5 +6016,122 @@
   </data>
   <data name="UgHelpShot2" xml:space="preserve">
     <value>La page d'aide : les réponses aux questions fréquentes, puis le formulaire de contact plus bas.</value>
+  </data>
+  <data name="FromKeyPeople" xml:space="preserve">
+    <value>Personnes clés</value>
+  </data>
+  <data name="FromKeyPeopleChange" xml:space="preserve">
+    <value>modifier</value>
+  </data>
+  <data name="AddFrenchWording" xml:space="preserve">
+    <value>+ Ajouter le texte en français</value>
+  </data>
+  <data name="AddEnglishWording" xml:space="preserve">
+    <value>+ Ajouter le texte en anglais</value>
+  </data>
+  <data name="FrenchWordingIs" xml:space="preserve">
+    <value>Français : {0}</value>
+  </data>
+  <data name="EnglishWordingIs" xml:space="preserve">
+    <value>Anglais : {0}</value>
+  </data>
+  <data name="KeyPeopleTitle" xml:space="preserve">
+    <value>Personnes clés</value>
+  </data>
+  <data name="KeyPeopleIntro" xml:space="preserve">
+    <value>Nommez ces personnes une seule fois. Chaque formulaire de politique est rempli à partir de ces renseignements, et vous pouvez encore modifier une réponse dans une politique.</value>
+  </data>
+  <data name="KeyPeopleSuggested" xml:space="preserve">
+    <value>Nous avons rempli cette page à partir des politiques que vous avez adoptées. Vérifiez-la, puis enregistrez.</value>
+  </data>
+  <data name="KeyPersonRole_signer" xml:space="preserve">
+    <value>Personne qui adopte et signe les politiques</value>
+  </data>
+  <data name="KeyPersonRole_complaints" xml:space="preserve">
+    <value>Personne qui reçoit les signalements et les plaintes</value>
+  </data>
+  <data name="KeyPersonRole_alternate" xml:space="preserve">
+    <value>Deuxième personne</value>
+  </data>
+  <data name="KeyPersonRole_privacy_officer" xml:space="preserve">
+    <value>Personne responsable de la protection des renseignements personnels</value>
+  </data>
+  <data name="KeyPersonRoleHint_signer" xml:space="preserve">
+    <value>Habituellement la personne propriétaire ou la personne qui dirige l'entreprise.</value>
+  </data>
+  <data name="KeyPersonRoleHint_complaints" xml:space="preserve">
+    <value>Elle répond aussi aux questions sur vos politiques.</value>
+  </data>
+  <data name="KeyPersonRoleHint_alternate" xml:space="preserve">
+    <value>Une personne à qui s'adresser si la première est en cause. Elle ne devrait pas relever de cette personne.</value>
+  </data>
+  <data name="KeyPersonRoleHint_privacy_officer" xml:space="preserve">
+    <value>Par défaut, la personne ayant la plus haute autorité dans l'entreprise. Son titre et ses coordonnées sont publiés.</value>
+  </data>
+  <data name="KeyPeopleSameAsSigner" xml:space="preserve">
+    <value>Même personne que ci-dessus</value>
+  </data>
+  <data name="KeyPeopleName" xml:space="preserve">
+    <value>Nom complet</value>
+  </data>
+  <data name="KeyPeoplePosition" xml:space="preserve">
+    <value>Poste</value>
+  </data>
+  <data name="KeyPeoplePositionHint" xml:space="preserve">
+    <value>Choisissez-en un dans la liste (il remplit les deux langues) ou écrivez le vôtre.</value>
+  </data>
+  <data name="KeyPeoplePositionInFrench" xml:space="preserve">
+    <value>Le poste en français (facultatif)</value>
+  </data>
+  <data name="KeyPeoplePositionInEnglish" xml:space="preserve">
+    <value>Le poste en anglais (facultatif)</value>
+  </data>
+  <data name="KeyPeopleSameInBothLanguages" xml:space="preserve">
+    <value>Pareil dans les deux langues</value>
+  </data>
+  <data name="KeyPeopleAlternateSame" xml:space="preserve">
+    <value>La deuxième personne est la même que celle qui reçoit les plaintes. Nommez une autre personne, pour que le personnel puisse s'adresser à quelqu'un d'autre.</value>
+  </data>
+  <data name="KeyPeopleContact" xml:space="preserve">
+    <value>Adresse courriel ou numéro de téléphone à publier</value>
+  </data>
+  <data name="KeyPeopleContactHint" xml:space="preserve">
+    <value>Ce renseignement est publié dans votre politique de confidentialité.</value>
+  </data>
+  <data name="KeyPeopleSave" xml:space="preserve">
+    <value>Enregistrer les personnes clés</value>
+  </data>
+  <data name="KeyPeopleSignerRequired" xml:space="preserve">
+    <value>Entrez le nom de la personne qui adopte et signe les politiques.</value>
+  </data>
+  <data name="KeyPeopleInvalid" xml:space="preserve">
+    <value>Ces réponses n'ont pas pu être enregistrées. Vérifiez le poste et la longueur des réponses, puis réessayez.</value>
+  </data>
+  <data name="KeyPeopleSaved" xml:space="preserve">
+    <value>Personnes clés enregistrées. Les prochains formulaires de politique que vous ouvrirez seront remplis avec ces renseignements.</value>
+  </data>
+  <data name="KeyPeopleLink" xml:space="preserve">
+    <value>Personnes clés</value>
+  </data>
+  <data name="KeyPeopleLinkHint" xml:space="preserve">
+    <value>Nommez une seule fois la personne qui signe, celle qui reçoit les plaintes et la deuxième personne : chaque formulaire de politique est rempli à partir de ces renseignements.</value>
+  </data>
+  <data name="PolicyNamesChanged" xml:space="preserve">
+    <value>Noms modifiés : à revoir</value>
+  </data>
+  <data name="HireKindLegend" xml:space="preserve">
+    <value>Cette personne</value>
+  </data>
+  <data name="HireKindExisting" xml:space="preserve">
+    <value>Travaille déjà ici</value>
+  </data>
+  <data name="HireKindNew" xml:space="preserve">
+    <value>Est nouvellement embauchée</value>
+  </data>
+  <data name="HireKindRequired" xml:space="preserve">
+    <value>Indiquez si cette personne travaille déjà ici ou si elle est nouvellement embauchée.</value>
+  </data>
+  <data name="StartedOnExistingHint" xml:space="preserve">
+    <value>Facultatif : une date approximative suffit. Une personne qui travaille déjà ici n'est pas comptée comme une nouvelle embauche.</value>
   </data>
 </root>

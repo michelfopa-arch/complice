@@ -3,7 +3,29 @@
 @{
     var language = (string?)Model.Language ?? "en";
     // QA2-001: the add form (ViewData["RequireStartedOn"]) asks for the first day and never fills it in.
-    var requireStart = ViewData["RequireStartedOn"] is true;
+    // Roadmap #87: it first asks "already working here / new hire". A new hire needs the first day; someone already
+    // working here may give an approximate date, or none, and is never counted as a new hire.
+    var askHire = ViewData["RequireStartedOn"] is true;
+    var hire = askHire ? (string?)Model.Hire : null;
+    var requireStart = askHire && hire == "new";
+}
+@if (askHire)
+{
+    <fieldset class="col-12" data-hire-choice>
+        <legend class="form-label small fw-semibold mb-1">@T["HireKindLegend"]</legend>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Hire" id="hire-existing" value="existing" checked="@(hire == "existing")" required />
+            <label class="form-check-label" for="hire-existing">@T["HireKindExisting"]</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="Hire" id="hire-new" value="new" checked="@(hire == "new")" />
+            <label class="form-check-label" for="hire-new">@T["HireKindNew"]</label>
+        </div>
+        @if (ViewContext.ModelState["Hire"]?.Errors.FirstOrDefault() is { } hireError)
+        {
+            <div class="text-danger small">@hireError.ErrorMessage</div>
+        }
+    </fieldset>
 }
 <div class="col-md-4">
     <label for="FullName" class="form-label small fw-semibold">@T["FullNameLabel"]</label>
@@ -36,7 +58,17 @@
 <div class="col-md-3">
     <label for="StartedOn" class="form-label small fw-semibold">@T["StartedOnLabel"]</label>
     <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control" required="@requireStart" aria-describedby="StartedOnHelp" />
-    <div class="form-text" id="StartedOnHelp">@T["StartedOnHint"]@(requireStart ? " " + T["StartedOnApproximate"] : "")</div>
+    @if (askHire)
+    {
+        <div class="form-text" id="StartedOnHelp">
+            <span data-hire-hint="new" hidden="@(hire != "new")">@T["StartedOnHint"]</span>
+            <span data-hire-hint="existing" hidden="@(hire == "new")">@T["StartedOnExistingHint"]</span>
+        </div>
+    }
+    else
+    {
+        <div class="form-text" id="StartedOnHelp">@T["StartedOnHint"]</div>
+    }
     @if (ViewContext.ModelState["StartedOn"]?.Errors.FirstOrDefault() is { } startError)
     {
         <div class="text-danger small">@startError.ErrorMessage</div>

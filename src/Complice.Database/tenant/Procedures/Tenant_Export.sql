@@ -38,4 +38,6 @@ BEGIN
     WHERE a.[TenantId] = @TenantId ORDER BY a.[PurchaseAcceptanceId];
     -- Signatures on paper (QA-002), removed ones included: RecordedByUserId and RemovedByUserId are in team.csv.
     SELECT * FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId ORDER BY [PaperSignatureId];
+    -- Key people (roadmap #87): UpdatedByUserId is in team.csv.
+    SELECT * FROM [tenant].[KeyPerson] WHERE [TenantId] = @TenantId ORDER BY [RoleCode];
 END;

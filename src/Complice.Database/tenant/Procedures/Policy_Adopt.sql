@@ -12,11 +12,17 @@ CREATE PROCEDURE [tenant].[Policy_Adopt]
     @ValuesJson        NVARCHAR(MAX),
     @AdoptedOn         DATE,
     @ContentHashEn     BINARY(32) = NULL,  -- the text without its date, per language (see tenant.AdoptedPolicy)
-    @ContentHashFr     BINARY(32) = NULL
+    @ContentHashFr     BINARY(32) = NULL,
+    @FormOpenedUtc     DATETIME2(0) = NULL,  -- roadmap #87: when the form was first shown; kept only within the last 30 days
+    @AdoptedVia        VARCHAR(10) = NULL    -- 'form' or 'guided'
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+
+    -- A time sent by the browser is a measure, not evidence: one that makes no sense is left out rather than refused.
+    IF @FormOpenedUtc > SYSUTCDATETIME() OR @FormOpenedUtc < DATEADD(DAY, -30, SYSUTCDATETIME()) SET @FormOpenedUtc = NULL;
+    IF @AdoptedVia NOT IN ('form', 'guided') SET @AdoptedVia = NULL;
 
     DECLARE @Today DATE = [rules].[fn_Today]();
     IF @AdoptedOn IS NULL OR @AdoptedOn > @Today OR @AdoptedOn < '2000-01-01'
@@ -69,8 +75,8 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr])
-    VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr);
+    INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr], [FormOpenedUtc], [AdoptedVia])
+    VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr, @FormOpenedUtc, @AdoptedVia);
     DECLARE @AdoptedPolicyId INT = SCOPE_IDENTITY();
 
     IF @ObligationId IS NOT NULL

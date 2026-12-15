@@ -133,3 +133,57 @@ document.querySelectorAll("a[data-video]").forEach(link => link.addEventListener
     openTarget();
     window.addEventListener("hashchange", openTarget);
 })();
+
+// Roadmap #87: a position picked from the key people list fills both languages; the other language's box stays folded
+// and its summary shows the wording. Typing another position in the shown box empties the folded one (one language is
+// enough), so the two languages never say different things.
+document.querySelectorAll(".from-list").forEach(group => {
+    const details = group.querySelector("details[data-other-language]");
+    const shown = group.querySelector(":scope > .input-group input, :scope > .input-group textarea");
+    const folded = details?.querySelector("input, textarea");
+    if (!shown || !folded) return;
+    const original = shown.value;
+    shown.addEventListener("input", () => {
+        if (shown.value === original || !folded.value) return;
+        folded.value = "";
+        const summary = details.querySelector("summary");
+        if (summary?.dataset.addText) summary.textContent = summary.dataset.addText;
+    });
+});
+
+// Roadmap #87: on the key people page, "same person as the signer" hides that role's own boxes, and a position typed
+// outside the list asks for the other language (with "Same in both languages").
+document.querySelectorAll("[data-same-as]").forEach(box => {
+    const target = document.getElementById(box.dataset.sameAs);
+    if (!target) return;
+    const update = () => { target.hidden = box.checked; target.querySelectorAll("input[data-required-unless-same]").forEach(i => { i.required = !box.checked; }); };
+    box.addEventListener("change", update);
+    update();
+});
+document.querySelectorAll("[data-position]").forEach(input => {
+    const list = document.getElementById(input.getAttribute("list"));
+    const other = document.getElementById(input.dataset.position);
+    if (!list || !other) return;
+    const labels = [...list.options].map(o => o.value.trim().toLowerCase());
+    const update = () => {
+        const text = input.value.trim().toLowerCase();
+        const listed = labels.some(l => l === text || l.split(" · ").includes(text));
+        other.hidden = !text || listed;
+    };
+    input.addEventListener("input", update);
+    update();
+});
+
+// Roadmap #87: adding someone asks "already working here / new hire". A new hire needs the first day; for someone
+// already working here the date is optional (approximate), and the hint under it says so.
+document.querySelectorAll("[data-hire-choice]").forEach(choice => {
+    const form = choice.closest("form");
+    const date = form?.querySelector("#StartedOn");
+    const update = () => {
+        const isNew = form.querySelector("input[name=Hire]:checked")?.value === "new";
+        if (date) date.required = isNew;
+        form.querySelectorAll("[data-hire-hint]").forEach(hint => { hint.hidden = (hint.dataset.hireHint === "new") !== isNew; });
+    };
+    choice.querySelectorAll("input[name=Hire]").forEach(radio => radio.addEventListener("change", update));
+    update();
+});

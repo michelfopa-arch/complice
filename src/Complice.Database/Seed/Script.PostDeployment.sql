@@ -16,6 +16,8 @@ Post-deployment script (AD-14). Runs after every publish; every statement is saf
 :r ./PostersQuebec.sql
 -- Law changes made with scripts/law-change.ps1 (generated): after the files above, which they extend.
 :r ./LawChanges.sql
+-- Roadmap #87: positions for key people, and which key person fills which blank (by field code, so after law changes).
+:r ./Positions.sql
 
 -- Link tokens out of the error log addresses (rows saved before they were masked).
 :r ./MaskTokenPaths.sql
