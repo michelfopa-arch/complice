@@ -9,7 +9,7 @@ public class BinderTests
 {
     private static readonly BinderLabels Labels = new()
     {
-        Title = "Cahier de conformité", PreparedOn = "Préparé le 10 décembre 2026", Intro = "Ce cahier rassemble…",
+        Title = "Cahier de preuves", PreparedOn = "Préparé le 10 décembre 2026", Intro = "Ce cahier rassemble…",
         Disclaimer = "Information générale, pas un avis juridique.", Obligations = "Obligations", ColObligation = "Obligation",
         ColStatus = "Statut", ColCompleted = "Fait le", ColNextReview = "Prochaine révision", ColNote = "Note",
         Policies = "Politiques en vigueur", NoPolicies = "Aucune politique.", Signatures = "Signatures",

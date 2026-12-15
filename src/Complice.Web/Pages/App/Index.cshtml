@@ -228,12 +228,13 @@ else
     <div class="list-group mb-4">
         @foreach (var obligation in Model.Obligations)
         {
-            <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@obligation.ObligationCode"
-               class="list-group-item list-group-item-action py-3">
+            @* Roadmap #94: the item stays one click target (stretched link); its "why" line links to the official source. *@
+            <div class="list-group-item list-group-item-action py-3 position-relative">
                 <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
                     <partial name="_ObligationStatus" model="obligation.Status" />
                     <span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
-                    <span class="fw-semibold">@obligation.Title(culture)</span>
+                    <a class="fw-semibold stretched-link text-reset text-decoration-none" asp-page="/App/Obligation" asp-route-culture="@culture"
+                       asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a>
                 </div>
                 <div class="small text-muted">
                     @if (obligation.CompletedOn is { } done)
@@ -253,7 +254,8 @@ else
                         @obligation.Summary(culture)
                     }
                 </div>
-            </a>
+                <partial name="_ObligationWhy" model="obligation" />
+            </div>
         }
     </div>
 }

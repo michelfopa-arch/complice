@@ -1,6 +1,8 @@
 @page "/disclaimer"
 @{
     var culture = Cultures.Current(ViewContext.HttpContext);
+    // Roadmap #94: the disclaimer is part of the terms (§2), so on the Québec site it is given in French first too.
+    var frenchFirst = RequestJurisdiction.Get(ViewContext.HttpContext) == "QC" && culture != "fr";
     ViewData["Title"] = T["LegalDisclaimerTitle"];
     ViewData["Description"] = T["LegalDisclaimerDescription"];
 }
@@ -9,6 +11,18 @@
     <div class="col-lg-9 legal">
         <h1 class="h3 mb-2">@T["LegalDisclaimerTitle"]</h1>
         <partial name="_LegalHeader" />
-        <partial name="@(culture == "fr" ? "_DisclaimerFr" : "_DisclaimerEn")" />
+        @if (frenchFirst)
+        {
+            <p class="alert alert-warning small" data-french-first>@T["LegalFrenchFirst"]</p>
+            <div lang="fr"><partial name="_DisclaimerFr" /></div>
+            <details class="mt-4" id="english" data-english-version>
+                <summary class="fw-semibold">@T["LegalEnglishVersion"]</summary>
+                <div class="mt-3"><partial name="_DisclaimerEn" /></div>
+            </details>
+        }
+        else
+        {
+            <partial name="@(culture == "fr" ? "_DisclaimerFr" : "_DisclaimerEn")" />
+        }
     </div>
 </div>

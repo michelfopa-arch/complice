@@ -1,6 +1,9 @@
 @page "/terms"
 @{
     var culture = Cultures.Current(ViewContext.HttpContext);
+    // Roadmap #94, Charter of the French language s. 55: on the Québec site the terms (a contract of adhesion) are
+    // given in French first; the English version stays one click away, at the visitor's request.
+    var frenchFirst = RequestJurisdiction.Get(ViewContext.HttpContext) == "QC" && culture != "fr";
     ViewData["Title"] = T["LegalTermsTitle"];
     ViewData["Description"] = T["LegalTermsDescription"];
 }
@@ -9,6 +12,18 @@
     <div class="col-lg-9 legal">
         <h1 class="h3 mb-2">@T["LegalTermsTitle"]</h1>
         <partial name="_LegalHeader" />
-        <partial name="@(culture == "fr" ? "_TermsFr" : "_TermsEn")" />
+        @if (frenchFirst)
+        {
+            <p class="alert alert-warning small" data-french-first>@T["LegalFrenchFirst"]</p>
+            <div lang="fr"><partial name="_TermsFr" /></div>
+            <details class="mt-4" id="english" data-english-version>
+                <summary class="fw-semibold">@T["LegalEnglishVersion"]</summary>
+                <div class="mt-3"><partial name="_TermsEn" view-data="@(new ViewDataDictionary(ViewData) { ["SecondCopy"] = true })" /></div>
+            </details>
+        }
+        else
+        {
+            <partial name="@(culture == "fr" ? "_TermsFr" : "_TermsEn")" />
+        }
     </div>
 </div>

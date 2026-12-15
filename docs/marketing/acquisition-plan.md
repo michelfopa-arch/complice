@@ -326,21 +326,22 @@ harassment and violence policies; thresholds to verify on e-Laws, as the guides 
 ## 6. Positioning and the one-sentence promise
 
 **Positioning.** For the owner of a small business with staff and no HR department, Complice turns employer
-obligations into a short list of things done, with the proof kept and updated when the law changes. Unlike a free
-template, it stays current and collects signatures; unlike an HR consultant, it costs about the price of a phone plan
+obligations into a short list of things done, with the proof kept and each template dated. Unlike a free template, it
+is checked against the official sources every week and collects signatures; unlike an HR consultant, it costs about the price of a phone plan
 ($29/month); unlike full HR software, it does only this [ASSUMPTION: the competitor scan is still open in the brief;
 no public comparison until Mary's scan is done].
 
-**Promise, Québec French:** « Sachez ce que la loi vous demande comme employeur, adoptez vos politiques, faites-les
-signer par votre personnel et gardez la preuve, à jour quand la loi change. »
+**Promise, Québec French:** « Voyez ce qui peut s'appliquer à vous comme employeur, adoptez vos politiques, faites-les
+signer par votre personnel et gardez la preuve. Chaque semaine, nous consultons les sources officielles et publions
+une nouvelle version datée quand un modèle change. »
 
-**Promise, English:** "Know what the law asks of you as an employer, adopt your policies, get your team's signatures
-and keep the proof, up to date when the law changes."
+**Promise, English:** "See what may apply to you as an employer, adopt your policies, get your team's signatures and
+keep the proof. Each week we check the official sources and publish a new dated version when a template changes."
 
-**Short line (profiles, end screens, banner):** FR « Vos obligations d'employeur, en ordre et à jour. » EN "Your
-employer obligations, in order and up to date."
+**Short line (profiles, end screens, banner):** FR « Vos obligations d'employeur, en ordre, avec la preuve. » EN "Your
+employer obligations, in order, with the proof."
 
-**How we stay current (the proof behind "up to date").** Say what we actually do, not "AI": FR « Chaque semaine,
+**How we follow the law (roadmap #94: never "updated when the law changes").** Say what we actually do, not "AI": FR « Chaque semaine,
 nous vérifions les sources officielles (CNESST, Gazette officielle, ministères). Une personne examine chaque
 changement avant qu'il touche vos documents, et nous vous avisons. » EN "Every week we check the official sources
 (CNESST, the Gazette officielle, the ministries). A person reviews every change before it touches your documents,
@@ -353,7 +354,9 @@ a risk under the Competition Act and the Québec Consumer Protection Act [from m
 3) Owners trust a person and an official source more than AI for legal matters. AI may be named where it is used
 and helps the customer (drafting a support reply that a person sends), never as a guarantee about the law.
 
-**Never:** "conforme à 100 %", "compliant", "toujours à jour" / "always up to date", "grâce à l'IA" / "powered by AI" as a promise about the law, "approuvé par la CNESST", "valid", any government look (brief). Always:
+**Never:** "conforme à 100 %", "compliant", "toujours à jour" / "always up to date", "à jour quand la loi change" /
+"updated when the law changes", "compliance binder" / « cahier de conformité » (say "proof binder" / « cahier de
+preuves »), "compliance sidekick" / « complice en conformité », "grâce à l'IA" / "powered by AI" as a promise about the law, "approuvé par la CNESST", "valid", any government look (brief). Always:
 « Information et outils, et non avis juridiques » / "Information and tools, not legal advice".
 
 ## 7. 12-week calendar (from 2026-12-14)
