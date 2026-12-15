@@ -107,3 +107,46 @@ checker before anything is built.
   stroke speed or pressure (that would be biometric data and a database to declare to the CAI, from memory);
   typing always available for accessibility; the certificate says "name typed, and a drawn mark added".
 - Pilot question: "Would your staff prefer to draw their signature?"
+
+## 8. Second batch of ideas (★ = Director's first picks)
+
+- Making it stick: ★ a monthly "what changed" summary with "Nothing to do this month" when all is well; an
+  "all signed for 6 months" streak (never a compliance promise); a view per location for owners with 2 or 3 sites;
+  delegate new hires at one location to a manager with her own weekly email.
+- Employees: a welcome page from the business before signing (welcome message, first day, where to go, who to
+  ask); ★ text message reminders once pilots show how many staff never read email; a three-line "what this means
+  for you" summary at the top of our templates, written by us, full text below.
+- Growth without ads: ★ free tools that rank on Google (Québec statutory holidays and what you owe, a vacation pay
+  calculator QC/ON, a "how many employees do I count?" helper), each ending with "Complice does the rest"; try a
+  template without signing up (watermarked sample PDF); an accountant toolkit (monthly email of clients with gaps,
+  white-label reports); 30-second YouTube Shorts per rule, each with its official source on screen.
+- Trust and launch: ★ a public "How we keep your data" page (where the data is, who can see it, the journal chain,
+  backups, the Law 25 assessment sheet); a public status page; a founding customer program (first 20 Québec
+  businesses, locked price for life, a 20-minute call each month).
+- Business model to test in pilots: price per employee above a threshold; a one-time $149 guided setup by screen
+  share; a yearly plan with the French translation included for Québec businesses with English documents.
+- Further out: each law change explained in plain words for a 10-person business, emailed only to the businesses
+  it affects; public CNESST statistics for the business's size and industry to make prevention concrete; short
+  French videos for employees on their rights, sourced and neutral.
+
+## 9. AI: where our edge comes from
+
+- The threat: any owner can ask a general AI chatbot for a policy text for free, so a plain policy text is losing
+  value. What a general AI does not give: (1) proof (who signed which version, certificate, receipt, journal);
+  (2) kept current (the law changed, who must sign again); (3) trusted Québec French tied to official sources with
+  dates; (4) done in the business (sent, signed, reminded, in the binder, inspector-ready). Our AI strengthens these
+  four instead of competing at writing text.
+- Ideas: ★ "Ask Complice", answering only from our versioned library of official texts, quoting the article, the
+  link and the date checked, and saying "I can't answer that, here is who can" when it is advice; ★ an AI law watch
+  that compares the official pages we follow each week and summarises what changed for the legal checker and the
+  Director (keeps "we check weekly" cheap; feeds versions and who must sign again); quiz questions drafted from the
+  owner's own policy, approved by the owner; "what does this mean?" for employees, explained from that text only and
+  labelled as an explanation; the document import of section 3; translation drafts for the human translator; support
+  drafts (live); an inspector briefing built from the business's own records, facts only.
+- Rules: sources or silence; never decides for the owner (Ontario Law Society Act; Law 25 rules on decisions made
+  automatically about people); never trained on customer data, the AI service runs in Canada, said publicly; every
+  AI answer logged (question, sources, version) so a wrong answer can be traced, fixed and the businesses told; a
+  person reviews anything that becomes a document.
+- Message: not "AI-powered compliance" but "Answers with their sources. Proof that holds up."
+- Start: the AI law watch first (protects the product), then "Ask Complice" (the visible difference). Both rest on
+  one asset worth building now: a clean, versioned library of the official texts we rely on.
