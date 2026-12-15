@@ -5793,7 +5793,7 @@
     <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien et celle du dernier rappel. Sur la page de chaque politique, chaque nom affiche [[SignedOn|…]] ou [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Une personne n'a pas encore signé? Complice lui envoie un rappel par courriel 3 jours et 7 jours après votre demande, en semaine, jusqu'à ce que tout soit signé; vous pouvez désactiver ces rappels sur la page de l'entreprise, sous [[StaffRemindersTitle]]. Pour lui envoyer un rappel tout de suite, cliquez sur [[PersonRemindButton]] à côté de son nom : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours; à partir d'un lien expiré, la personne peut en demander un nouveau. Le courriel hebdomadaire nomme aussi les personnes qui ont encore des politiques à signer.</value>
+    <value>Une personne n'a pas encore signé? Complice lui envoie un rappel par courriel 3 jours et 7 jours après votre demande, en semaine, s'il lui reste quelque chose à signer; vous pouvez désactiver ces rappels sur la page de l'entreprise, sous [[StaffRemindersTitle]]. Pour lui envoyer un rappel tout de suite, cliquez sur [[PersonRemindButton]] à côté de son nom : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours; si son lien est expiré, la personne peut en demander un nouveau en l'ouvrant. Le courriel hebdomadaire nomme aussi les personnes qui ont encore des politiques à signer.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
     <value>Une seule politique à envoyer? Sur sa page, sous [[SignaturesTitle]], [[RequestSignaturesButton|4]] envoie un lien pour cette politique seulement.</value>
@@ -5874,7 +5874,7 @@
     <value>Cliquez sur [[NavCalendar]] dans le menu pour voir vos dates de révision et les nouvelles règles à venir. Vous pouvez vous y abonner à partir de votre propre application de calendrier.</value>
   </data>
   <data name="UgRemindersNote1" xml:space="preserve">
-    <value>Le courriel nomme les échéances et les révisions à venir, les règles qui ont changé, les personnes qui ont encore des politiques à signer, les formations à renouveler et les affiches à installer. Votre personnel reçoit ses propres rappels pour signer, à part (voir la page sur les signatures).</value>
+    <value>Le courriel nomme les échéances et les révisions à venir, les règles qui ont changé, les personnes qui ont encore des politiques à signer, les formations à renouveler et les affiches à installer. Les membres de votre personnel reçoivent leurs propres rappels de signature, dans un courriel distinct (voir la page sur les signatures).</value>
   </data>
   <data name="UgRemindersNote2" xml:space="preserve">
     <value>Quand un modèle adopté change, vous recevez aussi un courriel qui dit ce qui a changé et qui doit signer de nouveau.</value>
@@ -6369,10 +6369,10 @@
     <value>Non : vous imprimez, faites signer et classez</value>
   </data>
   <data name="StaffReminderEmailSubject" xml:space="preserve">
-    <value>{0} : rappel, {1} {1:plural:politique|politiques} à signer</value>
+    <value>{0} : rappel, {1} {1:plural:politique|politiques} à lire et à signer</value>
   </data>
   <data name="StaffReminderEmailIntro" xml:space="preserve">
-    <value>Petit rappel : il vous reste {1} {1:plural:politique|politiques} à lire et à signer pour {0}. Cela prend environ {2} {2:plural:minute|minutes}, sur votre téléphone ou votre ordinateur. {0} a demandé à Complice de vous envoyer ce rappel.</value>
+    <value>Nous vous rappelons qu'il vous reste {1} {1:plural:politique|politiques} à lire et à signer pour {0}. Cela prend environ {2} {2:plural:minute|minutes}, sur votre téléphone ou votre ordinateur. C'est {0} qui a demandé à Complice de vous envoyer ce rappel.</value>
   </data>
   <data name="RenewEmailSubject" xml:space="preserve">
     <value>{0} : votre nouveau lien pour signer {1} {1:plural:politique|politiques}</value>
@@ -6384,10 +6384,10 @@
     <value>{0} a demandé un nouveau lien de signature</value>
   </data>
   <data name="RenewNoteBody" xml:space="preserve">
-    <value>{0} a ouvert un lien de signature expiré et en a demandé un nouveau. Aucune adresse courriel n'est enregistrée pour cette personne, alors rien ne lui a été envoyé. Remettez-lui un lien ou un code QR, ou imprimez une feuille de signature, à partir de la page Signatures par personne.</value>
+    <value>{0} a ouvert un lien de signature expiré et en a demandé un nouveau. Aucune adresse courriel n'est enregistrée pour cette personne; rien ne lui a donc été envoyé. Remettez-lui un lien ou un code QR, ou imprimez une feuille de signature, à partir de la page « Signatures par personne ».</value>
   </data>
   <data name="RenewNoteButton" xml:space="preserve">
-    <value>Ouvrir Signatures par personne</value>
+    <value>Voir les signatures par personne</value>
   </data>
   <data name="SignLinkExpiredRenew" xml:space="preserve">
     <value>Ce lien a expiré ou a été remplacé par un plus récent.</value>
@@ -6396,7 +6396,7 @@
     <value>Demander un nouveau lien</value>
   </data>
   <data name="SignRenewDone" xml:space="preserve">
-    <value>Si nous avons votre adresse courriel, un nouveau lien est en route. Sinon, nous avons prévenu {0}.</value>
+    <value>Si votre adresse courriel est enregistrée, un nouveau lien vous a été envoyé. Sinon, nous avons informé {0} de votre demande.</value>
   </data>
   <data name="ReminderPersonItem" xml:space="preserve">
     <value>{0} : {1} {1:plural:politique|politiques} à signer</value>
@@ -6408,13 +6408,13 @@
     <value>rappel envoyé le {0}</value>
   </data>
   <data name="ReminderPeopleMore" xml:space="preserve">
-    <value>Et {0} {0:plural:autre personne|autres personnes} : les voir et leur envoyer un rappel</value>
+    <value>Et {0} {0:plural:autre personne|autres personnes} : voir la liste et envoyer des rappels</value>
   </data>
   <data name="ReminderPeopleSee" xml:space="preserve">
-    <value>Les voir et leur envoyer un rappel</value>
+    <value>Voir la liste et envoyer des rappels</value>
   </data>
   <data name="PersonRemindedOn" xml:space="preserve">
-    <value>rappel envoyé le {0} ({1} {1:plural:rappel|rappels})</value>
+    <value>dernier rappel envoyé le {0} ({1} {1:plural:rappel|rappels} au total)</value>
   </data>
   <data name="PersonRemindButton" xml:space="preserve">
     <value>Envoyer un rappel</value>
@@ -6426,13 +6426,13 @@
     <value>Rappel envoyé à {0}.</value>
   </data>
   <data name="PersonRemindSkipped" xml:space="preserve">
-    <value>Rien n'a été envoyé à {0} : un lien vient de lui être envoyé, ou il ne reste rien à signer.</value>
+    <value>Aucun rappel n'a été envoyé à {0} : un lien vient de lui être envoyé, ou il ne lui reste rien à signer.</value>
   </data>
   <data name="StaffRemindersTitle" xml:space="preserve">
     <value>Rappels automatiques au personnel</value>
   </data>
   <data name="StaffRemindersHint" xml:space="preserve">
-    <value>Envoyer automatiquement un rappel au personnel 3 et 7 jours après une demande de signature, s'il reste quelque chose à signer. Les rappels sont envoyés par Complice en votre nom, dans la langue de chaque personne, en semaine entre 9 h et 17 h. Ils cessent dès que tout est signé.</value>
+    <value>Complice envoie automatiquement un rappel aux membres du personnel qui ont encore quelque chose à signer, 3 jours et 7 jours après une demande de signature. Les rappels sont envoyés en votre nom, dans la langue de chaque personne, en semaine entre 9 h et 17 h. Ils cessent dès que tout est signé.</value>
   </data>
   <data name="StaffRemindersOnNote" xml:space="preserve">
     <value>Les rappels automatiques sont activés : les personnes qui n'ont pas signé en reçoivent un 3 jours et 7 jours après l'envoi d'un lien par courriel.</value>
