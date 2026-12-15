@@ -96,3 +96,14 @@ checker before anything is built.
 - Other provinces: Alberta and BC have their own private-sector laws; Ontario businesses fall under PIPEDA.
 - Director: the assessment sheet and the signing-page notice come first when work resumes, before paying Québec
   customers.
+
+## 7. Drawn signature
+
+- Not planned. Today the employee types their own name, which is a signature under Civil Code art. 2827 (a name
+  or personal mark showing consent). What makes the proof hold is the personal link, the name typed by the person,
+  the text fingerprint, the journal and the receipt, not the shape of a drawing.
+- A drawing would add familiarity (older owners and staff, signing on the owner's tablet in the shop), not proof.
+- If added after pilots ask: typed name stays required, drawing optional on top; save the picture only, never
+  stroke speed or pressure (that would be biometric data and a database to declare to the CAI, from memory);
+  typing always available for accessibility; the certificate says "name typed, and a drawn mark added".
+- Pilot question: "Would your staff prefer to draw their signature?"
