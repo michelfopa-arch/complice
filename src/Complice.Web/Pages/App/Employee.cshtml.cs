@@ -42,6 +42,8 @@ public class EmployeeModel(
     /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
     public IReadOnlyList<PolicySummary> ToSign { get; private set; } = [];
     public string? Message { get; private set; }
+    /// <summary>The link just made for this person (roadmap #87), shown on this answer only: the token is never stored.</summary>
+    public ShownSigningLink? ShownLink { get; private set; }
     /// <summary>The business's province: the pack and the new-hire steps follow it, not the address the owner is on.</summary>
     public string Jurisdiction { get; private set; } = "ON";
     public bool IsQuebec => Jurisdiction == "QC";
@@ -97,6 +99,31 @@ public class EmployeeModel(
             default:
                 return Back("NewHireNoEmail");
         }
+    }
+
+    /// <summary>Makes this person's link for every policy they have to sign and shows it with its QR code, on this answer
+    /// only (roadmap #87, slice F: staff without an email address).</summary>
+    public async Task<IActionResult> OnPostLinkAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await LoadAsync(tenantId, cancellationToken) || Current!.IsArchived) return NotFound();
+
+        var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
+        var (status, expires) = await employees.CreateSigningLinkAsync(tenantId, UserClaims.UserId(User), null, Id, token, cancellationToken);
+        if (status == SignatureActionStatus.PlanRequired)
+        {
+            TempData[BillingModel.MessageKey] = t["PlanRequiredSignatures"].Value;
+            return RedirectToPage("/App/Billing", new { culture = Culture });
+        }
+        if (status != SignatureActionStatus.Done) return RedirectToPage(new { culture = Culture, id = Id });
+
+        (FullName, Email, JobTitle, Language) = (Current.FullName, Current.Email, Current.JobTitle, Current.PreferredCulture);
+        StartedOn = Current.StartedOn is { } started ? DateOnly.FromDateTime(started) : null;
+        ShownLink = ShownSigningLink.For(Id, Current.FullName,
+            $"{Request.Scheme}://{Request.Host}/{Current.PreferredCulture}/sign/{token}", expires!.Value);
+        // The page holds a secret that signs: do not keep it in caches or history.
+        Response.Headers.CacheControl = "no-store";
+        return Page();
     }
 
     /// <summary>Records a step done by hand, such as the poster given on paper.</summary>

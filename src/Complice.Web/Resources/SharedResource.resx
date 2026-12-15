@@ -5331,7 +5331,7 @@
     <value>Print the policy too, so each person reads it before signing. Then record each signature from the policy page, under the person's name.</value>
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
-    <value>No email address: open each policy below to text them their signing link, show a QR code or record a signature on paper.</value>
+    <value>No email address: show them one link or QR code for all their policies, or print the policies with one sign-off sheet.</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
     <value>Complice Ontario: workplace rules for small businesses</value>
@@ -6133,5 +6133,134 @@
   </data>
   <data name="StartedOnExistingHint" xml:space="preserve">
     <value>Optional: an approximate date is fine. Someone already working here is not counted as a new hire.</value>
+  </data>
+  <data name="SignaturesByPersonTitle" xml:space="preserve">
+    <value>Signatures by person</value>
+  </data>
+  <data name="SignaturesByPersonIntro" xml:space="preserve">
+    <value>Everyone who still has policies to sign. Each person gets one link for all their policies, and signs each policy in turn.</value>
+  </data>
+  <data name="SignaturesByPersonNone" xml:space="preserve">
+    <value>Nobody has a policy left to sign.</value>
+  </data>
+  <data name="SignaturesByEmailTitle" xml:space="preserve">
+    <value>By email ({0})</value>
+  </data>
+  <data name="SignaturesByEmailHint" xml:space="preserve">
+    <value>Each person checked gets one email with one link for every policy they have to sign. People emailed in the last 24 hours are not checked, so they do not get it twice.</value>
+  </data>
+  <data name="SignaturesNoEmailTitle" xml:space="preserve">
+    <value>Without an email address ({0})</value>
+  </data>
+  <data name="SignaturesNoEmailHint" xml:space="preserve">
+    <value>Show them one link or QR code for all their policies, or print the policies with one sign-off sheet, then record the signed sheet once.</value>
+  </data>
+  <data name="PersonPendingCount" xml:space="preserve">
+    <value>{0} {0:plural:policy|policies} to sign</value>
+  </data>
+  <data name="PersonEmailedOn" xml:space="preserve">
+    <value>link emailed on {0}</value>
+  </data>
+  <data name="PersonEmailedRecently" xml:space="preserve">
+    <value>link emailed on {0}: not checked, so it is not sent twice</value>
+  </data>
+  <data name="PersonReminders" xml:space="preserve">
+    <value>reminded {0} {0:plural:time|times}</value>
+  </data>
+  <data name="PersonPoliciesSummary" xml:space="preserve">
+    <value>Policies to sign</value>
+  </data>
+  <data name="SendAllConfirm" xml:space="preserve">
+    <value>Send to the people checked</value>
+  </data>
+  <data name="SendAllConfirmHint" xml:space="preserve">
+    <value>The link works for 30 days. A link emailed to them before stops working.</value>
+  </data>
+  <data name="SendAllSent" xml:space="preserve">
+    <value>Sent to {0} {0:plural:person|people}.</value>
+  </data>
+  <data name="SendAllNoEmail" xml:space="preserve">
+    <value>{0} {0:plural:person has|people have} no email address: give them a QR code or a sheet.</value>
+  </data>
+  <data name="SendAllButton" xml:space="preserve">
+    <value>Send all unsigned policies to your staff ({0} {0:plural:person|people})</value>
+  </data>
+  <data name="SendAllNoEmailLink" xml:space="preserve">
+    <value>Signatures by person: {0} without an email address</value>
+  </data>
+  <data name="PersonLinkButton" xml:space="preserve">
+    <value>Show a link and QR code (all {0} {0:plural:policy|policies})</value>
+  </data>
+  <data name="PersonSheetPrint" xml:space="preserve">
+    <value>Print the policies and a sign-off sheet</value>
+  </data>
+  <data name="PersonSheetRecordTitle" xml:space="preserve">
+    <value>Record the signed sheet</value>
+  </data>
+  <data name="PersonSheetInitialled" xml:space="preserve">
+    <value>Policies initialled on the sheet</value>
+  </data>
+  <data name="PersonSheetVersion" xml:space="preserve">
+    <value>version {0}</value>
+  </data>
+  <data name="PersonSheetOwnVersion" xml:space="preserve">
+    <value>your own policy</value>
+  </data>
+  <data name="PersonSheetAdoptedOn" xml:space="preserve">
+    <value>adopted on {0}</value>
+  </data>
+  <data name="PersonSheetFingerprints" xml:space="preserve">
+    <value>fingerprint EN {0} · FR {1}</value>
+  </data>
+  <data name="PersonSheetRecordButton" xml:space="preserve">
+    <value>Record the sheet</value>
+  </data>
+  <data name="PersonSheetRecordNote" xml:space="preserve">
+    <value>One paper signature per policy ticked, with the same date and the same scan. Check that each version and fingerprint matches the printed sheet.</value>
+  </data>
+  <data name="PersonSheetNoneTicked" xml:space="preserve">
+    <value>Tick at least one policy initialled on the sheet.</value>
+  </data>
+  <data name="PersonSheetSaved" xml:space="preserve">
+    <value>Sheet recorded for {0}: {1} {1:plural:policy|policies} signed on paper.</value>
+  </data>
+  <data name="PersonSheetPolicyChanged" xml:space="preserve">
+    <value>Nothing was recorded for {0}: a policy was adopted again after the sheet was printed. Print a new sheet.</value>
+  </data>
+  <data name="PersonSheetAlreadySigned" xml:space="preserve">
+    <value>Nothing was recorded for {0}: one of these policies is already signed. The list is up to date now.</value>
+  </data>
+  <data name="PersonSheetOtherLanguage" xml:space="preserve">
+    <value>Print in French instead</value>
+  </data>
+  <data name="PersonSheetHint" xml:space="preserve">
+    <value>Give {0} the policies to read ({1}), then the sheet to initial and sign. Record the signed sheet afterwards on Signatures by person.</value>
+  </data>
+  <data name="PersonSheetColPolicy" xml:space="preserve">
+    <value>Policy</value>
+  </data>
+  <data name="PersonSheetColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="PersonSheetColAdopted" xml:space="preserve">
+    <value>Adopted on</value>
+  </data>
+  <data name="PersonSheetColFingerprint" xml:space="preserve">
+    <value>Text fingerprint</value>
+  </data>
+  <data name="PersonSheetColInitials" xml:space="preserve">
+    <value>Initials</value>
+  </data>
+  <data name="PersonSheetStatement" xml:space="preserve">
+    <value>By initialling each policy above and signing below, I confirm that I received and read each policy I initialled, in the version shown, and that I can ask questions about them.</value>
+  </data>
+  <data name="PersonSheetFooter" xml:space="preserve">
+    <value>The business keeps this sheet with the policies. The fingerprint ties each line to the exact text printed.</value>
+  </data>
+  <data name="PaperSheetRemoveAll" xml:space="preserve">
+    <value>Remove the whole sheet ({0} {0:plural:policy|policies})</value>
+  </data>
+  <data name="PersonOnePolicyAtATime" xml:space="preserve">
+    <value>Or one policy at a time:</value>
   </data>
 </root>

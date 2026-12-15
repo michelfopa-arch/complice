@@ -57,7 +57,9 @@ BEGIN
            CAST(CASE WHEN p.[FileKey] IS NULL THEN 0 ELSE 1 END AS BIT) AS [PaperHasFile],
            (SELECT MAX(l.[CreatedUtc]) FROM @Links l WHERE l.[EmployeeId] = e.[EmployeeId] AND l.[IsEmailed] = 0) AS [LastLinkUtc],
            link.[Channel] AS [LinkChannel], link.[SentTo] AS [LinkSentTo], link.[CreatedUtc] AS [LinkCreatedUtc],
-           lu.[DisplayName] AS [LinkCreatedBy]
+           lu.[DisplayName] AS [LinkCreatedBy],
+           -- Roadmap #87: the records made from the same combined sheet, still counting (this one included).
+           (SELECT COUNT(*) FROM [tenant].[PaperSignature] sp WHERE sp.[TenantId] = @TenantId AND sp.[SheetId] = p.[SheetId] AND sp.[RemovedUtc] IS NULL) AS [PaperSheetCount]
     FROM [tenant].[Employee] e
     LEFT JOIN @Signed s ON s.[EmployeeId] = e.[EmployeeId]
     LEFT JOIN [tenant].[PaperSignature] p ON p.[TenantId] = @TenantId AND p.[PaperSignatureId] = s.[PaperSignatureId]

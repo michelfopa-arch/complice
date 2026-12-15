@@ -40,11 +40,9 @@
                             case "employees":
                                 <a class="@css" asp-page="/App/Employees" asp-route-culture="@culture">@T["ChecklistGo_employees"]</a>
                                 break;
-                            case "sign" when Model.FirstTemplateCode is { } code:
-                                <a class="@css" asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@code">@T["ChecklistGo_sign"]</a>
-                                break;
                             case "sign":
-                                <a class="@css" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_sign"]</a>
+                                @* Roadmap #87: one page to send every unsigned policy to everyone. *@
+                                <a class="@css" asp-page="/App/Signatures" asp-route-culture="@culture">@T["ChecklistGo_sign"]</a>
                                 break;
                         }
                     }

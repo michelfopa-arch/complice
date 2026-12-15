@@ -1,0 +1,179 @@
+@page "/app/signatures"
+@model Complice.Web.Pages.App.SignaturesModel
+@using Complice.Core.Employees
+@{
+    ViewData["Title"] = T["SignaturesByPersonTitle"];
+    var culture = Model.Culture;
+
+    string Titles(PersonToSign person) => string.Join(" · ", person.Policies.Select(p => p.Title(culture)));
+
+    // The other ways to sign for one person (roadmap #87, slice F): a link and QR code for all their policies, one
+    // printed sheet for all of them, and the signed sheet recorded at once.
+    async Task OtherWays(PersonToSign person)
+    {
+        var id = person.EmployeeId;
+        var errorsHere = Model.SheetFormFor == id;
+        var sheetPolicies = person.Policies.Select(p => Model.SheetPolicies.GetValueOrDefault(p.AdoptedPolicyId)).OfType<Complice.Web.Signing.SheetPolicy>().ToList();
+        var earliest = sheetPolicies.Select(p => DateOnly.FromDateTime(p.Adopted.AdoptedOn)).DefaultIfEmpty(Model.Today).Max();
+        var dateValue = errorsHere && Model.SignedOn is { } d ? d : Model.Today;
+        var paperCulture = errorsHere && Model.PaperCulture is { } pc ? pc : person.PreferredCulture;
+        <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+            <form method="post" asp-page-handler="Link" asp-route-culture="@culture" asp-fragment="person-@id">
+                <input type="hidden" name="EmployeeId" value="@id" />
+                <button type="submit" class="btn btn-sm btn-outline-secondary" data-show-link>@T["PersonLinkButton", person.Pending]</button>
+            </form>
+            <a class="btn btn-sm btn-outline-secondary" data-print-sheet
+               href="/@person.PreferredCulture/app/signoffsheet/person/@id"><icon name="printer" />@T["PersonSheetPrint"]</a>
+        </div>
+        @if (Model.ShownLink is { } shown && shown.EmployeeId == id)
+        {
+            <partial name="_ShownSigningLink" model="shown" />
+        }
+        <details class="mt-2" open="@errorsHere" data-record-sheet>
+            <summary class="small">@T["PersonSheetRecordTitle"]</summary>
+            <form method="post" enctype="multipart/form-data" asp-page-handler="Sheet" asp-route-culture="@culture" asp-fragment="person-@id" class="mt-2 small" data-sheet-form>
+                <input type="hidden" name="EmployeeId" value="@id" />
+                <fieldset class="mb-2">
+                    <legend class="small fw-semibold mb-1">@T["PersonSheetInitialled"]</legend>
+                    @foreach (var policy in sheetPolicies)
+                    {
+                        var isChecked = !errorsHere || Model.Initialled.Contains(policy.AdoptedPolicyId);
+                        var version = policy.Version.IsOwn ? T["PersonSheetOwnVersion"].Value : T["PersonSheetVersion", policy.Version.VersionLabel].Value;
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="Initialled" value="@policy.AdoptedPolicyId" id="initialled-@id-@policy.AdoptedPolicyId" checked="@isChecked" />
+                            <label class="form-check-label" for="initialled-@id-@policy.AdoptedPolicyId">
+                                @policy.Title(culture)
+                                <span class="text-muted">· @version · @T["PersonSheetAdoptedOn", DateOnly.FromDateTime(policy.Adopted.AdoptedOn).ToLongText()] · @T["PersonSheetFingerprints", policy.Fingerprint("en"), policy.Fingerprint("fr")]</span>
+                            </label>
+                        </div>
+                    }
+                    @if (errorsHere)
+                    {
+                        <span asp-validation-for="Initialled" class="text-danger small"></span>
+                    }
+                </fieldset>
+                <div class="row g-2 align-items-end">
+                    <div class="col-auto">
+                        <label class="form-label" for="sheet-signed-on-@id">@T["PaperSignedOnLabel"]</label>
+                        <input type="date" class="form-control form-control-sm" id="sheet-signed-on-@id" name="SignedOn" required
+                               value="@dateValue.ToString("yyyy-MM-dd")" min="@earliest.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                        @if (errorsHere)
+                        {
+                            <span asp-validation-for="SignedOn" class="text-danger small"></span>
+                        }
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label" for="sheet-culture-@id">@T["PaperCultureLabel"]</label>
+                        <select class="form-select form-select-sm" id="sheet-culture-@id" name="PaperCulture">
+                            <option value="en" selected="@(paperCulture == "en")">@T["LanguageEnglish"]</option>
+                            <option value="fr" selected="@(paperCulture == "fr")">@T["LanguageFrench"]</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md">
+                        <label class="form-label" for="sheet-file-@id">@T["PaperSheetLabel"]</label>
+                        <input type="file" class="form-control form-control-sm" id="sheet-file-@id" name="SignedSheet" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                        @if (errorsHere)
+                        {
+                            <span asp-validation-for="SignedSheet" class="text-danger small"></span>
+                        }
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-sm text-white bg-brand">@T["PersonSheetRecordButton"]</button>
+                    </div>
+                </div>
+                <p class="text-muted mt-1 mb-0">@T["PersonSheetRecordNote"]</p>
+            </form>
+        </details>
+    }
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+<h1 class="h3">@T["SignaturesByPersonTitle"]</h1>
+<p class="text-muted">@T["SignaturesByPersonIntro"]</p>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+
+@if (Model.People.Count == 0)
+{
+    <p data-nothing-to-sign>@T["SignaturesByPersonNone"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["EmployeesTitle"]</a></p>
+}
+else if (!Model.HasPaidFeatures)
+{
+    <p class="small">@T["PlanRequiredSignatures"] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a></p>
+}
+else
+{
+    @if (Model.WithEmail.Any())
+    {
+        <section class="mb-4" aria-labelledby="by-email-title">
+            <h2 class="h5" id="by-email-title">@T["SignaturesByEmailTitle", Model.WithEmail.Count()]</h2>
+            <p class="small text-muted">@T["SignaturesByEmailHint"]</p>
+            <ul class="list-group mb-3">
+                @foreach (var person in Model.WithEmail)
+                {
+                    var recent = Model.IsRecent(person);
+                    <li class="list-group-item" id="person-@person.EmployeeId" data-person="@person.EmployeeId">
+                        <div class="form-check">
+                            <input class="form-check-input d-print-none" type="checkbox" form="send-form" name="Send" value="@person.EmployeeId" id="send-@person.EmployeeId" checked="@(!recent)" />
+                            <label class="form-check-label" for="send-@person.EmployeeId">
+                                <span class="fw-semibold">@person.FullName</span>
+                                · @T["PersonPendingCount", person.Pending]
+                            </label>
+                        </div>
+                        <div class="small text-muted ms-4">
+                            @if (person.LastEmailedUtc is { } sent)
+                            {
+                                <span data-last-emailed>@T[recent ? "PersonEmailedRecently" : "PersonEmailedOn", OntarioClock.FromUtc(sent).ToLongText()]</span>
+                            }
+                            @if (person.Reminders > 0)
+                            {
+                                <span>· @T["PersonReminders", person.Reminders]</span>
+                            }
+                            <details class="mt-1">
+                                <summary>@T["PersonPoliciesSummary"]</summary>
+                                <span>@Titles(person)</span>
+                            </details>
+                            <details class="mt-1" open="@(Model.SheetFormFor == person.EmployeeId || Model.ShownLink?.EmployeeId == person.EmployeeId)">
+                                <summary>@T["OtherWaysToSign"]</summary>
+                                @{ await OtherWays(person); }
+                            </details>
+                        </div>
+                    </li>
+                }
+            </ul>
+            <form method="post" asp-page-handler="Send" asp-route-culture="@culture" id="send-form">
+                <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
+                <button type="submit" class="btn text-white bg-brand"><icon name="send" />@T["SendAllConfirm"]</button>
+                <p class="small text-muted mt-1 mb-0">@T["SendAllConfirmHint"]</p>
+            </form>
+        </section>
+    }
+    @if (Model.WithoutEmail.Any())
+    {
+        <section class="mb-4" aria-labelledby="no-email-title">
+            <h2 class="h5" id="no-email-title">@T["SignaturesNoEmailTitle", Model.WithoutEmail.Count()]</h2>
+            <p class="small text-muted">@T["SignaturesNoEmailHint"]</p>
+            <ul class="list-group">
+                @foreach (var person in Model.WithoutEmail)
+                {
+                    <li class="list-group-item" id="person-@person.EmployeeId" data-person="@person.EmployeeId">
+                        <div><span class="fw-semibold">@person.FullName</span> · @T["PersonPendingCount", person.Pending]</div>
+                        <div class="small text-muted">
+                            @if (person.LastShownUtc is { } shownOn)
+                            {
+                                <span>@T["LinkCreatedOn", OntarioClock.FromUtc(shownOn).ToLongText()]</span>
+                            }
+                            <details class="mt-1">
+                                <summary>@T["PersonPoliciesSummary"]</summary>
+                                <span>@Titles(person)</span>
+                            </details>
+                        </div>
+                        @{ await OtherWays(person); }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+}

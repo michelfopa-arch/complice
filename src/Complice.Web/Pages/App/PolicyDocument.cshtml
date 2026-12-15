@@ -43,6 +43,11 @@
             <button type="button" class="btn btn-sm text-white bg-brand" data-print><icon name="printer" />@T["PrintButton"]</button>
         </span>
     </div>
+    @* Roadmap #87: send every unsigned policy to everyone, above the text. *@
+    @if (Model.HasPaidFeatures)
+    {
+        <partial name="_SendAll" model="Model.SendAll" />
+    }
 </div>
 
 <div class="border rounded p-4 bg-white">
@@ -124,6 +129,15 @@
                                 <input type="hidden" name="paperSignatureId" value="@signature.PaperSignatureId" />
                                 <button type="submit" class="btn btn-link btn-sm p-0 text-danger">@T["PaperSignatureRemove"]</button>
                             </form>
+                            @if (signature.IsOnSheet)
+                            {
+                                @* Roadmap #87: recorded from one combined sheet with other policies. *@
+                                <form method="post" asp-page-handler="RemovePaper" asp-route-culture="@culture" asp-route-code="@Model.Code">
+                                    <input type="hidden" name="paperSignatureId" value="@signature.PaperSignatureId" />
+                                    <input type="hidden" name="wholeSheet" value="true" />
+                                    <button type="submit" class="btn btn-link btn-sm p-0 text-danger" data-remove-sheet>@T["PaperSheetRemoveAll", signature.PaperSheetCount]</button>
+                                </form>
+                            }
                         </div>
                     }
                     else if (signature.SignedUtc is null && Model.CanCollect)

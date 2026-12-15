@@ -1,0 +1,18 @@
+@model Complice.Web.Pages.App.SendAllSummary
+@* Roadmap #87, slice D: one button for every unsigned policy of every person, on the policies list, at the top of an
+   adopted policy and on the employees list. It opens "Signatures by person", where one click sends. *@
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+@if (Model.WithEmail > 0)
+{
+    <p class="mb-3" data-send-all>
+        <a asp-page="/App/Signatures" asp-route-culture="@culture" class="btn text-white bg-brand"><icon name="send" />@T["SendAllButton", Model.WithEmail]</a>
+    </p>
+}
+else if (Model.WithoutEmail > 0)
+{
+    <p class="small mb-3" data-send-all>
+        <a asp-page="/App/Signatures" asp-route-culture="@culture">@T["SendAllNoEmailLink", Model.WithoutEmail]</a>
+    </p>
+}

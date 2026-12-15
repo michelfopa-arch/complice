@@ -4,6 +4,8 @@
 -- the text the employee read, which decides whether the signature still counts after the policy is adopted again
 -- (same rule as tenant.Acknowledgment). FileKey: the scanned or photographed signed sheet, if uploaded (AD-8).
 -- Rows are never deleted. A record entered by mistake is marked removed (RemovedUtc), once; the row stays as history.
+-- SheetId (roadmap #87): the rows recorded together from one combined sign-off sheet (one sheet per person, a line per
+-- policy); they share the scan (FileKey). NULL for a sheet of one policy and for records made before #87.
 CREATE TABLE [tenant].[PaperSignature]
 (
     [PaperSignatureId] INT            IDENTITY (1, 1) NOT NULL,
@@ -19,6 +21,7 @@ CREATE TABLE [tenant].[PaperSignature]
     [RecordedByUserId] INT            NOT NULL,
     [RemovedUtc]       DATETIME2(0)   NULL,
     [RemovedByUserId]  INT            NULL,
+    [SheetId]          UNIQUEIDENTIFIER NULL,
     CONSTRAINT [PK_PaperSignature] PRIMARY KEY CLUSTERED ([PaperSignatureId]),
     CONSTRAINT [FK_PaperSignature_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_PaperSignature_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),

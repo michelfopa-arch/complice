@@ -1,0 +1,208 @@
+using Complice.Core.Billing;
+using Complice.Core.Email;
+using Complice.Core.Employees;
+using Complice.Core.Tenants;
+using Complice.Web.Auth;
+using Complice.Web.Localization;
+using Complice.Web.Signing;
+using Complice.Web.Storage;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
+namespace Complice.Web.Pages.App;
+
+/// <summary>How many people have policies to sign, for the "Send all unsigned policies" button (roadmap #87).</summary>
+public sealed record SendAllSummary(int WithEmail, int WithoutEmail)
+{
+    public static SendAllSummary Of(IReadOnlyList<PersonToSign> people) =>
+        new(people.Count(p => p.Email is not null), people.Count(p => p.Email is null));
+}
+
+/// <summary>
+/// "Signatures by person" (roadmap #87): everyone who still has policies to sign, one row per person. One click emails
+/// each checked person one link for all their policies (slice D). For staff without an email address (slice F): one
+/// link and QR code for all their policies, one printed sheet for all of them, and the signed sheet recorded at once.
+/// </summary>
+public class SignaturesModel(
+    EmployeeData employees, BusinessData business, BillingData billing, OutboxSignal outbox, SigningRequests signingRequests,
+    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+{
+    public const string MessageKey = "SignaturesByPersonMessage";
+
+    /// <summary>People emailed within this many hours start unchecked, with the date shown.</summary>
+    public const int RecentHours = 24;
+
+    /// <summary>Without the time the page was shown, people emailed in the last this many seconds are skipped.</summary>
+    public const int DoubleClickSeconds = 60;
+
+    /// <summary>The people checked to email.</summary>
+    [BindProperty] public List<int> Send { get; set; } = [];
+    /// <summary>When the page with the boxes was shown (UTC ticks, whole seconds): people emailed after it are skipped,
+    /// so a double click or a second tab sends nothing twice, while a box checked again on a new page is sent.</summary>
+    [BindProperty] public long? ShownTicks { get; set; }
+    [BindProperty] public int? EmployeeId { get; set; }
+    [BindProperty] public DateOnly? SignedOn { get; set; }
+    [BindProperty] public string? PaperCulture { get; set; }
+    [BindProperty] public IFormFile? SignedSheet { get; set; }
+    /// <summary>The policies ticked as initialled on the sheet.</summary>
+    [BindProperty] public List<int> Initialled { get; set; } = [];
+
+    public IReadOnlyList<PersonToSign> People { get; private set; } = [];
+    /// <summary>The policies on each person's sheet, with their version and fingerprints.</summary>
+    public IReadOnlyDictionary<int, SheetPolicy> SheetPolicies { get; private set; } = new Dictionary<int, SheetPolicy>();
+    public bool HasPaidFeatures { get; private set; }
+    public string? Message { get; private set; }
+    /// <summary>The link just made for one person, shown on this answer only (the token is never stored).</summary>
+    public ShownSigningLink? ShownLink { get; private set; }
+    /// <summary>The person whose sheet form had an error, so it opens again with what was entered.</summary>
+    public int? SheetFormFor { get; private set; }
+    public DateOnly Today => OntarioClock.Today;
+    /// <summary>Now, in whole seconds (the database keeps link times in whole seconds).</summary>
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+    public string Culture => Cultures.Current(HttpContext);
+
+    public bool IsRecent(PersonToSign person) => person.LastEmailedUtc is { } sent && sent > DateTime.UtcNow.AddHours(-RecentHours);
+
+    public IEnumerable<PersonToSign> WithEmail => People.Where(p => p.Email is not null);
+    public IEnumerable<PersonToSign> WithoutEmail => People.Where(p => p.Email is null);
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        Message = TempData[MessageKey] as string;
+        return Page();
+    }
+
+    /// <summary>Emails each checked person one link for every policy they have to sign (roadmap #87, slice D).</summary>
+    public async Task<IActionResult> OnPostSendAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        var tenantId = UserClaims.TenantId(User)!.Value;
+        var chosen = Send.ToHashSet();
+        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
+            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
+        var queued = 0;
+        if (chosen.Count > 0)
+        {
+            var profile = (await business.GetAsync(tenantId, cancellationToken))!;
+            var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, SigningUrl,
+                cancellationToken: cancellationToken, onlyPeople: chosen);
+            try
+            {
+                queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
+                    tenantId, UserClaims.UserId(User), null, requests, cancellationToken, skipEmailedAfterUtc: shownUtc);
+            }
+            catch (PlanRequiredException)
+            {
+                return PlanRequired();
+            }
+            if (queued > 0) outbox.Notify();
+        }
+
+        var noEmail = WithoutEmail.Count();
+        var message = t["SendAllSent", queued].Value;
+        if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
+        TempData[MessageKey] = message;
+        return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>Makes one person's link for all their policies and shows it with its QR code, on this answer only (slice F).</summary>
+    public async Task<IActionResult> OnPostLinkAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        if (People.FirstOrDefault(p => p.EmployeeId == EmployeeId) is not { } person) return RedirectToPage(new { culture = Culture });
+
+        var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
+        var (status, expires) = await employees.CreateSigningLinkAsync(
+            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), null, person.EmployeeId, token, cancellationToken);
+        if (status == SignatureActionStatus.PlanRequired) return PlanRequired();
+        if (status != SignatureActionStatus.Done) return RedirectToPage(new { culture = Culture });
+
+        ShownLink = ShownSigningLink.For(person.EmployeeId, person.FullName, SigningUrl(person.PreferredCulture, token), expires!.Value);
+        // The page holds a secret that signs: do not keep it in caches or history.
+        Response.Headers.CacheControl = "no-store";
+        return Page();
+    }
+
+    /// <summary>Records one person's signed combined sheet: one paper signature per policy initialled (slice F).</summary>
+    public async Task<IActionResult> OnPostSheetAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        // Checked here first so that a free plan never leaves a file in storage.
+        if (!HasPaidFeatures) return PlanRequired();
+        if (People.FirstOrDefault(p => p.EmployeeId == EmployeeId) is not { } person) return RedirectToPage(new { culture = Culture });
+
+        SheetFormFor = person.EmployeeId;
+        var ticked = Initialled.Distinct().Where(id => person.Policies.Any(p => p.AdoptedPolicyId == id)).ToList();
+        if (ticked.Count == 0) ModelState.AddModelError(nameof(Initialled), t["PersonSheetNoneTicked"]);
+        var adoptedOn = ticked.Select(id => SheetPolicies.GetValueOrDefault(id)).OfType<SheetPolicy>()
+            .Select(p => DateOnly.FromDateTime(p.Adopted.AdoptedOn)).DefaultIfEmpty(DateOnly.MinValue).Max();
+        if (SignedOn is null) ModelState.AddModelError(nameof(SignedOn), t["DateRequired"]);
+        else if (SignedOn > Today) ModelState.AddModelError(nameof(SignedOn), t["DateInFuture"]);
+        else if (SignedOn < adoptedOn) ModelState.AddModelError(nameof(SignedOn), t["PaperSignedBeforeAdoption", adoptedOn.ToLongText()]);
+        var culture = PaperCulture is "en" or "fr" ? PaperCulture : person.PreferredCulture;
+
+        var (upload, uploadError) = await ProofUpload.CheckAsync(SignedSheet, cancellationToken);
+        if (uploadError is not null) ModelState.AddModelError(nameof(SignedSheet), t[uploadError]);
+        if (!ModelState.IsValid) return Page();
+
+        var tenantId = UserClaims.TenantId(User)!.Value;
+        PaperSignatureFile? scan = null;
+        if (upload is not null)
+        {
+            var profile = await business.GetAsync(tenantId, cancellationToken);
+            var (key, name, contentType) = await ProofUpload.SaveAsync(upload, files, profile!.PublicId, PolicyDocumentModel.PaperFolder, cancellationToken);
+            scan = new PaperSignatureFile(key, name, contentType);
+        }
+
+        var (status, recorded) = await employees.RecordPaperSheetAsync(tenantId, UserClaims.UserId(User),
+            new NewPaperSheet(person.EmployeeId, ticked, SignedOn!.Value, culture, scan), cancellationToken);
+        if (status != SignatureActionStatus.Done && scan is not null)
+            await files.DeleteAsync(scan.FileKey, cancellationToken);   // nothing points to it
+
+        switch (status)
+        {
+            case SignatureActionStatus.Done:
+                TempData[MessageKey] = t["PersonSheetSaved", person.FullName, recorded].Value;
+                return RedirectToPage(new { culture = Culture });
+            case SignatureActionStatus.PlanRequired:
+                return PlanRequired();
+            case SignatureActionStatus.InvalidDate:
+                ModelState.AddModelError(nameof(SignedOn), t["PaperSignedBeforeAdoption", adoptedOn.ToLongText()]);
+                return Page();
+            case SignatureActionStatus.PolicyNotInForce:
+                // A policy was adopted again after the sheet was printed: the sheet names another version.
+                TempData[MessageKey] = t["PersonSheetPolicyChanged", person.FullName].Value;
+                return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
+            default:
+                // Signed meanwhile (another way), or archived: the page shows where things stand now.
+                TempData[MessageKey] = t["PersonSheetAlreadySigned", person.FullName].Value;
+                return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
+        }
+    }
+
+    private string SigningUrl(string culture, string token) => $"{Request.Scheme}://{Request.Host}/{culture}/sign/{token}";
+
+    private RedirectToPageResult PlanRequired()
+    {
+        TempData[BillingModel.MessageKey] = t["PlanRequiredSignatures"].Value;
+        return RedirectToPage("/App/Billing", new { culture = Culture });
+    }
+
+    private async Task<IActionResult?> LoadAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        var profile = await business.GetAsync(tenantId, cancellationToken);
+        if (profile is null) return NotFound();
+        People = await employees.PeopleToSignAsync(tenantId, cancellationToken);
+        HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
+        if (People.Count > 0)
+        {
+            var pending = People.SelectMany(p => p.Policies).Select(p => p.AdoptedPolicyId).ToHashSet();
+            SheetPolicies = (await signingRequests.SheetPoliciesAsync(tenantId, profile.JurisdictionCode, pending, cancellationToken))
+                .ToDictionary(p => p.AdoptedPolicyId);
+        }
+        return null;
+    }
+}

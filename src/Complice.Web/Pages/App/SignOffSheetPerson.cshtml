@@ -1,0 +1,71 @@
+@page "/app/signoffsheet/person/{employeeId:int}"
+@model Complice.Web.Pages.App.SignOffSheetPersonModel
+@{
+    var person = Model.Person!;
+    var culture = Model.Culture;
+    ViewData["Title"] = $"{T["SignOffSheetTitle"]} · {person.FullName}";
+}
+
+<div class="d-print-none mb-3">
+    <p><a asp-page="/App/Signatures" asp-route-culture="@culture" asp-fragment="person-@person.EmployeeId">← @T["SignaturesByPersonTitle"]</a></p>
+    <h1 class="h4">@ViewData["Title"]</h1>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-sm text-white bg-brand" data-print><icon name="printer" />@T["PrintButton"]</button>
+        <a href="/@Model.OtherCulture/app/signoffsheet/person/@person.EmployeeId" hreflang="@Model.OtherCulture" data-other-language>@T["PersonSheetOtherLanguage"]</a>
+    </div>
+    <p class="small text-muted mt-2 mb-0">@T["PersonSheetHint", person.FullName, Model.Policies.Count]</p>
+</div>
+
+@foreach (var (policy, index) in Model.Policies.Select((p, i) => (p, i)))
+{
+    <article class="border rounded p-4 bg-white mb-3 @(index > 0 ? "print-new-page" : "")" lang="@culture" data-sheet-policy="@policy.AdoptedPolicyId">
+        @if (Model.LogoDataUrl is { } logo)
+        {
+            <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
+        }
+        <partial name="_PolicyDocument" model="policy.Document(culture)" />
+    </article>
+}
+
+<article class="sign-off-sheet border rounded p-4 bg-white print-new-page" lang="@culture" data-sign-off-sheet>
+    @if (Model.LogoDataUrl is { } sheetLogo)
+    {
+        <img src="@sheetLogo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
+    }
+    <p class="text-muted small mb-1">@Model.LegalName · @T["SignOffSheetTitle"]</p>
+    <h2 class="h4">@person.FullName</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered sign-off-table">
+            <thead>
+                <tr>
+                    <th scope="col">@T["PersonSheetColPolicy"]</th>
+                    <th scope="col">@T["PersonSheetColVersion"]</th>
+                    <th scope="col">@T["PersonSheetColAdopted"]</th>
+                    <th scope="col">@T["PersonSheetColFingerprint"]</th>
+                    <th scope="col" class="initials-box">@T["PersonSheetColInitials"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var policy in Model.Policies)
+                {
+                    <tr>
+                        <td>@policy.Title(culture)</td>
+                        <td>@(policy.Version.IsOwn ? T["PersonSheetOwnVersion"].Value : policy.Version.VersionLabel)</td>
+                        <td>@DateOnly.FromDateTime(policy.Adopted.AdoptedOn).ToLongText()</td>
+                        <td><code>@policy.Fingerprint(culture)</code></td>
+                        <td></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p>@T["PersonSheetStatement"]</p>
+    <table class="table table-bordered sign-off-table">
+        <tbody>
+            <tr><th scope="row" class="w-40">@T["SignOffSheetColName"]</th><td>@person.FullName</td></tr>
+            <tr><th scope="row">@T["SignOffSheetColSignature"]</th><td></td></tr>
+            <tr><th scope="row">@T["SignOffSheetColDate"]</th><td></td></tr>
+        </tbody>
+    </table>
+    <p class="small text-muted mb-0">@T["PersonSheetFooter"]</p>
+</article>

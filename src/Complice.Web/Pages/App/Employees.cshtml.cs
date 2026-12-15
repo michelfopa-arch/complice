@@ -9,7 +9,7 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.App;
 
 /// <summary>The business's employees: add, archive when they leave, restore.</summary>
-public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResource> t) : PageModel
+public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.BillingData billing, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty] public string? FullName { get; set; }
     [BindProperty] public string? Email { get; set; }
@@ -24,6 +24,8 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
+    /// <summary>Who has anything to sign, for "Send all unsigned policies" (roadmap #87). Empty on the free plan.</summary>
+    public SendAllSummary SendAll { get; private set; } = new(0, 0);
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -37,6 +39,8 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
         // Roadmap #87: the first people added are usually staff already working there; later ones usually new hires.
         Hire = Employees.Count == 0 ? "existing" : "new";
         Message = TempData[EmployeeImportModel.MessageKey] as string;
+        if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true)
+            SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
         return Page();
     }
 

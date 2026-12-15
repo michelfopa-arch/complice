@@ -15,7 +15,8 @@ BEGIN
          LEFT JOIN [rules].[Template] m ON m.[TemplateId] = f.[TemplateId]
          ORDER BY f.[AdoptedPolicyId]) AS [FirstTemplateCode],
         (SELECT COUNT(*) FROM [tenant].[Employee] WHERE [TenantId] = @TenantId AND [IsArchived] = 0) AS [Employees],
-        (SELECT COUNT(*) FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId) AS [SignatureRequests]
+        -- Roadmap #87: the people reached by a signing link (emailed or shown), not the number of links.
+        (SELECT COUNT(DISTINCT [EmployeeId]) FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId) AS [SignatureRequests]
     FROM [tenant].[Tenant] t
     WHERE t.[TenantId] = @TenantId;
 END;

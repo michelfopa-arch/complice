@@ -34,8 +34,11 @@ public sealed record Employee
 public sealed record PolicySignature(
     int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false,
     int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false,
-    DateTime? LastLinkUtc = null, string? LinkChannel = null, string? LinkSentTo = null, DateTime? LinkCreatedUtc = null, string? LinkCreatedBy = null)
+    DateTime? LastLinkUtc = null, string? LinkChannel = null, string? LinkSentTo = null, DateTime? LinkCreatedUtc = null, string? LinkCreatedBy = null,
+    int PaperSheetCount = 0)
 {
+    /// <summary>The paper signature was recorded from a combined sheet with other policies still counting (roadmap #87).</summary>
+    public bool IsOnSheet => PaperSheetCount > 1;
     public bool IsOnPaper => SignedUtc is not null && PaperSignatureId is not null;
 }
 
@@ -130,6 +133,28 @@ internal sealed record SigningLink(int SigningTokenId, int TenantId, int Employe
 /// <summary>A policy someone still has to sign (tenant.fn_PendingSignatures).</summary>
 public sealed record PendingSignature(int EmployeeId, int AdoptedPolicyId);
 
+/// <summary>One person with policies still to sign, on the page "Signatures by person" (roadmap #87).</summary>
+/// <param name="Email">Null: no email address; the page offers a QR code or a combined sign-off sheet instead.</param>
+/// <param name="LastEmailedUtc">When Complice last emailed them a signing link (sent by the owner, a reminder or a renewal).</param>
+/// <param name="LastShownUtc">When the owner was last shown a link for them, to text or show as a QR code.</param>
+/// <param name="Reminders">Automatic reminders sent since the last link the owner emailed (slice G).</param>
+public sealed record PersonToSign(
+    int EmployeeId, string FullName, string? Email, string PreferredCulture, int Pending, DateTime? LastEmailedUtc, DateTime? LastShownUtc, int Reminders)
+{
+    /// <summary>The policies they have to sign, in the list's order.</summary>
+    public IReadOnlyList<PendingPolicyTitle> Policies { get; init; } = [];
+}
+
+/// <summary>A policy one person still has to sign, with its title in each language.</summary>
+public sealed record PendingPolicyTitle(int EmployeeId, int AdoptedPolicyId, string TitleEn, string TitleFr)
+{
+    public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
+}
+
+/// <summary>One person's combined sign-off sheet to record (roadmap #87): the policies initialled, one date, one
+/// language, and an optional scan shared by every record.</summary>
+public sealed record NewPaperSheet(int EmployeeId, IReadOnlyList<int> AdoptedPolicyIds, DateOnly SignedOn, string Culture, PaperSignatureFile? File);
+
 /// <summary>Employees, signature requests and signatures (AD-7, AD-9).</summary>
 public sealed class EmployeeData(SqlConnectionFactory connections)
 {
@@ -222,9 +247,11 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
 
     /// <summary>Emails each person one link for every policy they have to sign (roadmap #87). Returns how many were
     /// queued. <paramref name="adoptedPolicyId"/>: only people who have that policy to sign (the policy page's button).
-    /// Throws <see cref="Billing.PlanRequiredException"/> on the free plan.</summary>
+    /// <paramref name="skipEmailedAfterUtc"/>: people emailed a link after this time (when the "Send all" page was shown)
+    /// are skipped, so a double click sends nothing twice. Throws <see cref="Billing.PlanRequiredException"/> on the free plan.</summary>
     public async Task<int> RequestSignaturesAsync(
-        int tenantId, int actorUserId, int? adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default)
+        int tenantId, int actorUserId, int? adoptedPolicyId, IEnumerable<SignatureRequest> requests, CancellationToken cancellationToken = default,
+        DateTime? skipEmailedAfterUtc = null)
     {
         var json = JsonSerializer.Serialize(requests.Select(r => new
         {
@@ -240,7 +267,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.SigningBundle_Send", new
             {
                 TenantId = tenantId, ActorUserId = actorUserId, AdoptedPolicyId = adoptedPolicyId, RequestsJson = json, ValidDays = LinkValidDays,
-            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+                SkipEmailedAfterUtc = skipEmailedAfterUtc,
+            },commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         }
         catch (SqlException ex) when (Billing.BillingData.IsPlanRequired(ex))
         {
@@ -294,13 +322,52 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
         }
     }
 
-    /// <summary>Marks a paper signature recorded by mistake as removed. False when there was none to remove.</summary>
-    public async Task<bool> RemovePaperSignatureAsync(int tenantId, int actorUserId, int paperSignatureId, CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Records one person's combined sign-off sheet (roadmap #87): one paper signature per policy initialled, sharing one
+    /// sheet id and one scan. All or nothing: when one policy fails a check (adopted again since, already signed, a date
+    /// before its adoption), nothing is recorded. Returns how many were recorded.
+    /// </summary>
+    public async Task<(SignatureActionStatus Status, int Recorded)> RecordPaperSheetAsync(
+        int tenantId, int actorUserId, NewPaperSheet sheet, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var result = await connection.QuerySingleAsync<(Guid SheetId, int Recorded)>(new CommandDefinition("tenant.PaperSignature_RecordSheet", new
+            {
+                TenantId = tenantId, ActorUserId = actorUserId, sheet.EmployeeId,
+                SignedOn = sheet.SignedOn.ToDateTime(TimeOnly.MinValue), sheet.Culture,
+                AdoptedPolicyIdsJson = JsonSerializer.Serialize(sheet.AdoptedPolicyIds),
+                sheet.File?.FileKey, sheet.File?.FileName, sheet.File?.ContentType,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return (SignatureActionStatus.Done, result.Recorded);
+        }
+        catch (SqlException ex) when (ActionStatus(ex) is { } status)
+        {
+            return (status, 0);
+        }
+    }
+
+    /// <summary>Marks a paper signature recorded by mistake as removed; with <paramref name="wholeSheet"/>, every record
+    /// made from the same combined sheet (roadmap #87). False when there was none to remove.</summary>
+    public async Task<bool> RemovePaperSignatureAsync(
+        int tenantId, int actorUserId, int paperSignatureId, CancellationToken cancellationToken = default, bool wholeSheet = false)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         return await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.PaperSignature_Remove",
-            new { TenantId = tenantId, ActorUserId = actorUserId, PaperSignatureId = paperSignatureId },
-            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) == 1;
+            new { TenantId = tenantId, ActorUserId = actorUserId, PaperSignatureId = paperSignatureId, WholeSheet = wholeSheet },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) > 0;
+    }
+
+    /// <summary>Everyone with policies still to sign, with those policies, for "Signatures by person" (roadmap #87).</summary>
+    public async Task<IReadOnlyList<PersonToSign>> PeopleToSignAsync(int tenantId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        using var results = await connection.QueryMultipleAsync(new CommandDefinition("tenant.PendingSignature_ByPerson",
+            new { TenantId = tenantId }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        var people = (await results.ReadAsync<PersonToSign>()).AsList();
+        var policies = (await results.ReadAsync<PendingPolicyTitle>()).ToLookup(p => p.EmployeeId);
+        return people.Select(p => p with { Policies = policies[p.EmployeeId].ToList() }).ToList();
     }
 
     /// <summary>The signed sheet of a paper signature of this business; null when there is none.</summary>
