@@ -230,6 +230,38 @@ These were written from memory and have not been checked against a source.
 
 - **Wording review (legal checker, 2026-12-15): "may apply", no recommendation, no compliance promise.** Changed in both languages, wording only: the obligations list title, the quiz result line, the quiz intro, description and button, and the calls to action of the tools and guides now say the rules "may apply" / « peuvent s'appliquer »; the policy badge "Required for your business" is now "Required, based on your answers" / « Obligatoire selon vos réponses », and "Not required by your answers, but recommended" lost "but recommended" (Complice does not recommend policies); "Know exactly what applies to your business" is now "See what may apply to your business"; the job posting checker no longer says Complice lists "every" Ontario rule; accountant invitations say "help {business} keep up with" the rules instead of "keep it compliant"; the poster pack says what the business "may have to display"; the template disclaimer adds "Check it against the official sources [...]: adopting it is your decision"; the two Québec harassment guides say the template is "built on the elements the CNESST lists" instead of "every required part"; the quiz's headcount hint now says each law counts in its own way (for example, workers "regularly employed") and to check the rule's official source near a threshold. **Left for the Director:** the binder title "Workplace compliance binder" / « Cahier de conformité » and the Québec tagline "compliance sidekick" / « complice en conformité » (they name a field, not a promise, but read close to one); "Every policy template, updated when the law changes" (a promise about updates, covered by the terms); showing each obligation's official source and the answer that triggered it directly in the dashboard list and the quiz result (today the threshold is in the summary and the sources are one click away on the obligation page: a code change, not wording).
 
+### Proof that holds up (#93): questions from the design
+
+From Winston's design (docs/design/proof-that-holds-up.md), 2026-12-15. **All article references are from memory**: the legal checker verifies them before a professional reads this. Receipts by email (slice 3) and the sealed nightly copy (slice 6) are not built yet; the certificate, receipt download and journal are being built now.
+
+- **Proof that holds up (roadmap #93, 2026-12-15).** What Complice will give once all slices are built: (1) a signature certificate the owner
+  prints (who, policy and version, date and time, how the link reached the person, language, quiz, IP address and
+  browser, SHA-256 fingerprint, the exact text as an annex and as a text file whose SHA-256 equals the fingerprint);
+  (2) a receipt emailed to the employee after each signing session, with the exact text attached, and a notice to the
+  employee when the employer records a paper signature; (3) a journal of events where each entry carries the
+  fingerprint of the one before, sealed nightly in storage that cannot be changed for 7 years. **Questions for the
+  lawyer or notary:**
+  1. Does the typed-name signature through a personal emailed link, with the records above, meet: Québec, Act to
+     establish a legal framework for information technology, CQLR c. C-1.1, s. 5 and 6 (integrity of a document), s. 39
+     (signature of a technology-based document); Civil Code of Québec, art. 2827 (what a signature is) and art. 2860
+     (best evidence, the original); Ontario, Electronic Commerce Act, 2000, S.O. 2000, c. 17, s. 11 (electronic
+     signatures); Evidence Act, R.S.O. 1990, c. E.23, s. 34.1 (electronic records, integrity of the system)?
+  2. Do the hash chain and the sealed nightly copy help show integrity under C-1.1 s. 6 and 7 and Civil Code art. 2840
+     (from memory: integrity presumed unless contested) and Evidence Act s. 34.1(5)-(6) (from memory: presumption of
+     integrity of the electronic records system)? Is the certificate, printed from Complice, acceptable as a copy or
+     a transfer of the record (C-1.1 s. 12 to 17), or should the owner also keep the export?
+  3. Paper signature recorded by the employer: does the notice emailed to the employee strengthen it, and should
+     the scan be required?
+  4. The receipt goes to the address on file, often a work address the employee loses on leaving. Is that enough as
+     "giving a copy", or should we ask whether to also send it to a personal address?
+  5. Retention: signatures and the journal are deleted 30 days after a business closes its account (the owner gets the
+     full export). Do employers' own retention duties (for example the 2 years after a harassment case in Québec,
+     records under the Ontario OHSA) mean the closing email should say more about keeping the export? The nightly
+     sealed copies keep only a business number, a count and a fingerprint for 7 years: confirm this is not personal
+     information under CQLR c. P-39.1 and PIPEDA.
+  6. Receipts and paper notices are transactional messages about a job task, with no unsubscribe link: confirm they
+     are not commercial electronic messages under Canada's anti-spam legislation (S.C. 2010, c. 23).
+
 ## 3. Settings to fill in
 
 Until each value is set, the pages show a highlighted *[to be completed: …]* placeholder.
