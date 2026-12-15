@@ -14,6 +14,10 @@ BEGIN
 
     BEGIN TRANSACTION;
 
+    -- The journal first: it points to employees and users (roadmap #45). Then its chain head (roadmap #93); the nightly
+    -- sealed copies keep only the business number, a count and a fingerprint.
+    DELETE FROM [tenant].[ActivityLog] WHERE [TenantId] = @TenantId;
+    DELETE FROM [ops].[ProofChainHead] WHERE [TenantId] = @TenantId;
     DELETE FROM [auth].[Invitation] WHERE [TenantId] = @TenantId;
     DELETE FROM [auth].[CalendarFeed] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ReminderLog] WHERE [TenantId] = @TenantId;

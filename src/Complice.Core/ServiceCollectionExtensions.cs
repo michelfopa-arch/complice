@@ -28,6 +28,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
         services.AddSingleton<TeamData>();
+        services.AddSingleton<Complice.Core.Proof.ProofData>();
         services.AddSingleton<PracticeData>();
         services.AddSingleton<Complice.Core.Complaints.ComplaintData>();
         services.AddSingleton<Complice.Core.Privacy.IncidentData>();

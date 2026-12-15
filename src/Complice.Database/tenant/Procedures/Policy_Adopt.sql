@@ -1,6 +1,6 @@
 -- Adopts the current version of a template with the business's answers (@ValuesJson: {"field_code":"value"}).
 -- A field to translate is answered per language ("field_code:en", "field_code:fr"): one language is enough.
--- Always inserts (AD-7). When the template's obligation applies to the business, also records it as done
+-- Always inserts (AD-7). Writes 'policy.adopted' or 'policy.updated' in the journal (roadmap #93). When the template's obligation applies to the business, also records it as done
 -- on @AdoptedOn. Returns the new AdoptedPolicyId.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT,
 -- 50060 PLAN_REQUIRED (the free plan keeps one policy: it can update that one, not adopt a second. A policy
@@ -84,6 +84,12 @@ BEGIN
         VALUES (@TenantId, @ObligationId, 1, @AdoptedOn, N'Complice template v' + @VersionLabel, @ActorUserId);
 
     EXEC [ops].[Usage_Count] @EventCode = @UsageEvent, @JurisdictionCode = @JurisdictionCode, @Detail = @TemplateCode;
+
+    -- Roadmap #93: the journal entry, with the fingerprint of the adopted row.
+    DECLARE @LogDetail NVARCHAR(400) = CONCAT(@TemplateCode, N' v', @VersionLabel);
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = @UsageEvent, @ActorUserId = @ActorUserId,
+        @SubjectKind = 'adopted_policy', @SubjectId = @AdoptedPolicyId, @Detail = @LogDetail,
+        @RecordKind = 'adopted_policy', @RecordId = @AdoptedPolicyId;
 
     COMMIT TRANSACTION;
 

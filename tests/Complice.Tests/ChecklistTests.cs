@@ -46,6 +46,8 @@ public class ChecklistTests : IAsyncLifetime
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;

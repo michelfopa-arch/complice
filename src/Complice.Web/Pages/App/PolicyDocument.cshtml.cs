@@ -157,7 +157,7 @@ public class PolicyDocumentModel(
         {
             var profile = await business.GetAsync(tenantId, cancellationToken);
             var (key, name, contentType) = await ProofUpload.SaveAsync(upload, files, profile!.PublicId, PaperFolder, cancellationToken);
-            sheet = new PaperSignatureFile(key, name, contentType);
+            sheet = new PaperSignatureFile(key, name, contentType, upload.Sha256);
         }
 
         var status = await employees.RecordPaperSignatureAsync(tenantId, UserClaims.UserId(User),

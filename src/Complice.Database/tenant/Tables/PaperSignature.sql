@@ -22,6 +22,9 @@ CREATE TABLE [tenant].[PaperSignature]
     [RemovedUtc]       DATETIME2(0)   NULL,
     [RemovedByUserId]  INT            NULL,
     [SheetId]          UNIQUEIDENTIFIER NULL,
+    -- Roadmap #93: SHA-256 of the scan as uploaded, so a file swapped in storage afterwards shows. NULL without a scan
+    -- and for records made before #93.
+    [FileHash]         BINARY(32)       NULL,
     CONSTRAINT [PK_PaperSignature] PRIMARY KEY CLUSTERED ([PaperSignatureId]),
     CONSTRAINT [FK_PaperSignature_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_PaperSignature_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),

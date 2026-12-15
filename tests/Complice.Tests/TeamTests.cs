@@ -49,6 +49,8 @@ public class TeamTests : IAsyncLifetime
                 DELETE FROM auth.Invitation WHERE TenantId = @TenantId;
                 UPDATE auth.AppUser SET TenantId = NULL WHERE TenantId = @TenantId;
                 EXEC sp_set_session_context N'TenantId', @TenantId;
+                DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
                 DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
                 DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
                 """, new { TenantId = tenantId });

@@ -40,4 +40,9 @@ BEGIN
     SELECT * FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId ORDER BY [PaperSignatureId];
     -- Key people (roadmap #87): UpdatedByUserId is in team.csv.
     SELECT * FROM [tenant].[KeyPerson] WHERE [TenantId] = @TenantId ORDER BY [RoleCode];
+    -- The journal (roadmaps #45, #93), in order, with its fingerprints as lowercase hex (the app leaves out binary
+    -- columns), so anyone can check the chain from the export alone.
+    SELECT *, LOWER(CONVERT(CHAR(64), [RecordHash], 2)) AS [RecordHashHex], LOWER(CONVERT(CHAR(64), [PayloadHash], 2)) AS [PayloadHashHex],
+           LOWER(CONVERT(CHAR(64), [PrevHash], 2)) AS [PrevHashHex], LOWER(CONVERT(CHAR(64), [EntryHash], 2)) AS [EntryHashHex]
+    FROM [tenant].[ActivityLog] WHERE [TenantId] = @TenantId ORDER BY [Seq];
 END;

@@ -30,8 +30,17 @@ BEGIN
         RETURN;
     END;
 
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+
     INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId], [IsShownLink], [Channel])
     VALUES (@NewTokenHash, @TenantId, @EmployeeId, NULL, DATEADD(DAY, @ValidDays, @Now), @CreatedByUserId, 1, 'continue');
+
+    -- Roadmap #93: the journal entry, by the employee holding the old link.
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.shown', @ActorEmployeeId = @EmployeeId,
+        @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = N'continue';
+
+    COMMIT TRANSACTION;
 
     SELECT 1 AS [Created];
 END;

@@ -63,6 +63,8 @@ public class KeyPeopleTests : IAsyncLifetime
             await connection.ExecuteAsync("""
                 UPDATE auth.AppUser SET TenantId = NULL WHERE TenantId = @TenantId;
                 EXEC sp_set_session_context N'TenantId', @TenantId;
+                DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
                 DELETE FROM tenant.KeyPerson WHERE TenantId = @TenantId;
                 DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
                 DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;

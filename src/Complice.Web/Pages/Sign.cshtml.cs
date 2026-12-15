@@ -107,7 +107,8 @@ public class SignModel(
         var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
             Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
-            current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken);
+            current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken,
+            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId);
         switch (result)
         {
             case SignStatus.QuizNotPassed:
