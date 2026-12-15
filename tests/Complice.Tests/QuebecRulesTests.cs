@@ -36,6 +36,39 @@ public class QuebecRulesTests
         Assert.DoesNotContain("francization", codes);
     }
 
+    [Fact]
+    public async Task Each_obligation_says_which_answer_made_it_appear()
+    {
+        // Roadmap #94: the "why" line comes from the rule's conditions and the answers that match them, not from text
+        // written per obligation. A rule without conditions has no reason row: it may apply to every employer.
+        var obligations = (await _obligations.ForAnswersAsync("QC", Answers(headcount: "n25_49", payroll: "yes")))
+            .ToDictionary(o => o.ObligationCode);
+        var francization = Assert.Single(obligations["francization"].Reasons);
+        Assert.Equal("headcount", francization.QuestionCode);
+        Assert.Equal("n25_49", francization.OptionCode);   // the business's own answer, not every allowed option
+        Assert.False(string.IsNullOrWhiteSpace(francization.Question("fr")));
+        Assert.False(string.IsNullOrWhiteSpace(francization.Option("en")));
+        Assert.Equal("payroll_2m", Assert.Single(obligations["training_1pct"].Reasons).QuestionCode);
+        Assert.Empty(obligations["harassment_policy"].Reasons);
+        Assert.All(obligations.Values, o => Assert.NotEmpty(o.Sources));   // each line links to its official source
+    }
+
+    [Fact]
+    public async Task The_french_at_work_summary_follows_Charter_section_41_from_December_15_2026()
+    {
+        // Legal checker 2026-12-15: s. 41 (4°) names application forms, documents on working conditions and training
+        // documents. A new row version, never a change of the old row's meaning.
+        var before = (await _obligations.ForAnswersAsync("QC", Answers(), new DateOnly(2026, 12, 14))).Single(o => o.ObligationCode == "french_at_work");
+        var after = (await _obligations.ForAnswersAsync("QC", Answers(), new DateOnly(2026, 12, 15))).Single(o => o.ObligationCode == "french_at_work");
+        Assert.NotEqual(before.ObligationId, after.ObligationId);
+        Assert.Contains("the documents your employees need for their work", before.SummaryEn);
+        Assert.Contains("s. 41", after.SummaryEn);
+        Assert.Contains("art. 41", after.SummaryFr);
+        Assert.Contains("documents de formation", after.SummaryFr);
+        Assert.Contains("training documents", after.SummaryEn);
+        Assert.Contains(after.Sources, s => s.UrlFr == "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" && s.TitleFr.Contains("article 41"));
+    }
+
     [Theory]
     [InlineData("n6_9", new[] { "prevention_action_plan", "hs_liaison_officer" }, new[] { "prevention_program", "hs_committee", "pay_equity" })]
     [InlineData("n10_19", new[] { "prevention_action_plan", "pay_equity" }, new[] { "prevention_program", "francization" })]

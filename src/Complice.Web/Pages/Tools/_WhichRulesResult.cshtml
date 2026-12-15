@@ -22,6 +22,7 @@ else
                     <a class="fw-semibold" asp-page="/Obligations/Detail" asp-route-culture="@culture"
                        asp-route-slug="@Complice.Core.Rules.PublicObligation.ToSlug(obligation.ObligationCode)">@obligation.Title(culture)</a>
                     <div class="small text-muted">@obligation.Summary(culture)</div>
+                    <partial name="_ObligationWhy" model="obligation" />
                 </li>
             }
         </ul>

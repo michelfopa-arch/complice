@@ -41,6 +41,9 @@ public sealed record Obligation
     /// <summary>For an obligation not done yet: the rule's deadline, if it has one.</summary>
     public DateTime? DueOn { get; init; }
     public IReadOnlyList<ObligationSource> Sources { get; init; } = [];
+    /// <summary>Why it appears (roadmap #94): the answers that match its conditions. Empty when it has no condition,
+    /// so it may apply to every employer of the province.</summary>
+    public IReadOnlyList<ObligationConditionText> Reasons { get; init; } = [];
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string Summary(string culture) => culture == "fr" ? SummaryFr : SummaryEn;
@@ -188,6 +191,11 @@ public sealed class ObligationData(SqlConnectionFactory connections)
             procedure, parameters, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         var obligations = (await results.ReadAsync<Obligation>()).AsList();
         var sources = (await results.ReadAsync<ObligationSource>()).ToLookup(s => s.ObligationId);
-        return obligations.Select(o => o with { Sources = sources[o.ObligationId].ToList() }).ToList();
+        var reasons = (await results.ReadAsync<ObligationConditionText>()).ToLookup(r => r.ObligationId);
+        return obligations.Select(o => o with
+        {
+            Sources = sources[o.ObligationId].ToList(),
+            Reasons = reasons[o.ObligationId].ToList(),
+        }).ToList();
     }
 }

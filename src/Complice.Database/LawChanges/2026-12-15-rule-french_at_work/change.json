@@ -1,0 +1,29 @@
+{
+  "kind": "rule",
+  "jurisdiction": "QC",
+  "note": "Roadmap #94, legal checker 2026-12-15 (docs/legal-review.md, French at work note): the summary of the 2022-06-01 version said \"the documents your employees need for their work\"; Charter of the French language s. 41 (LégisQuébec, read by the legal checker on 2026-12-15) names job offers (1°), written individual employment contracts (2°), written communications to staff (3°), and application forms, documents on working conditions and training documents (4°), with the rules for a contract of adhesion and for a communication to one worker who asked. No law changed: wording only, a new version because the seed rule forbids changing the meaning of a row in place. Same conditions (every Québec employer).",
+  "fields": [],
+  "obligation": "french_at_work",
+  "effectiveFrom": "2026-12-15",
+  "category": "language",
+  "sortOrder": 100,
+  "titleEn": "French at work",
+  "titleFr": "Le français au travail",
+  "summaryEn": "The Charter of the French language (s. 41) says an employer gives these in French: job offers, written individual employment contracts, written communications to its staff, and application forms, documents on working conditions and training documents. A contract of adhesion binds in another language only if the person expressly asked for it after seeing the French version. A written communication to one worker may be in another language if that worker asked for it.",
+  "summaryFr": "Selon la Charte de la langue française (art. 41), l'employeur remet en français\u00A0: les offres d'emploi, les contrats individuels de travail conclus par écrit, les communications écrites à son personnel, ainsi que les formulaires de demande d'emploi, les documents se rapportant aux conditions de travail et les documents de formation. Un contrat d'adhésion lie les parties dans une autre langue seulement si la personne l'a expressément demandé après avoir pris connaissance de la version française. Une communication écrite à une seule personne peut être dans une autre langue si cette personne l'a demandé.",
+  "conditions": [],
+  "sources": [
+    {
+      "titleEn": "Charter of the French language, section 41 (chapter VI, language of labour relations)",
+      "titleFr": "Charte de la langue française, article 41 (chapitre VI, langue du travail)",
+      "urlEn": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    },
+    {
+      "titleEn": "Québec: Obligations of businesses as employers regarding the French language",
+      "titleFr": "Québec\u00A0: Obligations des entreprises en tant qu'employeurs en matière de langue française",
+      "urlEn": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations",
+      "urlFr": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations"
+    }
+  ]
+}

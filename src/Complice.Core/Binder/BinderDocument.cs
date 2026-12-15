@@ -67,7 +67,7 @@ public sealed record BinderContent(
     byte[]? Logo = null);
 
 /// <summary>
-/// The inspection binder: one PDF with the business's obligations and their status,
+/// The proof binder: one PDF with the business's obligations and their status,
 /// then each policy in force followed by who signed it. Letter size, as printed in Canada.
 /// </summary>
 public static class BinderDocument

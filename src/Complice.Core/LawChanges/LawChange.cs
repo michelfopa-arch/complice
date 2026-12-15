@@ -42,7 +42,7 @@ public sealed record LawChange
         [TemplateRenderer.BusinessNameField, TemplateRenderer.AdoptedOnField, TemplateRenderer.PreparedOnField];
 
     public static readonly string[] Categories =
-        ["policy", "posting", "training", "committee", "safety", "registration", "pay", "accessibility", "hiring"];
+        ["policy", "posting", "training", "committee", "safety", "registration", "pay", "accessibility", "hiring", "language", "privacy"];   // as CK_Obligation_Category
 
     public static readonly JsonSerializerOptions Json = new()
     {

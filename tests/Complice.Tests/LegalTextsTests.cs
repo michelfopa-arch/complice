@@ -43,6 +43,52 @@ public class LegalTextsTests
     }
 
     [Theory]
+    [InlineData("Terms.cshtml", "_TermsFr", "_TermsEn")]
+    [InlineData("Disclaimer.cshtml", "_DisclaimerFr", "_DisclaimerEn")]
+    public void The_quebec_site_gives_the_terms_in_french_first(string page, string french, string english)
+    {
+        // Roadmap #94, Charter of the French language s. 55: on the Québec site the English page shows the French text
+        // first; the English text stays one click away (a closed <details>), at the visitor's request.
+        var text = Page("Legal", page);
+        Assert.Contains("RequestJurisdiction.Get(ViewContext.HttpContext) == \"QC\" && culture != \"fr\"", text);
+        var frenchAt = text.IndexOf($"<div lang=\"fr\"><partial name=\"{french}\"", StringComparison.Ordinal);
+        var detailsAt = text.IndexOf("<details", StringComparison.Ordinal);
+        var englishAt = text.IndexOf($"<partial name=\"{english}\"", StringComparison.Ordinal);
+        Assert.True(frenchAt > 0 && frenchAt < detailsAt && detailsAt < englishAt, "the French text must come first, the English one inside <details>");
+        Assert.DoesNotContain("<details open", text);
+        Assert.Contains("T[\"LegalFrenchFirst\"]", text);
+        Assert.Contains("prevails", Value("SharedResource.resx", "LegalFrenchFirst"));
+        Assert.Contains("prévaut", Value("SharedResource.fr.resx", "LegalFrenchFirst"));
+    }
+
+    [Fact]
+    public void The_dashboard_and_the_quiz_say_why_each_item_is_listed_with_its_source()
+    {
+        // Roadmap #94: one line per item, built from the rule's conditions and the matching answers (Reasons).
+        Assert.Contains("<partial name=\"_ObligationWhy\" model=\"obligation\" />", Page("App", "Index.cshtml"));
+        Assert.Contains("<partial name=\"_ObligationWhy\" model=\"obligation\" />", Page("Tools", "_WhichRulesResult.cshtml"));
+        var why = Page("Shared", "_ObligationWhy.cshtml");
+        Assert.Contains("Model.Reasons.Select(r => T[\"ObligationWhyAnswer\", r.Option(culture), r.Question(culture)]", why);
+        Assert.Contains("T[\"ObligationWhyEveryEmployer\"]", why);
+        Assert.Contains("source.Url(culture)", why);
+        Assert.Contains("may apply", Value("SharedResource.resx", "ObligationWhyEveryEmployer__QC"));
+        Assert.Contains("peut s'appliquer", Value("SharedResource.fr.resx", "ObligationWhyEveryEmployer__QC"));
+        Assert.Equal("May apply, based on your answers", Value("SharedResource.resx", "PolicyRequired"));
+        Assert.Contains("You decide", Value("SharedResource.resx", "ObligationsIntro"));
+    }
+
+    [Fact]
+    public void The_quebec_acknowledgement_before_paying_is_in_french_first_and_links_to_the_french_terms()
+    {
+        var box = Page("Shared", "_PurchaseTerms.cshtml");
+        Assert.Contains("RequestJurisdiction.Get(Context) == \"QC\" && culture != \"fr\"", box);
+        Assert.Contains("Cultures.ToCultureInfo(\"fr\")", box);
+        var french = box.IndexOf("<span lang=\"fr\" data-french-first>@frenchText <a asp-page=\"/Legal/Terms\" asp-route-culture=\"fr\"", StringComparison.Ordinal);
+        var english = box.IndexOf("@T[\"PurchaseTermsFrenchFirst\"] @T[\"PurchaseTermsText\"]", StringComparison.Ordinal);
+        Assert.True(french > 0 && french < english, "the French acknowledgement must come before the English one");
+    }
+
+    [Theory]
     [InlineData("_TermsEn.cshtml", "_TermsFr.cshtml")]
     [InlineData("_DisclaimerEn.cshtml", "_DisclaimerFr.cshtml")]
     public void Both_languages_have_the_same_sections(string en, string fr)
@@ -63,7 +109,7 @@ public class LegalTextsTests
 
         // Other pages and docs link to these section numbers (Terms §4, §9 and the "liability" anchor).
         Assert.Contains("<h2 class=\"h5\">4. Plans, trial and payment</h2>", en);
-        Assert.Contains("id=\"liability\">9. No guarantee, limitation of liability and indemnity", en);
+        Assert.Contains("id=\"@(ViewData[\"SecondCopy\"] is true ? null : \"liability\")\">9. No guarantee, limitation of liability and indemnity", en);   // no second id when it follows the French text (#94)
         Assert.Contains("id=\"liability\">9. Aucune garantie, limitation de responsabilité et indemnisation", fr);
 
         foreach (var phrase in new[]
