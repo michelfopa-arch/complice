@@ -118,8 +118,15 @@ public sealed record SigningBundle
     /// <summary>The business's logo (roadmap #33), shown above the policy.</summary>
     public string? LogoFileKey { get; init; }
     public string? LogoContentType { get; init; }
-    /// <summary>The name typed for the last signature through this link: the next one starts with it.</summary>
+    /// <summary>The name typed for the last signature through this link: the next policy of the link starts with it
+    /// (NH-05: never the name the owner entered; the first policy starts empty).</summary>
     public string? LastTypedName { get; init; }
+    /// <summary>Their first day and how they were added: a new hire sees their rights first (NH-03).</summary>
+    public DateTime? StartedOn { get; init; }
+    public bool? AddedAsNewHire { get; init; }
+    public DateTime AddedUtc { get; init; }
+    /// <summary>A later link was emailed to this person: the page of this one says to use the latest email (NH-02).</summary>
+    public bool NewerLinkEmailed { get; init; }
     /// <summary>In the suggested order (template order, then the business's own policies).</summary>
     public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
 
@@ -128,6 +135,15 @@ public sealed record SigningBundle
     public IReadOnlyList<SigningPolicy> SignedThroughLink => Policies.Where(p => p.SignedThroughLink).ToList();
     /// <summary>The policy of a one-policy link; null for a per-person link.</summary>
     public SigningPolicy? LinkPolicy => Policies.FirstOrDefault(p => p.AdoptedPolicyId == LinkPolicyId);
+
+    /// <summary>
+    /// A new hire (<see cref="NewHireData.IsNewHire"/>) still within the poster's 30 days on <paramref name="today"/>:
+    /// the signing page shows their rights first (NH-03), whether the link came by email, text or QR code.
+    /// </summary>
+    public bool ShowsRights(DateOnly today) =>
+        StartedOn is { } started
+        && NewHireData.IsNewHire(new NewHire { StartedOn = started, AddedUtc = AddedUtc, AddedAsNewHire = AddedAsNewHire })
+        && today <= DateOnly.FromDateTime(started).AddDays(NewHireData.EsaPosterDays);
 }
 
 public enum SignStatus
@@ -450,7 +466,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
         IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
-        CancellationToken cancellationToken = default, bool? employerSignedIn = null)
+        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -468,6 +484,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 AdoptedPolicyId = adoptedPolicyId,
                 ShownHash = shownHash,
                 EmployerSignedIn = employerSignedIn,
+                NameEntry = nameEntry,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return result switch
             {

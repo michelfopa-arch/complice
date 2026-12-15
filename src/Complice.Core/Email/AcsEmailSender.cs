@@ -4,7 +4,13 @@ using Azure.Identity;
 
 namespace Complice.Core.Email;
 
-/// <summary>Sends email through Azure Communication Services, signed in with managed identity.</summary>
+/// <summary>
+/// Sends email through Azure Communication Services, signed in with managed identity. ACS takes only a sender address per
+/// message: the display name is the one set on that sender address (its MailFrom sender username, "Complice", set by
+/// scripts/azure-domain.ps1), so
+/// <see cref="EmailMessage.FromName"/> ("{Business} via Complice", NH-07) cannot be set per email here; the emails to
+/// staff name the business in the subject and the first line instead. No Reply-To is set.
+/// </summary>
 public sealed class AcsEmailSender(Uri endpoint, string from) : IEmailSender
 {
     private readonly EmailClient _client = new(endpoint, new DefaultAzureCredential());

@@ -112,7 +112,7 @@ public class QaRound2Tests
     {
         Assert.Contains("data-open-on-anchor", Web("Pages", "App", "PolicyDocument.cshtml"));
         Assert.Contains("details[data-open-on-anchor]", Web("wwwroot", "js", "page.js"));
-        Assert.Contains("Model.ToSign.Count == 0", Web("Pages", "App", "Employee.cshtml"));
+        Assert.Contains("NewHirePackHintAllSigned", Web("Pages", "App", "Employee.cshtml"));   // NH-12: all signed is not "no policy"
         Assert.DoesNotContain("{0}", English["NewHirePackHintNoPolicy"] + French["NewHirePackHintNoPolicy"]);
         Assert.DoesNotContain("CNESST", English["NewHirePackHintNoPolicy"] + French["NewHirePackHintNoPolicy"]);
         Assert.Contains("CNESST", English["NewHirePackHintNoPolicyQuebec"] + French["NewHirePackHintNoPolicyQuebec"]);

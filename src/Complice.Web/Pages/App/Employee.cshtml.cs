@@ -51,6 +51,15 @@ public class EmployeeModel(
     public string Jurisdiction { get; private set; } = "ON";
     public bool IsQuebec => Jurisdiction == "QC";
     public DateOnly Today => OntarioClock.Today;
+    /// <summary>NH-02: "Email the pack again" was tapped within 24 hours of the last pack: the page asks first.</summary>
+    [BindProperty(SupportsGet = true)] public bool ConfirmResend { get; set; }
+    /// <summary>When the last pack was emailed, if within the last 24 hours (NH-02).</summary>
+    public DateTime? RecentPackUtc => NewHire?.Employee.PackSentUtc is { } sent && DateTime.SpecifyKind(sent, DateTimeKind.Utc) > DateTime.UtcNow.AddHours(-24)
+        ? DateTime.SpecifyKind(sent, DateTimeKind.Utc) : null;
+    /// <summary>The date a step's box starts with: today, except the Québec health and safety information before the
+    /// first day (NH-18: it is given "by the first day, before they start working"; one tap must not record it earlier).</summary>
+    public string DefaultDoneOn(string step) =>
+        step == NewHireSteps.SafetyInfo && NewHire is { } hire && Today < DateOnly.FromDateTime(hire.Employee.StartedOn) ? "" : Today.ToString("yyyy-MM-dd");
     public string Culture => Cultures.Current(HttpContext);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
@@ -78,24 +87,30 @@ public class EmployeeModel(
 
     /// <summary>Emails the pack: the employment standards poster (Ontario) or workers' rights (Québec), and one signing
     /// link for every policy not signed yet (roadmap #87).</summary>
-    public async Task<IActionResult> OnPostSendPackAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostSendPackAsync(bool confirmed, CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         if (!await LoadAsync(tenantId, cancellationToken) || Current!.IsArchived) return NotFound();
         if (Current.Email is null) return Back("NewHireNoEmail");
+        // NH-02: a pack emailed in the last 24 hours is not sent again without asking (a double tap, or "to make sure"):
+        // the new email ends the first one's link.
+        if (!confirmed && RecentPackUtc is not null)
+            return RedirectToPage(null, null, new { culture = Culture, id = Id, confirmResend = true }, "new-hire");
 
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var language = Current.PreferredCulture;
         var token = Complice.Core.Auth.LoginCodes.GenerateLinkToken();
         var (subject, html, text) = NewHirePackEmail.Build(t, language, profile.JurisdictionCode, profile.LegalName, Current.FullName,
-            ToSign.Select(p => p.Title(language)).ToList(), SiteLinks.Signing(HttpContext, profile.JurisdictionCode, language, token));
+            ToSign.Select(p => p.Title(language)).ToList(), SiteLinks.Signing(HttpContext, profile.JurisdictionCode, language, token),
+            Current.StartedOn is { } started ? DateOnly.FromDateTime(started) : null);
 
         var (status, _) = await newHires.SendPackAsync(tenantId, UserClaims.UserId(User), Id, subject, html, text, token, cancellationToken);
         switch (status)
         {
             case SendPackStatus.Sent:
                 outbox.Notify();
-                return Back(IsQuebec ? "NewHirePackSentQuebec" : "NewHirePackSent");
+                TempData[MessageKey] = t[IsQuebec ? "NewHirePackSentQuebec" : "NewHirePackSent", Current.Email].Value;
+                return RedirectToPage(new { culture = Culture, id = Id });
             case SendPackStatus.PlanRequired:
                 TempData[BillingModel.MessageKey] = t["PlanRequiredNewHire"].Value;
                 return RedirectToPage("/App/Billing", new { culture = Culture });
@@ -149,12 +164,15 @@ public class EmployeeModel(
     }
 
     /// <summary>Records a step done by hand, such as the poster given on paper.</summary>
-    public async Task<IActionResult> OnPostStepAsync(string step, DateOnly? doneOn, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostStepAsync(string step, DateOnly? doneOn, string? method, CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         if (!NewHireSteps.IsRecordable(step)) return NotFound();
+        // NH-04: the poster is recorded with how it was given (printed, email, link).
+        if (step == NewHireSteps.EsaPoster && !NewHireSteps.PosterMethods.Contains(method)) return Back("NewHirePosterHowRequired");
         if (doneOn is null || doneOn > Today) return Back("NewHireStepDateInvalid");
-        return await newHires.RecordStepAsync(tenantId, UserClaims.UserId(User), Id, step, doneOn.Value, cancellationToken)
+        return await newHires.RecordStepAsync(tenantId, UserClaims.UserId(User), Id, step, doneOn.Value, cancellationToken,
+                step == NewHireSteps.EsaPoster ? method : null)
             ? Back("NewHireStepSaved")
             : Back("NewHireStepDateInvalid");
     }

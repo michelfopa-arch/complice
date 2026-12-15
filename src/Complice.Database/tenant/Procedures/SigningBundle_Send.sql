@@ -63,8 +63,8 @@ BEGIN
     FROM @Request;
 
     -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
-    SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
+    SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId), (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
     FROM @Request;
 
     -- Roadmap #93: one journal entry per person, with the number of policies the link covers.

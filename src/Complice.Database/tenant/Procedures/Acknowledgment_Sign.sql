@@ -12,6 +12,7 @@
 -- in force or not this person's), 50023 NAME_REQUIRED, 50054 QUIZ_NOT_PASSED (an answer is missing or wrong).
 -- @EmployerSignedIn (roadmap #93): 1 when the signing browser is also signed in to Complice as a user of this business;
 -- kept only in the journal entry ('policy.signed').
+-- @NameEntry (NH-05): 'typed' or 'kept' (typed on an earlier policy of this link and kept); anything else is stored NULL.
 -- @QuizAnswers: JSON object of question code to choice code, for example {"online":"a"}.
 -- The questions and the answers given are kept with the signature, in the language read.
 CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
@@ -25,7 +26,8 @@ CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
     @QuizAnswers     NVARCHAR(4000) = NULL,
     @AdoptedPolicyId INT            = NULL,
     @ShownHash       BINARY(32)     = NULL,
-    @EmployerSignedIn BIT           = NULL
+    @EmployerSignedIn BIT           = NULL,
+    @NameEntry       VARCHAR(5)     = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -123,8 +125,9 @@ BEGIN
 
     DECLARE @UsageDetail VARCHAR(60) = ISNULL(@TemplateCode, 'own');
 
-    INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson], [SigningTokenId])
-    VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson, @SigningTokenId);
+    INSERT INTO [tenant].[Acknowledgment] ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedUtc], [TypedName], [Culture], [DocumentHash], [IpAddress], [UserAgent], [QuizJson], [SigningTokenId], [NameEntry])
+    VALUES (@TenantId, @EmployeeId, @AdoptedPolicyId, @Now, @TypedName, @Culture, @DocumentHash, @IpAddress, LEFT(@UserAgent, 500), @QuizJson, @SigningTokenId,
+            CASE WHEN @NameEntry IN ('typed', 'kept') THEN @NameEntry END);
     DECLARE @AcknowledgmentId INT = CAST(SCOPE_IDENTITY() AS INT);
 
     EXEC [ops].[Usage_Count] @EventCode = 'ack.signed', @JurisdictionCode = @JurisdictionCode, @Detail = @UsageDetail;

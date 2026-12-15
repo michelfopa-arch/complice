@@ -1,7 +1,8 @@
 -- Emails a new employee their pack in one message: the link to the employment standards poster (Ontario) or to
 -- workers' rights (Québec), and one signing link for every policy they have to sign (roadmap #87, AD-9).
--- Records 'pack_sent' for today, and 'esa_poster' too for an Ontario business (the Québec pack links to the CNESST
--- page on workers' rights, which is not a required step). @TokenHash: the token behind the per-person link in the
+-- Records 'pack_sent' for today, and 'esa_poster_link' too for an Ontario business: the email links to the poster, and
+-- the owner confirms later that it was given (NH-04). The Québec pack links to the CNESST page on workers' rights,
+-- which is not a required step. @TokenHash: the token behind the per-person link in the
 -- email (Channel 'email', SentTo the address), made only when something is pending. Earlier unused emailed links
 -- of the employee stop working. Returns the number of policies pending.
 -- Errors: 50073 NEW_HIRE_INVALID (unknown or archived employee, or no email), 50060 PLAN_REQUIRED.
@@ -44,12 +45,13 @@ BEGIN
     END;
 
     -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
-    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
-    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
+    INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
+    VALUES (@Email, @Subject, @HtmlBody, @TextBody, 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId),
+            (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
 
     INSERT INTO [tenant].[NewHireStep] ([TenantId], [EmployeeId], [StepCode], [DoneOn], [RecordedByUserId])
     SELECT @TenantId, @EmployeeId, s.[StepCode], @Today, @ActorUserId
-    FROM (VALUES ('pack_sent'), ('esa_poster')) s ([StepCode])
+    FROM (VALUES ('pack_sent'), ('esa_poster_link')) s ([StepCode])
     WHERE s.[StepCode] = 'pack_sent'
        OR EXISTS (SELECT 1 FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [JurisdictionCode] = 'ON');
 

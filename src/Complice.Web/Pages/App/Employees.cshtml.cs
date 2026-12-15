@@ -28,12 +28,13 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     public SendAllSummary SendAll { get; private set; } = new(0, 0);
     public string? Message { get; private set; }
     /// <summary>The person just added (QT-04): the list says so, with a link to their page, and the form is ready for the next one.</summary>
-    public (int Id, string Name, bool IsNewHire)? JustAdded { get; private set; }
+    public (int Id, string Name, bool IsNewHire, bool HasEmail)? JustAdded { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     private const string AddedIdKey = "EmployeeAddedId";
     private const string AddedNameKey = "EmployeeAddedName";
     private const string AddedNewHireKey = "EmployeeAddedNewHire";
+    private const string AddedEmailKey = "EmployeeAddedEmail";
     private const string LastHireKey = "EmployeeLastHire";
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
@@ -47,7 +48,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         // day the owner enters the staff already there; defaulting to "a new hire" made the date required and "Add" fail.
         Hire = TempData[LastHireKey] as string == "new" ? "new" : "existing";
         if (TempData[AddedIdKey] is int addedId && TempData[AddedNameKey] is string addedName)
-            JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true);
+            JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true, TempData[AddedEmailKey] is true);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
         if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true)
             SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
@@ -72,6 +73,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         TempData[AddedIdKey] = result.Value;
         TempData[AddedNameKey] = FullName!.Trim();
         TempData[AddedNewHireKey] = isNewHire;
+        TempData[AddedEmailKey] = !string.IsNullOrWhiteSpace(Email);
         TempData[LastHireKey] = Hire;
         return RedirectToPage(new { culture = Culture });
     }

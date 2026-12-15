@@ -18,12 +18,16 @@ CREATE TABLE [tenant].[Acknowledgment]
     [UserAgent]        NVARCHAR(500)  NULL,
     [QuizJson]         NVARCHAR(4000) NULL,
     [SigningTokenId]   INT            NULL,
+    -- NH-05: how the name was entered, from 2026-12-15: 'typed' (typed in an empty box) or 'kept' (typed on an earlier
+    -- policy of the same link and kept). NULL for signatures made before, while the box was prefilled: "confirmed".
+    [NameEntry]        VARCHAR(5)     NULL,
     CONSTRAINT [PK_Acknowledgment] PRIMARY KEY CLUSTERED ([AcknowledgmentId]),
     CONSTRAINT [FK_Acknowledgment_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_Acknowledgment_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_Acknowledgment_AdoptedPolicy] FOREIGN KEY ([AdoptedPolicyId]) REFERENCES [tenant].[AdoptedPolicy] ([AdoptedPolicyId]),
     CONSTRAINT [FK_Acknowledgment_SigningToken] FOREIGN KEY ([SigningTokenId]) REFERENCES [auth].[SigningToken] ([SigningTokenId]),
     CONSTRAINT [CK_Acknowledgment_Culture] CHECK ([Culture] IN ('en', 'fr')),
+    CONSTRAINT [CK_Acknowledgment_NameEntry] CHECK ([NameEntry] IS NULL OR [NameEntry] IN ('typed', 'kept')),
     CONSTRAINT [CK_Acknowledgment_QuizJson] CHECK ([QuizJson] IS NULL OR ISJSON([QuizJson]) = 1)
 );
 GO

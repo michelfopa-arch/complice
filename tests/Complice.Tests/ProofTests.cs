@@ -257,6 +257,23 @@ public class ProofTests : IAsyncLifetime
 
     private const string Signed = "Politique sur le harcèlement\nBistro Lumière inc. s'engage.\n- Signaler à Ana\n";
 
+    [Theory]   // NH-05: "typed" only when typed in an empty box; signatures made while the box was prefilled say "confirmed".
+    [InlineData("typed", "en", "Name typed to sign")]
+    [InlineData("kept", "en", "Name typed on the first policy and kept")]
+    [InlineData(null, "en", "Name confirmed to sign")]
+    [InlineData("typed", "fr", "Nom saisi pour signer")]
+    [InlineData("kept", "fr", "Nom saisi à la première politique et conservé")]
+    [InlineData(null, "fr", "Nom confirmé pour signer")]
+    public void The_certificate_says_how_the_name_was_entered(string? entry, string language, string label)
+    {
+        var record = Record(Signed) with { NameEntry = entry };
+        var facts = Facts(ProofDocument.Build([new ProofSignature(record, Signed)], ProofMode.Certificate, Words(language), language, DateTime.UtcNow));
+        Assert.Contains(label, facts);
+        foreach (var other in new[] { "Name typed to sign", "Name typed on the first policy and kept", "Name confirmed to sign",
+                     "Nom saisi pour signer", "Nom saisi à la première politique et conservé", "Nom confirmé pour signer" }.Where(o => o != label))
+            Assert.DoesNotContain(other, facts);
+    }
+
     [Fact]
     public void The_certificate_holds_the_fingerprint_the_masked_address_the_IP_and_the_exact_text()
     {

@@ -21,6 +21,35 @@
         </div>
     }
 
+    // NH-03: a new hire's rights, whatever way the link reached them (email, text, QR code): the Ontario poster PDFs,
+    // or the CNESST page in Québec (information to read, not a required step).
+    async Task Rights(bool full)
+    {
+        var rights = Model.Rights;
+        if (rights.Count == 0) return;
+        var quebec = link!.JurisdictionCode == "QC";
+        if (full)
+        {
+            <section class="border rounded p-3 mb-3 bg-light" data-rights>
+                <h2 class="h6 mb-1">@T["PackEmailPosterTitle"]</h2>
+                <p class="small mb-2">@T[quebec ? "SignRightsTextQuebec" : "SignRightsText", link.LegalName]</p>
+                <ul class="list-unstyled mb-0">
+                    @foreach (var (label, url) in rights)
+                    {
+                        <li class="mb-1"><a href="@url" target="_blank" rel="noopener" data-rights-link><icon name="file-earmark-text" />@label</a></li>
+                    }
+                </ul>
+            </section>
+        }
+        else
+        {
+            <p class="small mb-2" data-rights>@T["PackEmailPosterTitle"]@Cultures.Colon(culture)@for (var i = 0; i < rights.Count; i++)
+                {
+                    @(i > 0 ? " · " : "")<a href="@rights[i].Url" target="_blank" rel="noopener" data-rights-link>@rights[i].Label</a>
+                }</p>
+        }
+    }
+
     // An expired link (roadmap #87, slice G): "Ask for a new link", then the same answer whatever happened.
     async Task Expired()
     {
@@ -28,9 +57,23 @@
         {
             <div class="alert alert-info" role="status" data-renewed>@T["SignRenewDone", link!.LegalName]</div>
         }
+        else if (link!.NewerLinkEmailed)
+        {
+            @* NH-02: the owner sent a newer email; this one is not broken, the latest email is the one to use. *@
+            <div class="alert alert-info" data-link-replaced>
+                <p class="fw-semibold mb-1">@T["SignLinkReplacedByEmail", link.LegalName]</p>
+                <p class="mb-0">@T["SignLinkReplacedHint", link.LegalName]</p>
+            </div>
+            @if (Model.CanRenew)
+            {
+                <form method="post" action="/@Model.Culture/sign/@Uri.EscapeDataString(Model.Token)?handler=Renew" asp-antiforgery="true" data-renew>
+                    <button type="submit" class="btn btn-outline-secondary w-100">@T["SignRenewNotFound"]</button>
+                </form>
+            }
+        }
         else if (Model.CanRenew)
         {
-            <div class="alert alert-warning">@T["SignLinkExpiredRenew"]</div>
+            <div class="alert alert-warning">@T["SignLinkExpiredRenew", link.LegalName]</div>
             @* Not asp-page-handler: lowercase URLs would lowercase the token, and tokens are case-sensitive. *@
             <form method="post" action="/@Model.Culture/sign/@Uri.EscapeDataString(Model.Token)?handler=Renew" asp-antiforgery="true" data-renew>
                 <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SignRenewButton"]</button>
@@ -38,7 +81,7 @@
         }
         else
         {
-            <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+            <div class="alert alert-warning">@T["SignLinkExpired", link.LegalName]</div>
         }
     }
 }
@@ -75,6 +118,7 @@
                     <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
                 </div>
                 await Receipt();
+                await Rights(false);
             }
             else
             {
@@ -112,14 +156,11 @@
         {
             var current = Model.Current!;
             var last = !link.IsPerPerson || Model.Position >= all.Count;
+            // NH-03: a new hire's rights come first: in full before the first signature, then in one line.
+            await Rights(link.SignedThroughLink.Count == 0);
             @if (Model.JustSigned is { } justSigned && !(link.IsPerPerson && all.Count > 1))
             {
                 <div class="alert alert-success py-2" data-just-signed>@T["SignJustSigned", justSigned.Title(culture)]</div>
-            }
-            @if (Model.JustSigned is not null && Model.CanDownloadReceipt)
-            {
-                @* Roadmap #93: after each signature, the receipt of what was signed so far through this link. *@
-                <p class="small mb-2" data-receipt-so-far><a href="@Model.ReceiptUrl()" target="_blank" rel="noopener"><icon name="file-earmark-text" />@T["SignReceiptDownload"]</a></p>
             }
             @if (Model.TextChanged)
             {
@@ -135,7 +176,8 @@
                             <span class="fw-semibold" data-position>@T["SignProgress", Model.Position, all.Count]</span>
                             @if (Model.JustSigned is { } signedNow)
                             {
-                                <span class="small text-success" data-just-signed><icon name="check2-circle" />@T["SignJustSigned", signedNow.Title(culture)]</span>
+                                @* NH-14: short, the full list is just below. *@
+                                <span class="small text-success" data-just-signed title="@signedNow.Title(culture)"><icon name="check2-circle" />@T["SignJustSignedShort", Model.Position - 1]</span>
                             }
                             <span class="small sign-list-toggle">@T["SignListTitle", all.Count]</span>
                         </summary>
@@ -161,6 +203,13 @@
                     </details>
                 </div>
             }
+            @if (Model.JustSigned is not null && Model.CanDownloadReceipt)
+            {
+                @* Roadmap #93: after each signature, the receipt of what was signed so far through this link (NH-14: under
+                   the progress, not above it). *@
+                <p class="small mb-2" data-receipt-so-far><a href="@Model.ReceiptUrl()" target="_blank" rel="noopener"><icon name="file-earmark-text" />@T["SignReceiptSoFar"]</a></p>
+            }
+
             <p class="mb-1">@T["SignHello", link.FullName]</p>
             <p class="text-muted">@T[all.Count > 1 ? "SignIntroMany" : "SignIntro", link.LegalName]</p>
 
@@ -178,10 +227,19 @@
                 <input type="hidden" name="ShownHash" value="@Model.DocumentHash" />
                 @if (Model.Questions.Count > 0)
                 {
-                    <fieldset class="mb-4">
+                    @* NH-01: after a refused try the page opens here, with the message at the top of the quiz and the focus on it. *@
+                    <fieldset class="mb-4" id="quiz" data-scroll-on-load="@(Model.FocusOn == "quiz" ? "" : null)">
                         <legend class="h6">@T["SignQuizTitle"]</legend>
-                        <p class="small text-muted">@T["SignQuizIntro"]</p>
-                        <span asp-validation-for="Answers" class="text-danger small d-block mb-2"></span>
+                        @if (Model.FocusOn == "quiz")
+                        {
+                            <div class="alert alert-danger py-2 small" role="alert" data-focus-on-load data-quiz-error>
+                                @(ViewData.ModelState[nameof(Model.Answers)]?.Errors.FirstOrDefault()?.ErrorMessage)
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="small text-muted">@T["SignQuizIntro"]</p>
+                        }
                         @for (var i = 0; i < Model.Questions.Count; i++)
                         {
                             var question = Model.Questions[i];
@@ -205,15 +263,22 @@
                         }
                     </fieldset>
                 }
-                <div class="form-check mb-3">
+                <div class="form-check mb-3" data-scroll-on-load="@(Model.FocusOn == "confirm" ? "" : null)">
                     <input asp-for="Confirmed" class="form-check-input" type="checkbox" />
                     <label asp-for="Confirmed" class="form-check-label">@T["SignConfirmLabel"]</label>
-                    <span asp-validation-for="Confirmed" class="text-danger small d-block"></span>
+                    <span asp-validation-for="Confirmed" class="text-danger small d-block" data-focus-on-load="@(Model.FocusOn == "confirm" ? "" : null)"></span>
                 </div>
-                <div class="mb-3">
+                @* NH-05: the box starts empty (on a later policy of this link, with what this person typed before); the
+                   person types their own name. No autofill: on a shared tablet it would offer someone else's name. *@
+                <div class="mb-3" data-scroll-on-load="@(Model.FocusOn == "name" ? "" : null)">
                     <label asp-for="TypedName" class="form-label">@T["SignNameLabel"]</label>
-                    <input asp-for="TypedName" class="form-control form-control-lg" maxlength="200" autocomplete="name" />
-                    <span asp-validation-for="TypedName" class="text-danger small"></span>
+                    <input asp-for="TypedName" class="form-control form-control-lg" maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" />
+                    <span asp-validation-for="TypedName" class="text-danger small" data-focus-on-load="@(Model.FocusOn == "name" && !Model.NameDiffers ? "" : null)"></span>
+                    @if (Model.NameDiffers)
+                    {
+                        <div class="alert alert-warning small mt-2 mb-0" role="alert" data-name-differs data-focus-on-load>@T["SignNameDiffers", link.FullName, link.LegalName]</div>
+                        <input type="hidden" name="NameChecked" value="@Model.NameChecked" />
+                    }
                 </div>
                 <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T[last ? "SignButton" : "SignAndContinue"]</button>
                 <p class="small text-muted mt-2 mb-0">@T["SignRecordNote"]</p>

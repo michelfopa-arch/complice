@@ -11,15 +11,38 @@
 {
     <div class="alert alert-success">@message</div>
 }
-@if (Model.JustAdded is { } added)
+@if (Model.JustAdded is { IsNewHire: true } hire)
+{
+    @* NH-06: right after adding a new hire, the main action is their pack, not "send all unsigned policies". *@
+    <div class="alert alert-success" role="status" data-added="@hire.Id">
+        <p class="mb-2">@T[hire.HasEmail ? "EmployeeAddedNewHire" : "EmployeeAddedNewHireNoEmail", hire.Name]</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            @if (hire.HasEmail)
+            {
+                <form method="post" action="/@culture/app/employee/@hire.Id?handler=SendPack" asp-antiforgery="true">
+                    <button type="submit" class="btn text-white bg-brand" data-added-send-pack><icon name="send" />@T["NewHirePackSendTo", hire.Name]</button>
+                </form>
+                <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@hire.Id" asp-fragment="new-hire" class="alert-link">@T["EmployeeAddedOpen"]</a>
+            }
+            else
+            {
+                <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@hire.Id" asp-fragment="new-hire" class="btn text-white bg-brand" data-added-open>@T["EmployeeAddedOpen"]</a>
+            }
+        </div>
+    </div>
+}
+else if (Model.JustAdded is { } added)
 {
     <div class="alert alert-success" role="status" data-added="@added.Id">
-        @T[added.IsNewHire ? "EmployeeAddedNewHire" : "EmployeeAdded", added.Name]
+        @T["EmployeeAdded", added.Name]
         <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@added.Id" class="alert-link">@T["EmployeeAddedOpen"]</a>
     </div>
 }
-@* Roadmap #87: every unsigned policy to everyone, in one click. *@
-<partial name="_SendAll" model="Model.SendAll" />
+@* Roadmap #87: every unsigned policy to everyone, in one click. Not on the message after adding a new hire (NH-06). *@
+@if (Model.JustAdded is not { IsNewHire: true })
+{
+    <partial name="_SendAll" model="Model.SendAll" />
+}
 <p class="small"><a asp-page="/App/EmployeeImport" asp-route-culture="@culture" id="import-link">@T["ImportLink"]</a></p>
 
 @* QT-01: novalidate, so a missing field is said in words next to it (from the server), not only in the browser's

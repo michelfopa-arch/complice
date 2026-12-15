@@ -18,6 +18,14 @@ public sealed record NewHire
     /// <summary>The owner's answer when adding the person by hand (roadmap #87): false "already working here". Null: not asked.</summary>
     public bool? AddedAsNewHire { get; init; }
     public DateTime? PackSentOn { get; init; }
+    /// <summary>When the latest pack was emailed (UTC): sending again within 24 hours asks first (NH-02).</summary>
+    public DateTime? PackSentUtc { get; init; }
+    /// <summary>Ontario (NH-04): the day a pack email linked to the poster PDF; never "given" by itself.</summary>
+    public DateTime? EsaPosterLinkOn { get; init; }
+    /// <summary>Ontario: the first day the person opened the poster through Complice's link.</summary>
+    public DateTime? EsaPosterOpenedOn { get; init; }
+    /// <summary>How the owner gave the poster: printed, email or link (<see cref="NewHireSteps"/>); null before NH-04.</summary>
+    public string? EsaPosterMethod { get; init; }
     public DateTime? EsaPosterOn { get; init; }
     public DateTime? JobInfoOn { get; init; }
     public DateTime? SafetyInfoOn { get; init; }
@@ -28,6 +36,9 @@ public static class NewHireSteps
     public const string EsaPoster = "esa_poster";
     public const string JobInfo = "job_info";
     public const string SafetyInfo = "safety_info";
+
+    /// <summary>How the owner gave the Ontario poster (NH-04): a printed copy, by email, or a link to it.</summary>
+    public static readonly IReadOnlyList<string> PosterMethods = ["printed", "email", "link"];
 
     /// <summary>The steps an owner may record by hand.</summary>
     public static bool IsRecordable(string? step) => step is EsaPoster or JobInfo or SafetyInfo;
@@ -53,7 +64,8 @@ public enum SendPackStatus { Sent, Invalid, PlanRequired }
 /// <summary>The new-hire steps and pack (AD-7, AD-9). The deadlines are rules only, in <see cref="Tasks"/>.</summary>
 public sealed class NewHireData(SqlConnectionFactory connections)
 {
-    /// <summary>Days after the first day to give the employment standards poster (ESA s. 2).</summary>
+    /// <summary>Days to give the employment standards poster: ESA s. 2(5) (a copy to each employee) and 2(7) (within 30
+    /// days of the day the person becomes an employee). Counted here from the first day.</summary>
     public const int EsaPosterDays = 30;
 
     /// <summary>The written job information is owed to people who start on or after this day (ESA s. 2.1, in force July 1, 2025).</summary>
@@ -113,9 +125,10 @@ public sealed class NewHireData(SqlConnectionFactory connections)
             .OrderBy(s => s.Open.Min(t => t.DueOn))
             .ToList();
 
-    /// <summary>Records a step done by hand. False when the date or the employee is not valid.</summary>
+    /// <summary>Records a step done by hand; for the poster, <paramref name="method"/> says how it was given (NH-04).
+    /// False when the date, the method or the employee is not valid.</summary>
     public async Task<bool> RecordStepAsync(int tenantId, int actorUserId, int employeeId, string stepCode, DateOnly doneOn,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, string? method = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -123,7 +136,7 @@ public sealed class NewHireData(SqlConnectionFactory connections)
             await connection.ExecuteAsync(new CommandDefinition("tenant.NewHireStep_Record", new
             {
                 TenantId = tenantId, ActorUserId = actorUserId, EmployeeId = employeeId, StepCode = stepCode,
-                DoneOn = doneOn.ToDateTime(TimeOnly.MinValue),
+                DoneOn = doneOn.ToDateTime(TimeOnly.MinValue), Method = method,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return true;
         }
@@ -131,6 +144,14 @@ public sealed class NewHireData(SqlConnectionFactory connections)
         {
             return false;
         }
+    }
+
+    /// <summary>NH-04: the person opened the Ontario poster through Complice's link; recorded the first time only.</summary>
+    public async Task PosterOpenedAsync(int tenantId, int employeeId, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        await connection.ExecuteAsync(new CommandDefinition("tenant.NewHirePoster_Opened", new { TenantId = tenantId, EmployeeId = employeeId },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
     /// <summary>Queues the pack email (one sensitive message) and creates its per-person signing link (roadmap #87),

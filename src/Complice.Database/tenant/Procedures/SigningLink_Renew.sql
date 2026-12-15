@@ -68,8 +68,8 @@ BEGIN
         VALUES (@NewTokenHash, @TenantId, @EmployeeId, NULL, DATEADD(DAY, @ValidDays, @Now), @CreatedByUserId, 'renew', @Email);
 
         -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
-        INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode])
-        VALUES (@Email, @Subject, @Html, @Text, 1, @JurisdictionCode);
+        INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
+        VALUES (@Email, @Subject, @Html, @Text, 1, @JurisdictionCode, (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
 
         EXEC [ops].[Usage_Count] @EventCode = 'link.renewed', @JurisdictionCode = @JurisdictionCode, @Detail = 'email';
         EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.renewed', @ActorEmployeeId = @EmployeeId,

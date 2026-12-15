@@ -494,3 +494,71 @@ FROM (VALUES
 ) s ([SortOrder], [TitleEn], [TitleFr], [UrlEn], [UrlFr])
 JOIN [rules].[Obligation] o ON o.[JurisdictionCode] = N'QC' AND o.[ObligationCode] = N'french_at_work' AND o.[EffectiveFrom] = '2026-12-15';
 
+-- 2026-12-15-template-qc-prevention_action_plan-2026.2
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.2', '2026-12-15', N'## Health and Safety Action Plan
+{{business_name}} is committed to eliminating at the source the dangers to the health, safety and physical and psychological well-being of its staff. This action plan is prepared with {{liaison_name}}, who acts as the health and safety liaison officer, and with the participation of staff. It is applied without delay and updated at least once a year.
+## Risks identified
+These risks may affect the health and safety of staff, including psychosocial risks and risks for workers aged 16 or under:
+{{risks}}
+## Prevention measures, priorities and deadlines
+We first try to eliminate a risk at the source, then to replace what is dangerous with something less dangerous, then to use engineering measures, then administrative measures, and only last personal protective equipment.
+{{measures}}
+## Checking the measures
+Each measure is checked by the person responsible, as often as shown:
+{{controls}}
+## Personal protective equipment
+{{ppe}}
+The equipment is compliant, suited to the people who wear it, and supplied free of charge.
+## Training and information
+{{training}}
+Staff are told about the risks of their work and the measures to follow, for example at a meeting at the start of a shift.
+## Psychological and sexual harassment
+Our psychological harassment prevention and complaint processing policy is an integral part of this action plan.
+## Updates
+This plan is reviewed at least once a year, and sooner when a new risk appears, the work changes or an accident happens. The employer answers the liaison officer''s recommendations within 30 days.
+Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Plan d''action en santé et en sécurité du travail
+{{business_name}} s''engage à éliminer à la source les dangers pour la santé, la sécurité et l''intégrité physique et psychique de son personnel. Ce plan d''action est élaboré avec {{liaison_name}}, qui agit à titre d''agente ou d''agent de liaison en santé et en sécurité, et avec la participation du personnel. Il est appliqué sans délai et mis à jour au moins une fois par année.
+## Risques identifiés
+Ces risques peuvent affecter la santé et la sécurité du personnel, y compris les risques psychosociaux et les risques pour les personnes de 16 ans ou moins :
+{{risks}}
+## Mesures de prévention, priorités et échéances
+Nous cherchons d''abord à éliminer un risque à la source, puis à remplacer ce qui est dangereux par quelque chose de moins dangereux, puis à appliquer des mesures d''ingénierie, puis des mesures administratives, et seulement en dernier recours des équipements de protection individuelle.
+{{measures}}
+## Contrôle des mesures
+Chaque mesure est vérifiée par la personne responsable, à la fréquence indiquée :
+{{controls}}
+## Équipements de protection individuelle
+{{ppe}}
+Les équipements sont conformes, adaptés aux personnes qui les portent et fournis gratuitement.
+## Formation et information
+{{training}}
+Le personnel est informé des risques de son travail et des mesures à suivre, par exemple lors d''une rencontre en début de quart.
+## Harcèlement psychologique et sexuel
+Notre politique de prévention et de prise en charge des situations de harcèlement psychologique fait partie intégrante de ce plan d''action.
+## Mise à jour
+Ce plan est révisé au moins une fois par année, et plus tôt lorsqu''un nouveau risque apparaît, que le travail change ou qu''un accident survient. L''employeur répond aux recommandations de l''agente ou de l''agent de liaison dans les 30 jours.
+Adopté par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'Wording only: the French text now names the liaison officer in gender-neutral terms. The English text and your obligations do not change.', N'Formulation seulement : le texte français désigne maintenant l''agente ou l''agent de liaison en termes neutres. Le texte anglais et vos obligations ne changent pas.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'liaison_name', 10, N'Health and safety liaison officer (name)', N'Agente ou agent de liaison en santé et en sécurité (nom)', N'A worker named by the workers, or by the employer if no one is named.', N'Une personne désignée par le personnel, ou par l''employeur si personne ne l''est.', 1, 100, NULL, 0),
+    (N'risks', 20, N'Risks identified', N'Risques identifiés', N'One risk a line; start a line with "- " for a bullet. Think of falls, cuts, lifting, machines, chemicals, heat, and psychosocial risks: workload, working alone, aggressive customers.', N'Un risque par ligne; commencez par « - » pour une puce. Pensez aux chutes, coupures, charges, machines, produits chimiques, chaleur, et aux risques psychosociaux : charge de travail, travail seul, clientèle agressive.', 1, 2000, NULL, 1),
+    (N'measures', 30, N'Prevention measures, priorities and deadlines', N'Mesures de prévention, priorités et échéances', N'One line a measure: the risk, what you do, the priority and the deadline. For example: - Slippery floor in the kitchen: anti-slip mats, high priority, by March 31.', N'Une ligne par mesure : le risque, ce que vous faites, la priorité et l''échéance. Par exemple : - Plancher glissant en cuisine : tapis antidérapants, priorité haute, d''ici le 31 mars.', 1, 2000, NULL, 1),
+    (N'controls', 40, N'Who checks the measures, and how often', N'Qui vérifie les mesures, et à quelle fréquence', N'Who checks each measure, and how often. For example: - Fire extinguishers inspected every month: Alex Roy, manager.', N'Qui vérifie chaque mesure, et à quelle fréquence. Par exemple : - Inspection mensuelle des extincteurs : Alex Roy, gérance.', 1, 1000, NULL, 1),
+    (N'ppe', 50, N'Personal protective equipment', N'Équipements de protection individuelle', N'For example: - Cut-resistant gloves for the slicer. If none is needed, write: No personal protective equipment is needed for our work.', N'Par exemple : - Gants anti-coupures pour la trancheuse. Si aucun n''est requis, écrivez : Aucun équipement de protection individuelle n''est requis pour notre travail.', 1, 800, NULL, 1),
+    (N'training', 60, N'Training', N'Formation', N'The training each job needs and when it is given. For example: - Safe use of the forklift, before first use and every 3 years.', N'La formation que chaque poste exige et quand elle est donnée. Par exemple : - Utilisation sécuritaire du chariot élévateur, avant la première utilisation et aux 3 ans.', 1, 1000, NULL, 1),
+    (N'signed_by_name', 70, N'Adopted by (name)', N'Adopté par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 80, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'risks', N'measures', N'controls', N'ppe', N'training', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan';
+

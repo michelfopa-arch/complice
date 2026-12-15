@@ -108,6 +108,8 @@ public class ProvinceWordingTests
         "VacTitle", "VacDescription", "VacIntro", "VacRulesTitle",
         "HolTitle", "HolDescription", "HolIntro", "HolPickHoliday", "HolRulesTitle",
         "PackEmailPosterText", "PrGovSourceOnHarassment", "PrGovSourceOnTraining",
+        // NH-03, NH-04: the Ontario poster step on the person's page, the printed set and the signing page (Ontario businesses only).
+        "NewHireStepHint_esa_poster", "PersonSheetPoster", "SignRightsText",
     ];
 
     private static string Resources()

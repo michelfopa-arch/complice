@@ -99,9 +99,10 @@ public class ActivityLogTests : IAsyncLifetime
         return token;
     }
 
-    private Task<SignStatus> SignAsync(string token, string name, IReadOnlyDictionary<string, string>? quiz = null, bool? employerSignedIn = null) =>
+    private Task<SignStatus> SignAsync(string token, string name, IReadOnlyDictionary<string, string>? quiz = null, bool? employerSignedIn = null,
+        string? nameEntry = null) =>
         _employees.SignAsync(_tenantId, token, name, "fr", "the text", "203.0.113.9", "Phone", quiz ?? Passed, _adoptedPolicyId,
-            employerSignedIn: employerSignedIn);
+            employerSignedIn: employerSignedIn, nameEntry: nameEntry);
 
     private async Task<List<ActivityEntry>> EntriesAsync(int? tenantId = null) =>
         (await _proof.LoadAsync(tenantId ?? _tenantId)).Entries.ToList();
@@ -173,6 +174,8 @@ public class ActivityLogTests : IAsyncLifetime
     {
         var ana = await AddAsync("Ana");
         Assert.Equal(SignStatus.Signed, await SignAsync(await ShownLinkAsync(ana), "Ana \"Zoé\" | Silva"));
+        var cleo = await AddAsync("Cleo");   // NH-05: a signature with its name entry, which joins the canonical form
+        Assert.Equal(SignStatus.Signed, await SignAsync(await ShownLinkAsync(cleo), "Cleo", nameEntry: "typed"));
         var ben = await AddAsync("Ben");
         Assert.Equal((SignatureActionStatus.Done, 1), await _employees.RecordPaperSheetAsync(_tenantId, _userId,
             new NewPaperSheet(ben, [_adoptedPolicyId], Today, "en",
@@ -190,7 +193,8 @@ public class ActivityLogTests : IAsyncLifetime
             .Concat(rows.PaperSignatures.Select(p => (("paper_removal", p.PaperSignatureId), ProofChain.PaperRemovalCanonical(p))))
             .Concat(rows.AdoptedPolicies.Select(a => (("adopted_policy", a.AdoptedPolicyId), ProofChain.AdoptedPolicyCanonical(a))))
             .ToList();
-        Assert.Equal(4, mine.Count);
+        Assert.Equal(5, mine.Count);
+        Assert.Equal(["typed"], rows.Acknowledgments.Where(a => a.NameEntry is not null).Select(a => a.NameEntry));
         foreach (var (key, canonical) in mine) Assert.Equal(sql[key], canonical);
 
         // The entry form too: the example's fields through tenant.fn_ProofField hash to the same payload.

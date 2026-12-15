@@ -21,7 +21,8 @@ document.querySelectorAll("[data-valmsg-for]").forEach((message, i) => {
 });
 
 // Progress bars: the width comes from data-progress, so pages need no inline style (roadmap #21, content security policy).
-document.querySelectorAll("[data-progress]").forEach(bar => { bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`; });
+// NH-14: only bars (.progress-bar); the signing page's progress block also has data-progress and was squeezed to 0%.
+document.querySelectorAll(".progress-bar[data-progress]").forEach(bar => { bar.style.width = `${Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0))}%`; });
 
 // Read-only addresses to copy (data-select-all): one click selects the whole address.
 document.querySelectorAll("[data-select-all]").forEach(input => input.addEventListener("click", () => input.select()));
@@ -187,3 +188,19 @@ document.querySelectorAll("[data-hire-choice]").forEach(choice => {
     choice.querySelectorAll("input[name=Hire]").forEach(radio => radio.addEventListener("change", update));
     update();
 });
+
+// NH-01: a form that comes back with something to fix (a wrong quiz answer) opens at that part, below the header,
+// whatever the address says, and its message gets the focus for screen readers. No anchor in the form's address: a
+// successful post redirects, and the browser would carry the anchor to the next page.
+(() => {
+    const target = document.querySelector("[data-scroll-on-load]");
+    if (!target) return;
+    const message = target.matches("[data-focus-on-load]") ? target : target.querySelector("[data-focus-on-load]") ?? target;
+    message.tabIndex = -1;
+    const show = () => {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+        message.focus({ preventScroll: true });
+    };
+    show();
+    window.addEventListener("load", show, { once: true });
+})();

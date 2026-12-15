@@ -23,7 +23,7 @@ BEGIN
     SELECT [AcknowledgmentId], [PaperSignatureId], [EmployeeId], [EmployeeName], [EmployeeEmail], [LegalName], [JurisdictionCode],
            [AdoptedPolicyId], [TemplateCode], [TemplateVersionId], [VersionLabel], [ValuesJson], [AdoptedOn], [OwnPolicyId],
            [TitleEn], [TitleFr], [BodyEn], [BodyFr], [SignedUtc], [Culture], [TypedName], [DocumentHash], [IpAddress], [UserAgent],
-           [QuizJson], [SigningTokenId], [LinkChannel], [LinkIsShown], [LinkSentTo], [LinkCreatedUtc], [LinkCreatedBy],
+           [QuizJson], [NameEntry], [SigningTokenId], [LinkChannel], [LinkIsShown], [LinkSentTo], [LinkCreatedUtc], [LinkCreatedBy],
            [PaperRecordedUtc], [PaperRecordedBy], [PaperFileKey], [PaperFileName], [PaperFileHash],
            j.[Seq] AS [JournalSeq], j.[EntryHash] AS [JournalEntryHash], j.[EmployerSignedIn]
     FROM (
@@ -33,7 +33,7 @@ BEGIN
                a.[TemplateVersionId], v.[VersionLabel], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
                COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]) AS [TitleEn], COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]) AS [TitleFr],
                a.[BodyEn], a.[BodyFr],
-               k.[SignedUtc], k.[Culture], k.[TypedName], k.[DocumentHash], k.[IpAddress], k.[UserAgent], k.[QuizJson],
+               k.[SignedUtc], k.[Culture], k.[TypedName], k.[DocumentHash], k.[IpAddress], k.[UserAgent], k.[QuizJson], k.[NameEntry],
                k.[SigningTokenId], tok.[Channel] AS [LinkChannel], tok.[IsShownLink] AS [LinkIsShown], tok.[SentTo] AS [LinkSentTo],
                tok.[CreatedUtc] AS [LinkCreatedUtc], lu.[DisplayName] AS [LinkCreatedBy],
                CAST(NULL AS DATETIME2(0)) AS [PaperRecordedUtc], CAST(NULL AS NVARCHAR(200)) AS [PaperRecordedBy],
@@ -58,7 +58,7 @@ BEGIN
                a.[TemplateVersionId], v.[VersionLabel], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
                COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]), COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]),
                a.[BodyEn], a.[BodyFr],
-               CAST(p.[SignedOn] AS DATETIME2(0)), p.[Culture], NULL, NULL, NULL, NULL, NULL,
+               CAST(p.[SignedOn] AS DATETIME2(0)), p.[Culture], NULL, NULL, NULL, NULL, NULL, NULL,
                NULL, NULL, NULL, NULL, NULL, NULL,
                p.[RecordedUtc], u.[DisplayName], p.[FileKey], p.[FileName], p.[FileHash]
         FROM [tenant].[PaperSignature] p

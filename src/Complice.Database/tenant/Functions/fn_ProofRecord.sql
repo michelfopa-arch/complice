@@ -1,7 +1,8 @@
 -- The canonical form v1 of every proof row of a business, and its SHA-256 (roadmap #93; the same forms as
 -- Complice.Core.Proof.ProofChain, which recomputes them to check the journal). Fields joined by '|', each written by
 -- tenant.fn_ProofField; hashed as NVARCHAR, so UTF-16LE bytes. The first two fields name the version and the kind.
---   acknowledgment  every column of tenant.Acknowledgment (an electronic signature; never changes).
+--   acknowledgment  every column of tenant.Acknowledgment (an electronic signature; never changes); NameEntry last,
+--                   only when set.
 --   paper           tenant.PaperSignature as recorded: every column except RemovedUtc and RemovedByUserId.
 --   paper_removal   a removed paper signature: its id, RemovedUtc, RemovedByUserId.
 --   adopted_policy  every column of tenant.AdoptedPolicy (never changes).
@@ -26,7 +27,9 @@ RETURN
         [tenant].[fn_ProofField](a.[IpAddress]),
         [tenant].[fn_ProofField](a.[UserAgent]),
         [tenant].[fn_ProofField](a.[QuizJson]),
-        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), a.[SigningTokenId]))) AS [Canonical]) c
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), a.[SigningTokenId])),
+        -- NH-05: added only when set, so the rows signed before keep their canonical form (CONCAT_WS skips NULL).
+        CASE WHEN a.[NameEntry] IS NOT NULL THEN [tenant].[fn_ProofField](a.[NameEntry]) END) AS [Canonical]) c
     WHERE a.[TenantId] = @TenantId
     UNION ALL
     SELECT 'paper', p.[PaperSignatureId], c.[Canonical], HASHBYTES('SHA2_256', c.[Canonical])

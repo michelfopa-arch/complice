@@ -20,6 +20,9 @@ CREATE TABLE [ops].[EmailOutbox]
     [ListUnsubscribeUrl] NVARCHAR(400) NULL,
     -- The province the email belongs to: it is sent from that province's domain (Email:FromAddresses, AD-34). NULL: Email:FromAddress.
     [JurisdictionCode] CHAR(2) NULL,
+    -- NH-07: the business an email to its staff is sent for; the sender name reads "{FromName} via Complice" where the
+    -- provider allows it (File and Smtp; Azure Communication Services uses the name set on the sender address). NULL: Complice.
+    [FromName] NVARCHAR(200) NULL,
     CONSTRAINT [PK_EmailOutbox] PRIMARY KEY CLUSTERED ([EmailOutboxId]),
     CONSTRAINT [CK_EmailOutbox_Status] CHECK ([Status] IN ('P', 'C', 'S', 'F'))
 );

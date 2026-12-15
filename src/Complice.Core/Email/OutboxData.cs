@@ -4,7 +4,8 @@ using Dapper;
 
 namespace Complice.Core.Email;
 
-public sealed record OutboxEmail(int EmailOutboxId, string ToAddress, string Subject, string? HtmlBody, string? TextBody, string? ListUnsubscribeUrl, string? JurisdictionCode = null);
+/// <param name="FromName">NH-07: the business an email to its staff is sent for; null for Complice's own emails.</param>
+public sealed record OutboxEmail(int EmailOutboxId, string ToAddress, string Subject, string? HtmlBody, string? TextBody, string? ListUnsubscribeUrl, string? JurisdictionCode = null, string? FromName = null);
 
 /// <summary>Calls the [ops] outbox procedures used by the background sender (AD-9).</summary>
 public sealed class OutboxData(SqlConnectionFactory connections)
