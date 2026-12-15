@@ -28,6 +28,7 @@ a commit that passed the release check is deployed. The site stays private (noin
   | Québec French editor | a reviser with the language brief (added 2026-12-14) | natural Québec French, official terminology (OQLF, CNESST), the gender-neutral rule, in pages, emails and guides |
   | SEO specialist | a specialist with the SEO brief (added 2026-12-14) | sitemap, hreflang, canonical URLs, structured data, Search Console; the site stays noindex until launch |
 
+  | Legal checker | a checker with the legal brief (added 2026-12-15; not a lawyer, gives no legal opinion) | before any real lawyer or notary: reads the official text behind every legal statement (no "from memory" left), flags wording that recommends, promises compliance or reads as advice (we suggest what may apply, with the source), keeps docs/legal-review.md short and ranked so a professional's review is fast |
   | Customer education | a writer and trainer with the education brief (added 2026-12-14) | the bilingual user guide (one page per task, screenshots on a test business), the "?" help link on every app page, the welcome email series of the trial, later short how-to videos with the video studio |
 
   Customer support (reading support@ and answering) is added when the pilots start. At most about 5 agents work at
