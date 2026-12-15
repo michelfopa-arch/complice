@@ -2,6 +2,8 @@
 
 > **Director decisions (2026-12-15):** approved as written, with one change: the locked immutability policy on the nightly sealed copies is **7 years**, the same as the long-term database backups (P7Y); the copies hold fingerprints only, no personal data. Hash chain instead of SQL ledger tables: approved. Receipts as email attachments and the paper record notice: approved. Order: slice 4 (activity log and chain) starts now; slices 1 and 2 start after the inspector-speed fixes are merged, since they touch the same pages.
 
+> **Director addition (2026-12-15), staff without email:** slice 2 also lets the owner print the receipt (or show it to photograph) to hand to the employee, and the paper sheet flow tells the owner to give the employee a copy of the signed sheet. The activity log records the channel (QR on the person's own phone vs owner's device vs paper) so the proof says which it was. SMS links are not built now: during the pilots we count employees without email; if the share is high, SMS is designed then (cost, Canadian number registration, anti-spam rules).
+
 Status: design ready, build in the order of [Slices](#slices-in-build-order). Author: Winston (architect), 2026-12-15.
 Input: Director decision 2026-12-15 (roadmap #93), with the addition of the same day (signature certificate).
 Builds on [#87](fast-adoption-and-signing.md) and [#45 activity log](45-activity-log.md), based on the repo at b3f0de6.
