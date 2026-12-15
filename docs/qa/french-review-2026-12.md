@@ -84,3 +84,42 @@ part: Patriots' Day and the fête nationale are now named; « Vendredi saint » 
    `docs/legal-review.md`.
 6. **Azure region name « Canada Central »** in the privacy policy is left as Microsoft's product name (Microsoft's
    French name is « Centre du Canada »).
+
+## 2026-12-15: signature certificate, employee receipt and journal (#93)
+
+French values only; keys, English and the number of `<data>` entries unchanged. `ProofDocument.cs`,
+`ProofWording.cs` and `LongDate.cs` hold no French in code (dates come from fr-CA, « 1er » for the first).
+
+| Key | Before | After | Why |
+|---|---|---|---|
+| ProofCertificateIntro | … Le texte exact signé suit en annexe. | … Le texte exact signé figure en annexe. | « suivre en annexe » is a calque; « figurer en annexe » is the usual phrase. |
+| ProofReceiptIntro | … et du moment de la signature. … à une adresse personnelle … | … et du moment où vous l'avez signé. … à une adresse courriel personnelle … | Closer to "what you signed and when"; « adresse » alone may read as a postal address. |
+| SignReceiptHint | … à une adresse personnelle. | … à une adresse courriel personnelle. | Same as the receipt. |
+| ProofTypedName | Nom tapé pour signer | Nom saisi pour signer | « saisir » is the OQLF term for entering text in a formal document. |
+| ProofVersionOwn | Politique rédigée par l'entreprise | Politique propre à l'entreprise | "own policy" does not say who wrote it; facts only. |
+| ProofSignedAtValue, ProofGenerated | (heure de Toronto) | (heure de l'Est) | Same time zone; « heure de l'Est » is what Québec readers use, and the app already says it. |
+| ProofHow | Comment | Mode de signature | « Comment » alone is not a field label in French. |
+| ProofLinkNotRecorded | (la façon dont le lien a joint la personne n'était pas enregistrée à l'époque) | (la façon dont le lien a été transmis à la personne n'était pas encore enregistrée) | « joindre » a person reads as phoning them; « à l'époque » is vague. |
+| ProofDeviceSignedIn | Le compte Complice de l'entreprise était ouvert dans le navigateur … | Une session du compte Complice de l'entreprise était ouverte dans le navigateur … | « compte ouvert » also means an account was created; « session ouverte » is the OQLF term for signed in. |
+| ProofDeviceNotSignedIn | Le compte … n'était pas ouvert … | Aucune session du compte … n'était ouverte … | Same. |
+| ProofScanYes | … SHA-256 du fichier calculé au téléversement : {1} | … empreinte SHA-256 du fichier, calculée au téléversement : {1} | « calculé » could agree with « fichier »; « empreinte » matches the other lines. |
+| ProofScanToday | … SHA-256 du fichier tel qu'il est conservé … (… au téléversement de cette copie) | … empreinte SHA-256 du fichier tel qu'il est conservé … (… lors du téléversement de cette copie numérisée) | Same, and "scan" is « copie numérisée » everywhere else. |
+| ProofBrowser | Navigateur (« user agent ») | Identification du navigateur | No English in the label; the GDT term « agent utilisateur » is opaque to owners. The value is the browser's identification string. |
+| ProofJournal | Entrée du journal | Entrée de journal | Usual form of the term. |
+| ProofQuizTitle | Questions répondues avant la signature | Questions auxquelles la personne a répondu avant de signer | « répondre à » is indirect: « questions répondues » is incorrect. |
+| ProofCheckSteps | … puis lancez certutil … Le résultat est égal à l'empreinte … quand … | … puis exécutez certutil … Le résultat est identique à l'empreinte … lorsque … | « exécuter » a command; « identique » for two strings. |
+| ProofAnnexNote | Le texte dont le SHA-256 est l'empreinte enregistrée …, ligne par ligne. … une copie tirée de ce PDF peut changer les espaces … | Le texte, ligne par ligne, dont l'empreinte SHA-256 est celle qui a été enregistrée … un texte copié de ce PDF peut avoir des espaces ou des sauts de ligne différents. | Clearer order; a copy does not "change" anything by itself. |
+| ProofAnnexNotePaper | … à partir de l'adoption. La feuille papier signée … Une feuille de signature Complice imprime les premiers caractères … | … à partir de la politique adoptée. La feuille signée sur papier … Les feuilles de signature de Complice portent les premiers caractères … | « à partir de l'adoption » is unclear; a sheet does not print, it bears. |
+| ProofAnnexMismatch | Écrivez au soutien de Complice. | Écrivez au service d'assistance de Complice. | « soutien » alone is unclear; usual name for a support service. |
+| PaperGiveCopy | Remettez à {0} une copie de la feuille signée, à conserver. | Remettez à {0} une copie de la feuille signée, pour ses dossiers. | Natural Québec phrasing for "to keep". |
+| UgSignaturesNote3 | [[ProofCertificateLink]] imprime le certificat … avec le texte exact signé en annexe, et [[ProofTextLink]] télécharge ce texte … | [[ProofCertificateLink]] permet d'imprimer le certificat …, avec en annexe le texte exact signé, et [[ProofTextLink]] permet de télécharger ce texte … | A link lets the person print; it does not print by itself. |
+| UgNoEmailNote3 | … [[ProofReceiptLink]] sur la page de la personne imprime son reçu ou l'affiche à l'écran … | … [[ProofReceiptLink]], sur la page de la personne, permet d'imprimer son reçu ou de l'afficher à l'écran … | Same. |
+
+Checked and kept: ProofCertificateTitle, ProofReceiptTitle, ProofEmployee (« Personne au dossier », neutral),
+ProofAdoptedOn, ProofSignedAt, ProofDeviceNotRecorded, ProofScan, ProofScanNo, ProofLanguage, ProofIp,
+ProofFingerprint, ProofFingerprintPaper, ProofJournalValue, ProofCheckTitle, ProofAnnexTitle, ProofCertificateLink,
+ProofTextLink, ProofReceiptLink, ProofReceiptHint, SignReceiptDownload, SignReceiptText. None says valid, court,
+conforme or garantie. Non-breaking spaces before « : » kept in every changed value.
+
+Left for a decision: the signed time prints as « 14:32 » (`ProofWording.SignedText`, code shared with English); the
+OQLF form is « 14 h 32 ». A French format there is a code change, not a wording one.
