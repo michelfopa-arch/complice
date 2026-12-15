@@ -33,7 +33,7 @@ public static class UserGuide
         new("Staff", "add-your-staff", "ajouter-votre-personnel", ["/App/Employees", "/App/Employee", "/App/EmployeeImport"], ["add-employee", "import"]),
         new("KeyPeople", "name-your-key-people", "nommer-vos-personnes-cles", ["/App/KeyPeople"], ["key-people"]),
         new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/PolicyUpdate"], ["policies", "policy-form"]),
-        new("Signatures", "signatures-by-email", "signatures-par-courriel", ["/App/PolicyDocument", "/App/Signatures"], ["signatures"]),
+        new("Signatures", "signatures-by-email", "signatures-par-courriel", ["/App/PolicyDocument", "/App/Signatures", "/App/Unsigned"], ["signatures"]),
         new("NoEmail", "staff-without-email", "personnel-sans-courriel", ["/App/SignOffSheet", "/App/SignOffSheetPerson"], ["other-ways", "sign-off-sheet"]),
         new("Reminders", "reminders-and-weekly-email", "rappels-et-courriel-hebdomadaire", ["/App/Calendar"], ["reminders", "emails"]),
         new("Training", "training-records", "registre-des-formations", ["/App/Training"], ["training"]),

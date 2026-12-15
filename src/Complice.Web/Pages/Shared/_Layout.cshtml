@@ -76,6 +76,10 @@
                         }
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language"><icon name="file-earmark-text" />@T["NavPolicies"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language"><icon name="people" />@T["NavEmployees"]</a></li>
+                        @* QT-03, QT-09: what an inspector asks for, from every page. *@
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Unsigned")" asp-page="/App/Unsigned" asp-route-culture="@language" data-nav-signatures><icon name="pen" />@T["NavSignatures"]</a></li>
+                        @* In the folded menu only: from 1400 px the menu is one row, and the dashboard has the binder. *@
+                        <li class="nav-item d-xxl-none"><a class="nav-link" asp-page="/App/Binder" asp-route-culture="@language" target="_blank" data-nav-binder><icon name="folder2-open" />@T["NavBinder"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Training")" asp-page="/App/Training" asp-route-culture="@language"><icon name="mortarboard" />@T["NavTraining"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Posters")" asp-page="/App/Posters" asp-route-culture="@language"><icon name="pin-angle" />@T["NavPosters"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Calendar")" asp-page="/App/Calendar" asp-route-culture="@language"><icon name="calendar3" />@T["NavCalendar"]</a></li>

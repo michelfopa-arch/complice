@@ -1977,8 +1977,71 @@
   <data name="NewHirePackResend" xml:space="preserve">
     <value>Renvoyer la trousse</value>
   </data>
-  <data name="NewHireAddedBanner" xml:space="preserve">
-    <value>Personne ajoutée. Envoyez-lui la trousse d'accueil ci-dessous.</value>
+  <data name="EmployeePoliciesTitle" xml:space="preserve">
+    <value>Politiques et signatures</value>
+  </data>
+  <data name="EmployeePoliciesNone" xml:space="preserve">
+    <value>Aucune politique adoptée pour l'instant. Chaque politique adoptée s'affiche ici, avec la signature de cette personne.</value>
+  </data>
+  <data name="SignatureReceived" xml:space="preserve">
+    <value>Signature reçue</value>
+  </data>
+  <data name="EmployeeAdded" xml:space="preserve">
+    <value>{0} fait maintenant partie de votre personnel.</value>
+  </data>
+  <data name="EmployeeAddedNewHire" xml:space="preserve">
+    <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche. Sa fiche indique quoi lui remettre et à quelle date, avec la trousse d'accueil à envoyer.</value>
+  </data>
+  <data name="EmployeeAddedOpen" xml:space="preserve">
+    <value>Ouvrir sa fiche</value>
+  </data>
+  <data name="UnsignedTitle" xml:space="preserve">
+    <value>Qui n'a pas encore signé</value>
+  </data>
+  <data name="UnsignedIntro" xml:space="preserve">
+    <value>Toutes les personnes qui ont encore des politiques à signer, et lesquelles. Cette page n'envoie rien : vous pouvez la montrer telle quelle lors d'une inspection.</value>
+  </data>
+  <data name="SignaturesProgress" xml:space="preserve">
+    <value>{0} {0:plural:signature|signatures} sur {1} · {2} {2:plural:personne doit|personnes doivent} encore signer</value>
+  </data>
+  <data name="SignaturesAllSigned" xml:space="preserve">
+    <value>Tout le personnel a signé toutes les politiques en vigueur.</value>
+  </data>
+  <data name="UnsignedNotSent" xml:space="preserve">
+    <value>aucun lien envoyé pour l'instant</value>
+  </data>
+  <data name="UnsignedSendLink" xml:space="preserve">
+    <value>Envoyer ou renvoyer les liens de signature</value>
+  </data>
+  <data name="NavSignatures" xml:space="preserve">
+    <value>Signatures</value>
+  </data>
+  <data name="NavBinder" xml:space="preserve">
+    <value>Cahier d'inspection</value>
+  </data>
+  <data name="DashSeeUnsigned" xml:space="preserve">
+    <value>Voir qui n'a pas encore signé</value>
+  </data>
+  <data name="SignaturesSeeList" xml:space="preserve">
+    <value>Voir les signatures</value>
+  </data>
+  <data name="PolicyNextSend" xml:space="preserve">
+    <value>Prochaine étape : la faire signer par votre personnel.</value>
+  </data>
+  <data name="PolicyNextAddStaff" xml:space="preserve">
+    <value>Prochaine étape : ajoutez votre personnel, puis envoyez-lui cette politique à signer.</value>
+  </data>
+  <data name="PaperSignedOnRange" xml:space="preserve">
+    <value>Du {0} (jour de l'adoption de cette version) à aujourd'hui.</value>
+  </data>
+  <data name="LegalInfoOnly" xml:space="preserve">
+    <value>Complice donne de l'information et des outils, et non des conseils juridiques.</value>
+  </data>
+  <data name="TranslateHintOnce" xml:space="preserve">
+    <value>Pour une case marquée EN ou FR qui est obligatoire, une seule langue suffit. L'écrire dans les deux langues permet à chaque version de bien se lire.</value>
+  </data>
+  <data name="HistoryRecordedOn" xml:space="preserve">
+    <value>Date d'inscription : {0}</value>
   </data>
   <data name="NewHireNoEmail" xml:space="preserve">
     <value>Ajoutez une adresse courriel pour envoyer la trousse.</value>
@@ -5580,7 +5643,7 @@
     <value>Commencez par la liste [[ChecklistTitle]]. Chaque étape a son bouton, comme [[ChecklistGo_adopt]] ou [[ChecklistGo_employees]]. Une fois les quatre étapes faites, vous pouvez cliquer sur [[ChecklistHide]].</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Lisez les trois cases : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]].</value>
+    <value>Lisez les trois cases : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[UnsignedTitle]] : chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection. Cette page est aussi dans le menu, sous [[NavSignatures]].</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
     <value>Plus bas se trouve la liste des obligations de votre entreprise. Chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
@@ -5634,7 +5697,7 @@
     <value>Pour une nouvelle embauche, entrez le [[StartedOnLabel]] : Complice suit alors ce qu'il faut lui remettre, et pour quand. Pour une personne qui travaille déjà ici, la date est facultative et une date approximative suffit; elle n'est pas comptée comme une nouvelle embauche.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Cliquez sur [[AddButton]]. La page de la personne s'ouvre.</value>
+    <value>Cliquez sur [[AddButton]]. La personne est ajoutée à la liste ci-dessous et le formulaire est prêt pour la suivante. [[EmployeeAddedOpen]] ouvre sa fiche. Sur la fiche d'une personne, [[EmployeePoliciesTitle]] montre chaque politique, avec la date, l'heure et la façon dont elle l'a signée.</value>
   </data>
   <data name="UgStaffStep6" xml:space="preserve">
     <value>Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>
@@ -5742,7 +5805,7 @@
     <value>Vérifiez la [[AdoptedOnLabel]], puis cliquez sur [[AdoptButton]].</value>
   </data>
   <data name="UgPolicyStep7" xml:space="preserve">
-    <value>La politique adoptée s'ouvre. Cliquez sur [[PrintButton]] pour l'afficher au travail. Pour la faire signer, cliquez sur [[SendAllButton|3]]; les pages suivantes de ce guide expliquent comment.</value>
+    <value>La politique adoptée s'ouvre. En haut, [[SendAllButton|3]] l'envoie à votre personnel pour signature. Les pages suivantes de ce guide expliquent comment. Cliquez sur [[PrintButton]] pour l'afficher au travail.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
     <value>Version : chaque modèle a un numéro de version, par exemple 2026.2. Votre liste de politiques indique la version adoptée et sa date.</value>
@@ -5790,7 +5853,7 @@
     <value>Chaque personne ouvre le lien, lit chaque politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignAndContinue]], puis sur [[SignButton]] pour la dernière. Elle n'a pas besoin de compte.</value>
   </data>
   <data name="UgSignaturesStep5" xml:space="preserve">
-    <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien et celle du dernier rappel. Sur la page de chaque politique, chaque nom affiche [[SignedOn|…]] ou [[NotSigned]].</value>
+    <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien et celle du dernier rappel. Sur la page de chaque politique, chaque nom affiche [[SignatureReceived]] avec la date, l'heure et la façon de signer, ou [[NotSigned]].</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
     <value>Une personne n'a pas encore signé? Complice lui envoie un rappel par courriel 3 jours et 7 jours après votre demande, en semaine, s'il lui reste quelque chose à signer; vous pouvez désactiver ces rappels sur la page de l'entreprise, sous [[StaffRemindersTitle]]. Pour lui envoyer un rappel tout de suite, cliquez sur [[PersonRemindButton]] à côté de son nom : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours; si son lien est expiré, la personne peut en demander un nouveau en l'ouvrant. Le courriel hebdomadaire nomme aussi les personnes qui ont encore des politiques à signer.</value>
@@ -6228,7 +6291,7 @@
     <value>Envoyer aux personnes cochées</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>Le lien est valide pendant 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
+    <value>Les personnes qui ont reçu un courriel dans les dernières 24 heures sont décochées, pour que personne ne reçoive le même courriel deux fois. Le lien est valide pendant 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Envoyé à {0} {0:plural:personne|personnes}.</value>

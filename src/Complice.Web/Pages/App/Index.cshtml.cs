@@ -26,6 +26,8 @@ public class IndexModel(
     public IReadOnlyList<Obligation> Obligations { get; private set; } = [];
     public bool JustSaved { get; private set; }
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
+    /// <summary>How many people still have a policy to sign (QT-10).</summary>
+    public int PeopleToSign { get; private set; }
     public PlanInfo? Plan { get; private set; }
     /// <summary>The first-run checklist (roadmap #16); shown while <see cref="Checklist.IsVisible"/>.</summary>
     public Checklist? Checklist { get; private set; }
@@ -75,6 +77,7 @@ public class IndexModel(
         {
             Obligations = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
             Signatures = await employees.SummaryAsync(tenantId, cancellationToken);
+            if (Signatures.Expected > Signatures.Signed) PeopleToSign = (await employees.PeopleToSignAsync(tenantId, cancellationToken)).Count;
             OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);

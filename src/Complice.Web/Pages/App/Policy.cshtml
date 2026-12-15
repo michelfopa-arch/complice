@@ -28,6 +28,12 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
             <p class="small text-muted">@T["PolicyFormIntro"]</p>
+            @* QT-12: the hint about the EN and FR boxes once, above the form, not under every box. *@
+            @if (template.Fields.Any(f => f.IsTranslatable && f.IsRequired))
+            {
+                <p class="small text-muted" data-translate-hint>@T["TranslateHintOnce"]</p>
+                ViewData["TranslateHintAbove"] = true;
+            }
             @* Roadmap #87: when the form was first shown, to measure the time to adopt (kept through previews). *@
             <input type="hidden" name="FormOpenedUtc" value="@(Model.FormOpenedUtc?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture))" />
             @foreach (var field in template.Fields)

@@ -161,7 +161,9 @@ else
                 @if (Model.Signatures.Expected > 0)
                 {
                     <div class="fs-3 fw-bold">@Model.Signatures.Signed / @Model.Signatures.Expected</div>
-                    <a asp-page="/App/Policies" asp-route-culture="@culture" class="small">@T["PoliciesTitle"]</a>
+                    @* QT-10: what the numbers count. QT-03: one tap to who has not signed. *@
+                    <div class="small text-muted" data-signatures-progress>@T["SignaturesProgress", Model.Signatures.Signed, Model.Signatures.Expected, Model.PeopleToSign]</div>
+                    <a asp-page="/App/Unsigned" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
                 }
                 else
                 {

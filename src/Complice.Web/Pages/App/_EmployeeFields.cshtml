@@ -8,6 +8,9 @@
     var askHire = ViewData["RequireStartedOn"] is true;
     var hire = askHire ? (string?)Model.Hire : null;
     var requireStart = askHire && hire == "new";
+    // QT-01: each error is written next to its field, the field is marked invalid, and the first one gets the focus.
+    string? Error(string key) => ViewContext.ModelState[key]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var firstError = new[] { "Hire", "FullName", "Email", "StartedOn" }.FirstOrDefault(k => Error(k) is not null);
 }
 @if (askHire)
 {
@@ -29,19 +32,21 @@
 }
 <div class="col-md-4">
     <label for="FullName" class="form-label small fw-semibold">@T["FullNameLabel"]</label>
-    <input id="FullName" name="FullName" value="@Model.FullName" class="form-control" maxlength="200" required />
-    @if (ViewContext.ModelState["FullName"]?.Errors.FirstOrDefault() is { } nameError)
+    <input id="FullName" name="FullName" value="@Model.FullName" class="form-control@(Error("FullName") is null ? "" : " is-invalid")" maxlength="200" required
+           aria-invalid="@(Error("FullName") is null ? null : "true")" aria-describedby="@(Error("FullName") is null ? null : "FullName-error")" autofocus="@(firstError == "FullName")" />
+    @if (Error("FullName") is { } nameError)
     {
-        <div class="text-danger small">@nameError.ErrorMessage</div>
+        <div class="text-danger small" id="FullName-error">@nameError</div>
     }
 </div>
 <div class="col-md-4">
     <label for="Email" class="form-label small fw-semibold">@T["EmployeeEmailLabel"]</label>
-    <input id="Email" name="Email" type="email" value="@Model.Email" class="form-control" maxlength="256" />
-    <div class="form-text">@T["EmployeeEmailHint"]</div>
-    @if (ViewContext.ModelState["Email"]?.Errors.FirstOrDefault() is { } emailError)
+    <input id="Email" name="Email" type="email" value="@Model.Email" class="form-control@(Error("Email") is null ? "" : " is-invalid")" maxlength="256"
+           aria-invalid="@(Error("Email") is null ? null : "true")" aria-describedby="EmailHelp@(Error("Email") is null ? "" : " Email-error")" autofocus="@(firstError == "Email")" />
+    <div class="form-text" id="EmailHelp">@T["EmployeeEmailHint"]</div>
+    @if (Error("Email") is { } emailError)
     {
-        <div class="text-danger small">@emailError.ErrorMessage</div>
+        <div class="text-danger small" id="Email-error">@emailError</div>
     }
 </div>
 <div class="col-md-2">
@@ -57,7 +62,8 @@
 </div>
 <div class="col-md-3">
     <label for="StartedOn" class="form-label small fw-semibold">@T["StartedOnLabel"]</label>
-    <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control" required="@requireStart" aria-describedby="StartedOnHelp" />
+    <input id="StartedOn" name="StartedOn" type="date" value="@(((DateOnly?)Model.StartedOn)?.ToString("yyyy-MM-dd"))" class="form-control@(Error("StartedOn") is null ? "" : " is-invalid")" required="@requireStart"
+           aria-invalid="@(Error("StartedOn") is null ? null : "true")" aria-describedby="StartedOnHelp@(Error("StartedOn") is null ? "" : " StartedOn-error")" autofocus="@(firstError == "StartedOn")" />
     @if (askHire)
     {
         <div class="form-text" id="StartedOnHelp">
@@ -69,8 +75,8 @@
     {
         <div class="form-text" id="StartedOnHelp">@T["StartedOnHint"]</div>
     }
-    @if (ViewContext.ModelState["StartedOn"]?.Errors.FirstOrDefault() is { } startError)
+    @if (Error("StartedOn") is { } startError)
     {
-        <div class="text-danger small">@startError.ErrorMessage</div>
+        <div class="text-danger small fw-semibold" id="StartedOn-error" data-field-error="StartedOn">@startError</div>
     }
 </div>

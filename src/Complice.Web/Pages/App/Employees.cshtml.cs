@@ -27,7 +27,14 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     /// <summary>Who has anything to sign, for "Send all unsigned policies" (roadmap #87). Empty on the free plan.</summary>
     public SendAllSummary SendAll { get; private set; } = new(0, 0);
     public string? Message { get; private set; }
+    /// <summary>The person just added (QT-04): the list says so, with a link to their page, and the form is ready for the next one.</summary>
+    public (int Id, string Name, bool IsNewHire)? JustAdded { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
+
+    private const string AddedIdKey = "EmployeeAddedId";
+    private const string AddedNameKey = "EmployeeAddedName";
+    private const string AddedNewHireKey = "EmployeeAddedNewHire";
+    private const string LastHireKey = "EmployeeLastHire";
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
@@ -36,8 +43,11 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         // QA2-001: the first day is left empty and asked for. Today would make someone on staff for years a late new hire.
         StartedOn = null;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
-        // Roadmap #87: the first people added are usually staff already working there; later ones usually new hires.
-        Hire = Employees.Count == 0 ? "existing" : "new";
+        // QT-01: "already working here" unless the owner chose "a new hire" for the person just added. On the first
+        // day the owner enters the staff already there; defaulting to "a new hire" made the date required and "Add" fail.
+        Hire = TempData[LastHireKey] as string == "new" ? "new" : "existing";
+        if (TempData[AddedIdKey] is int addedId && TempData[AddedNameKey] is string addedName)
+            JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
         if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true)
             SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
@@ -57,8 +67,13 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
             Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
             return Page();
         }
-        // Straight to their page, where the new-hire pack is sent.
-        return RedirectToPage("/App/Employee", new { culture = Culture, id = result, added = true });
+        // QT-04: back to the list, which confirms and links to their page (where a new hire's pack is sent), with the
+        // form ready for the next person and the same choice of "already working here / new hire".
+        TempData[AddedIdKey] = result.Value;
+        TempData[AddedNameKey] = FullName!.Trim();
+        TempData[AddedNewHireKey] = isNewHire;
+        TempData[LastHireKey] = Hire;
+        return RedirectToPage(new { culture = Culture });
     }
 
     public async Task<IActionResult> OnPostArchiveAsync(int employeeId, bool archive, CancellationToken cancellationToken)
