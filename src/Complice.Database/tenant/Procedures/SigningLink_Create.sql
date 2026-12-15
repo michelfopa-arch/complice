@@ -34,9 +34,18 @@ BEGIN
 
     DECLARE @ExpiresUtc DATETIME2(0) = DATEADD(DAY, @ValidDays, SYSUTCDATETIME());
 
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+
     -- IsShownLink: Complice sent nothing, the owner was shown the link (QA2-009: "link created", not "request sent").
     INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId], [IsShownLink], [Channel])
     VALUES (@TokenHash, @TenantId, @EmployeeId, NULL, @ExpiresUtc, @ActorUserId, 1, 'shown');
+
+    -- Roadmap #93: the journal entry (link or QR shown to the user, who hands it over).
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.shown', @ActorUserId = @ActorUserId,
+        @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = N'shown';
+
+    COMMIT TRANSACTION;
 
     SELECT @ExpiresUtc AS [ExpiresUtc];
 END;

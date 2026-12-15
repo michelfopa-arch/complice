@@ -41,6 +41,8 @@ public class BusinessDatabaseTests : IAsyncLifetime
         await connection.ExecuteAsync("""
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
             DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
             DELETE FROM auth.AppUser WHERE UserId = @UserId;

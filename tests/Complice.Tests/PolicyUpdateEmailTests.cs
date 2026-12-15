@@ -79,6 +79,8 @@ public class PolicyUpdateEmailTests : IAsyncLifetime
             DELETE FROM ops.PolicyUpdateEmail WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId IN (@OwnerId, @ManagerId);
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;

@@ -47,7 +47,7 @@ public sealed record PolicySignature(
 }
 
 /// <summary>The scanned or photographed sheet of a paper signature (AD-8 file key).</summary>
-public sealed record PaperSignatureFile(string FileKey, string FileName, string ContentType);
+public sealed record PaperSignatureFile(string FileKey, string FileName, string ContentType, byte[]? FileHash = null);
 
 /// <summary>A signature on paper to record (QA-002). <paramref name="Culture"/>: the language of the text read.</summary>
 public sealed record NewPaperSignature(int AdoptedPolicyId, int EmployeeId, DateOnly SignedOn, string Culture, PaperSignatureFile? File);
@@ -224,13 +224,14 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
         }
     }
 
-    public async Task<bool> SetArchivedAsync(int tenantId, int employeeId, bool isArchived, CancellationToken cancellationToken = default)
+    public async Task<bool> SetArchivedAsync(
+        int tenantId, int employeeId, bool isArchived, CancellationToken cancellationToken = default, int? actorUserId = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
         {
             await connection.ExecuteAsync(new CommandDefinition("tenant.Employee_SetArchived",
-                new { TenantId = tenantId, EmployeeId = employeeId, IsArchived = isArchived },
+                new { TenantId = tenantId, EmployeeId = employeeId, IsArchived = isArchived, ActorUserId = actorUserId },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return true;
         }
@@ -327,7 +328,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             {
                 TenantId = tenantId, ActorUserId = actorUserId, paper.AdoptedPolicyId, paper.EmployeeId,
                 SignedOn = paper.SignedOn.ToDateTime(TimeOnly.MinValue), paper.Culture,
-                paper.File?.FileKey, paper.File?.FileName, paper.File?.ContentType,
+                paper.File?.FileKey, paper.File?.FileName, paper.File?.ContentType, paper.File?.FileHash,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return SignatureActionStatus.Done;
         }
@@ -353,7 +354,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 TenantId = tenantId, ActorUserId = actorUserId, sheet.EmployeeId,
                 SignedOn = sheet.SignedOn.ToDateTime(TimeOnly.MinValue), sheet.Culture,
                 AdoptedPolicyIdsJson = JsonSerializer.Serialize(sheet.AdoptedPolicyIds),
-                sheet.File?.FileKey, sheet.File?.FileName, sheet.File?.ContentType,
+                sheet.File?.FileKey, sheet.File?.FileName, sheet.File?.ContentType, sheet.File?.FileHash,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return (SignatureActionStatus.Done, result.Recorded);
         }
@@ -449,7 +450,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
         IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default, bool? employerSignedIn = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -466,6 +467,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 QuizAnswers = quizAnswers is null ? null : JsonSerializer.Serialize(quizAnswers),
                 AdoptedPolicyId = adoptedPolicyId,
                 ShownHash = shownHash,
+                EmployerSignedIn = employerSignedIn,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return result switch
             {

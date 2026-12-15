@@ -73,9 +73,10 @@ public static class ProofDocument
         if (r.IsOnPaper)
         {
             facts.Add(new(t("ProofHow"), ProofWording.PaperText(t, r.SignedUtc, r.PaperRecordedBy, r.PaperRecordedUtc!.Value, culture)));
-            facts.Add(new(t("ProofScan"), r.PaperFileName is { } file
-                ? t("ProofScanYes", file, signature.ScanSha256 ?? "—")
-                : t("ProofScanNo")));
+            // The scan's fingerprint taken at upload when it was kept; else the file as stored today, and it says so.
+            facts.Add(new(t("ProofScan"), r.PaperFileName is not { } file ? t("ProofScanNo")
+                : r.PaperFileHash is { } atUpload ? t("ProofScanYes", file, ProofText.Hex(atUpload))
+                : t("ProofScanToday", file, signature.ScanSha256Today ?? "—")));
         }
         else
         {
@@ -83,9 +84,16 @@ public static class ProofDocument
             facts.Add(new(t("ProofHow"),
                 ProofWording.LinkText(t, r.LinkChannel, r.LinkSentTo, r.LinkCreatedUtc, r.LinkCreatedBy, mask: certificate, culture)
                 ?? t("ProofLinkNotRecorded")));
-            // A link shown on the owner's screen may be opened on any device: Complice only knows what it recorded.
-            if (r.LinkChannel == "shown" || (r.LinkChannel is null && r.LinkIsShown == true))
-                facts.Add(new(t("ProofDevice"), t("ProofDeviceNotRecorded")));
+            // Only what Complice recorded: whether the employer's account was open in the browser used to sign
+            // (journal, policy.signed). Never whose device it was.
+            var shownLink = r.LinkChannel == "shown" || (r.LinkChannel is null && r.LinkIsShown == true);
+            if (shownLink || r.EmployerSignedIn == true)
+                facts.Add(new(t("ProofDevice"), r.EmployerSignedIn switch
+                {
+                    true => t("ProofDeviceSignedIn"),
+                    false => t("ProofDeviceNotSignedIn"),
+                    null => t("ProofDeviceNotRecorded"),
+                }));
         }
         facts.Add(new(t("ProofLanguage"), t(r.Culture == "fr" ? "LanguageFrench" : "LanguageEnglish")));
 
@@ -96,8 +104,7 @@ public static class ProofDocument
         }
 
         facts.Add(new(t(r.IsOnPaper ? "ProofFingerprintPaper" : "ProofFingerprint"), ProofText.Hex(signature.Fingerprint)));
-        // From slice 4 on: the journal entry that recorded the signature (tenant.ActivityLog Seq and EntryHash), in
-        // both modes. Null until the activity log is written.
+        // The journal entry that recorded the signature (tenant.ActivityLog Seq and EntryHash), in both modes.
         if (signature.Journal is { } journal)
             facts.Add(new(t("ProofJournal"), t("ProofJournalValue", journal.Seq, ProofText.Hex(journal.EntryHash))));
 

@@ -64,6 +64,9 @@ BEGIN
     VALUES (@JurisdictionCode, @LegalName, @PreferredCulture, @HeardFrom);
     DECLARE @TenantId INT = SCOPE_IDENTITY();
 
+    -- Roadmap #93: the business's journal starts empty (Seq 0, 32 zero bytes).
+    INSERT INTO [ops].[ProofChainHead] ([TenantId], [LastSeq], [LastHash]) VALUES (@TenantId, 0, CONVERT(BINARY(32), 0x00));
+
     INSERT INTO [tenant].[TenantProfileAnswer] ([TenantId], [JurisdictionCode], [QuestionCode], [OptionCode], [AnsweredByUserId])
     SELECT @TenantId, @JurisdictionCode, [QuestionCode], [OptionCode], @UserId
     FROM @Answers;

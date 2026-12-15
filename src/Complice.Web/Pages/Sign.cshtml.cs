@@ -19,7 +19,7 @@ namespace Complice.Web.Pages;
 [EnableRateLimiting("signing")]
 public class SignModel(
     EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
-    Complice.Core.Email.OutboxSignal outbox, Complice.Core.Proof.ProofData proof, IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Email.OutboxSignal outbox, Complice.Core.Proof.SignatureProofData proof, IStringLocalizer<SharedResource> t) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Token { get; set; } = "";
     /// <summary>The policy to show (a title picked in the list) or the one signed by the form.</summary>
@@ -115,7 +115,8 @@ public class SignModel(
         var result = await employees.SignAsync(link.TenantId, Token, name[..Math.Min(name.Length, 200)], Culture, text,
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
             Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
-            current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken);
+            current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken,
+            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId);
         switch (result)
         {
             case SignStatus.QuizNotPassed:

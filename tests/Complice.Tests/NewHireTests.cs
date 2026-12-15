@@ -138,6 +138,8 @@ public class NewHireDataTests : IAsyncLifetime
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.NewHireStep WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;

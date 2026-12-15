@@ -79,7 +79,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     public async Task<IActionResult> OnPostArchiveAsync(int employeeId, bool archive, CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
-        await employees.SetArchivedAsync(tenantId, employeeId, archive, cancellationToken);
+        await employees.SetArchivedAsync(tenantId, employeeId, archive, cancellationToken, UserClaims.UserId(User));
         return RedirectToPage(new { culture = Culture, showArchived = ShowArchived });
     }
 }

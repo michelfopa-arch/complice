@@ -24,14 +24,15 @@ public static class ProofFiles
     /// to the fingerprint recorded (a wrong text is never offered as the text signed).
     /// </summary>
     public static async Task<IActionResult> DownloadAsync(
-        PageModel page, ProofData proof, IFileStore files, IStringLocalizer t, int tenantId, int? acknowledgmentId, int? paperSignatureId,
+        PageModel page, SignatureProofData proof, IFileStore files, IStringLocalizer t, int tenantId, int? acknowledgmentId, int? paperSignatureId,
         ProofMode mode, bool asText, int? employeeId, CancellationToken cancellationToken)
     {
         if (await proof.GetAsync(tenantId, acknowledgmentId, paperSignatureId, cancellationToken) is not { } signature
             || (employeeId is { } id && signature.Record.EmployeeId != id))
             return page.NotFound();
         if (asText) return Text(page, signature);
-        if (signature.Record.PaperFileKey is { } key) signature = signature with { ScanSha256 = await ScanHashAsync(files, key, cancellationToken) };
+        if (signature.Record is { PaperFileKey: { } key, PaperFileHash: null })   // no hash kept at upload: the file as stored today
+            signature = signature with { ScanSha256Today = await ScanHashAsync(files, key, cancellationToken) };
         return Pdf(page, t, [signature], mode);
     }
 

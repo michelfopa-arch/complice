@@ -85,6 +85,8 @@ public class StaffReminderTests : IAsyncLifetime
             DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.PaperSignature WHERE TenantId = @TenantId;
             DELETE FROM tenant.Acknowledgment WHERE TenantId = @TenantId;
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
@@ -275,6 +277,8 @@ public class StaffReminderTests : IAsyncLifetime
             await connection.ExecuteAsync("""
                 UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
                 EXEC sp_set_session_context N'TenantId', @TenantId;
+                DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
                 DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
                 DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
                 DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;

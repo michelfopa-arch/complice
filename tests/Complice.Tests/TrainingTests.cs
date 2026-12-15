@@ -163,6 +163,8 @@ public class TrainingDataTests : IAsyncLifetime
         await connection.ExecuteAsync("""
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
+            DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+            DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
             DELETE FROM tenant.TrainingRecord WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;

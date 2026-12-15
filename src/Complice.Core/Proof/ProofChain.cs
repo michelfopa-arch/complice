@@ -1,0 +1,243 @@
+using System.Buffers.Binary;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace Complice.Core.Proof;
+
+/// <summary>One entry of a business's journal (tenant.ActivityLog), as stored.</summary>
+public sealed class ActivityEntry
+{
+    public long ActivityId { get; init; }
+    public int TenantId { get; init; }
+    public DateTime OccurredUtc { get; init; }
+    public string ActorKind { get; init; } = "";
+    public int? ActorUserId { get; init; }
+    public int? ActorEmployeeId { get; init; }
+    public string Action { get; init; } = "";
+    public string? SubjectKind { get; init; }
+    public int? SubjectId { get; init; }
+    public int? EmployeeId { get; init; }
+    public string? Detail { get; init; }
+    public int? RecordId { get; init; }
+    public bool? EmployerSignedIn { get; init; }
+    public int Seq { get; init; }
+    public byte[]? RecordHash { get; init; }
+    public byte[] PayloadHash { get; init; } = [];
+    public byte[] PrevHash { get; init; } = [];
+    public byte[] EntryHash { get; init; } = [];
+}
+
+/// <summary>The end of a business's chain (ops.ProofChainHead).</summary>
+public sealed class ChainHead
+{
+    public int TenantId { get; init; }
+    public int LastSeq { get; init; }
+    public byte[] LastHash { get; init; } = [];
+}
+
+/// <summary>An electronic signature (tenant.Acknowledgment).</summary>
+public sealed class AcknowledgmentRow
+{
+    public int AcknowledgmentId { get; init; }
+    public int TenantId { get; init; }
+    public int EmployeeId { get; init; }
+    public int AdoptedPolicyId { get; init; }
+    public DateTime SignedUtc { get; init; }
+    public string TypedName { get; init; } = "";
+    public string Culture { get; init; } = "";
+    public byte[] DocumentHash { get; init; } = [];
+    public string? IpAddress { get; init; }
+    public string? UserAgent { get; init; }
+    public string? QuizJson { get; init; }
+    public int? SigningTokenId { get; init; }
+}
+
+/// <summary>A signature on paper (tenant.PaperSignature).</summary>
+public sealed class PaperSignatureRow
+{
+    public int PaperSignatureId { get; init; }
+    public int TenantId { get; init; }
+    public int EmployeeId { get; init; }
+    public int AdoptedPolicyId { get; init; }
+    public DateTime SignedOn { get; init; }
+    public string Culture { get; init; } = "";
+    public string? FileKey { get; init; }
+    public string? FileName { get; init; }
+    public string? ContentType { get; init; }
+    public byte[]? FileHash { get; init; }
+    public DateTime RecordedUtc { get; init; }
+    public int RecordedByUserId { get; init; }
+    public Guid? SheetId { get; init; }
+    public DateTime? RemovedUtc { get; init; }
+    public int? RemovedByUserId { get; init; }
+}
+
+/// <summary>An adopted policy (tenant.AdoptedPolicy).</summary>
+public sealed class AdoptedPolicyRow
+{
+    public int AdoptedPolicyId { get; init; }
+    public int TenantId { get; init; }
+    public int? TemplateVersionId { get; init; }
+    public string ValuesJson { get; init; } = "";
+    public DateTime AdoptedOn { get; init; }
+    public DateTime AdoptedUtc { get; init; }
+    public int AdoptedByUserId { get; init; }
+    public byte[]? ContentHashEn { get; init; }
+    public byte[]? ContentHashFr { get; init; }
+    public int? OwnPolicyId { get; init; }
+    public string? TitleEn { get; init; }
+    public string? TitleFr { get; init; }
+    public string? BodyEn { get; init; }
+    public string? BodyFr { get; init; }
+    public DateTime? FormOpenedUtc { get; init; }
+    public string? AdoptedVia { get; init; }
+}
+
+/// <summary>The proof rows the journal entries record.</summary>
+public sealed record ProofRows(
+    IReadOnlyList<AcknowledgmentRow> Acknowledgments,
+    IReadOnlyList<PaperSignatureRow> PaperSignatures,
+    IReadOnlyList<AdoptedPolicyRow> AdoptedPolicies);
+
+/// <summary>What a check of the journal found.</summary>
+/// <param name="Problem">Null when intact; otherwise <see cref="ProofChain.Problems"/>: where the chain first breaks.</param>
+public sealed record ProofCheck(bool Intact, int Entries, int? BrokenAtSeq, string? Problem);
+
+/// <summary>
+/// The journal's hash chain (roadmap #93, docs/design/proof-that-holds-up.md), written so an expert can read it.
+/// <para>
+/// Canonical form <b>v1</b> (the same in tenant.fn_ProofField, tenant.fn_ProofRecord and tenant.Activity_Record): the
+/// fields of a row in a fixed order, each written as <c>{length}:{value}</c> (length in UTF-16 code units), NULL as
+/// <c>-</c>, joined by <c>|</c>. The first field is the version <c>v1</c>, the second the kind of row. Integers in
+/// decimal; dates <c>yyyy-MM-dd</c>; times <c>yyyy-MM-ddTHH:mm:ssZ</c>; binary as lowercase hex; GUIDs lowercase; bits
+/// <c>0</c>/<c>1</c>. The text is hashed with SHA-256 as UTF-16LE bytes (SQL Server's NVARCHAR).
+/// </para>
+/// <para>
+/// Each entry: PayloadHash = SHA-256 of its canonical form; EntryHash = SHA-256(PrevHash + Seq as 4 bytes big-endian +
+/// PayloadHash); PrevHash = the EntryHash of entry Seq - 1, 32 zero bytes for Seq 1. RecordHash = SHA-256 of the
+/// canonical form of the proof row the entry records.
+/// </para>
+/// <para>
+/// Fixed example (tests/Complice.Tests/ProofChainTests.cs): the fields <c>v1</c>, <c>x</c>, NULL, <c>a|b</c>,
+/// <c>é</c> give <c>2:v1|1:x|-|3:a|b|1:é</c>.
+/// </para>
+/// </summary>
+public static class ProofChain
+{
+    public const string Version = "v1";
+
+    /// <summary>The PrevHash of the first entry: 32 zero bytes.</summary>
+    public static readonly byte[] Genesis = new byte[32];
+
+    /// <summary>The problems <see cref="Verify"/> reports.</summary>
+    public static class Problems
+    {
+        /// <summary>An entry is missing (numbers do not follow 1, 2, 3...), or entries were added out of order.</summary>
+        public const string Gap = "gap";
+        /// <summary>An entry's content no longer matches its PayloadHash.</summary>
+        public const string Payload = "payload";
+        /// <summary>An entry does not point to the entry before it.</summary>
+        public const string Link = "link";
+        /// <summary>An entry's EntryHash is not the hash of its PrevHash, number and PayloadHash.</summary>
+        public const string Entry = "entry";
+        /// <summary>The proof row an entry records no longer exists.</summary>
+        public const string RecordMissing = "record_missing";
+        /// <summary>The proof row an entry records changed since.</summary>
+        public const string RecordChanged = "record_changed";
+        /// <summary>The chain head does not match the last entry: entries at the end were removed, or the head was changed.</summary>
+        public const string Head = "head";
+    }
+
+    public static string Field(string? value) =>
+        value is null ? "-" : value.Length.ToString(CultureInfo.InvariantCulture) + ":" + value;
+
+    public static string Canonical(params string?[] values) => string.Join("|", values.Select(Field));
+
+    public static byte[] Hash(string canonical) => SHA256.HashData(Encoding.Unicode.GetBytes(canonical));
+
+    public static byte[] EntryHash(byte[] prevHash, int seq, byte[] payloadHash)
+    {
+        var bytes = new byte[32 + 4 + 32];
+        prevHash.CopyTo(bytes, 0);
+        BinaryPrimitives.WriteInt32BigEndian(bytes.AsSpan(32, 4), seq);
+        payloadHash.CopyTo(bytes, 36);
+        return SHA256.HashData(bytes);
+    }
+
+    private static string? Int(int? value) => value?.ToString(CultureInfo.InvariantCulture);
+    private static string? Time(DateTime? value) => value?.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
+    private static string? Day(DateTime? value) => value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    private static string? Hex(byte[]? value) => value is null ? null : Convert.ToHexStringLower(value);
+    private static string? Bit(bool? value) => value is null ? null : value.Value ? "1" : "0";
+
+    public static string EntryCanonical(ActivityEntry e) => Canonical(
+        Version, "activity", Int(e.TenantId), Time(e.OccurredUtc), e.ActorKind, Int(e.ActorUserId), Int(e.ActorEmployeeId),
+        e.Action, e.SubjectKind, Int(e.SubjectId), Int(e.EmployeeId), e.Detail, Int(e.RecordId), Bit(e.EmployerSignedIn),
+        Hex(e.RecordHash));
+
+    public static string AcknowledgmentCanonical(AcknowledgmentRow a) => Canonical(
+        Version, "acknowledgment", Int(a.AcknowledgmentId), Int(a.TenantId), Int(a.EmployeeId), Int(a.AdoptedPolicyId),
+        Time(a.SignedUtc), a.TypedName, a.Culture, Hex(a.DocumentHash), a.IpAddress, a.UserAgent, a.QuizJson, Int(a.SigningTokenId));
+
+    /// <summary>A paper signature as recorded (its removal is a separate form).</summary>
+    public static string PaperCanonical(PaperSignatureRow p) => Canonical(
+        Version, "paper", Int(p.PaperSignatureId), Int(p.TenantId), Int(p.EmployeeId), Int(p.AdoptedPolicyId), Day(p.SignedOn),
+        p.Culture, p.FileKey, p.FileName, p.ContentType, Hex(p.FileHash), Time(p.RecordedUtc), Int(p.RecordedByUserId),
+        p.SheetId?.ToString("D"));
+
+    public static string PaperRemovalCanonical(PaperSignatureRow p) => Canonical(
+        Version, "paper_removal", Int(p.PaperSignatureId), Time(p.RemovedUtc), Int(p.RemovedByUserId));
+
+    public static string AdoptedPolicyCanonical(AdoptedPolicyRow a) => Canonical(
+        Version, "adopted_policy", Int(a.AdoptedPolicyId), Int(a.TenantId), Int(a.TemplateVersionId), a.ValuesJson, Day(a.AdoptedOn),
+        Time(a.AdoptedUtc), Int(a.AdoptedByUserId), Hex(a.ContentHashEn), Hex(a.ContentHashFr), Int(a.OwnPolicyId),
+        a.TitleEn, a.TitleFr, a.BodyEn, a.BodyFr, Time(a.FormOpenedUtc), a.AdoptedVia);
+
+    /// <summary>The canonical form of the proof row an entry records, or null when it no longer exists.</summary>
+    private static string? RecordCanonical(ActivityEntry e, ProofRows rows) => e.Action switch
+    {
+        "policy.signed" => rows.Acknowledgments.FirstOrDefault(a => a.AcknowledgmentId == e.RecordId) is { } a
+            ? AcknowledgmentCanonical(a) : null,
+        "paper.recorded" => rows.PaperSignatures.FirstOrDefault(p => p.PaperSignatureId == e.RecordId) is { } p
+            ? PaperCanonical(p) : null,
+        "paper.removed" => rows.PaperSignatures.FirstOrDefault(p => p.PaperSignatureId == e.RecordId && p.RemovedUtc is not null) is { } p
+            ? PaperRemovalCanonical(p) : null,
+        "policy.adopted" or "policy.updated" => rows.AdoptedPolicies.FirstOrDefault(a => a.AdoptedPolicyId == e.RecordId) is { } a
+            ? AdoptedPolicyCanonical(a) : null,
+        _ => null,
+    };
+
+    /// <summary>
+    /// Recomputes every hash of the journal, in number order, and reports the first break: a missing or extra entry, an
+    /// entry whose content, link or hash does not match, a proof row changed or missing since its entry, or a head
+    /// that is not the last entry.
+    /// </summary>
+    public static ProofCheck Verify(IEnumerable<ActivityEntry> entries, ChainHead? head, ProofRows rows)
+    {
+        var ordered = entries.OrderBy(e => e.Seq).ToList();
+        var prev = Genesis;
+        var expectedSeq = 1;
+        foreach (var e in ordered)
+        {
+            ProofCheck Broken(string problem) => new(false, ordered.Count, e.Seq, problem);
+
+            if (e.Seq != expectedSeq) return new(false, ordered.Count, expectedSeq, Problems.Gap);
+            if (!Hash(EntryCanonical(e)).AsSpan().SequenceEqual(e.PayloadHash)) return Broken(Problems.Payload);
+            if (!e.PrevHash.AsSpan().SequenceEqual(prev)) return Broken(Problems.Link);
+            if (!EntryHash(e.PrevHash, e.Seq, e.PayloadHash).AsSpan().SequenceEqual(e.EntryHash)) return Broken(Problems.Entry);
+            if (e.RecordId is not null)
+            {
+                if (RecordCanonical(e, rows) is not { } record) return Broken(Problems.RecordMissing);
+                if (e.RecordHash is null || !Hash(record).AsSpan().SequenceEqual(e.RecordHash)) return Broken(Problems.RecordChanged);
+            }
+            prev = e.EntryHash;
+            expectedSeq++;
+        }
+
+        var lastSeq = expectedSeq - 1;
+        if (head is null ? lastSeq != 0 : head.LastSeq != lastSeq || !head.LastHash.AsSpan().SequenceEqual(prev))
+            return new(false, ordered.Count, lastSeq + 1, Problems.Head);
+        return new(true, ordered.Count, null, null);
+    }
+}

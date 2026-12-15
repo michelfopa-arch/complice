@@ -2,8 +2,9 @@ using Complice.Core.Storage;
 
 namespace Complice.Web.Storage;
 
-/// <summary>A proof file the owner uploaded and that passed <see cref="ProofFile"/>'s checks.</summary>
-public sealed record CheckedUpload(IFormFile File, string Extension, string ContentType);
+/// <summary>A proof file the owner uploaded and that passed <see cref="ProofFile"/>'s checks. <paramref name="Sha256"/>: the
+/// fingerprint of its bytes as uploaded (roadmap #93), kept with a paper signature so a swapped file shows.</summary>
+public sealed record CheckedUpload(IFormFile File, string Extension, string ContentType, byte[] Sha256);
 
 /// <summary>Checks and saves an uploaded proof (training certificate, poster photo) the same way everywhere.</summary>
 public static class ProofUpload
@@ -21,10 +22,16 @@ public static class ProofUpload
         var (check, extension, contentType) = ProofFile.Inspect(file.Length, header);
         return check switch
         {
-            ProofCheck.Ok => (new CheckedUpload(file, extension!, contentType!), null),
+            ProofCheck.Ok => (new CheckedUpload(file, extension!, contentType!, await Sha256Async(file, cancellationToken)), null),
             ProofCheck.TooLarge => (null, "CertificateTooLarge"),
             _ => (null, "CertificateWrongType"),
         };
+    }
+
+    private static async Task<byte[]> Sha256Async(IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var content = file.OpenReadStream();
+        return await System.Security.Cryptography.SHA256.HashDataAsync(content, cancellationToken);
     }
 
     /// <summary>Saves the file under the business's folder and returns its key, the name to show and its type.</summary>

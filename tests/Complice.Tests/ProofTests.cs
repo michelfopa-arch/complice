@@ -27,12 +27,12 @@ public class ProofTests : IAsyncLifetime
 
     private readonly EmployeeData _employees = new(Connections);
     private readonly PolicyData _policies = new(Connections);
-    private readonly ProofData _proof;
+    private readonly SignatureProofData _proof;
     private readonly string _suffix = Guid.NewGuid().ToString("N");
     private readonly List<int> _users = [];
     private readonly List<int> _tenants = [];
 
-    public ProofTests() => _proof = new ProofData(Connections, _policies);
+    public ProofTests() => _proof = new SignatureProofData(Connections, _policies);
 
     public Task InitializeAsync() => Task.CompletedTask;
 
@@ -93,7 +93,7 @@ public class ProofTests : IAsyncLifetime
 
     /// <summary>Signs every pending policy through the link exactly as the signing page does: the text of the policy as
     /// shown (its version or own text, the answers, the business's name, the adoption date, in the language read).</summary>
-    private async Task<int> SignAllAsync(string token, string name, string culture)
+    private async Task<int> SignAllAsync(string token, string name, string culture, bool? employerSignedIn = null)
     {
         var quiz = new PolicyQuiz(Connections);
         var signed = 0;
@@ -107,7 +107,7 @@ public class ProofTests : IAsyncLifetime
             var questions = await quiz.ForTemplateAsync(bundle.JurisdictionCode, policy.TemplateCode);
             var status = await _employees.SignAsync(bundle.TenantId, token, name, culture, text, "203.0.113.7", "Test browser",
                 questions.Count == 0 ? null : questions.ToDictionary(q => q.QuestionCode, q => q.Choices.Single(c => c.IsCorrect).ChoiceCode),
-                policy.AdoptedPolicyId, EmployeeData.HashDocument(text));
+                policy.AdoptedPolicyId, EmployeeData.HashDocument(text), employerSignedIn: employerSignedIn);
             Assert.Equal(SignStatus.Signed, status);
             signed++;
         }
@@ -149,6 +149,10 @@ public class ProofTests : IAsyncLifetime
                 Assert.Equal(culture, signature.Record.Culture);
                 var alone = await _proof.GetAsync(tenantId, signature.Record.AcknowledgmentId, null);
                 Assert.True(alone!.TextMatches);
+                // The journal entry that recorded it (slice 4) is printed on the certificate and the receipt.
+                Assert.NotNull(signature.Journal);
+                Assert.Contains($"Entry {signature.Journal!.Seq} · fingerprint {ProofText.Hex(signature.Journal.EntryHash)}",
+                    Facts(ProofDocument.Build([signature], ProofMode.Receipt, Words("en"), "en", DateTime.UtcNow)));
             }
         }
     }
@@ -177,6 +181,16 @@ public class ProofTests : IAsyncLifetime
         Assert.Empty((await _proof.ForLinkAsync(benToken))!);
         Assert.Single((await _proof.ForLinkAsync(anaToken))!);
         Assert.Null(await _proof.ForLinkAsync(LoginCodes.GenerateLinkToken()));
+
+        // A link shown on the owner's screen, signed in a browser where the employer's account was open: said as such,
+        // never whose device it was.
+        var (_, cleoToken) = await PersonWithLinkAsync(tenantA, userA, "Cleo", "en");
+        await SignAllAsync(cleoToken, "Cleo", "en", employerSignedIn: true);
+        var cleo = Assert.Single((await _proof.ForLinkAsync(cleoToken))!);
+        Assert.True(cleo.Record.EmployerSignedIn);
+        var cleoFacts = Facts(ProofDocument.Build([cleo], ProofMode.Certificate, Words("en"), "en", DateTime.UtcNow));
+        Assert.Contains("The employer's Complice account was open in the browser used to sign. Complice does not know whose device it was.", cleoFacts);
+        Assert.Contains($"Entry {cleo.Journal!.Seq} · fingerprint", cleoFacts);
 
         // Past its date, the link no longer gives the receipt.
         await using (var connection = await Connections.OpenAsync())
@@ -209,6 +223,22 @@ public class ProofTests : IAsyncLifetime
         Assert.Contains("non téléversée", facts);
         Assert.DoesNotContain("Adresse IP", facts);
         Assert.NotNull(content.Sections[0].AnnexText);
+
+        Assert.NotNull(paper.Journal);   // the paper.recorded entry
+
+        // A scan with its fingerprint kept at upload: the certificate prints that one, and says so.
+        var scanHash = ProofText.Hash("scan bytes");
+        var otherId = (await _employees.SaveAsync(tenantId, null, "Noah Roy", null, "Cook", "en")).EmployeeId!.Value;
+        Assert.Equal(SignatureActionStatus.Done, await _employees.RecordPaperSignatureAsync(tenantId, userId,
+            new NewPaperSignature(policyId, otherId, Today, "en", new PaperSignatureFile("t/paper/x.png", "sheet.png", "image/png", scanHash))));
+        var (_, after) = await _employees.SignaturesForPolicyAsync(tenantId, "harassment_policy");
+        var scanned = await _proof.GetAsync(tenantId, null, after.Single(r => r.EmployeeId == otherId).PaperSignatureId);
+        Assert.Contains($"uploaded: sheet.png · SHA-256 of the file computed at upload: {ProofText.Hex(scanHash)}",
+            Facts(ProofDocument.Build([scanned!], ProofMode.Certificate, Words("en"), "en", DateTime.UtcNow)));
+        // Without a kept fingerprint, the file as stored today, and the certificate says which.
+        var old = scanned! with { Record = scanned.Record with { PaperFileHash = null }, ScanSha256Today = "abc" };
+        Assert.Contains("SHA-256 of the file as stored today: abc (no fingerprint was kept",
+            Facts(ProofDocument.Build([old], ProofMode.Certificate, Words("en"), "en", DateTime.UtcNow)));
 
         Assert.True(await _employees.RemovePaperSignatureAsync(tenantId, userId, paperId!.Value));
         Assert.Null(await _proof.GetAsync(tenantId, null, paperId));
@@ -290,7 +320,10 @@ public class ProofTests : IAsyncLifetime
         var shown = new ProofSignature(Record(Signed) with { LinkChannel = "shown", LinkSentTo = null, LinkCreatedBy = "Ana" }, Signed);
         var facts = Facts(ProofDocument.Build([shown], ProofMode.Certificate, Words("en"), "en", DateTime.UtcNow));
         Assert.Contains("through a link shown by Ana (QR code or text message)", facts);
-        Assert.Contains("Complice does not record which device was used to sign.", facts);
+        Assert.Contains("Complice does not record which device was used to sign.", facts);   // before the journal
+        var notOpen = shown with { Record = shown.Record with { EmployerSignedIn = false } };
+        Assert.Contains("The employer's Complice account was not open in the browser used to sign. Complice does not know whose device it was.",
+            Facts(ProofDocument.Build([notOpen], ProofMode.Receipt, Words("en"), "en", DateTime.UtcNow)));
 
         var bytes = ProofText.FileBytes("é\n");
         Assert.Equal([0xC3, 0xA9, 0x0A], bytes);

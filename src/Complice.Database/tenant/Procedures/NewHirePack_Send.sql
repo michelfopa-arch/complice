@@ -53,6 +53,14 @@ BEGIN
     WHERE s.[StepCode] = 'pack_sent'
        OR EXISTS (SELECT 1 FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [JurisdictionCode] = 'ON');
 
+    -- Roadmap #93: the journal records the signing link the pack carries (none when nothing is pending).
+    IF @Pending > 0
+    BEGIN
+        DECLARE @LogDetail NVARCHAR(400) = CONCAT(N'email ', @Pending);
+        EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.sent', @ActorUserId = @ActorUserId,
+            @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = @LogDetail;
+    END;
+
     COMMIT TRANSACTION;
 
     SELECT @Pending AS [Links];

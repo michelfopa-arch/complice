@@ -4,6 +4,7 @@
 -- @AdoptedPolicyIdsJson: [12, 15, 17], the policies as the form showed them. A policy adopted again since (new id)
 -- is no longer in force: the sheet named another version, so the whole sheet is refused (50052).
 -- @Culture: the language of the text the employee read; anything else means the employee's preferred language.
+-- @FileHash (roadmap #93): SHA-256 of the scan as uploaded. Writes one 'paper.recorded' journal entry per policy.
 -- Returns the SheetId and the number of rows inserted.
 -- Errors: 50052 POLICY_NOT_IN_FORCE (no policy given, or one not in force), 50055 SIGNATURE_EMPLOYEE_INVALID,
 -- 50031 DATE_INVALID (before a policy was adopted, or in the future), 50056 ALREADY_SIGNED (a signature already
@@ -17,7 +18,8 @@ CREATE PROCEDURE [tenant].[PaperSignature_RecordSheet]
     @AdoptedPolicyIdsJson NVARCHAR(MAX),
     @FileKey              NVARCHAR(400) = NULL,
     @FileName             NVARCHAR(200) = NULL,
-    @ContentType          VARCHAR(100)  = NULL
+    @ContentType          VARCHAR(100)  = NULL,
+    @FileHash             BINARY(32)    = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -71,10 +73,10 @@ BEGIN
     END;
 
     INSERT INTO [tenant].[PaperSignature]
-        ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedOn], [Culture], [FileKey], [FileName], [ContentType], [RecordedByUserId], [SheetId])
+        ([TenantId], [EmployeeId], [AdoptedPolicyId], [SignedOn], [Culture], [FileKey], [FileName], [ContentType], [FileHash], [RecordedByUserId], [SheetId])
     SELECT @TenantId, @EmployeeId, [AdoptedPolicyId], @SignedOn, @Culture,
            @FileKey, CASE WHEN @FileKey IS NULL THEN NULL ELSE @FileName END, CASE WHEN @FileKey IS NULL THEN NULL ELSE @ContentType END,
-           @ActorUserId, @SheetId
+           CASE WHEN @FileKey IS NULL THEN NULL ELSE @FileHash END, @ActorUserId, @SheetId
     FROM @Policy;
 
     DECLARE @Recorded INT = @@ROWCOUNT;
@@ -91,6 +93,28 @@ BEGIN
     END;
     CLOSE codes;
     DEALLOCATE codes;
+
+    -- Roadmap #93: one journal entry per policy recorded, in the order of the records.
+    DECLARE @PaperSignatureId INT, @AdoptedPolicyId INT, @LogDetail NVARCHAR(400);
+    DECLARE records CURSOR LOCAL FAST_FORWARD FOR
+        SELECT ps.[PaperSignatureId], ps.[AdoptedPolicyId], CONCAT(p.[TemplateCode], N' v' + v.[VersionLabel], N' ', @Culture)
+        FROM [tenant].[PaperSignature] ps
+        JOIN @Policy p ON p.[AdoptedPolicyId] = ps.[AdoptedPolicyId]
+        JOIN [tenant].[AdoptedPolicy] ap ON ap.[TenantId] = @TenantId AND ap.[AdoptedPolicyId] = ps.[AdoptedPolicyId]
+        LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+        WHERE ps.[TenantId] = @TenantId AND ps.[SheetId] = @SheetId
+        ORDER BY ps.[PaperSignatureId];
+    OPEN records;
+    FETCH NEXT FROM records INTO @PaperSignatureId, @AdoptedPolicyId, @LogDetail;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'paper.recorded', @ActorUserId = @ActorUserId,
+            @SubjectKind = 'adopted_policy', @SubjectId = @AdoptedPolicyId, @EmployeeId = @EmployeeId, @Detail = @LogDetail,
+            @RecordKind = 'paper', @RecordId = @PaperSignatureId;
+        FETCH NEXT FROM records INTO @PaperSignatureId, @AdoptedPolicyId, @LogDetail;
+    END;
+    CLOSE records;
+    DEALLOCATE records;
 
     COMMIT TRANSACTION;
 

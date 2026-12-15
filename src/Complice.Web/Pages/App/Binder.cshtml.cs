@@ -15,7 +15,7 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>The inspection binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
+/// <summary>The proof binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing, TrainingOverview training, PosterData posters,
     Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel

@@ -133,13 +133,28 @@
     <value>{0} obligations may apply to businesses like yours</value>
   </data>
   <data name="ObligationsIntro" xml:space="preserve">
-    <value>Based on your answers. Each obligation links to its official source: check it before you act. Information, not legal advice.</value>
+    <value>Based on your answers. Each one says why it is listed and links to its official source: check it before you act. You decide what to do. Information, not legal advice.</value>
   </data>
   <data name="SourcesLabel" xml:space="preserve">
     <value>Official sources:</value>
   </data>
   <data name="SourceInEnglish" xml:space="preserve">
     <value>(in English)</value>
+  </data>
+  <data name="ObligationWhy" xml:space="preserve">
+    <value>Why it is listed: {0}</value>
+  </data>
+  <data name="ObligationWhyAnswer" xml:space="preserve">
+    <value>you answered “{0}” to “{1}”</value>
+  </data>
+  <data name="ObligationWhyEveryEmployer" xml:space="preserve">
+    <value>it may apply to every employer in Ontario</value>
+  </data>
+  <data name="ObligationWhyEveryEmployer__QC" xml:space="preserve">
+    <value>it may apply to every employer in Québec</value>
+  </data>
+  <data name="ObligationWhySource" xml:space="preserve">
+    <value>Official source: {0}</value>
   </data>
   <data name="ReviewEvery" xml:space="preserve">
     <value>review every {0} months</value>
@@ -289,7 +304,7 @@
     <value>Fill in a template, review it and adopt it. Adopting a policy records its obligation as done.</value>
   </data>
   <data name="PolicyRequired" xml:space="preserve">
-    <value>Required, based on your answers</value>
+    <value>May apply, based on your answers</value>
   </data>
   <data name="PolicyNotRequired" xml:space="preserve">
     <value>Not required by your answers</value>
@@ -636,11 +651,20 @@
   <data name="ProofDeviceNotRecorded" xml:space="preserve">
     <value>Not recorded. Complice does not record which device was used to sign.</value>
   </data>
+  <data name="ProofDeviceSignedIn" xml:space="preserve">
+    <value>The employer's Complice account was open in the browser used to sign. Complice does not know whose device it was.</value>
+  </data>
+  <data name="ProofDeviceNotSignedIn" xml:space="preserve">
+    <value>The employer's Complice account was not open in the browser used to sign. Complice does not know whose device it was.</value>
+  </data>
   <data name="ProofScan" xml:space="preserve">
     <value>Signed sheet</value>
   </data>
   <data name="ProofScanYes" xml:space="preserve">
-    <value>uploaded: {0} · SHA-256 of the file as stored today: {1}</value>
+    <value>uploaded: {0} · SHA-256 of the file computed at upload: {1}</value>
+  </data>
+  <data name="ProofScanToday" xml:space="preserve">
+    <value>uploaded: {0} · SHA-256 of the file as stored today: {1} (no fingerprint was kept when this scan was uploaded)</value>
   </data>
   <data name="ProofScanNo" xml:space="preserve">
     <value>not uploaded</value>
@@ -703,7 +727,7 @@
     <value>Staff without email: print the receipt, or show it on screen so the person can photograph it.</value>
   </data>
   <data name="BinderTitle" xml:space="preserve">
-    <value>Workplace compliance binder</value>
+    <value>Proof binder</value>
   </data>
   <data name="BinderPreparedOn" xml:space="preserve">
     <value>Prepared on {0}</value>
@@ -754,7 +778,7 @@
     <value>of</value>
   </data>
   <data name="BinderDownload" xml:space="preserve">
-    <value>Inspection binder (PDF)</value>
+    <value>Proof binder (PDF)</value>
   </data>
   <data name="BinderHint" xml:space="preserve">
     <value>Obligations, policies and signatures in one file, ready to print.</value>
@@ -868,13 +892,13 @@
     <value>The same features as Essentials, for a larger team.</value>
   </data>
   <data name="PlanFeaturePolicies" xml:space="preserve">
-    <value>Every policy template, updated when the law changes</value>
+    <value>Every policy template, each version dated; official sources checked weekly</value>
   </data>
   <data name="PlanFeatureSignatures" xml:space="preserve">
     <value>Employee signatures: email or text message link, QR code or paper</value>
   </data>
   <data name="PlanFeatureBinder" xml:space="preserve">
-    <value>The inspection binder (PDF)</value>
+    <value>The proof binder (PDF)</value>
   </data>
   <data name="PlanFeatureReminders" xml:space="preserve">
     <value>Weekly reminders before reviews are due</value>
@@ -908,6 +932,9 @@
   </data>
   <data name="PurchaseTermsHint" xml:space="preserve">
     <value>To buy a policy once below, tick this box first.</value>
+  </data>
+  <data name="PurchaseTermsFrenchFirst" xml:space="preserve">
+    <value>In Québec the terms are given in French first. In English:</value>
   </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Payments are not set up on this computer yet (scripts/stripe-setup.ps1).</value>
@@ -946,7 +973,7 @@
     <value>Collecting signatures is part of the paid plan.</value>
   </data>
   <data name="PlanRequiredBinder" xml:space="preserve">
-    <value>The inspection binder is part of the paid plan.</value>
+    <value>The proof binder is part of the paid plan.</value>
   </data>
   <data name="NavJobCheck" xml:space="preserve">
     <value>Job posting checker</value>
@@ -1144,7 +1171,7 @@
     <value>Hiring is one rule among many</value>
   </data>
   <data name="JobCheckCtaText" xml:space="preserve">
-    <value>Complice lists the Ontario employment and workplace safety rules that may apply to your business, gives you policy templates to adopt and keeps your inspection binder ready.</value>
+    <value>Complice lists the Ontario employment and workplace safety rules that may apply to your business, gives you policy templates to adopt and keeps your proof binder ready.</value>
   </data>
   <data name="JobCheckCtaButton" xml:space="preserve">
     <value>Try Complice free for 14 days</value>
@@ -1219,7 +1246,7 @@
     <value>See what may apply to your business</value>
   </data>
   <data name="PublicCtaText" xml:space="preserve">
-    <value>Answer a few questions and Complice lists the rules that may apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
+    <value>Answer a few questions and Complice lists the rules that may apply to you, with templates, employee signatures, reminders and a proof binder.</value>
   </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>These pages summarize the rules for information. They are not legal advice: read the official sources for the exact wording.</value>
@@ -1282,7 +1309,7 @@
     <value>Turn this list into a plan</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and an inspection binder ready in one click.</value>
+    <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and a proof binder ready in one click.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Your answers come with you: no need to answer again.</value>
@@ -2146,7 +2173,7 @@
     <value>Signatures</value>
   </data>
   <data name="NavBinder" xml:space="preserve">
-    <value>Inspection binder</value>
+    <value>Proof binder</value>
   </data>
   <data name="DashSeeUnsigned" xml:space="preserve">
     <value>See who has not signed</value>
@@ -2693,6 +2720,12 @@
   </data>
   <data name="LegalTermsTitle" xml:space="preserve">
     <value>Terms of use</value>
+  </data>
+  <data name="LegalFrenchFirst" xml:space="preserve">
+    <value>In Québec, these terms are given in French first, and the French version prevails. The English version is below, at your request.</value>
+  </data>
+  <data name="LegalEnglishVersion" xml:space="preserve">
+    <value>Read the English version</value>
   </data>
   <data name="LegalTermsDescription" xml:space="preserve">
     <value>The terms of use of Complice for Ontario employers: plans, trial, payment, your data, limits of the service.</value>
@@ -3853,9 +3886,6 @@
   </data>
   <data name="ClientsSubscribeButton" xml:space="preserve">
     <value>Subscribe</value>
-  </data>
-  <data name="Tagline__QC" xml:space="preserve">
-    <value>Your workplace compliance sidekick for {0} employers.</value>
   </data>
   <data name="HomeRules__QC" xml:space="preserve">
     <value>See the workplace rules for {0} employers</value>
@@ -5184,7 +5214,7 @@
     <value>In French, written for Québec rules</value>
   </data>
   <data name="CmpUpdates" xml:space="preserve">
-    <value>When the law changes</value>
+    <value>Changes in the law</value>
   </data>
   <data name="CmpSignatures" xml:space="preserve">
     <value>Employee signatures, with proof</value>
@@ -5403,7 +5433,7 @@
     <value>Stop reminder emails</value>
   </data>
   <data name="HomePromise" xml:space="preserve">
-    <value>When the law changes, we publish an updated template and email you what changed and who must sign again. Information and tools, not legal advice.</value>
+    <value>Each week we check the official sources. When a change affects a template, we publish a new version with its date and email you what changed and who is asked to sign again. Information and tools, not legal advice.</value>
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>An email when a template you adopted changes: what changed and who must sign again</value>
@@ -5946,7 +5976,7 @@
     <value>Updated: a template's line [[PolicyWhatChanged|…]] says in a few words what its latest version changed.</value>
   </data>
   <data name="UgPolicyNote3" xml:space="preserve">
-    <value>When the law changes, we publish a new version: the dashboard and an email tell you, and the policy shows [[PolicyAdoptNewVersion|…]]. You see only what changes, your answers are kept, and only the people whose text changed are asked to sign again.</value>
+    <value>Each week we check the official sources. When a change affects a template, we publish a new version with its date: the dashboard and an email tell you, and the policy shows [[PolicyAdoptNewVersion|…]]. You see only what changes, your answers are kept, and only the people whose text changed are asked to sign again.</value>
   </data>
   <data name="UgPolicyNote4" xml:space="preserve">
     <value>Already have a policy of your own? Under [[OwnPoliciesTitle]], click [[OwnPolicyAdd]]: your staff sign it the same way.</value>
@@ -6117,16 +6147,16 @@
     <value>The dashboard and the weekly email warn you when a training is missing or about to expire.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
-    <value>Next, print your inspection binder.</value>
+    <value>Next, print your proof binder.</value>
   </data>
   <data name="UgTrainingShot1" xml:space="preserve">
     <value>One training, with each person's status.</value>
   </data>
   <data name="UgBinderTitle" xml:space="preserve">
-    <value>Your inspection binder and data export</value>
+    <value>Your proof binder and data export</value>
   </data>
   <data name="UgBinderDescription" xml:space="preserve">
-    <value>Print the Complice inspection binder (PDF) with your obligations, policies and signatures, and download all your business's data as a ZIP file.</value>
+    <value>Print the Complice proof binder (PDF) with your obligations, policies and signatures, and download all your business's data as a ZIP file.</value>
   </data>
   <data name="UgBinderPurpose" xml:space="preserve">
     <value>The binder puts your proof in one PDF, ready for an inspection; the export gives you a copy of all your data.</value>

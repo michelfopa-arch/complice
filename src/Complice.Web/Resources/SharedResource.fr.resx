@@ -133,13 +133,28 @@
     <value>{0} obligations peuvent s'appliquer aux entreprises comme la vôtre</value>
   </data>
   <data name="ObligationsIntro" xml:space="preserve">
-    <value>Selon vos réponses. Chaque obligation renvoie à sa source officielle : vérifiez-la avant d'agir. Information, et non avis juridique.</value>
+    <value>Selon vos réponses. Chacune indique pourquoi elle est dans la liste et renvoie à sa source officielle : vérifiez-la avant d'agir. C'est vous qui décidez quoi faire. Information, et non avis juridique.</value>
   </data>
   <data name="SourcesLabel" xml:space="preserve">
     <value>Sources officielles :</value>
   </data>
   <data name="SourceInEnglish" xml:space="preserve">
     <value>(en anglais)</value>
+  </data>
+  <data name="ObligationWhy" xml:space="preserve">
+    <value>Pourquoi elle est dans la liste : {0}</value>
+  </data>
+  <data name="ObligationWhyAnswer" xml:space="preserve">
+    <value>vous avez répondu « {0} » à « {1} »</value>
+  </data>
+  <data name="ObligationWhyEveryEmployer" xml:space="preserve">
+    <value>elle peut s'appliquer à tout employeur de l'Ontario</value>
+  </data>
+  <data name="ObligationWhyEveryEmployer__QC" xml:space="preserve">
+    <value>elle peut s'appliquer à tout employeur du Québec</value>
+  </data>
+  <data name="ObligationWhySource" xml:space="preserve">
+    <value>Source officielle : {0}</value>
   </data>
   <data name="ReviewEvery" xml:space="preserve">
     <value>à réviser tous les {0} mois</value>
@@ -289,7 +304,7 @@
     <value>Remplissez un modèle, relisez-le et adoptez-le. L'adoption d'une politique indique que son obligation est faite.</value>
   </data>
   <data name="PolicyRequired" xml:space="preserve">
-    <value>Obligatoire selon vos réponses</value>
+    <value>Peut s'appliquer selon vos réponses</value>
   </data>
   <data name="PolicyNotRequired" xml:space="preserve">
     <value>Pas une obligation selon vos réponses</value>
@@ -636,11 +651,20 @@
   <data name="ProofDeviceNotRecorded" xml:space="preserve">
     <value>Non enregistré. Complice n'enregistre pas l'appareil utilisé pour signer.</value>
   </data>
+  <data name="ProofDeviceSignedIn" xml:space="preserve">
+    <value>Le compte Complice de l'entreprise était ouvert dans le navigateur utilisé pour signer. Complice ne sait pas à qui appartenait l'appareil.</value>
+  </data>
+  <data name="ProofDeviceNotSignedIn" xml:space="preserve">
+    <value>Le compte Complice de l'entreprise n'était pas ouvert dans le navigateur utilisé pour signer. Complice ne sait pas à qui appartenait l'appareil.</value>
+  </data>
   <data name="ProofScan" xml:space="preserve">
     <value>Feuille signée</value>
   </data>
   <data name="ProofScanYes" xml:space="preserve">
-    <value>téléversée : {0} · SHA-256 du fichier tel qu'il est conservé aujourd'hui : {1}</value>
+    <value>téléversée : {0} · SHA-256 du fichier calculé au téléversement : {1}</value>
+  </data>
+  <data name="ProofScanToday" xml:space="preserve">
+    <value>téléversée : {0} · SHA-256 du fichier tel qu'il est conservé aujourd'hui : {1} (aucune empreinte n'a été conservée au téléversement de cette copie)</value>
   </data>
   <data name="ProofScanNo" xml:space="preserve">
     <value>non téléversée</value>
@@ -703,7 +727,7 @@
     <value>Personnel sans courriel : imprimez le reçu ou affichez-le à l'écran pour que la personne le photographie.</value>
   </data>
   <data name="BinderTitle" xml:space="preserve">
-    <value>Cahier de conformité en milieu de travail</value>
+    <value>Cahier de preuves</value>
   </data>
   <data name="BinderPreparedOn" xml:space="preserve">
     <value>Préparé le {0}</value>
@@ -754,7 +778,7 @@
     <value>de</value>
   </data>
   <data name="BinderDownload" xml:space="preserve">
-    <value>Cahier d&apos;inspection (PDF)</value>
+    <value>Cahier de preuves (PDF)</value>
   </data>
   <data name="BinderHint" xml:space="preserve">
     <value>Obligations, politiques et signatures dans un seul fichier, prêt à imprimer.</value>
@@ -868,13 +892,13 @@
     <value>Les mêmes fonctionnalités qu'Essentiel, pour une équipe plus grande.</value>
   </data>
   <data name="PlanFeaturePolicies" xml:space="preserve">
-    <value>Tous les modèles de politiques, mis à jour quand la loi change</value>
+    <value>Tous les modèles de politiques, chaque version datée; sources officielles vérifiées chaque semaine</value>
   </data>
   <data name="PlanFeatureSignatures" xml:space="preserve">
     <value>Signatures du personnel : lien par courriel ou par texto, code QR ou papier</value>
   </data>
   <data name="PlanFeatureBinder" xml:space="preserve">
-    <value>Le cahier d&apos;inspection (PDF)</value>
+    <value>Le cahier de preuves (PDF)</value>
   </data>
   <data name="PlanFeatureReminders" xml:space="preserve">
     <value>Rappels hebdomadaires avant les révisions</value>
@@ -908,6 +932,9 @@
   </data>
   <data name="PurchaseTermsHint" xml:space="preserve">
     <value>Pour acheter une politique une seule fois ci-dessous, cochez d'abord cette case.</value>
+  </data>
+  <data name="PurchaseTermsFrenchFirst" xml:space="preserve">
+    <value>Au Québec, les conditions sont d'abord remises en français. En anglais :</value>
   </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Les paiements ne sont pas encore configurés sur cet ordinateur (scripts/stripe-setup.ps1).</value>
@@ -946,7 +973,7 @@
     <value>La collecte de signatures fait partie de l&apos;abonnement payant.</value>
   </data>
   <data name="PlanRequiredBinder" xml:space="preserve">
-    <value>Le cahier d&apos;inspection fait partie de l&apos;abonnement payant.</value>
+    <value>Le cahier de preuves fait partie de l'abonnement payant.</value>
   </data>
   <data name="NavJobCheck" xml:space="preserve">
     <value>Vérifier une offre d&apos;emploi</value>
@@ -1144,7 +1171,7 @@
     <value>L&apos;embauche n&apos;est qu&apos;une règle parmi d&apos;autres</value>
   </data>
   <data name="JobCheckCtaText" xml:space="preserve">
-    <value>Complice dresse la liste des règles ontariennes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à votre entreprise, vous fournit des modèles de politiques à adopter et garde votre cahier d&apos;inspection à jour.</value>
+    <value>Complice dresse la liste des règles ontariennes d'emploi et de santé-sécurité qui peuvent s'appliquer à votre entreprise, vous fournit des modèles de politiques à adopter et garde votre cahier de preuves prêt.</value>
   </data>
   <data name="JobCheckCtaButton" xml:space="preserve">
     <value>Essayez Complice gratuitement pendant 14 jours</value>
@@ -1219,7 +1246,7 @@
     <value>Voyez ce qui peut s&apos;appliquer à votre entreprise</value>
   </data>
   <data name="PublicCtaText" xml:space="preserve">
-    <value>Répondez à quelques questions et Complice dresse la liste des règles qui peuvent s&apos;appliquer à vous, avec des modèles, la signature du personnel, des rappels et un cahier d&apos;inspection.</value>
+    <value>Répondez à quelques questions et Complice dresse la liste des règles qui peuvent s'appliquer à vous, avec des modèles, la signature du personnel, des rappels et un cahier de preuves.</value>
   </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>Ces pages résument les règles à titre informatif. Elles ne constituent pas un avis juridique : consultez les sources officielles pour le libellé exact.</value>
@@ -1282,7 +1309,7 @@
     <value>Transformez cette liste en plan</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature du personnel, rappels avant chaque révision et un cahier d&apos;inspection prêt en un clic.</value>
+    <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature du personnel, rappels avant chaque révision et un cahier de preuves prêt en un clic.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
@@ -2146,7 +2173,7 @@
     <value>Signatures</value>
   </data>
   <data name="NavBinder" xml:space="preserve">
-    <value>Cahier d'inspection</value>
+    <value>Cahier de preuves</value>
   </data>
   <data name="DashSeeUnsigned" xml:space="preserve">
     <value>Voir qui n'a pas encore signé</value>
@@ -2693,6 +2720,12 @@
   </data>
   <data name="LegalTermsTitle" xml:space="preserve">
     <value>Conditions d&apos;utilisation</value>
+  </data>
+  <data name="LegalFrenchFirst" xml:space="preserve">
+    <value>Au Québec, ces conditions sont d'abord remises en français, et la version française prévaut. La version anglaise suit, à votre demande.</value>
+  </data>
+  <data name="LegalEnglishVersion" xml:space="preserve">
+    <value>Lire la version anglaise</value>
   </data>
   <data name="LegalTermsDescription" xml:space="preserve">
     <value>Les conditions d&apos;utilisation de Complice pour les employeurs de l&apos;Ontario : forfaits, essai, paiement, vos données, limites du service.</value>
@@ -3854,9 +3887,6 @@
   <data name="ClientsSubscribeButton" xml:space="preserve">
     <value>S'abonner</value>
   </data>
-  <data name="Tagline__QC" xml:space="preserve">
-    <value>Votre complice en conformité pour les employeurs du {0}.</value>
-  </data>
   <data name="HomeRules__QC" xml:space="preserve">
     <value>Voir les règles du travail pour les employeurs du {0}</value>
   </data>
@@ -4281,7 +4311,7 @@
     <value>Logo</value>
   </data>
   <data name="LogoHint" xml:space="preserve">
-    <value>Votre logo paraît en haut de vos politiques, sur les pages où le personnel signe et sur la couverture de votre cahier d'inspection. Un fichier PNG ou JPEG d'au plus {0} Mo.</value>
+    <value>Votre logo paraît en haut de vos politiques, sur les pages où le personnel signe et sur la couverture de votre cahier de preuves. Un fichier PNG ou JPEG d'au plus {0} Mo.</value>
   </data>
   <data name="LogoAlt" xml:space="preserve">
     <value>Logo de {0}</value>
@@ -4317,7 +4347,7 @@
     <value>Vos propres politiques</value>
   </data>
   <data name="OwnPoliciesIntro" xml:space="preserve">
-    <value>Vous avez déjà votre propre politique? Ajoutez-la ici. Le personnel la signe au moyen d'un lien, comme les autres, et elle s'ajoute à votre cahier d'inspection et à la trousse d'accueil.</value>
+    <value>Vous avez déjà votre propre politique? Ajoutez-la ici. Le personnel la signe au moyen d'un lien, comme les autres, et elle s'ajoute à votre cahier de preuves et à la trousse d'accueil.</value>
   </data>
   <data name="OwnPoliciesNone" xml:space="preserve">
     <value>Vous n'avez pas encore ajouté de politique à vous.</value>
@@ -4386,7 +4416,7 @@
     <value>Retirer cette politique</value>
   </data>
   <data name="OwnPolicyRemoveIntro" xml:space="preserve">
-    <value>Elle sort de vos politiques en vigueur, de votre cahier d'inspection et de la trousse d'accueil. Les signatures passées restent dans vos dossiers.</value>
+    <value>Elle sort de vos politiques en vigueur, de votre cahier de preuves et de la trousse d'accueil. Les signatures passées restent dans vos dossiers.</value>
   </data>
   <data name="OwnPolicyRemoveButton" xml:space="preserve">
     <value>Retirer la politique</value>
@@ -4524,7 +4554,7 @@
     <value>L'essai gratuit de {0} se termine le {1}.</value>
   </data>
   <data name="TrialEndingFree" xml:space="preserve">
-    <value>Ensuite, le forfait gratuit conserve votre liste d'obligations et une politique. Les liens de signature, les rappels, le cahier d'inspection et vos autres politiques exigent un forfait payant.</value>
+    <value>Ensuite, le forfait gratuit conserve votre liste d'obligations et une politique. Les liens de signature, les rappels, le cahier de preuves et vos autres politiques exigent un forfait payant.</value>
   </data>
   <data name="TrialEndingButton" xml:space="preserve">
     <value>Voir les forfaits</value>
@@ -5184,7 +5214,7 @@
     <value>En français, rédigé pour les règles du Québec</value>
   </data>
   <data name="CmpUpdates" xml:space="preserve">
-    <value>Quand la loi change</value>
+    <value>Changements dans la loi</value>
   </data>
   <data name="CmpSignatures" xml:space="preserve">
     <value>Signatures du personnel, avec preuve</value>
@@ -5403,7 +5433,7 @@
     <value>Ne plus recevoir les courriels de rappel</value>
   </data>
   <data name="HomePromise" xml:space="preserve">
-    <value>Quand la loi change, nous publions un modèle mis à jour et vous écrivons pour dire ce qui a changé et qui doit signer de nouveau. De l'information et des outils, pas des conseils juridiques.</value>
+    <value>Chaque semaine, nous consultons les sources officielles. Quand un changement touche un modèle, nous publions une nouvelle version datée et vous écrivons pour dire ce qui a changé et qui est invité à signer de nouveau. De l'information et des outils, pas des conseils juridiques.</value>
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>Un courriel quand un modèle adopté change : ce qui a changé et qui doit signer de nouveau</value>
@@ -5733,7 +5763,7 @@
     <value>Après votre première connexion, la page [[BusinessSetupTitle]] s'ouvre d'elle-même.</value>
   </data>
   <data name="UgSetupStep2" xml:space="preserve">
-    <value>Tapez le nom de votre entreprise sous [[BusinessNameLabel]]. Il paraît sur vos politiques et votre cahier d'inspection.</value>
+    <value>Tapez le nom de votre entreprise sous [[BusinessNameLabel]]. Il paraît sur vos politiques et votre cahier de preuves.</value>
   </data>
   <data name="UgSetupStep3" xml:space="preserve">
     <value>Répondez à chaque question. Sous chacune, [[WhyWeAsk]] explique ce que votre réponse change.</value>
@@ -5946,7 +5976,7 @@
     <value>Mise à jour : la ligne [[PolicyWhatChanged|…]] d'un modèle résume en quelques mots ce que sa dernière version a changé.</value>
   </data>
   <data name="UgPolicyNote3" xml:space="preserve">
-    <value>Quand la loi change, nous publions une nouvelle version : le tableau de bord et un courriel vous en avisent, et la politique affiche [[PolicyAdoptNewVersion|…]]. Vous voyez seulement ce qui change, vos réponses sont conservées, et seules les personnes dont le texte a changé doivent signer de nouveau.</value>
+    <value>Chaque semaine, nous consultons les sources officielles. Quand un changement touche un modèle, nous publions une nouvelle version datée : le tableau de bord et un courriel vous en avisent, et la politique affiche [[PolicyAdoptNewVersion|…]]. Vous voyez seulement ce qui change, vos réponses sont conservées, et seules les personnes dont le texte a changé sont invitées à signer de nouveau.</value>
   </data>
   <data name="UgPolicyNote4" xml:space="preserve">
     <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon.</value>
@@ -6117,16 +6147,16 @@
     <value>Le tableau de bord et le courriel hebdomadaire vous avertissent quand une formation manque ou expire bientôt.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
-    <value>Imprimez ensuite votre cahier d'inspection.</value>
+    <value>Imprimez ensuite votre cahier de preuves.</value>
   </data>
   <data name="UgTrainingShot1" xml:space="preserve">
     <value>Une formation, avec le statut de chaque personne.</value>
   </data>
   <data name="UgBinderTitle" xml:space="preserve">
-    <value>Votre cahier d'inspection et l'exportation des données</value>
+    <value>Votre cahier de preuves et l'exportation des données</value>
   </data>
   <data name="UgBinderDescription" xml:space="preserve">
-    <value>Imprimez le cahier d'inspection de Complice (PDF) avec vos obligations, politiques et signatures, et téléchargez toutes les données de l'entreprise en ZIP.</value>
+    <value>Imprimez le cahier de preuves de Complice (PDF) avec vos obligations, politiques et signatures, et téléchargez toutes les données de l'entreprise en ZIP.</value>
   </data>
   <data name="UgBinderPurpose" xml:space="preserve">
     <value>Le cahier réunit vos preuves dans un PDF, prêt pour une inspection; l'exportation vous donne une copie de toutes vos données.</value>

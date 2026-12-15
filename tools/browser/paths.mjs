@@ -454,7 +454,36 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
   const dashboard = await page.locator('main').innerText();
   check(dashboard.includes(quebecBusiness), 'the Québec dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/francization"]').count() > 0, 'the Québec dashboard (25-49 employees) does not list francization');
+  // Roadmap #94: each item says why it is listed (the answer that triggered it) and links to its official source.
+  const why = page.locator('main [data-why]');
+  check(await why.count() >= 5, 'the Québec dashboard items do not say why they are listed');
+  const francizationWhy = squash(await page.locator('main .list-group-item', { has: page.locator('a[href*="/app/obligation/francization"]') }).locator('[data-why]').innerText());
+  check(/^Pourquoi elle est dans la liste\s: vous avez répondu «\s25 à 49\s»/.test(francizationWhy), `the francization why line reads "${francizationWhy}"`);
+  check(await page.locator('main [data-why] a[href^="https://"]').count() >= 5, 'the why lines do not link to official sources');
 });
+
+// Roadmap #94 (Charter of the French language s. 55): on the Québec site the English terms page gives the French text
+// first, the English one only when asked; the purchase box is in French first. The Ontario page is unchanged.
+step('Québec: the terms are given in French first', async () => {
+  const terms = await open(quebecOwner.context, '/en/terms');
+  check(await terms.locator('[data-french-first]').count() === 1, 'the Québec English terms page does not say the French version comes first');
+  const french = squash(await terms.locator('main div[lang="fr"]').first().innerText());
+  check(french.includes('Droit applicable'), 'the Québec English terms page does not show the French terms first');
+  const english = terms.locator('details[data-english-version]');
+  check(await english.count() === 1 && !(await english.evaluate(d => d.open)), 'the English terms are not folded on the Québec site');
+  check(await terms.locator('[id="liability"]').count() === 1, 'the liability anchor appears twice');
+  const disclaimer = await open(quebecOwner.context, '/en/disclaimer');
+  check(await disclaimer.locator('main div[lang="fr"]').count() === 1, 'the Québec English disclaimer does not show the French text first');
+  const ontario = await open(visitor, '/en/terms');
+  check(await ontario.locator('[data-french-first]').count() === 0 && (await ontario.locator('main').innerText()).includes('Governing law'), 'the Ontario terms changed');
+  const billing = lastPage = quebecOwner.context.pages()[0];
+  await billing.goto('/en/app/billing', { waitUntil: 'domcontentloaded' });
+  const box = billing.locator('label [data-french-first]').first();
+  if (await box.count()) {
+    check((await box.innerText()).startsWith('Je comprends'), 'the Québec purchase box is not in French first');
+    check(await box.locator('a[href="/fr/terms"]').count() === 1, 'the Québec purchase box does not link to the French terms');
+  }
+}, ['Québec site: French first, Québec rules and sign-up']);
 
 // Roadmap #29: a Québec business adopts Québec's harassment policy and, at 25-49 employees, the prevention program.
 // A list typed one item a line in a big box prints one item a line.
@@ -769,7 +798,8 @@ step('Partner pages, pricing and Québec law updates', async () => {
 // privacy policy template and the Law 25 guide.
 step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   const terms = await (await open(quebecOwner.context, '/en/terms')).locator('main').innerText();
-  check(terms.includes('courts of Québec') && terms.includes('French version prevails'), 'the Québec terms do not follow Québec law with French prevailing');
+  // Roadmap #94: the English page shows the French text first (the English one folded).
+  check(terms.includes('tribunaux du Québec') && terms.includes('French version prevails'), 'the Québec terms do not follow Québec law with French prevailing');
   const privacy = await (await open(quebecOwner.context, '/fr/privacy')).locator('main').innerText();
   check(privacy.includes('Commission d’accès à l’information') || privacy.includes("Commission d'accès à l'information"), 'the Québec privacy page does not name the CAI');
 
@@ -1492,7 +1522,7 @@ step('Calendar feed and download', async () => {
   check((await (await fetchAs(owner.context, download, 'text/calendar')).text()).includes('BEGIN:VEVENT'), 'the download has no events');
 }, ['Sign up and set up the business']);
 
-step('Download the compliance binder', async () => {
+step('Download the proof binder', async () => {
   const response = await fetchAs(owner.context, '/en/app/binder', 'application/pdf');
   const body = await response.body();
   check(body.subarray(0, 5).toString() === '%PDF-' && body.length > 5000, `the binder is ${body.length} bytes`);

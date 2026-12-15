@@ -28,6 +28,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
         services.AddSingleton<TeamData>();
+        services.AddSingleton<Complice.Core.Proof.ProofData>();
         services.AddSingleton<PracticeData>();
         services.AddSingleton<Complice.Core.Complaints.ComplaintData>();
         services.AddSingleton<Complice.Core.Privacy.IncidentData>();
@@ -54,7 +55,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<TrainingOverview>();
         services.AddSingleton<EmployeeData>();
         services.AddSingleton<NewHireData>();
-        services.AddSingleton<Proof.ProofData>();
+        services.AddSingleton<Proof.SignatureProofData>();
         services.AddSingleton<ReminderData>();
         services.AddSingleton<StaffReminderData>();
         services.AddSingleton<BillingData>();

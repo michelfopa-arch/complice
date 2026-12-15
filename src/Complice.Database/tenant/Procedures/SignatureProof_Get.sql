@@ -7,7 +7,10 @@
 -- text signed (Complice.Core.Proof.ProofText) and checks it against DocumentHash before printing it.
 -- Link*: how the link reached the person (Channel, the address it was emailed to, who made it, a name or NULL);
 -- LinkIsShown covers links made before #87 (Channel NULL). Paper*: the sheet's date, who recorded it and when, and
--- the scan's key and name, if uploaded.
+-- the scan's key and name, if uploaded, and its SHA-256 computed at upload (PaperFileHash; NULL before slice 4).
+-- Journal*: the journal entry that recorded the signature (policy.signed or paper.recorded, tenant.ActivityLog): its
+-- number and fingerprint; NULL for signatures made before the journal. EmployerSignedIn: for policy.signed, whether
+-- the signing browser was also signed in to Complice as a user of this business.
 CREATE PROCEDURE [tenant].[SignatureProof_Get]
     @TenantId         INT,
     @AcknowledgmentId INT = NULL,
@@ -21,7 +24,8 @@ BEGIN
            [AdoptedPolicyId], [TemplateCode], [TemplateVersionId], [VersionLabel], [ValuesJson], [AdoptedOn], [OwnPolicyId],
            [TitleEn], [TitleFr], [BodyEn], [BodyFr], [SignedUtc], [Culture], [TypedName], [DocumentHash], [IpAddress], [UserAgent],
            [QuizJson], [SigningTokenId], [LinkChannel], [LinkIsShown], [LinkSentTo], [LinkCreatedUtc], [LinkCreatedBy],
-           [PaperRecordedUtc], [PaperRecordedBy], [PaperFileKey], [PaperFileName]
+           [PaperRecordedUtc], [PaperRecordedBy], [PaperFileKey], [PaperFileName], [PaperFileHash],
+           j.[Seq] AS [JournalSeq], j.[EntryHash] AS [JournalEntryHash], j.[EmployerSignedIn]
     FROM (
         SELECT k.[AcknowledgmentId], CAST(NULL AS INT) AS [PaperSignatureId], k.[EmployeeId],
                e.[FullName] AS [EmployeeName], e.[Email] AS [EmployeeEmail], tn.[LegalName], tn.[JurisdictionCode],
@@ -33,7 +37,8 @@ BEGIN
                k.[SigningTokenId], tok.[Channel] AS [LinkChannel], tok.[IsShownLink] AS [LinkIsShown], tok.[SentTo] AS [LinkSentTo],
                tok.[CreatedUtc] AS [LinkCreatedUtc], lu.[DisplayName] AS [LinkCreatedBy],
                CAST(NULL AS DATETIME2(0)) AS [PaperRecordedUtc], CAST(NULL AS NVARCHAR(200)) AS [PaperRecordedBy],
-               CAST(NULL AS NVARCHAR(400)) AS [PaperFileKey], CAST(NULL AS NVARCHAR(200)) AS [PaperFileName]
+               CAST(NULL AS NVARCHAR(400)) AS [PaperFileKey], CAST(NULL AS NVARCHAR(200)) AS [PaperFileName],
+               CAST(NULL AS BINARY(32)) AS [PaperFileHash]
         FROM [tenant].[Acknowledgment] k
         JOIN [tenant].[Employee] e ON e.[TenantId] = @TenantId AND e.[EmployeeId] = k.[EmployeeId]
         JOIN [tenant].[Tenant] tn ON tn.[TenantId] = @TenantId
@@ -55,7 +60,7 @@ BEGIN
                a.[BodyEn], a.[BodyFr],
                CAST(p.[SignedOn] AS DATETIME2(0)), p.[Culture], NULL, NULL, NULL, NULL, NULL,
                NULL, NULL, NULL, NULL, NULL, NULL,
-               p.[RecordedUtc], u.[DisplayName], p.[FileKey], p.[FileName]
+               p.[RecordedUtc], u.[DisplayName], p.[FileKey], p.[FileName], p.[FileHash]
         FROM [tenant].[PaperSignature] p
         JOIN [tenant].[Employee] e ON e.[TenantId] = @TenantId AND e.[EmployeeId] = p.[EmployeeId]
         JOIN [tenant].[Tenant] tn ON tn.[TenantId] = @TenantId
@@ -65,5 +70,11 @@ BEGIN
         LEFT JOIN [auth].[AppUser] u ON u.[UserId] = p.[RecordedByUserId]
         WHERE p.[TenantId] = @TenantId AND p.[PaperSignatureId] = @PaperSignatureId AND p.[RemovedUtc] IS NULL
     ) s
+    OUTER APPLY (SELECT TOP (1) l.[Seq], l.[EntryHash], l.[EmployerSignedIn]
+                 FROM [tenant].[ActivityLog] l
+                 WHERE l.[TenantId] = @TenantId
+                   AND ((s.[AcknowledgmentId] IS NOT NULL AND l.[Action] = 'policy.signed' AND l.[RecordId] = s.[AcknowledgmentId])
+                     OR (s.[PaperSignatureId] IS NOT NULL AND l.[Action] = 'paper.recorded' AND l.[RecordId] = s.[PaperSignatureId]))
+                 ORDER BY l.[Seq]) j
     ORDER BY [SignedUtc], [AcknowledgmentId];
 END;

@@ -33,9 +33,14 @@ public partial class HomeMessageTests
     private static readonly string[] PortalKeys =
         ["PrPortalTitle", "PrPortalText", "PrPortalSourceCcohs", "PrPortalSourceWsib", "PrPortalAngleQuestion", "PrPortalAngle", "PrPortalOwnPolicyLink"];
 
-    // No compliance promise, no measured-time claim we cannot back, no AI claim (docs/marketing).
-    [GeneratedRegex(@"\b(compliant|compliance|conforme|conformité|100 ?%|guarantee|garanti|required|obligatoires?|minutes?|AI|IA|intelligence)\b", RegexOptions.IgnoreCase)]
+    // No compliance promise, no measured-time claim we cannot back, no AI claim (docs/marketing), and since roadmap #94
+    // neither the old binder names, the old tagline nor the promise to follow every change of the law.
+    [GeneratedRegex(@"\b(compliant|compliance|conforme|conformité|100 ?%|guarantee|garanti|required|obligatoires?|minutes?|AI|IA|intelligence|compliance binder|inspection binder|cahier de conformité|cahier d.inspection|sidekick|complice en conformité|(updated|up to date) when the law changes|(mis )?à jour quand la loi change)\b", RegexOptions.IgnoreCase)]
     private static partial Regex Forbidden();
+
+    // Roadmap #94 (legal checker 2026-12-15): words retired everywhere a user can read them.
+    [GeneratedRegex(@"(compliance binder|inspection binder|cahier de conformité|cahier d.inspection|sidekick|complice en conformité|(updated|up to date) when the law changes|(mis )?à jour quand la loi change)", RegexOptions.IgnoreCase)]
+    private static partial Regex Retired();
 
     [Fact]
     public void The_home_page_shows_the_new_message_with_the_price_and_trial_from_the_code()
@@ -77,6 +82,23 @@ public partial class HomeMessageTests
         }
         Assert.Contains("25", Shown(texts, "HomeGetPolicies", "QC"));   // Law 25 / Loi 25 on the Québec site
         Assert.Contains(file.Contains(".fr.") ? "violence au travail" : "workplace violence", Shown(texts, "HomeGetPolicies", "ON"));
+    }
+
+    [Fact]
+    public void The_retired_binder_names_tagline_and_law_promise_never_come_back()
+    {
+        foreach (var file in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
+        {
+            var texts = Texts(file);
+            foreach (var (key, text) in texts) Assert.False(Retired().IsMatch(text), $"{file} {key}: {text}");
+            Assert.False(texts.ContainsKey("Tagline__QC"));
+            Assert.DoesNotMatch(Forbidden(), texts["HomePromise"]);
+            Assert.DoesNotMatch(Forbidden(), texts["PlanFeaturePolicies"]);
+        }
+        Assert.Equal("Cahier de preuves", Texts("SharedResource.fr.resx")["BinderTitle"]);   // the PDF title
+        Assert.Equal("Proof binder", Texts("SharedResource.resx")["BinderTitle"]);
+        var pages = Directory.GetFiles(Path.Combine(Root(), "src", "Complice.Web", "Pages"), "*.cshtml", SearchOption.AllDirectories);
+        foreach (var page in pages) Assert.False(Retired().IsMatch(File.ReadAllText(page)), $"{Path.GetFileName(page)} uses retired wording");
     }
 
     [Fact]

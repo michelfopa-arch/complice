@@ -67,6 +67,22 @@ BEGIN
     SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
     FROM @Request;
 
+    -- Roadmap #93: one journal entry per person, with the number of policies the link covers.
+    DECLARE @EmployeeId INT, @LogDetail NVARCHAR(400);
+    DECLARE sent CURSOR LOCAL FAST_FORWARD FOR
+        SELECT r.[EmployeeId], CONCAT(N'email ', (SELECT COUNT(*) FROM @Pending p WHERE p.[EmployeeId] = r.[EmployeeId]))
+        FROM @Request r ORDER BY r.[EmployeeId];
+    OPEN sent;
+    FETCH NEXT FROM sent INTO @EmployeeId, @LogDetail;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.sent', @ActorUserId = @ActorUserId,
+            @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = @LogDetail;
+        FETCH NEXT FROM sent INTO @EmployeeId, @LogDetail;
+    END;
+    CLOSE sent;
+    DEALLOCATE sent;
+
     COMMIT TRANSACTION;
 
     SELECT COUNT(*) AS [Queued] FROM @Request;

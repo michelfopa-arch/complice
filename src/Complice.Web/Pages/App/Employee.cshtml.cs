@@ -21,7 +21,7 @@ namespace Complice.Web.Pages.App;
 /// </summary>
 public class EmployeeModel(
     EmployeeData employees, BusinessData business, TrainingData training, NewHireData newHires, PolicyData policies,
-    ObligationData obligations, OutboxSignal outbox, ProofData proof, Complice.Core.Storage.IFileStore files,
+    ObligationData obligations, OutboxSignal outbox, SignatureProofData proof, Complice.Core.Storage.IFileStore files,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "EmployeeMessage";

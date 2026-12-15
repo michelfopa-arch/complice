@@ -79,6 +79,8 @@ public class TenantIsolationTests : IAsyncLifetime
             await connection.ExecuteAsync("""
                 UPDATE auth.AppUser SET TenantId = NULL WHERE TenantId = @TenantId;
                 EXEC sp_set_session_context N'TenantId', @TenantId;
+                DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
                 DELETE FROM tenant.NewHireStep WHERE TenantId = @TenantId;
                 DELETE FROM tenant.PosterRecord WHERE TenantId = @TenantId;
                 DELETE FROM tenant.TrainingRecord WHERE TenantId = @TenantId;
@@ -197,6 +199,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["ops.PolicyUpdateEmail"] = "the reminder worker sends the policy update notices for every business (roadmap #72)",
         ["ops.TrialExtension"] = "the trial email worker reads it for every business; the admin page's activity",
         ["ops.TenantClosure"] = "outlives the business it records",
+        ["ops.ProofChainHead"] = "only ids and hashes of each business's journal; the nightly sealed copy reads every business (roadmap #93)",
     };
 
     [Fact]

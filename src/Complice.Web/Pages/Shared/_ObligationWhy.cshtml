@@ -1,0 +1,18 @@
+@model Complice.Core.Rules.Obligation
+@* Roadmap #94: one short line saying why an obligation is listed, built from the rule's conditions and the answers
+   that match them (rules.Obligation_Evaluate*, result 3), with its first official source. No text per obligation:
+   a rule without conditions may apply to every employer of the province. The owner decides what to do. *@
+@{
+    var culture = Cultures.Current(Context);
+    var why = Model.Reasons.Count == 0
+        ? T["ObligationWhyEveryEmployer"].Value
+        : string.Join("; ", Model.Reasons.Select(r => T["ObligationWhyAnswer", r.Option(culture), r.Question(culture)].Value));
+    var source = Model.Sources.FirstOrDefault();
+}
+<div class="small obligation-why" data-why>
+    @T["ObligationWhy", why]
+    @if (source is not null)
+    {
+        @(" · ")<a class="position-relative z-2" href="@source.Url(culture)" target="_blank" rel="noopener">@T["ObligationWhySource", source.Title(culture)]</a>
+    }
+</div>

@@ -29,7 +29,7 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 /// owner can show one person's link to copy or scan, or record a signature made on paper.</summary>
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
-    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.ProofData proof,
+    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.SignatureProofData proof,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
@@ -158,7 +158,7 @@ public class PolicyDocumentModel(
         {
             var profile = await business.GetAsync(tenantId, cancellationToken);
             var (key, name, contentType) = await ProofUpload.SaveAsync(upload, files, profile!.PublicId, PaperFolder, cancellationToken);
-            sheet = new PaperSignatureFile(key, name, contentType);
+            sheet = new PaperSignatureFile(key, name, contentType, upload.Sha256);
         }
 
         var status = await employees.RecordPaperSignatureAsync(tenantId, UserClaims.UserId(User),

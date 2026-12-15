@@ -6,7 +6,9 @@
 --               rule's DueOn when the work was done more than a year before that deadline
 --   changed     marked done under an older version of the rule (AD-6): check it again
 -- DueOn: for an obligation not done yet, the rule's deadline, if it has one.
--- Result 1: obligations. Result 2: their sources. Reads tenant rows, so Row-Level Security applies.
+-- Result 1: obligations. Result 2: their sources. Result 3: why each one appears (roadmap #94): the saved answers that
+-- match its conditions, with the question and answer texts; without a row it may apply to every employer.
+-- Reads tenant rows, so Row-Level Security applies.
 CREATE PROCEDURE [rules].[Obligation_EvaluateForTenant]
     @TenantId INT,
     @AsOf     DATE = NULL
@@ -69,4 +71,15 @@ BEGIN
     FROM @Applicable a
     JOIN [rules].[ObligationSource] s ON s.[ObligationId] = a.[ObligationId]
     ORDER BY s.[ObligationId], s.[SortOrder];
+
+    SELECT c.[ObligationId], c.[QuestionCode], q.[SortOrder] AS [QuestionOrder], q.[TextEn] AS [QuestionEn], q.[TextFr] AS [QuestionFr],
+           c.[OptionCode], o.[SortOrder] AS [OptionOrder], o.[LabelEn] AS [OptionEn], o.[LabelFr] AS [OptionFr]
+    FROM @Applicable a
+    JOIN [rules].[ObligationCondition] c ON c.[ObligationId] = a.[ObligationId]
+    JOIN [tenant].[TenantProfileAnswer] ans
+        ON ans.[TenantId] = @TenantId AND ans.[QuestionCode] = c.[QuestionCode] AND ans.[OptionCode] = c.[OptionCode]
+    JOIN [rules].[ProfileQuestion] q ON q.[JurisdictionCode] = c.[JurisdictionCode] AND q.[QuestionCode] = c.[QuestionCode]
+    JOIN [rules].[ProfileOption] o
+        ON o.[JurisdictionCode] = c.[JurisdictionCode] AND o.[QuestionCode] = c.[QuestionCode] AND o.[OptionCode] = c.[OptionCode]
+    ORDER BY c.[ObligationId], q.[SortOrder];
 END;

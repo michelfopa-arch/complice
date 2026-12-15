@@ -75,6 +75,21 @@ BEGIN
     IF @First > 0 EXEC [ops].[Usage_Count] @EventCode = 'remind.staff', @JurisdictionCode = @JurisdictionCode, @Detail = '3d', @Count = @First;
     IF @Second > 0 EXEC [ops].[Usage_Count] @EventCode = 'remind.staff', @JurisdictionCode = @JurisdictionCode, @Detail = '7d', @Count = @Second;
 
+    -- Roadmap #93: one journal entry per reminder, by Complice (system).
+    DECLARE @EmployeeId INT, @LogDetail NVARCHAR(400);
+    DECLARE reminded CURSOR LOCAL FAST_FORWARD FOR
+        SELECT [EmployeeId], CASE [Number] WHEN 1 THEN N'3d' ELSE N'7d' END FROM @Reminder ORDER BY [OfTokenId];
+    OPEN reminded;
+    FETCH NEXT FROM reminded INTO @EmployeeId, @LogDetail;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.reminded', @ActorKind = 'system',
+            @SubjectKind = 'employee', @SubjectId = @EmployeeId, @EmployeeId = @EmployeeId, @Detail = @LogDetail;
+        FETCH NEXT FROM reminded INTO @EmployeeId, @LogDetail;
+    END;
+    CLOSE reminded;
+    DEALLOCATE reminded;
+
     COMMIT TRANSACTION;
 
     SELECT @First + @Second AS [Queued];

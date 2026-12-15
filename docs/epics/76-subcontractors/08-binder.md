@@ -2,7 +2,7 @@
 
 Size: S. Depends on: 06. Ships visible.
 
-**Story.** As an owner, I want my compliance binder to list my contractors' documents and checks, so that I can show
+**Story.** As an owner, I want my proof binder to list my contractors' documents and checks, so that I can show
 an inspector or my accountant what I collected and when.
 
 ## Acceptance criteria
@@ -28,7 +28,7 @@ Binder PDF only.
 
 - A Québec business with one contract and a recorded attestation: the binder text contains the contractor name and
   "Attestation de conformité"; a business without contractors has no contractor section.
-- Browser path: the existing "Download the compliance binder" step still passes (Ontario business with the WSIB row
+- Browser path: the existing "Download the proof binder" step still passes (Ontario business with the WSIB row
   from story 06).
 
 ## Legal review note
