@@ -248,4 +248,38 @@ public class SeoAllowListTests
             || SeoRules.IsPartlyOpenHost(seo, Production, "compliceontario.ca"), "https://compliceontario.ca");
         Assert.Equal("User-agent: *\nDisallow: /\n", ontario);
     }
+
+    [Theory]
+    [InlineData("/robots.txt")]
+    [InlineData("/sitemap.xml")]
+    [InlineData("/Sitemap.XML")]
+    public void Robots_and_sitemap_never_carry_a_noindex_header_and_answer_head(string path)
+    {
+        // Search Console showed "couldn't fetch" for a sitemap sent with X-Robots-Tag, and HEAD answered 405.
+        var seo = PrivateWithQuebecOpen();
+        Assert.Null(SeoRules.RobotsHeader(seo, Production, "complicequebec.ca", path));
+        Assert.Null(SeoRules.RobotsHeader(seo, Production, "www.complicequebec.ca", path));
+        Assert.Null(SeoRules.RobotsHeader(seo, Production, "compliceontario.ca", path));
+        Assert.Contains("HEAD", SeoRules.CrawlerFileMethods);
+        Assert.Contains("GET", SeoRules.CrawlerFileMethods);
+    }
+
+    [Theory]
+    [InlineData("complicequebec.ca", "/fr/obligations")]
+    [InlineData("complicequebec.ca", "/fr/help")]
+    [InlineData("complicequebec.ca", "/fr/account/signin")]
+    [InlineData("complicequebec.ca", "/fr/app")]
+    [InlineData("complicequebec.ca", "/error")]
+    [InlineData("compliceontario.ca", "/en")]
+    [InlineData("compliceontario.ca", "/en/guides")]
+    [InlineData("complice-on-1a2b3c.azurewebsites.net", "/en")]
+    public void Pages_that_may_not_be_listed_still_get_the_noindex_header(string host, string path) =>
+        Assert.Equal("noindex, nofollow", SeoRules.RobotsHeader(PrivateWithQuebecOpen(), Production, host, path));
+
+    [Theory]
+    [InlineData("/fr")]
+    [InlineData("/fr/guides/indemnite-de-vacances-quebec")]
+    [InlineData("/en/pricing")]
+    public void Allowed_quebec_pages_get_no_noindex_header(string path) =>
+        Assert.Null(SeoRules.RobotsHeader(PrivateWithQuebecOpen(), Production, "complicequebec.ca", path));
 }

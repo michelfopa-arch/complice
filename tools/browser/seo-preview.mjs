@@ -64,6 +64,26 @@ async function run() {
   for (const p of unlisted) check(!['<', '"', '/'].some(end => sitemap.includes(`${quebec}${p}${end}`)), `the Québec sitemap lists ${p}`);
   check(!sitemap.includes(`${ontario}/`), 'the Québec sitemap names the Ontario site');
 
+  // The files for crawlers: no X-Robots-Tag, and HEAD answers 200 with the same headers and no body.
+  // Asked from the page (the browser resolves quebec.dev.localhost; Node does not).
+  const headOf = file => page.evaluate(async f => {
+    const r = await fetch(f, { method: 'HEAD' });
+    return { status: r.status, type: r.headers.get('content-type'), length: r.headers.get('content-length'), robots: r.headers.get('x-robots-tag') };
+  }, file);
+  for (const file of ['/robots.txt', '/sitemap.xml']) {
+    const url = quebec + file;
+    const get = await page.goto(url);
+    const getHeaders = get.headers();
+    const answer = await headOf(file);
+    check(!getHeaders['x-robots-tag'], `${url}: X-Robots-Tag ${getHeaders['x-robots-tag']}`);
+    check(answer.status === 200 && !answer.robots, `HEAD ${url} answered ${answer.status}, X-Robots-Tag ${answer.robots}`);
+    check(answer.type === getHeaders['content-type'] && answer.length === getHeaders['content-length'],
+      `HEAD ${url}: ${answer.type} ${answer.length}, GET: ${getHeaders['content-type']} ${getHeaders['content-length']}`);
+  }
+  await page.goto(ontario + '/robots.txt');
+  const ontarioHead = await headOf('/robots.txt');
+  check(ontarioHead.status === 200, `HEAD ${ontario}/robots.txt answered ${ontarioHead.status}`);
+
   for (const p of ['/en', '/fr', '/en/guides/vacation-pay', '/en/pricing', '/en/pilot', '/en/tools/which-rules-apply', '/en/for-accountants']) {
     const url = ontario + p;
     const response = await page.goto(url);

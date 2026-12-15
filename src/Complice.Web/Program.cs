@@ -187,9 +187,9 @@ app.Use(async (context, next) =>
         foreach (var (name, value) in securityHeaders) headers[name] = value;
         // Never listed, launch or not: private addresses (the app, account and token links) and any address that is
         // not a province domain (the azurewebsites.net name), whose pages would copy the real sites (docs/seo). While
-        // the site is private, every page but those of the province's Seo:IndexAllowList.
-        if (!Complice.Core.Seo.SeoRules.IsIndexable(seoOptions, jurisdictionOptions, context.Request.Host.Host, context.Request.Path.Value))
-            headers["X-Robots-Tag"] = "noindex, nofollow";
+        // the site is private, every page but those of the province's Seo:IndexAllowList. Never on robots.txt and sitemap.xml.
+        if (Complice.Core.Seo.SeoRules.RobotsHeader(seoOptions, jurisdictionOptions, context.Request.Host.Host, context.Request.Path.Value) is { } robotsTag)
+            headers["X-Robots-Tag"] = robotsTag;
         if (Complice.Core.Security.SecurityHeaders.NoStore(
                 context.Request.Path, context.User.Identity?.IsAuthenticated == true, headers.ContainsKey("Cache-Control")))
         {
