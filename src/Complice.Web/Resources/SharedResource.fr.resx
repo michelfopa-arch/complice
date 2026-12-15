@@ -6039,7 +6039,7 @@
     <value>Personnes clés</value>
   </data>
   <data name="KeyPeopleIntro" xml:space="preserve">
-    <value>Nommez ces personnes une seule fois. Chaque formulaire de politique est rempli à partir de ces renseignements, et vous pouvez encore modifier une réponse dans une politique.</value>
+    <value>Nommez ces personnes une seule fois. Chaque formulaire de politique est rempli à partir de ces renseignements, et vous pourrez quand même modifier une réponse dans une politique donnée.</value>
   </data>
   <data name="KeyPeopleSuggested" xml:space="preserve">
     <value>Nous avons rempli cette page à partir des politiques que vous avez adoptées. Vérifiez-la, puis enregistrez.</value>
@@ -6066,7 +6066,7 @@
     <value>Une personne à qui s'adresser si la première est en cause. Elle ne devrait pas relever de cette personne.</value>
   </data>
   <data name="KeyPersonRoleHint_privacy_officer" xml:space="preserve">
-    <value>Par défaut, la personne ayant la plus haute autorité dans l'entreprise. Son titre et ses coordonnées sont publiés.</value>
+    <value>Par défaut, la personne ayant la plus haute autorité au sein de l'entreprise. Son titre et ses coordonnées sont publiés.</value>
   </data>
   <data name="KeyPeopleSameAsSigner" xml:space="preserve">
     <value>Même personne que ci-dessus</value>
@@ -6087,7 +6087,7 @@
     <value>Le poste en anglais (facultatif)</value>
   </data>
   <data name="KeyPeopleSameInBothLanguages" xml:space="preserve">
-    <value>Pareil dans les deux langues</value>
+    <value>Identique dans les deux langues</value>
   </data>
   <data name="KeyPeopleAlternateSame" xml:space="preserve">
     <value>La deuxième personne est la même que celle qui reçoit les plaintes. Nommez une autre personne, pour que le personnel puisse s'adresser à quelqu'un d'autre.</value>
@@ -6126,10 +6126,10 @@
     <value>Travaille déjà ici</value>
   </data>
   <data name="HireKindNew" xml:space="preserve">
-    <value>Est nouvellement embauchée</value>
+    <value>Vient d'être embauchée</value>
   </data>
   <data name="HireKindRequired" xml:space="preserve">
-    <value>Indiquez si cette personne travaille déjà ici ou si elle est nouvellement embauchée.</value>
+    <value>Indiquez si cette personne travaille déjà ici ou si elle vient d'être embauchée.</value>
   </data>
   <data name="StartedOnExistingHint" xml:space="preserve">
     <value>Facultatif : une date approximative suffit. Une personne qui travaille déjà ici n'est pas comptée comme une nouvelle embauche.</value>
