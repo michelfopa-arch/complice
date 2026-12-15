@@ -172,3 +172,16 @@ checker before anything is built.
 - Not our market: large organisations, complex assessments, breach investigations, health data; we say "get a
   privacy specialist" and link the directories.
 - Message: "Law 25 for a 10-person business: done in the same place as your policies, with the proof."
+
+## 11. Finding pilots without going door to door
+
+- Search alone will not bring the first pilots (Québec pages open to Google since 2026-12-14; ranking takes months)
+  and a pilot needs a person asking.
+- Channels, best first: accountants and bookkeepers (one yes brings 3 to 10 clients; the accountant plan exists);
+  people the owner already knows; business support organisations (chambers, SADC, PME MTL, local development
+  offices; the page exists); a useful post in Québec entrepreneur groups ending with a call for 5 pilots; careful
+  one-by-one outreach by a person (CASL limits commercial email without consent; B2B calls generally allowed; both
+  from memory, for the legal checker).
+- Target idea: 5 Québec pilots by the end of January, in 2 or 3 industries.
+- A pilot kit could be prepared (one-page offer FR/EN, accountant email and call script, list of chambers and
+  development offices, a group post, a tracking page); the first conversations need a real person.
