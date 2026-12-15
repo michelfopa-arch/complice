@@ -1,13 +1,26 @@
 @page
 @model Complice.Web.Pages.Account.SignInModel
 @{
-    ViewData["Title"] = T["SignInTitle"];
+    // Roadmap #91: from a "Try free" button (?trial=true) the same sign-in is headed as the start of the free trial: a
+    // new email creates the account and its one business, whose trial runs PlanInfo.TrialDays days with no card asked
+    // (billing.fn_Access). An existing account signs in the same way.
+    var trialDays = Complice.Core.Billing.PlanInfo.TrialDays;
+    ViewData["Title"] = Model.Trial ? T["SignInTrialTitle", trialDays] : T["SignInTitle"];
 }
 
 <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
-        <h1 class="h3 mb-2">@T["SignInTitle"]</h1>
-        <p class="text-muted">@T["SignInIntro"]</p>
+        @if (Model.Trial)
+        {
+            <h1 class="h3 mb-2" data-trial>@T["SignInTrialTitle", trialDays]</h1>
+            <p class="fw-semibold mb-1">@T["SignInTrialLead"]</p>
+            <p class="text-muted">@T["SignInTrialIntro"]</p>
+        }
+        else
+        {
+            <h1 class="h3 mb-2">@T["SignInTitle"]</h1>
+            <p class="text-muted">@T["SignInIntro"]</p>
+        }
         @if (Model.External == Complice.Web.Auth.ExternalSignIn.Unverified)
         {
             <div class="alert alert-warning" role="alert">@T["SignInExternalUnverified"]</div>
@@ -18,6 +31,7 @@
         }
         <form method="post">
             <input type="hidden" asp-for="ReturnUrl" />
+            <input type="hidden" asp-for="Trial" />
             <div class="mb-3">
                 <label asp-for="Email" class="form-label">@T["EmailLabel"]</label>
                 <input asp-for="Email" type="email" class="form-control form-control-lg" autocomplete="email" autofocus required />
@@ -31,6 +45,7 @@
             <p class="text-center text-muted small my-3">@T["SignInOr"]</p>
             <form method="post" asp-page-handler="External">
                 <input type="hidden" asp-for="ReturnUrl" />
+                <input type="hidden" asp-for="Trial" />
                 @foreach (var provider in Model.Providers)
                 {
                     <button type="submit" name="provider" value="@provider" class="btn btn-outline-secondary w-100 mb-2">@T["SignInContinueWith" + provider]</button>

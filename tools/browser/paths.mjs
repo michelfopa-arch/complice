@@ -180,6 +180,38 @@ step('Sign-in page without sign-in providers', async () => {
   }
 });
 
+// Roadmap #91: the home page says what the owner gets, the starting price and the no-card trial, on both sites and
+// in both languages, each with its own province's policies; the "Try free" link opens a page that says "trial".
+step('Home page message and the free trial page', async () => {
+  const sites = [
+    [visitor, 'Ontario', 'en', ['signed by your employees', 'workplace violence', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec']],
+    [visitor, 'Ontario', 'fr', ['signées par votre personnel', 'violence au travail', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec']],
+    [quebecOwner.context, 'Québec', 'fr', ['signées par votre personnel', 'Loi 25', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'violence au travail']],
+    [quebecOwner.context, 'Québec', 'en', ['signed by your employees', 'Law 25', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'workplace violence']],
+  ];
+  for (const [context, site, language, expected, absent] of sites) {
+    const home = await open(context, `/${language}`);
+    const hero = (await home.locator('.hero').innerText()).replace(/ | /g, ' ');
+    for (const text of expected) check(hero.includes(text), `the ${site} home page (${language}) does not say "${text}"`);
+    for (const text of absent) check(!hero.includes(text), `the ${site} home page (${language}) says "${text}"`);
+    check(!/\b(compliant|conforme|minutes?)\b/i.test(hero), `the ${site} home page (${language}) promises compliance or a setup time`);
+    check(await home.locator('#home-gets li').count() === 3, `the ${site} home page (${language}) does not list 3 things you get`);
+
+    const href = await home.locator('.hero a.btn-link[href*="/account/signin"]').getAttribute('href');
+    check(href === `/${language}/account/signin?trial=true`, `the ${site} home page's trial link (${language}) goes to ${href}`);
+    const trial = await openLimited(context, href);
+    const title = (await trial.locator('main h1').innerText()).replace(/ /g, ' ');
+    check(language === 'en' ? title.includes('free 14-day trial') : title.includes('essai gratuit de 14 jours'), `the ${site} trial page (${language}) is headed "${title}"`);
+    const body = await trial.locator('main').innerText();
+    check(body.includes(language === 'en' ? 'No credit card' : 'Aucune carte de crédit'), `the ${site} trial page (${language}) does not say "no card"`);
+    check(await trial.locator('main input[name=Email]').count() === 1, `the ${site} trial page (${language}) has no email field`);
+    check(await trial.locator('main input[name=Trial][value=true i]').count() === 1, `the ${site} trial page (${language}) does not keep the trial mode on submit`);
+  }
+  // The plain sign-in page stays a sign-in page.
+  const plain = await openLimited(visitor, '/en/account/signin');
+  check(!(await plain.locator('main h1').innerText()).includes('trial'), 'the plain sign-in page talks about the trial');
+});
+
 step('Which rules apply to my business', async () => {
   const page = await open(visitor, '/en/tools/which-rules-apply');
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'retail', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', subcontractors: 'yes' };
@@ -216,7 +248,7 @@ step('The quiz first, and guides, tools and rules linked', async () => {
     const home = await open(visitor, `/${language}`);
     const primary = await home.locator('.hero a.btn.bg-brand').evaluateAll(links => links.map(a => a.getAttribute('href')));
     check(primary.length === 1 && primary[0] === `/${language}/tools/which-rules-apply`, `the ${language} home page's main button goes to ${primary}, not the quiz`);
-    check(await home.locator(`.hero a[href="/${language}/account/signin"]`).count() === 1, `the ${language} home page has no link to the free trial`);
+    check(await home.locator(`.hero a[href="/${language}/account/signin?trial=true"]`).count() === 1, `the ${language} home page has no link to the free trial page`);
   }
 
   const guide = await open(visitor, '/en/guides/vacation-pay');
@@ -685,6 +717,15 @@ step('Partner pages, pricing and Québec law updates', async () => {
       check(await pricing.locator('#compare table thead th').count() === 5, `the ${site} pricing table (${language}) does not have 5 kinds of tools`);
       check(await pricing.locator('#compare table tbody tr').count() >= 6, `the ${site} pricing table (${language}) has fewer than 6 rows`);
       check(await pricing.locator(`#better-choice a[href*="${official}"]`).count() >= 1, `the ${site} pricing page (${language}) does not link to ${official}`);
+      // Roadmap #91: the free CCOHS portal (through the WSIB), Ontario only, with its official pages and our angle.
+      check(await pricing.locator('#ccohs-portal').count() === (site === 'Ontario' ? 1 : 0), `the ${site} pricing page (${language}) shows the CCOHS portal ${site === 'Ontario' ? 'not' : 'too'}`);
+      if (site === 'Ontario') {
+        check(await pricing.locator('#ccohs-portal a[href^="https://www.ccohs.ca/"]').count() === 1, `the Ontario pricing page (${language}) does not link to the CCOHS portal page`);
+        check(await pricing.locator('#ccohs-portal a[href^="https://www.wsib.ca/"]').count() === 1, `the Ontario pricing page (${language}) does not link to the WSIB sign-up page`);
+        const guide = language === 'en' ? '/en/user-guide/adopt-a-policy' : '/fr/guide-utilisation/adopter-une-politique';
+        check(await pricing.locator(`#ccohs-portal a[href="${guide}"]`).count() === 1, `the Ontario pricing page (${language}) does not link to the own policy help`);
+        check(/2026/.test(await pricing.locator('#ccohs-portal').innerText()), `the Ontario pricing page (${language}) does not date the CCOHS portal text`);
+      }
       check(await pricing.locator('main a[href*="/account/signin?returnUrl="]').count() === 1, `the ${site} pricing page has no start link`);
     }
   }

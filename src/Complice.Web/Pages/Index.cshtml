@@ -11,13 +11,21 @@
 }
 
 <div class="hero text-center py-5">
-    <h1 class="display-5 fw-bold">Complice @Model.JurisdictionName</h1>
-    <p class="lead">@T["Tagline", Model.JurisdictionName]</p>
+    @* Roadmap #91: the top message says what the owner gets, the starting price (the pricing page's own text) and the
+       no-card trial (PlanInfo.TrialDays, as billing.fn_Access counts it). Never a compliance promise, never a setup time. *@
+    <p class="hero-brand mb-2">Complice @Model.JurisdictionName</p>
+    <h1 class="display-5 fw-bold">@T["HomeHeadline"]</h1>
+    <ul class="hero-gets list-unstyled mx-auto text-start" id="home-gets">
+        <li><icon name="check2-circle" class="hero-get-icon" />@T["HomeGetPolicies"]</li>
+        <li><icon name="check2-circle" class="hero-get-icon" />@T["HomeGetSign"]</li>
+        <li><icon name="check2-circle" class="hero-get-icon" />@T["HomeGetBinder"]</li>
+    </ul>
+    <p class="lead" id="home-offer">@T["HomeOffer", T["PriceEssentials"], Complice.Core.Billing.PlanInfo.TrialDays]</p>
     @* Roadmap #60: the rules quiz is the main call to action; its result leads to the free trial, which stays one click away. *@
     <h2 class="hero-question" id="home-quiz">@T["QuizTitle"]</h2>
     <p>
         <a class="btn btn-lg text-white bg-brand" asp-page="/Tools/WhichRules" asp-route-culture="@culture">@T["QuizButton"]</a>
-        <a class="btn btn-lg btn-link" asp-page="/Account/SignIn" asp-route-culture="@culture">@T["TrialLink"]</a>
+        <a class="btn btn-lg btn-link" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-trial="true">@T["TrialLink"]</a>
     </p>
     <p class="small text-muted mb-0">@T["HomeQuizHint"]</p>
     @* Roadmap #72: a promise about updates, never about compliance. *@

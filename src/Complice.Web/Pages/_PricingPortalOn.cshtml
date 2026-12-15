@@ -1,0 +1,19 @@
+@using Complice.Core.Guides
+@using Complice.Core.Pricing
+@* Ontario only (roadmap #91): the free Business Safety Portal (CCOHS, free through the WSIB), said only as its two
+   official pages say it on the date shown, then what Complice adds. Never on the Québec site. *@
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var ownPolicyGuide = UserGuide.Pages.First(p => p.Key == "Policy");
+}
+<div id="ccohs-portal">
+    <h3 class="h6 mt-3">@T["PrPortalTitle"]</h3>
+    <p class="small mb-1">@T["PrPortalText", ToolComparison.OntarioPortalCheckedOn.ToLongText()]</p>
+    <ul class="small">
+        @foreach (var (label, url) in ToolComparison.OntarioPortalSources)
+        {
+            <li><a href="@url" rel="noopener" target="_blank">@T[label]</a></li>
+        }
+    </ul>
+    <p class="small"><strong>@T["PrPortalAngleQuestion"]</strong> @T["PrPortalAngle"] <a href="/@culture@UserGuide.PathFor(ownPolicyGuide, culture)">@T["PrPortalOwnPolicyLink"]</a></p>
+</div>

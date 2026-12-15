@@ -22,6 +22,9 @@ public class SignInModel(
     [BindProperty] public string? Email { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
 
+    /// <summary>Reached from a "Try free" button (roadmap #91): the same sign-in, headed as the start of the free trial.</summary>
+    [BindProperty(SupportsGet = true)] public bool Trial { get; set; }
+
     /// <summary>After a "Continue with" round trip that did not sign in: <see cref="ExternalSignIn.Unverified"/> or <see cref="ExternalSignIn.Failed"/>.</summary>
     [BindProperty(SupportsGet = true)] public string? External { get; set; }
 
@@ -33,7 +36,7 @@ public class SignInModel(
     /// <summary>"Continue with Google / Microsoft": off to the provider; the language, province and return address come back in the protected state.</summary>
     public IActionResult OnPostExternal(string? provider)
     {
-        if (!providers.IsEnabled(provider)) return RedirectToPage("/Account/SignIn", new { culture = Cultures.Current(HttpContext), returnUrl = ReturnUrl });
+        if (!providers.IsEnabled(provider)) return RedirectToPage("/Account/SignIn", new { culture = Cultures.Current(HttpContext), returnUrl = ReturnUrl, trial = Trial ? true : (bool?)null });
         return Challenge(ExternalSignIn.ChallengeProperties(HttpContext, ReturnUrl), provider!);
     }
 
