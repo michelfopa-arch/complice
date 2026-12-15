@@ -183,7 +183,8 @@ public class SignaturesModel(
         switch (status)
         {
             case SignatureActionStatus.Done:
-                TempData[MessageKey] = t["PersonSheetSaved", person.FullName, recorded].Value;
+                // Roadmap #93: the employee keeps a copy of what they signed.
+                TempData[MessageKey] = $"{t["PersonSheetSaved", person.FullName, recorded].Value} {t["PaperGiveCopy", person.FullName].Value}";
                 return RedirectToPage(new { culture = Culture });
             case SignatureActionStatus.PlanRequired:
                 return PlanRequired();

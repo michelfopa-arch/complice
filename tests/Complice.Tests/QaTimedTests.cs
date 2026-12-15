@@ -61,7 +61,9 @@ public class QaTimedTests
         foreach (var page in new[] { Web("Pages", "App", "Employee.cshtml"), Web("Pages", "App", "PolicyDocument.cshtml") })
             Assert.Contains("SignatureProof.Text(T, signature)", page);
         Assert.Contains("SignatureProof.Text(t, s)", Web("Pages", "App", "Binder.cshtml.cs"));
-        var proof = Web("Signing", "SignatureProof.cs");
+        // One wording for the screens, the binder and the signature certificate (roadmap #93).
+        Assert.Contains("ProofWording.", Web("Signing", "SignatureProof.cs"));
+        var proof = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Core", "Proof", "ProofWording.cs"));
         Assert.Contains("{local:HH:mm}", proof);   // the time, not only the date
         Assert.Contains("BinderLinkEmailed", proof);
         Assert.Contains("asp-fragment=\"signatures\"", Web("Pages", "App", "Employees.cshtml"));   // "N of M policies signed" opens them

@@ -12,6 +12,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const [base, mailFolder, suffix, outFile] = process.argv.slice(2);
 const owner = { email: `e2e-check-${suffix}@example.com` };
@@ -1138,6 +1139,8 @@ step('Ask for signatures; the employee signs three policies from one link on a p
       if (n > 1) {
         check(await sign.locator('[data-just-signed]').count() === 1, `policy ${n}: the policy just signed is not named`);
         check(await sign.inputValue('input[name=TypedName]') === dana.name, `policy ${n}: the name typed before is not filled in`);
+        // Roadmap #93: after each signature, the receipt of what was signed so far.
+        check(await sign.locator('[data-receipt-so-far] a').count() === 1, `policy ${n}: no receipt to download after the last signature`);
       }
       for (const question of await sign.locator('form [id^="q-"]:has(input[type=radio])').all()) {
         const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
@@ -1153,6 +1156,18 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     }
     const done = squash(await sign.locator('[data-all-signed]').innerText());
     check(done.includes('3 politiques') && done.includes(dana.name), `the summary after the third policy reads "${done}"`);
+    // Roadmap #93: "Télécharger votre reçu", only this link's signatures, without the IP address; and each exact text.
+    const receiptLink = sign.locator('[data-receipt-download]');
+    check(await receiptLink.count() === 1 && squash(await receiptLink.innerText()) === 'Télécharger votre reçu (PDF)', 'the last screen offers no receipt');
+    const receipt = await fetchAs(phone, new URL(await receiptLink.getAttribute('href'), base).href, 'application/pdf');
+    check((await receipt.body()).subarray(0, 5).toString() === '%PDF-', 'the receipt is not a PDF');
+    check(/receipt-dana-tremblay-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
+    const texts = sign.locator('[data-receipt-text]');
+    check(await texts.count() === 3, `the last screen offers ${await texts.count()} exact texts, not 3`);
+    const text = await fetchAs(phone, new URL(await texts.first().getAttribute('href'), base).href, 'text/plain');
+    const sha = crypto.createHash('sha256').update(await text.body()).digest('hex');
+    check((text.headers()['content-disposition'] ?? '').includes(`signed-text-${sha.slice(0, 8)}.txt`), 'the text file name is not the start of its SHA-256');
+    check((await phone.request.get(link.replace(/\/sign\/[^/?#]+/, '/sign/not-a-real-token') + '?handler=Receipt')).status() === 404, 'an unknown link gives a receipt');
   } finally { await phone.close(); }
 
   await page.reload({ waitUntil: 'load' });
@@ -1173,6 +1188,20 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     check(/\d{1,2}:\d{2}/.test(await row.locator('[data-proof]').innerText()), "a line on Dana's page has no time of signature");
     check((await row.locator('a').first().getAttribute('href')).includes(`#employee-${dana.id}`), "a line on Dana's page does not link to the proof");
   }
+  // Roadmap #93: each signed line leads to its certificate, the exact text and the receipt to give the person.
+  const firstRow = rows.first();
+  for (const kind of ['certificate', 'receipt']) {
+    const pdf = await fetchAs(owner.context, await firstRow.locator(`[data-${kind}]`).getAttribute('href'), 'application/pdf');
+    check((await pdf.body()).subarray(0, 5).toString() === '%PDF-', `the ${kind} is not a PDF`);
+  }
+  const signedText = await fetchAs(owner.context, await firstRow.locator('[data-signed-text]').getAttribute('href'), 'text/plain');
+  check((await signedText.body())[0] !== 0xEF, 'the signed text starts with a byte order mark');
+  const policyPage = await open(owner.context, '/en/app/policydocument/harassment_policy');
+  const certificateHref = await policyPage.locator(`#employee-${dana.id} [data-certificate]`).getAttribute('href');
+  check(certificateHref?.includes('handler=Certificate'), 'the policy page has no certificate link on the signed line');
+  await fetchAs(owner.context, certificateHref, 'application/pdf');
+  const forged = certificateHref.replace(/ack=\d+/, 'ack=999999999');
+  check((await owner.context.request.get(forged)).status() === 404, 'a signature id of no business of ours gives a certificate');
   const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
   check((await samPage.locator('#signatures').innerText()).includes('Not signed'), "Sam's page does not say what he has not signed");
 
@@ -1322,7 +1351,9 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     await item.locator('input[name=SignedOn]').fill(today);
     if (sheet) await item.locator('input[name=SignedSheet]').setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: sheet });
     await submit(page, `#employee-${person.id} form[data-paper-form] button[type=submit]`);
-    check((await expectAlert(page)).includes(person.name), `no confirmation for ${person.name}'s paper signature`);
+    const paperSaved = await expectAlert(page);
+    check(paperSaved.includes(person.name), `no confirmation for ${person.name}'s paper signature`);
+    check(paperSaved.includes('a copy of the signed sheet'), `the confirmation does not say to give ${person.name} a copy: ${paperSaved}`);   // roadmap #93
     const after = page.locator(`#employee-${person.id}`);
     check(await after.locator('[data-paper-signature]').count() === 1, `${person.name} is not shown as signed on paper`);
     // QA2-003: "recorded on" the date; a name only when the account has one, never the sign-in email.
@@ -1331,7 +1362,13 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     const sheetLink = after.locator('a[href*="handler=Sheet"]');
     check(await sheetLink.count() === (sheet ? 1 : 0), `${person.name}: the signed sheet link is ${sheet ? 'missing' : 'shown without a file'}`);
     if (sheet) await fetchAs(owner.context, await sheetLink.getAttribute('href'), 'image/png');
+    // Roadmap #93: a paper signature has its certificate too.
+    await fetchAs(owner.context, await after.locator('[data-certificate]').getAttribute('href'), 'application/pdf');
   }
+  // Staff without email: the person's page offers to print their receipt or show it on screen.
+  const marcPage = await open(owner.context, `/en/app/employee/${marc.id}`);
+  check(await marcPage.locator('[data-receipt-hint]').count() === 1, "Marc's page does not offer his receipt");
+  await fetchAs(owner.context, await marcPage.locator('[data-receipt]').first().getAttribute('href'), 'application/pdf');
 
   // A printable sign-off sheet: the policy, and a line for those who have not signed yet.
   const sheet = await open(owner.context, '/en/app/signoffsheet/harassment_policy');
@@ -1396,7 +1433,7 @@ step('Staff without email, per person: one QR code, one sheet, recorded once', a
   await page.locator(`${row} [data-sheet-form] input[name=SignedSheet]`).setInputFiles({ name: 'sheet.png', mimeType: 'image/png', buffer: png });
   await submit(page, `${row} [data-sheet-form] button[type=submit]`);
   const saved = await expectAlert(page);
-  check(saved.includes(noah.name) && saved.includes('3 policies'), `the confirmation reads "${saved}"`);
+  check(saved.includes(noah.name) && saved.includes('3 policies') && saved.includes('a copy of the signed sheet'), `the confirmation reads "${saved}"`);
   check(await page.locator(row).count() === 0, 'Noah is still listed after his sheet was recorded');
   const policy = await open(owner.context, '/en/app/policydocument/ohs_policy');
   check(await policy.locator(`#employee-${noah.id} [data-paper-signature]`).count() === 1, 'the policy does not show the paper signature');

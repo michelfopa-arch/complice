@@ -2,6 +2,7 @@ using Complice.Core.Billing;
 using Complice.Core.Email;
 using Complice.Core.Employees;
 using Complice.Core.Policies;
+using Complice.Core.Proof;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Core.Training;
@@ -20,7 +21,8 @@ namespace Complice.Web.Pages.App;
 /// </summary>
 public class EmployeeModel(
     EmployeeData employees, BusinessData business, TrainingData training, NewHireData newHires, PolicyData policies,
-    ObligationData obligations, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+    ObligationData obligations, OutboxSignal outbox, SignatureProofData proof, Complice.Core.Storage.IFileStore files,
+    IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "EmployeeMessage";
 
@@ -126,6 +128,24 @@ public class EmployeeModel(
         // The page holds a secret that signs: do not keep it in caches or history.
         Response.Headers.CacheControl = "no-store";
         return Page();
+    }
+
+    /// <summary>Roadmap #93: the signature certificate of one of this person's signatures (?ack= electronic, ?paper= on paper).</summary>
+    public Task<IActionResult> OnGetCertificateAsync(int? ack, int? paper, CancellationToken cancellationToken) =>
+        ProofAsync(ack, paper, ProofMode.Certificate, asText: false, cancellationToken);
+
+    /// <summary>The exact text signed, as a .txt file whose SHA-256 is the fingerprint.</summary>
+    public Task<IActionResult> OnGetSignedTextAsync(int? ack, int? paper, CancellationToken cancellationToken) =>
+        ProofAsync(ack, paper, ProofMode.Certificate, asText: true, cancellationToken);
+
+    /// <summary>The person's own receipt (no IP address), to print or show on screen for staff without email.</summary>
+    public Task<IActionResult> OnGetReceiptAsync(int? ack, int? paper, CancellationToken cancellationToken) =>
+        ProofAsync(ack, paper, ProofMode.Receipt, asText: false, cancellationToken);
+
+    private async Task<IActionResult> ProofAsync(int? ack, int? paper, ProofMode mode, bool asText, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        return await ProofFiles.DownloadAsync(this, proof, files, t, tenantId, ack, paper, mode, asText, Id, cancellationToken);
     }
 
     /// <summary>Records a step done by hand, such as the poster given on paper.</summary>

@@ -59,7 +59,9 @@ BEGIN
            link.[Channel] AS [LinkChannel], link.[SentTo] AS [LinkSentTo], link.[CreatedUtc] AS [LinkCreatedUtc],
            lu.[DisplayName] AS [LinkCreatedBy],
            -- Roadmap #87: the records made from the same combined sheet, still counting (this one included).
-           (SELECT COUNT(*) FROM [tenant].[PaperSignature] sp WHERE sp.[TenantId] = @TenantId AND sp.[SheetId] = p.[SheetId] AND sp.[RemovedUtc] IS NULL) AS [PaperSheetCount]
+           (SELECT COUNT(*) FROM [tenant].[PaperSignature] sp WHERE sp.[TenantId] = @TenantId AND sp.[SheetId] = p.[SheetId] AND sp.[RemovedUtc] IS NULL) AS [PaperSheetCount],
+           -- Roadmap #93: the electronic signature that counts, for its signature certificate.
+           ack.[AcknowledgmentId]
     FROM [tenant].[Employee] e
     LEFT JOIN @Signed s ON s.[EmployeeId] = e.[EmployeeId]
     LEFT JOIN [tenant].[PaperSignature] p ON p.[TenantId] = @TenantId AND p.[PaperSignatureId] = s.[PaperSignatureId]
@@ -75,6 +77,15 @@ BEGIN
                    AND (v.[TemplateId] = @TemplateId OR a.[OwnPolicyId] = @PolicyOwnId)
                  ORDER BY k.[AcknowledgmentId]) link
     LEFT JOIN [auth].[AppUser] lu ON lu.[UserId] = link.[CreatedByUserId]
+    -- The electronic signature that counts (the first one, as SignedUtc), with or without a link.
+    OUTER APPLY (SELECT TOP (1) k.[AcknowledgmentId]
+                 FROM [tenant].[Acknowledgment] k
+                 JOIN [tenant].[AdoptedPolicy] a ON a.[TenantId] = @TenantId AND a.[AdoptedPolicyId] = k.[AdoptedPolicyId]
+                 LEFT JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = a.[TemplateVersionId]
+                 WHERE k.[TenantId] = @TenantId AND k.[EmployeeId] = e.[EmployeeId] AND k.[SignedUtc] = s.[SignedUtc]
+                   AND s.[PaperSignatureId] IS NULL
+                   AND (v.[TemplateId] = @TemplateId OR a.[OwnPolicyId] = @PolicyOwnId)
+                 ORDER BY k.[AcknowledgmentId]) ack
     WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0 AND @AdoptedPolicyId IS NOT NULL
     ORDER BY e.[FullName];
 END;

@@ -11,6 +11,16 @@
         return T["SignSignedAt", local.ToLongText(), local.ToString("HH:mm")].Value;
     }
 
+    // Roadmap #93: the employee downloads their own receipt (what they signed, when, the exact text), while the link is valid.
+    async Task Receipt()
+    {
+        if (!Model.CanDownloadReceipt) return;
+        <div class="mt-3" data-receipt>
+            <a class="btn btn-outline-success" href="@Model.ReceiptUrl()" target="_blank" rel="noopener" data-receipt-download><icon name="file-earmark-text" />@T["SignReceiptDownload"]</a>
+            <p class="small mt-2 mb-0">@T["SignReceiptHint"]</p>
+        </div>
+    }
+
     // An expired link (roadmap #87, slice G): "Ask for a new link", then the same answer whatever happened.
     async Task Expired()
     {
@@ -54,11 +64,17 @@
                     <ul class="mb-2">
                         @foreach (var policy in signed)
                         {
-                            <li>@policy.Title(culture) <span class="small">(@SignedAt(policy.SignedUtc!.Value))</span></li>
+                            <li>@policy.Title(culture) <span class="small">(@SignedAt(policy.SignedUtc!.Value))</span>
+                                @if (Model.CanDownloadReceipt)
+                                {
+                                    <span class="small">· <a href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@policy.AdoptedPolicyId" data-receipt-text>@T["SignReceiptText"]</a></span>
+                                }
+                            </li>
                         }
                     </ul>
                     <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
                 </div>
+                await Receipt();
             }
             else
             {
@@ -74,6 +90,7 @@
                     <p class="mb-1 fw-semibold">@T["SignDone", link.FullName, OntarioClock.FromUtc(done).ToLongText()]</p>
                     <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
                 </div>
+                await Receipt();
             }
             else if (policy is { IsInForce: false })
             {
@@ -98,6 +115,11 @@
             @if (Model.JustSigned is { } justSigned && !(link.IsPerPerson && all.Count > 1))
             {
                 <div class="alert alert-success py-2" data-just-signed>@T["SignJustSigned", justSigned.Title(culture)]</div>
+            }
+            @if (Model.JustSigned is not null && Model.CanDownloadReceipt)
+            {
+                @* Roadmap #93: after each signature, the receipt of what was signed so far through this link. *@
+                <p class="small mb-2" data-receipt-so-far><a href="@Model.ReceiptUrl()" target="_blank" rel="noopener"><icon name="file-earmark-text" />@T["SignReceiptDownload"]</a></p>
             }
             @if (Model.TextChanged)
             {

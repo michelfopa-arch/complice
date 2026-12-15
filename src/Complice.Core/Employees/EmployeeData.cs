@@ -34,11 +34,12 @@ public sealed record Employee
 /// <param name="LinkChannel">How the link behind the electronic signature reached them (roadmap #87): email, shown or
 /// continue; null for signatures made before #87. <paramref name="LinkSentTo"/> is the address it was emailed to,
 /// <paramref name="LinkCreatedBy"/> the name of the person who made it (null when the account has none).</param>
+/// <param name="AcknowledgmentId">The electronic signature that counts, for its certificate (roadmap #93); null on paper or unsigned.</param>
 public sealed record PolicySignature(
     int EmployeeId, string FullName, string? Email, string PreferredCulture, DateTime? SignedUtc, DateTime? LastRequestedUtc, bool QuizAnswered = false,
     int? PaperSignatureId = null, DateTime? PaperSignedOn = null, string? PaperRecordedBy = null, DateTime? PaperRecordedUtc = null, bool PaperHasFile = false,
     DateTime? LastLinkUtc = null, string? LinkChannel = null, string? LinkSentTo = null, DateTime? LinkCreatedUtc = null, string? LinkCreatedBy = null,
-    int PaperSheetCount = 0)
+    int PaperSheetCount = 0, int? AcknowledgmentId = null)
 {
     /// <summary>The paper signature was recorded from a combined sheet with other policies still counting (roadmap #87).</summary>
     public bool IsOnSheet => PaperSheetCount > 1;
@@ -533,5 +534,5 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     }
 
     /// <summary>SHA-256 of the document text as UTF-8: the fingerprint kept with each signature.</summary>
-    public static byte[] HashDocument(string documentText) => SHA256.HashData(Encoding.UTF8.GetBytes(documentText));
+    public static byte[] HashDocument(string documentText) => Proof.ProofText.Hash(documentText);
 }

@@ -522,6 +522,15 @@
   <data name="SignDoneNote" xml:space="preserve">
     <value>Vous pouvez fermer cette page. Demandez une copie à {0} si vous le souhaitez.</value>
   </data>
+  <data name="SignReceiptDownload" xml:space="preserve">
+    <value>Télécharger votre reçu (PDF)</value>
+  </data>
+  <data name="SignReceiptText" xml:space="preserve">
+    <value>le texte exact (.txt)</value>
+  </data>
+  <data name="SignReceiptHint" xml:space="preserve">
+    <value>Il indique ce que vous avez signé et quand, avec le texte exact. Conservez-le ou transférez-le à une adresse personnelle.</value>
+  </data>
   <data name="SignLinkExpired" xml:space="preserve">
     <value>Ce lien a expiré ou a été remplacé par un plus récent. Demandez à votre employeur de vous en envoyer un nouveau.</value>
   </data>
@@ -587,6 +596,135 @@
   </data>
   <data name="BinderLinkContinued" xml:space="preserve">
     <value>au moyen d'un lien ouvert après la signature d'une autre politique</value>
+  </data>
+  <data name="ProofCertificateTitle" xml:space="preserve">
+    <value>Certificat de signature</value>
+  </data>
+  <data name="ProofReceiptTitle" xml:space="preserve">
+    <value>Reçu de signature</value>
+  </data>
+  <data name="ProofCertificateIntro" xml:space="preserve">
+    <value>Ce que Complice a enregistré pour cette signature, tiré des dossiers de l'entreprise. Le texte exact signé suit en annexe.</value>
+  </data>
+  <data name="ProofReceiptIntro" xml:space="preserve">
+    <value>Votre copie de ce que vous avez signé et du moment de la signature. Conservez-la ou transférez-la à une adresse personnelle pour la garder si vous changez d'emploi.</value>
+  </data>
+  <data name="ProofBusiness" xml:space="preserve">
+    <value>Entreprise</value>
+  </data>
+  <data name="ProofEmployee" xml:space="preserve">
+    <value>Personne au dossier</value>
+  </data>
+  <data name="ProofTypedName" xml:space="preserve">
+    <value>Nom tapé pour signer</value>
+  </data>
+  <data name="ProofPolicy" xml:space="preserve">
+    <value>Politique</value>
+  </data>
+  <data name="ProofVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ProofVersionTemplate" xml:space="preserve">
+    <value>Modèle Complice {0}, version {1}</value>
+  </data>
+  <data name="ProofVersionOwn" xml:space="preserve">
+    <value>Politique rédigée par l'entreprise</value>
+  </data>
+  <data name="ProofAdoptedOn" xml:space="preserve">
+    <value>Adoptée le</value>
+  </data>
+  <data name="ProofSignedAt" xml:space="preserve">
+    <value>Signée le</value>
+  </data>
+  <data name="ProofSignedAtValue" xml:space="preserve">
+    <value>{0} (heure de Toronto) · {1} UTC</value>
+  </data>
+  <data name="ProofHow" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="ProofLinkNotRecorded" xml:space="preserve">
+    <value>au moyen d'un lien de signature (la façon dont le lien a joint la personne n'était pas enregistrée à l'époque)</value>
+  </data>
+  <data name="ProofDevice" xml:space="preserve">
+    <value>Appareil</value>
+  </data>
+  <data name="ProofDeviceNotRecorded" xml:space="preserve">
+    <value>Non enregistré. Complice n'enregistre pas l'appareil utilisé pour signer.</value>
+  </data>
+  <data name="ProofDeviceSignedIn" xml:space="preserve">
+    <value>Le compte Complice de l'entreprise était ouvert dans le navigateur utilisé pour signer. Complice ne sait pas à qui appartenait l'appareil.</value>
+  </data>
+  <data name="ProofDeviceNotSignedIn" xml:space="preserve">
+    <value>Le compte Complice de l'entreprise n'était pas ouvert dans le navigateur utilisé pour signer. Complice ne sait pas à qui appartenait l'appareil.</value>
+  </data>
+  <data name="ProofScan" xml:space="preserve">
+    <value>Feuille signée</value>
+  </data>
+  <data name="ProofScanYes" xml:space="preserve">
+    <value>téléversée : {0} · SHA-256 du fichier calculé au téléversement : {1}</value>
+  </data>
+  <data name="ProofScanToday" xml:space="preserve">
+    <value>téléversée : {0} · SHA-256 du fichier tel qu'il est conservé aujourd'hui : {1} (aucune empreinte n'a été conservée au téléversement de cette copie)</value>
+  </data>
+  <data name="ProofScanNo" xml:space="preserve">
+    <value>non téléversée</value>
+  </data>
+  <data name="ProofLanguage" xml:space="preserve">
+    <value>Langue du texte</value>
+  </data>
+  <data name="ProofIp" xml:space="preserve">
+    <value>Adresse IP</value>
+  </data>
+  <data name="ProofBrowser" xml:space="preserve">
+    <value>Navigateur (« user agent »)</value>
+  </data>
+  <data name="ProofFingerprint" xml:space="preserve">
+    <value>Empreinte SHA-256 du texte signé</value>
+  </data>
+  <data name="ProofFingerprintPaper" xml:space="preserve">
+    <value>Empreinte SHA-256 du texte de cette version</value>
+  </data>
+  <data name="ProofJournal" xml:space="preserve">
+    <value>Entrée du journal</value>
+  </data>
+  <data name="ProofJournalValue" xml:space="preserve">
+    <value>Entrée {0} · empreinte {1}</value>
+  </data>
+  <data name="ProofQuizTitle" xml:space="preserve">
+    <value>Questions répondues avant la signature</value>
+  </data>
+  <data name="ProofCheckTitle" xml:space="preserve">
+    <value>Comment vérifier</value>
+  </data>
+  <data name="ProofCheckSteps" xml:space="preserve">
+    <value>Enregistrez le fichier texte {0}, puis lancez certutil -hashfile {0} SHA256 (Windows) ou shasum -a 256 {0} (Mac, Linux). Le résultat est égal à l'empreinte ci-dessus quand le fichier contient le texte signé.</value>
+  </data>
+  <data name="ProofAnnexTitle" xml:space="preserve">
+    <value>Annexe : texte exact signé</value>
+  </data>
+  <data name="ProofAnnexNote" xml:space="preserve">
+    <value>Le texte dont le SHA-256 est l'empreinte enregistrée avec la signature, ligne par ligne. Pour le vérifier, utilisez le fichier {0} : une copie tirée de ce PDF peut changer les espaces ou les sauts de ligne.</value>
+  </data>
+  <data name="ProofAnnexNotePaper" xml:space="preserve">
+    <value>Le texte de cette version dans la langue consignée, reconstitué par Complice à partir de l'adoption. La feuille papier signée est l'original. Une feuille de signature Complice imprime les premiers caractères de la même empreinte. Le fichier {0} contient ce texte.</value>
+  </data>
+  <data name="ProofAnnexMismatch" xml:space="preserve">
+    <value>Le texte reconstitué aujourd'hui ne donne pas l'empreinte enregistrée avec la signature. Il n'est donc pas imprimé ici. L'empreinte ci-dessus reste celle qui a été enregistrée. Écrivez au soutien de Complice.</value>
+  </data>
+  <data name="ProofGenerated" xml:space="preserve">
+    <value>Produit par Complice le {0} (heure de Toronto).</value>
+  </data>
+  <data name="ProofCertificateLink" xml:space="preserve">
+    <value>Certificat (PDF)</value>
+  </data>
+  <data name="ProofTextLink" xml:space="preserve">
+    <value>Texte signé (.txt)</value>
+  </data>
+  <data name="ProofReceiptLink" xml:space="preserve">
+    <value>Reçu pour la personne</value>
+  </data>
+  <data name="ProofReceiptHint" xml:space="preserve">
+    <value>Personnel sans courriel : imprimez le reçu ou affichez-le à l'écran pour que la personne le photographie.</value>
   </data>
   <data name="BinderTitle" xml:space="preserve">
     <value>Cahier de preuves</value>
@@ -5321,6 +5459,9 @@
   <data name="PaperSignatureSaved" xml:space="preserve">
     <value>Signature sur papier consignée pour {0}.</value>
   </data>
+  <data name="PaperGiveCopy" xml:space="preserve">
+    <value>Remettez à {0} une copie de la feuille signée, à conserver.</value>
+  </data>
   <data name="SigningLinkIntro" xml:space="preserve">
     <value>Lien de signature personnel pour {0}. Envoyez-le par texto ou WhatsApp, ou montrez-lui le code à balayer avec son téléphone.</value>
   </data>
@@ -5883,7 +6024,7 @@
     <value>Une seule politique à envoyer? Sur sa page, sous [[SignaturesTitle]], [[RequestSignaturesButton|4]] envoie un lien pour cette politique seulement.</value>
   </data>
   <data name="UgSignaturesNote3" xml:space="preserve">
-    <value>Chaque signature conserve le nom de la personne, la date et l'heure, ainsi qu'une empreinte du texte lu, comme preuve.</value>
+    <value>Chaque signature conserve le nom de la personne, la date et l'heure, ainsi qu'une empreinte du texte lu. Sous chaque nom signé, sur la page de la politique et sur celle de la personne, [[ProofCertificateLink]] imprime le certificat de signature avec le texte exact signé en annexe, et [[ProofTextLink]] télécharge ce texte pour vérifier l'empreinte. Après la signature, la personne peut télécharger son propre reçu sur la page de signature tant que le lien est valide.</value>
   </data>
   <data name="UgSignaturesNote4" xml:space="preserve">
     <value>La collecte de signatures fait partie des forfaits payants et de l'essai gratuit.</value>
@@ -5922,7 +6063,7 @@
     <value>N'envoyez un lien qu'à sa personne : quiconque l'a en main peut signer en son nom. Il fonctionne une fois, pendant 30 jours, et Complice ne le conserve pas : créez-en un nouveau au besoin.</value>
   </data>
   <data name="UgNoEmailNote3" xml:space="preserve">
-    <value>Chaque politique laissée cochée reçoit sa propre signature sur papier, avec la même date et la même copie numérisée. Une signature sur papier paraît toujours comme consignée par vous, jamais comme signature électronique. Conservez la feuille signée.</value>
+    <value>Chaque politique laissée cochée reçoit sa propre signature sur papier, avec la même date et la même copie numérisée. Une signature sur papier paraît toujours comme consignée par vous, jamais comme signature électronique. Conservez la feuille signée et remettez-en une copie à la personne. Pour une signature faite par lien, [[ProofReceiptLink]] sur la page de la personne imprime son reçu ou l'affiche à l'écran pour qu'elle le photographie.</value>
   </data>
   <data name="UgNoEmailNote4" xml:space="preserve">
     <value>Une politique à la fois reste possible : sur la page d'une politique, ouvrez [[OtherWaysToSign]] sous un nom, ou cliquez sur [[SignOffSheetAll]]. Consignée par erreur? Sur la page de la politique, cliquez sur [[PaperSignatureRemove]].</value>
