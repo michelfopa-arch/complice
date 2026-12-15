@@ -27,7 +27,7 @@
       "Add training, inspections, protective equipment and, for a program, health monitoring and first aid.",
       "Update it every year, or sooner when the work changes."
     ],
-    "nextText": "Answer a few questions to see the Québec rules that apply to your business.",
+    "nextText": "Answer a few questions to see the Québec rules that may apply to your business.",
     "nextButton": "See which rules apply"
   },
   "fr": {
@@ -45,7 +45,7 @@
       "Ajoutez la formation, les inspections, les équipements de protection et, pour un programme, la surveillance de la santé et les premiers secours.",
       "Mettez-le à jour chaque année, ou plus tôt quand le travail change."
     ],
-    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui s'appliquent à votre entreprise.",
+    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui peuvent s'appliquer à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }

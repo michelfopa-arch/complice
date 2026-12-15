@@ -35,7 +35,7 @@
       "Construction contractors have one more duty: once construction contracts with the same subcontractor reach $25,000 before taxes, they must get the subcontractor's attestation de Revenu Québec and verify it. Revenu Québec's page explains who it applies to.",
       "The CNESST's leaflet is general information: it says it has no legal value and does not replace the Act."
     ],
-    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
     "nextButton": "See which rules apply"
   },
   "fr": {
@@ -57,7 +57,7 @@
       "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique.",
       "Le feuillet de la CNESST est un document d'information : il précise qu'il n'a aucune valeur juridique et ne remplace pas la loi."
     ],
-    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }

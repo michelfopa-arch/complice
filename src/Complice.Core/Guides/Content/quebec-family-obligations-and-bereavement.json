@@ -33,7 +33,7 @@
       "The 2 paid days are the same days as the paid sick days: see the guide on sick days in Québec. The free holiday pay calculator gives the daily amount.",
       "A caregiver's status is attested by a health and social services professional, such as a physician, nurse or psychologist; the CNESST offers a form for it."
     ],
-    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
     "nextButton": "See which rules apply"
   },
   "fr": {
@@ -55,7 +55,7 @@
       "Les 2 journées payées sont les mêmes que les journées de maladie payées : voir le guide sur les congés de maladie au Québec. Le calculateur gratuit de l'indemnité de jour férié donne le montant d'une journée.",
       "Le statut de proche aidant est attesté par une ou un professionnel de la santé et des services sociaux, comme un médecin, une infirmière ou un infirmier ou une ou un psychologue; la CNESST offre un formulaire à cette fin."
     ],
-    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }

@@ -130,7 +130,7 @@
     <value>No listed obligation matches your answers.</value>
   </data>
   <data name="ObligationsTitle" xml:space="preserve">
-    <value>{0} obligations apply to businesses like yours</value>
+    <value>{0} obligations may apply to businesses like yours</value>
   </data>
   <data name="ObligationsIntro" xml:space="preserve">
     <value>Based on your answers. Each obligation links to its official source: check it before you act. Information, not legal advice.</value>
@@ -289,10 +289,10 @@
     <value>Fill in a template, review it and adopt it. Adopting a policy records its obligation as done.</value>
   </data>
   <data name="PolicyRequired" xml:space="preserve">
-    <value>Required for your business</value>
+    <value>Required, based on your answers</value>
   </data>
   <data name="PolicyNotRequired" xml:space="preserve">
-    <value>Not required by your answers, but recommended</value>
+    <value>Not required by your answers</value>
   </data>
   <data name="PolicyNotAdopted" xml:space="preserve">
     <value>Not adopted</value>
@@ -349,7 +349,7 @@
     <value>Print or save as PDF</value>
   </data>
   <data name="PolicyDisclaimer" xml:space="preserve">
-    <value>Template provided by Complice for information. Adapt it to your workplace. It is not legal advice.</value>
+    <value>Template provided by Complice for information. Check it against the official sources and adapt it to your workplace: adopting it is your decision. It is not legal advice.</value>
   </data>
   <data name="UseTemplate" xml:space="preserve">
     <value>Use the template: {0}</value>
@@ -742,7 +742,7 @@
     <value>The same features as Essentials, for a larger team.</value>
   </data>
   <data name="PlanFeaturePolicies" xml:space="preserve">
-    <value>Every policy template, kept up to date when the law changes</value>
+    <value>Every policy template, updated when the law changes</value>
   </data>
   <data name="PlanFeatureSignatures" xml:space="preserve">
     <value>Employee signatures: email or text message link, QR code or paper</value>
@@ -1018,7 +1018,7 @@
     <value>Hiring is one rule among many</value>
   </data>
   <data name="JobCheckCtaText" xml:space="preserve">
-    <value>Complice lists every Ontario employment and workplace safety rule that applies to your business, gives you the policies to adopt and keeps your inspection binder ready.</value>
+    <value>Complice lists the Ontario employment and workplace safety rules that may apply to your business, gives you policy templates to adopt and keeps your inspection binder ready.</value>
   </data>
   <data name="JobCheckCtaButton" xml:space="preserve">
     <value>Try Complice free for 14 days</value>
@@ -1090,10 +1090,10 @@
     <value>Official sources</value>
   </data>
   <data name="PublicCtaTitle" xml:space="preserve">
-    <value>Know exactly what applies to your business</value>
+    <value>See what may apply to your business</value>
   </data>
   <data name="PublicCtaText" xml:space="preserve">
-    <value>Answer a few questions and Complice lists the rules that apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
+    <value>Answer a few questions and Complice lists the rules that may apply to you, with templates, employee signatures, reminders and an inspection binder.</value>
   </data>
   <data name="PublicDisclaimer" xml:space="preserve">
     <value>These pages summarize the rules for information. They are not legal advice: read the official sources for the exact wording.</value>
@@ -1132,22 +1132,22 @@
     <value>Which workplace rules apply to my business?</value>
   </data>
   <data name="QuizDescription" xml:space="preserve">
-    <value>Answer a few questions about your Ontario business and get the list of employment standards and workplace safety rules that apply to you, with official sources. Free, no account needed.</value>
+    <value>Answer a few questions about your Ontario business and get the list of employment standards and workplace safety rules that may apply to you, with official sources. Free, no account needed.</value>
   </data>
   <data name="QuizIntro" xml:space="preserve">
-    <value>Answer a few questions about your business. You get the list of workplace rules that apply to you, each with its official source. No account needed.</value>
+    <value>Answer a few questions about your business. You get the list of workplace rules that may apply to you, each with its official source. No account needed.</value>
   </data>
   <data name="QuizPrivacy" xml:space="preserve">
     <value>Your answers are not saved.</value>
   </data>
   <data name="QuizButton" xml:space="preserve">
-    <value>See the rules that apply to me</value>
+    <value>See the rules that may apply to me</value>
   </data>
   <data name="QuizUpdateButton" xml:space="preserve">
     <value>Update my list</value>
   </data>
   <data name="QuizResultCount" xml:space="preserve">
-    <value>Based on your answers, {0} workplace rules apply to your business:</value>
+    <value>Based on your answers, {0} workplace rules may apply to your business:</value>
   </data>
   <data name="QuizOutsideProvince" xml:space="preserve">
     <value>Complice covers businesses whose employees all work in Ontario. With employees in another province, the rules of that province also apply to them, and Complice can&apos;t list them yet.</value>
@@ -1162,7 +1162,7 @@
     <value>Your answers come with you: no need to answer again.</value>
   </data>
   <data name="QuizCtaLead" xml:space="preserve">
-    <value>Answer a few questions, free and without an account, to see the rules that apply to your business. Then try Complice free for 14 days to keep up with them.</value>
+    <value>Answer a few questions, free and without an account, to see the rules that may apply to your business. Then try Complice free for 14 days to keep up with them.</value>
   </data>
   <data name="TrialLink" xml:space="preserve">
     <value>Try Complice free for 14 days</value>
@@ -2128,7 +2128,7 @@
     <value>Join {0} on Complice</value>
   </data>
   <data name="InviteEmailIntro" xml:space="preserve">
-    <value>{0} invites you to help keep {1} compliant with Ontario workplace rules on Complice.</value>
+    <value>{0} invites you to help {1} keep up with Ontario workplace rules on Complice.</value>
   </data>
   <data name="InviteEmailButton" xml:space="preserve">
     <value>Join the business</value>
@@ -3426,7 +3426,7 @@
     <value>Invite the accountant</value>
   </data>
   <data name="InviteEmailIntroOwner" xml:space="preserve">
-    <value>{0}, your accountant, set up {1} on Complice to keep it compliant with Ontario workplace rules. It is ready for you to take over.</value>
+    <value>{0}, your accountant, set up {1} on Complice to help it keep up with Ontario workplace rules. It is ready for you to take over.</value>
   </data>
   <data name="InviteEmailIntroAccountant" xml:space="preserve">
     <value>{0} invites you, as their accountant, to work on {1} on Complice.</value>
@@ -3687,16 +3687,16 @@
     <value>The rules that can apply to a business with employees in {0}, in plain language, with the official source of each. Which ones apply to you depends on your size and your work.</value>
   </data>
   <data name="QuizDescription__QC" xml:space="preserve">
-    <value>Answer a few questions about your Québec business and get the list of labour standards, health and safety, pay equity, French language and privacy rules that apply to you, with official sources. Free, no account needed.</value>
+    <value>Answer a few questions about your Québec business and get the list of labour standards, health and safety, pay equity, French language and privacy rules that may apply to you, with official sources. Free, no account needed.</value>
   </data>
   <data name="QuizOutsideProvince__QC" xml:space="preserve">
     <value>Complice covers businesses whose employees all work in Québec. With employees in another province, the rules of that province also apply to them, and Complice can't list them yet.</value>
   </data>
   <data name="InviteEmailIntro__QC" xml:space="preserve">
-    <value>{0} invites you to help keep {1} compliant with Québec workplace rules on Complice.</value>
+    <value>{0} invites you to help {1} keep up with Québec workplace rules on Complice.</value>
   </data>
   <data name="InviteEmailIntroOwner__QC" xml:space="preserve">
-    <value>{0}, your accountant, set up {1} on Complice to keep it compliant with Québec workplace rules. It is ready for you to take over.</value>
+    <value>{0}, your accountant, set up {1} on Complice to help it keep up with Québec workplace rules. It is ready for you to take over.</value>
   </data>
   <data name="LegalTermsDescription__QC" xml:space="preserve">
     <value>The terms of use of Complice for Québec employers: plans, trial, payment, your data, limits of the service.</value>
@@ -4365,7 +4365,7 @@
     <value>How to use this pack</value>
   </data>
   <data name="PosterPackStep1" xml:space="preserve">
-    <value>Each page that follows is one poster or document your business must display, based on your province and your answers in Complice.</value>
+    <value>Each page that follows is one poster or document your business may have to display, based on your province and your answers in Complice.</value>
   </data>
   <data name="PosterPackStep2" xml:space="preserve">
     <value>Scan the QR code or type the link to download the current official version, then print it.</value>
@@ -4383,7 +4383,7 @@
     <value>What to display</value>
   </data>
   <data name="PosterPackWhy" xml:space="preserve">
-    <value>Why it is required</value>
+    <value>Why it may be required</value>
   </data>
   <data name="PosterPackWhere" xml:space="preserve">
     <value>Where and how to display it</value>
@@ -4656,10 +4656,10 @@
     <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your clients follow Québec&apos;s workplace rules.</value>
   </data>
   <data name="AccIntro" xml:space="preserve">
-    <value>Your clients ask you about their duties as employers: the policies they need, the posters, what changes when they reach 25 employees. Complice gives them one place to see the rules that apply, adopt the required policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
+    <value>Your clients ask you about their duties as employers: the policies they need, the posters, what changes when they reach 25 employees. Complice gives them one place to see the rules that may apply, adopt their policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
   </data>
   <data name="AccIntro__QC" xml:space="preserve">
-    <value>Your clients ask you about the CNESST, the harassment policy, the prevention plan and Law 25. Complice gives them one place to see the rules that apply, adopt the required policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
+    <value>Your clients ask you about the CNESST, the harassment policy, the prevention plan and Law 25. Complice gives them one place to see the rules that may apply, adopt their policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
   </data>
   <data name="AccWhatTitle" xml:space="preserve">
     <value>What Complice does for your clients</value>
@@ -4671,10 +4671,10 @@
     <value>The list of labour standards, health and safety and French-at-work rules that apply to each business, by its size and its work, with the official source.</value>
   </data>
   <data name="AccWhat2" xml:space="preserve">
-    <value>Templates of the required policies, such as workplace harassment, workplace violence, disconnecting from work and electronic monitoring, to fill in, adopt and have signed by staff.</value>
+    <value>Templates of policies the law may require, such as workplace harassment, workplace violence, disconnecting from work and electronic monitoring, to fill in, adopt and have signed by staff.</value>
   </data>
   <data name="AccWhat2__QC" xml:space="preserve">
-    <value>Templates of the required policies, such as the psychological harassment prevention policy and the privacy policy, to fill in, adopt and have signed by staff.</value>
+    <value>Templates of policies the law may require, such as the psychological harassment prevention policy and the privacy policy, to fill in, adopt and have signed by staff.</value>
   </data>
   <data name="AccWhat3" xml:space="preserve">
     <value>The required posters, reminders before each deadline, and a binder to show during an inspection.</value>
@@ -5157,7 +5157,7 @@
     <value>When Complice fits</value>
   </data>
   <data name="PrBetterComplice" xml:space="preserve">
-    <value>When you want to know which rules apply to you, adopt policies filled in from your answers, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
+    <value>When you want to know which rules may apply to you, adopt policies filled in from your answers, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
   </data>
   <data name="PrNotAdvice" xml:space="preserve">
     <value>Complice gives information and tools, not legal advice, and does not guarantee that your business follows the law.</value>
@@ -5337,10 +5337,10 @@
     <value>Complice Québec: workplace rules for small businesses</value>
   </data>
   <data name="HomeDescription" xml:space="preserve">
-    <value>Find which Ontario workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
+    <value>Find which Ontario workplace rules may apply to your business, adopt your policies and keep signed proof. Free quiz, calculators and guides.</value>
   </data>
   <data name="HomeDescription__QC" xml:space="preserve">
-    <value>Find which Québec workplace rules apply to your business, adopt the required policies and keep signed proof. Free quiz, calculators and guides.</value>
+    <value>Find which Québec workplace rules may apply to your business, adopt your policies and keep signed proof. Free quiz, calculators and guides.</value>
   </data>
   <data name="AdminSupportTitle" xml:space="preserve">
     <value>Support</value>
@@ -5532,7 +5532,7 @@
     <value>Set up your business</value>
   </data>
   <data name="UgSetupDescription" xml:space="preserve">
-    <value>Answer a few questions about your business so Complice shows the workplace obligations that apply to you. You can change your answers later.</value>
+    <value>Answer a few questions about your business so Complice shows the workplace obligations that may apply to you. You can change your answers later.</value>
   </data>
   <data name="UgSetupPurpose" xml:space="preserve">
     <value>Your answers decide which obligations, policies, training and posters Complice shows you.</value>

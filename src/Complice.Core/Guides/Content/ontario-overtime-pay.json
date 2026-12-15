@@ -32,7 +32,7 @@
       "You cannot lower an employee's regular rate in a week with overtime to reduce the overtime pay.",
       "Paid or unpaid meal breaks are not hours of work and do not count toward overtime, according to Ontario's hours of work guide."
     ],
-    "nextText": "Answer a few questions in the free quiz to see the other Ontario rules that apply to your business.",
+    "nextText": "Answer a few questions in the free quiz to see the other Ontario rules that may apply to your business.",
     "nextButton": "See which rules apply"
   },
   "fr": {
@@ -54,7 +54,7 @@
       "Vous ne pouvez pas baisser le taux normal d'une personne pendant une semaine où elle fait des heures supplémentaires pour réduire leur paiement.",
       "Selon le guide de l'Ontario sur les heures de travail, les pauses-repas, payées ou non, ne sont pas des heures de travail et ne comptent pas dans les heures supplémentaires."
     ],
-    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir les autres règles ontariennes qui s'appliquent à votre entreprise.",
+    "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir les autres règles ontariennes qui peuvent s'appliquer à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }
