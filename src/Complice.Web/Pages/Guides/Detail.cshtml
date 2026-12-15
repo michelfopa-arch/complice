@@ -83,7 +83,7 @@
                     {
                         <li>
                             <a href="@source.Link(culture)" target="_blank" rel="noopener">@source.Title(culture)</a>
-                            @if (culture == "fr" && source.UrlFr is null)
+                            @if (source.EnglishOnly(culture))
                             {
                                 <span class="text-muted">@T["SourceInEnglish"]</span>
                             }

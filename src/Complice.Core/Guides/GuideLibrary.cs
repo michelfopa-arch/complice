@@ -13,6 +13,9 @@ public sealed record GuideSource(string En, string Fr, string Url, string? UrlFr
 {
     public string Title(string culture) => culture == "fr" ? Fr : En;
     public string Link(string culture) => culture == "fr" && UrlFr is not null ? UrlFr : Url;
+    /// <summary>True when a French reader only gets an English page: no French address, and the one address is not a French page.</summary>
+    public bool EnglishOnly(string culture) => culture == "fr" && UrlFr is null
+        && !Url.Contains("/fr/", StringComparison.OrdinalIgnoreCase) && !Url.Contains("/fr-", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>An answer to a setup question (rules.ProfileOption) that points to the guide in the public quiz's result.</summary>
