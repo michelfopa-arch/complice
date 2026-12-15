@@ -11,6 +11,9 @@
 --   ack.paper             same detail: a signature on paper recorded by the owner (QA-002)
 --   sign.link_done        a per-person signing link with nothing left to sign (roadmap #87): how many were signed
 --                         through it, 1 to 8, or 9+
+--   remind.staff          an automatic reminder to staff (roadmap #87): '3d' the first, '7d' the second
+--   link.renewed          "Ask for a new link" from an expired link (roadmap #87): 'email' (a new link emailed) or
+--                         'owners' (no address on file: the owners were told)
 --   subscription.started  plan code: Stripe says active or trialing after any other state
 --   subscription.canceled plan code
 -- The procedures that make these changes count them in the same transaction; tool use is counted by the web app.

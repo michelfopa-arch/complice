@@ -1109,6 +1109,41 @@ step('Send all unsigned policies to everyone from Signatures by person', async (
   check(!(await list.isChecked(`#send-${kim.id}`)) && !(await list.isChecked(`#send-${sam.id}`)), 'people just emailed are checked again');
 }, ['Ask for signatures; the employee signs three policies from one link on a phone, in French', 'Send the new-hire information']);
 
+// Roadmap #87, slice G: reminders. "Signatures by person" says automatic reminders are on (3 and 7 days, tested in
+// StaffReminderTests); "Remind" on Kim emails her a reminder with a new link, which ends the link sent before. Kim
+// opens that old link: it has expired and offers "Ask for a new link", which emails a new one to her address and
+// says the same thing as for anyone. The owner turns automatic reminders off on the business page, then on again.
+step('Remind one person, and an expired link asks for a new one', async () => {
+  const firstLink = linkIn(await mailTo(kim.email, 0, /\/en\/sign\//), '/en/sign/');
+  let page = await open(owner.context, '/en/app/signatures');
+  check((await page.locator('[data-staff-reminders]').innerText()).includes('3 days and 7 days'), 'the page does not say automatic reminders are on');
+  let before = Date.now();
+  await submit(page, `#person-${kim.id} [data-remind]`);
+  check((await expectAlert(page)).includes(`Reminder sent to ${kim.name}`), 'the page does not say the reminder was sent');
+  const reminder = await mailTo(kim.email, before, /you still have 3 policies to read and sign/);
+  check(reminder.includes('asked Complice to send you this reminder'), 'the reminder does not say who asked for it');
+  linkIn(reminder, '/en/sign/');
+
+  const expired = await open(employeeBrowser, firstLink);
+  check(await expired.locator('[data-renew]').count() === 1, 'the expired link does not offer to ask for a new one');
+  before = Date.now();
+  await submit(expired, '[data-renew] button[type=submit]');
+  const answer = squash(await expired.locator('[data-renewed]').innerText());
+  check(answer.startsWith('If we have your email address, a new link is on its way.'), `the answer reads "${answer}"`);
+  check(await expired.locator('[data-renew]').count() === 0, 'the page still offers to ask again');
+  const renewed = linkIn(await mailTo(kim.email, before, /Here is the new link you asked for/), '/en/sign/');
+  check(renewed !== firstLink, 'the new link is the old one');
+  const sign = await open(employeeBrowser, renewed);
+  check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === 'Policy 1 of 3', 'the new link does not open the first of the 3 policies');
+
+  const settings = await open(owner.context, '/en/app/business');
+  await submit(settings, '[data-staff-reminders-toggle]');
+  check((await expectAlert(settings)).includes('off'), 'turning automatic reminders off is not confirmed');
+  page = await open(owner.context, '/en/app/signatures');
+  check((await page.locator('[data-staff-reminders]').innerText()).includes('are off'), 'the page does not say automatic reminders are off');
+  await submit(await open(owner.context, '/en/app/business'), '[data-staff-reminders-toggle]');
+}, ['Send all unsigned policies to everyone from Signatures by person']);
+
 // QA-002: staff without an email address. The owner shows one person's link (to text, or as a QR code), records a
 // signature on paper with and without the signed sheet, and prints a sign-off sheet.
 step('Staff without email: copy link, QR code, paper signature', async () => {

@@ -52,6 +52,8 @@ public class SignaturesModel(
     /// <summary>The policies on each person's sheet, with their version and fingerprints.</summary>
     public IReadOnlyDictionary<int, SheetPolicy> SheetPolicies { get; private set; } = new Dictionary<int, SheetPolicy>();
     public bool HasPaidFeatures { get; private set; }
+    /// <summary>The business sends automatic reminders to staff (slice G).</summary>
+    public bool StaffRemindersOn { get; private set; }
     public string? Message { get; private set; }
     /// <summary>The link just made for one person, shown on this answer only (the token is never stored).</summary>
     public ShownSigningLink? ShownLink { get; private set; }
@@ -78,33 +80,49 @@ public class SignaturesModel(
     public async Task<IActionResult> OnPostSendAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
-        var tenantId = UserClaims.TenantId(User)!.Value;
-        var chosen = Send.ToHashSet();
-        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
-            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
-        var queued = 0;
-        if (chosen.Count > 0)
-        {
-            var profile = (await business.GetAsync(tenantId, cancellationToken))!;
-            var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
-                cancellationToken: cancellationToken, onlyPeople: chosen);
-            try
-            {
-                queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
-                    tenantId, UserClaims.UserId(User), null, requests, cancellationToken, skipEmailedAfterUtc: shownUtc);
-            }
-            catch (PlanRequiredException)
-            {
-                return PlanRequired();
-            }
-            if (queued > 0) outbox.Notify();
-        }
+        if (await EmailAsync(Send.ToHashSet(), SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
 
         var noEmail = WithoutEmail.Count();
         var message = t["SendAllSent", queued].Value;
         if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
         TempData[MessageKey] = message;
         return RedirectToPage(new { culture = Culture });
+    }
+
+    /// <summary>"Remind" on one person (slice G): emails them a new link for everything they have to sign, worded as a
+    /// reminder. It counts as a link the owner emailed, so the automatic reminders start again from it.</summary>
+    public async Task<IActionResult> OnPostRemindAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        if (WithEmail.FirstOrDefault(p => p.EmployeeId == EmployeeId) is not { } person) return RedirectToPage(new { culture = Culture });
+        if (await EmailAsync(new HashSet<int> { person.EmployeeId }, SigningEmailKind.Reminder, cancellationToken) is not { } queued) return PlanRequired();
+        TempData[MessageKey] = queued > 0 ? t["PersonRemindSent", person.FullName].Value : t["PersonRemindSkipped", person.FullName].Value;
+        return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
+    }
+
+    /// <summary>Emails the chosen people one link each; null on the free plan. People emailed since the page was shown
+    /// are skipped, so a double click or a second tab sends nothing twice.</summary>
+    private async Task<int?> EmailAsync(IReadOnlySet<int> chosen, SigningEmailKind kind, CancellationToken cancellationToken)
+    {
+        if (chosen.Count == 0) return 0;
+        var tenantId = UserClaims.TenantId(User)!.Value;
+        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
+            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
+        var profile = (await business.GetAsync(tenantId, cancellationToken))!;
+        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
+            cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);
+        int queued;
+        try
+        {
+            queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
+                tenantId, UserClaims.UserId(User), null, requests, cancellationToken, skipEmailedAfterUtc: shownUtc);
+        }
+        catch (PlanRequiredException)
+        {
+            return null;
+        }
+        if (queued > 0) outbox.Notify();
+        return queued;
     }
 
     /// <summary>Makes one person's link for all their policies and shows it with its QR code, on this answer only (slice F).</summary>
@@ -196,6 +214,7 @@ public class SignaturesModel(
         var profile = await business.GetAsync(tenantId, cancellationToken);
         if (profile is null) return NotFound();
         People = await employees.PeopleToSignAsync(tenantId, cancellationToken);
+        StaffRemindersOn = profile.StaffRemindersEnabled;
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         if (People.Count > 0)
         {

@@ -10,6 +10,27 @@
         var local = OntarioClock.FromUtc(utc);
         return T["SignSignedAt", local.ToLongText(), local.ToString("HH:mm")].Value;
     }
+
+    // An expired link (roadmap #87, slice G): "Ask for a new link", then the same answer whatever happened.
+    async Task Expired()
+    {
+        if (Model.Renewed)
+        {
+            <div class="alert alert-info" role="status" data-renewed>@T["SignRenewDone", link!.LegalName]</div>
+        }
+        else if (Model.CanRenew)
+        {
+            <div class="alert alert-warning">@T["SignLinkExpiredRenew"]</div>
+            @* Not asp-page-handler: lowercase URLs would lowercase the token, and tokens are case-sensitive. *@
+            <form method="post" action="/@Model.Culture/sign/@Uri.EscapeDataString(Model.Token)?handler=Renew" asp-antiforgery="true" data-renew>
+                <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SignRenewButton"]</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+        }
+    }
 }
 
 <div class="row justify-content-center">
@@ -24,7 +45,7 @@
             var signed = link.SignedThroughLink;
             if (link.LinkStatus == "expired")
             {
-                <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+                await Expired();
             }
             else if (signed.Count > 0)
             {
@@ -60,11 +81,11 @@
             }
             else
             {
-                <div class="alert alert-warning">@T["SignLinkExpired"]</div>
+                await Expired();
             }
             @if (Model.CanContinue)
             {
-                <form method="post" asp-page-handler="Continue" class="border rounded p-3" data-continue>
+                <form method="post" action="/@culture/sign/@Uri.EscapeDataString(Model.Token)?handler=Continue" asp-antiforgery="true" class="border rounded p-3" data-continue>
                     <p class="mb-2">@T["SignContinueOffer", link.Pending.Count]</p>
                     <button type="submit" class="btn btn-lg w-100 text-white bg-brand">@T["SignContinueButton"]</button>
                 </form>

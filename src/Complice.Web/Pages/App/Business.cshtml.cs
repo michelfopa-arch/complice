@@ -17,6 +17,7 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
 {
     public const string SavedKey = "BusinessSaved";
     public const string LogoMessageKey = "BusinessLogoMessage";
+    public const string StaffRemindersMessageKey = "BusinessStaffRemindersMessage";
 
     [BindProperty] public string? LegalName { get; set; }
     [BindProperty] public Dictionary<string, string?> Answers { get; set; } = new();
@@ -29,6 +30,9 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
     public string? LogoDataUrl { get; private set; }
     public string? LogoMessage { get; private set; }
     public string? LogoError { get; private set; }
+    /// <summary>Automatic reminders to staff (roadmap #87, slice G) are on.</summary>
+    public bool StaffRemindersOn { get; private set; } = true;
+    public string? StaffRemindersMessage { get; private set; }
 
     /// <summary>An accountant sets up a new client of their practice (roadmap #24), even while another business is open.</summary>
     [BindProperty(SupportsGet = true)] public bool Client { get; set; }
@@ -49,6 +53,8 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
             Questions = await business.ListQuestionsAsync(profile.JurisdictionCode, cancellationToken);
             LogoDataUrl = await LogoFile.DataUrlAsync(files, profile.LogoFileKey, profile.LogoContentType, cancellationToken);
             LogoMessage = TempData[LogoMessageKey] as string;
+            StaffRemindersOn = profile.StaffRemindersEnabled;
+            StaffRemindersMessage = TempData[StaffRemindersMessageKey] as string;
         }
         else
         {
@@ -164,6 +170,15 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
         }
         LogoError = t[error].Value;
         return await OnGetAsync(cancellationToken);
+    }
+
+    /// <summary>Turns the automatic reminders to staff on or off (roadmap #87, slice G).</summary>
+    public async Task<IActionResult> OnPostStaffRemindersAsync(bool enabled, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage(new { culture = Culture });
+        if (!await business.SetStaffRemindersAsync(tenantId, enabled, cancellationToken)) return NotFound();
+        TempData[StaffRemindersMessageKey] = t[enabled ? "StaffRemindersTurnedOn" : "StaffRemindersOffNote"].Value;
+        return RedirectToPage(null, null, new { culture = Culture }, "staff-reminders");
     }
 
     public async Task<IActionResult> OnPostRemoveLogoAsync(CancellationToken cancellationToken)

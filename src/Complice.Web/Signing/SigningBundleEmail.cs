@@ -6,6 +6,10 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Signing;
 
+/// <summary>Why the "read and sign" email goes (roadmap #87): the owner asked, an automatic reminder (slice G), or the
+/// person asked for a new link from an expired one (slice G). Only the subject and the first lines differ.</summary>
+public enum SigningEmailKind { Request, Reminder, Renew }
+
 /// <summary>
 /// The "read and sign" email (roadmap #87): one per person, in the employee's language, listing every policy they have
 /// to sign, with one button to the per-person link and an estimate of the time it takes.
@@ -27,16 +31,22 @@ public static class SigningBundleEmail
 
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string jurisdictionCode, string businessName, string employeeName,
-        IReadOnlyList<string> titles, int minutes, string link)
+        IReadOnlyList<string> titles, int minutes, string link, SigningEmailKind kind = SigningEmailKind.Request)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
         var brand = Complice.Core.Email.EmailBrand.Color(jurisdictionCode);
         try
         {
-            var subject = t["SignBundleEmailSubject", businessName, titles.Count].Value;
+            var (subjectKey, introKey) = kind switch
+            {
+                SigningEmailKind.Reminder => ("StaffReminderEmailSubject", "StaffReminderEmailIntro"),
+                SigningEmailKind.Renew => ("RenewEmailSubject", "RenewEmailIntro"),
+                _ => ("SignBundleEmailSubject", "SignBundleEmailIntro"),
+            };
+            var subject = t[subjectKey, businessName, titles.Count].Value;
             var hello = t["PackEmailHello", employeeName].Value;
-            var intro = t["SignBundleEmailIntro", businessName, titles.Count, minutes].Value;
+            var intro = t[introKey, businessName, titles.Count, minutes].Value;
             var button = t["SignEmailButton"].Value;
             var expires = t["SignEmailExpires"].Value;
             var footer = t["SignEmailFooter", businessName].Value;

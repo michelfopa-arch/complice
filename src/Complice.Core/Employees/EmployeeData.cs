@@ -56,7 +56,14 @@ public sealed record SignatureSummary(int Expected, int Signed);
 /// <summary>One email to send with a per-person signing link (roadmap #87). The token itself never reaches the database.</summary>
 public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody);
 
-public enum SaveEmployeeStatus { Saved, NameRequired, EmailTaken, NotFound, InvalidDate }
+/// <summary>A short note to the business's owners in one language (roadmap #87): someone without an email address
+/// asked for a new signing link.</summary>
+public sealed record OwnerNote(string Culture, string Subject, string HtmlBody, string TextBody);
+
+/// <summary>What "Ask for a new link" did (roadmap #87, slice G). The page says the same thing in every case.</summary>
+public enum RenewOutcome { Sent, OwnersTold, Nothing, Limit }
+
+public enum SaveEmployeeStatus{ Saved, NameRequired, EmailTaken, NotFound, InvalidDate }
 
 public sealed record SaveEmployeeResult(SaveEmployeeStatus Status, int? EmployeeId = null);
 
@@ -137,9 +144,12 @@ public sealed record PendingSignature(int EmployeeId, int AdoptedPolicyId);
 /// <param name="Email">Null: no email address; the page offers a QR code or a combined sign-off sheet instead.</param>
 /// <param name="LastEmailedUtc">When Complice last emailed them a signing link (sent by the owner, a reminder or a renewal).</param>
 /// <param name="LastShownUtc">When the owner was last shown a link for them, to text or show as a QR code.</param>
-/// <param name="Reminders">Automatic reminders sent since the last link the owner emailed (slice G).</param>
+/// <param name="LastRequestedUtc">When a link was last emailed at the owner's request (not a reminder or a renewal).</param>
+/// <param name="Reminders">Automatic reminders of the latest link the owner emailed (slice G).</param>
+/// <param name="LastRemindedUtc">When the last of those reminders went.</param>
 public sealed record PersonToSign(
-    int EmployeeId, string FullName, string? Email, string PreferredCulture, int Pending, DateTime? LastEmailedUtc, DateTime? LastShownUtc, int Reminders)
+    int EmployeeId, string FullName, string? Email, string PreferredCulture, int Pending, DateTime? LastEmailedUtc, DateTime? LastShownUtc,
+    DateTime? LastRequestedUtc, int Reminders, DateTime? LastRemindedUtc)
 {
     /// <summary>The policies they have to sign, in the list's order.</summary>
     public IReadOnlyList<PendingPolicyTitle> Policies { get; init; } = [];
@@ -167,6 +177,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     private const int PolicyNotInForceError = 50052;
     private const int SignatureEmployeeInvalidError = 50055;
     private const int AlreadySignedError = 50056;
+    private const int RenewLimitError = 50124;
 
     /// <summary>Days a signing link works, emailed or copied.</summary>
     public const int LinkValidDays = 30;
@@ -483,6 +494,37 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             TenantId = tenantId, OldTokenHash = LoginCodes.HashLinkToken(oldToken), NewTokenHash = LoginCodes.HashLinkToken(newToken),
             ValidDays = LinkValidDays,
         }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) == 1;
+    }
+
+    /// <summary>
+    /// "Ask for a new link" from an expired link (roadmap #87, slice G). With an email address on file, emails
+    /// <paramref name="request"/> (built for this person with a new token) to that address; without one, queues
+    /// <paramref name="ownerNotes"/> to the business's owners. Only an expired, unused link of an active person with
+    /// something to sign can be renewed. Limits: 1 an hour and 3 a day per person with an email, 1 a day without.
+    /// </summary>
+    public async Task<RenewOutcome> RenewLinkAsync(
+        int tenantId, string oldToken, SignatureRequest? request, IEnumerable<OwnerNote> ownerNotes, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var outcome = await connection.QuerySingleAsync<string>(new CommandDefinition("tenant.SigningLink_Renew", new
+            {
+                TenantId = tenantId,
+                OldTokenHash = LoginCodes.HashLinkToken(oldToken),
+                NewTokenHash = request is null ? null : LoginCodes.HashLinkToken(request.Token),
+                request?.Subject,
+                Html = request?.HtmlBody,
+                Text = request?.TextBody,
+                OwnerNotesJson = JsonSerializer.Serialize(ownerNotes.Select(n => new { culture = n.Culture, subject = n.Subject, html = n.HtmlBody, text = n.TextBody })),
+                ValidDays = LinkValidDays,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+            return outcome switch { "sent" => RenewOutcome.Sent, "owners" => RenewOutcome.OwnersTold, _ => RenewOutcome.Nothing };
+        }
+        catch (SqlException ex) when (ex.Number == RenewLimitError)
+        {
+            return RenewOutcome.Limit;
+        }
     }
 
     /// <summary>SHA-256 of the document text as UTF-8: the fingerprint kept with each signature.</summary>

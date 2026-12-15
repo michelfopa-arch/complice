@@ -73,16 +73,13 @@ public sealed class ReminderService(
     private async Task<ReminderDigest> DigestAsync(int tenantId, string jurisdictionCode, CancellationToken cancellationToken)
     {
         var list = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
-        var unsigned = new List<UnsignedPolicy>();
+        // Roadmap #87, slice G: grouped by person, as the owner acts ("Dana: 3 policies to sign").
+        var unsigned = (await employees.PeopleToSignAsync(tenantId, cancellationToken))
+            .Select(p => new UnsignedPerson(p.EmployeeId, p.FullName, p.Policies.Select(x => x.AdoptedPolicyId).ToList(), p.LastRequestedUtc, p.LastRemindedUtc))
+            .ToList();
         var adopted = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.AdoptedPolicyId is not null).ToList();
-        foreach (var policy in adopted.Where(p => !p.IsOutdated))
-        {
-            var signatures = (await employees.SignaturesForPolicyAsync(tenantId, policy.TemplateCode, cancellationToken)).Employees;
-            unsigned.Add(new UnsignedPolicy(policy.TemplateCode, policy.TitleEn, policy.TitleFr,
-                signatures.Count(s => s.SignedUtc is null), signatures.Count));
-        }
         var outdated = adopted.Where(p => p.IsOutdated)
-            .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel)).ToList();
+            .Select(p => new OutdatedPolicy(p.TemplateCode, p.TitleEn, p.TitleFr, p.CurrentVersionLabel, p.AdoptedPolicyId)).ToList();
         var courses = await training.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var posterSnapshot = await posters.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var hires = await newHires.OpenAsync(tenantId, jurisdictionCode, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);

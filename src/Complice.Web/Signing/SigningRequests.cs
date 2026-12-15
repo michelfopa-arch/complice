@@ -84,10 +84,11 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
     /// only the people who have that policy to sign (their email still lists everything they have to sign).
     /// <paramref name="linkFor"/> makes the address of the signing page from the employee's language and the token.
     /// <paramref name="onlyPeople"/>: only these employees (the people checked on "Signatures by person").
+    /// <paramref name="kind"/>: a request from the owner, an automatic reminder or a renewed link (slice G).
     /// </summary>
     public async Task<IReadOnlyList<SignatureRequest>> BuildAsync(
         int tenantId, string jurisdictionCode, string businessName, Func<string, string, string> linkFor, int? onlyForPolicy = null,
-        CancellationToken cancellationToken = default, IReadOnlySet<int>? onlyPeople = null)
+        CancellationToken cancellationToken = default, IReadOnlySet<int>? onlyPeople = null, SigningEmailKind kind = SigningEmailKind.Request)
     {
         var people = (await employees.ListAsync(tenantId, cancellationToken: cancellationToken))
             .Where(e => e.Email is not null).ToDictionary(e => e.EmployeeId);
@@ -107,7 +108,7 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
             var language = employee.PreferredCulture;
             var token = LoginCodes.GenerateLinkToken();
             var (subject, html, text) = SigningBundleEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName,
-                list.Select(p => p.Title(language)).ToList(), list.Sum(p => p.Minutes(language)), linkFor(language, token));
+                list.Select(p => p.Title(language)).ToList(), list.Sum(p => p.Minutes(language)), linkFor(language, token), kind);
             requests.Add(new SignatureRequest(employee.EmployeeId, token, subject, html, text));
         }
         return requests;

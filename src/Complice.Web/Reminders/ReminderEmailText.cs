@@ -39,8 +39,7 @@ public static class ReminderEmailText
                 (t["ReminderChangedItem", o.Title(language)].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderNewVersions", digest.Outdated.Select(p =>
                 (t["ReminderNewVersionItem", p.Title(language), p.VersionLabel].Value, $"{app}/policyupdate/{p.TemplateCode}")));
-            Add("ReminderUnsigned", digest.Unsigned.Select(p =>
-                (t["ReminderUnsignedItem", p.Title(language), p.Unsigned, p.Employees].Value, $"{app}/policydocument/{p.TemplateCode}")));
+            Add("ReminderUnsigned", UnsignedPeople(t, digest, app));
             Add("ReminderTraining", digest.Training.Select(c =>
                 (t["ReminderTrainingItem", c.Title(language), TrainingCounts(t, c.Expired, c.Missing, c.ExpiringSoon)].Value, $"{app}/training")));
             Add("ReminderNewHires", digest.NewHires.Select(h =>
@@ -102,6 +101,29 @@ public static class ReminderEmailText
         {
             (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, uiCulture);
         }
+    }
+
+    /// <summary>
+    /// Roadmap #87, slice G: one line per person ("Dana Côté: 3 policies to sign (link sent 10 December 2026, reminded
+    /// 13 December 2026)"), at most <see cref="ReminderDigest.PeopleShown"/>, then one link to "Signatures by person",
+    /// where the owner reminds them. The email never acts by itself: the page has the confirm button.
+    /// </summary>
+    public static IEnumerable<(string Text, string Link)> UnsignedPeople(
+        IStringLocalizer<SharedResource> t, ReminderDigest digest, string app)
+    {
+        if (digest.UnsignedPeople.Count == 0) yield break;
+        var page = $"{app}/signatures";
+        foreach (var person in digest.PeopleNamed)
+        {
+            var when = new List<string>();
+            if (person.LinkSentUtc is { } sent) when.Add(t["ReminderPersonLinkSent", OntarioClock.FromUtc(sent).ToLongText()].Value);
+            if (person.RemindedUtc is { } reminded) when.Add(t["ReminderPersonReminded", OntarioClock.FromUtc(reminded).ToLongText()].Value);
+            var line = t["ReminderPersonItem", person.FullName, person.Policies].Value;
+            if (when.Count > 0) line += " (" + string.Join(", ", when) + ")";
+            yield return (line, $"{page}#person-{person.EmployeeId}");
+        }
+        var more = digest.PeopleNotNamed;
+        yield return (more > 0 ? t["ReminderPeopleMore", more].Value : t["ReminderPeopleSee"].Value, page);
     }
 
     /// <summary>"1 expired, 2 missing": only the counts that are not zero, as on the training page.</summary>
