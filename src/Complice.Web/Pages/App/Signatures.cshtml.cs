@@ -108,6 +108,9 @@ public class SignaturesModel(
         var tenantId = UserClaims.TenantId(User)!.Value;
         var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
             ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
+        // Links store their time in whole seconds, rounded to the nearest one (DATETIME2(0)), so a link emailed just
+        // before the page was shown can read up to half a second later than it. Compare from the next whole second.
+        shownUtc = new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(1);
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
             cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);
