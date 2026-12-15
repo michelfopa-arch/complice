@@ -1,0 +1,98 @@
+# Brainstorm, 2026-12-15 (owner and Director)
+
+Ideas only: nothing here is on the roadmap yet. The Director reviews this list when work resumes and moves what
+holds into docs/roadmap.html with its order and reason. Legal references marked "from memory" go to the legal
+checker before anything is built.
+
+## 1. Connecting a company's Active Directory
+
+- Two different needs: (1) "Sign in with Microsoft" (Entra ID, OpenID Connect) for the owner and managers, matched
+  on the verified email, keeping one email = one account = one business; (2) staff list sync from the directory
+  (read-only: name, work email, job title, active or disabled; a directory id per employee so renames don't
+  duplicate; disabled people archived). Employees still never get accounts.
+- Never connect to an in-house AD server over the internet; Entra ID covers it. SCIM later for Okta or Google.
+- Trigger: a pilot or paying customer asks, or trials stop at "add your staff". Sign-in first (small), sync second.
+
+## 2. Other ideas (★ = Director's first picks)
+
+- ★ Industry starter packs (restaurant, construction, daycare, cleaning, retail): also good for search.
+- ★ Anonymous concern box for employees (harassment, safety), through a link, no account.
+- ★ "Inspector at the door" mode: one phone screen with what an inspector asks first.
+- ★ Year-end check: a 2-minute walk-through each January that updates what may apply.
+- ★ Read-only sharing link for the accountant or inspector, for 7 days, in the activity log.
+- Answer from the reminder email (resend, mark poster given) without signing in.
+- Photo of a signed paper sheet recognised automatically.
+- Departure checklist with official sources.
+- Policies read aloud (FR/EN); courtesy translations marked "for understanding only".
+- "My documents" link for an employee, even after leaving.
+- QR code on printed documents to check they match the version signed.
+- Business support partners (chambers, CFIB) with a code and a shared dashboard; referral credit.
+- Free public self-check quiz ending with an emailed summary.
+- Later: payroll connection (Nethris, Employeur D, Wagepoint), incident reports from a phone, team training
+  calendar with booking links, sector add-ons (construction).
+
+## 3. Importing a business's existing policies
+
+- Yes, with one firm line: we move their documents, we never review or rewrite them (review or rewriting would be
+  legal services: Ontario Law Society Act, and Québec has similar rules, from memory). Allowed: a factual list of
+  topics an official guide names, with its source; the owner decides.
+- Bulk, not one by one. Target: 20 documents in under 5 minutes of the owner's time. Ways in: drop a folder or a
+  ZIP, forward an email, connect OneDrive, SharePoint or Google Drive, photograph a paper binder, split one big
+  handbook by its headings.
+- The app sorts in the background: kind of document, English and French pairs, duplicates and older versions, who
+  signs. Then one review screen, side by side with the original on tap, and "Adopt all". Poor scans are flagged and
+  never adopted without a look.
+- Done by an email agent, with no Complice person reading anything: a per-business import address
+  (import+code@ the province domain, one Microsoft 365 mailbox, separate from support@); the sender is checked;
+  drafts land only in that business's account; the owner adopts in the app; the mail is deleted after processing.
+  AI suggests labels and splits only, never changes a word. Attachments are limited to Word, PDF and images, with
+  no macros, a size limit and Microsoft's scan. Our admin page shows counts only.
+- Québec angle: "bring your English policies, get them in French" (Charter of the French language, written
+  communications to staff in French). Human translator, the owner approves, both versions signed.
+- Order: self-serve import (in the subscription), then French translation (paid, Québec), then done for you
+  (paid, per batch, for example $99 for up to 10).
+
+## 4. Paper-only businesses and a print service
+
+- No print partner for now (low volume, personal data to a third party, stale fast; mailing printed policies was
+  already refused under #37).
+- Instead: a print-ready binder (cover, tabs, page numbers, sign-off sheets, black and white), "print only what
+  changed", a help page on getting the PDF printed at a print shop, and photographed signed sheets in.
+- Reconsider if pilots ask for mailed binders: a Canadian print-and-mail service (PostGrid, from memory), paid per
+  order by the owner after approving it, data location checked first. Pilot question: "How do you keep your HR
+  documents today: paper, computer, or both?"
+
+## 5. Training
+
+- Policies stay the core; training is the second pillar, built the same way: the owner adopts it ("for everyone,
+  new hires or managers"), the employee completes it from the same one-link checklist, and we keep the proof.
+- Three kinds: (1) official free courses (Ontario worker awareness, government resources), which we link to and
+  the employee uploads the certificate or the owner confirms; (2) our own short courses only where no good free
+  one exists (first: Québec harassment awareness), with full proof; (3) provider-only training (Québec first aid
+  by CNESST-recognised trainers, forklift), which we only record with its expiry (#95).
+- Order: policies with quiz (done), quick record (#95), official links in the checklist, the first own course,
+  then more only where pilots ask. Feeds #39.
+
+## 6. Law 25: complexities
+
+- **Data stored outside Québec (biggest point).** Azure Canada Central is in Toronto. For a Québec business this
+  is a communication outside Québec, which needs a privacy impact assessment (s. 17, from memory). Idea: a
+  ready-made assessment sheet for every Québec customer (where data is, access, encryption, backups,
+  subcontractors such as Microsoft and Stripe, incident process). Later option: Québec data in Canada East
+  (Québec City) as a selling point.
+- **Service provider contract.** Our terms need a clear data processing section (what we do, security,
+  subcontractors, deletion). On an incident we tell the business at once; it notifies the CAI and the people
+  affected when there is a risk of serious harm.
+- **Notice at collection on the signing page:** what is collected (name typed, IP, browser, answers), why, and
+  who to contact. To check against the law.
+- **New features:** minimal fields for directory sync; delete-after-processing and no human reading for imports;
+  AI never makes decisions about a person; a truly anonymous concern box (no IP); no health details in training
+  records unless needed.
+- **Our own use:** counts only, never customer content, without consent.
+- **Retention:** the 30-day deletion after closing versus employers' longer duties; the closing email pushes the
+  export.
+- **Complice as a Québec company (#89):** its own person in charge (by default the CEO), privacy policy and
+  incident register.
+- Other provinces: Alberta and BC have their own private-sector laws; Ontario businesses fall under PIPEDA.
+- Director: the assessment sheet and the signing-page notice come first when work resumes, before paying Québec
+  customers.
