@@ -33,7 +33,7 @@
       "The CNESST says it must show the hours were worked at your request or with your knowledge. Keep a record of the hours each employee works.",
       "The CNESST pages are general information: they say the Act prevails."
     ],
-    "nextText": "Answer a few questions to see the other Québec rules that apply to your business.",
+    "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
     "nextButton": "See which rules apply"
   },
   "fr": {
@@ -55,7 +55,7 @@
       "Selon la CNESST, la personne salariée doit démontrer que les heures ont été faites à votre demande ou à votre connaissance. Tenez un registre des heures travaillées par chaque personne.",
       "Les pages de la CNESST sont de l'information générale : elles précisent que la loi a préséance."
     ],
-    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui s'appliquent à votre entreprise.",
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }
