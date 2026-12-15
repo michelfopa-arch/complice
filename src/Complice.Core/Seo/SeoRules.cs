@@ -141,6 +141,20 @@ public static class SeoRules
         return !seo.NoIndex || IsInGroups(seo.AllowedGroups(jurisdiction), path);
     }
 
+    /// <summary>The files written for crawlers. They are not pages: never an X-Robots-Tag on them (on the sitemap it makes
+    /// Search Console say "couldn't fetch"), and they answer HEAD as well as GET (some crawlers ask HEAD first).</summary>
+    public static readonly string[] CrawlerFiles = ["/robots.txt", "/sitemap.xml"];
+
+    public static readonly string[] CrawlerFileMethods = ["GET", "HEAD"];
+
+    public static bool IsCrawlerFile(string? path) =>
+        path is not null && CrawlerFiles.Contains(path, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The X-Robots-Tag value for a response, or null for none: "noindex, nofollow" on every page that may not
+    /// be listed (IsIndexable), never on robots.txt and sitemap.xml.</summary>
+    public static string? RobotsHeader(SeoOptions seo, JurisdictionOptions jurisdictions, string host, string? path) =>
+        IsCrawlerFile(path) || IsIndexable(seo, jurisdictions, host, path) ? null : "noindex, nofollow";
+
     /// <summary>The province site's own address (Jurisdictions:BaseUrls), else the address the request came on.</summary>
     public static string Origin(JurisdictionOptions jurisdictions, string jurisdiction, string requestOrigin) =>
         (jurisdictions.BaseUrls.TryGetValue(jurisdiction, out var baseUrl) && !string.IsNullOrWhiteSpace(baseUrl) ? baseUrl : requestOrigin)

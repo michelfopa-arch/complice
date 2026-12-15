@@ -17,7 +17,8 @@ public static class SeoEndpoints
 {
     public static void MapSeo(this WebApplication app)
     {
-        app.MapGet("/robots.txt", (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions) =>
+        // GET and HEAD (SeoRules.CrawlerFileMethods): Kestrel sends a HEAD answer with the same headers and no body.
+        app.MapMethods("/robots.txt", SeoRules.CrawlerFileMethods, (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions) =>
         {
             // A site open only in part (Seo:IndexAllowList) gets the public robots.txt: the pages left out still say
             // noindex, and a crawler must be allowed to read them to see it (a page closed by robots.txt but linked
@@ -27,7 +28,7 @@ public static class SeoEndpoints
             return Results.Text(SeoRules.RobotsTxt(isPublic, Origin(context)), "text/plain", Encoding.UTF8);
         });
 
-        app.MapGet("/sitemap.xml", async (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions,
+        app.MapMethods("/sitemap.xml", SeoRules.CrawlerFileMethods, async (HttpContext context, SeoOptions seo, JurisdictionOptions jurisdictions,
             ObligationData obligations, GuideLibrary guides, NewsLibrary news) =>
         {
             var host = context.Request.Host.Host;
