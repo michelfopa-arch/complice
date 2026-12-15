@@ -10,6 +10,69 @@ Complice looks at a customer's situation. The questions below are the ones a pro
 ranked by risk. Each line says where it is in the app. The detailed notes further down give the sources and what was
 checked (marks "Verified 2026-12-15" mean the official text was read that day on LégisQuébec or e-Laws).
 
+**New-hire pack (legal checker, 2026-12-15, QA findings NH-03, NH-04, NH-05), ranked.** Not legal advice; what the
+texts say and what the app should do.
+
+- **A. Ontario ESA poster: the email link and the "given" record (NH-04, NH-03). High.** *Read today:* ESA Policy and
+  Interpretation Manual, Part II (updated 2026-03-31), which quotes the Act:
+  https://www.ontario.ca/document/employment-standard-act-policy-and-interpretation-manual/part-ii-posting-information-concerning-rights-and-obligations;
+  "Your guide to the ESA", "Mandatory information for employees" (updated 2025-11-18):
+  https://www.ontario.ca/document/your-guide-employment-standards-act-0/mandatory-information-employees;
+  "Posters required in the workplace" (updated 2025-07-21): https://www.ontario.ca/page/posters-required-workplace.
+  *Not read:* the Act itself on ontario.ca/laws (HTTP 403 to automated reading; the wording below is as the Manual
+  quotes it). What the texts say: s. 2(5) "Every employer shall provide each of his or her employees with a copy of the
+  most recent poster"; s. 2(7) "within 30 days of the day the employee becomes an employee"; s. 2(3) (posting) and
+  2(4) were repealed on 2019-04-03 (our "s. 2(4) to (6)" was wrong). Given once only. Form, the ministry's position,
+  not the Act: a printed copy; an email attachment if the employee has access to a printer; or "a link to the
+  document on an internet database" if the employee has reasonable access to a device that opens "a working link to
+  the document", to a printer, and knows how to use them. s. 2(6): on request for a translation, the employer gives
+  the Director's translation if one exists, "in addition to a copy in English" (Manual). The French poster exists:
+  https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-fr-2023-08-28.pdf (EN:
+  https://www.ontario.ca/files/2024-11/mlitsd-employment-standards-poster-en-2023-08-28.pdf).
+  Our reading: a link to the general posters page is a link to a list, not to "the document"; the Manual's conditions
+  (device, printer) are facts the app cannot know. Before the first day: the texts set only an end date (30 days); the
+  day a person "becomes an employee" (hire or first day) is not defined in what was read. *App:* link to the poster PDF
+  itself (EN always; FR too for French employees), or attach it; on the printed set and the link page, put a page with
+  the PDF link and QR code first; record "Poster sent by email on {date} (link to the poster PDF)" / « Affiche envoyée
+  par courriel le {date} (lien vers l'affiche en PDF) », and "opened on {date}" when the person opens it on the signing
+  page, never "given" from sending alone; keep the reminder until the owner records how it was given. Wording to show
+  the owner: "The Employment Standards Act, 2000 (s. 2) has employers provide each employee with a copy of the most
+  recent employment standards poster within 30 days of the day they become an employee. Ontario's guide lists a
+  printed copy, an email attachment or a link to the poster as ways to provide it, with conditions (access to a device
+  and a printer). Source: ontario.ca." / « La Loi de 2000 sur les normes d'emploi (art. 2) prévoit que l'employeur
+  remet à chaque personne employée une copie de la plus récente affiche sur les normes d'emploi dans les 30 jours suivant le jour
+  où la personne devient employée. Le guide de l'Ontario mentionne une copie imprimée, une pièce jointe à un courriel
+  ou un lien vers l'affiche, à certaines conditions (accès à un appareil et à une imprimante). Source : ontario.ca. »
+  *For the professional:* is a link to the PDF in our email, plus "opened on", enough proof; and does giving it before
+  the first day count?
+- **B. Typed-name signature prefilled (NH-05). Medium.** *Read today on LégisQuébec (current to 2026-10-15):* C-1.1
+  s. 39: "la signature d'une personne peut servir à l'établissement d'un lien entre elle et un document. La signature
+  peut être apposée au document au moyen de tout procédé qui permet de satisfaire aux exigences de l'article 2827 du
+  Code civil", and is "opposable" when the document's integrity is ensured and the link kept
+  (https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-1.1); Civil Code art. 2827: "La signature consiste dans
+  l'apposition qu'une personne fait à un acte de son nom [...] pour manifester son consentement"
+  (https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991). The text makes the signature an act the person does
+  themselves ("qu'une personne fait") to show consent. *Not read:* Ontario Electronic Commerce Act, 2000, s. 1 and 11
+  (ontario.ca/laws and CanLII refused automated reading, HTTP 403). From memory only: an "electronic signature" is
+  information a person "creates or adopts in order to sign a document". *App:* the empty box the developer is making is
+  the right fix; on later policies of the same link, prefill only with what this person typed on this link. The
+  certificate line "Nom tapé pour signer" / "Name typed to sign" is then accurate; on later policies say "Nom tapé à la
+  première politique et conservé pour signer celle-ci" / "Name typed on the first policy and kept to sign this one",
+  or record per signature whether it was typed or kept. Signatures already made with a prefilled name keep a certificate
+  that should not say "tapé": "Nom confirmé pour signer" / "Name confirmed to sign".
+- **C. Québec equivalent of the Ontario poster (NH-03, Québec side). Low.** *Read today:* LNT s. 87: "L'employeur doit
+  remettre à la personne salariée tout document d'information relatif aux normes du travail fourni par la Commission"
+  (https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1); CNESST "Accueil et intégration de personnel"
+  (https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/accueil-integration-personnel), a guidance page
+  that lists the information "à leur transmettre" (pay, hours, vacation, policies including the harassment policy, SST
+  rights and emergency procedures, pay equity). No CNESST document that every employer must hand to every new hire was
+  found, and no Act read sets a new-hire delay like Ontario's 30 days. LSST s. 51 9° (inform of risks) was verified
+  earlier. *App:* keep the CNESST page optional; do not call it required. Wording: "The CNESST lists information to
+  give new workers (pay, hours, policies, health and safety). Source: CNESST." / « La CNESST énumère les
+  renseignements à transmettre aux nouvelles personnes salariées (salaire, horaire, politiques, santé et sécurité).
+  Source : CNESST. » *For the professional:* does the CNESST currently "fournir" any document under s. 87 that the pack
+  should include?
+
 **Question 1, both provinces (the most important).** Is a rules-based list of obligations that may apply (from the
 owner's answers: province, number of employees and so on), showing each rule's threshold and official source, with the
 owner deciding what to adopt, legal information or legal advice (unauthorized practice)? The same question applies to
