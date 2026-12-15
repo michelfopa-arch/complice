@@ -34,7 +34,7 @@ public partial class HomeMessageTests
         ["PrPortalTitle", "PrPortalText", "PrPortalSourceCcohs", "PrPortalSourceWsib", "PrPortalAngleQuestion", "PrPortalAngle", "PrPortalOwnPolicyLink"];
 
     // No compliance promise, no measured-time claim we cannot back, no AI claim (docs/marketing).
-    [GeneratedRegex(@"\b(compliant|compliance|conforme|conformité|100 ?%|guarantee|garanti|minutes?|AI|IA|intelligence)\b", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\b(compliant|compliance|conforme|conformité|100 ?%|guarantee|garanti|required|obligatoires?|minutes?|AI|IA|intelligence)\b", RegexOptions.IgnoreCase)]
     private static partial Regex Forbidden();
 
     [Fact]
