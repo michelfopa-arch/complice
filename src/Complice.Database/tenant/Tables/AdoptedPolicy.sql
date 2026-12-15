@@ -22,12 +22,18 @@ CREATE TABLE [tenant].[AdoptedPolicy]
     [TitleFr]           NVARCHAR(200)  NULL,
     [BodyEn]            NVARCHAR(MAX)  NULL,
     [BodyFr]            NVARCHAR(MAX)  NULL,
+    -- Roadmap #87, to measure the time to adopt: when the form was first opened for this adoption (the time the page
+    -- was first shown), and how it was adopted ('form': the policy page; 'guided': the guided pass). NULL before #87
+    -- and for a policy the business wrote itself.
+    [FormOpenedUtc]     DATETIME2(0)   NULL,
+    [AdoptedVia]        VARCHAR(10)    NULL,
     CONSTRAINT [PK_AdoptedPolicy] PRIMARY KEY CLUSTERED ([AdoptedPolicyId]),
     CONSTRAINT [FK_AdoptedPolicy_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_AdoptedPolicy_TemplateVersion] FOREIGN KEY ([TemplateVersionId]) REFERENCES [rules].[TemplateVersion] ([TemplateVersionId]),
     CONSTRAINT [FK_AdoptedPolicy_OwnPolicy] FOREIGN KEY ([OwnPolicyId]) REFERENCES [tenant].[OwnPolicy] ([OwnPolicyId]),
     CONSTRAINT [FK_AdoptedPolicy_AppUser] FOREIGN KEY ([AdoptedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
     CONSTRAINT [CK_AdoptedPolicy_ValuesJson] CHECK (ISJSON([ValuesJson]) = 1),
+    CONSTRAINT [CK_AdoptedPolicy_AdoptedVia] CHECK ([AdoptedVia] IN ('form', 'guided')),
     -- Either a template version, or the business's own text with a title and a body in at least one language.
     CONSTRAINT [CK_AdoptedPolicy_Kind] CHECK (
         ([TemplateVersionId] IS NOT NULL AND [OwnPolicyId] IS NULL)

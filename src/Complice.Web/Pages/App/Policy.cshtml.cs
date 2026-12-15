@@ -9,11 +9,15 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Pages.App;
 
-/// <summary>One blank of a policy form: its answers so far (by key) and the page's language.</summary>
-public sealed record PolicyFieldInput(TemplateField Field, IReadOnlyDictionary<string, string?> Values, string Culture);
+/// <summary>
+/// One blank of a policy form: its answers so far (by key) and the page's language. <paramref name="FromKeyPeople"/>:
+/// filled from the key people (roadmap #87); <paramref name="FromList"/>: a position from the list, both languages filled.
+/// </summary>
+public sealed record PolicyFieldInput(
+    TemplateField Field, IReadOnlyDictionary<string, string?> Values, string Culture, bool FromKeyPeople = false, bool FromList = false);
 
 /// <summary>Fill in a template, preview it in the page's language, and adopt it (AD-6, AD-7).</summary>
-public class PolicyModel(PolicyData policies, BusinessData business, IStringLocalizer<SharedResource> t) : PageModel
+public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleData keyPeople, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string AdoptedKey = "PolicyAdopted";
 
@@ -22,9 +26,16 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
     [BindProperty] public DateOnly? AdoptedOn { get; set; }
     /// <summary>The language of the preview, from the preview buttons: the page's language unless the other one is asked for.</summary>
     [BindProperty] public string? PreviewIn { get; set; }
+    /// <summary>When the form was first shown (UTC, round trip "o"), kept through previews: measures the time to adopt (roadmap #87).</summary>
+    [BindProperty] public DateTime? FormOpenedUtc { get; set; }
 
     public TemplateVersion? Template { get; private set; }
     public AdoptedPolicy? Latest { get; private set; }
+    /// <summary>Which answers came from the key people, as they are now in the form.</summary>
+    public PolicyPrefill? Prefill { get; private set; }
+
+    public PolicyFieldInput FieldInput(TemplateField field) => new(field, Values, Culture,
+        Prefill?.FromKeyPeople.Contains(field.FieldCode) == true, Prefill?.FromList.Contains(field.FieldCode) == true);
     public IReadOnlyList<DocumentBlock> Preview { get; private set; } = [];
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
@@ -39,9 +50,9 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
             return RedirectToPage("/App/OwnPolicy", new { culture = Culture, id = ownPolicyId });
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
 
-        var previous = Latest?.Values ?? [];
-        Values = Template!.Fields.SelectMany(f => PolicyValues.ToForm(f, previous, Culture)).ToDictionary();
+        Values = Prefill!.Values;
         AdoptedOn = Today;
+        FormOpenedUtc = DateTime.UtcNow;
         BuildPreview();
         return Page();
     }
@@ -77,7 +88,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
 
         var hashes = PolicyText.ContentHashes(Template, values.ToDictionary(v => v.Key, v => (string?)v.Value), _business.LegalName);
         var result = await policies.AdoptAsync(
-            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, hashes, cancellationToken);
+            UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, hashes, cancellationToken,
+            new AdoptTiming(FormOpenedUtc is { } opened ? DateTime.SpecifyKind(opened.Kind == DateTimeKind.Local ? opened.ToUniversalTime() : opened, DateTimeKind.Utc) : null));
         switch (result.Status)
         {
             case AdoptStatus.Adopted:
@@ -122,6 +134,9 @@ public class PolicyModel(PolicyData policies, BusinessData business, IStringLoca
         if (Template is null) return NotFound();
 
         Latest = await policies.GetLatestAdoptionAsync(tenantId, Code, cancellationToken);
+        Prefill = PolicyPrefill.For(Template, Latest, await keyPeople.GetAsync(tenantId, cancellationToken), Culture);
+        // After a post the form holds what was typed: a key person answer the owner changed is no longer "from key people".
+        if (HttpMethods.IsPost(Request.Method)) Prefill = Prefill.StillMatching(Values);
         return null;
     }
 }

@@ -1,5 +1,6 @@
 -- Active employees who have a start date, with the latest date of each new-hire step (NULL: not done).
 -- AddedUtc: when the employee was added to Complice (NewHireData.IsNewHire compares it with the first day).
+-- AddedAsNewHire: the owner's answer when adding the person by hand (0: already working here, never a new hire).
 -- @EmployeeId: only that employee.
 CREATE PROCEDURE [tenant].[NewHire_List]
     @TenantId   INT,
@@ -8,7 +9,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[StartedOn], e.[CreatedUtc] AS [AddedUtc],
+    SELECT e.[EmployeeId], e.[FullName], e.[Email], e.[StartedOn], e.[CreatedUtc] AS [AddedUtc], e.[AddedAsNewHire],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_sent') AS [PackSentOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster') AS [EsaPosterOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn],

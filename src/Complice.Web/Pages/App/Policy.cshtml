@@ -28,9 +28,11 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
             <p class="small text-muted">@T["PolicyFormIntro"]</p>
+            @* Roadmap #87: when the form was first shown, to measure the time to adopt (kept through previews). *@
+            <input type="hidden" name="FormOpenedUtc" value="@(Model.FormOpenedUtc?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture))" />
             @foreach (var field in template.Fields)
             {
-                <partial name="_PolicyField" model="new Complice.Web.Pages.App.PolicyFieldInput(field, Model.Values, culture)" />
+                <partial name="_PolicyField" model="Model.FieldInput(field)" />
             }
             <div class="mb-3">
                 <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>

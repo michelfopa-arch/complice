@@ -47,6 +47,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<BusinessData>();
         services.AddSingleton<ObligationData>();
         services.AddSingleton<PolicyData>();
+        services.AddSingleton<KeyPeopleData>();
         services.AddSingleton<PolicyQuiz>();
         services.AddSingleton<PosterData>();
         services.AddSingleton<TrainingData>();

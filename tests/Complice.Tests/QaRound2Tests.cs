@@ -35,7 +35,7 @@ public class QaRound2Tests
     {
         var model = Web("Pages", "App", "Employees.cshtml.cs");
         Assert.DoesNotContain("StartedOn = OntarioClock.Today", model);
-        Assert.Contains("requireStartedOn: true", model);
+        Assert.Contains("requireStartedOn: isNewHire", model);   // roadmap #87: required for a new hire; optional for someone already working here
         Assert.Contains("t[\"StartedOnRequired\"]", model);
         Assert.Contains("[\"RequireStartedOn\"] = true", Web("Pages", "App", "Employees.cshtml"));
         Assert.DoesNotContain("RequireStartedOn", Web("Pages", "App", "Employee.cshtml"));   // editing: a person imported without a date can be saved

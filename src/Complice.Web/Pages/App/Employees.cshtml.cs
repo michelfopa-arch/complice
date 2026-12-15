@@ -16,6 +16,11 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     [BindProperty] public string? JobTitle { get; set; }
     [BindProperty] public string? Language { get; set; } = "en";
     [BindProperty] public DateOnly? StartedOn { get; set; }
+    /// <summary>
+    /// Roadmap #87: "existing" (already working here: never a new hire, the date is optional and may be approximate) or
+    /// "new" (a new hire: the first day is required).
+    /// </summary>
+    [BindProperty] public string? Hire { get; set; }
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
@@ -29,6 +34,8 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
         // QA2-001: the first day is left empty and asked for. Today would make someone on staff for years a late new hire.
         StartedOn = null;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
+        // Roadmap #87: the first people added are usually staff already working there; later ones usually new hires.
+        Hire = Employees.Count == 0 ? "existing" : "new";
         Message = TempData[EmployeeImportModel.MessageKey] as string;
         return Page();
     }
@@ -37,7 +44,10 @@ public class EmployeesModel(EmployeeData employees, IStringLocalizer<SharedResou
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
 
-        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken, requireStartedOn: true);
+        if (Hire is not ("existing" or "new")) ModelState.AddModelError(nameof(Hire), t["HireKindRequired"]);
+        var isNewHire = Hire == "new";
+        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken,
+            requireStartedOn: isNewHire, addedAsNewHire: isNewHire);
         if (result is null)
         {
             Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
@@ -61,7 +71,7 @@ public static class EmployeeForm
     public static async Task<int?> SaveAsync(
         PageModel page, EmployeeData employees, IStringLocalizer<SharedResource> t, int tenantId, int? employeeId,
         string? fullName, string? email, string? jobTitle, string? language, DateOnly? startedOn, CancellationToken cancellationToken,
-        bool requireStartedOn = false)
+        bool requireStartedOn = false, bool? addedAsNewHire = null)
     {
         var name = fullName?.Trim() ?? "";
         if (name.Length == 0) page.ModelState.AddModelError("FullName", t["NameRequired"]);
@@ -79,7 +89,7 @@ public static class EmployeeForm
 
         var result = await employees.SaveAsync(tenantId, employeeId, name, normalized,
             jobTitle?.Trim() is { Length: > 0 } title ? title[..Math.Min(title.Length, 100)] : null,
-            language is "en" or "fr" ? language : "en", startedOn, cancellationToken);
+            language is "en" or "fr" ? language : "en", startedOn, cancellationToken, addedAsNewHire);
         switch (result.Status)
         {
             case SaveEmployeeStatus.Saved:

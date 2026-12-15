@@ -5,6 +5,8 @@
 -- changed (roadmap #72: each adopted policy shows its version; a newer one says what changed).
 -- BoughtUpdatesUntil: bought once (roadmap #23), new versions included until then. CanAdopt: adopting the current
 -- version now passes the plan check of tenant.Policy_Adopt (always on a paid plan or the trial).
+-- NamesChanged (roadmap #87): key people were saved after the policy in force was adopted, and one of them is not
+-- what the policy says (a name, a position in a language, the privacy officer's contact). Nothing is re-adopted.
 CREATE PROCEDURE [tenant].[Policy_List]
     @TenantId INT
 AS
@@ -39,13 +41,26 @@ BEGIN
                      WHEN NOT EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) p
                                       WHERE p.[TemplateId] <> t.[TemplateId]
                                         AND NOT EXISTS (SELECT 1 FROM [billing].[fn_PolicyBought](@TenantId, p.[TemplateId]) b WHERE b.[UpdatesUntil] IS NOT NULL)) THEN 1
-                     ELSE 0 END AS BIT) AS [CanAdopt]
+                     ELSE 0 END AS BIT) AS [CanAdopt],
+           CAST(CASE WHEN EXISTS
+               (SELECT 1
+                FROM [rules].[TemplateField] f
+                JOIN [tenant].[fn_KeyPeople](@TenantId) kp ON kp.[RoleCode] = f.[KeyPersonRole]
+                CROSS APPLY (VALUES
+                    ('en', CASE f.[KeyPersonPart] WHEN 'name' THEN kp.[FullName] WHEN 'position' THEN kp.[PositionEn] ELSE kp.[Contact] END),
+                    ('fr', CASE f.[KeyPersonPart] WHEN 'name' THEN kp.[FullName] WHEN 'position' THEN kp.[PositionFr] ELSE kp.[Contact] END)) want ([Language], [Value])
+                WHERE f.[TemplateVersionId] = latest.[TemplateVersionId] AND kp.[UpdatedUtc] > latest.[AdoptedUtc]
+                  AND want.[Value] IS NOT NULL
+                  AND want.[Value] <> COALESCE(
+                        NULLIF(JSON_VALUE(latest.[ValuesJson], N'$."' + f.[FieldCode] + N':' + want.[Language] + N'"'), N''),
+                        JSON_VALUE(latest.[ValuesJson], N'$."' + f.[FieldCode] + N'"'), N''))
+               THEN 1 ELSE 0 END AS BIT) AS [NamesChanged]
     FROM [rules].[Template] t
     JOIN [rules].[fn_CurrentTemplateVersion](@Today) cv ON cv.[TemplateId] = t.[TemplateId]
     JOIN [rules].[TemplateVersion] current_version ON current_version.[TemplateVersionId] = cv.[TemplateVersionId]
     OUTER APPLY
     (
-        SELECT TOP (1) a.[AdoptedPolicyId], a.[AdoptedOn], a.[TemplateVersionId]
+        SELECT TOP (1) a.[AdoptedPolicyId], a.[AdoptedOn], a.[TemplateVersionId], a.[AdoptedUtc], a.[ValuesJson]
         FROM [tenant].[AdoptedPolicy] a
         JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = a.[TemplateVersionId]
         WHERE a.[TenantId] = @TenantId AND v.[TemplateId] = t.[TemplateId]

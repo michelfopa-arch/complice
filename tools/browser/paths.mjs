@@ -418,11 +418,21 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
 // Roadmap #29: a Québec business adopts Québec's harassment policy and, at 25-49 employees, the prevention program.
 // A list typed one item a line in a big box prints one item a line.
 step('Québec: adopt the harassment policy and the prevention program', async () => {
+  // Roadmap #87 (slice C): one box per answer in the page's language, the other language folded. The action plan's
+  // language boxes (each answer to translate in two languages) show one per answer, and nothing in the folded boxes is lost.
+  const plan = await open(quebecOwner.context, '/fr/app/policy/prevention_action_plan');
+  const translatable = await plan.locator('#policy-form details[data-other-language]').count();
+  const shown = await plan.locator('#policy-form input[lang], #policy-form textarea[lang]').filter({ visible: true }).count();
+  check(translatable >= 6 && shown === translatable, `the action plan shows ${shown} language boxes for ${translatable} answers to translate`);
+  check(await plan.locator('#policy-form details[data-other-language][open]').count() === 0, 'an empty other-language box is open');
+  check((await plan.locator('#policy-form details[data-other-language] summary').first().innerText()).includes('Ajouter le texte en anglais'),
+    'the folded box does not offer to add the English wording');
   for (const code of ['harassment_policy', 'prevention_program']) {
     const page = await open(quebecOwner.context, `/fr/app/policy/${code}`);
     check((await page.locator('main').innerText()).includes(code === 'harassment_policy' ? 'conduites à caractère sexuel' : 'Programme de prévention'),
       `the Québec ${code} form does not show the Québec text`);
     for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all()) {
+      if (!(await box.isVisible())) continue;   // the other language, folded
       if (await box.inputValue()) continue;
       const french = (await box.getAttribute('lang')) === 'fr';
       const multi = await box.evaluate(b => b.tagName === 'TEXTAREA');
@@ -453,6 +463,7 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await page.fill(`${form} #FullName`, hire.name);
   await page.fill(`${form} #Email`, hire.email);
   await page.selectOption(`${form} #Language`, 'fr');
+  await page.check(`${form} #hire-new`);   // roadmap #87: a new hire, not someone already working here
   await page.fill(`${form} #StartedOn`, daysAgo(1));
   await submit(page, `${form} button[type=submit]`);
   check(/\/app\/employee\/\d+/.test(page.url()), `adding the Québec employee went to ${page.url()}`);
@@ -789,14 +800,14 @@ step('Adopt the harassment policy', async () => {
   const boxes = '#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea';
   // QA-006: a job title with one box per language is required in one of them: the browser asks before sending.
   for (const box of await page.locator(boxes).all())
-    if (!(await box.getAttribute('lang')) && !(await box.inputValue())) await box.fill('Test value');
+    if (await box.isVisible() && !(await box.getAttribute('lang')) && !(await box.inputValue())) await box.fill('Test value');
   const oneOf = page.locator('.one-of input').first();
   check(await oneOf.count() === 1 && await oneOf.evaluate(b => b.required && !b.checkValidity()), 'an empty job title (both languages) is not marked required');
   check((await page.locator('.one-of .form-text').first().innerText()).startsWith('Required in at least one language'), 'the job title hint does not say it is required');
   await page.click('#policy-form button[formaction*="handler=Adopt"]');
   check(page.url().includes('/app/policy/harassment_policy'), `the form was sent without a job title: ${page.url()}`);
   for (const box of await page.locator(boxes).all())
-    if (!(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
+    if (await box.isVisible() && !(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
   await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
   check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
   await expectAlert(page);
@@ -819,6 +830,47 @@ step('Policies list shows the adopted version', async () => {
   check(/^Version \S+, publiée le /.test(squash(await french.locator('[data-policy-version="harassment_policy"]').innerText())), 'the French version line is missing');
   const home = await open(visitor, '/en');
   check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
+}, ['Adopt the harassment policy']);
+
+// Roadmap #87 (slice B): key people asked once. Before saving, the page suggests the names typed in the adopted policy;
+// a position from the list fills both languages, free text asks for the other language. Then the harassment policy
+// form opens with its six key people fields filled in, the French position folded, and the list says names changed.
+step('Key people fill in every policy form', async () => {
+  const page = await open(owner.context, '/en/app/key-people');
+  check(await page.locator('[data-key-people-suggested]').count() === 1, 'key people are not suggested from the adopted policy');
+  check(await page.inputValue('#name-signer') === 'Test value', 'the signer is not suggested from the adopted policy');
+  check(await page.locator('#positions option[value="Owner · Personne propriétaire"]').count() === 1, 'the positions list does not show both languages');
+  await page.fill('#name-signer', 'Nadia Côté');
+  await page.fill('#position-signer', 'Owner · Personne propriétaire');
+  check(!(await page.locator('#other-signer').isVisible()), 'a position from the list asks for the other language');
+  await page.check('#same-complaints');
+  check(!(await page.locator('#own-complaints').isVisible()), '"same person as above" still shows the name box');
+  await page.fill('#name-alternate', 'Luc Roy');
+  await page.fill('#position-alternate', 'Shift supervisor');
+  check(await page.locator('#other-alternate').isVisible(), 'a position typed outside the list does not ask for the other language');
+  await page.fill('#position-other-alternate', 'Responsable de quart');
+  await submit(page, 'main form button[type=submit]');
+  await expectAlert(page);
+  check(await page.inputValue('#position-signer') === 'Owner · Personne propriétaire', 'the saved position does not read back from the list');
+
+  const form = await open(owner.context, '/en/app/policy/harassment_policy');
+  const expected = {
+    'field-signed_by_name': 'Nadia Côté', 'field-signed_by_title-en': 'Owner', 'field-signed_by_title-fr': 'Personne propriétaire',
+    'field-report_to_name': 'Nadia Côté', 'field-report_to_title-en': 'Owner',
+    'field-alternate_name': 'Luc Roy', 'field-alternate_title-en': 'Shift supervisor', 'field-alternate_title-fr': 'Responsable de quart',
+  };
+  for (const [id, value] of Object.entries(expected))
+    check(await form.inputValue(`#${id}`) === value, `#${id} reads "${await form.inputValue(`#${id}`)}", not "${value}"`);
+  check(await form.locator('[data-from-key-people]').count() === 6, `${await form.locator('[data-from-key-people]').count()} fields say "From key people", not 6`);
+  check(!(await form.locator('#field-signed_by_title-fr').isVisible()), 'the French position from the list is not folded');
+  check((await form.locator('.from-list summary').first().innerText()).includes('Personne propriétaire'), 'the folded French position is not shown in its summary');
+  check(await form.locator('#field-alternate_title-fr').isVisible(), 'a French position typed by the owner is folded away');
+
+  const list = await open(owner.context, '/en/app/policies');
+  check(await list.locator('[data-names-changed="harassment_policy"]').count() === 1, 'the policies list does not say the names changed');
+  const french = await open(owner.context, '/fr/app/key-people');
+  check((await french.locator('main').innerText()).includes('Personnes clés'), 'the key people page is not in French');
+  check(await french.inputValue('#position-signer') === 'Personne propriétaire · Owner', 'the French page does not show the French position first');
 }, ['Adopt the harassment policy']);
 
 // The user guide: the "?" Help button of a signed-in page opens the guide page about it, in the page's language, with
@@ -875,18 +927,25 @@ step('Business logo on the policy', async () => {
 
 step('Add employees', async () => {
   // QA2-001: the first day is asked for, never filled in with today (which made everyone a late new hire).
+  // Roadmap #87: first "already working here / new hire". The first person added defaults to already working here,
+  // whose date is optional; a new hire needs the first day.
   const empty = await open(owner.context, '/en/app/employees');
   const addForm = 'form[action*="handler=Add"]';
   check(await empty.inputValue(`${addForm} #StartedOn`) === '', 'the first day is filled in before the owner types it');
-  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding someone');
+  check(await empty.isChecked(`${addForm} #hire-existing`), 'the first person added is not "already working here" by default');
+  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 0, 'the date is required for someone already working here');
+  await empty.check(`${addForm} #hire-new`);
+  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding a new hire');
   await empty.fill(`${addForm} #FullName`, 'No Date Given');
   await empty.evaluate(() => document.getElementById('StartedOn').removeAttribute('required'));   // the server checks too
   await submit(empty, `${addForm} button[type=submit]`);
   check(!/\/app\/employee\/\d+/.test(empty.url()) && (await empty.locator('main').innerText()).includes("first day of work"),
     `adding someone without a first day was not refused: ${empty.url()}`);
-  for (const [person, language, started] of [[dana, 'fr', '2024-05-01'], [sam, 'en', daysAgo(3)]]) {
+  // Dana already works here and gives an approximate date 10 days ago; Sam is a new hire who started 3 days ago.
+  for (const [person, language, started, hire] of [[dana, 'fr', daysAgo(10), 'existing'], [sam, 'en', daysAgo(3), 'new']]) {
     const page = await open(owner.context, '/en/app/employees');
     const form = 'form[action*="handler=Add"]';
+    await page.check(`${form} #hire-${hire}`);
     await page.fill(`${form} #FullName`, person.name);
     await page.fill(`${form} #Email`, person.email);
     await page.fill(`${form} #JobTitle`, 'Cook');
@@ -899,9 +958,9 @@ step('Add employees', async () => {
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
-  // QA-003: Dana was on staff since 2024, long before being added: not a new hire. Sam started 3 days ago: a new hire.
+  // Roadmap #87: Dana was already working here, so not a new hire even with a recent date. Sam is a new hire.
   const danaPage = await open(owner.context, `/en/app/employee/${dana.id}`);
-  check((await danaPage.locator('#new-hire').count()) === 0, 'an employee who started in 2024 is shown as a new hire');
+  check((await danaPage.locator('#new-hire').count()) === 0, 'an employee already working here is shown as a new hire');
   const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
   check((await samPage.locator('#new-hire').count()) === 1, 'an employee who started 3 days ago is not shown as a new hire');
   const newHires = await (await open(owner.context, '/en/app')).locator('#new-hires').innerText();
@@ -986,6 +1045,7 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     const form = 'form[action*="handler=Add"]';
     await page.fill(`${form} #FullName`, person.name);
     await page.selectOption(`${form} #Language`, person.language);
+    await page.check(`${form} #hire-existing`);
     await page.fill(`${form} #StartedOn`, '2024-05-01');
     await submit(page, `${form} button[type=submit]`);
     person.id = page.url().match(/\/app\/employee\/(\d+)/)?.[1];

@@ -12,6 +12,8 @@
 {
     <div class="alert alert-success">@message</div>
 }
+@* Roadmap #87: the people named in the policies, asked once. *@
+<p class="small" id="key-people-link"><icon name="people" /><a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["KeyPeopleLink"]</a> · @T["KeyPeopleLinkHint"]</p>
 
 @if (Model.Policies.Any(p => !p.CanAdopt))
 {
@@ -43,6 +45,12 @@
                             else if (policy.NextPublishedOn is { } nextOn)
                             {
                                 <span class="badge text-bg-light border ms-1">@T["PolicyComing", policy.NextVersionLabel!, nextOn.ToLongText()]</span>
+                            }
+                            @if (policy.NamesChanged)
+                            {
+                                @* Roadmap #87: key people saved after this adoption say something else. Nothing is re-adopted by itself. *@
+                                <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode"
+                                   class="badge text-bg-info ms-1 text-decoration-none" data-names-changed="@policy.TemplateCode">@T["PolicyNamesChanged"]</a>
                             }
                         }
                         else

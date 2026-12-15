@@ -1,0 +1,92 @@
+@page "/app/key-people"
+@model Complice.Web.Pages.App.KeyPeopleModel
+@using Complice.Core.Policies
+@{
+    ViewData["Title"] = T["KeyPeopleTitle"];
+    var culture = Model.Culture;
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+<h1 class="h3">@T["KeyPeopleTitle"]</h1>
+<p class="text-muted">@T["KeyPeopleIntro"]</p>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+@if (Model.IsSuggestion)
+{
+    <div class="alert alert-info small" data-key-people-suggested>@T["KeyPeopleSuggested"]</div>
+}
+
+<datalist id="positions">
+    @foreach (var position in Model.Positions)
+    {
+        <option value="@position.Label(culture)"></option>
+    }
+</datalist>
+
+<form method="post" asp-route-culture="@culture">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    @for (var i = 0; i < Model.People.Count; i++)
+    {
+        var person = Model.People[i];
+        var role = person.Role;
+        var prefix = $"People[{i}]";
+        var own = $"own-{role}";
+        var canBeSame = KeyPersonRoles.CanBeSameAsSigner(role);
+        <fieldset class="border rounded p-3 bg-white mb-3" data-role="@role">
+            <legend class="h6 float-none w-auto px-1 mb-1">@T[$"KeyPersonRole_{role}"]</legend>
+            <p class="small text-muted mb-2">@T[$"KeyPersonRoleHint_{role}"]</p>
+            <input type="hidden" name="@(prefix + ".Role")" value="@role" />
+            @if (canBeSame)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="same-@role" name="@(prefix + ".SameAsSigner")" value="true"
+                           checked="@person.SameAsSigner" data-same-as="@own" />
+                    <label class="form-check-label" for="same-@role">@T["KeyPeopleSameAsSigner"]</label>
+                </div>
+            }
+            <div id="@own" class="row g-2">
+                <div class="col-md-5">
+                    <label for="name-@role" class="form-label small fw-semibold">@T["KeyPeopleName"]</label>
+                    <input id="name-@role" name="@(prefix + ".FullName")" value="@person.FullName" class="form-control" maxlength="100" autocomplete="off"
+                           required="@(role == KeyPersonRoles.Signer)" />
+                    @if (ViewData.ModelState[$"{prefix}.FullName"]?.Errors.FirstOrDefault() is { } nameError)
+                    {
+                        <div class="text-danger small">@nameError.ErrorMessage</div>
+                    }
+                </div>
+                <div class="col-md-7">
+                    <label for="position-@role" class="form-label small fw-semibold">@T["KeyPeoplePosition"]</label>
+                    <input id="position-@role" name="@(prefix + ".Position")" value="@person.Position" class="form-control" maxlength="210" list="positions"
+                           autocomplete="off" aria-describedby="position-hint-@role" data-position="other-@role" />
+                    <div class="form-text" id="position-hint-@role">@T["KeyPeoplePositionHint"]</div>
+                    <div id="other-@role" class="mt-2">
+                        <label for="position-other-@role" class="form-label small">@T[Model.OtherCulture == "fr" ? "KeyPeoplePositionInFrench" : "KeyPeoplePositionInEnglish"]</label>
+                        <input id="position-other-@role" name="@(prefix + ".PositionOther")" value="@person.PositionOther" class="form-control" maxlength="100"
+                               lang="@Model.OtherCulture" autocomplete="off" />
+                        <div class="form-check mt-1">
+                            <input class="form-check-input" type="checkbox" id="both-@role" name="@(prefix + ".SameInBothLanguages")" value="true" checked="@person.SameInBothLanguages" />
+                            <label class="form-check-label small" for="both-@role">@T["KeyPeopleSameInBothLanguages"]</label>
+                        </div>
+                    </div>
+                </div>
+                @if (role == KeyPersonRoles.Alternate && Model.AlternateIsSamePerson)
+                {
+                    <div class="col-12"><div class="alert alert-warning small mb-0" role="alert" data-alternate-warning>@T["KeyPeopleAlternateSame"]</div></div>
+                }
+            </div>
+            @if (role == KeyPersonRoles.PrivacyOfficer)
+            {
+                <div class="mt-2">
+                    <label for="contact-@role" class="form-label small fw-semibold">@T["KeyPeopleContact"]</label>
+                    <input id="contact-@role" name="@(prefix + ".Contact")" value="@person.Contact" class="form-control" maxlength="200" autocomplete="off"
+                           aria-describedby="contact-hint-@role" />
+                    <div class="form-text" id="contact-hint-@role">@T["KeyPeopleContactHint"]</div>
+                </div>
+            }
+        </fieldset>
+    }
+    <button type="submit" class="btn text-white bg-brand">@T["KeyPeopleSave"]</button>
+    <a asp-page="/App/Policies" asp-route-culture="@culture" class="btn btn-link">@T["Cancel"]</a>
+</form>
