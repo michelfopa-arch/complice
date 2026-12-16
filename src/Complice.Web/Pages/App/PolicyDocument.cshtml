@@ -48,7 +48,7 @@
                                and one click less. No address: added only, and the staff page offers the other ways. page.js
                                says "Add" while the email box is empty. *@
                             <input type="hidden" name="SendNow" value="true" />
-                            <input type="hidden" name="ShownTicks" value="@(DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond)" />
+                            <input type="hidden" name="ShownTicks" value="@DateTime.UtcNow.Ticks" />
                             <button type="submit" class="btn text-white bg-brand" data-next-step data-add-send data-add-label="@T["AddButton"]" data-send-label="@T["AddAndSendButton"]"><icon name="send" /><span>@T["AddAndSendButton"]</span></button>
                         }
                         else

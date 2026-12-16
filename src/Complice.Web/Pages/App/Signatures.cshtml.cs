@@ -86,15 +86,6 @@ public class SignaturesModel(
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         var chosen = Send.ToHashSet();
         if (await EmailAsync(chosen, SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
-        // LR3-05: the second request of a double click sends nothing (the guard), and it is the answer the browser shows:
-        // it said "Sent to 0 people". The people chosen who were emailed since the page was shown count as sent.
-        if (queued == 0 && chosen.Count > 0)
-        {
-            var since = ShownUtc(ShownTicks);
-            queued = (await employees.PeopleToSignAsync(UserClaims.TenantId(User)!.Value, cancellationToken))
-                .Count(p => chosen.Contains(p.EmployeeId) && p.LastRequestedUtc is { } requested && DateTime.SpecifyKind(requested, DateTimeKind.Utc) > since);
-        }
-
         TempData[MessageKey] = SentMessage(t, queued, WithoutEmail.Count());
         return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
     }
@@ -153,7 +144,9 @@ public class SignaturesModel(
     {
         if (chosen.Count == 0) return 0;
         var tenantId = UserClaims.TenantId(http.User)!.Value;
-        var shownUtc = ShownUtc(shownTicks);
+        // A reminder is a deliberate action on one person: only a link emailed after the page was shown stops it (stored
+        // after R), never one emailed just before the page appeared (browser path "Remind one person").
+        var shownUtc = kind == SigningEmailKind.Reminder ? ShownUtc(shownTicks).AddSeconds(1) : ShownUtc(shownTicks);
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(http, profile.JurisdictionCode, c, k),
             cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);
@@ -168,6 +161,12 @@ public class SignaturesModel(
             return null;
         }
         if (queued > 0) outbox.Notify();
+        // LR3-05: the second request of a double click sends nothing (the guard), and it is the answer the browser shows
+        // ("Sent to 0 people", or the staff page after "Add and send"): the people chosen who were emailed since the page
+        // was shown count as sent.
+        if (queued == 0 && kind == SigningEmailKind.Request)
+            queued = (await employees.PeopleToSignAsync(tenantId, cancellationToken))
+                .Count(p => chosen.Contains(p.EmployeeId) && p.LastRequestedUtc is { } requested && DateTime.SpecifyKind(requested, DateTimeKind.Utc) > shownUtc);
         return queued;
     }
 
