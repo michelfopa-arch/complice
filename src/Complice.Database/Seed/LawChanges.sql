@@ -562,3 +562,817 @@ FROM [rules].[TemplateField] x
 JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
 JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan';
 
+-- 2026-12-16-template-disconnect_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Policy on Disconnecting from Work
+Our text, written from the official sources listed; no government model exists as of December 16, 2026. Sources: Employment Standards Act, 2000, s. 21.1.2, https://www.ontario.ca/laws/statute/00e41; Your guide to the Employment Standards Act: Written policy on disconnecting from work, Government of Ontario, https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-disconnecting-from-work.
+{{business_name}} values the time its employees spend away from work. This policy explains what we expect about work emails, calls and messages outside working hours.
+## Who this policy covers
+This policy applies to every employee of {{business_name}} in Ontario, including managers and executives.
+## What disconnecting from work means
+Disconnecting from work means not taking part in work-related communications, such as emails, phone calls, video calls or sending or reading other messages, so as to be free from performing work.
+## Outside working hours
+Employees are not expected to read or answer work emails, calls or messages outside their working hours, or during vacation, public holidays, leaves and other time off.
+We contact employees outside their working hours only in an emergency, or when they are scheduled to be on call.
+Managers avoid sending work messages outside working hours. A message sent outside working hours does not need an answer before the person''s next working day, unless it is an emergency.
+## Your other rights
+This policy does not reduce any right under the Employment Standards Act, 2000, such as the rules on hours of work, overtime, eating periods, vacation and public holidays, or under your employment contract.
+## Questions
+Questions about this policy can be sent to {{contact_name}}, {{contact_title}}.
+## Copies and records
+Each employee receives a copy of this policy within 30 days of it being prepared or changed. New employees receive a copy within 30 days of starting. We keep a copy of every version for three years after it is no longer in effect.
+Policy prepared on {{prepared_on}}. This version is dated {{adopted_on}}. Approved by {{signed_by_name}}, {{signed_by_title}}.', N'## Politique sur la déconnexion du travail
+Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n''existe en date du 16 décembre 2026. Sources : Loi de 2000 sur les normes d''emploi, art. 21.1.2, https://www.ontario.ca/fr/lois/loi/00e41; Votre guide de la Loi sur les normes d''emploi : politique écrite sur la déconnexion du travail, gouvernement de l''Ontario, https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/politique-ecrite-deconnexion-travail.
+{{business_name}} accorde de l''importance au temps que son personnel passe hors du travail. Cette politique explique ce que nous attendons au sujet des courriels, des appels et des messages de travail en dehors des heures de travail.
+## Personnes visées
+Cette politique s''applique à toutes les personnes employées par {{business_name}} en Ontario, y compris les gestionnaires et les cadres.
+## Ce que veut dire se déconnecter du travail
+Se déconnecter du travail, c''est ne pas participer à des communications liées au travail, comme des courriels, des appels téléphoniques, des appels vidéo ou l''envoi ou la lecture d''autres messages, afin de pouvoir se libérer de l''exécution du travail.
+## En dehors des heures de travail
+Le personnel n''a pas à lire les courriels, les appels ou les messages de travail ni à y répondre en dehors des heures de travail, ni pendant les vacances, les jours fériés, les congés et les autres temps libres.
+Nous communiquons avec une personne employée en dehors de ses heures de travail seulement en cas d''urgence ou lorsque son horaire prévoit une période de garde.
+Les gestionnaires évitent d''envoyer des messages de travail en dehors des heures de travail. Un message envoyé en dehors des heures de travail n''a pas à recevoir de réponse avant le jour de travail suivant de la personne, sauf en cas d''urgence.
+## Vos autres droits
+Cette politique ne réduit aucun droit prévu par la Loi de 2000 sur les normes d''emploi, comme les règles sur les heures de travail, les heures supplémentaires, les pauses-repas, les vacances et les jours fériés, ni par votre contrat de travail.
+## Questions
+Les questions sur cette politique peuvent être adressées à {{contact_name}}, {{contact_title}}.
+## Copies et registres
+Chaque membre du personnel reçoit une copie de cette politique dans les 30 jours suivant sa préparation ou sa modification. Les personnes nouvellement embauchées en reçoivent une copie dans les 30 jours suivant leur entrée en fonction. Nous conservons une copie de chaque version pendant trois ans après qu''elle a cessé d''être en vigueur.
+Politique préparée le {{prepared_on}}. Cette version est datée du {{adopted_on}}. Approuvée par {{signed_by_name}}, {{signed_by_title}}.', N'The text now says it is our own text, written from the official sources it lists, because no government model exists. Nothing else changes.', N'Le texte indique maintenant qu''il s''agit de notre propre texte, rédigé à partir des sources officielles qu''il cite, car aucun modèle gouvernemental n''existe. Rien d''autre ne change.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'disconnect_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'contact_name', 10, N'Who answers questions about the policy (name)', N'Personne qui répond aux questions sur la politique (nom)', N'Usually the owner or the manager.', N'Habituellement la personne propriétaire ou gestionnaire.', 1, 100, NULL, 0),
+    (N'contact_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'signed_by_name', 30, N'Approved by (name)', N'Approuvée par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 40, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'disconnect_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'contact_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'disconnect_policy';
+
+-- 2026-12-16-template-harassment_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Workplace Harassment Policy
+Based on the structure of the official model: Code of practice to address workplace harassment, Schedule C (sample workplace harassment policy), Ministry of Labour, Immigration, Training and Skills Development, Government of Ontario, https://www.ontario.ca/page/code-practice-address-workplace-harassment.
+## Our commitment
+{{business_name}} is committed to a workplace where every worker is treated with respect and dignity. Harassment, including sexual harassment, will not be tolerated from anyone in the workplace: workers, supervisors, managers, customers, clients, other employers, visitors or members of the public.
+## What is workplace harassment
+Workplace harassment means engaging in a course of vexatious comment or conduct against a worker in a workplace that is known or ought reasonably to be known to be unwelcome. It includes workplace sexual harassment, and it can happen in person or virtually, for example by email, text message or social media.
+Workplace sexual harassment means engaging in a course of vexatious comment or conduct against a worker because of sex, sexual orientation, gender identity or gender expression, where it is known or ought reasonably to be known to be unwelcome. It also means a sexual solicitation or advance made by a person in a position to confer, grant or deny a benefit or advancement to the worker, where that person knows or ought reasonably to know it is unwelcome.
+Reasonable action taken by the employer or a supervisor to manage and direct workers or the workplace is not workplace harassment.
+## How to report
+Workers are encouraged to report any incident or complaint of harassment to {{report_to_name}}, {{report_to_title}}. If that person is the alleged harasser, report to {{alternate_name}}, {{alternate_title}}.
+Reports can be made verbally or in writing. If you can, say what happened, when and where, who was involved and who saw it.
+## Investigation
+Every incident or complaint will be investigated and dealt with in a fair, respectful and timely way that suits the circumstances. The alleged harasser will never conduct the investigation or be in charge of the person who does.
+Information about an incident or a complaint, including the names of the people involved, will not be disclosed unless it is necessary to protect workers, to investigate, to take corrective action, or the law requires it.
+The worker who complained and the alleged harasser, if a worker, will be told in writing the results of the investigation and any corrective action taken.
+## Everyone''s responsibility
+Every manager, supervisor and worker is expected to follow this policy. The employer will hold responsible anyone who does not.
+## No reprisal
+No worker will be punished, disciplined or threatened for reporting harassment in good faith or for taking part in an investigation.
+## Further help
+A worker who needs more help can also contact:
+- their union, if there is one;
+- the joint health and safety committee or the health and safety representative, if there is one;
+- the Human Rights Legal Support Centre;
+- our employee assistance program, if we have one.
+## Review
+This policy and the program that carries it out will be reviewed at least once a year.
+Signed by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique sur le harcèlement au travail
+Texte fondé sur la structure du modèle officiel : Code de pratique sur le harcèlement au travail, annexe C (exemple de politique concernant le harcèlement au travail), ministère du Travail, de l''Immigration, de la Formation et du Développement des compétences, gouvernement de l''Ontario, https://www.ontario.ca/fr/page/code-de-pratique-sur-le-harcelement-au-travail.
+## Notre engagement
+{{business_name}} s''engage à offrir un milieu de travail où chaque personne est traitée avec respect et dignité. Le harcèlement, y compris le harcèlement sexuel, ne sera toléré de la part de personne dans le lieu de travail : membres du personnel, personnes qui supervisent, gestionnaires, clientèle, autres employeurs, personnes en visite ou membres du public.
+## Qu''est-ce que le harcèlement au travail
+Le harcèlement au travail s''entend du fait d''adopter, contre une travailleuse ou un travailleur dans un lieu de travail, une ligne de conduite caractérisée par des remarques ou des gestes vexatoires que l''on sait ou devrait raisonnablement savoir importuns. Il comprend le harcèlement sexuel au travail et peut se produire en personne ou virtuellement, par exemple par courriel, texto ou médias sociaux.
+Le harcèlement sexuel au travail s''entend du fait d''adopter, contre une travailleuse ou un travailleur, une ligne de conduite caractérisée par des remarques ou des gestes vexatoires en raison du sexe, de l''orientation sexuelle, de l''identité de genre ou de l''expression de genre, lorsque l''on sait ou devrait raisonnablement savoir que ces remarques ou gestes sont importuns. Il s''entend aussi d''une sollicitation ou d''une avance sexuelle faite par une personne en mesure d''accorder ou de refuser à cette personne un avantage ou une promotion, lorsqu''elle sait ou devrait raisonnablement savoir qu''elle est importune.
+Une mesure raisonnable prise par l''employeur ou une personne qui supervise pour gérer et diriger le personnel ou le lieu de travail ne constitue pas du harcèlement au travail.
+## Comment signaler
+Nous encourageons chaque personne à signaler tout incident ou toute plainte de harcèlement à {{report_to_name}}, {{report_to_title}}. Si cette personne est mise en cause, adressez-vous à {{alternate_name}}, {{alternate_title}}.
+Le signalement peut se faire verbalement ou par écrit. Si possible, indiquez ce qui s''est passé, quand et où, les personnes concernées et les témoins.
+## Enquête
+Chaque incident ou plainte fera l''objet d''une enquête et sera traité de façon équitable, respectueuse, rapide et adaptée aux circonstances. La personne mise en cause ne mènera jamais l''enquête et n''aura jamais d''autorité sur la personne qui la mène.
+Les renseignements sur un incident ou une plainte, y compris le nom des personnes concernées, ne seront divulgués que si cela est nécessaire pour protéger le personnel, enquêter ou prendre des mesures correctives, ou si la loi l''exige.
+La personne qui a porté plainte et la personne mise en cause, si elle fait partie du personnel, seront informées par écrit des résultats de l''enquête et de toute mesure corrective prise.
+## La responsabilité de chaque personne
+Chaque gestionnaire, chaque personne qui supervise et chaque membre du personnel doit respecter cette politique. L''employeur tiendra responsable toute personne qui ne la respecte pas.
+## Aucunes représailles
+Aucune personne ne subira de sanction, de mesure disciplinaire ni de menace pour avoir signalé du harcèlement de bonne foi ou pour avoir participé à une enquête.
+## Aide supplémentaire
+Une personne qui a besoin d''aide supplémentaire peut aussi s''adresser :
+- à son syndicat, s''il y en a un;
+- au comité mixte sur la santé et la sécurité ou au délégué à la santé et à la sécurité, s''il y en a un;
+- au Centre d''assistance juridique en matière de droits de la personne;
+- à notre programme d''aide au personnel, si nous en avons un.
+## Révision
+Cette politique et le programme qui l''applique seront révisés au moins une fois par année.
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'Rewritten to follow the structure of the government''s official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: everyone is held responsible for following the policy, and a list of places to get further help.', N'Récrite pour suivre la structure du modèle officiel du gouvernement de l''Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : chaque personne est tenue responsable du respect de la politique, et une liste de ressources pour obtenir de l''aide supplémentaire. Relisez-la avant de l''adopter.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'harassment_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'report_to_name', 10, N'Who receives reports (name)', N'Personne qui reçoit les signalements (nom)', N'Usually the owner or the manager.', N'Habituellement la personne propriétaire ou gestionnaire.', 1, 100, NULL, 0),
+    (N'report_to_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'alternate_name', 30, N'Second person, if the first is the alleged harasser (name)', N'Deuxième personne, si la première est mise en cause (nom)', N'Someone not under the first person''s authority, or an outside person such as your accountant.', N'Une personne qui ne relève pas de la première, ou une personne externe comme votre comptable.', 1, 100, NULL, 0),
+    (N'alternate_title', 40, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'signed_by_name', 50, N'Signed by (name)', N'Signé par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 60, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'harassment_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'report_to_title', N'alternate_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'harassment_policy';
+
+-- 2026-12-16-template-monitoring_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Electronic Monitoring Policy
+Our text, written from the official sources listed; no government model exists as of December 16, 2026. Sources: Employment Standards Act, 2000, s. 41.1.1, https://www.ontario.ca/laws/statute/00e41; Your guide to the Employment Standards Act: Written policy on electronic monitoring, Government of Ontario, https://www.ontario.ca/document/your-guide-employment-standards-act-0/written-policy-electronic-monitoring-employees.
+This policy explains whether and how {{business_name}} electronically monitors its employees, and how it may use the information collected.
+## Who this policy covers
+This policy applies to every employee of {{business_name}} in Ontario, including managers and executives, whether they work at the workplace, from home or both.
+## How we monitor
+{{methods}}
+## When we monitor
+{{circumstances}}
+## How we may use the information
+{{purposes}}
+## Questions
+Questions about this policy can be sent to {{contact_name}}, {{contact_title}}.
+## Copies and records
+Each employee receives a copy of this policy within 30 days of it being prepared or changed. New employees receive a copy within 30 days of starting. We keep a copy of every version for three years after it is no longer in effect.
+Policy prepared on {{prepared_on}}. This version is dated {{adopted_on}}. Approved by {{signed_by_name}}, {{signed_by_title}}.', N'## Politique sur la surveillance électronique
+Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n''existe en date du 16 décembre 2026. Sources : Loi de 2000 sur les normes d''emploi, art. 41.1.1, https://www.ontario.ca/fr/lois/loi/00e41; Votre guide de la Loi sur les normes d''emploi : politique écrite sur la surveillance électronique, gouvernement de l''Ontario, https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/politique-ecrite-sur-la-surveillance.
+Cette politique explique si et comment {{business_name}} surveille électroniquement son personnel, et comment elle peut utiliser les renseignements recueillis.
+## Personnes visées
+Cette politique s''applique à toutes les personnes employées par {{business_name}} en Ontario, y compris les gestionnaires et les cadres, que le travail se fasse au lieu de travail, à domicile ou les deux.
+## Comment nous surveillons
+{{methods}}
+## Quand nous surveillons
+{{circumstances}}
+## Comment nous pouvons utiliser les renseignements
+{{purposes}}
+## Questions
+Les questions sur cette politique peuvent être adressées à {{contact_name}}, {{contact_title}}.
+## Copies et registres
+Chaque membre du personnel reçoit une copie de cette politique dans les 30 jours suivant sa préparation ou sa modification. Les personnes nouvellement embauchées en reçoivent une copie dans les 30 jours suivant leur entrée en fonction. Nous conservons une copie de chaque version pendant trois ans après qu''elle a cessé d''être en vigueur.
+Politique préparée le {{prepared_on}}. Cette version est datée du {{adopted_on}}. Approuvée par {{signed_by_name}}, {{signed_by_title}}.', N'The text now says it is our own text, written from the official sources it lists, because no government model exists. Nothing else changes.', N'Le texte indique maintenant qu''il s''agit de notre propre texte, rédigé à partir des sources officielles qu''il cite, car aucun modèle gouvernemental n''existe. Rien d''autre ne change.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'monitoring_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'methods', 10, N'How you monitor employees electronically', N'Comment vous surveillez électroniquement le personnel', N'For example: security cameras at the entrance and cash; door access cards; GPS in company vehicles; software logging use of company computers and email. If none, write: We do not electronically monitor our employees.', N'Par exemple : caméras à l''entrée et à la caisse; cartes d''accès; GPS dans les véhicules; logiciel qui enregistre l''utilisation des ordinateurs et des courriels. Sinon, écrivez : Nous ne surveillons pas électroniquement notre personnel.', 1, 800, NULL, 1),
+    (N'circumstances', 20, N'When you monitor', N'Quand vous surveillez', N'For example: cameras record at all times; GPS is on during shifts; email is reviewed only to investigate a complaint. If you do not monitor, write: Not applicable.', N'Par exemple : les caméras enregistrent en tout temps; le GPS est actif pendant les quarts; les courriels ne sont consultés que pour enquêter sur une plainte. Sinon, écrivez : Sans objet.', 1, 800, NULL, 1),
+    (N'purposes', 30, N'Why you monitor and how you may use the information', N'Pourquoi vous surveillez et comment vous pouvez utiliser les renseignements', N'For example: safety of staff and customers, preventing theft, investigating incidents or complaints, and discipline if misconduct is found. If you do not monitor, write: Not applicable.', N'Par exemple : sécurité du personnel et de la clientèle, prévention du vol, enquêtes sur des incidents ou des plaintes, et mesures disciplinaires en cas d''inconduite. Sinon, écrivez : Sans objet.', 1, 800, NULL, 1),
+    (N'contact_name', 40, N'Who answers questions about the policy (name)', N'Personne qui répond aux questions sur la politique (nom)', N'Usually the owner or the manager.', N'Habituellement la personne propriétaire ou gestionnaire.', 1, 100, NULL, 0),
+    (N'contact_title', 50, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'signed_by_name', 60, N'Approved by (name)', N'Approuvée par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 70, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'monitoring_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'methods', N'circumstances', N'purposes', N'contact_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'monitoring_policy';
+
+-- 2026-12-16-template-ohs_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Health and Safety Policy
+Based on the structure of the official model: A Guide to the Occupational Health and Safety Act, Appendix A (sample health and safety policy), Ministry of Labour, Immigration, Training and Skills Development, Government of Ontario, https://www.ontario.ca/document/guide-occupational-health-and-safety-act/appendices.
+## Our commitment
+The employer and management of {{business_name}} care deeply about the health and safety of our workers. Protecting workers from injury and occupational illness is a priority that never stops.
+We will do everything we reasonably can to provide a safe and healthy workplace. Everyone at {{business_name}}, from management to every worker, shares the goal of reducing the risk of injury.
+## The employer
+{{business_name}}, as the employer, is ultimately responsible for the health and safety of its workers. As {{signed_by_title}} of {{business_name}}, I personally commit to meeting my duties under the Occupational Health and Safety Act and its regulations, including taking every precaution reasonable in the circumstances to protect workers. We provide the equipment, training and information workers need.
+## Supervisors
+Supervisors are accountable for the health and safety of the workers they supervise. They make sure equipment and machinery are safe, that workers follow safe work practices and procedures, use the required protective equipment, and know the hazards of their work.
+## Workers
+Every worker protects their own health and safety by working in compliance with the law and with the safe work practices and procedures we set. Workers use the equipment and protective devices required, and report hazards, injuries and incidents to their supervisor right away. Workers receive information, training and competent supervision for the tasks they do.
+## Working together
+Every worker has the right to know about the hazards of their work, to take part in health and safety through the health and safety representative or joint health and safety committee where there is one, and to refuse work they believe is unsafe.
+Health and safety are part of every activity at {{business_name}}.
+## Review
+This policy is posted in the workplace and will be reviewed at least once a year. A program carries it out.
+Signed by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique de santé et de sécurité au travail
+Texte fondé sur la structure du modèle officiel : Guide de la Loi sur la santé et la sécurité au travail, annexe A (exemple de politique en matière de santé et de sécurité), ministère du Travail, de l''Immigration, de la Formation et du Développement des compétences, gouvernement de l''Ontario, https://www.ontario.ca/fr/document/guide-de-la-loi-sur-la-sante-et-la-securite-au-travail/annexes.
+## Notre engagement
+L''employeur et la direction de {{business_name}} accordent une grande importance à la santé et à la sécurité de notre personnel. La protection des travailleuses et travailleurs contre les blessures et les maladies professionnelles est une priorité constante.
+Nous ferons tout ce qui est raisonnablement possible pour offrir un milieu de travail sain et sécuritaire. Chaque personne de {{business_name}}, de la direction jusqu''à chaque membre du personnel, partage l''objectif de réduire le risque de blessure.
+## L''employeur
+À titre d''employeur, {{business_name}} est responsable en dernier ressort de la santé et de la sécurité de son personnel. À titre de {{signed_by_title}} de {{business_name}}, je m''engage personnellement à remplir mes obligations prévues par la Loi sur la santé et la sécurité au travail et ses règlements, notamment à prendre toutes les précautions raisonnables dans les circonstances pour protéger le personnel. Nous fournissons l''équipement, la formation et l''information dont le personnel a besoin.
+## Personnes qui supervisent
+Les personnes qui supervisent sont responsables de la santé et de la sécurité des membres du personnel qu''elles supervisent. Elles veillent à ce que l''équipement et les machines soient sécuritaires, et à ce que le personnel suive les méthodes et les procédures de travail sécuritaires, utilise l''équipement de protection requis et connaisse les dangers de son travail.
+## Membres du personnel
+Chaque membre du personnel protège sa propre santé et sa sécurité en travaillant conformément à la loi et aux méthodes et procédures de travail sécuritaires que nous établissons. Les membres du personnel utilisent l''équipement et les dispositifs de protection requis et signalent immédiatement les dangers, les blessures et les incidents à la personne qui les supervise. Chaque membre du personnel reçoit l''information, la formation et la supervision compétente nécessaires à ses tâches.
+## Travailler ensemble
+Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l''entremise du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s''il y en a un, et de refuser un travail en ayant des raisons de croire qu''il est dangereux.
+La santé et la sécurité font partie de chaque activité de {{business_name}}.
+## Révision
+Cette politique est affichée au travail et sera révisée au moins une fois par année. Un programme l''applique.
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'Rewritten to follow the structure of the government''s official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: the signer''s personal commitment to meet the employer''s duties, and supervisor accountability.', N'Récrite pour suivre la structure du modèle officiel du gouvernement de l''Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : l''engagement personnel de la personne qui signe à remplir les obligations de l''employeur, et la responsabilité des personnes qui supervisent. Relisez-la avant de l''adopter.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'signed_by_name', 10, N'Signed by (name)', N'Signé par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy';
+
+-- 2026-12-16-template-qc-harassment_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Psychological Harassment Prevention and Complaint Processing Policy
+Unofficial English translation for information. The French version is the one given to staff and is the reference text. Based on the structure of the official model: Modèle de politique de prévention et de prise en charge du harcèlement psychologique (DC1000-304-2, in French only), CNESST, https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement.
+## Objectives
+Through this policy, {{business_name}}:
+- states its commitment to prevent work-related psychological or sexual harassment and to put an end to it, including when it comes from people outside the business;
+- sets out the prevention measures it puts in place, including information and training;
+- explains how complaints and reports are received and handled.
+## Scope
+This policy applies to everyone who works for the business, whatever their position, including managers. It covers:
+- the workplace, including telework;
+- any other place where work takes staff, such as meetings, training and business trips;
+- work-related social activities;
+- work-related communications by any means: calls, emails, text messages, social media, postings or letters.
+It also covers customers, suppliers and visitors in their dealings with staff.
+## What psychological harassment is
+Psychological harassment is vexatious behaviour in the form of repeated conduct, words, actions or gestures that are hostile or unwanted, that affect a person''s dignity or psychological or physical integrity, and that make the work environment harmful. A single serious incident can also be harassment if it has a lasting harmful effect.
+It includes words, actions or gestures of a sexual nature. It can also be linked to a ground of discrimination prohibited by the Charter of human rights and freedoms. Appendix 1 helps recognize it.
+## Our rule
+{{business_name}} does not tolerate any form of harassment at work, whether it comes from:
+- a manager towards a person they direct;
+- a co-worker;
+- a person towards the person who supervises them;
+- a customer, a supplier, a visitor or any other person connected with the business.
+Anyone who does not follow this policy may face disciplinary measures, chosen according to how serious the conduct was, its consequences and the person''s record.
+Anyone who knowingly makes false accusations in order to harm someone may also face disciplinary measures. A complaint made in good faith that is not upheld leads to no sanction.
+## What we expect from everyone
+Every member of staff undertakes to:
+- help keep the workplace free of harassment and treat everyone with respect;
+- take part in the prevention measures the business puts in place;
+- report any harassment situation to a designated person as soon as possible.
+## How we prevent harassment
+- We give this policy to everyone when hired and each time it changes, and it remains available at all times.
+- We watch for the risks of harassment, including the risks of conduct of a sexual nature, in our prevention program or action plan: for example working alone or in the evening, contact with customers, conflicts, and what staff tell us.
+- We consult staff on situations specific to our workplace that could lead to harassment.
+- We act early: we clarify roles, supervise risky situations and step in at the first inappropriate behaviour.
+- We regularly remind everyone of their role in prevention, in particular before social activities.
+- When someone leaves the business, we offer them a meeting to learn why they are leaving.
+## Information and training
+- Everyone knows where to find this policy.
+- The people designated to receive complaints, and managers, are trained in preventing harassment and handling complaints, including conduct of a sexual nature.
+- Staff receive information on what harassment is, how to prevent it and how to report it, when they start and then at least once a year.
+## Work-related social activities
+This policy also applies at parties, team meals, outside training and business trips. At these activities:
+- respect a refusal the first time it is said;
+- drink alcohol in moderation, and do not pressure anyone to drink or to take part;
+- if you witness inappropriate behaviour, step in if you can do so safely, and report it.
+## Making a complaint or a report
+- Anyone who believes they are experiencing work-related harassment can make a complaint. Anyone who witnesses it, or sees a situation that could become harassment, can make a report.
+- Complaints and reports are made to a designated person, verbally or in writing. Give as many details as you can: dates, places, words or gestures, witnesses. You can also hand over documents such as messages, pictures or notes.
+- If you are a union member, you can also inform your union.
+- The designated person confirms receipt, explains the next steps and tells you the outcome.
+## Our commitments when a situation is reported
+- Handle the complaint or report without delay.
+- Respect the dignity and privacy of everyone involved: the person who made the complaint or report, the person it concerns, and witnesses.
+- Treat everyone with respect, fairness and objectivity, and offer them the support they need.
+- Protect the person concerned while the situation is handled, for example with a temporary change of schedule or work area, without loss of pay.
+- Offer mediation, conducted in a neutral and impartial way, if the people involved agree and the situation lends itself to it.
+- When needed, have an objective and impartial investigation conducted without delay, internally or by an outside person if no one inside is available or has the necessary skills. Each person involved can give their version of the facts and is told the conclusion.
+- Take reasonable measures to put an end to the situation, including suitable corrective and disciplinary measures, and follow up.
+- Then review our prevention measures so that a similar situation does not happen again.
+No one will suffer reprisals for making a complaint or a report in good faith, for being a witness or for helping to handle a situation.
+## Confidentiality
+- Complaints, reports, information and documents received are handled confidentially: only the people who need them to handle the situation see them.
+- Documents written or obtained while handling a situation are kept confidential and secure for at least 2 years.
+## Designated persons
+Complaints and reports are received and handled by {{report_to_name}}, {{report_to_title}}. If that person is involved in the situation or is not available, contact {{alternate_name}}, {{alternate_title}}.
+The role of the designated persons:
+- inform staff about this policy;
+- receive complaints and reports;
+- assess each situation and choose the right response, such as a meeting, mediation or an investigation, and who will carry it out;
+- follow up to make sure the people involved are supported and the situation has stopped.
+{{business_name}} makes sure these persons are trained and equipped for this role, and gives them the working time they need to carry it out.
+## Complaint to the CNESST
+Following the steps in this policy does not prevent anyone from filing a complaint with the CNESST. Such a complaint is filed within 2 years of the last incident of harassment.
+## Integration and review
+This policy is an integral part of our prevention program or our health and safety action plan. It is available to all staff, by posting, online or on paper. It is reviewed at least once a year, and any change is communicated to staff.
+Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.
+## Appendix 1 – Recognizing psychological or sexual harassment
+Under the Act respecting labour standards, there is psychological harassment when all these elements are present:
+- vexatious behaviour, that is, hurtful or humiliating;
+- repeated, or a single serious incident;
+- hostile or unwanted;
+- that affects the person''s dignity or psychological or physical integrity;
+- that makes the work environment harmful for them.
+Harassment can also be linked to a ground of discrimination prohibited by section 10 of the Charter of human rights and freedoms, such as race, colour, sex, gender identity or expression, pregnancy, sexual orientation, civil status, age, religion, political convictions, language, ethnic or national origin, social condition or a handicap.
+Examples of behaviour that can be psychological harassment, if it meets all these elements:
+- intimidation, including online;
+- threats, or isolating a person;
+- hurtful or defamatory words or gestures about a person or their work;
+- insults, shouting or belittling.
+Examples of conduct of a sexual nature, never tolerated, whoever their author:
+- remarks, jokes or insinuations of a sexual nature;
+- insistent advances, invitations or requests of a sexual nature;
+- looks, gestures or unwanted physical contact of a sexual nature;
+- sending or showing messages, pictures or videos of a sexual nature;
+- promising a benefit, or threatening a reprisal, in connection with a request of a sexual nature.
+What is not harassment: a conflict between people, work-related stress, difficult work constraints, or the normal exercise of management rights, such as assigning work, evaluating performance, managing absences or taking reasonable disciplinary measures.
+If you can, tell the person that their behaviour is unwanted, and note the dates, the facts and what you did. If that is not possible, or if the behaviour continues, contact a designated person. You can also go directly to a designated person.
+Prevention is a shared responsibility: under the Act respecting occupational health and safety, the employer takes the necessary measures to protect the health and physical and psychological well-being of staff (s. 51), and every worker takes care of their own health and safety without endangering others (s. 49).
+## Appendix 2 – Commitment of the designated persons
+Each designated person signs this commitment: "I undertake to follow this policy and to act impartially, respectfully and confidentially whenever I receive or handle a complaint or a report."
+{{report_to_name}}, {{report_to_title}}. Signature: ______________________ Date: ______________
+{{alternate_name}}, {{alternate_title}}. Signature: ______________________ Date: ______________', N'## Politique de prévention et de prise en charge des situations de harcèlement psychologique
+Texte fondé sur la structure du modèle officiel : Modèle de politique de prévention et de prise en charge du harcèlement psychologique (DC1000-304-2), CNESST, https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement.
+## Objectifs
+Par cette politique, {{business_name}} :
+- affirme sa volonté de prévenir le harcèlement psychologique ou sexuel lié au travail et d''y mettre fin, y compris lorsqu''il vient de personnes de l''extérieur de l''entreprise;
+- présente les moyens de prévention qu''elle met en place, dont l''information et la formation;
+- explique comment les plaintes et les signalements sont reçus et traités.
+## Portée
+Cette politique s''applique à toutes les personnes qui travaillent pour l''entreprise, quel que soit leur poste, y compris les gestionnaires. Elle couvre :
+- les lieux de travail, y compris le télétravail;
+- tout autre endroit où le travail amène le personnel, comme les réunions, les formations et les déplacements;
+- les activités sociales liées au travail;
+- les communications liées au travail, quel que soit le moyen : appels, courriels, textos, médias sociaux, affichage ou lettres.
+Elle vise aussi la clientèle, les fournisseurs et les personnes en visite dans leurs rapports avec le personnel.
+## Qu''est-ce que le harcèlement psychologique
+Le harcèlement psychologique est une conduite vexatoire qui se manifeste par des comportements, des paroles, des actes ou des gestes répétés, hostiles ou non désirés, qui portent atteinte à la dignité ou à l''intégrité psychologique ou physique d''une personne et qui rendent son milieu de travail néfaste. Une seule conduite grave peut aussi en être, si elle a un effet nocif continu.
+Il comprend les paroles, les actes ou les gestes à caractère sexuel. Il peut aussi être lié à un motif de discrimination interdit par la Charte des droits et libertés de la personne. L''annexe 1 aide à le reconnaître.
+## Notre règle
+{{business_name}} ne tolère aucune forme de harcèlement au travail, qu''il vienne :
+- d''une personne gestionnaire envers une personne qu''elle dirige;
+- d''une personne collègue;
+- d''une personne envers celle qui la supervise;
+- de la clientèle, d''un fournisseur, d''une personne en visite ou de toute autre personne liée à l''entreprise.
+Une personne qui ne respecte pas cette politique s''expose à des mesures disciplinaires, choisies selon la gravité et les conséquences des gestes et selon son dossier.
+Une personne qui porte sciemment de fausses accusations dans le but de nuire s''expose aussi à des mesures disciplinaires. Une plainte faite de bonne foi qui n''est pas retenue n''entraîne aucune sanction.
+## Ce que nous attendons de chaque personne
+Chaque membre du personnel s''engage à :
+- contribuer à un milieu de travail sans harcèlement et traiter chaque personne avec respect;
+- participer aux moyens de prévention mis en place par l''entreprise;
+- signaler le plus tôt possible toute situation de harcèlement à une personne désignée.
+## Comment nous prévenons le harcèlement
+- Nous remettons cette politique à chaque personne à l''embauche et chaque fois qu''elle change, et elle reste accessible en tout temps.
+- Nous surveillons les risques de harcèlement, y compris les risques de conduites à caractère sexuel, dans notre programme de prévention ou notre plan d''action : par exemple le travail seul ou de soir, les contacts avec la clientèle, les conflits et ce que le personnel nous rapporte.
+- Nous consultons le personnel sur les situations propres à notre milieu de travail qui pourraient mener à du harcèlement.
+- Nous agissons tôt : nous clarifions les rôles, encadrons les situations à risque et intervenons dès le premier comportement inapproprié.
+- Nous rappelons régulièrement à chaque personne son rôle dans la prévention, notamment avant les activités sociales.
+- Quand une personne quitte l''entreprise, nous lui offrons une rencontre pour connaître les raisons de son départ.
+## Information et formation
+- Chaque personne sait où consulter cette politique.
+- Les personnes désignées pour recevoir les plaintes, ainsi que les gestionnaires, sont formées à la prévention du harcèlement et à la prise en charge des plaintes, y compris les conduites à caractère sexuel.
+- Le personnel reçoit de l''information sur ce qu''est le harcèlement, sur la façon de le prévenir et sur la façon de le signaler, dès l''accueil puis au moins une fois par année.
+## Activités sociales liées au travail
+Cette politique s''applique aussi lors des fêtes, des repas d''équipe, des formations à l''extérieur et des déplacements. Lors de ces activités :
+- respectez un refus dès la première fois qu''il est exprimé;
+- consommez l''alcool avec modération et ne poussez personne à boire ni à participer;
+- si vous êtes témoin d''un comportement inapproprié, intervenez si vous pouvez le faire sans danger, et signalez-le.
+## Faire une plainte ou un signalement
+- Toute personne qui croit vivre du harcèlement lié à son travail peut faire une plainte. Toute personne qui en est témoin, ou qui voit une situation qui risque d''en devenir, peut faire un signalement.
+- La plainte ou le signalement se fait à une personne désignée, verbalement ou par écrit. Donnez le plus de détails possible : dates, lieux, paroles ou gestes, témoins. Vous pouvez aussi remettre des documents, comme des messages, des photos ou des notes.
+- Si vous êtes membre d''un syndicat, vous pouvez aussi en informer votre syndicat.
+- La personne désignée confirme la réception, vous explique les prochaines étapes et vous informe de la conclusion.
+## Nos engagements quand une situation nous est signalée
+- Traiter la plainte ou le signalement sans tarder.
+- Respecter la dignité et la vie privée de toutes les personnes concernées : la personne qui a fait la plainte ou le signalement, la personne visée et les témoins.
+- Traiter chaque personne avec respect, équité et objectivité, et lui offrir le soutien voulu.
+- Protéger la personne concernée pendant le traitement, par exemple par un changement temporaire d''horaire ou de lieu de travail, sans perte de salaire.
+- Proposer une médiation, menée de façon neutre et impartiale, si les personnes concernées y consentent et que la situation s''y prête.
+- Au besoin, faire mener sans tarder une enquête objective et impartiale, à l''interne ou par une personne de l''extérieur si personne à l''interne n''est disponible ou n''a les compétences voulues. Chaque personne concernée peut donner sa version des faits et est informée de la conclusion.
+- Prendre les mesures raisonnables pour faire cesser la situation, y compris des mesures correctives et disciplinaires adaptées, et faire un suivi.
+- Revoir ensuite nos mesures de prévention pour éviter qu''une situation semblable se reproduise.
+Personne ne subit de représailles pour avoir fait une plainte ou un signalement de bonne foi, pour avoir témoigné ou pour avoir aidé à traiter une situation.
+## Confidentialité
+- Les plaintes, les signalements, les renseignements et les documents reçus sont traités de façon confidentielle : seules les personnes qui en ont besoin pour prendre en charge la situation y ont accès.
+- Les documents rédigés ou obtenus lors de la prise en charge d''une situation sont conservés de façon confidentielle et sécuritaire pendant au moins 2 ans.
+## Personnes désignées
+Les plaintes et les signalements sont reçus et pris en charge par {{report_to_name}}, {{report_to_title}}. Si cette personne est visée par la situation ou n''est pas disponible, adressez-vous à {{alternate_name}}, {{alternate_title}}.
+Le rôle des personnes désignées :
+- informer le personnel sur cette politique;
+- recevoir les plaintes et les signalements;
+- évaluer chaque situation et choisir l''intervention qui convient, comme une rencontre, une médiation ou une enquête, ainsi que la personne qui la mènera;
+- faire un suivi pour s''assurer que les personnes concernées sont soutenues et que la situation a cessé.
+{{business_name}} s''assure que ces personnes sont formées et outillées pour ce rôle, et leur accorde le temps de travail nécessaire pour l''exercer.
+## Recours à la CNESST
+Suivre la démarche de cette politique n''empêche pas une personne de porter plainte à la CNESST. Cette plainte se fait dans les 2 ans suivant la dernière manifestation de harcèlement.
+## Intégration et révision
+Cette politique fait partie intégrante de notre programme de prévention ou de notre plan d''action en santé et en sécurité du travail. Elle est accessible à tout le personnel, par affichage, en ligne ou sur papier. Elle est révisée au moins une fois par année, et tout changement est communiqué au personnel.
+Adoptée par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.
+## Annexe 1 – Reconnaître le harcèlement psychologique ou sexuel
+Selon la Loi sur les normes du travail, il y a harcèlement psychologique quand tous ces éléments sont présents :
+- une conduite vexatoire, c''est-à-dire blessante ou humiliante;
+- répétée, ou une seule conduite grave;
+- hostile ou non désirée;
+- qui porte atteinte à la dignité ou à l''intégrité psychologique ou physique de la personne;
+- qui rend le milieu de travail néfaste pour elle.
+Le harcèlement peut aussi être lié à un motif de discrimination interdit par l''article 10 de la Charte des droits et libertés de la personne, comme la race, la couleur, le sexe, l''identité ou l''expression de genre, la grossesse, l''orientation sexuelle, l''état civil, l''âge, la religion, les convictions politiques, la langue, l''origine ethnique ou nationale, la condition sociale ou le handicap.
+Exemples de comportements qui peuvent constituer du harcèlement psychologique, s''ils réunissent tous ces éléments :
+- intimidation, y compris en ligne;
+- menaces, ou mise à l''écart d''une personne;
+- propos ou gestes blessants ou diffamatoires sur une personne ou sur son travail;
+- insultes, cris ou dénigrement.
+Exemples de conduites à caractère sexuel, jamais tolérées, peu importe la personne qui les commet :
+- remarques, blagues ou insinuations à caractère sexuel;
+- avances, invitations ou demandes insistantes à caractère sexuel;
+- regards, gestes ou contacts physiques non désirés à caractère sexuel;
+- envoi ou présentation de messages, d''images ou de vidéos à caractère sexuel;
+- promesse d''un avantage, ou menace de représailles, liée à une demande à caractère sexuel.
+Ce qui n''est pas du harcèlement : un conflit entre personnes, le stress lié au travail, des contraintes professionnelles difficiles ou l''exercice normal du droit de gérance, comme attribuer le travail, évaluer le rendement, gérer les absences ou prendre des mesures disciplinaires raisonnables.
+Si vous le pouvez, dites à la personne que son comportement n''est pas désiré, et notez les dates, les faits et vos démarches. Si ce n''est pas possible, ou si le comportement continue, adressez-vous à une personne désignée. Vous pouvez aussi vous adresser directement à une personne désignée.
+La prévention est une responsabilité partagée : selon la Loi sur la santé et la sécurité du travail, l''employeur prend les mesures nécessaires pour protéger la santé et l''intégrité physique et psychique du personnel (art. 51), et chaque travailleuse ou travailleur veille à sa propre santé et sécurité sans mettre en danger celles des autres (art. 49).
+## Annexe 2 – Engagement des personnes désignées
+Chaque personne désignée signe cet engagement : « Je m''engage à respecter cette politique et à agir de façon impartiale, respectueuse et confidentielle chaque fois que je reçois ou que je prends en charge une plainte ou un signalement. »
+{{report_to_name}}, {{report_to_title}}. Signature : ______________________ Date : ______________
+{{alternate_name}}, {{alternate_title}}. Signature : ______________________ Date : ______________', N'Rewritten to follow the structure of the government''s official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: staff duties, mediation with consent, the role and commitment of the designated persons, examples of harassment (appendix 1) and that the policy does not prevent a complaint to the CNESST. The English text is an unofficial translation.', N'Récrite pour suivre la structure du modèle officiel de la CNESST, dans nos propres mots, avec un lien vers le modèle. Ajouts : les responsabilités du personnel, la médiation avec consentement, le rôle et l''engagement des personnes désignées, des exemples de harcèlement (annexe 1) et le fait que la politique n''empêche pas de porter plainte à la CNESST. Relisez-la avant de l''adopter.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'harassment_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'report_to_name', 10, N'Designated person who receives complaints (name)', N'Personne désignée pour recevoir les plaintes (nom)', N'Usually the owner or the manager. They must be trained to receive and handle complaints.', N'Habituellement la personne propriétaire ou gestionnaire. Elle doit être formée pour recevoir et prendre en charge les plaintes.', 1, 100, NULL, 0),
+    (N'report_to_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'alternate_name', 30, N'Second designated person, if the first is involved (name)', N'Deuxième personne désignée, si la première est visée (nom)', N'Someone not under the first person''s authority, or an outside person such as your accountant.', N'Une personne qui ne relève pas de la première, ou une personne externe, par exemple votre comptable.', 1, 100, NULL, 0),
+    (N'alternate_title', 40, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'signed_by_name', 50, N'Adopted by (name)', N'Adoptée par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 60, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'harassment_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'report_to_title', N'alternate_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'harassment_policy';
+
+-- 2026-12-16-template-qc-prevention_action_plan-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Health and Safety Action Plan
+Unofficial English translation for information. The French version is the one given to staff and is the reference text. Our text, written from the official sources listed; no government model exists as of December 16, 2026. Sources: Act respecting occupational health and safety, https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1; Contenu du plan d''action (in French only), CNESST, https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-plan-action/contenu-plan-daction.
+{{business_name}} is committed to eliminating at the source the dangers to the health, safety and physical and psychological well-being of its staff. This action plan is prepared with {{liaison_name}}, who acts as the health and safety liaison officer, and with the participation of staff. It is applied without delay and updated at least once a year.
+## Risks identified
+These risks may affect the health and safety of staff, including psychosocial risks and risks for workers aged 16 or under:
+{{risks}}
+## Prevention measures, priorities and deadlines
+We first try to eliminate a risk at the source, then to replace what is dangerous with something less dangerous, then to use engineering measures, then administrative measures, and only last personal protective equipment.
+{{measures}}
+## Checking the measures
+Each measure is checked by the person responsible, as often as shown:
+{{controls}}
+## Personal protective equipment
+{{ppe}}
+The equipment is compliant, suited to the people who wear it, and supplied free of charge.
+## Training and information
+{{training}}
+Staff are told about the risks of their work and the measures to follow, for example at a meeting at the start of a shift.
+## Psychological and sexual harassment
+Our psychological harassment prevention and complaint processing policy is an integral part of this action plan.
+## Updates
+This plan is reviewed at least once a year, and sooner when a new risk appears, the work changes or an accident happens. The employer answers the liaison officer''s recommendations within 30 days.
+Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Plan d''action en santé et en sécurité du travail
+Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n''existe en date du 16 décembre 2026. Sources : Loi sur la santé et la sécurité du travail, https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1; Contenu du plan d''action, CNESST, https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-plan-action/contenu-plan-daction.
+{{business_name}} s''engage à éliminer à la source les dangers pour la santé, la sécurité et l''intégrité physique et psychique de son personnel. Ce plan d''action est élaboré avec {{liaison_name}}, qui agit à titre d''agente ou d''agent de liaison en santé et en sécurité, et avec la participation du personnel. Il est appliqué sans délai et mis à jour au moins une fois par année.
+## Risques identifiés
+Ces risques peuvent affecter la santé et la sécurité du personnel, y compris les risques psychosociaux et les risques pour les personnes de 16 ans ou moins :
+{{risks}}
+## Mesures de prévention, priorités et échéances
+Nous cherchons d''abord à éliminer un risque à la source, puis à remplacer ce qui est dangereux par quelque chose de moins dangereux, puis à appliquer des mesures d''ingénierie, puis des mesures administratives, et seulement en dernier recours des équipements de protection individuelle.
+{{measures}}
+## Contrôle des mesures
+Chaque mesure est vérifiée par la personne responsable, à la fréquence indiquée :
+{{controls}}
+## Équipements de protection individuelle
+{{ppe}}
+Les équipements sont conformes, adaptés aux personnes qui les portent et fournis gratuitement.
+## Formation et information
+{{training}}
+Le personnel est informé des risques de son travail et des mesures à suivre, par exemple lors d''une rencontre en début de quart.
+## Harcèlement psychologique et sexuel
+Notre politique de prévention et de prise en charge des situations de harcèlement psychologique fait partie intégrante de ce plan d''action.
+## Mise à jour
+Ce plan est révisé au moins une fois par année, et plus tôt lorsqu''un nouveau risque apparaît, que le travail change ou qu''un accident survient. L''employeur répond aux recommandations de l''agente ou de l''agent de liaison dans les 30 jours.
+Adopté par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'The text now says it is our own text, written from the official sources it lists, because no government model exists, and the English text is marked as an unofficial translation. Nothing else changes.', N'Le texte indique maintenant qu''il s''agit de notre propre texte, rédigé à partir des sources officielles qu''il cite, car aucun modèle gouvernemental n''existe. Rien d''autre ne change.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'liaison_name', 10, N'Health and safety liaison officer (name)', N'Agente ou agent de liaison en santé et en sécurité (nom)', N'A worker named by the workers, or by the employer if no one is named.', N'Une personne désignée par le personnel, ou par l''employeur si personne ne l''est.', 1, 100, NULL, 0),
+    (N'risks', 20, N'Risks identified', N'Risques identifiés', N'One risk a line; start a line with "- " for a bullet. Think of falls, cuts, lifting, machines, chemicals, heat, and psychosocial risks: workload, working alone, aggressive customers.', N'Un risque par ligne; commencez par « - » pour une puce. Pensez aux chutes, coupures, charges, machines, produits chimiques, chaleur, et aux risques psychosociaux : charge de travail, travail seul, clientèle agressive.', 1, 2000, NULL, 1),
+    (N'measures', 30, N'Prevention measures, priorities and deadlines', N'Mesures de prévention, priorités et échéances', N'One line a measure: the risk, what you do, the priority and the deadline. For example: - Slippery floor in the kitchen: anti-slip mats, high priority, by March 31.', N'Une ligne par mesure : le risque, ce que vous faites, la priorité et l''échéance. Par exemple : - Plancher glissant en cuisine : tapis antidérapants, priorité haute, d''ici le 31 mars.', 1, 2000, NULL, 1),
+    (N'controls', 40, N'Who checks the measures, and how often', N'Qui vérifie les mesures, et à quelle fréquence', N'Who checks each measure, and how often. For example: - Fire extinguishers inspected every month: Alex Roy, manager.', N'Qui vérifie chaque mesure, et à quelle fréquence. Par exemple : - Inspection mensuelle des extincteurs : Alex Roy, gérance.', 1, 1000, NULL, 1),
+    (N'ppe', 50, N'Personal protective equipment', N'Équipements de protection individuelle', N'For example: - Cut-resistant gloves for the slicer. If none is needed, write: No personal protective equipment is needed for our work.', N'Par exemple : - Gants anti-coupures pour la trancheuse. Si aucun n''est requis, écrivez : Aucun équipement de protection individuelle n''est requis pour notre travail.', 1, 800, NULL, 1),
+    (N'training', 60, N'Training', N'Formation', N'The training each job needs and when it is given. For example: - Safe use of the forklift, before first use and every 3 years.', N'La formation que chaque poste exige et quand elle est donnée. Par exemple : - Utilisation sécuritaire du chariot élévateur, avant la première utilisation et aux 3 ans.', 1, 1000, NULL, 1),
+    (N'signed_by_name', 70, N'Adopted by (name)', N'Adopté par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 80, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'risks', N'measures', N'controls', N'ppe', N'training', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_action_plan';
+
+-- 2026-12-16-template-qc-prevention_program-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Prevention Program
+Unofficial English translation for information. The French version is the one given to staff and is the reference text. Our text, written from the official sources listed; no government model exists as of December 16, 2026. Sources: Act respecting occupational health and safety, https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1; Programme de prévention pour un établissement (in French only), CNESST, https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-programme-prevention/programme-prevention-etablissement.
+{{business_name}} is committed to eliminating at the source the dangers to the health, safety and physical and psychological well-being of its staff. This prevention program sets out how we identify, correct and control risks, and how prevention is organized. It takes into account the role and the recommendations of the health and safety committee: {{committee}}.
+## Risks identified
+These risks may affect the health and safety of staff, including psychosocial risks and risks for workers aged 16 or under:
+{{risks}}
+## Prevention measures, priorities and deadlines
+We first try to eliminate a risk at the source, then to replace what is dangerous with something less dangerous, then to use engineering measures, then administrative measures, and only last personal protective equipment.
+{{measures}}
+## Checking the measures
+Each measure is checked by the person responsible, as often as shown: supervision, inspections, maintenance and follow-up.
+{{controls}}
+## Personal protective equipment
+{{ppe}}
+The equipment is compliant, suited to the people who wear it, and supplied free of charge.
+## Training and information
+{{training}}
+Staff are told about the risks of their work, the measures and work methods to follow, and the existence of a health and safety policy.
+## Health examinations
+{{health_exams}}
+## Hazardous materials
+These hazardous materials are used or kept at the workplace. The list is kept up to date:
+{{hazardous_products}}
+## First aid
+{{first_aid}}
+The first-aid service meets the Regulation respecting minimum standards for first aid and first-aid kits: trained first aiders, kits and posted contact information.
+## Psychological and sexual harassment
+Our psychological harassment prevention and complaint processing policy is an integral part of this prevention program.
+## Updates
+This program is kept up to date with the health and safety committee, and reviewed at least once a year.
+Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Programme de prévention
+Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n''existe en date du 16 décembre 2026. Sources : Loi sur la santé et la sécurité du travail, https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1; Programme de prévention pour un établissement, CNESST, https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-programme-prevention/programme-prevention-etablissement.
+{{business_name}} s''engage à éliminer à la source les dangers pour la santé, la sécurité et l''intégrité physique et psychique de son personnel. Ce programme de prévention présente la façon dont nous identifions, corrigeons et contrôlons les risques, et dont la prévention est organisée. Il tient compte du rôle et des recommandations du comité de santé et de sécurité : {{committee}}.
+## Risques identifiés
+Ces risques peuvent affecter la santé et la sécurité du personnel, y compris les risques psychosociaux et les risques pour les personnes de 16 ans ou moins :
+{{risks}}
+## Mesures de prévention, priorités et échéances
+Nous cherchons d''abord à éliminer un risque à la source, puis à remplacer ce qui est dangereux par quelque chose de moins dangereux, puis à appliquer des mesures d''ingénierie, puis des mesures administratives, et seulement en dernier recours des équipements de protection individuelle.
+{{measures}}
+## Contrôle des mesures
+Chaque mesure est vérifiée par la personne responsable, à la fréquence indiquée : surveillance, inspections, entretien et suivi.
+{{controls}}
+## Équipements de protection individuelle
+{{ppe}}
+Les équipements sont conformes, adaptés aux personnes qui les portent et fournis gratuitement.
+## Formation et information
+{{training}}
+Le personnel est informé des risques de son travail, des mesures et des méthodes de travail à suivre, et de l''existence d''une politique en santé et en sécurité du travail.
+## Examens de santé
+{{health_exams}}
+## Matières dangereuses
+Ces matières dangereuses sont utilisées ou entreposées sur les lieux de travail. La liste est tenue à jour :
+{{hazardous_products}}
+## Premiers secours
+{{first_aid}}
+Le service de premiers secours respecte le Règlement sur les normes minimales de premiers secours et de premiers soins : secouristes ayant reçu la formation requise, trousses et coordonnées affichées.
+## Harcèlement psychologique et sexuel
+Notre politique de prévention et de prise en charge des situations de harcèlement psychologique fait partie intégrante de ce programme de prévention.
+## Mise à jour
+Ce programme est tenu à jour avec le comité de santé et de sécurité et révisé au moins une fois par année.
+Adopté par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'The text now says it is our own text, written from the official sources it lists, because no government model exists, and the English text is marked as an unofficial translation. Nothing else changes.', N'Le texte indique maintenant qu''il s''agit de notre propre texte, rédigé à partir des sources officielles qu''il cite, car aucun modèle gouvernemental n''existe. Rien d''autre ne change.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_program'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'committee', 10, N'Health and safety committee and representative', N'Comité de santé et de sécurité et personne représentante', N'Who sits on the committee, and the health and safety representative. For example: Alex Roy (employer), Sam Côté and Dana Lee (workers).', N'Qui siège au comité, et la personne représentante en santé et en sécurité. Par exemple : Alex Roy (employeur), Sam Côté et Dana Lee (personnel).', 1, 300, NULL, 0),
+    (N'risks', 20, N'Risks identified', N'Risques identifiés', N'One risk a line; start a line with "- " for a bullet. Think of falls, cuts, lifting, machines, chemicals, heat, and psychosocial risks: workload, working alone, aggressive customers.', N'Un risque par ligne; commencez par « - » pour une puce. Pensez aux chutes, coupures, charges, machines, produits chimiques, chaleur, et aux risques psychosociaux : charge de travail, travail seul, clientèle agressive.', 1, 2000, NULL, 1),
+    (N'measures', 30, N'Prevention measures, priorities and deadlines', N'Mesures de prévention, priorités et échéances', N'One line a measure: the risk, what you do, the priority and the deadline. For example: - Slippery floor in the kitchen: anti-slip mats, high priority, by March 31.', N'Une ligne par mesure : le risque, ce que vous faites, la priorité et l''échéance. Par exemple : - Plancher glissant en cuisine : tapis antidérapants, priorité haute, d''ici le 31 mars.', 1, 2000, NULL, 1),
+    (N'controls', 40, N'Who checks the measures, and how often', N'Qui vérifie les mesures, et à quelle fréquence', N'Who checks each measure, and how often. For example: - Fire extinguishers inspected every month: Alex Roy, manager.', N'Qui vérifie chaque mesure, et à quelle fréquence. Par exemple : - Inspection mensuelle des extincteurs : Alex Roy, gérance.', 1, 1000, NULL, 1),
+    (N'ppe', 50, N'Personal protective equipment', N'Équipements de protection individuelle', N'For example: - Cut-resistant gloves for the slicer. If none is needed, write: No personal protective equipment is needed for our work.', N'Par exemple : - Gants anti-coupures pour la trancheuse. Si aucun n''est requis, écrivez : Aucun équipement de protection individuelle n''est requis pour notre travail.', 1, 800, NULL, 1),
+    (N'training', 60, N'Training', N'Formation', N'The training each job needs and when it is given. For example: - Safe use of the forklift, before first use and every 3 years.', N'La formation que chaque poste exige et quand elle est donnée. Par exemple : - Utilisation sécuritaire du chariot élévateur, avant la première utilisation et aux 3 ans.', 1, 1000, NULL, 1),
+    (N'health_exams', 70, N'Health examinations', N'Examens de santé', N'Pre-employment or periodic exams a regulation requires for your work. If none, write: No health examination is required for our jobs.', N'Les examens avant l''embauche ou en cours d''emploi qu''un règlement exige pour votre travail. Sinon, écrivez : Aucun examen de santé n''est exigé pour nos postes.', 1, 800, NULL, 1),
+    (N'hazardous_products', 80, N'Hazardous materials used or kept', N'Matières dangereuses utilisées ou entreposées', N'One product a line, for example: - Degreaser (cleaning). If none, write: None.', N'Un produit par ligne, par exemple : - Dégraissant (entretien). Sinon, écrivez : Aucune.', 1, 1000, NULL, 1),
+    (N'first_aid', 90, N'First aid: first aiders and kits', N'Premiers secours : secouristes et trousses', N'Who the trained first aiders are, by shift, and where the kits are.', N'Qui sont les secouristes ayant reçu la formation, par quart de travail, et où se trouvent les trousses.', 1, 800, NULL, 1),
+    (N'signed_by_name', 100, N'Adopted by (name)', N'Adopté par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 110, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_program'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'risks', N'measures', N'controls', N'ppe', N'training', N'health_exams', N'hazardous_products', N'first_aid', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'prevention_program';
+
+-- 2026-12-16-template-qc-privacy_policy-2026.2
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.2', '2026-12-16', N'## Personal Information Governance Policy
+Unofficial English translation for information. The French version is the one given to staff and is the reference text. Our text, written from the official sources listed; no government model exists as of December 16, 2026. Sources: Act respecting the protection of personal information in the private sector, ss. 3.1 and 3.2, https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1; Commission d''accès à l''information, https://www.cai.gouv.qc.ca/.
+{{business_name}} collects and uses personal information about its staff, job applicants and customers. This policy is our internal governance policy for personal information, provided for in section 3.2 of the Act respecting the protection of personal information in the private sector: it sets out how we protect that information throughout its life cycle. It applies to everyone who works for the business.
+It is not the confidentiality policy that section 8.2 of the Act provides for when personal information is collected by technological means, such as a form on a website: that policy is a separate document. The Commission d''accès à l''information explains it in its guide (in French only): https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_POL_Confidentialite.pdf.
+## Person in charge
+{{officer_name}}, {{officer_title}}, is in charge of protecting personal information at {{business_name}}. You can reach this person at: {{officer_contact}}. They see that this policy is followed, answer requests and complaints, keep the confidentiality incident register, and assess the privacy risks of new projects that involve personal information.
+## Staff roles and responsibilities
+- Staff who collect personal information ask only for what is necessary and say why it is collected.
+- Staff who use or share information do so only for the stated purposes and only when their work requires it.
+- Staff who keep records store them securely and follow the retention periods in this policy.
+- The person in charge approves this policy, answers staff questions, and authorizes the destruction or anonymization of information when its retention period ends.
+- Every member of staff tells the person in charge without delay about any confidentiality incident and any complaint received.
+## Information we collect
+{{information_collected}}
+## Why we collect it
+{{purposes}}
+We collect only the information we need for these purposes, and we say why when we collect it. We use and share it only for these purposes, unless the person concerned consents or the law allows it.
+## Who can see it
+- Only staff who need the information to do their work can see it.
+- Paper files are kept locked; computer files are protected by passwords and access rights.
+- Service providers who handle information for us sign a written contract that protects it.
+## Information outside Québec
+{{outside_quebec}}
+Before personal information is communicated outside Québec, we assess whether it will be adequately protected there, and the protection is set out in a written agreement.
+## Keeping and destroying information
+{{retention}}
+When we no longer need information, we destroy it securely or anonymize it.
+## Your rights
+- You can ask to see the personal information we hold about you, and to have it corrected.
+- You can ask us to stop distributing your information, or to remove a link to it, in the cases the law provides.
+- You can ask for the computerized information you gave us in a structured, commonly used technological format.
+- You can withdraw your consent, subject to the law.
+Send your request in writing to the person in charge. We answer within 30 days.
+## Confidentiality incidents
+Anyone who learns that personal information has been lost, or accessed, used or shared without authorization, tells the person in charge right away. We take reasonable measures to reduce the risk of injury and record every incident in our register. If there is a risk of serious injury, we notify the Commission d''accès à l''information and the people concerned promptly.
+## Complaints
+Send a complaint about how we handle personal information to the person in charge, who answers promptly. If you are not satisfied, you can contact the Commission d''accès à l''information.
+## Distribution and review
+This policy is given to staff. Detailed information about this policy and our practices is published in simple and clear terms on our website or, if we do not have one, made available by another appropriate means, for example by posting or on request. The title and contact details of the person in charge are made available the same way. The policy is reviewed at least once a year.
+Approved by the person in charge of the protection of personal information, {{officer_name}}. Adopted by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique de gouvernance en matière de protection des renseignements personnels
+Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n''existe en date du 16 décembre 2026. Sources : Loi sur la protection des renseignements personnels dans le secteur privé, art. 3.1 et 3.2, https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1; Commission d''accès à l''information, https://www.cai.gouv.qc.ca/.
+{{business_name}} recueille et utilise des renseignements personnels sur son personnel, les personnes candidates et sa clientèle. Cette politique est notre politique interne de gouvernance des renseignements personnels, prévue à l''article 3.2 de la Loi sur la protection des renseignements personnels dans le secteur privé : elle explique comment nous protégeons ces renseignements tout au long de leur cycle de vie. Elle s''applique à toutes les personnes qui travaillent pour l''entreprise.
+Elle n''est pas la politique de confidentialité prévue à l''article 8.2 de la loi pour les renseignements recueillis par un moyen technologique, comme un formulaire sur un site Web : cette politique-là est un document distinct. La Commission d''accès à l''information l''explique dans son guide : https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_POL_Confidentialite.pdf.
+## Personne responsable
+{{officer_name}}, {{officer_title}}, est la personne responsable de la protection des renseignements personnels de {{business_name}}. Vous pouvez la joindre à : {{officer_contact}}. Elle veille au respect de cette politique, répond aux demandes et aux plaintes, tient le registre des incidents de confidentialité et évalue les facteurs relatifs à la vie privée des nouveaux projets qui touchent des renseignements personnels.
+## Rôles et responsabilités du personnel
+- Les personnes qui recueillent des renseignements personnels ne demandent que ceux qui sont nécessaires et disent pourquoi ils sont recueillis.
+- Les personnes qui utilisent ou communiquent des renseignements le font seulement pour les fins prévues et seulement si leur travail l''exige.
+- Les personnes qui conservent des dossiers les gardent en lieu sûr et respectent les délais de conservation de cette politique.
+- La personne responsable approuve cette politique, répond aux questions du personnel et autorise la destruction ou l''anonymisation des renseignements à la fin de leur délai.
+- Chaque membre du personnel signale sans délai à la personne responsable tout incident de confidentialité et toute plainte reçue.
+## Renseignements que nous recueillons
+{{information_collected}}
+## Pourquoi nous les recueillons
+{{purposes}}
+Nous recueillons seulement les renseignements nécessaires à ces fins, et nous disons pourquoi au moment de les recueillir. Nous les utilisons et les communiquons seulement à ces fins, sauf si la personne concernée y consent ou si la loi le permet.
+## Qui peut les consulter
+- Seules les personnes qui ont besoin des renseignements pour leur travail peuvent les consulter.
+- Les dossiers papier sont gardés sous clé; les dossiers informatiques sont protégés par des mots de passe et des droits d''accès.
+- Les fournisseurs qui traitent des renseignements pour nous signent un contrat écrit qui les protège.
+## Renseignements à l''extérieur du Québec
+{{outside_quebec}}
+Avant de communiquer des renseignements personnels à l''extérieur du Québec, nous évaluons s''ils y bénéficieront d''une protection adéquate, et cette protection est prévue dans une entente écrite.
+## Conservation et destruction
+{{retention}}
+Quand nous n''avons plus besoin des renseignements, nous les détruisons de façon sécuritaire ou les anonymisons.
+## Vos droits
+- Vous pouvez demander à consulter les renseignements personnels que nous détenons sur vous et à les faire corriger.
+- Vous pouvez demander que nous cessions de diffuser vos renseignements, ou que nous désindexions un lien qui y mène, dans les cas prévus par la loi.
+- Vous pouvez demander les renseignements informatisés que vous nous avez fournis dans un format technologique structuré et couramment utilisé.
+- Vous pouvez retirer votre consentement, sous réserve de la loi.
+Envoyez votre demande par écrit à la personne responsable. Nous répondons dans un délai de 30 jours.
+## Incidents de confidentialité
+Toute personne qui apprend que des renseignements personnels ont été perdus, ou consultés, utilisés ou communiqués sans autorisation, avise immédiatement la personne responsable. Nous prenons les mesures raisonnables pour diminuer le risque de préjudice et notons chaque incident dans notre registre. S''il y a un risque de préjudice sérieux, nous avisons avec diligence la Commission d''accès à l''information et les personnes concernées.
+## Plaintes
+Adressez toute plainte sur notre façon de traiter les renseignements personnels à la personne responsable, qui y répond avec diligence. Si la réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d''accès à l''information.
+## Diffusion et révision
+Cette politique est remise au personnel. Des informations détaillées sur cette politique et sur nos pratiques sont publiées en termes simples et clairs sur notre site Web ou, si nous n''en avons pas, rendues accessibles par un autre moyen approprié, par exemple par affichage ou sur demande. Le titre et les coordonnées de la personne responsable sont diffusés de la même façon. La politique est révisée au moins une fois par année.
+Approuvée par la personne responsable de la protection des renseignements personnels, {{officer_name}}. Adoptée par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'Renamed governance policy: it is the internal policy of section 3.2 of the Act, not the confidentiality policy for a website (section 8.2). Added: staff roles and responsibilities, and approval by the person in charge. The text now says it is our own text, and the English text is marked as an unofficial translation.', N'Renommée politique de gouvernance : c''est la politique interne prévue à l''article 3.2 de la loi, et non la politique de confidentialité d''un site Web (article 8.2). Ajouts : les rôles et responsabilités du personnel, et l''approbation par la personne responsable. Le texte indique maintenant qu''il s''agit de notre propre texte.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'privacy_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'officer_name', 10, N'Person in charge of personal information (name)', N'Personne responsable de la protection des renseignements personnels (nom)', N'By default the person with the highest authority, for example the owner. They may delegate the role, in writing, to someone else.', N'Par défaut la personne ayant la plus haute autorité, par exemple la personne propriétaire. Elle peut déléguer cette fonction par écrit à une autre personne.', 1, 100, NULL, 0),
+    (N'officer_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'officer_contact', 30, N'How to reach them', N'Comment la joindre', N'An email address or a phone number. It will be published with the policy.', N'Une adresse courriel ou un numéro de téléphone. Il sera publié avec la politique.', 1, 200, NULL, 0),
+    (N'information_collected', 40, N'Personal information you collect', N'Renseignements personnels que vous recueillez', N'One kind a line, for example: - Staff: name, address, social insurance number, banking details for pay. - Customers: name, phone number, order history.', N'Un type par ligne, par exemple : - Personnel : nom, adresse, numéro d''assurance sociale, coordonnées bancaires pour la paie. - Clientèle : nom, téléphone, historique des commandes.', 1, 1500, NULL, 1),
+    (N'purposes', 50, N'Why you collect it', N'Pourquoi vous les recueillez', N'One purpose a line, for example: - Paying staff and making government remittances. - Delivering orders and answering customers.', N'Une fin par ligne, par exemple : - Payer le personnel et faire les remises gouvernementales. - Livrer les commandes et répondre à la clientèle.', 1, 1500, NULL, 1),
+    (N'outside_quebec', 60, N'Information kept or shared outside Québec', N'Renseignements conservés ou communiqués hors du Québec', N'The services that keep information outside Québec, for example payroll, accounting or cloud storage. If none, write: We do not communicate personal information outside Québec.', N'Les services qui conservent des renseignements hors du Québec, par exemple la paie, la comptabilité ou le stockage infonuagique. Sinon, écrivez : Nous ne communiquons aucun renseignement personnel à l''extérieur du Québec.', 1, 1000, NULL, 1),
+    (N'retention', 70, N'How long you keep it', N'Combien de temps vous les conservez', N'One kind a line, for example: - Payroll records: 6 years after the year they relate to. - Unsuccessful job applications: 1 year.', N'Un type par ligne, par exemple : - Dossiers de paie : 6 ans après l''année visée. - Candidatures non retenues : 1 an.', 1, 1000, NULL, 1),
+    (N'signed_by_name', 80, N'Adopted by (name)', N'Adoptée par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 90, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'privacy_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'officer_title', N'information_collected', N'purposes', N'outside_quebec', N'retention', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.2' AND t.[JurisdictionCode] = N'QC' AND t.[TemplateCode] = N'privacy_policy';
+
+-- 2026-12-16-template-violence_policy-2026.3
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.3', '2026-12-16', N'## Workplace Violence Policy
+Based on the structure of the official model: Understand the law on workplace violence and harassment, section 5 (sample workplace violence policy), Ministry of Labour, Immigration, Training and Skills Development, Government of Ontario, https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment.
+## Our commitment
+The management of {{business_name}} is committed to preventing workplace violence. As the employer, we are ultimately responsible for the health and safety of our workers, and we will take every reasonable step to protect them from workplace violence, whatever its source.
+## What is workplace violence
+Workplace violence means:
+- the exercise of physical force by a person against a worker, in a workplace, that causes or could cause physical injury to the worker;
+- an attempt to exercise physical force against a worker, in a workplace, that could cause physical injury to the worker;
+- a statement or behaviour that a worker could reasonably interpret as a threat to exercise physical force against the worker, in a workplace, that could cause physical injury to the worker.
+## Who this policy applies to
+Violent behaviour is not acceptable from anyone: workers, supervisors, managers, customers, clients, visitors, delivery people or anyone else at the workplace. Everyone is expected to follow this policy and to work together to prevent workplace violence.
+## Our workplace violence program
+We have a workplace violence program that carries out this policy. It includes measures and procedures to protect workers, a way to summon immediate help, and a way for workers to report incidents and raise concerns.
+We assess the risks of workplace violence that may arise from the nature of the workplace, the type of work and the conditions of work, and we assess them again as often as necessary. We share the results with the joint health and safety committee or the health and safety representative, or with the workers if there is neither.
+{{business_name}}, as the employer, makes sure this policy and the program are carried out and kept up to date, and that every worker and supervisor receives information and instruction about them.
+## Supervisors
+Supervisors follow this policy and the program. They make sure workers follow the measures and procedures and have the information they need to protect themselves.
+## Workers
+Every worker works in compliance with this policy and the program.
+## Getting help right away
+If violence happens or is about to happen, call {{emergency_contact}} and alert {{report_to_name}}, {{report_to_title}}. Move away from the danger if you can.
+## Reporting
+Report every incident, threat or concern about workplace violence to {{report_to_name}}, {{report_to_title}}, as soon as possible. Reports can be made verbally or in writing. No worker will face negative consequences for a report made in good faith.
+## Investigation
+Every incident or complaint will be investigated and dealt with in a fair and timely way, respecting the privacy of everyone involved as much as possible. We will take corrective action to prevent it from happening again and will inform the people involved of the outcome, as appropriate.
+## Domestic violence
+If we become aware, or ought reasonably to be aware, that domestic violence that would likely expose a worker to physical injury may occur in the workplace, we will take every precaution reasonable in the circumstances to protect the worker.
+## Review
+This policy will be reviewed at least once a year, and the program that carries it out will be kept up to date. For concerns about harassment, see our workplace harassment policy.
+Signed by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique sur la violence au travail
+Texte fondé sur la structure du modèle officiel : Comprendre la loi traitant de violence et de harcèlement au travail, section 5 (exemple de politique concernant la violence au travail), ministère du Travail, de l''Immigration, de la Formation et du Développement des compétences, gouvernement de l''Ontario, https://www.ontario.ca/fr/page/comprendre-la-loi-traitant-de-violence-et-de-harcelement-au-travail.
+## Notre engagement
+La direction de {{business_name}} s''engage à prévenir la violence au travail. À titre d''employeur, nous sommes responsables en dernier ressort de la santé et de la sécurité de notre personnel, et nous prendrons toutes les mesures raisonnables pour le protéger contre la violence au travail, quelle qu''en soit la source.
+## Qu''est-ce que la violence au travail
+La violence au travail s''entend :
+- de l''emploi par une personne contre une travailleuse ou un travailleur, dans un lieu de travail, d''une force physique qui lui cause ou pourrait lui causer un préjudice corporel;
+- d''une tentative d''employer contre une travailleuse ou un travailleur, dans un lieu de travail, une force physique qui pourrait lui causer un préjudice corporel;
+- d''une déclaration ou d''un comportement qu''une travailleuse ou un travailleur peut raisonnablement interpréter comme une menace d''employer contre sa personne, dans un lieu de travail, une force physique qui pourrait lui causer un préjudice corporel.
+## Personnes visées
+Aucun comportement violent n''est acceptable, de qui que ce soit : membres du personnel, personnes qui supervisent, gestionnaires, clientèle, personnes en visite, livreuses et livreurs ou toute autre personne présente au lieu de travail. Chaque personne doit respecter cette politique et collaborer à la prévention de la violence au travail.
+## Notre programme sur la violence au travail
+Un programme sur la violence au travail applique cette politique. Il comprend des mesures et des méthodes pour protéger le personnel, un moyen d''obtenir de l''aide immédiate et une façon de signaler les incidents et de faire part de ses inquiétudes.
+Nous évaluons les risques de violence au travail qui peuvent découler de la nature du lieu de travail, du genre de travail et des conditions de travail, et nous les réévaluons aussi souvent que nécessaire. Nous communiquons les résultats au comité mixte sur la santé et la sécurité ou au délégué à la santé et à la sécurité, ou au personnel s''il n''y a ni l''un ni l''autre.
+À titre d''employeur, {{business_name}} veille à ce que cette politique et le programme soient appliqués et tenus à jour, et à ce que chaque membre du personnel et chaque personne qui supervise reçoive de l''information et des directives à leur sujet.
+## Personnes qui supervisent
+Les personnes qui supervisent respectent cette politique et le programme. Elles veillent à ce que le personnel applique les mesures et les méthodes prévues et dispose de l''information nécessaire pour se protéger.
+## Membres du personnel
+Chaque membre du personnel travaille conformément à cette politique et au programme.
+## Obtenir de l''aide immédiatement
+Si de la violence se produit ou est sur le point de se produire, appelez le {{emergency_contact}} et prévenez {{report_to_name}}, {{report_to_title}}. Éloignez-vous du danger si vous le pouvez.
+## Signalement
+Signalez dès que possible tout incident, toute menace ou toute inquiétude liée à la violence au travail à {{report_to_name}}, {{report_to_title}}. Le signalement peut se faire verbalement ou par écrit. Aucun signalement fait de bonne foi n''entraînera de conséquence négative pour la personne qui le fait.
+## Enquête
+Chaque incident ou plainte fera l''objet d''une enquête et sera traité de façon équitable et rapide, dans le respect de la vie privée des personnes concernées dans toute la mesure du possible. Nous prendrons des mesures correctives pour éviter qu''il ne se reproduise et informerons les personnes concernées du résultat, selon le cas.
+## Violence familiale
+Si nous apprenons, ou devrions raisonnablement savoir, que de la violence familiale susceptible d''exposer un membre du personnel à un préjudice corporel peut se produire au travail, nous prendrons toutes les précautions raisonnables dans les circonstances pour protéger cette personne.
+## Révision
+Cette politique sera révisée au moins une fois par année, et le programme qui l''applique sera tenu à jour. Pour toute préoccupation liée au harcèlement, consultez notre politique sur le harcèlement au travail.
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'Rewritten to follow the structure of the government''s official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: the employer''s overall responsibility, the duties of supervisors and workers, and that good-faith reports have no negative consequence.', N'Récrite pour suivre la structure du modèle officiel du gouvernement de l''Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : la responsabilité de l''employeur, les obligations des personnes qui supervisent et du personnel, et l''absence de conséquence pour un signalement fait de bonne foi. Relisez-la avant de l''adopter.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'report_to_name', 10, N'Who receives reports (name)', N'Personne qui reçoit les signalements (nom)', N'Usually the owner or the manager.', N'Habituellement la personne propriétaire ou gestionnaire.', 1, 100, NULL, 0),
+    (N'report_to_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'emergency_contact', 30, N'Emergency number', N'Numéro d''urgence', N'Usually 911.', N'Habituellement le 911.', 1, 50, N'911', 0),
+    (N'signed_by_name', 40, N'Signed by (name)', N'Signé par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 50, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'report_to_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.3' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy';
+

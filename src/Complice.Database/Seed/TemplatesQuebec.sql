@@ -16,7 +16,7 @@ INSERT INTO @QcTemplate VALUES
     ('harassment_policy',      'harassment_policy',      10, N'Psychological harassment prevention and complaint processing policy', N'Politique de prévention et de prise en charge des situations de harcèlement psychologique'),
     ('prevention_action_plan', 'prevention_action_plan', 20, N'Health and safety action plan',                         N'Plan d''action en santé et en sécurité du travail'),
     ('prevention_program',     'prevention_program',     30, N'Prevention program',                                    N'Programme de prévention'),
-    ('privacy_policy',         'privacy_officer',        40, N'Personal information protection policy',                N'Politique de protection des renseignements personnels');
+    ('privacy_policy',         'privacy_officer',        40, N'Personal information governance policy',                N'Politique de gouvernance en matière de protection des renseignements personnels');
 
 MERGE [rules].[Template] AS [target]
 USING @QcTemplate AS [source]

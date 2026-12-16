@@ -1,0 +1,110 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option c). The CAI guide (Dec. 2023) is for the s. 8.2 confidentiality policy, not this one; no model exists for the s. 3.2 governance policy. Checked against P-39.1 s. 3.1, 3.2 and 8.2 on LegisQuebec (current to 2026-10-15, read 2026-12-16): title changed to governance policy; says it is the s. 3.2 internal policy, not the s. 8.2 website confidentiality policy (CAI guide linked); adds the staff roles and responsibilities through the life cycle and the approval by the person in charge (both named in s. 3.2); the publication wording now follows s. 3.2 para. 2 (detailed information on the website or, without one, by another appropriate means) instead of publishing the policy itself. Adds the our-text line and, in English, the unofficial translation notice. No new blank.",
+  "template": "privacy_policy",
+  "versionLabel": "2026.2",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "Renamed governance policy: it is the internal policy of section 3.2 of the Act, not the confidentiality policy for a website (section 8.2). Added: staff roles and responsibilities, and approval by the person in charge. The text now says it is our own text, and the English text is marked as an unofficial translation.",
+  "changeSummaryFr": "Renommée politique de gouvernance : c'est la politique interne prévue à l'article 3.2 de la loi, et non la politique de confidentialité d'un site Web (article 8.2). Ajouts : les rôles et responsabilités du personnel, et l'approbation par la personne responsable. Le texte indique maintenant qu'il s'agit de notre propre texte.",
+  "fields": [
+    {
+      "code": "officer_name",
+      "sortOrder": 10,
+      "labelEn": "Person in charge of personal information (name)",
+      "labelFr": "Personne responsable de la protection des renseignements personnels (nom)",
+      "hintEn": "By default the person with the highest authority, for example the owner. They may delegate the role, in writing, to someone else.",
+      "hintFr": "Par défaut la personne ayant la plus haute autorité, par exemple la personne propriétaire. Elle peut déléguer cette fonction par écrit à une autre personne.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "officer_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "officer_contact",
+      "sortOrder": 30,
+      "labelEn": "How to reach them",
+      "labelFr": "Comment la joindre",
+      "hintEn": "An email address or a phone number. It will be published with the policy.",
+      "hintFr": "Une adresse courriel ou un numéro de téléphone. Il sera publié avec la politique.",
+      "required": true,
+      "maxLength": 200,
+      "translatable": false
+    },
+    {
+      "code": "information_collected",
+      "sortOrder": 40,
+      "labelEn": "Personal information you collect",
+      "labelFr": "Renseignements personnels que vous recueillez",
+      "hintEn": "One kind a line, for example: - Staff: name, address, social insurance number, banking details for pay. - Customers: name, phone number, order history.",
+      "hintFr": "Un type par ligne, par exemple : - Personnel : nom, adresse, numéro d'assurance sociale, coordonnées bancaires pour la paie. - Clientèle : nom, téléphone, historique des commandes.",
+      "required": true,
+      "maxLength": 1500,
+      "translatable": true
+    },
+    {
+      "code": "purposes",
+      "sortOrder": 50,
+      "labelEn": "Why you collect it",
+      "labelFr": "Pourquoi vous les recueillez",
+      "hintEn": "One purpose a line, for example: - Paying staff and making government remittances. - Delivering orders and answering customers.",
+      "hintFr": "Une fin par ligne, par exemple : - Payer le personnel et faire les remises gouvernementales. - Livrer les commandes et répondre à la clientèle.",
+      "required": true,
+      "maxLength": 1500,
+      "translatable": true
+    },
+    {
+      "code": "outside_quebec",
+      "sortOrder": 60,
+      "labelEn": "Information kept or shared outside Québec",
+      "labelFr": "Renseignements conservés ou communiqués hors du Québec",
+      "hintEn": "The services that keep information outside Québec, for example payroll, accounting or cloud storage. If none, write: We do not communicate personal information outside Québec.",
+      "hintFr": "Les services qui conservent des renseignements hors du Québec, par exemple la paie, la comptabilité ou le stockage infonuagique. Sinon, écrivez : Nous ne communiquons aucun renseignement personnel à l'extérieur du Québec.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "retention",
+      "sortOrder": 70,
+      "labelEn": "How long you keep it",
+      "labelFr": "Combien de temps vous les conservez",
+      "hintEn": "One kind a line, for example: - Payroll records: 6 years after the year they relate to. - Unsuccessful job applications: 1 year.",
+      "hintFr": "Un type par ligne, par exemple : - Dossiers de paie : 6 ans après l'année visée. - Candidatures non retenues : 1 an.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 80,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adoptée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 90,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

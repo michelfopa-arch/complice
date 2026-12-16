@@ -1,0 +1,101 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option c): the CNESST gives guidance on the content of the action plan but no fill-in model (read 2026-12-16); our headings already follow its order. Adds the our-text line with its sources and, in English, the unofficial translation notice. Nothing else changed.",
+  "template": "prevention_action_plan",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "The text now says it is our own text, written from the official sources it lists, because no government model exists, and the English text is marked as an unofficial translation. Nothing else changes.",
+  "changeSummaryFr": "Le texte indique maintenant qu'il s'agit de notre propre texte, rédigé à partir des sources officielles qu'il cite, car aucun modèle gouvernemental n'existe. Rien d'autre ne change.",
+  "fields": [
+    {
+      "code": "liaison_name",
+      "sortOrder": 10,
+      "labelEn": "Health and safety liaison officer (name)",
+      "labelFr": "Agente ou agent de liaison en santé et en sécurité (nom)",
+      "hintEn": "A worker named by the workers, or by the employer if no one is named.",
+      "hintFr": "Une personne désignée par le personnel, ou par l'employeur si personne ne l'est.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "risks",
+      "sortOrder": 20,
+      "labelEn": "Risks identified",
+      "labelFr": "Risques identifiés",
+      "hintEn": "One risk a line; start a line with \"- \" for a bullet. Think of falls, cuts, lifting, machines, chemicals, heat, and psychosocial risks: workload, working alone, aggressive customers.",
+      "hintFr": "Un risque par ligne; commencez par « - » pour une puce. Pensez aux chutes, coupures, charges, machines, produits chimiques, chaleur, et aux risques psychosociaux : charge de travail, travail seul, clientèle agressive.",
+      "required": true,
+      "maxLength": 2000,
+      "translatable": true
+    },
+    {
+      "code": "measures",
+      "sortOrder": 30,
+      "labelEn": "Prevention measures, priorities and deadlines",
+      "labelFr": "Mesures de prévention, priorités et échéances",
+      "hintEn": "One line a measure: the risk, what you do, the priority and the deadline. For example: - Slippery floor in the kitchen: anti-slip mats, high priority, by March 31.",
+      "hintFr": "Une ligne par mesure : le risque, ce que vous faites, la priorité et l'échéance. Par exemple : - Plancher glissant en cuisine : tapis antidérapants, priorité haute, d'ici le 31 mars.",
+      "required": true,
+      "maxLength": 2000,
+      "translatable": true
+    },
+    {
+      "code": "controls",
+      "sortOrder": 40,
+      "labelEn": "Who checks the measures, and how often",
+      "labelFr": "Qui vérifie les mesures, et à quelle fréquence",
+      "hintEn": "Who checks each measure, and how often. For example: - Fire extinguishers inspected every month: Alex Roy, manager.",
+      "hintFr": "Qui vérifie chaque mesure, et à quelle fréquence. Par exemple : - Inspection mensuelle des extincteurs : Alex Roy, gérance.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "ppe",
+      "sortOrder": 50,
+      "labelEn": "Personal protective equipment",
+      "labelFr": "Équipements de protection individuelle",
+      "hintEn": "For example: - Cut-resistant gloves for the slicer. If none is needed, write: No personal protective equipment is needed for our work.",
+      "hintFr": "Par exemple : - Gants anti-coupures pour la trancheuse. Si aucun n'est requis, écrivez : Aucun équipement de protection individuelle n'est requis pour notre travail.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "training",
+      "sortOrder": 60,
+      "labelEn": "Training",
+      "labelFr": "Formation",
+      "hintEn": "The training each job needs and when it is given. For example: - Safe use of the forklift, before first use and every 3 years.",
+      "hintFr": "La formation que chaque poste exige et quand elle est donnée. Par exemple : - Utilisation sécuritaire du chariot élévateur, avant la première utilisation et aux 3 ans.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 70,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adopté par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 80,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

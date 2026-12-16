@@ -1,0 +1,75 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option b). Follows the structure of Schedule C of the Ontario Code of practice to address workplace harassment (updated 2026-03-25, EN and FR read 2026-12-16). Added from Schedule C: everyone held responsible for following the policy, fair and respectful investigation, disclosure also to protect workers, the further-help list (union, JHSC or representative, Human Rights Legal Support Centre, employee assistance program). Our own wording, not the sample text (King's Printer, commercial reproduction needs a licence). No new blank.",
+  "template": "harassment_policy",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "Rewritten to follow the structure of the government's official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: everyone is held responsible for following the policy, and a list of places to get further help.",
+  "changeSummaryFr": "Récrite pour suivre la structure du modèle officiel du gouvernement de l'Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : chaque personne est tenue responsable du respect de la politique, et une liste de ressources pour obtenir de l'aide supplémentaire. Relisez-la avant de l'adopter.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Who receives reports (name)",
+      "labelFr": "Personne qui reçoit les signalements (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "alternate_name",
+      "sortOrder": 30,
+      "labelEn": "Second person, if the first is the alleged harasser (name)",
+      "labelFr": "Deuxième personne, si la première est mise en cause (nom)",
+      "hintEn": "Someone not under the first person's authority, or an outside person such as your accountant.",
+      "hintFr": "Une personne qui ne relève pas de la première, ou une personne externe comme votre comptable.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "alternate_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 50,
+      "labelEn": "Signed by (name)",
+      "labelFr": "Signé par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 60,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

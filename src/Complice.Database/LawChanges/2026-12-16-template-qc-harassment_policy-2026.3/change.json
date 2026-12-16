@@ -1,0 +1,75 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option b). Follows the structure of the CNESST model DC1000-304-2 (published 2025-09-03, read 2026-12-16): objectives, scope, definition, rule, staff duties, prevention, complaint handling, designated persons and their role, note that the policy does not prevent a complaint to the CNESST, Annexe 1 (recognising harassment) and Annexe 2 (designated persons' commitment). Added from the model: staff duties, consultation of staff and exit meetings, mediation with consent, investigation by an outside person if needed, release time and training of designated persons, Charter s. 10 grounds, examples and what is not harassment. Our own wording, not the CNESST text (Crown copyright, no licence). English marked as an unofficial translation, the French text being the reference. No new blank.",
+  "template": "harassment_policy",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "Rewritten to follow the structure of the government's official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: staff duties, mediation with consent, the role and commitment of the designated persons, examples of harassment (appendix 1) and that the policy does not prevent a complaint to the CNESST. The English text is an unofficial translation.",
+  "changeSummaryFr": "Récrite pour suivre la structure du modèle officiel de la CNESST, dans nos propres mots, avec un lien vers le modèle. Ajouts : les responsabilités du personnel, la médiation avec consentement, le rôle et l'engagement des personnes désignées, des exemples de harcèlement (annexe 1) et le fait que la politique n'empêche pas de porter plainte à la CNESST. Relisez-la avant de l'adopter.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Designated person who receives complaints (name)",
+      "labelFr": "Personne désignée pour recevoir les plaintes (nom)",
+      "hintEn": "Usually the owner or the manager. They must be trained to receive and handle complaints.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire. Elle doit être formée pour recevoir et prendre en charge les plaintes.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "alternate_name",
+      "sortOrder": 30,
+      "labelEn": "Second designated person, if the first is involved (name)",
+      "labelFr": "Deuxième personne désignée, si la première est visée (nom)",
+      "hintEn": "Someone not under the first person's authority, or an outside person such as your accountant.",
+      "hintFr": "Une personne qui ne relève pas de la première, ou une personne externe, par exemple votre comptable.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "alternate_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 50,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adoptée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 60,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

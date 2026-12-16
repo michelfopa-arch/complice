@@ -1,0 +1,67 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option b). Follows the structure of section 5, sample workplace violence policy, of the ministry guide Understand the law on workplace violence and harassment (EN updated 2026-08-17, FR 2025-03-24, read 2026-12-16): commitment and employer responsibility, who it applies to, the program (measures, summoning help, reporting), information and instruction, supervisor and worker duties, no negative consequence for good-faith reports, fair and timely investigation respecting privacy, pointer to the harassment policy. Kept our definition, risk assessment and domestic violence paragraphs. Our own wording, not the sample text. No new blank.",
+  "template": "violence_policy",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "Rewritten to follow the structure of the government's official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: the employer's overall responsibility, the duties of supervisors and workers, and that good-faith reports have no negative consequence.",
+  "changeSummaryFr": "Récrite pour suivre la structure du modèle officiel du gouvernement de l'Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : la responsabilité de l'employeur, les obligations des personnes qui supervisent et du personnel, et l'absence de conséquence pour un signalement fait de bonne foi. Relisez-la avant de l'adopter.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Who receives reports (name)",
+      "labelFr": "Personne qui reçoit les signalements (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "emergency_contact",
+      "sortOrder": 30,
+      "labelEn": "Emergency number",
+      "labelFr": "Numéro d'urgence",
+      "hintEn": "Usually 911.",
+      "hintFr": "Habituellement le 911.",
+      "required": true,
+      "maxLength": 50,
+      "defaultValue": "911",
+      "translatable": false
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 40,
+      "labelEn": "Signed by (name)",
+      "labelFr": "Signé par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 50,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

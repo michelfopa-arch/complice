@@ -1,0 +1,55 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option c): no government model; the ESA guide gives required content and examples only (read 2026-12-16). Adds the line saying it is our text, with its official sources. Nothing else changed.",
+  "template": "disconnect_policy",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "The text now says it is our own text, written from the official sources it lists, because no government model exists. Nothing else changes.",
+  "changeSummaryFr": "Le texte indique maintenant qu'il s'agit de notre propre texte, rédigé à partir des sources officielles qu'il cite, car aucun modèle gouvernemental n'existe. Rien d'autre ne change.",
+  "fields": [
+    {
+      "code": "contact_name",
+      "sortOrder": 10,
+      "labelEn": "Who answers questions about the policy (name)",
+      "labelFr": "Personne qui répond aux questions sur la politique (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "contact_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 30,
+      "labelEn": "Approved by (name)",
+      "labelFr": "Approuvée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}
