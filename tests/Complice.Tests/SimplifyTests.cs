@@ -109,4 +109,14 @@ public class SimplifyTests
         Assert.Contains("AdoptedPolicies = adopted.Count;", Web("Pages", "App", "Index.cshtml.cs"));
         Assert.Equal("No employees yet", English["SignaturesKpiNoStaff"]);
     }
+
+    /// <summary>B5: the subcontractors note does not point to links "above" that an empty page does not show.</summary>
+    [Fact]
+    public void B5_the_subcontractors_note_points_to_each_document_link()
+    {
+        Assert.DoesNotContain("above", English["SubToolsNote"]);
+        Assert.DoesNotContain("ci-dessus", French["SubToolsNote"]);
+        Assert.Contains("linked with each document", English["SubToolsNote"]);
+        Assert.Contains("exige : consultez", French["SubToolsNote"]);
+    }
 }

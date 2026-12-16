@@ -7674,7 +7674,7 @@
     <value>Le document a été retiré.</value>
   </data>
   <data name="SubToolsNote" xml:space="preserve">
-    <value>Complice conserve ces documents et les dates que vous entrez. Il ne les vérifie pas auprès de l'organisme qui les délivre et n'indique pas si un document est exigé pour votre contrat : consultez les pages officielles ci-dessus.</value>
+    <value>Complice conserve vos documents et leurs dates. Il ne les vérifie pas et n'indique pas si votre contrat les exige : consultez la page officielle liée à chaque document.</value>
   </data>
   <data name="PlanRequiredSubcontractors" xml:space="preserve">
     <value>La conservation des documents de sous-traitance fait partie du forfait payant.</value>
