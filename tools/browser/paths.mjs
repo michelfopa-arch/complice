@@ -159,8 +159,31 @@ async function signInOnce(person, language) {
   const code = (await mailTo(person.email, before, /^\s*\d{6}\s*$/m)).match(/^\s*(\d{6})\s*$/m)[1];
   await page.fill('input[name=Code]', code);
   await submit(page, 'main form button[type=submit]');
+  if (!person.termsAccepted) await acceptTerms(page, person);
   check(!page.url().includes('/account/'), `the code did not sign in (now on ${page.url()})`);
   return page;
+}
+
+// Director decision 2026-12-16: everyone who signs in accepts the terms of use once, before the app. A new person
+// lands on the acceptance page: four short points, a required box linked to the terms, then the page they asked for.
+// The first time in a run, the form is also sent without the box (the browser's "required" removed): it is refused.
+let refusalChecked = false;
+async function acceptTerms(page, person) {
+  check(page.url().includes('/account/acceptterms'), `${person.email} was not asked to accept the terms first (now on ${page.url()})`);
+  const form = page.locator('main [data-accept-terms]');
+  check(await form.locator('ul li').count() >= 4, 'the acceptance page does not list the four points');
+  check(await form.locator('label[for=accept-terms] a[href*="/terms"]').count() >= 1, 'the acceptance box does not link to the terms');
+  if (!refusalChecked) {
+    await page.locator('#accept-terms').evaluate(box => box.removeAttribute('required'));
+    await submit(page, 'main [data-accept-terms-button]');
+    check(page.url().includes('/account/acceptterms'), `the app opened without the terms accepted (now on ${page.url()})`);
+    check(await page.locator('#accept-terms-error').isVisible(), 'no message when the terms box is not ticked');
+    refusalChecked = true;
+  }
+  await page.check('#accept-terms');
+  await submit(page, 'main [data-accept-terms-button]');
+  check(!page.url().includes('/account/acceptterms'), 'accepting the terms did not open the app');
+  person.termsAccepted = true;
 }
 
 // Opens a page behind the sign-in rate limit (10 requests a minute from one address), waiting a minute once if needed.
@@ -2176,6 +2199,7 @@ step('Invite a team member who joins, then remove them', async () => {
   const invite = linkIn(await mailTo(member.email, before, /invite/i), 'invite');
   const join = await open(member.context, invite);
   await submit(join, 'main form button[type=submit]');
+  await acceptTerms(join, member);
   check(new URL(join.url()).pathname.endsWith('/app'), `joining went to ${join.url()}`);
   check((await join.locator('main').innerText()).includes(business), 'the member does not see the business');
 
@@ -2206,6 +2230,7 @@ step('Accountant: set up a client and hand it to its owner', async () => {
   const invite = linkIn(await mailTo(clientOwner.email, before, /invite/i), 'invite');
   const join = await openLimited(clientOwner.context, invite);
   await submit(join, 'main form button[type=submit]');
+  await acceptTerms(join, clientOwner);
   check(new URL(join.url()).pathname.endsWith('/app'), `taking the business over went to ${join.url()}`);
   check((await join.locator('main').innerText()).includes(client), 'the owner does not see the business');
   check(await join.locator('#client-bar').count() === 0, 'the owner sees the accountant bar');

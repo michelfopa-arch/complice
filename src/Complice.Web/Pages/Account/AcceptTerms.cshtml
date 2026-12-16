@@ -1,0 +1,94 @@
+@page
+@model Complice.Web.Pages.Account.AcceptTermsModel
+@* Director decision 2026-12-16: four short points, then the required box, on one screen (phone first). On the Québec
+   site in English, the points and the box are given in French first, with the link to the French terms (Charter of the
+   French language s. 55, as before a purchase, _PurchaseTerms); the English text follows. *@
+@{
+    ViewData["Title"] = T["TermsGateTitle"];
+    ViewData["NoIndex"] = true;
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var frenchFirst = RequestJurisdiction.Get(ViewContext.HttpContext) == "QC" && culture != "fr";
+    string[] keys = ["TermsGatePoint1", "TermsGatePoint2", "TermsGatePoint3", "TermsGatePoint4"];
+    string[] french = [];
+    string frenchAccept = "", frenchLink = "";
+    if (frenchFirst)
+    {
+        var ui = System.Globalization.CultureInfo.CurrentUICulture;
+        System.Globalization.CultureInfo.CurrentUICulture = Cultures.ToCultureInfo("fr");
+        try
+        {
+            french = keys.Select(k => T[k].Value).ToArray();
+            (frenchAccept, frenchLink) = (T["TermsGateAccept"].Value, T["TermsGateTermsLink"].Value);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = ui;
+        }
+    }
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6" data-accept-terms>
+        <h1 class="h3 mb-2">@T["TermsGateTitle"]</h1>
+        @if (Model.Updated)
+        {
+            <p class="small text-muted mb-2" data-terms-updated>@T["TermsGateUpdated", Complice.Web.Legal.LegalInfo.Updated.ToLongText()]</p>
+        }
+        <p>@T["TermsGateIntro"]</p>
+        <form method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            @if (frenchFirst)
+            {
+                <ul lang="fr" class="mb-2" data-french-first>
+                    @foreach (var point in french)
+                    {
+                        <li class="mb-1">@point</li>
+                    }
+                </ul>
+                <p class="small text-muted mb-1">@T["PurchaseTermsFrenchFirst"]</p>
+                <ul class="small text-muted mb-3">
+                    @foreach (var key in keys)
+                    {
+                        <li>@T[key]</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <ul class="mb-3" data-terms-points>
+                    @foreach (var key in keys)
+                    {
+                        <li class="mb-1">@T[key]</li>
+                    }
+                </ul>
+            }
+            <div class="form-check mb-3">
+                <input class="form-check-input@(Model.Invalid ? " is-invalid" : "")" type="checkbox" name="acceptTerms" value="true"
+                       id="accept-terms" required aria-describedby="@(Model.Invalid ? "accept-terms-error" : null)" />
+                <label class="form-check-label" for="accept-terms">
+                    @if (frenchFirst)
+                    {
+                        <span lang="fr">@frenchAccept <a asp-page="/Legal/Terms" asp-route-culture="fr" target="_blank" rel="noopener">@frenchLink</a></span>
+                        <span class="d-block small text-muted">@T["TermsGateAccept"] <a asp-page="/Legal/Terms" asp-route-culture="@culture" asp-fragment="english" target="_blank" rel="noopener">@T["TermsGateTermsLink"]</a></span>
+                    }
+                    else
+                    {
+                        @T["TermsGateAccept"] <a asp-page="/Legal/Terms" asp-route-culture="@culture" target="_blank" rel="noopener">@T["TermsGateTermsLink"]</a>
+                    }
+                </label>
+                @if (Model.Invalid)
+                {
+                    <div class="invalid-feedback" id="accept-terms-error">@T["TermsGateRequired"]</div>
+                }
+            </div>
+            <button type="submit" class="btn btn-lg w-100 text-white bg-brand" data-accept-terms-button>@T["TermsGateButton"]</button>
+        </form>
+        <p class="small text-muted mt-4 mb-1">@T["TermsGateDecline"]</p>
+        <div class="d-flex flex-wrap gap-3 small">
+            <form method="post" asp-page="/Account/SignOut" asp-route-culture="@culture" class="m-0">
+                <button type="submit" class="btn btn-link p-0 small">@T["NavSignOut"]</button>
+            </form>
+            <a asp-page="/App/Account" asp-route-culture="@culture">@T["AccountTitle"]</a>
+        </div>
+    </div>
+</div>

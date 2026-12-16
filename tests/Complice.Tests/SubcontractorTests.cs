@@ -96,7 +96,7 @@ public class SubcontractorBinderTests
         {
             new BinderSubcontractor("Ann Cleaning",
             [
-                new BinderSubcontractorRow("WSIB clearance certificate", true, "Valid", "1 December 2026", "20 February 2027"),
+                new BinderSubcontractorRow("WSIB clearance certificate", true, "Not expired", "1 December 2026", "20 February 2027"),
                 new BinderSubcontractorRow("WSIB clearance certificate", true, "Earlier document", "1 September 2026", "20 November 2026", IsEarlier: true),
             ]),
             new BinderSubcontractor("Bo Snow", [new BinderSubcontractorRow("WSIB clearance certificate", false, "No document", null, null)]),

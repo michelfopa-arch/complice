@@ -1110,6 +1110,42 @@
   <data name="PurchaseTermsFrenchFirst" xml:space="preserve">
     <value>In Québec the terms are given in French first. In English:</value>
   </data>
+  <data name="TermsGateTitle" xml:space="preserve">
+    <value>Before you continue</value>
+  </data>
+  <data name="TermsGateIntro" xml:space="preserve">
+    <value>Please read these four points, then accept the terms of use.</value>
+  </data>
+  <data name="TermsGateUpdated" xml:space="preserve">
+    <value>Our terms of use were updated on {0}.</value>
+  </data>
+  <data name="TermsGatePoint1" xml:space="preserve">
+    <value>Complice is a document management tool for HR: policies, contracts, signatures and proof.</value>
+  </data>
+  <data name="TermsGatePoint2" xml:space="preserve">
+    <value>Complice is not a law firm, gives no legal advice, and its templates are not reviewed by a lawyer.</value>
+  </data>
+  <data name="TermsGatePoint3" xml:space="preserve">
+    <value>No guarantee of compliance: you choose, adapt and check your documents, with a lawyer if needed.</value>
+  </data>
+  <data name="TermsGatePoint4" xml:space="preserve">
+    <value>You remain responsible for your obligations as an employer.</value>
+  </data>
+  <data name="TermsGateAccept" xml:space="preserve">
+    <value>I accept the</value>
+  </data>
+  <data name="TermsGateTermsLink" xml:space="preserve">
+    <value>terms of use</value>
+  </data>
+  <data name="TermsGateRequired" xml:space="preserve">
+    <value>Tick the box to accept the terms of use and continue.</value>
+  </data>
+  <data name="TermsGateButton" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="TermsGateDecline" xml:space="preserve">
+    <value>If you do not accept, you can sign out, or download your data and close your account.</value>
+  </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Payments are not set up on this computer yet (scripts/stripe-setup.ps1).</value>
   </data>
@@ -7578,7 +7614,7 @@
     <value>WSIB: get or check a clearance (no login)</value>
   </data>
   <data name="SubState_Valid" xml:space="preserve">
-    <value>Valid</value>
+    <value>Not expired</value>
   </data>
   <data name="SubState_OnFile" xml:space="preserve">
     <value>On file</value>
