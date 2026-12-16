@@ -248,3 +248,21 @@ checker before anything is built.
   can merge and overlay existing PDFs in recent versions (from memory, Winston confirms); personal fields prepared
   by the owner in each PDF for now. New order: certificate appended (level 1), then this, then the Adobe-recognised
   seal; Word markers become "maybe later".
+- User interaction (sketch):
+  1. Owner, about 1 minute, from the person's page, "Add a contract to sign": upload the PDF; preview each page
+     with where the initials will go; who signs (employee, then employer); Québec language check with the source
+     ("Send anyway" or "Upload the French version"); "Send to Léa for signature". Joins the new-hire checklist when
+     due on the first day.
+  2. Employee, on a phone, 2 to 4 minutes, one email "Café Martin asks you to sign your employment contract":
+     opening screen (4 pages, about 3 minutes, Start); page by page with "I've read this page" (journal: page
+     viewed); initials typed once into an empty box, shown in the corner of every page as she goes; a summary, the
+     full name typed into an empty box, "I agree to this contract", Sign; done screen with her copy marked "waiting
+     for the employer's signature". The same link resumes where she stopped.
+  3. Owner, 30 seconds, "Léa signed her contract. Countersign it": one screen, initials typed once and saved, name
+     typed, Countersign; both get the final PDF and the certificate by email; in her file and the binder.
+  - Status in plain words on the person's page, in "Who has not signed" (waiting for her / for you) and on the
+    dashboard ("1 contract to countersign").
+  - Corner cases: "Cancel and replace" before she signs (old link names the business and points to the latest
+    email); "I have a question" sends a message to the owner, no editing in Complice; no email: QR on the owner's
+    tablet with the device line on the certificate.
+  - Left out on purpose: drawing, dragging fields, editing the contract in Complice.
