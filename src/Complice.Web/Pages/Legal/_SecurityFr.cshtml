@@ -1,0 +1,90 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }
+@* Politique de sécurité de l'information, français (décision de la direction du 2026-12-16). Rédigée seulement à partir
+   de ce que font le code et les scripts. À garder en phase avec _SecurityEn, la politique de confidentialité et la
+   politique de conservation. Les sources des énoncés juridiques sont dans docs/legal-review.md. *@
+
+<p>Cette politique explique comment Complice protège les renseignements que les entreprises, leur personnel et les personnes qui visitent le site lui confient. Elle décrit ce que nous faisons réellement aujourd'hui. Il s'agit d'information sur notre service, et non d'un avis juridique.</p>
+
+<h2 class="h5">1. Objet et portée</h2>
+<p>Elle couvre le site et l'application Complice sur nos deux sites (Québec et Ontario), les systèmes qui les font fonctionner, les courriels qu'ils envoient, notre boîte d'assistance, ainsi que les personnes et les fournisseurs qui y travaillent. Elle s'applique à tous les renseignements que nous détenons : les dossiers des entreprises et de leur personnel, les renseignements des comptes, les messages à notre assistance et les données techniques.</p>
+
+<h2 class="h5">2. Responsabilités</h2>
+<ul>
+    <li>@Legal.Identity("fr"), est responsable de la sécurité des renseignements qu'il détient. La personne ayant la plus haute autorité au sein de l'entreprise qui exploite Complice est responsable de cette politique et, comme le prévoit la loi québécoise, de la protection des renseignements personnels. Elle peut être jointe à @Legal.PrivacyEmail("fr").</li>
+    <li>Seules les personnes qui exploitent Complice ont accès aux systèmes de production, et seulement pour leur travail.</li>
+    <li>Chaque entreprise qui utilise Complice décide qui, dans son équipe, a accès à son compte et est responsable des renseignements qu'elle y inscrit, comme le prévoient nos <a asp-page="/Legal/Terms" asp-route-culture="fr">conditions d'utilisation</a>.</li>
+</ul>
+
+<h2 class="h5">3. Contrôle des accès</h2>
+<h3 class="h6">Personnes qui utilisent Complice</h3>
+<ul>
+    <li><strong>Aucun mot de passe.</strong> Vous vous connectez avec un code à usage unique envoyé à votre adresse courriel ou, si vous le choisissez, avec votre compte Google ou Microsoft. Un code fonctionne 10 minutes et pour un nombre limité d'essais; après des codes erronés répétés pour une adresse, les codes tapés sont refusés pendant 24 heures et seul le lien envoyé par courriel fonctionne. Seule une forme codée (un hachage) de chaque code est conservée.</li>
+    <li><strong>Un courriel, un compte, une entreprise.</strong> Dans chaque entreprise, la personne propriétaire gère la facturation et l'équipe; les gestionnaires sont invités par elle et perdent l'accès lorsqu'elle les retire. Le personnel n'a jamais de compte : chaque personne signe au moyen d'un lien personnel qui ne fonctionne que pour elle, n'est conservé que sous forme codée et cesse de fonctionner lorsqu'il expire ou a servi.</li>
+    <li><strong>Sessions.</strong> Le témoin de connexion ne peut être lu que par le site, n'est envoyé que sur des connexions chiffrées et dure au plus 30 jours. La page <em>Mon compte</em> permet de fermer d'un coup toutes les autres sessions.</li>
+    <li><strong>Limites contre les abus.</strong> Le nombre de requêtes par adresse est limité, plus strictement pour la connexion, les codes, les formulaires et les outils qui envoient des courriels.</li>
+</ul>
+<h3 class="h6">Les renseignements de chaque entreprise restent séparés</h3>
+<ul>
+    <li>En plus des vérifications de l'application, la base de données elle-même ne montre à une connexion que les lignes de sa propre entreprise et refuse l'écriture d'une ligne pour une autre entreprise (sécurité au niveau des lignes).</li>
+    <li>Le compte de base de données de l'application ne peut qu'exécuter les procédures de l'application : il ne peut pas lire ni modifier les tables directement.</li>
+</ul>
+<h3 class="h6">Personnes qui exploitent Complice</h3>
+<ul>
+    <li>Les serveurs, la base de données et le stockage sont accessibles avec des connexions Microsoft Entra ID personnelles, et non avec des mots de passe partagés. La base de données n'accepte que les connexions Microsoft Entra ID, et son pare-feu ne laisse entrer que les adresses de l'application.</li>
+    <li>L'application accède à la base de données, au stockage des fichiers, au service de courriel, au coffre de clés et au service d'IA avec sa propre identité managée : aucun mot de passe ni aucune clé n'est conservé dans ses paramètres.</li>
+    <li>Le compte de stockage refuse les clés d'accès et l'accès public : seule l'application, avec son identité, lit les fichiers des entreprises.</li>
+    <li>La page d'administration ne s'ouvre que pour les adresses de connexion inscrites dans les paramètres de l'application. Elle affiche les renseignements de l'ensemble des entreprises en lecture seule, pour l'assistance et la surveillance du service.</li>
+    <li>Les déploiements à partir de GitHub se connectent à Azure sans aucun mot de passe conservé (OpenID Connect) et n'ont que les droits nécessaires.</li>
+</ul>
+
+<h2 class="h5">4. Protection des renseignements</h2>
+<ul>
+    <li><strong>En transit.</strong> Toutes les connexions utilisent HTTPS (TLS 1.2 ou plus récent); les requêtes non chiffrées sont redirigées, et les navigateurs sont avisés de n'utiliser que HTTPS pendant un an (HSTS). Chaque page porte des en-têtes de sécurité : une politique de sécurité du contenu qui n'autorise que les scripts et les styles de notre propre site, aucun affichage dans le cadre d'un autre site, et aucune adresse de page transmise à d'autres sites.</li>
+    <li><strong>Au repos.</strong> Microsoft chiffre au repos la base de données, ses sauvegardes et les fichiers conservés; pour les nouvelles bases de données Azure SQL et pour tous les comptes de stockage, ce chiffrement est activé par défaut. Les secrets (clés de paiement, clés de connexion de Google et de Microsoft) sont conservés dans Azure Key Vault, jamais dans notre code. Les clés qui protègent les témoins de connexion sont conservées enveloppées par une clé détenue dans Key Vault.</li>
+    <li><strong>Codés, et non conservés.</strong> Les codes de connexion, les liens de signature, les adresses de calendrier et les liens de téléchargement ne sont conservés que sous forme de hachage. Les cartes de paiement sont saisies sur les pages de Stripe : nous ne voyons jamais le numéro de carte complet.</li>
+    <li><strong>Une preuve qui ne peut pas changer en silence.</strong> Le journal des signatures et des autres actions de chaque entreprise est enchaîné : chaque entrée contient une empreinte de l'enregistrement qu'elle décrit et de l'entrée précédente, de sorte qu'une entrée modifiée, manquante ou déplacée apparaît lorsque la chaîne est vérifiée.</li>
+    <li><strong>Sauvegardes.</strong> La base de données peut être restaurée à n'importe quel moment des 7 derniers jours, et des copies à long terme sont conservées (chaque semaine pendant 5 semaines, chaque mois pendant 12 mois, chaque année pendant 7 ans), dans un stockage de sauvegarde copié dans une deuxième région canadienne. Les fichiers sont conservés dans deux régions canadiennes; un fichier supprimé ou remplacé peut être récupéré pendant 30 jours. Un exercice de restauration restaure la base de données dans une copie distincte et la vérifie.</li>
+    <li><strong>Où.</strong> L'application, les fichiers et le service de courriel sont dans la région Canada Central de Microsoft Azure (Toronto), et la base de données dans sa région Canada Est (Québec). Notre <a asp-page="/Legal/Privacy" asp-route-culture="fr">politique de confidentialité</a> indique les fournisseurs qui traitent des renseignements ailleurs.</li>
+</ul>
+
+<h2 class="h5">5. Développement et exploitation sécuritaires</h2>
+<ul>
+    <li>Chaque changement est construit et testé automatiquement avant de pouvoir être mis en ligne : la base de données est créée de zéro, les tests automatisés s'exécutent, et un navigateur parcourt les principaux parcours et chaque page dans les deux langues. Seule une version dont les vérifications ont réussi est déployée, et seulement la plus récente de la branche principale.</li>
+    <li>La branche principale ne peut être ni réécrite ni supprimée. Notre code source est public; les constats de sécurité restent privés jusqu'à ce qu'ils soient corrigés et déployés.</li>
+    <li>Des alertes automatiques joignent les personnes qui exploitent Complice lorsque les erreurs du serveur augmentent, lorsque la vérification de l'état de l'application et de la base de données échoue, lorsque la base de données est surchargée ou lorsque les sites ne répondent plus. L'application leur envoie aussi par courriel les nouvelles erreurs.</li>
+    <li>Les journaux d'erreurs et les mesures de performance sont conservés 30 jours et sont conçus pour ne contenir ni noms ni adresses courriel.</li>
+    <li>Le site de production fonctionne seul; les ordinateurs de développement utilisent leurs propres bases de données de test, avec des données de test.</li>
+</ul>
+
+<h2 class="h5">6. Fournisseurs</h2>
+<ul>
+    <li><strong>Microsoft Azure</strong> (Canada Central et Canada Est) : hébergement, base de données, fichiers, envoi de courriels, coffre de clés, surveillance, et le service Azure OpenAI qui propose des réponses aux courriels d'assistance (une personne lit et envoie chaque réponse).</li>
+    <li><strong>Microsoft 365</strong> : notre boîte d'assistance.</li>
+    <li><strong>Stripe</strong> : les paiements.</li>
+    <li><strong>Google et Microsoft</strong> : seulement si vous choisissez de vous connecter avec eux; ils confirment votre adresse courriel et rien d'autre n'est conservé.</li>
+    @if (qc)
+    {
+        <li><strong>YouTube</strong> : les vidéos des guides se chargent à partir de youtube-nocookie.com seulement après votre clic pour les lire.</li>
+    }
+    <li><strong>GitHub</strong> : notre code source et nos vérifications automatiques, avec des données de test seulement.</li>
+</ul>
+<p>Chaque fournisseur ne reçoit que ce dont il a besoin pour sa part du service. La <a asp-page="/Legal/Privacy" asp-route-culture="fr">politique de confidentialité</a> indique ce que chacun reçoit et où.</p>
+
+<h2 class="h5">7. Réponse aux incidents</h2>
+<p>Lorsque nous apprenons l'existence d'un incident (une alerte, un signalement, une erreur), nous agissons pour le faire cesser et en limiter les effets, nous établissons quels renseignements sont en cause et qui est touché, et nous évaluons le risque de préjudice. Nous consignons chaque incident qui touche des renseignements personnels.</p>
+@if (qc)
+{
+    <p>La loi québécoise sur la protection des renseignements personnels dans le secteur privé demande à une entreprise de prendre des mesures raisonnables pour diminuer les risques qu'un préjudice soit causé, d'aviser la Commission d'accès à l'information et les personnes concernées lorsqu'un incident présente un risque de préjudice sérieux, et de tenir un registre des incidents de confidentialité (<a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1" target="_blank" rel="noopener">articles 3.5 et 3.8</a>). Nous suivons ces règles.</p>
+}
+else
+{
+    <p>La loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE) demande à une entreprise de déclarer au Commissaire à la protection de la vie privée du Canada, et d'aviser les personnes touchées, toute atteinte aux mesures de sécurité qui crée un risque réel de préjudice grave, et de tenir un registre de chaque atteinte pendant deux ans (<a href="https://www.priv.gc.ca/fr/sujets-lies-a-la-protection-de-la-vie-privee/protection-des-renseignements-personnels-pour-les-entreprises/atteintes-a-la-vie-privee-dans-votre-entreprise/gd_pb_201810/" target="_blank" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>). Nous suivons ces règles.</p>
+}
+<p>Pour les dossiers qu'une entreprise tient dans Complice sur son personnel, nous agissons pour son compte : si un incident les touche, nous en avisons rapidement l'entreprise pour qu'elle puisse remplir ses propres obligations.</p>
+
+<h2 class="h5">8. Signaler une vulnérabilité</h2>
+<p>Si vous pensez avoir trouvé un problème de sécurité dans Complice, écrivez à @Legal.SupportEmail("Sécurité") en indiquant « Sécurité » dans l'objet. Décrivez ce que vous avez trouvé et comment l'observer, n'accédez pas aux renseignements d'autres personnes et ne les modifiez pas, et laissez-nous un délai raisonnable pour corriger le problème avant d'en parler à d'autres. Nous vous répondrons.</p>
+
+<h2 class="h5">9. Révision</h2>
+<p>Nous révisons cette politique au moins une fois par année et lorsque nos systèmes changent. La date en haut de la page indique la version en vigueur.</p>

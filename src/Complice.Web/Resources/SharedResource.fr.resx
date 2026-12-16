@@ -2862,6 +2862,18 @@
   <data name="LegalDisclaimerDescription" xml:space="preserve">
     <value>Complice donne de l&apos;information générale sur les règles du travail en Ontario, pas des conseils juridiques.</value>
   </data>
+  <data name="LegalSecurityTitle" xml:space="preserve">
+    <value>Politique de sécurité de l'information</value>
+  </data>
+  <data name="LegalSecurityDescription" xml:space="preserve">
+    <value>Comment Complice protège vos renseignements : accès, chiffrement, sauvegardes au Canada, fournisseurs, incidents et signalement d'une vulnérabilité.</value>
+  </data>
+  <data name="LegalRetentionTitle" xml:space="preserve">
+    <value>Politique de conservation et de destruction des données</value>
+  </data>
+  <data name="LegalRetentionDescription" xml:space="preserve">
+    <value>Combien de temps Complice conserve chaque type de renseignements, pourquoi, et comment ils sont supprimés : comptes, signatures, courriels, sauvegardes.</value>
+  </data>
   <data name="LegalUpdated" xml:space="preserve">
     <value>Dernière mise à jour : {0}</value>
   </data>

@@ -129,9 +129,9 @@ neutral Azure address `DoNotReply@<code>.azurecomm.net`, never from the other pr
 | `Jurisdictions:BaseUrls:ON` / `:QC` | links in reminders, trial emails, newsletter, tool emails, admin alerts | provision (ON = azurewebsites); domain script; QC defaults to `https://complicequebec.ca` from `appsettings.json` |
 | `Operator:Emails:0` | admin page (404 for anyone else), `MonitoringWorker` error email | provision (`-AlertEmail`) |
 | `Support:Email` | contact-form notices | provision (`-SupportEmail`, default the alert address) |
-| `Legal:OperatorName`, `Legal:Reviewed` | legal pages | provision (`-OperatorName`, `-LegalReviewed`) |
+| `Legal:OperatorName` (or `Legal:OperatorNames:QC`/`ON`), `Legal:Reviewed` | the terms' "Who we are" line only (optional; no address on any page) | provision (`-OperatorName`, `-LegalReviewed`) |
 | `Legal:PrivacyEmails:<province>` | privacy page of that province | domain script (`-PrivacyAddress`, must be at that domain) |
-| `Newsletter:MailingAddress` | newsletter (off until set: CASL), legal pages | provision (`-MailingAddress`) |
+| `Newsletter:MailingAddress` | newsletter and tool-result emails (off until set: CASL); never on the pages | provision (`-MailingAddress`) |
 | `Stripe:SecretKey`, `Stripe:WebhookSecret` | billing, `/stripe/webhook` | Key Vault only; references added by `stripe-setup.ps1 -Target Azure` (provision adds them only if both secrets exist, so payments say "not set up" instead of failing) |
 | `Stripe:CollectTax` | checkout | `stripe-setup.ps1 -RegisterGstHst` |
 | `Stripe:RequireTermsConsent` | checkout: Stripe's own terms checkbox (the app records its own acceptance either way, `billing.PurchaseAcceptance`) | not set: `false`. Set `true` only after the terms URL is entered in the Stripe Dashboard (Settings, Public details), or Checkout fails |
@@ -314,8 +314,8 @@ Before **launch** (`-Public`):
 
 - [ ] Lawyer's review done; `docs/legal-review.md` items closed; Québec legal texts (roadmap #32) done.
 - [ ] Both domains bound with certificates; each province sends from its own domain (domain script said so).
-- [ ] `Legal:OperatorName`, a privacy address per province, `Newsletter:MailingAddress`, `Support:Email` set: no
-      "to be completed" marker on any legal page of either site.
+- [ ] A privacy address per province and `Support:Email` set: no "to be completed" marker on any legal page of either
+      site. `Newsletter:MailingAddress` (a PO box) before the first newsletter; `Legal:OperatorNames` optional.
 - [ ] Stripe live key stored; one real payment made and refunded.
 - [ ] Restore drill passed in the last month; rollback tried once (`-Rollback`, then deploy again).
 

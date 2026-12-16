@@ -1,0 +1,63 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@* Data retention and disposal policy, English (Director decision 2026-12-16). Every period comes from the code:
+   ops.Retention_Purge (daily, RetentionWorker), tenant.Tenant_Close and tenant.Tenant_Purge (ClosedBusinessPurge),
+   auth.AppUser_Delete, scripts/azure-provision.ps1 (backups, soft delete, versions, logs) and
+   scripts/azure-support-mailbox.ps1 (mailbox retention). Keep in step with _RetentionFr and section 6 of the privacy policy. *@
+
+<p>This policy explains how long Complice keeps each kind of information, why, and how it is deleted. Our <a asp-page="/Legal/Privacy" asp-route-culture="en">privacy policy</a> describes what we collect; our <a asp-page="/Legal/InformationSecurity" asp-route-culture="en">information security policy</a> describes how we protect it. It is information about our service, not legal advice.</p>
+
+<h2 class="h5">1. Principles</h2>
+<ul>
+    <li>We keep personal information only as long as it is needed for the purpose it was collected for, or as long as the law requires.</li>
+    <li>The records that serve as proof (signatures, adopted policies, training and the journal of actions) must stay exactly as they were: they are kept unchanged while the business's account exists, and the business can download them at any time.</li>
+    <li>Deletion is automatic: a job runs every day and deletes what has reached the end of its period.</li>
+</ul>
+
+<h2 class="h5">2. How long we keep each kind of information</h2>
+<table class="table table-sm small">
+    <thead><tr><th scope="col">Information</th><th scope="col">How long</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">The business's records: answers about the business, adopted policies, signatures and their proof (typed name, date and time, fingerprint of the text, IP address and browser), paper signatures, training, posters, files and photos, registers, journal of actions</th><td>While the account exists. A person who leaves is archived, not deleted: their records stay with the proof. After the business is closed: 30 days, then deleted.</td><td>Proof must stay unchanged and available to the business, for example during an inspection. The 30 days let the business download a copy.</td></tr>
+        <tr><th scope="row">Employees' names, email addresses, job titles, start dates, language</th><td>Same as the business's records</td><td>They are part of the proof of who signed or was trained.</td></tr>
+        <tr><th scope="row">Account of the owner</th><td>Erased when the business is closed</td><td>The account exists to manage the business.</td></tr>
+        <tr><th scope="row">Account of a manager or other user</th><td>Until the person deletes it. The email and name are then replaced; the anonymous account stays only because business records point to it.</td><td>Proof of who did what must not break.</td></tr>
+        <tr><th scope="row">Copy of the records made at closing</th><td>Until the business's data is deleted (30 days)</td><td>The closing email links to it so the business keeps its proof.</td></tr>
+        <tr><th scope="row">Sign-in codes</th><td>They stop working after 10 minutes; deleted 30 days after they expire</td><td>To limit repeated wrong attempts.</td></tr>
+        <tr><th scope="row">Emails sent through Complice</th><td>Deleted 90 days after sending; sign-in codes and tool results lose their content as soon as they are sent</td><td>To retry a failed sending and answer questions about an email.</td></tr>
+        <tr><th scope="row">Newsletter</th><td>Unconfirmed requests: 30 days. After unsubscribing: the address and dates are kept.</td><td>Proof of consent, and so that no newsletter reaches the address again.</td></tr>
+        <tr><th scope="row">“Email me this result” counts (a coded address)</th><td>30 days</td><td>To limit how many results one address receives.</td></tr>
+        <tr><th scope="row">Contact form messages and pilot programme applications</th><td>1 year</td><td>To answer and follow up.</td></tr>
+        <tr><th scope="row">Emails to our support and privacy addresses</th><td>The message's text: 90 days in Complice. The record of the request: 1 year. The emails in our support mailbox: deleted after 1 year.</td><td>To answer and to keep track of requests.</td></tr>
+        <tr><th scope="row">Billing</th><td>Complice's own copy (plan, status, Stripe customer number, the terms accepted before each purchase) is deleted with the business. Payments and invoices stay in our Stripe account, as part of Complice's own accounting records, for as long as tax law requires.</td><td>Businesses must generally keep their records six years from the end of the last tax year they relate to (<a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html" target="_blank" rel="noopener">Canada Revenue Agency</a>).</td></tr>
+        <tr><th scope="row">Error logs and performance measures</th><td>30 days</td><td>To find and fix problems. Designed not to contain names or email addresses.</td></tr>
+        <tr><th scope="row">Daily usage counts</th><td>Kept</td><td>They contain no information about who used Complice.</td></tr>
+        <tr><th scope="row">Database backups</th><td>Any moment of the last 7 days; long-term copies weekly for 5 weeks, monthly for 12 months, yearly for 7 years</td><td>Disaster recovery only.</td></tr>
+        <tr><th scope="row">Deleted or replaced files</th><td>Recoverable for 30 days, then gone</td><td>To undo a mistake.</td></tr>
+    </tbody>
+</table>
+
+<h2 class="h5">3. How information is disposed of</h2>
+<ul>
+    <li><strong>Database.</strong> Every day, a job deletes the rows whose period is over, as listed above.</li>
+    <li><strong>Closing a business.</strong> The owner closes the business from <strong>My account</strong>, after typing its name. The subscription stops, everyone loses access, signing links and the calendar address stop working, and the owner's account is erased at once. A copy of the records is saved and linked in the closing email. 30 days later, every row of the business is deleted from the database, then its files and that copy are deleted from storage.</li>
+    <li><strong>Files.</strong> A deleted file can be recovered for 30 days (a protection against mistakes), and then it is gone; older versions of a file are also deleted 30 days after they are replaced.</li>
+    <li><strong>Backups.</strong> Information deleted from the database stays in the backups until each backup expires (up to 7 years for the yearly copies). Backups are encrypted, used only to restore the service after a disaster, and never used to bring back deleted information otherwise.</li>
+    <li><strong>Support mailbox.</strong> Emails are deleted automatically after 1 year.</li>
+</ul>
+
+<h2 class="h5">4. Exceptions</h2>
+<ul>
+    <li>Backups and the 30-day recovery of files, described above.</li>
+    <li>An address that unsubscribed from the newsletter is kept so it is never emailed again.</li>
+    <li>If the law requires us to keep information longer, we keep only what it requires, only for as long as it requires.</li>
+</ul>
+
+<h2 class="h5">5. Your requests</h2>
+<ul>
+    <li>Signed in, the <strong>My account</strong> page lets you download your data, delete your account, or, for the owner, download all of the business's records and close the business.</li>
+    <li>Employees whose information a business entered should first ask their employer, who decides about its records; they can also write to us.</li>
+    <li>For any question or request about your information, write to @Legal.PrivacyEmail("en").</li>
+</ul>
+
+<h2 class="h5">6. Review</h2>
+<p>We review this policy at least once a year and when our practices change. The date at the top shows the current version.</p>

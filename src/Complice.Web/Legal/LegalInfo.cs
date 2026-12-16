@@ -1,5 +1,5 @@
 using System.Net;
-using Complice.Core.News;
+using Complice.Core.Legal;
 using Microsoft.AspNetCore.Html;
 
 namespace Complice.Web.Legal;
@@ -9,8 +9,13 @@ public sealed class LegalOptions
 {
     public const string SectionName = "Legal";
 
-    /// <summary>The legal name of the person or company that operates Complice, for example "9999-9999 Ontario Inc.".</summary>
+    /// <summary>Optional legal name of the company that operates Complice, for example "9999-9999 Québec inc.". Used only
+    /// when <see cref="OperatorNames"/> has nothing for the province. Shown only in the terms' "Who we are" line
+    /// ("operated by ..."); never an address (Director decision 2026-12-16). Set in the Azure app settings, never in the repo.</summary>
     public string? OperatorName { get; set; }
+
+    /// <summary>Operator name per province, for example "QC" → "9999-9999 Québec inc." (Legal__OperatorNames__QC). Falls back to <see cref="OperatorName"/>.</summary>
+    public Dictionary<string, string> OperatorNames { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Where privacy questions and requests go, for example privacy@compliceontario.ca.</summary>
     public string? PrivacyEmail { get; set; }
@@ -23,10 +28,11 @@ public sealed class LegalOptions
     public bool Reviewed { get; set; }
 }
 
-/// <summary>The values the legal pages show. A missing value shows as a highlighted "to be completed" marker.</summary>
-public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter, IHttpContextAccessor accessor)
+/// <summary>The values the legal pages show. A missing privacy address shows as a highlighted "to be completed" marker.</summary>
+public sealed class LegalInfo(LegalOptions legal, IHttpContextAccessor accessor)
 {
-    /// <summary>Date of the current texts. Change it with every change to the terms or the privacy policy.</summary>
+    /// <summary>Date of the current texts. Change it with every change to the terms, the privacy policy, the information
+    /// security policy or the data retention and disposal policy.</summary>
     public static readonly DateOnly Updated = new(2026, 12, 16);
 
     /// <summary>The version of the terms a buyer accepts before paying (billing.PurchaseAcceptance.TermsVersion).</summary>
@@ -34,22 +40,29 @@ public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter, 
 
     public bool Reviewed => legal.Reviewed;
 
-    public IHtmlContent OperatorName(string culture) => Value(legal.OperatorName, culture, "legal name of the operator", "nom légal de l'exploitant");
+    private string Jurisdiction => accessor.HttpContext is { } context ? RequestJurisdiction.Get(context) : "ON";
+
+    /// <summary>"Complice, a Canadian service based in Québec" (Québec site) or "Complice, a Canadian service" (Ontario site).</summary>
+    public string Identity(string culture) => OperatorIdentity.Line(Jurisdiction, culture);
+
+    /// <summary>", operated by &lt;name&gt;" when the province's operator name is set, else nothing. Only the terms use it.</summary>
+    public string OperatedBy(string culture) =>
+        OperatorIdentity.OperatedBy(OperatorIdentity.OperatorName(legal.OperatorNames, legal.OperatorName, Jurisdiction), culture);
+
+    /// <summary>The province's support address as a mailto link whose subject is <paramref name="subject"/> (for example "Security").</summary>
+    public IHtmlContent SupportEmail(string subject)
+    {
+        var email = OperatorIdentity.SupportAddress(Jurisdiction);
+        return new HtmlString($"<a href=\"mailto:{WebUtility.HtmlEncode(email)}?subject={Uri.EscapeDataString(subject)}\">{WebUtility.HtmlEncode(email)}</a>");
+    }
 
     public IHtmlContent PrivacyEmail(string culture) => PrivacyAddress() is { Length: > 0 } email
         ? new HtmlString($"<a href=\"mailto:{WebUtility.HtmlEncode(email)}\">{WebUtility.HtmlEncode(email)}</a>")
-        : Value(null, culture, "privacy email address", "adresse courriel pour la vie privée");
+        : new HtmlString($"<mark>[{(culture == "fr" ? "à compléter\u00a0: adresse courriel pour la vie privée" : "to be completed: privacy email address")}]</mark>");
 
     /// <summary>The privacy address of the province of this request (its own domain), or the shared one.</summary>
     private string? PrivacyAddress() =>
         accessor.HttpContext is { } context && legal.PrivacyEmails.TryGetValue(RequestJurisdiction.Get(context), out var own) && !string.IsNullOrWhiteSpace(own)
             ? own
             : legal.PrivacyEmail;
-
-    public IHtmlContent MailingAddress(string culture) => Value(newsletter.MailingAddress, culture, "mailing address", "adresse postale");
-
-    private static IHtmlContent Value(string? value, string culture, string en, string fr) =>
-        string.IsNullOrWhiteSpace(value)
-            ? new HtmlString($"<mark>[{(culture == "fr" ? "à compléter : " + WebUtility.HtmlEncode(fr) : "to be completed: " + WebUtility.HtmlEncode(en))}]</mark>")
-            : new HtmlString(WebUtility.HtmlEncode(value));
 }

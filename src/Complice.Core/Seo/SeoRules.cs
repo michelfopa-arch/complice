@@ -89,7 +89,7 @@ public static class SeoRules
         ["obligations"] = ["/obligations", "/obligations/*"],
         ["help"] = ["/help", "/help/*"],
         ["news"] = ["/news", "/news/*"],
-        ["legal"] = ["/terms", "/privacy", "/disclaimer"],
+        ["legal"] = ["/terms", "/privacy", "/disclaimer", "/information-security", "/data-retention"],
     };
 
     /// <summary>Names in Seo:IndexAllowList that are not a group (a typo opens nothing): said as a warning at start.</summary>

@@ -902,6 +902,36 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   check(guide.includes('registre des incidents'), 'the Law 25 guide does not mention the incident register');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Director decision 2026-12-16: trust pages like a Canadian SaaS. The information security and the data retention and
+// disposal policies on both sites and in both languages, linked from the footer; the legal pages name the brand and
+// where it is based, never a street address, and show no "to be completed" marker for the operator or an address.
+step('Legal pages: security and retention policies, no address', async () => {
+  const sites = [
+    [visitor, 'Complice, a Canadian service', 'Complice, un service canadien'],
+    [quebecOwner.context, 'Complice, a Canadian service based in Québec', 'Complice, un service canadien établi au Québec'],
+  ];
+  for (const [context, identityEn, identityFr] of sites) {
+    for (const [language, identity, security, retention] of [
+      ['en', identityEn, 'Information Security Policy', 'Data Retention and Disposal Policy'],
+      ['fr', identityFr, 'Politique de sécurité de l’information', 'Politique de conservation et de destruction des données'],
+    ]) {
+      for (const [path, title] of [['/information-security', security], ['/data-retention', retention]]) {
+        const page = await open(context, `/${language}${path}`);
+        const h1 = squash(await page.locator('main h1').innerText()).replace(/'/g, '’');
+        check(h1 === title, `${language}${path} has the title "${h1}"`);
+        check(await page.locator(`footer a[href="/${language}${path}"]`).count() === 1, `the footer does not link to /${language}${path}`);
+      }
+      for (const path of ['/privacy', '/terms', '/information-security']) {
+        // textContent: on the Québec site the English terms are folded under the French text (#94).
+        const text = squash(await (await open(context, `/${language}${path}`)).locator('main').textContent());
+        check(!/legal name of the operator|nom légal de l.exploitant|mailing address|adresse postale/i.test(text), `/${language}${path} shows an operator or address marker`);
+        check(!/by mail at|par la poste/i.test(text), `/${language}${path} still gives a mailing address`);
+        if (path !== '/information-security') check(text.includes(identity), `/${language}${path} does not say "${identity}"`);
+      }
+    }
+  }
+});
+
 // Roadmap #70: the Québec site's complaint kit follows Québec law (LNT, CNESST), French first, with its own letters;
 // the Ontario Code of Practice never shows there.
 step('Québec: harassment complaint kit', async () => {

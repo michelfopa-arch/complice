@@ -1,0 +1,91 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@{ var qc = RequestJurisdiction.Get(Context) == "QC"; }
+@* Information security policy, English (Director decision 2026-12-16). Written only from what the code and the scripts
+   do: scripts/azure-*.ps1, Program.cs, SecurityHeaders, the database (Row-Level Security, AppExecutor, hashed codes and
+   links), the CI and deploy workflows. Keep in step with _SecurityFr, the privacy policy and the retention policy.
+   Sources for the legal statements are in docs/legal-review.md. *@
+
+<p>This policy explains how Complice protects the information that businesses, their employees and visitors entrust to it. It describes what we actually do today. It is information about our service, not legal advice.</p>
+
+<h2 class="h5">1. Purpose and scope</h2>
+<p>It covers the Complice website and app on both of our sites (Québec and Ontario), the systems that run them, the emails they send, our support mailbox, and the people and suppliers who work on them. It applies to all information we hold: the records of businesses and their employees, account information, messages to our support and technical data.</p>
+
+<h2 class="h5">2. Responsibilities</h2>
+<ul>
+    <li>@Legal.Identity("en") is responsible for the security of the information it holds. The person with the highest authority in the business that operates Complice is responsible for this policy and, as Québec law provides, for the protection of personal information. They can be reached at @Legal.PrivacyEmail("en").</li>
+    <li>Only the people who run Complice have access to the production systems, and only for their work.</li>
+    <li>Each business that uses Complice decides who in its team has access to its account and is responsible for the information it enters, as our <a asp-page="/Legal/Terms" asp-route-culture="en">terms of use</a> say.</li>
+</ul>
+
+<h2 class="h5">3. Access control</h2>
+<h3 class="h6">People who use Complice</h3>
+<ul>
+    <li><strong>No passwords.</strong> You sign in with a one-time code sent to your email address, or, if you choose, with your Google or Microsoft account. A code works for 10 minutes and for a limited number of tries; after repeated wrong codes for an address, typed codes are refused for 24 hours and only the emailed link works. Only a coded form (a hash) of each code is stored.</li>
+    <li><strong>One email, one account, one business.</strong> In each business, the owner manages billing and the team; managers are invited by the owner and lose access when removed. Employees never have an account: they sign through a personal link that only works for them, is stored only in coded form and stops working when it expires or is used up.</li>
+    <li><strong>Sessions.</strong> The sign-in cookie can only be read by the site, is only sent over encrypted connections and lasts at most 30 days. The <em>My account</em> page can end every other session at once.</li>
+    <li><strong>Limits against abuse.</strong> The number of requests per address is limited, more strictly for sign-in, codes, forms and email-sending tools.</li>
+</ul>
+<h3 class="h6">Each business's information stays separate</h3>
+<ul>
+    <li>Besides the checks in the app, the database itself only shows a connection the rows of its own business and refuses writing a row for another business (row-level security).</li>
+    <li>The app's database account can only run the app's own procedures: it cannot read or change tables directly.</li>
+</ul>
+<h3 class="h6">The people who run Complice</h3>
+<ul>
+    <li>The servers, the database and the storage are reached with personal Microsoft Entra ID sign-ins, not shared passwords. The database accepts Microsoft Entra ID sign-ins only, and its firewall lets in the app's own addresses only.</li>
+    <li>The app reaches the database, the file storage, the email service, the key vault and the AI service with its own managed identity: no password or key is stored in its settings.</li>
+    <li>The storage account refuses access keys and public access: only the app, with its identity, reads the files of businesses.</li>
+    <li>The administration page opens only for the sign-in addresses listed in the app's settings. It shows information across businesses in read-only mode, for support and to watch the service.</li>
+    <li>Deployments from GitHub sign in to Azure without any stored password (OpenID Connect) and have only the rights they need.</li>
+</ul>
+
+<h2 class="h5">4. Protecting information</h2>
+<ul>
+    <li><strong>In transit.</strong> Every connection uses HTTPS (TLS 1.2 or higher); unencrypted requests are redirected, and browsers are told to use only HTTPS for one year (HSTS). Every page carries security headers: a content security policy that allows scripts and styles from our own site only, no display inside another site's frame, and no address of a page sent to other sites.</li>
+    <li><strong>At rest.</strong> Microsoft encrypts the database, its backups and the stored files at rest; for new Azure SQL databases and every storage account, this is on by default. Secrets (payment keys, sign-in keys of Google and Microsoft) are kept in Azure Key Vault, never in our code. The keys that protect sign-in cookies are stored wrapped by a key held in Key Vault.</li>
+    <li><strong>Coded, not stored.</strong> Sign-in codes, signing links, calendar addresses and download links are stored only as a hash. Payment cards are entered on Stripe's own pages: we never see the full card number.</li>
+    <li><strong>Proof that cannot change silently.</strong> Each business's journal of signatures and other actions is chained: each entry holds a fingerprint of the record it describes and of the entry before it, so a changed, missing or reordered entry shows when the chain is checked.</li>
+    <li><strong>Backups.</strong> The database can be restored to any moment of the last 7 days, and long-term copies are kept (weekly for 5 weeks, monthly for 12 months, yearly for 7 years), in backup storage that is copied to a second Canadian region. Files are stored in two Canadian regions; a deleted or replaced file can be brought back for 30 days. A restore drill restores the database to a separate copy and checks it.</li>
+    <li><strong>Where.</strong> The app, the files and the email service are in Microsoft Azure's Canada Central region (Toronto) and the database in its Canada East region (Québec City). Our <a asp-page="/Legal/Privacy" asp-route-culture="en">privacy policy</a> lists the suppliers that process information elsewhere.</li>
+</ul>
+
+<h2 class="h5">5. Secure development and operations</h2>
+<ul>
+    <li>Every change is built and tested automatically before it can go live: the database is created from scratch, the automated tests run, and a browser goes through the main paths and every page in both languages. Only a version whose checks passed is deployed, and only the latest version of the main branch.</li>
+    <li>The main branch cannot be rewritten or deleted. Our source code is public; security findings are kept private until they are fixed and deployed.</li>
+    <li>Automated alerts reach the people who run Complice when server errors rise, when the health check of the app and the database fails, when the database is overloaded, or when the sites stop answering. The app also emails new errors to them.</li>
+    <li>Error logs and performance measures are kept 30 days and are designed not to contain names or email addresses.</li>
+    <li>The production site runs on its own; the computers used for development run on their own test databases with test data.</li>
+</ul>
+
+<h2 class="h5">6. Suppliers</h2>
+<ul>
+    <li><strong>Microsoft Azure</strong> (Canada Central and Canada East): hosting, database, files, email sending, key vault, monitoring, and the Azure OpenAI service that suggests replies to support emails (a person reads and sends every reply).</li>
+    <li><strong>Microsoft 365</strong>: our support mailbox.</li>
+    <li><strong>Stripe</strong>: payments.</li>
+    <li><strong>Google and Microsoft</strong>: only if you choose to sign in with them; they confirm your email address and nothing else is kept.</li>
+    @if (qc)
+    {
+        <li><strong>YouTube</strong>: guide videos load from youtube-nocookie.com only after you click to play them.</li>
+    }
+    <li><strong>GitHub</strong>: our source code and automated checks, with test data only.</li>
+</ul>
+<p>Each supplier receives only what it needs for its part of the service. The <a asp-page="/Legal/Privacy" asp-route-culture="en">privacy policy</a> says what each one receives and where.</p>
+
+<h2 class="h5">7. Incident response</h2>
+<p>When we learn of an incident (an alert, a report, an error), we act to stop it and limit its effects, find out what information is involved and who is affected, and assess the risk of harm. We record every incident that involves personal information.</p>
+@if (qc)
+{
+    <p>Québec's private-sector privacy law asks a business to take reasonable measures to reduce the risk of injury, to notify the Commission d'accès à l'information and the people concerned when an incident presents a risk of serious injury, and to keep a register of confidentiality incidents (<a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1" target="_blank" rel="noopener">sections 3.5 and 3.8</a>). We follow these rules.</p>
+}
+else
+{
+    <p>Canada's federal privacy law (PIPEDA) asks a business to report to the Privacy Commissioner of Canada, and to notify the people affected, any breach of security safeguards that creates a real risk of significant harm, and to keep a record of every breach for two years (<a href="https://www.priv.gc.ca/en/privacy-topics/business-privacy/breaches-and-safeguards/privacy-breaches-at-your-business/gd_pb_201810/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>). We follow these rules.</p>
+}
+<p>For the records a business keeps in Complice about its employees, we act on the business's behalf: if an incident affects them, we tell the business promptly so it can meet its own obligations.</p>
+
+<h2 class="h5">8. Reporting a vulnerability</h2>
+<p>If you think you have found a security problem in Complice, write to @Legal.SupportEmail("Security") with “Security” in the subject. Please describe what you found and how to see it, do not access or change other people's information, and give us reasonable time to fix it before telling others. We will answer you.</p>
+
+<h2 class="h5">9. Review</h2>
+<p>We review this policy at least once a year and when our systems change. The date at the top shows the current version.</p>
