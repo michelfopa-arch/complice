@@ -3,6 +3,34 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
+longer show an operator name or a mailing address. They say "Complice, a Canadian service based in Québec" / « Complice,
+un service canadien établi au Québec » on the Québec site and "Complice, a Canadian service" / « Complice, un service
+canadien » on the Ontario site (one Québec company serves both); contact by email only (the privacy address). The
+company's legal name (`Legal:OperatorNames:QC`/`ON`, else `Legal:OperatorName`, Azure app settings only) shows only in
+the terms' "Who we are" line ("operated by ...") when set. Law 25: the person in charge is "the person with the highest
+authority in the business that operates Complice", without naming it. New pages, both sites and languages:
+`/information-security` and `/data-retention`, linked from the footer, the legal header and the privacy policy.
+- **Check:** (1) whether a privacy policy and terms without the operator's legal name are enough before the company exists
+  (P-39.1 s. 3.2 and s. 8 ask for the person in charge's title and contact, and who collects; PIPEDA principle 4.1.4 asks
+  for the identity of the person accountable: neither was read today); (2) CASL: newsletter and tool-result emails stay
+  off while `Newsletter:MailingAddress` is empty (code checked, no newsletter has ever been sent: production has no
+  address). The trial welcome series (TrialEmailService) carries no mailing address: is it a commercial electronic
+  message that needs one (CASL s. 6(2)), or exempt as information about the subscription? Not read today.
+- **Read today (2026-12-16):** OPC "What you need to know about mandatory reporting of breaches of security
+  safeguards" (EN and FR: report to the OPC and notify people when there is a real risk of significant harm; records
+  of every breach kept two years); CRA "Where to keep your records, for how long..." (EN and FR: generally six years from
+  the end of the last tax year they relate to); Microsoft Learn: Azure Storage encryption at rest (always on, cannot be
+  disabled) and Azure SQL TDE (on by default for new databases, backups included). **Not read today:** P-39.1 ss. 3.5
+  and 3.8 (cited from the reading of 2026-12-15 above; LégisQuébec and the Justice Laws site refused automated reading
+  today) and the breach regulations (SOR/2018-64: "two years" comes from the OPC page). "Reasonable measures to reduce
+  the risk of injury" (s. 3.5 para. 1) is from memory.
+- **Commitments that are ours, not from the code:** the yearly review of both policies, telling a business promptly when
+  an incident touches its records, the vulnerability report process (to the province's support@ with "Security" in the
+  subject: no security@ exists), "if the law requires us to keep information longer", and the monthly restore drill
+  (docs/ops/restore-drill.md; the page only says a drill script exists). Everything else on both pages comes from
+  scripts/azure-*.ps1, Program.cs, SecurityHeaders, Retention_Purge, Tenant_Close/Tenant_Purge and AppUser_Delete.
+
 **Government models inventory (legal checker, 2026-12-16): [docs/legal/government-models-2026-12-16.md](legal/government-models-2026-12-16.md).**
 Four templates have an official fill-in model (QC harassment: CNESST Word model; ON harassment, violence, health and
 safety policy: ministry samples). None of the publishers (CNESST, King's Printer for Ontario, CAI, Québec) allows
@@ -399,14 +427,14 @@ From Winston's design (docs/design/proof-that-holds-up.md), 2026-12-15. **All ar
 
 ## 3. Settings to fill in
 
-Until each value is set, the pages show a highlighted *[to be completed: …]* placeholder.
+Until the privacy address is set, the pages show a highlighted *[to be completed: …]* placeholder.
 
 | Setting | What it is | Example |
 |---|---|---|
-| `Legal:OperatorName` | The legal name of the business that runs Complice | "9999-9999 Québec inc." or your name |
+| `Legal:OperatorNames:QC` / `:ON` (or `Legal:OperatorName`) | Optional: the legal name shown only in the terms' "Who we are" line; no address anywhere | "9999-9999 Québec inc." |
 | `Legal:PrivacyEmail` | The address for privacy requests | privacy@ your domain |
 | `Legal:PrivacyEmails:QC` | The privacy address shown on the Québec site (its own domain); without it, the Québec site shows `Legal:PrivacyEmail` | confidentialite@complicequebec.ca |
-| `Newsletter:MailingAddress` | The postal address shown on the pages and in every newsletter (CASL) | A street address or PO box |
+| `Newsletter:MailingAddress` | The postal address in every newsletter and tool-result email (CASL), never on the pages; both stay off until it is set | A PO box |
 | `Support:Email` | Where contact-form messages are sent (they are also stored in the database) | support@ your domain |
 | `Legal:Reviewed` | Set to `true` after the lawyer's review; this hides the draft notice | `true` |
 

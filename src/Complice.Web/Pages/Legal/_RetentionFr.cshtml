@@ -1,0 +1,64 @@
+@inject Complice.Web.Legal.LegalInfo Legal
+@* Politique de conservation et de destruction des données, français (décision de la direction du 2026-12-16). Chaque
+   durée vient du code : ops.Retention_Purge (chaque jour, RetentionWorker), tenant.Tenant_Close et tenant.Tenant_Purge
+   (ClosedBusinessPurge), auth.AppUser_Delete, scripts/azure-provision.ps1 (sauvegardes, suppression réversible,
+   versions, journaux) et scripts/azure-support-mailbox.ps1 (boîte d'assistance). À garder en phase avec _RetentionEn
+   et l'article 6 de la politique de confidentialité. *@
+
+<p>Cette politique explique combien de temps Complice conserve chaque type de renseignements, pourquoi, et comment ils sont supprimés. Notre <a asp-page="/Legal/Privacy" asp-route-culture="fr">politique de confidentialité</a> décrit ce que nous recueillons; notre <a asp-page="/Legal/InformationSecurity" asp-route-culture="fr">politique de sécurité de l'information</a> décrit comment nous le protégeons. Il s'agit d'information sur notre service, et non d'un avis juridique.</p>
+
+<h2 class="h5">1. Principes</h2>
+<ul>
+    <li>Nous ne conservons les renseignements personnels que le temps nécessaire aux fins pour lesquelles ils ont été recueillis, ou le temps exigé par la loi.</li>
+    <li>Les dossiers qui servent de preuve (signatures, politiques adoptées, formations et journal des actions) doivent rester exactement tels qu'ils étaient : ils sont conservés sans modification tant que le compte de l'entreprise existe, et l'entreprise peut les télécharger en tout temps.</li>
+    <li>La suppression est automatique : une tâche s'exécute chaque jour et supprime ce qui est arrivé à la fin de sa durée de conservation.</li>
+</ul>
+
+<h2 class="h5">2. Combien de temps nous conservons chaque type de renseignements</h2>
+<table class="table table-sm small">
+    <thead><tr><th scope="col">Renseignements</th><th scope="col">Durée</th><th scope="col">Pourquoi</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Les dossiers de l'entreprise : réponses sur l'entreprise, politiques adoptées, signatures et leur preuve (nom tapé, date et heure, empreinte du texte, adresse IP et navigateur), signatures sur papier, formations, affiches, fichiers et photos, registres, journal des actions</th><td>Tant que le compte existe. Une personne qui quitte l'entreprise est archivée, et non supprimée : ses dossiers restent avec la preuve. Après la fermeture de l'entreprise : 30 jours, puis suppression.</td><td>La preuve doit rester inchangée et à la disposition de l'entreprise, par exemple lors d'une inspection. Les 30 jours permettent à l'entreprise d'en télécharger une copie.</td></tr>
+        <tr><th scope="row">Nom, adresse courriel, titre du poste, date d'entrée en fonction et langue des membres du personnel</th><td>Comme les dossiers de l'entreprise</td><td>Ils font partie de la preuve de qui a signé ou a été formé.</td></tr>
+        <tr><th scope="row">Compte de la personne propriétaire</th><td>Effacé à la fermeture de l'entreprise</td><td>Le compte sert à gérer l'entreprise.</td></tr>
+        <tr><th scope="row">Compte d'une personne gestionnaire ou d'une autre personne utilisatrice</th><td>Jusqu'à ce que la personne le supprime. L'adresse courriel et le nom sont alors remplacés; le compte anonyme reste seulement parce que des dossiers de l'entreprise y renvoient.</td><td>La preuve de qui a fait quoi ne doit pas être rompue.</td></tr>
+        <tr><th scope="row">Copie des dossiers faite à la fermeture</th><td>Jusqu'à la suppression des données de l'entreprise (30 jours)</td><td>Le courriel de fermeture y renvoie pour que l'entreprise garde sa preuve.</td></tr>
+        <tr><th scope="row">Codes de connexion</th><td>Ils cessent de fonctionner après 10 minutes; supprimés 30 jours après leur expiration</td><td>Pour limiter les essais erronés répétés.</td></tr>
+        <tr><th scope="row">Courriels envoyés au moyen de Complice</th><td>Supprimés 90 jours après l'envoi; les codes de connexion et les résultats des outils perdent leur contenu dès leur envoi</td><td>Pour reprendre un envoi échoué et répondre aux questions sur un courriel.</td></tr>
+        <tr><th scope="row">Infolettre</th><td>Demandes non confirmées : 30 jours. Après un désabonnement : l'adresse et les dates sont conservées.</td><td>Preuve du consentement, et pour qu'aucune infolettre ne soit plus envoyée à l'adresse.</td></tr>
+        <tr><th scope="row">Compteurs de « M'envoyer ce résultat par courriel » (une adresse codée)</th><td>30 jours</td><td>Pour limiter le nombre de résultats qu'une adresse reçoit.</td></tr>
+        <tr><th scope="row">Messages du formulaire de contact et demandes au programme pilote</th><td>1 an</td><td>Pour répondre et faire le suivi.</td></tr>
+        <tr><th scope="row">Courriels à nos adresses d'assistance et de vie privée</th><td>Le texte du message : 90 jours dans Complice. La trace de la demande : 1 an. Les courriels de notre boîte d'assistance : supprimés après 1 an.</td><td>Pour répondre et garder la trace des demandes.</td></tr>
+        <tr><th scope="row">Facturation</th><td>La copie de Complice (forfait, état, numéro de client Stripe, conditions acceptées avant chaque achat) est supprimée avec l'entreprise. Les paiements et les factures restent dans notre compte Stripe, comme partie des registres comptables de Complice, aussi longtemps que l'exigent les lois fiscales.</td><td>Les entreprises doivent généralement conserver leurs registres six ans après la fin de la dernière année d'imposition à laquelle ils se rapportent (<a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tenue-registres-comptables/conserver-vos-registres-pendant-combien-temps-comment-obtenir-permission-detruire-avant-fin-delai-conservation.html" target="_blank" rel="noopener">Agence du revenu du Canada</a>).</td></tr>
+        <tr><th scope="row">Journaux d'erreurs et mesures de performance</th><td>30 jours</td><td>Pour trouver et corriger les problèmes. Conçus pour ne contenir ni noms ni adresses courriel.</td></tr>
+        <tr><th scope="row">Compteurs d'utilisation quotidiens</th><td>Conservés</td><td>Ils ne contiennent aucune information sur qui a utilisé Complice.</td></tr>
+        <tr><th scope="row">Sauvegardes de la base de données</th><td>N'importe quel moment des 7 derniers jours; copies à long terme chaque semaine pendant 5 semaines, chaque mois pendant 12 mois, chaque année pendant 7 ans</td><td>Reprise après sinistre seulement.</td></tr>
+        <tr><th scope="row">Fichiers supprimés ou remplacés</th><td>Récupérables pendant 30 jours, puis disparus</td><td>Pour corriger une erreur.</td></tr>
+    </tbody>
+</table>
+
+<h2 class="h5">3. Comment les renseignements sont détruits</h2>
+<ul>
+    <li><strong>Base de données.</strong> Chaque jour, une tâche supprime les lignes dont la durée de conservation est terminée, comme indiqué ci-dessus.</li>
+    <li><strong>Fermeture d'une entreprise.</strong> La personne propriétaire ferme l'entreprise à partir de <strong>Mon compte</strong>, après avoir tapé son nom. L'abonnement prend fin, plus personne n'a accès, les liens de signature et l'adresse de calendrier cessent de fonctionner, et le compte de la personne propriétaire est effacé immédiatement. Une copie des dossiers est enregistrée et liée dans le courriel de fermeture. 30 jours plus tard, toutes les lignes de l'entreprise sont supprimées de la base de données, puis ses fichiers et cette copie sont supprimés du stockage.</li>
+    <li><strong>Fichiers.</strong> Un fichier supprimé peut être récupéré pendant 30 jours (une protection contre les erreurs), puis il disparaît; les anciennes versions d'un fichier sont aussi supprimées 30 jours après leur remplacement.</li>
+    <li><strong>Sauvegardes.</strong> Les renseignements supprimés de la base de données restent dans les sauvegardes jusqu'à l'expiration de chacune (jusqu'à 7 ans pour les copies annuelles). Les sauvegardes sont chiffrées, servent seulement à rétablir le service après un sinistre et ne servent jamais à faire revenir autrement des renseignements supprimés.</li>
+    <li><strong>Boîte d'assistance.</strong> Les courriels sont supprimés automatiquement après 1 an.</li>
+</ul>
+
+<h2 class="h5">4. Exceptions</h2>
+<ul>
+    <li>Les sauvegardes et la récupération des fichiers pendant 30 jours, décrites ci-dessus.</li>
+    <li>Une adresse désabonnée de l'infolettre est conservée pour qu'aucun courriel ne lui soit plus envoyé.</li>
+    <li>Si la loi exige que nous conservions des renseignements plus longtemps, nous ne conservons que ce qu'elle exige, et seulement pendant la durée exigée.</li>
+</ul>
+
+<h2 class="h5">5. Vos demandes</h2>
+<ul>
+    <li>Après la connexion, la page <strong>Mon compte</strong> vous permet de télécharger vos données, de supprimer votre compte ou, pour la personne propriétaire, de télécharger tous les dossiers de l'entreprise et de fermer l'entreprise.</li>
+    <li>Les membres du personnel dont une entreprise a inscrit les renseignements devraient d'abord s'adresser à leur employeur, qui décide de ses dossiers; ces personnes peuvent aussi nous écrire.</li>
+    <li>Pour toute question ou demande au sujet de vos renseignements, écrivez à @Legal.PrivacyEmail("fr").</li>
+</ul>
+
+<h2 class="h5">6. Révision</h2>
+<p>Nous révisons cette politique au moins une fois par année et lorsque nos pratiques changent. La date en haut de la page indique la version en vigueur.</p>

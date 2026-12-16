@@ -6,10 +6,10 @@
 <p>Cette politique explique quels renseignements personnels Complice recueille, pourquoi, qui y a accès, combien de temps nous les conservons et comment nous joindre. @(qc ? "Elle suit la Loi sur la protection des renseignements personnels dans le secteur privé du Québec, modifiée par la Loi 25, et la loi fédérale canadienne (LPRPDE) lorsqu'elle s'applique." : "Elle suit la loi fédérale canadienne sur la protection des renseignements personnels dans le secteur privé (LPRPDE).")</p>
 
 <h2 class="h5">1. Qui est responsable</h2>
-<p>@Legal.OperatorName("fr") exploite Complice et est responsable des renseignements personnels décrits ici. Notre responsable de la protection des renseignements personnels répond aux questions et aux demandes à @Legal.PrivacyEmail("fr"), ou par la poste au @Legal.MailingAddress("fr").</p>
+<p>@Legal.Identity("fr"), est responsable des renseignements personnels décrits ici. Notre responsable de la protection des renseignements personnels répond aux questions et aux demandes par courriel à @Legal.PrivacyEmail("fr"). Nous ne sommes joignables que par courriel.</p>
 @if (qc)
 {
-    <p>Comme le prévoit la loi québécoise, la personne responsable de la protection des renseignements personnels est la personne ayant la plus haute autorité chez @Legal.OperatorName("fr"). Elle peut être jointe à la même adresse.</p>
+    <p>Comme le prévoit la loi québécoise, la personne responsable de la protection des renseignements personnels est la personne ayant la plus haute autorité au sein de l'entreprise qui exploite Complice. Elle peut être jointe à la même adresse.</p>
 }
 <p>Lorsqu'une entreprise inscrit des renseignements sur son personnel, c'est elle qui décide pourquoi ils sont recueillis; nous les conservons et les traitons pour son compte, comme fournisseur de services. Les membres du personnel qui ont des questions sur leurs renseignements devraient d'abord s'adresser à leur employeur; ces personnes peuvent aussi nous écrire.</p>
 
@@ -85,8 +85,10 @@
     </tbody>
 </table>
 
+<p>La façon dont chaque type de renseignements est conservé, puis supprimé, est décrite dans notre <a asp-page="/Legal/DataRetention" asp-route-culture="fr">politique de conservation et de destruction des données</a>.</p>
+
 <h2 class="h5">7. Comment nous les protégeons</h2>
-<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe (ou, si vous le choisissez, avec votre compte Google ou Microsoft), et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. @(qc ? "Nous tenons un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, nous avisons avec diligence la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi." : "Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.")</p>
+<p>Les connexions sont chiffrées (HTTPS). La base de données elle-même sépare les renseignements de chaque entreprise de ceux des autres. La connexion se fait avec des codes à usage unique plutôt que des mots de passe (ou, si vous le choisissez, avec votre compte Google ou Microsoft), et les liens de signature et les adresses de calendrier ne sont conservés que sous forme codée. L'accès aux systèmes de production est réservé aux personnes qui exploitent Complice. @(qc ? "Nous tenons un registre des incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, nous avisons avec diligence la Commission d'accès à l'information et les personnes concernées, comme l'exige la loi." : "Si une atteinte crée un risque réel de préjudice grave, nous aviserons les personnes touchées et le Commissaire à la protection de la vie privée du Canada, comme l'exige la loi.") Notre <a asp-page="/Legal/InformationSecurity" asp-route-culture="fr">politique de sécurité de l'information</a> décrit ces mesures plus en détail.</p>
 
 <h2 class="h5">8. Vos droits</h2>
 @if (qc)

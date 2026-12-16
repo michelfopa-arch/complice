@@ -6,10 +6,10 @@
 <p>This policy explains what personal information Complice collects, why, who sees it, how long we keep it and how to reach us. @(qc ? "It follows Québec's Act respecting the protection of personal information in the private sector, as amended by Law 25, and Canada's federal privacy law (PIPEDA) where it applies." : "It follows Canada's federal privacy law for businesses (PIPEDA).")</p>
 
 <h2 class="h5">1. Who is responsible</h2>
-<p>@Legal.OperatorName("en") operates Complice and is responsible for the personal information described here. Our privacy contact answers questions and requests at @Legal.PrivacyEmail("en"), or by mail at @Legal.MailingAddress("en").</p>
+<p>@Legal.Identity("en"), is responsible for the personal information described here. Our privacy contact answers questions and requests by email at @Legal.PrivacyEmail("en"). We are reached by email only.</p>
 @if (qc)
 {
-    <p>As the Québec law provides, the person in charge of the protection of personal information is the person with the highest authority at @Legal.OperatorName("en"). They can be reached at the same address.</p>
+    <p>As the Québec law provides, the person in charge of the protection of personal information is the person with the highest authority in the business that operates Complice. They can be reached at the same address.</p>
 }
 <p>When a business enters information about its employees, the business decides why it is collected; we keep and process it on the business's behalf, as its service provider. Employees with questions about their information should ask their employer first; they can also write to us.</p>
 
@@ -85,8 +85,10 @@
     </tbody>
 </table>
 
+<p>How each kind of information is kept and then deleted is described in our <a asp-page="/Legal/DataRetention" asp-route-culture="en">data retention and disposal policy</a>.</p>
+
 <h2 class="h5">7. How we protect it</h2>
-<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords (or, if you choose, your Google or Microsoft account), and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. @(qc ? "We keep a register of confidentiality incidents. If an incident presents a risk of serious injury, we promptly notify the Commission d'accès à l'information and the people affected, as the law requires." : "If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.")</p>
+<p>Connections are encrypted (HTTPS). Each business's information is kept separate from the others by the database itself. Sign-in uses one-time codes instead of passwords (or, if you choose, your Google or Microsoft account), and signing links and calendar addresses are stored only in coded form. Access to the production systems is limited to the people who run Complice. @(qc ? "We keep a register of confidentiality incidents. If an incident presents a risk of serious injury, we promptly notify the Commission d'accès à l'information and the people affected, as the law requires." : "If a breach creates a real risk of significant harm, we will notify the people affected and the Privacy Commissioner of Canada, as the law requires.") Our <a asp-page="/Legal/InformationSecurity" asp-route-culture="en">information security policy</a> describes these measures in more detail.</p>
 
 <h2 class="h5">8. Your rights</h2>
 @if (qc)

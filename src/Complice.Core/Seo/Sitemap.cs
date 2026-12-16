@@ -45,7 +45,7 @@ public static class Sitemap
         "/for-business-support",
     ];
 
-    public static readonly string[] LegalPaths = ["/terms", "/privacy", "/disclaimer"];
+    public static readonly string[] LegalPaths = ["/terms", "/privacy", "/disclaimer", "/information-security", "/data-retention"];
 
     /// <summary>The public pages of a province's site.</summary>
     public static IReadOnlyList<SitemapPage> Pages(
