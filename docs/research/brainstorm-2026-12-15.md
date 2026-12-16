@@ -350,3 +350,30 @@ checker before anything is built.
   directories, firm websites, Lexpert or Chambers, lawyers publishing on Law 25 or small-business employment law),
   each with focus, languages, fixed-price offers if shown, legal tech experience and sources. Nobody is contacted
   and no owner details go to any site; the first contact is the owner's.
+- First search, 2026-12-15 (public pages only, nobody vetted or contacted):
+  - Ontario Access to Innovation: launched October 2021 as a five-year regulatory sandbox; legal technology
+    providers, including non-lawyers, offer legal services under Law Society oversight and reporting; good
+    performers can get a permanent permit; Willful and Doormat approved. Current status (ended, extended or
+    permanent) not confirmed: check first on lso.ca. Could answer the s. 1(6) risk.
+  - One national firm: Fasken publishes fixed-price packages for labour, employment and human rights (prices not
+    shown), has Montréal privacy and technology lawyers (Law 25, startups), offices in Québec and Ontario.
+  - Québec, to compare: Langlois (technology, privacy and data governance partner), Lavery (labour and employment);
+    privacy and technology lawyers also at BLG, McCarthy Tétrault, Davies, Dubé Latreille.
+  - Ontario, small employers: Achkar Law (workplace policies, flat-fee consultations; Toronto, Ottawa, BC),
+    Nelligan (Ottawa, employers).
+  - Cost signals (third-party estimates): harassment policy drafting about $1,000 to $3,500; review often $300 to
+    $600 an hour. A first review of our 10 templates, terms and Law 25 pages could plausibly be in the low tens of
+    thousands (extrapolation, not a quote); a fixed-price package caps it.
+  - Side findings: Silaws publishes on Québec small-business workplace policies (possible competitor, for Mary);
+    the Barreau du Québec publishes a Law 25 checklist and a start-up guide with the Jeune Barreau de Montréal.
+  - Paths: check Access to Innovation first (Ontario); one national firm for everything (simplest, costlier); or a
+    mid-size Québec firm plus a small-employer Ontario firm (cheaper); the owner's notary friend for Québec
+    non-contentious items. First step when the owner decides: ask 2 or 3 for a fixed-price offer.
+  - Sources: https://www.lawtimesnews.com/practice-areas/real-estate/ontario-regulator-approves-real-estate-legal-tech-firm-doormat-as-part-of-innovation-program/377793 ,
+    https://www.slaw.ca/2021/05/03/regulatory-innovation-with-a-legal-tech-sandbox/ ,
+    https://www.fasken.com/en/services/innovations/labour-employment-and-human-rights-fixed-price-packages ,
+    https://langlois.ca/en/?p=2873 , https://www.lavery.ca/en/legal-services-expertise/329-3-labour-and-employment.html ,
+    https://achkarlaw.com/employer-lawyer/workplace-policies/ ,
+    https://lawyerinfo.ca/guides/money-taxes-ip/how-much-does-it-cost-to-draft-a-workplace-harassment-policy-in-canada/ ,
+    https://silaws.com/workplace-policies-harassment-remote-ai-canada-2026-fr/ ,
+    https://cms.barreau.qc.ca/media/deknztxe/aide-memoire-loi-25.pdf
