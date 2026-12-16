@@ -88,4 +88,17 @@ public class QaLoopRound2Tests
             Assert.Matches(resx.Contains(".fr.") ? "Aucun courriel" : "Nothing is emailed", newHire);
         }
     }
+
+    /// <summary>LR2-01: the app runs in UTC on Azure; "today" is the Eastern date (OntarioClock), never the server's
+    /// date. The holiday pay tools took DateTime.Today: from 7 or 8 pm the default holiday skipped today's, and on
+    /// 31 December evening the list started at next year.</summary>
+    [Fact]
+    public void LR2_01_no_page_takes_the_server_date_for_today()
+    {
+        foreach (var (path, text) in Sources("Complice.Web").Concat(Sources("Complice.Core")))
+        {
+            if (path.EndsWith("OntarioClock.cs")) continue;
+            Assert.False(Regex.IsMatch(text, @"DateTime\.(Today|Now)\b"), $"{path} uses the server's date");
+        }
+    }
 }
