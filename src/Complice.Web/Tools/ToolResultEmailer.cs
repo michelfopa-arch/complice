@@ -168,6 +168,8 @@ public sealed partial class ToolResultEmailer(
     [GeneratedRegex(@"<[^>]+>")]
     private static partial Regex Tag();
 
-    [GeneratedRegex(@"\s+")]
+    // Quality loop round 1: "\s" also matches the non-breaking spaces French needs before ":" and inside « »,
+    // so the plain-text email lost them. Collapse every white space except those two.
+    [GeneratedRegex(@"[^\S  ]+")]
     private static partial Regex Spaces();
 }

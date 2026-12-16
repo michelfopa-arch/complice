@@ -40,6 +40,19 @@ public class QaLoopRound1Tests
     }
 
     /// <summary>LR1-02: the signing page of a closed business says so and offers nothing; "Ask for a new link" crashed.</summary>
+    /// <summary>LR1-04: the plain-text version of a tool result email keeps the non-breaking spaces of French
+    /// ("Source officielle :", « 6 à 9 »), and still collapses the other white space.</summary>
+    [Fact]
+    public void LR1_04_the_plain_text_tool_email_keeps_french_non_breaking_spaces()
+    {
+        var source = Web("Tools", "ToolResultEmailer.cs");
+        var match = Regex.Match(source, "\\[GeneratedRegex\\(@\"(?<p>[^\"]+)\"\\)\\]\\s*private static partial Regex Spaces\\(\\);");
+        Assert.True(match.Success, "Spaces() pattern not found");
+        var spaces = new Regex(match.Groups["p"].Value);
+        var line = "Source officielle :  « 6 à 9 »\t« x » !";
+        Assert.Equal("Source officielle : « 6 à 9 » « x » !", spaces.Replace(line, " "));
+    }
+
     [Fact]
     public void LR1_02_the_signing_page_of_a_closed_business_offers_nothing()
     {
