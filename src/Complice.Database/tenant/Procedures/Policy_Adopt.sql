@@ -85,6 +85,8 @@ BEGIN
     DECLARE @Same INT;
     SELECT TOP (1) @Same = CASE WHEN ap.[TemplateVersionId] = @TemplateVersionId AND ap.[ValuesJson] = @ValuesJson
                                      AND ap.[AdoptedOn] = @AdoptedOn AND ap.[AdoptedByUserId] = @ActorUserId
+                                     AND (ap.[ContentHashEn] = @ContentHashEn OR (ap.[ContentHashEn] IS NULL AND @ContentHashEn IS NULL))
+                                     AND (ap.[ContentHashFr] = @ContentHashFr OR (ap.[ContentHashFr] IS NULL AND @ContentHashFr IS NULL))
                                      AND ap.[AdoptedUtc] >= COALESCE(DATEADD(SECOND, -1, @FormOpenedUtc), DATEADD(SECOND, -60, SYSUTCDATETIME()))
                                 THEN ap.[AdoptedPolicyId] END
     FROM [tenant].[AdoptedPolicy] ap
