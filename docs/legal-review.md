@@ -63,6 +63,28 @@ same day): to check.** Nothing below comes from a legal source; no official text
 - **Check:** (1) the exact address and the English page; (2) whether the attestation has a validity period the app
   should show (not on this page; from memory it is short, so we record no expiry unless the owner types one); (3) the
   wording of the planned sentence in both languages.
+- **Shipped (developer, round 3, roadmap #104; branch of 2026-12-16): to check.** Subcontractors page, under « Ajouter
+  un autre document » / "Add another document", documents the owner chooses to keep; none is said to be required, each
+  shows for a subcontractor only once one is on file, the expiry date is optional, typed by the owner, never suggested.
+  - **Revenu Québec attestation (Québec site only).** FR: « Selon la page de Revenu Québec : « L'attestation de Revenu
+    Québec est requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et
+    celui de l'entretien d'édifices publics. » Vérifiez-la avec l'hyperlien inclus dans l'attestation. » Link text
+    « Revenu Québec : Attestation de Revenu Québec ». EN (our translation, said so): "Translation of Revenu Québec's
+    page (in French): “The Revenu Québec attestation is required for certain contracts in certain sectors of activity,
+    such as the construction sector and that of the maintenance of public buildings.” Check it with the link inside the
+    attestation." Link text "Revenu Québec: Attestation de Revenu Québec (in French)".
+  - **English page not confirmed:** revenuquebec.ca refuses automated reading, so both languages link the French page
+    above (address still inferred from the breadcrumb). Legal checker: confirm the French address and, if an English
+    page exists, give its address to link it from the English site.
+  - **Both provinces, no legal statement:** "Certificate of liability insurance" / « Certificat d'assurance
+    responsabilité » ("A certificate from the subcontractor's insurer, if you choose to ask for one."); "Licence or
+    permit" / « Licence ou permis », example "an RBQ licence" / « une licence de la RBQ » (Québec) and "a trade or
+    municipal licence" / « une licence de métier ou un permis municipal » (Ontario); "Other document" / « Autre
+    document », named by the owner. Intro of the form: "Keep other documents you choose to ask this subcontractor for.
+    Complice does not say which ones your contract requires." Expiry hint: "The expiry date is optional: Complice
+    suggests none. Type the one shown on the document to follow it and get the reminder email."
+  - **Check:** (1) the French address and any English page; (2) the English translation of the sentence; (3) that
+    "licence de la RBQ" as an example reads as an example only, not as a statement that a subcontractor needs one.
 
 ## Legal checker pass on the 2026-12-16 items (2026-12-16, afternoon)
 

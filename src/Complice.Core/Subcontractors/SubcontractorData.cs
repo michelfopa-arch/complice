@@ -8,26 +8,42 @@ using Microsoft.Data.SqlClient;
 namespace Complice.Core.Subcontractors;
 
 /// <summary>
-/// A kind of official document a business keeps for a subcontractor (roadmap #101), in its province only. The links and
-/// the expiry rule come from the official pages read on 2026-12-16 (docs/legal/subcontractor-documents-2026-12-16.md).
-/// <paramref name="LinkEn"/>/<paramref name="LinkFr"/>: where to get or check the document. <paramref name="SourceEn"/>/
-/// <paramref name="SourceFr"/>: the official page that says what it is for. <paramref name="HasExpiryRule"/>: the
-/// source gives a validity, so the expiry date is filled in for the owner (WSIB only).
+/// A kind of document a business keeps for a subcontractor (roadmap #101, #104). The links and the expiry rule come
+/// from the official pages read on 2026-12-16 (docs/legal/subcontractor-documents-2026-12-16.md).
+/// <paramref name="JurisdictionCode"/>: the province it belongs to, or null for both. <paramref name="LinkEn"/>/
+/// <paramref name="LinkFr"/>: where to get or check the document (null: none). <paramref name="SourceEn"/>/
+/// <paramref name="SourceFr"/>: the official page that says what it is for (null: no legal statement is made).
+/// <paramref name="HasExpiryRule"/>: the source gives a validity, so the expiry date is filled in for the owner (WSIB
+/// only). <paramref name="IsOptional"/>: a kind the owner chooses to keep (#104); the app never says it is required,
+/// and it shows for a subcontractor only once one is on file. <paramref name="NeedsLabel"/>: the owner names it ("other").
 /// </summary>
 public sealed record SubcontractorDocumentKind(
-    string Code, string JurisdictionCode, string LinkEn, string LinkFr, string SourceEn, string SourceFr, bool HasExpiryRule)
+    string Code, string? JurisdictionCode, string? LinkEn, string? LinkFr, string? SourceEn, string? SourceFr, bool HasExpiryRule,
+    bool IsOptional = false, bool NeedsLabel = false)
 {
-    public string Link(string culture) => culture == "fr" ? LinkFr : LinkEn;
-    public string Source(string culture) => culture == "fr" ? SourceFr : SourceEn;
+    public string? Link(string culture) => culture == "fr" ? LinkFr : LinkEn;
+    public string? Source(string culture) => culture == "fr" ? SourceFr : SourceEn;
+    public bool AppliesTo(string jurisdictionCode) => JurisdictionCode is null || JurisdictionCode == jurisdictionCode;
 }
 
 public static class SubcontractorDocuments
 {
     public const string CnesstAttestation = "cnesst_attestation";
     public const string WsibClearance = "wsib_clearance";
+    public const string RqAttestation = "rq_attestation";
+    public const string LiabilityInsurance = "liability_insurance";
+    public const string Licence = "licence";
+    public const string Other = "other";
 
-    /// <summary>The CNESST pages are the same in both languages: the publisher has no English page. The Revenu Québec
-    /// attestation is left out until its official page is read (it refused automated reading on 2026-12-16).</summary>
+    /// <summary>The longest name the owner may give an "other" document.</summary>
+    public const int LabelMaxLength = 100;
+
+    /// <summary>Revenu Québec's page on its attestation, read by the owner on 2026-12-16 (the site refuses automated
+    /// reading). French only: the English address could not be confirmed, so both languages link the French page.</summary>
+    public const string RqAttestationPage = "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/";
+
+    /// <summary>The official kind of each province first, then the kinds the owner chooses to keep (#104). The CNESST
+    /// pages are the same in both languages: the publisher has no English page.</summary>
     public static readonly IReadOnlyList<SubcontractorDocumentKind> Kinds =
     [
         new(CnesstAttestation, "QC",
@@ -42,11 +58,23 @@ public static class SubcontractorDocuments
             "https://www.wsib.ca/en/businesses/premiums-and-payment/clearances",
             "https://www.wsib.ca/fr/entreprises/primes-et-paiement/certificats-decharge",
             HasExpiryRule: true),
+        new(RqAttestation, "QC", null, null, RqAttestationPage, RqAttestationPage, HasExpiryRule: false, IsOptional: true),
+        new(LiabilityInsurance, null, null, null, null, null, HasExpiryRule: false, IsOptional: true),
+        new(Licence, null, null, null, null, null, HasExpiryRule: false, IsOptional: true),
+        new(Other, null, null, null, null, null, HasExpiryRule: false, IsOptional: true, NeedsLabel: true),
     ];
 
     /// <summary>The kinds that apply to a business of this province, in the order the page lists them.</summary>
     public static IReadOnlyList<SubcontractorDocumentKind> For(string jurisdictionCode) =>
-        Kinds.Where(k => k.JurisdictionCode == jurisdictionCode).ToList();
+        Kinds.Where(k => k.AppliesTo(jurisdictionCode)).ToList();
+
+    /// <summary>The kinds the owner may choose to add for a subcontractor of this province ("Add another document").</summary>
+    public static IReadOnlyList<SubcontractorDocumentKind> Optional(string jurisdictionCode) =>
+        For(jurisdictionCode).Where(k => k.IsOptional).ToList();
+
+    /// <summary>The owner's name for an "other" document, trimmed and cut to its length; null for the other kinds.</summary>
+    public static string? CleanLabel(string code, string? label) =>
+        code == Other && label?.Trim() is { Length: > 0 } v ? v[..Math.Min(v.Length, LabelMaxLength)] : null;
 
     public static SubcontractorDocumentKind? Find(string? code) => Kinds.FirstOrDefault(k => k.Code == code);
 
@@ -71,6 +99,10 @@ public static class SubcontractorDocuments
     /// <summary>The owner's reminder email goes this many days before the expiry date.</summary>
     public const int ReminderDays = 14;
 
+    /// <summary>The two notices about a document with an expiry date: 14 days before, and on the day it expires.</summary>
+    public const string NoticeExpiring = "expiring";
+    public const string NoticeExpired = "expired";
+
     /// <summary>Where the latest document of a kind stands. No document: missing; no expiry date: valid.</summary>
     public static SubcontractorDocState State(SubcontractorDocument? latest, DateOnly today)
     {
@@ -81,18 +113,36 @@ public static class SubcontractorDocuments
         return end <= today.AddDays(SoonDays) ? SubcontractorDocState.ExpiringSoon : SubcontractorDocState.Valid;
     }
 
-    /// <summary>For each listed subcontractor, each kind of its province with its latest document and state.</summary>
+    /// <summary>
+    /// For each listed subcontractor: the official kind of its province, always, then each kind the owner chose to keep
+    /// that has a document on file ("other": one entry per name, by name), each with its latest document and state.
+    /// A kind with no document on file is not listed and does not count (#104).
+    /// </summary>
     public static IReadOnlyList<SubcontractorStatus> Status(
         string jurisdictionCode, IEnumerable<Subcontractor> subcontractors, IEnumerable<SubcontractorDocument> documents, DateOnly today)
     {
         var kinds = For(jurisdictionCode);
-        var byKind = documents.ToLookup(d => (d.ContractorId, d.DocTypeCode));
-        return subcontractors.Select(s => new SubcontractorStatus(s, kinds.Select(k =>
+        var byContractor = documents.ToLookup(d => d.ContractorId);
+        return subcontractors.Select(s =>
         {
-            var all = byKind[(s.ContractorId, k.Code)].OrderByDescending(d => d.ObtainedOn).ThenByDescending(d => d.ContractorDocumentId).ToList();
-            var latest = all.FirstOrDefault();
-            return new SubcontractorKindStatus(k, latest, State(latest, today), all);
-        }).ToList())).ToList();
+            var docs = byContractor[s.ContractorId].ToList();
+            var items = new List<SubcontractorKindStatus>();
+            foreach (var k in kinds)
+            {
+                var groups = docs.Where(d => d.DocTypeCode == k.Code)
+                    .GroupBy(d => k.NeedsLabel ? d.Label ?? "" : "", StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(g => g.Key, StringComparer.CurrentCultureIgnoreCase)
+                    .Select(g => g.OrderByDescending(d => d.ObtainedOn).ThenByDescending(d => d.ContractorDocumentId).ToList())
+                    .ToList();
+                if (groups.Count == 0 && !k.IsOptional) groups.Add([]);
+                foreach (var all in groups)
+                {
+                    var latest = all.FirstOrDefault();
+                    items.Add(new SubcontractorKindStatus(k, latest, State(latest, today), all) { Label = k.NeedsLabel ? latest?.Label : null });
+                }
+            }
+            return new SubcontractorStatus(s, items);
+        }).ToList();
     }
 }
 
@@ -112,6 +162,8 @@ public sealed record SubcontractorDocument
     public int ContractorDocumentId { get; init; }
     public int ContractorId { get; init; }
     public string DocTypeCode { get; init; } = "";
+    /// <summary>The owner's name for an "other" document; null for the other kinds.</summary>
+    public string? Label { get; init; }
     public DateTime ObtainedOn { get; init; }
     public DateTime? ExpiresOn { get; init; }
     /// <summary>The file's name, when one was uploaded.</summary>
@@ -123,7 +175,11 @@ public sealed record SubcontractorDocument
 
 /// <param name="Documents">Every document of this kind on file, latest first.</param>
 public sealed record SubcontractorKindStatus(
-    SubcontractorDocumentKind Kind, SubcontractorDocument? Latest, SubcontractorDocState State, IReadOnlyList<SubcontractorDocument> Documents);
+    SubcontractorDocumentKind Kind, SubcontractorDocument? Latest, SubcontractorDocState State, IReadOnlyList<SubcontractorDocument> Documents)
+{
+    /// <summary>The owner's name for an "other" document; null for the other kinds.</summary>
+    public string? Label { get; init; }
+}
 
 public sealed record SubcontractorStatus(Subcontractor Subcontractor, IReadOnlyList<SubcontractorKindStatus> Kinds);
 
@@ -142,19 +198,23 @@ public sealed record SubcontractorFile(string FileKey, string FileName, string C
 
 /// <param name="ExpiresOn">Null: no expiry date.</param>
 /// <param name="File">The uploaded file, already saved in the file store.</param>
+/// <param name="Label">The owner's name for an "other" document (required there).</param>
 public sealed record NewSubcontractorDocument(
-    int ContractorId, string DocTypeCode, DateOnly ObtainedOn, DateOnly? ExpiresOn, SubcontractorFile? File);
+    int ContractorId, string DocTypeCode, DateOnly ObtainedOn, DateOnly? ExpiresOn, SubcontractorFile? File, string? Label = null);
 
 public enum SubcontractorResultStatus { Saved, NameRequired, NotFound, InvalidKind, InvalidDate, InvalidExpiry, PlanRequired }
 
 public sealed record SubcontractorResult(SubcontractorResultStatus Status, int? Id = null, bool Replaced = false);
 
-/// <summary>A document due for the owner's reminder, 14 days before it expires.</summary>
+/// <summary>A document due for the owner's reminder, 14 days before it expires, or for the final notice the day it expires.</summary>
 public sealed record SubcontractorReminderItem
 {
+    /// <summary><see cref="SubcontractorDocuments.NoticeExpiring"/> or <see cref="SubcontractorDocuments.NoticeExpired"/>.</summary>
+    public string Notice { get; init; } = SubcontractorDocuments.NoticeExpiring;
     public int ContractorDocumentId { get; init; }
     public string ContractorName { get; init; } = "";
     public string DocTypeCode { get; init; } = "";
+    public string? Label { get; init; }
     public DateTime ObtainedOn { get; init; }
     public DateTime ExpiresOn { get; init; }
 }
@@ -231,6 +291,7 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
                 document.File?.FileKey,
                 document.File?.FileName,
                 document.File?.ContentType,
+                Label = SubcontractorDocuments.CleanLabel(document.DocTypeCode, document.Label),
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new SubcontractorResult(SubcontractorResultStatus.Saved, row.Id, row.Replaced);
         });
@@ -253,7 +314,7 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
-    /// <summary>Businesses with a document expiring within 14 days whose reminder was not sent.</summary>
+    /// <summary>Businesses with a document expiring within 14 days whose reminder was not sent, or expired today whose final notice was not sent.</summary>
     public async Task<IReadOnlyList<int>> ListRemindersDueAsync(DateOnly? today = null, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
@@ -275,16 +336,17 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
 
     /// <summary>
     /// Records the documents reminded and queues the emails ([] when reminders are off). Null when another run already
-    /// recorded one of them: the reminder is never sent twice.
+    /// recorded one of them: the reminder is never sent twice. <paramref name="notice"/>: which of the two notices
+    /// (<see cref="SubcontractorDocuments.NoticeExpiring"/>, <see cref="SubcontractorDocuments.NoticeExpired"/>).
     /// </summary>
     public async Task<int?> RecordReminderAsync(
         int tenantId, string? jurisdictionCode, IReadOnlyCollection<int> documentIds, IEnumerable<ReminderEmail> emails,
-        DateTime? nowUtc = null, CancellationToken cancellationToken = default)
+        DateTime? nowUtc = null, CancellationToken cancellationToken = default, string notice = SubcontractorDocuments.NoticeExpiring)
     {
         var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody, unsubscribe = e.UnsubscribeUrl }));
         await using var connection = await connections.OpenAsync(cancellationToken);
         var queued = await connection.QuerySingleAsync<int>(new CommandDefinition("ops.ContractorReminder_Record",
-            new { TenantId = tenantId, JurisdictionCode = jurisdictionCode, DocumentIdsJson = JsonSerializer.Serialize(documentIds), EmailsJson = json, Now = nowUtc },
+            new { TenantId = tenantId, JurisdictionCode = jurisdictionCode, DocumentIdsJson = JsonSerializer.Serialize(documentIds), EmailsJson = json, Now = nowUtc, Notice = notice },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         return queued < 0 ? null : queued;
     }

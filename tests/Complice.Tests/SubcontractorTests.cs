@@ -14,23 +14,68 @@ public class SubcontractorRuleTests
 {
     private static readonly DateOnly Today = new(2026, 12, 16);
 
-    private static SubcontractorDocument Doc(int id, int sub, string code, DateOnly obtained, DateOnly? expires = null) => new()
+    private static SubcontractorDocument Doc(int id, int sub, string code, DateOnly obtained, DateOnly? expires = null, string? label = null) => new()
     {
-        ContractorDocumentId = id, ContractorId = sub, DocTypeCode = code,
+        ContractorDocumentId = id, ContractorId = sub, DocTypeCode = code, Label = label,
         ObtainedOn = obtained.ToDateTime(TimeOnly.MinValue), ExpiresOn = expires?.ToDateTime(TimeOnly.MinValue),
     };
 
     [Fact]
     public void Each_province_gets_only_its_own_documents_and_official_links()
     {
-        Assert.Equal(["cnesst_attestation"], SubcontractorDocuments.For("QC").Select(k => k.Code));
-        Assert.Equal(["wsib_clearance"], SubcontractorDocuments.For("ON").Select(k => k.Code));
+        // The official kind first, then the kinds the owner chooses to keep (roadmap #104); Revenu Québec's in Québec only.
+        Assert.Equal(["cnesst_attestation", "rq_attestation", "liability_insurance", "licence", "other"], SubcontractorDocuments.For("QC").Select(k => k.Code));
+        Assert.Equal(["wsib_clearance", "liability_insurance", "licence", "other"], SubcontractorDocuments.For("ON").Select(k => k.Code));
+        Assert.Equal(["liability_insurance", "licence", "other"], SubcontractorDocuments.Optional("ON").Select(k => k.Code));
+        Assert.Equal(["rq_attestation", "liability_insurance", "licence", "other"], SubcontractorDocuments.Optional("QC").Select(k => k.Code));
         foreach (var kind in SubcontractorDocuments.For("QC"))
-            foreach (var url in new[] { kind.LinkEn, kind.LinkFr, kind.SourceEn, kind.SourceFr })
-                Assert.Matches(@"^https://www\.(cnesst\.gouv\.qc\.ca)/", url);   // never an Ontario source
-        foreach (var url in SubcontractorDocuments.For("ON").SelectMany(k => new[] { k.LinkEn, k.LinkFr, k.SourceEn, k.SourceFr }))
+            foreach (var url in new[] { kind.LinkEn, kind.LinkFr, kind.SourceEn, kind.SourceFr }.OfType<string>())
+                Assert.Matches(@"^https://www\.(cnesst\.gouv\.qc\.ca|revenuquebec\.ca/fr/)", url);   // never an Ontario source
+        foreach (var url in SubcontractorDocuments.For("ON").SelectMany(k => new[] { k.LinkEn, k.LinkFr, k.SourceEn, k.SourceFr }).OfType<string>())
             Assert.Matches(@"^https://(www|clearances)\.wsib\.ca/", url);
         Assert.Contains("lang=fr", SubcontractorDocuments.Find("wsib_clearance")!.LinkFr);
+        // Only Revenu Québec's page backs a statement among the optional kinds; the others make none and link nowhere.
+        Assert.Equal(SubcontractorDocuments.RqAttestationPage, SubcontractorDocuments.Find("rq_attestation")!.Source("en"));
+        Assert.All(new[] { "liability_insurance", "licence", "other" }.Select(c => SubcontractorDocuments.Find(c)!),
+            k => Assert.Equal((null, null, null, null), (k.LinkEn, k.LinkFr, k.SourceEn, k.SourceFr)));
+        Assert.True(SubcontractorDocuments.Find("other")!.NeedsLabel);
+        Assert.All(SubcontractorDocuments.Kinds.Where(k => k.IsOptional), k => Assert.Null(SubcontractorDocuments.DefaultExpiry(k.Code, Today)));
+    }
+
+    [Fact]
+    public void Only_an_other_document_keeps_a_name_trimmed_to_100_characters()
+    {
+        Assert.Equal("Bond", SubcontractorDocuments.CleanLabel("other", "  Bond "));
+        Assert.Null(SubcontractorDocuments.CleanLabel("other", "   "));
+        Assert.Null(SubcontractorDocuments.CleanLabel("licence", "RBQ"));
+        Assert.Equal(100, SubcontractorDocuments.CleanLabel("other", new string('x', 150))!.Length);
+    }
+
+    [Fact]
+    public void An_optional_kind_shows_and_counts_only_once_a_document_is_on_file_and_other_documents_go_by_name()
+    {
+        var subs = new[] { new Subcontractor { ContractorId = 1, Name = "Ann Cleaning" }, new Subcontractor { ContractorId = 2, Name = "Bo Snow" } };
+        var docs = new[]
+        {
+            Doc(1, 1, "liability_insurance", Today.AddDays(-300), Today.AddDays(-1)),
+            Doc(2, 1, "other", Today.AddDays(-10), label: "Bond"),
+            Doc(3, 1, "other", Today.AddDays(-5), Today.AddDays(10), label: "Site safety card"),
+            Doc(4, 1, "other", Today.AddDays(-2), label: "bond"),
+            Doc(5, 1, "rq_attestation", Today),   // a Québec kind in an Ontario list: never shown there
+        };
+        var snapshot = new SubcontractorSnapshot(SubcontractorDocuments.Status("ON", subs, docs, Today));
+
+        var ann = snapshot.Rows[0].Kinds;
+        Assert.Equal(["wsib_clearance", "liability_insurance", "other", "other"], ann.Select(k => k.Kind.Code));
+        Assert.Equal([SubcontractorDocState.Missing, SubcontractorDocState.Expired, SubcontractorDocState.Valid, SubcontractorDocState.ExpiringSoon], ann.Select(k => k.State));
+        Assert.Equal([null, null, "bond", "Site safety card"], ann.Select(k => k.Label));
+        Assert.Equal((4, 2), (ann[2].Latest!.ContractorDocumentId, ann[2].Documents.Count));   // same name, any case: one entry
+        Assert.Equal(["wsib_clearance"], snapshot.Rows[1].Kinds.Select(k => k.Kind.Code));   // nothing on file: the official kind only
+        Assert.Equal((1, 1), (snapshot.Expired, snapshot.ExpiringSoon));
+
+        var quebec = SubcontractorDocuments.Status("QC", subs, docs, Today)[0].Kinds;
+        Assert.Equal(["cnesst_attestation", "rq_attestation", "liability_insurance", "other", "other"], quebec.Select(k => k.Kind.Code));
+        Assert.Equal(SubcontractorDocState.Valid, quebec[1].State);   // no expiry typed: on file
     }
 
     [Fact]
@@ -211,13 +256,56 @@ public class SubcontractorDataTests : IAsyncLifetime
         Assert.Equal(SubcontractorResultStatus.InvalidKind, (await DocAsync(user, tenant, sub, "wsib_clearance", Today)).Status);
         Assert.Equal(SubcontractorResultStatus.InvalidDate, (await DocAsync(user, tenant, sub, "cnesst_attestation", Today.AddDays(1))).Status);
         Assert.Equal(SubcontractorResultStatus.InvalidExpiry, (await DocAsync(user, tenant, sub, "cnesst_attestation", Today, Today)).Status);
-        Assert.Equal(SubcontractorResultStatus.InvalidKind, (await DocAsync(user, tenant, sub, "rq_attestation", Today)).Status);   // left out until its page is read
         Assert.Equal(SubcontractorResultStatus.Saved, (await DocAsync(user, tenant, sub, "cnesst_attestation", Today)).Status);
         Assert.Equal(SubcontractorResultStatus.NameRequired, (await _data.AddAsync(tenant, user, "  ", null, null)).Status);
 
         var row = Assert.Single((await _data.SnapshotAsync(tenant, "QC", Today)).Rows);
         Assert.Equal([SubcontractorDocState.Valid], row.Kinds.Select(k => k.State));
         Assert.Equal(("ann@example.com", "123456"), (row.Subcontractor.ContactEmail, row.Subcontractor.AccountNumber));
+    }
+
+    [Fact]
+    public async Task Optional_documents_are_kept_in_their_province_and_other_ones_need_a_name()
+    {
+        var (qcUser, qc) = await BusinessAsync("QC");
+        var (onUser, on) = await BusinessAsync("ON");
+        var qcSub = await SubcontractorAsync(qcUser, qc);
+        var onSub = await SubcontractorAsync(onUser, on);
+
+        Assert.Equal(SubcontractorResultStatus.Saved, (await DocAsync(qcUser, qc, qcSub, "rq_attestation", Today)).Status);
+        Assert.Equal(SubcontractorResultStatus.InvalidKind, (await DocAsync(onUser, on, onSub, "rq_attestation", Today)).Status);   // Québec only
+        foreach (var code in new[] { "liability_insurance", "licence" })
+        {
+            Assert.Equal(SubcontractorResultStatus.Saved, (await DocAsync(qcUser, qc, qcSub, code, Today, Today.AddDays(200))).Status);
+            Assert.Equal(SubcontractorResultStatus.Saved, (await DocAsync(onUser, on, onSub, code, Today)).Status);
+        }
+        Assert.Equal(SubcontractorResultStatus.InvalidKind, (await _data.AddDocumentAsync(on, onUser, new NewSubcontractorDocument(onSub, "other", Today, null, null, "  "))).Status);
+        Assert.Equal(SubcontractorResultStatus.InvalidKind, (await DocAsync(onUser, on, onSub, "bond", Today)).Status);
+
+        // An "other" document replaces only an earlier one of the same name; another kind never keeps a name.
+        var bond = await _data.AddDocumentAsync(on, onUser, new NewSubcontractorDocument(onSub, "other", Today.AddDays(-30), null, null, "Bond"));
+        var card = await _data.AddDocumentAsync(on, onUser, new NewSubcontractorDocument(onSub, "other", Today, Today.AddDays(5), null, "Site safety card"));
+        var bond2 = await _data.AddDocumentAsync(on, onUser, new NewSubcontractorDocument(onSub, "other", Today, null, null, " Bond "));
+        var licence = await _data.AddDocumentAsync(on, onUser, new NewSubcontractorDocument(onSub, "licence", Today, null, null, "ignored"));
+        Assert.Equal((false, false, true, true), (bond.Replaced, card.Replaced, bond2.Replaced, licence.Replaced));
+
+        var (_, documents) = await _data.ListAsync(on);
+        Assert.Equal(["Bond", "Bond", "Site safety card"], documents.Where(d => d.DocTypeCode == "other").Select(d => d.Label!).Order());
+        Assert.All(documents.Where(d => d.DocTypeCode != "other"), d => Assert.Null(d.Label));
+        var kinds = Assert.Single((await _data.SnapshotAsync(on, "ON", Today)).Rows).Kinds;
+        Assert.Equal(["wsib_clearance", "liability_insurance", "licence", "other", "other"], kinds.Select(k => k.Kind.Code));
+        Assert.Contains($"contractor.document_replaced other Bond {Today:yyyy-MM-dd}", await JournalAsync(on));
+
+        // The reminder goes for an optional document with an expiry date, with its name.
+        var item = Assert.Single((await _data.NextReminderAsync(on, Today)).Items);
+        Assert.Equal((card.Id!.Value, "other", "Site safety card"), (item.ContractorDocumentId, item.DocTypeCode, item.Label));
+
+        // The table refuses an "other" document with no name, and a name on another kind.
+        await using var connection = await Connections.OpenForTenantAsync(on);
+        foreach (var (code, label) in new[] { ("other", (string?)null), ("licence", "x") })
+            await Assert.ThrowsAsync<Microsoft.Data.SqlClient.SqlException>(() => connection.ExecuteAsync(
+                "INSERT INTO tenant.ContractorDocument (TenantId, ContractorId, DocTypeCode, Label, ObtainedOn, RecordedByUserId) VALUES (@On, @Sub, @Code, @Label, @Today, @User)",
+                new { On = on, Sub = onSub, Code = code, Label = label, Today = Today.ToDateTime(TimeOnly.MinValue), User = onUser }));
     }
 
     [Fact]
@@ -272,14 +360,81 @@ public class SubcontractorDataTests : IAsyncLifetime
         Assert.Empty((await _data.NextReminderAsync(tenant, Today.AddDays(26))).Items);
         Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(26)));
 
-        // Expired documents and removed subcontractors are not reminded.
-        Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(40)));
+        // Expired documents (past the final notice's days) and removed subcontractors are not reminded.
+        Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(43)));
         var other = await SubcontractorAsync(user, tenant, "Bo Snow");
         await DocAsync(user, tenant, other, "wsib_clearance", Today, Today.AddDays(10));
         Assert.Contains(tenant, await _data.ListRemindersDueAsync(Today));
         Assert.True(await _data.RemoveAsync(tenant, user, other));
         Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today));
         Assert.DoesNotContain((await _data.SnapshotAsync(tenant, "ON", Today)).Rows, r => r.Subcontractor.Name == "Bo Snow");
+    }
+
+    private static async Task<ReminderEmail> OwnerEmailAsync(int userId)
+    {
+        await using var connection = await Connections.OpenAsync();
+        var owner = await connection.QuerySingleAsync<string>("SELECT Email FROM auth.AppUser WHERE UserId = @UserId", new { UserId = userId });
+        return new ReminderEmail(owner, "Subject", "<p>Html</p>", "Text");
+    }
+
+    [Fact]
+    public async Task The_final_notice_goes_once_on_the_expiry_day_recorded_apart_from_the_14_day_reminder()
+    {
+        var (user, tenant) = await BusinessAsync("ON");
+        var sub = await SubcontractorAsync(user, tenant);
+        var licence = (await DocAsync(user, tenant, sub, "licence", Today, Today.AddDays(20))).Id!.Value;   // a new kind too
+        var email = await OwnerEmailAsync(user);
+
+        var soon = Assert.Single((await _data.NextReminderAsync(tenant, Today.AddDays(6))).Items);
+        Assert.Equal((licence, SubcontractorDocuments.NoticeExpiring), (soon.ContractorDocumentId, soon.Notice));
+        Assert.Equal(1, await _data.RecordReminderAsync(tenant, "ON", [licence], [email]));
+        Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(19)));
+
+        // The day it expires: the final notice, recorded on its own, once.
+        Assert.Contains(tenant, await _data.ListRemindersDueAsync(Today.AddDays(20)));
+        var final = Assert.Single((await _data.NextReminderAsync(tenant, Today.AddDays(20))).Items);
+        Assert.Equal((licence, SubcontractorDocuments.NoticeExpired), (final.ContractorDocumentId, final.Notice));
+        Assert.Null(await _data.RecordReminderAsync(tenant, "ON", [licence], [email]));   // the 14-day one is done
+        Assert.Equal(1, await _data.RecordReminderAsync(tenant, "ON", [licence], [email], notice: SubcontractorDocuments.NoticeExpired));
+        Assert.Null(await _data.RecordReminderAsync(tenant, "ON", [licence], [email], notice: SubcontractorDocuments.NoticeExpired));
+        Assert.Empty((await _data.NextReminderAsync(tenant, Today.AddDays(20))).Items);
+        Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(21)));
+        await using (var connection = await Connections.OpenAsync())
+            Assert.Equal(2, await connection.ExecuteScalarAsync<int>(
+                "SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @To AND Subject = 'Subject'", new { email.To }));
+    }
+
+    [Fact]
+    public async Task A_missed_run_still_sends_the_final_notice_for_two_days_and_an_already_expired_document_gets_none()
+    {
+        var (user, tenant) = await BusinessAsync("ON");
+        var sub = await SubcontractorAsync(user, tenant);
+        var clearance = (await DocAsync(user, tenant, sub, "wsib_clearance", Today, Today.AddDays(30))).Id!.Value;
+        Assert.Equal([clearance], (await _data.NextReminderAsync(tenant, Today.AddDays(32))).Items.Select(i => i.ContractorDocumentId));
+        Assert.DoesNotContain(tenant, await _data.ListRemindersDueAsync(Today.AddDays(33)));
+
+        var (user2, tenant2) = await BusinessAsync("QC");
+        var sub2 = await SubcontractorAsync(user2, tenant2);
+        await DocAsync(user2, tenant2, sub2, "rq_attestation", Today.AddDays(-100), Today);   // entered on its end date
+        await DocAsync(user2, tenant2, sub2, "other", Today.AddDays(-100), Today.AddDays(-1));
+        Assert.DoesNotContain(tenant2, await _data.ListRemindersDueAsync(Today));
+        Assert.Empty((await _data.NextReminderAsync(tenant2, Today)).Items);
+    }
+
+    [Fact]
+    public async Task A_newer_document_of_the_same_kind_cancels_both_notices_of_the_earlier_one()
+    {
+        var (user, tenant) = await BusinessAsync("ON");
+        var sub = await SubcontractorAsync(user, tenant);
+        await _data.AddDocumentAsync(tenant, user, new NewSubcontractorDocument(sub, "other", Today.AddDays(-300), Today.AddDays(10), null, "Bond"));
+        var card = (await _data.AddDocumentAsync(tenant, user, new NewSubcontractorDocument(sub, "other", Today, Today.AddDays(10), null, "Site card"))).Id!.Value;
+        Assert.Equal(2, (await _data.NextReminderAsync(tenant, Today)).Items.Count);
+
+        // A newer bond: the earlier one gets neither the 14-day reminder nor the final notice; the card, another name, still does.
+        await _data.AddDocumentAsync(tenant, user, new NewSubcontractorDocument(sub, "other", Today, Today.AddDays(200), null, "bond"));
+        Assert.Equal([card], (await _data.NextReminderAsync(tenant, Today)).Items.Select(i => i.ContractorDocumentId));
+        Assert.Equal([(card, SubcontractorDocuments.NoticeExpired)],
+            (await _data.NextReminderAsync(tenant, Today.AddDays(10))).Items.Select(i => (i.ContractorDocumentId, i.Notice)));
     }
 
     [Fact]

@@ -2078,7 +2078,9 @@ step('Training on a phone', async () => {
 
 // Roadmap #101: subcontractor documents. Ontario: the WSIB clearance only, its expiry filled in (at most 90 days),
 // the official WSIB page linked, the file kept, an expired clearance on the dashboard and in the binder; on a phone
-// nothing goes past the right edge. Québec: the CNESST attestation (Revenu Québec's is left out until its official page is read), no Ontario wording.
+// nothing goes past the right edge. Québec: the CNESST attestation, no Ontario wording. Roadmap #104: the documents the
+// owner chooses to keep, under "Add another document", shown once one is on file, never said to be required; the
+// Revenu Québec attestation on the Québec site only, with Revenu Québec's sentence and link.
 step('Subcontractor documents with an expiry date', async () => {
   // From 1200 px the page is reached from the staff list (the French menu row is full); in the folded menu it is listed.
   const page = await open(owner.context, '/en/app/employees');
@@ -2095,7 +2097,7 @@ step('Subcontractor documents with an expiry date', async () => {
   check(text.includes('WSIB clearance certificate') && !text.includes('CNESST'), `the Ontario documents are not the WSIB clearance only: ${text}`);
   check((await section.locator('[data-official-link]').getAttribute('href')).startsWith('https://clearances.wsib.ca/'), 'the clearance does not link to the WSIB');
   check(text.includes('No document'), 'a subcontractor without a clearance does not say "No document"');
-  const form = section.locator('form[action*="handler=Document"]');
+  const form = section.locator('[data-doc] form[action*="handler=Document"]');
   const expiry = await form.locator('input[name=ExpiresOn]').inputValue();
   const days = (Date.parse(expiry) - Date.parse(today)) / 86400000;
   check(days > 0 && days <= 90, `the clearance's expiry is not filled in within 90 days: "${expiry}"`);
@@ -2109,11 +2111,41 @@ step('Subcontractor documents with an expiry date', async () => {
   const body = await (await fetchAs(owner.context, await file.getAttribute('href'))).body();
   check(body.subarray(0, 5).toString() === '%PDF-', 'the clearance that comes back is not the PDF that was sent');
 
+  // Documents the owner chooses to keep (#104): Ontario offers no Revenu Québec attestation.
+  const ann = `[data-subcontractor="Ann Cleaning ${suffix}"]`;
+  const add = `${ann} [data-add-doc]`;
+  const options = await page.locator(`${add} select[name=DocTypeCode] option`).evaluateAll(o => o.map(x => x.value));
+  check(options.join() === 'liability_insurance,licence,other', `the Ontario optional documents are ${options}`);
+  check(!/Revenu Québec|rq_attestation/.test(await page.locator('main').innerHTML()), 'the Ontario page mentions the Revenu Québec attestation');
+  check(await page.locator(`${ann} [data-doc=liability_insurance]`).count() === 0, 'an optional document shows before one is on file');
+  const addText = squash(await page.locator(add).textContent());
+  check(!/\b(required|mandatory|must)\b/i.test(addText), `"Add another document" says a document is required: ${addText}`);
+  check(addText.includes('municipal licence'), 'the Ontario licence hint does not give a trade or municipal licence as an example');
+  await page.locator(`${add} summary`).click();
+  await page.selectOption(`${add} select[name=DocTypeCode]`, 'other');
+  await submit(page, `${add} button[type=submit]`);
+  check((await page.locator(`${add} .alert-danger`).innerText()).includes('short name'), 'an "other" document with no name is not refused');
+  await page.selectOption(`${add} select[name=DocTypeCode]`, 'liability_insurance');
+  await page.fill(`${add} input[name=ExpiresOn]`, daysAhead(200));
+  await submit(page, `${add} button[type=submit]`);
+  check((await expectAlert(page)).includes('Certificate of liability insurance'), 'saving the insurance certificate is not confirmed');
+  check(await page.locator(`${ann} [data-doc=liability_insurance]`).getAttribute('data-state') === 'Valid', 'the insurance certificate is not "Not expired"');
+  await page.locator(`${add} summary`).click();
+  await page.selectOption(`${add} select[name=DocTypeCode]`, 'other');
+  await page.fill(`${add} input[name=Label]`, 'Site safety card');
+  await page.fill(`${add} input[name=ExpiresOn]`, daysAhead(10));
+  await submit(page, `${add} button[type=submit]`);
+  check((await expectAlert(page)).includes('Site safety card'), 'saving the "other" document is not confirmed with its name');
+  const card = page.locator(`${ann} [data-doc=other]`);
+  check(await card.getAttribute('data-state') === 'ExpiringSoon' && (await card.locator('h3').innerText()).includes('Site safety card'),
+    'the named document ending in 10 days is not listed by its name as expiring soon');
+  check(await page.locator(`${ann} [data-doc=licence]`).count() === 0, 'a kind with no document on file is listed');
+
   // An expired clearance: the dashboard says so and links to the page; the binder still prints.
   await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
   await page.fill('form[action*="handler=Add"] input[name=Name]', `Bo Snow ${suffix}`);
   await submit(page, 'form[action*="handler=Add"] button[type=submit]');
-  const bo = `[data-subcontractor="Bo Snow ${suffix}"] form[action*="handler=Document"]`;
+  const bo = `[data-subcontractor="Bo Snow ${suffix}"] [data-doc] form[action*="handler=Document"]`;
   await page.locator(`[data-subcontractor="Bo Snow ${suffix}"] [data-doc-form] summary`).first().click();
   await page.fill(`${bo} input[name=ObtainedOn]`, daysAgo(100));
   await page.fill(`${bo} input[name=ExpiresOn]`, daysAgo(10));
@@ -2122,6 +2154,7 @@ step('Subcontractor documents with an expiry date', async () => {
   const dashboard = await open(owner.context, '/en/app');
   const line = dashboard.locator('#dash-subcontractors');
   check(await line.count() === 1 && (await line.innerText()).includes('1 expired'), 'the dashboard does not show the expired clearance');
+  check((await line.innerText()).includes('1 expiring'), 'the dashboard does not count the named document expiring soon');
   check(await line.locator('a[href$="/app/subcontractors"]').count() === 1, 'the dashboard line does not open the subcontractors page');
   const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
   check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with subcontractors is not a PDF');
@@ -2153,13 +2186,32 @@ step('Québec: subcontractor attestations', async () => {
   const cnesst = `${section} [data-doc=cnesst_attestation]`;
   check(await page.locator(`${cnesst} input[name=ExpiresOn]`).inputValue() === '', 'the CNESST attestation gets an expiry date the CNESST does not give');
   const links = await page.locator(`${section} a[target=_blank]`).evaluateAll(a => a.map(x => x.href));
-  check(links.length >= 2 && links.every(href => /^https:\/\/www\.cnesst\.gouv\.qc\.ca\//.test(href)), `the Québec links are not official Québec pages: ${links}`);
+  check(links.length >= 2 && links.every(href => /^https:\/\/www\.(cnesst\.gouv\.qc\.ca|revenuquebec\.ca\/fr)\//.test(href)), `the Québec links are not official Québec pages: ${links}`);
   await page.locator(`${cnesst} [data-doc-form] summary`).click();
   await page.locator(`${cnesst} input[name=DocumentFile]`).setInputFiles({ name: 'attestation.png', mimeType: 'image/png', buffer: png });
   await submit(page, `${cnesst} button[type=submit]`);
   check((await expectAlert(page)).includes('Attestation de conformité de la CNESST'), 'saving the attestation is not confirmed');
   check(await page.locator(cnesst).getAttribute('data-state') === 'Valid', 'the attestation is not on file');
   check((await page.locator(`${cnesst} .badge`).innerText()).includes('Au dossier'), 'an attestation with no expiry does not say « Au dossier »');
+
+  // Roadmap #104: the Revenu Québec attestation, offered on the Québec site with Revenu Québec's own sentence and link,
+  // no expiry suggested; kept, it shows as on file.
+  const add = `${section} [data-add-doc]`;
+  const options = await page.locator(`${add} select[name=DocTypeCode] option`).evaluateAll(o => o.map(x => x.value));
+  check(options.join() === 'rq_attestation,liability_insurance,licence,other', `the Québec optional documents are ${options}`);
+  const rq = page.locator(`${add} [data-kind-about=rq_attestation]`);
+  check(squash(await rq.textContent()).includes("« L'attestation de Revenu Québec est requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics. »"),
+    'the Revenu Québec attestation does not quote Revenu Québec');
+  check((await rq.locator('a').getAttribute('href')) === 'https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/', 'the Revenu Québec attestation does not link to its page');
+  check((await page.locator(`${add} [data-kind-about=licence]`).textContent()).includes('RBQ'), 'the Québec licence hint does not give the RBQ licence as an example');
+  await page.locator(`${add} summary`).click();
+  check(await page.locator(`${add} input[name=ExpiresOn]`).inputValue() === '', 'an optional document gets an expiry date nobody typed');
+  await page.selectOption(`${add} select[name=DocTypeCode]`, 'rq_attestation');
+  await submit(page, `${add} button[type=submit]`);
+  check((await expectAlert(page)).includes('Attestation de Revenu Québec'), 'saving the Revenu Québec attestation is not confirmed');
+  const kept = page.locator(`${section} [data-doc=rq_attestation]`);
+  check(await kept.getAttribute('data-state') === 'Valid' && (await kept.locator('.badge').innerText()).includes('Au dossier'), 'the Revenu Québec attestation is not on file');
+  check(squash(await kept.innerText()).includes("Vérifiez-la avec l'hyperlien inclus dans l'attestation."), 'the kept attestation does not say to check it with its link');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
 step('Record a poster with a photo', async () => {

@@ -7752,7 +7752,7 @@
     <value>When a newer document arrives, click [[SubDocNewerLink]]: the earlier one stays in the list of documents.</value>
   </data>
   <data name="UgSubcontractorsNote2" xml:space="preserve">
-    <value>The dashboard shows the documents expired or expiring within 30 days, and an email reaches you 14 days before a document expires, unless you turned reminders off.</value>
+    <value>The dashboard shows the documents expired or expiring within 30 days, and an email reaches you 14 days before a document expires, then a last one on the day it expires, unless you turned reminders off or added a newer one.</value>
   </data>
   <data name="UgSubcontractorsNote2__QC" xml:space="preserve">
     <value>The CNESST gives the attestation no expiry date, so it shows as on file, with no reminder email.</value>
@@ -7768,5 +7768,71 @@
   </data>
   <data name="SubStaffLink" xml:space="preserve">
     <value>Subcontractors and their documents</value>
+  </data>
+  <data name="SubDoc_rq_attestation" xml:space="preserve">
+    <value>Revenu Québec attestation</value>
+  </data>
+  <data name="SubDoc_liability_insurance" xml:space="preserve">
+    <value>Certificate of liability insurance</value>
+  </data>
+  <data name="SubDoc_licence" xml:space="preserve">
+    <value>Licence or permit</value>
+  </data>
+  <data name="SubDoc_other" xml:space="preserve">
+    <value>Other document</value>
+  </data>
+  <data name="SubDocAbout_rq_attestation" xml:space="preserve">
+    <value>Translation of Revenu Québec's page (in French): “The Revenu Québec attestation is required for certain contracts in certain sectors of activity, such as the construction sector and that of the maintenance of public buildings.” Check it with the link inside the attestation.</value>
+  </data>
+  <data name="SubDocSource_rq_attestation" xml:space="preserve">
+    <value>Revenu Québec: Attestation de Revenu Québec (in French)</value>
+  </data>
+  <data name="SubDocAbout_liability_insurance" xml:space="preserve">
+    <value>A certificate from the subcontractor's insurer, if you choose to ask for one.</value>
+  </data>
+  <data name="SubDocAbout_licence" xml:space="preserve">
+    <value>A licence or permit you choose to keep, for example a trade or municipal licence.</value>
+  </data>
+  <data name="SubDocAbout_licence__QC" xml:space="preserve">
+    <value>A licence or permit you choose to keep, for example an RBQ licence.</value>
+  </data>
+  <data name="SubDocAbout_other" xml:space="preserve">
+    <value>Any other document you choose to keep, under a short name you give it.</value>
+  </data>
+  <data name="SubExpiryHint_optional" xml:space="preserve">
+    <value>The expiry date is optional: Complice suggests none. Type the one shown on the document to follow it and get the reminder email.</value>
+  </data>
+  <data name="SubDocAddOther" xml:space="preserve">
+    <value>Add another document</value>
+  </data>
+  <data name="SubDocAddOtherIntro" xml:space="preserve">
+    <value>Keep other documents you choose to ask this subcontractor for. Complice does not say which ones your contract requires.</value>
+  </data>
+  <data name="SubKindLabel" xml:space="preserve">
+    <value>Kind of document</value>
+  </data>
+  <data name="SubLabelLabel" xml:space="preserve">
+    <value>Name of the document (for “Other document”)</value>
+  </data>
+  <data name="SubLabelRequired" xml:space="preserve">
+    <value>Enter a short name for the other document.</value>
+  </data>
+  <data name="UgSubcontractorsNote4" xml:space="preserve">
+    <value>Under [[SubDocAddOther]], you can also keep a certificate of liability insurance, a licence or permit, or another document you name, each with an optional expiry date. Each one shows once it is on file; Complice does not say which ones your contract requires.</value>
+  </data>
+  <data name="UgSubcontractorsNote4__QC" xml:space="preserve">
+    <value>Under [[SubDocAddOther]], you can also keep the Revenu Québec attestation, a certificate of liability insurance, a licence or permit (for example an RBQ licence), or another document you name, each with an optional expiry date. Each one shows once it is on file; Complice does not say which ones your contract requires.</value>
+  </data>
+  <data name="SubRemExpiredSubject" xml:space="preserve">
+    <value>{0}: a subcontractor document has expired</value>
+  </data>
+  <data name="SubRemExpiredIntro" xml:space="preserve">
+    <value>These subcontractor documents recorded for {0} have reached their expiry date:</value>
+  </data>
+  <data name="SubRemExpiredItem" xml:space="preserve">
+    <value>{0}: {1}, expired on {2}</value>
+  </data>
+  <data name="SubRemExpiredNext" xml:space="preserve">
+    <value>Ask the subcontractor for a new one and add it in Complice. This is the last email about these documents.</value>
   </data>
 </root>
