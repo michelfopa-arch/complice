@@ -26,6 +26,9 @@ CREATE TABLE [auth].[AppUser]
     -- Kept in the sign-in cookie and compared at each recheck: raising it ends every session of the user (signing out,
     -- "sign out everywhere", an email change). auth.AppUser_EndSessions raises it.
     [SessionVersion]   INT              NOT NULL CONSTRAINT [DF_AppUser_SessionVersion] DEFAULT (1),
+    -- The latest version of the terms of use the user accepted (auth.TermsAcceptance, Director decision 2026-12-16);
+    -- NULL until the first one. The app asks before the dashboard while it is not the current version.
+    [TermsVersion]     VARCHAR(20)      NULL,
     CONSTRAINT [PK_AppUser] PRIMARY KEY CLUSTERED ([UserId]),
     CONSTRAINT [UQ_AppUser_PublicId] UNIQUE ([PublicId]),
     CONSTRAINT [UQ_AppUser_Email] UNIQUE ([Email]),

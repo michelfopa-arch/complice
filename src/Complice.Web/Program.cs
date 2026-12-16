@@ -74,6 +74,7 @@ builder.Services.AddHostedService<MonitoringWorker>();
 var stripe = builder.Configuration.GetSection(StripeOptions.SectionName).Get<StripeOptions>() ?? new();
 builder.Services.AddSingleton(stripe);
 builder.Services.AddSingleton<StripeBilling>();
+builder.Services.AddSingleton<Complice.Web.Legal.TermsGate>();
 builder.Services.AddSingleton<Complice.Web.Calendar.CalendarFile>();
 
 // French and English (AD-15). Accented letters are written as-is in the HTML, not as &#xE9; codes.
@@ -88,7 +89,10 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.Add(new CulturePrefixConvention());
     options.Conventions.AuthorizeFolder("/App");
     options.Conventions.AuthorizeFolder("/Admin");
-});
+    options.Conventions.AuthorizePage("/Account/AcceptTerms");
+})
+// Director decision 2026-12-16: the terms of use are accepted before any app page (Legal/TermsGate).
+.AddMvcOptions(options => options.Filters.AddService<Complice.Web.Legal.TermsGate>());
 
 // Sign-in with an email code, then a 30-day cookie (AD-11). "Continue with Google / Microsoft" only for the providers
 // whose client id and secret are configured (docs/design/sign-in-providers.md); they end in the same cookie.

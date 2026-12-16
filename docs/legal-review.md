@@ -3,6 +3,37 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**Terms accepted before use, "document management tool" wording (developer, 2026-12-16, Director decisions of the
+same day): to check.** Nothing below comes from a legal source; no official text was read for it.
+- **New acceptance page** (`/account/acceptterms`): every person who signs in (owner, manager, accountant, operator)
+  accepts once per version of the terms, before any app page; a new owner right after the first sign-in, before setting
+  up the business (the trial starts at set-up). Employees and subcontractors use links and are never asked. Four points,
+  then a required box linked to the terms (Québec site in English: French first, as before a purchase):
+  EN "Complice is a document management tool for HR: policies, contracts, signatures and proof." / "Complice is not a
+  law firm, gives no legal advice, and its templates are not reviewed by a lawyer." / "No guarantee of compliance: you
+  choose, adapt and check your documents, with a lawyer if needed." / "You remain responsible for your obligations as
+  an employer." / box "I accept the terms of use".
+  FR « Complice est un outil de gestion documentaire en ressources humaines : politiques, contrats, signatures et
+  preuves. » / « Complice n'est pas un cabinet juridique, ne donne aucun conseil juridique, et ses modèles ne sont pas
+  révisés par une avocate ou un avocat. » / « Aucune garantie de conformité : vous choisissez, adaptez et vérifiez vos
+  documents, avec une avocate ou un avocat au besoin. » / « Vous demeurez responsable de vos obligations
+  d'employeur. » / case « J'accepte les conditions d'utilisation ».
+- **Terms changed:** "In short" and §1 "Who we are" now call Complice a document management tool for human resources
+  (prepare, keep and send policies and contracts, collect signatures, keep the proof), "not a law firm, and its templates
+  are not reviewed by a lawyer"; §3 "Your account" says the terms are accepted by ticking a box before first use and at
+  each change, recorded with the date, version and language. The no-guarantee clauses (§2, §9) are unchanged.
+- **Recorded** (auth.TermsAcceptance): user, the business they had then (none for a new owner), terms version (the date
+  `LegalInfo.Updated`, still 2026-12-16: the change is the same day, so acceptances of the purchase box earlier today
+  carry the same version as the new text), language, province site, UTC time. **No IP address**: the privacy policy
+  says IP addresses are used in memory only (signatures excepted), and the purchase acceptance keeps none either.
+- **Check:** (1) whether a click-through acceptance with these four points binds the business (Québec: contract of
+  adhesion, C.c.Q. art. 1379, 1435-1437 on external and illegible clauses; not read); (2) whether "not reviewed by a
+  lawyer" and "document management tool" sit well with the no-guarantee clause and the disclaimer; (3) whether storing
+  the IP would be worth a privacy policy change; (4) the trial emails now carry "Stop reminder emails" (the same
+  preference as the weekly reminder): whether that settles the CASL question below for the trial series.
+- **Subcontractor documents:** the status of a document still in force is now "Not expired" / « Non expiré » (was
+  "Valid" / « Valide »): we record the expiry date, we do not check with the issuer (WSIB, CNESST).
+
 **Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
 longer show an operator name or a mailing address. They say "Complice, a Canadian service based in Québec" / « Complice,
 un service canadien établi au Québec » on the Québec site and "Complice, a Canadian service" / « Complice, un service

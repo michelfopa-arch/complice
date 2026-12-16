@@ -1089,6 +1089,42 @@
   <data name="PurchaseTermsFrenchFirst" xml:space="preserve">
     <value>Au Québec, les conditions sont d'abord remises en français. En anglais :</value>
   </data>
+  <data name="TermsGateTitle" xml:space="preserve">
+    <value>Avant de continuer</value>
+  </data>
+  <data name="TermsGateIntro" xml:space="preserve">
+    <value>Lisez ces quatre points, puis acceptez les conditions d'utilisation.</value>
+  </data>
+  <data name="TermsGateUpdated" xml:space="preserve">
+    <value>Nos conditions d'utilisation ont été mises à jour le {0}.</value>
+  </data>
+  <data name="TermsGatePoint1" xml:space="preserve">
+    <value>Complice est un outil de gestion documentaire en ressources humaines : politiques, contrats, signatures et preuves.</value>
+  </data>
+  <data name="TermsGatePoint2" xml:space="preserve">
+    <value>Complice n'est pas un cabinet juridique, ne donne aucun conseil juridique, et ses modèles ne sont pas révisés par une avocate ou un avocat.</value>
+  </data>
+  <data name="TermsGatePoint3" xml:space="preserve">
+    <value>Aucune garantie de conformité : vous choisissez, adaptez et vérifiez vos documents, avec une avocate ou un avocat au besoin.</value>
+  </data>
+  <data name="TermsGatePoint4" xml:space="preserve">
+    <value>Vous demeurez responsable de vos obligations d'employeur.</value>
+  </data>
+  <data name="TermsGateAccept" xml:space="preserve">
+    <value>J'accepte les</value>
+  </data>
+  <data name="TermsGateTermsLink" xml:space="preserve">
+    <value>conditions d'utilisation</value>
+  </data>
+  <data name="TermsGateRequired" xml:space="preserve">
+    <value>Cochez la case pour accepter les conditions d'utilisation et continuer.</value>
+  </data>
+  <data name="TermsGateButton" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="TermsGateDecline" xml:space="preserve">
+    <value>Si vous n'acceptez pas, vous pouvez vous déconnecter, ou télécharger vos données et fermer votre compte.</value>
+  </data>
   <data name="BillingNotSetUp" xml:space="preserve">
     <value>Les paiements ne sont pas encore configurés sur cet ordinateur (scripts/stripe-setup.ps1).</value>
   </data>
@@ -7041,7 +7077,7 @@
     <value>CSPAAT : obtenir ou vérifier un certificat (sans ouverture de session)</value>
   </data>
   <data name="SubState_Valid" xml:space="preserve">
-    <value>Valide</value>
+    <value>Non expiré</value>
   </data>
   <data name="SubState_OnFile" xml:space="preserve">
     <value>Au dossier</value>
