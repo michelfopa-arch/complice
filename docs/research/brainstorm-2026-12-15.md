@@ -470,3 +470,14 @@ checker before anything is built.
   law watch (the lawyer reviews only the difference), the legal checker's preparation, and "information, not advice"
   (no lawyer per guide). Fails if we stay under about 20 to 30 paying customers per province for long, or add
   provinces too early (each adds a fixed legal cost; Alberta stays proposed).
+- How government models lower the cost (Director's estimates, not quotes; model availability from memory, legal
+  checker to confirm): the lawyer reviews only what we add (applicability list, filled blanks, help text, terms),
+  not the policy text. Québec first review about 6 to 12 h, $2,500 to $7,000 (was $4,000 to $12,000); the privacy
+  policy (Law 25) has no full model and keeps a real review. Upkeep: the government updates its model, we swap and
+  date versions and ask for new signatures; the lawyer checks only applicability changes, about $1,000 to $4,000
+  per province a year (was $2,000 to $8,000); break-even about 6 to 20 customers per province. Lower exposure (the
+  wording is the government's) and an easier E&O case. Availability: QC CNESST harassment model yes, prevention
+  tools partly, Law 25 guides only; ON harassment sample partial, health and safety guidance, disconnecting and
+  monitoring guidance only. Limits: Crown copyright (link and help fill, ask permission before copying; Ontario
+  limits commercial reuse, from memory); models may lag the law (law watch compares dates, warns owners); models
+  are generic (our value is choosing, filling, signing, proof); where no model exists most legal cost remains.
