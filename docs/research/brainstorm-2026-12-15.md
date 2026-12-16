@@ -332,3 +332,21 @@ checker before anything is built.
   the firm directly (referral only, legal checker reviews the arrangement). Firmer only on the plain fact of
   language in Québec. Edge: DocuSign and SignWell say nothing about content. Legal checker approves the wording
   before any build.
+
+## 15. A partner lawyer (shortlist only; owner decision 2026-12-14 "no lawyer for now" stands)
+
+- Profile: employment law in Québec and ideally Ontario (one national firm or one firm per province); privacy
+  (Law 25) and technology / SaaS terms experience; works in French; fixed prices (template review, then a yearly
+  fee for upkeep); has worked with legal tech companies and knows what we may and may not do.
+- Ontario idea to check: the Law Society of Ontario's Access to Innovation program (from memory), where legal
+  technology providers operate with the Law Society's approval and oversight; it could answer the Law Society Act
+  s. 1(6) risk better than any disclaimer.
+- What it could cover: "reviewed by" on templates and legal pages, dated and versioned (first trust item in Mary's
+  research); a yearly fee to review each change the law watch finds; our own terms, the two companies (#89) and the
+  Ontario question; referrals of owners who need real advice. Lawyers' rules limit fee sharing with non-lawyers and
+  paying for referrals (from memory): the partner bills owners directly, we only refer and take no cut unless their
+  rules clearly allow it.
+- When wanted: Mary builds a shortlist of 5 to 8 from public sources (Barreau du Québec and Law Society of Ontario
+  directories, firm websites, Lexpert or Chambers, lawyers publishing on Law 25 or small-business employment law),
+  each with focus, languages, fixed-price offers if shown, legal tech experience and sources. Nobody is contacted
+  and no owner details go to any site; the first contact is the owner's.
