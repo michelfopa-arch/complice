@@ -24,7 +24,12 @@ public sealed record EmailPrefs(string Email, bool WeeklyReminders);
 /// <summary>One table of the business export: column names and rows, values as the database returned them.</summary>
 public sealed record ExportTable(string Name, IReadOnlyList<string> Columns, IReadOnlyList<object?[]> Rows);
 
-public sealed record DueClosure(int TenantId, Guid TenantPublicId);
+public sealed record DueClosure(int TenantId, Guid TenantPublicId)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private DueClosure() : this(0, Guid.Empty) { }
+}
 
 /// <summary>
 /// The closing email (Director decision 2026-12-14): it says when the records are deleted and links to the copy saved

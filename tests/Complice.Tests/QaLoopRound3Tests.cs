@@ -108,3 +108,80 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
         Assert.Equal(4, await JournalEntriesAsync());
     }
 }
+
+/// <summary>
+/// LR3-03 (deploy safety): Dapper builds a positional record through its constructor, which needs exactly its columns, in
+/// its order and of its types. During a deploy the code and the database are briefly out of step (a column added,
+/// missing or of another size): every read of such a record threw. On a background worker that is a reminder, a purge or
+/// a support draft failing for every business until both sides match (the outbox was fixed in round 2, LR2-02). Each
+/// record read by a background worker now also has a private constructor without parameters, so Dapper falls back to
+/// setting its properties by column name: an unknown column is ignored, a missing one keeps its default.
+/// </summary>
+public class QaLoopRound3DeploySafetyTests
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    /// <summary>Every record a background worker reads (EmailOutboxWorker, ReminderWorker and its services, RetentionWorker,
+    /// SupportWorker, MonitoringWorker, NewsletterWorker), traced from the workers to the data calls on 2026-12-16.</summary>
+    public static readonly Type[] WorkerRecords =
+    [
+        typeof(Complice.Core.Reminders.ReminderRecipient), typeof(Complice.Core.Reminders.ReminderRecordResult),
+        typeof(BusinessProfile), typeof(Complice.Core.Employees.PersonToSign), typeof(Complice.Core.Employees.PendingPolicyTitle),
+        typeof(Complice.Core.Employees.PendingSignature), typeof(TemplateField), typeof(Complice.Core.Billing.TrialEmailDue),
+        typeof(Checklist), typeof(PolicyUpdateBusiness), typeof(Complice.Core.Subcontractors.SubcontractorReminderBusiness),
+        typeof(Complice.Core.Reminders.DueStaffReminder), typeof(Complice.Core.Contracts.DueContractReminder),
+        typeof(Complice.Core.Account.DueClosure), typeof(Complice.Core.Email.PurgeResult), typeof(Complice.Core.Support.SenderAccount),
+        typeof(Complice.Core.Support.SupportTicketCreated), typeof(Complice.Core.Rules.ObligationSource),
+        typeof(Complice.Core.Rules.ObligationConditionText),
+    ];
+
+    public static TheoryData<Type> Records() => new(WorkerRecords);
+
+    private static string Literal(Type type) => (Nullable.GetUnderlyingType(type) ?? type) switch
+    {
+        var t when t == typeof(int) => "CAST(1 AS BIGINT)",          // another size than the code's int
+        var t when t == typeof(long) => "CAST(1 AS BIGINT)",
+        var t when t == typeof(bool) => "CAST(1 AS BIT)",
+        var t when t == typeof(string) => "N'x'",
+        var t when t == typeof(DateTime) => "SYSUTCDATETIME()",
+        var t when t == typeof(Guid) => "NEWID()",
+        var t when t == typeof(decimal) => "CAST(1 AS DECIMAL(9, 2))",
+        var t => throw new InvalidOperationException($"no literal for {t}"),
+    };
+
+    [Theory]
+    [MemberData(nameof(Records))]
+    public async Task LR3_03_a_record_read_by_a_background_worker_survives_a_deploy(Type record)
+    {
+        var parameters = record.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First().GetParameters();
+        var columns = parameters.Select(p => $"{Literal(p.ParameterType)} AS [{p.Name}]").ToList();
+        await using var connection = await Connections.OpenAsync();
+        // A column added by the database before the code knows it, a number of another size, and a column not there yet.
+        foreach (var select in new[] { columns.Append("1 AS [SomethingNew]"), columns.Take(columns.Count - 1) })
+        {
+            var rows = (await connection.QueryAsync(record, "SELECT " + string.Join(", ", select))).ToList();
+            Assert.Single(rows);
+            Assert.IsType(record, rows[0]);
+            // The values are read, not left at the defaults.
+            var first = parameters.First(p => p.ParameterType == typeof(int) || p.ParameterType == typeof(bool) || p.ParameterType == typeof(string));
+            object expected = first.ParameterType == typeof(int) ? 1 : first.ParameterType == typeof(bool) ? true : "x";
+            Assert.Equal(expected, record.GetProperty(first.Name!)!.GetValue(rows[0]));
+        }
+        // What Dapper falls back to.
+        Assert.Contains(record.GetConstructors(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic),
+            c => c.GetParameters().Length == 0);
+    }
+
+    /// <summary>The pairs workers read as tuples (a business's answers, the names on a policy update) are read by position:
+    /// a column added after them is ignored.</summary>
+    [Fact]
+    public async Task LR3_03_a_pair_read_by_a_background_worker_ignores_a_new_column()
+    {
+        await using var connection = await Connections.OpenAsync();
+        var row = (await connection.QueryAsync<(string QuestionCode, string OptionCode)>(
+            "SELECT N'q' AS QuestionCode, N'o' AS OptionCode, 1 AS SomethingNew")).Single();
+        Assert.Equal(("q", "o"), row);
+    }
+}

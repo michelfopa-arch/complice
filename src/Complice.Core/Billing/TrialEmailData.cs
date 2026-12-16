@@ -6,7 +6,12 @@ using Dapper;
 namespace Complice.Core.Billing;
 
 /// <summary>The trial email due for a business, with what the email needs about it.</summary>
-public sealed record TrialEmailDue(string EmailCode, DateTime TrialEndsUtc, string JurisdictionCode, string LegalName, string PreferredCulture);
+public sealed record TrialEmailDue(string EmailCode, DateTime TrialEndsUtc, string JurisdictionCode, string LegalName, string PreferredCulture)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private TrialEmailDue() : this("", default, "", "", "en") { }
+}
 
 /// <summary>One trial email. UnsubscribeUrl: the "stop these emails" link, also sent as the List-Unsubscribe header.</summary>
 public sealed record TrialEmailMessage(string To, string Subject, string HtmlBody, string TextBody, string? UnsubscribeUrl = null);

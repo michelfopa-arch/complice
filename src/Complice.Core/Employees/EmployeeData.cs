@@ -164,7 +164,12 @@ public enum SignStatus
 internal sealed record SigningLink(int SigningTokenId, int TenantId, int EmployeeId, int? AdoptedPolicyId, DateTime? UsedUtc, DateTime ExpiresUtc, string? Channel, string Status);
 
 /// <summary>A policy someone still has to sign (tenant.fn_PendingSignatures).</summary>
-public sealed record PendingSignature(int EmployeeId, int AdoptedPolicyId);
+public sealed record PendingSignature(int EmployeeId, int AdoptedPolicyId)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private PendingSignature() : this(0, 0) { }
+}
 
 /// <summary>One person with policies still to sign, on the page "Signatures by person" (roadmap #87).</summary>
 /// <param name="Email">Null: no email address; the page offers a QR code or a combined sign-off sheet instead.</param>
@@ -177,6 +182,10 @@ public sealed record PersonToSign(
     int EmployeeId, string FullName, string? Email, string PreferredCulture, int Pending, DateTime? LastEmailedUtc, DateTime? LastShownUtc,
     DateTime? LastRequestedUtc, int Reminders, DateTime? LastRemindedUtc)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private PersonToSign() : this(0, "", null, "en", 0, null, null, null, 0, null) { }
+
     /// <summary>The policies they have to sign, in the list's order.</summary>
     public IReadOnlyList<PendingPolicyTitle> Policies { get; init; } = [];
 }
@@ -184,6 +193,10 @@ public sealed record PersonToSign(
 /// <summary>A policy one person still has to sign, with its title in each language.</summary>
 public sealed record PendingPolicyTitle(int EmployeeId, int AdoptedPolicyId, string TitleEn, string TitleFr)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private PendingPolicyTitle() : this(0, 0, "", "") { }
+
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 }
 

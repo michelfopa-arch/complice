@@ -219,7 +219,12 @@ public sealed record SubcontractorReminderItem
     public DateTime ExpiresOn { get; init; }
 }
 
-public sealed record SubcontractorReminderBusiness(string JurisdictionCode, string LegalName, string PreferredCulture, bool RemindersEnabled);
+public sealed record SubcontractorReminderBusiness(string JurisdictionCode, string LegalName, string PreferredCulture, bool RemindersEnabled)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private SubcontractorReminderBusiness() : this("", "", "en", false) { }
+}
 
 /// <summary><see cref="Business"/> is null for an archived business.</summary>
 public sealed record SubcontractorReminderNotice(SubcontractorReminderBusiness? Business, IReadOnlyList<SubcontractorReminderItem> Items);
