@@ -309,3 +309,14 @@ checker before anything is built.
   pages (band below the page), no free corner, fill-in fields locked at sending, Québec English-only check. An "I'm
   stuck" link to the help page for that case, and support sees which check failed. Refusals counted by type (counts
   only) to decide what to support next.
+- Rebuilding odd PDFs without changing the content (tools and licences from memory, Winston confirms):
+  automatic fixes for slight damage (qpdf repair, Apache), editing restrictions without an open password (removed,
+  it is the owner's own document), fill-in fields (flattened, values kept), rotated, landscape or odd-sized pages
+  (placed upright on a standard page at the same scale), no room for initials (thin margin added), hidden scripts
+  (re-saved clean); last resort, the "print copy" (pages rendered as high-resolution images, rebuilt, invisible
+  recognised text added). Not fixed: open passwords (the owner may type it once; never guessed), already digitally
+  signed (rebuilding voids it), dynamic Adobe forms, badly damaged files.
+- Proof nothing changed: the original kept with its fingerprint; every page of the original and the rebuilt copy
+  rendered and compared automatically, stopping on any real difference; the owner approves side by side ("This is
+  the same document"); the certificate says "Rebuilt from the original (fingerprint …): form fields flattened,
+  margin added. Original kept." Avoid Ghostscript (AGPL); use qpdf for repair and PDFium (BSD) for rendering.
