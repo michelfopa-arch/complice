@@ -292,3 +292,13 @@ checker before anything is built.
   and time. The employer does the same to countersign; signatures and initials saved per person and per business,
   confirmed each time, never reusable by anyone else. Certificate: "Name typed · Signature style: drawn · Initials on
   4 of 4 pages, times listed". Policies keep the typed name and quiz, no per-page initials.
+- Technical assessment (PDF only; libraries and licences from memory, Winston confirms): upload checks with PdfPig
+  (Apache); phone page viewer with Mozilla PDF.js in the browser (nothing rendered on our server); free-corner check
+  from PdfPig text and image positions; initials stamped on existing pages with PDFsharp (MIT) or QuestPDF overlay;
+  final page with QuestPDF as for certificates; drawing pad with signature_pad (MIT) on an HTML canvas; typed style
+  in an embedded SIL OFL script font. Most of the work is the flow (initial each page, sign, countersign, statuses,
+  resume, journal, certificate, binder), similar to policy signing. Tricky PDFs: scans (thin band below the page),
+  rotated and odd sizes (tests with samples), forms flattened with qpdf, uploads re-saved through qpdf (no scripts,
+  original fingerprint kept), limits about 10 MB and 30 pages. Avoid iText (AGPL unless paid). Size: 2 or 3 slices,
+  like the certificate work: (1) upload, viewer, initials, final page, statuses; (2) create your signature,
+  countersign, certificate, binder; (3) tricky PDFs and the 6-digit code.
