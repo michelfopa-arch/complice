@@ -25,7 +25,7 @@
     <value>Français</value>
   </data>
   <data name="Disclaimer" xml:space="preserve">
-    <value>Information and tools, not legal advice. No guarantee of compliance.</value>
+    <value>Information and tools, not legal advice. Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>
   </data>
   <data name="SignInTitle" xml:space="preserve">
     <value>Sign in to Complice</value>
@@ -5394,7 +5394,7 @@
     <value>Complice costs {0} for a business with fewer than 25 employees, with no contract: cancel any time. An honest comparison with free government models, template sites, HR software and consultants.</value>
   </data>
   <data name="PrIntro" xml:space="preserve">
-    <value>One price per month or per year, for the size of your business. No contract and no setup fee.</value>
+    <value>Like an extension of your HR, for one price per month or per year based on the size of your business. No contract and no setup fee.</value>
   </data>
   <data name="PrPlansLabel" xml:space="preserve">
     <value>Plans</value>
@@ -5817,16 +5817,16 @@
     <value>The link and the printed set start with the CNESST page on workers' rights (information to read).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
-    <value>Complice Ontario: workplace rules for small businesses</value>
+    <value>Complice Ontario: your HR obligations, without an HR department</value>
   </data>
   <data name="HomeTitle__QC" xml:space="preserve">
-    <value>Complice Québec: workplace rules for small businesses</value>
+    <value>Complice Québec: your HR obligations, without an HR department</value>
   </data>
   <data name="HomeDescription" xml:space="preserve">
-    <value>Find which Ontario workplace rules may apply to your business, adopt your policies and keep signed proof. Free quiz, calculators and guides.</value>
+    <value>For small businesses without an HR department: find which Ontario workplace rules may apply, adopt your policies and keep signed proof. Information and tools, not legal advice.</value>
   </data>
   <data name="HomeDescription__QC" xml:space="preserve">
-    <value>Find which Québec workplace rules may apply to your business, adopt your policies and keep signed proof. Free quiz, calculators and guides.</value>
+    <value>For small businesses without an HR department: find which Québec workplace rules may apply, adopt your policies and keep signed proof. Information and tools, not legal advice.</value>
   </data>
   <data name="AdminSupportTitle" xml:space="preserve">
     <value>Support</value>
@@ -6825,7 +6825,7 @@
     <value>Or one policy at a time:</value>
   </data>
   <data name="HomeHeadline" xml:space="preserve">
-    <value>Workplace policies for your business, signed by your employees, with the proof</value>
+    <value>Keep up with your HR obligations, even without an HR department</value>
   </data>
   <data name="HomeGetPolicies" xml:space="preserve">
     <value>Workplace harassment, workplace violence, and health and safety policies: filled in from your answers</value>
@@ -6838,6 +6838,15 @@
   </data>
   <data name="HomeGetBinder" xml:space="preserve">
     <value>The proof of every signature, gathered in one PDF binder</value>
+  </data>
+  <data name="HomeLead" xml:space="preserve">
+    <value>For small businesses with no HR department: your HR documents, your team&apos;s signatures and the proof, in one place, so you see what is done and what is left.</value>
+  </data>
+  <data name="HomeGetRecords" xml:space="preserve">
+    <value>Staff training, posters and subcontractor documents, with their dates and reminders</value>
+  </data>
+  <data name="NotLawFirm" xml:space="preserve">
+    <value>Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>
   </data>
   <data name="HomeOffer" xml:space="preserve">
     <value>From {0}. No contract: cancel online any time. Try it free for {1} days, no credit card.</value>

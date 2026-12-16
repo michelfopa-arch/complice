@@ -183,11 +183,26 @@ public class LegalTextsTests
     [Fact]
     public void The_footer_of_every_page_says_no_guarantee_of_compliance()
     {
-        Assert.Equal("Information and tools, not legal advice. No guarantee of compliance.", Value("SharedResource.resx", "Disclaimer"));
-        Assert.Equal("Information et outils, et non des conseils juridiques. Aucune garantie de conformité.", Value("SharedResource.fr.resx", "Disclaimer"));
+        Assert.Equal("Information and tools, not legal advice. " + Value("SharedResource.resx", "NotLawFirm"), Value("SharedResource.resx", "Disclaimer"));
+        Assert.Equal("Information et outils, et non des conseils juridiques. " + Value("SharedResource.fr.resx", "NotLawFirm"), Value("SharedResource.fr.resx", "Disclaimer"));
         var layout = Page("Shared", "_Layout.cshtml");
         var footer = layout[layout.IndexOf("<footer", StringComparison.Ordinal)..];
         Assert.Contains("@T[\"Disclaimer\"]", footer);
+    }
+
+    [Theory]
+    [InlineData("SharedResource.resx", "not a law firm", "not reviewed by a lawyer", "No guarantee of compliance", "check with a lawyer")]
+    [InlineData("SharedResource.fr.resx", "n'est pas un cabinet d'avocats", "ne sont pas révisés", "Aucune garantie de conformité", "vérifiez auprès d'une avocate ou d'un avocat")]
+    public void The_home_and_pricing_pages_say_complice_is_not_a_law_firm(string file, string notFirm, string notReviewed, string noGuarantee, string checkLawyer)
+    {
+        // 2026-12-16 positioning (docs/marketing/positioning-hr-extension-2026-12-16.md): an extension of the HR of a
+        // small business, said plainly next to what we sell: not a law firm, no lawyer review, no guarantee.
+        var text = Value(file, "NotLawFirm");
+        foreach (var part in new[] { notFirm, notReviewed, noGuarantee, checkLawyer }) Assert.Contains(part, text);
+        Assert.Contains("@T[\"NotLawFirm\"]", Page("Index.cshtml"));
+        var pricing = Page("Pricing.cshtml");
+        Assert.True(pricing.IndexOf("T[\"NotLawFirm\"]", StringComparison.Ordinal) < pricing.IndexOf("T[\"PrStart\"", StringComparison.Ordinal),
+            "the notice is not next to the plans, before the trial button");
     }
 
     [Fact]

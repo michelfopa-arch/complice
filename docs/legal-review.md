@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**HR-extension positioning (Clio, 2026-12-16, Director decision of the same day): wording to check.** Home and pricing
+pages, both sites and languages; no new legal fact (docs/marketing/positioning-hr-extension-2026-12-16.md). New headline
+"Keep up with your HR obligations, even without an HR department" / « Gardez le fil de vos obligations RH, même sans
+service RH », and "Like an extension of your HR" on the pricing page. New notice `NotLawFirm` on the home page and next
+to the plans, and the footer `Disclaimer` now adds it after "Information and tools, not legal advice.": "Complice is not
+a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a
+lawyer." / « Complice n'est pas un cabinet d'avocats et ses modèles ne sont pas révisés par une avocate ou un avocat.
+Aucune garantie de conformité : pour votre situation, vérifiez auprès d'une avocate ou d'un avocat. » The table row
+"No guarantee of compliance" below still quotes the old footer words. **Check:** (1) "keep up with your HR obligations"
+and "extension of your HR" read as tools, not as taking over the employer's duties or as an HR advice service; (2) the
+notice is true as worded (no lawyer has reviewed the templates; government models are adapted, not reviewed). Sources:
+none needed (no legal statement added); the terms §2 and §9.1 already say the same.
+
 **Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
 longer show an operator name or a mailing address. They say "Complice, a Canadian service based in Québec" / « Complice,
 un service canadien établi au Québec » on the Québec site and "Complice, a Canadian service" / « Complice, un service
