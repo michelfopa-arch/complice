@@ -13,6 +13,7 @@ Measured each round (new owner, phone, first policy signed without help): minute
 | 1 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor; one of the major is the unit test deadlock) | 0 | report: qa-report-loop-round1-2026-12-16.md; 3 full unit runs clean, every browser path passed; the UI reviewer's line is separate |
 | 2 (UI reviewer) | 2026-12-16 | 10.7 / 12.3 before, 9.4 / 10.8 after (policy text left out, see below) | 13 → 10 | 12 → 9 | 9 / 11 | 0 | 5 (email first, welcome email link, 3 path cuts) | the path itself is shorter; same measure in all four province-language pairs |
 | 2 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor) + 1 looks | 0 | report: qa-report-loop-round2-2026-12-16.md; first the two owner reports (empty signature lines in the Québec harassment policy, drawn as signed or to come, text unchanged; nothing said that adding a person emails nothing), the outbox claim robust to a deploy, Eastern date in the holiday pay tools, CSV export guard, binder column gap |
+| 3 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor) | 0 | report: qa-report-loop-round3-2026-12-16.md; double clicks on Send for signature (two emails, first link ended, or "Sent to 0 people"), Add (person twice) and Adopt (two adoptions, round 2 leftover); 19 worker records robust to a deploy; « a expiré le » in the final subcontractor notice; 2 full unit runs and 74 browser paths passed |
 
 ### Round 1, UI reviewer (2026-12-16)
 
