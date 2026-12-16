@@ -9,7 +9,7 @@
 -- Earlier unused emailed links of the same people stop working (links shown to the owner keep working).
 -- The link records how it was sent (Channel 'email') and the address (SentTo). Returns the number of emails queued.
 -- @SkipEmailedAfterUtc (roadmap #87, "Send all"): the time the owner's page was shown; people Complice emailed a link
--- after it are skipped, so a double click or a second tab sends nothing twice.
+-- after it are skipped, so a double click or a second tab sends nothing twice (the sends of a business run one after the other).
 -- Errors: 50052 POLICY_NOT_IN_FORCE (@AdoptedPolicyId given and not in force), 50060 PLAN_REQUIRED (a paid feature).
 CREATE PROCEDURE [tenant].[SigningBundle_Send]
     @TenantId        INT,
@@ -29,6 +29,13 @@ BEGIN
 
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
         THROW 50060, N'PLAN_REQUIRED', 1;
+
+    -- LR3-05 (quality loop round 3): the sends of one business run one after the other, so a double click's second
+    -- request sees the first one's link and skips the person (@SkipEmailedAfterUtc). Before, both passed the check at once,
+    -- the person got two emails and the first link was ended by the second.
+    BEGIN TRANSACTION;
+    DECLARE @LockName NVARCHAR(255) = CONCAT(N'tenant.SigningBundle_Send:', @TenantId);
+    EXEC sp_getapplock @Resource = @LockName, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000;
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
 
@@ -52,8 +59,6 @@ BEGIN
            (SELECT 1 FROM [auth].[SigningToken] s
             WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[Channel] = 'email'
               AND s.[CreatedUtc] > @SkipEmailedAfterUtc));
-
-    BEGIN TRANSACTION;
 
     -- The new link covers everything, so earlier emailed links (one-policy or per-person) end.
     UPDATE s SET [ExpiresUtc] = DATEADD(SECOND, -1, @Now)  -- whole seconds round: stay safely in the past

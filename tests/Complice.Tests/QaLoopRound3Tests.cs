@@ -20,6 +20,7 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
 
     private readonly PolicyData _policies = new(Connections);
     private readonly string _email = $"test-{Guid.NewGuid():N}@test.complice.local";
+    private readonly string _staffEmail = $"lr3-staff-{Guid.NewGuid():N}@test.complice.local";
     private int _userId;
     private int _tenantId;
 
@@ -39,17 +40,19 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
     {
         await using var connection = await Connections.OpenAsync();
         await connection.ExecuteAsync("""
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress = @Staff; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
             DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
             DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
+            DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
             DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
             DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
             DELETE FROM auth.AppUser WHERE UserId = @UserId;
-            """, new { UserId = _userId, TenantId = _tenantId });
+            """, new { UserId = _userId, TenantId = _tenantId, Staff = _staffEmail });
     }
 
     private static Dictionary<string, string> Filled(TemplateVersion template) =>
@@ -133,6 +136,31 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
 
         await using var connection = await Connections.OpenForTenantAsync(_tenantId);
         Assert.Equal(5, await connection.QuerySingleAsync<int>("SELECT COUNT(*) FROM tenant.Employee WHERE TenantId = @TenantId", new { TenantId = _tenantId }));
+    }
+
+    /// <summary>LR3-05: "Send for signature" (and "Send" on "Signatures by person") skips people emailed since the page was
+    /// shown, so a double click sends nothing twice. The check ran before the procedure took any lock: two clicks running
+    /// at the same time both passed it, the person got two emails and the first one's link was already ended by the second.
+    /// Now the sends of one business run one after the other and the second one sees the first one's link.</summary>
+    [Fact]
+    public async Task LR3_05_two_sends_at_the_same_time_email_the_person_once()
+    {
+        var employees = new Complice.Core.Employees.EmployeeData(Connections);
+        var template = (await _policies.GetVersionAsync("QC", "harassment_policy"))!;
+        await _policies.AdoptAsync(_tenantId, _userId, template.TemplateVersionId, Filled(template), Today);
+        var person = (await employees.SaveAsync(_tenantId, null, "Léa Côté", _staffEmail, null, "fr")).EmployeeId!.Value;
+
+        for (var round = 1; round <= 5; round++)
+        {
+            var shown = new DateTime(DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(1);
+            await Task.Delay(TimeSpan.FromSeconds(2));   // the page was shown after the previous round's email
+            var both = await Task.WhenAll(Enumerable.Range(0, 2).Select(_ => employees.RequestSignaturesAsync(_tenantId, _userId, null,
+                [new Complice.Core.Employees.SignatureRequest(person, Complice.Core.Auth.LoginCodes.GenerateLinkToken(), "Signer", "<p>lien</p>", "lien")],
+                skipEmailedAfterUtc: shown)));
+            Assert.Equal(1, both.Sum());
+        }
+        await using var connection = await Connections.OpenAsync();
+        Assert.Equal(5, await connection.QuerySingleAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @Staff", new { Staff = _staffEmail }));
     }
 }
 

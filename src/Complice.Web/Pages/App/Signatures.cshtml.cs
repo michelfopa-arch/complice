@@ -84,7 +84,16 @@ public class SignaturesModel(
     public async Task<IActionResult> OnPostSendAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
-        if (await EmailAsync(Send.ToHashSet(), SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
+        var chosen = Send.ToHashSet();
+        if (await EmailAsync(chosen, SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
+        // LR3-05: the second request of a double click sends nothing (the guard), and it is the answer the browser shows:
+        // it said "Sent to 0 people". The people chosen who were emailed since the page was shown count as sent.
+        if (queued == 0 && chosen.Count > 0)
+        {
+            var since = ShownUtc();
+            queued = (await employees.PeopleToSignAsync(UserClaims.TenantId(User)!.Value, cancellationToken))
+                .Count(p => chosen.Contains(p.EmployeeId) && p.LastRequestedUtc is { } requested && DateTime.SpecifyKind(requested, DateTimeKind.Utc) > since);
+        }
 
         var noEmail = WithoutEmail.Count();
         var message = t["SendAllSent", queued].Value;
@@ -106,17 +115,29 @@ public class SignaturesModel(
         return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
     }
 
+    /// <summary>
+    /// The time from which a link emailed means "already sent from this page": people emailed a link stored after it are
+    /// skipped. The page gives the second it was shown (S, cut to the second) and links store their time rounded to the
+    /// nearest second (DATETIME2(0)), so a link emailed right after the page was shown can be stored as S itself.
+    /// LR3-05: this was S + 1 second, which let a double click within about a second of the page appearing (a quick owner,
+    /// the instant "Send for signature" after adding someone) email the person twice, the first link ended by the second.
+    /// From S - 1 second, every link emailed after the page was shown is seen; a link emailed in the second before it is
+    /// seen too, and sending again a moment after an email is never needed.
+    /// </summary>
+    private DateTime ShownUtc()
+    {
+        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
+            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
+        return new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(-1);
+    }
+
     /// <summary>Emails the chosen people one link each; null on the free plan. People emailed since the page was shown
     /// are skipped, so a double click or a second tab sends nothing twice.</summary>
     private async Task<int?> EmailAsync(IReadOnlySet<int> chosen, SigningEmailKind kind, CancellationToken cancellationToken)
     {
         if (chosen.Count == 0) return 0;
         var tenantId = UserClaims.TenantId(User)!.Value;
-        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
-            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
-        // Links store their time in whole seconds, rounded to the nearest one (DATETIME2(0)), so a link emailed just
-        // before the page was shown can read up to half a second later than it. Compare from the next whole second.
-        shownUtc = new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(1);
+        var shownUtc = ShownUtc();
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
             cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);
