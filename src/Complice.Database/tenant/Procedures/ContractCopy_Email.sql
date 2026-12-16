@@ -2,8 +2,8 @@
 -- person (their address on file) and the user who countersigned for the employer. Nobody else: never Complice's own
 -- mailboxes. @EmailsJson: [{"party":"employee","subject":"...","html":"...","text":"...","attach":true}] (one per
 -- party, in that party's language). attach: the signed copy goes as a file (SignedFileKey); false when it is too large
--- for the email provider, and the email then holds a download link: @TokenHash is that link for the person (Channel
--- 'copy'); the employer's email links to the contract page. Returns the number of emails queued.
+-- for the email provider (the email then says so). @TokenHash: the person's download link (Channel
+-- 'copy'), in both cases; the employer's email links to the contract page. Returns the number of emails queued.
 CREATE PROCEDURE [tenant].[ContractCopy_Email]
     @TenantId         INT,
     @ContractSignerId INT,
@@ -41,7 +41,7 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    IF @TokenHash IS NOT NULL AND EXISTS (SELECT 1 FROM @Email WHERE [Party] = 'employee' AND [Attach] = 0)
+    IF @TokenHash IS NOT NULL AND EXISTS (SELECT 1 FROM @Email WHERE [Party] = 'employee')
         INSERT INTO [auth].[ContractToken] ([TokenHash], [TenantId], [ContractSignerId], [EmployeeId], [ExpiresUtc], [CreatedByUserId], [Channel], [SentTo])
         SELECT @TokenHash, @TenantId, @ContractSignerId, @EmployeeId, DATEADD(DAY, @ValidDays, SYSUTCDATETIME()),
                (SELECT g.[UserId] FROM [tenant].[ContractSignature] g WHERE g.[ContractSignerId] = @ContractSignerId AND g.[Party] = 'employer'),

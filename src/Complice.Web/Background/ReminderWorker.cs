@@ -18,6 +18,7 @@ public sealed class ReminderWorker(
     ReminderData reminders, ReminderService service, Complice.Core.Billing.TrialEmailData trialEmails, TrialEmailService trial,
     Complice.Core.Policies.PolicyUpdateEmailData policyUpdates, PolicyUpdateEmailService policyUpdate,
     StaffReminderData staffReminders, StaffReminderService staffReminder,
+    Complice.Core.Contracts.ContractData contracts, Complice.Web.Signing.ContractCompletion contractReminder,
     ILogger<ReminderWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
@@ -71,7 +72,39 @@ public sealed class ReminderWorker(
 
         await SendTrialEmailsAsync(cancellationToken);
         await SendPolicyUpdatesAsync(cancellationToken);
-        if (StaffReminderSchedule.IsSendingTime(OntarioClock.Now)) await SendStaffRemindersAsync(cancellationToken);
+        if (StaffReminderSchedule.IsSendingTime(OntarioClock.Now))
+        {
+            await SendStaffRemindersAsync(cancellationToken);
+            await SendContractRemindersAsync(cancellationToken);
+        }
+    }
+
+    /// <summary>The contract reminders (roadmap #102): the same days and hours as the staff reminders.</summary>
+    private async Task SendContractRemindersAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<Complice.Core.Contracts.DueContractReminder> due;
+        try
+        {
+            due = await contracts.ListDueRemindersAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the contract reminders due; trying again at the next run.");
+            return;
+        }
+
+        foreach (var business in due.GroupBy(d => d.TenantId))
+        {
+            try
+            {
+                if (await contractReminder.RemindAsync(business.Key, business.ToList(), cancellationToken) is > 0 and var queued)
+                    logger.LogInformation("Contract reminders for business {TenantId}: {Queued} email(s).", business.Key, queued);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Contract reminders for business {TenantId} failed; they will be tried again at the next run.", business.Key);
+            }
+        }
     }
 
     private async Task SendStaffRemindersAsync(CancellationToken cancellationToken)

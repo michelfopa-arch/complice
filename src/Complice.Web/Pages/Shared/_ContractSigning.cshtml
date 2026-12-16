@@ -1,0 +1,149 @@
+@model Complice.Web.Signing.ContractSigningView
+@using Complice.Core.Contracts
+@* Roadmap #102: initial every page, then sign (the person through their link, the employer to countersign). The PDF
+   is shown page by page by wwwroot/js/contract-sign.js; without script the file is offered as a download. *@
+@{
+    var copy = Model.Copy;
+    var head = copy.Head;
+    var initialled = Model.Initialled;
+    var employer = Model.Party == Party.Employer;
+    var marks = copy.MarksOf(Model.Party).ToDictionary(m => m.PageNumber);
+}
+<div class="contract-sign" data-contract-sign
+     data-file-url="@Model.FileUrl" data-initial-url="@Model.InitialUrl" data-page-count="@head.PageCount"
+     data-initialled="@string.Join(',', initialled.OrderBy(p => p))"
+     data-msg-page="@T["ContractPageOf", "{0}", "{1}"]" data-msg-progress="@T["ContractInitialProgress", "{0}", "{1}"]"
+     data-msg-initials-empty="@T["ContractMark_Empty_initials"]" data-msg-signature-empty="@T["ContractMark_Empty_signature"]"
+     data-msg-initials-first="@T["ContractInitialsFirst"]" data-msg-scroll="@T["ContractScrollToInitial"]"
+     data-msg-failed="@T["ContractInitialFailed"]">
+    @Html.AntiForgeryToken()
+
+    <section class="border rounded p-3 mb-3 bg-light" data-contract-file>
+        <h2 class="h5 mb-1">@head.Title</h2>
+        @if (!string.IsNullOrWhiteSpace(head.Description))
+        {
+            <p class="mb-2">@head.Description</p>
+        }
+        <p class="small mb-1">@T["ContractFileFacts", head.PageCount, head.FileName]</p>
+        <p class="small mb-2 contract-file">@T["ContractFingerprint"]@Cultures.Colon(Model.Culture)<code data-original-hash>@Complice.Core.Proof.ProofText.Hex(head.FileHash)</code></p>
+        <a class="btn btn-outline-secondary btn-sm" href="@Model.FileUrl" target="_blank" rel="noopener" data-download-original><icon name="file-earmark-pdf" />@T["ContractDownloadPdf"]</a>
+    </section>
+
+    <div class="alert alert-warning" data-without-script>@T["ContractNeedsScript"]</div>
+    <div class="alert alert-warning" hidden data-render-failed>@T["ContractRenderFailed"]</div>
+
+    @if (Model.ErrorOn == "pages" && Model.Error is { } pagesError)
+    {
+        <div class="alert alert-danger" role="alert" data-focus-on-load data-sign-error>@pagesError</div>
+    }
+
+    <ol class="list-unstyled mb-3 small" data-steps>
+        <li><strong>1.</strong> @T["ContractStepInitials"]</li>
+        <li><strong>2.</strong> @T["ContractStepPages", head.PageCount]</li>
+        <li><strong>3.</strong> @T[employer ? "ContractStepCountersign" : "ContractStepSign"]</li>
+    </ol>
+
+    @if (!Model.AllInitialled)
+    {
+        <section class="border rounded p-3 mb-3" hidden data-needs-script data-initials-step>
+            <h2 class="h6">@T["ContractInitialsTitle"]</h2>
+            <div data-initials-editor>
+                <p class="small text-muted mb-2">@T["ContractInitialsHint"]</p>
+                <fieldset class="mb-2">
+                    <legend class="visually-hidden">@T["ContractMethodLegend"]</legend>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="InitialsMethod" id="initials-drawn" value="drawn" checked />
+                        <label class="form-check-label" for="initials-drawn">@T["ContractMethodDraw"]</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="InitialsMethod" id="initials-typed" value="typed" />
+                        <label class="form-check-label" for="initials-typed">@T["ContractMethodType"]</label>
+                    </div>
+                </fieldset>
+                <div data-when="drawn">
+                    <canvas class="contract-pad contract-pad-initials" data-pad="initials" tabindex="0" aria-label="@T["ContractInitialsPadLabel"]"></canvas>
+                    <button type="button" class="btn btn-link btn-sm px-0" data-clear>@T["ContractClear"]</button>
+                </div>
+                <div data-when="typed" hidden>
+                    <label class="form-label" for="initials-text">@T["ContractInitialsTextLabel"]</label>
+                    <input class="form-control form-control-lg contract-initials-text" id="initials-text" name="InitialsText" maxlength="12" autocomplete="off" spellcheck="false" />
+                </div>
+                <p class="text-danger small mb-2" role="alert" data-initials-error></p>
+                <button type="button" class="btn btn-primary" data-initials-ready>@T["ContractInitialsUse"]</button>
+            </div>
+            <div hidden data-initials-preview>
+                <p class="mb-1">@T["ContractInitialsReady"]</p>
+                <p class="mb-2"><img class="contract-mark" alt="@T["ContractInitialsAlt"]" hidden /> <strong data-preview-text></strong></p>
+                <button type="button" class="btn btn-link btn-sm px-0" data-initials-change>@T["ContractInitialsChange"]</button>
+            </div>
+        </section>
+    }
+
+    <div class="mb-2" hidden data-needs-script data-initial-progress>
+        <progress class="sign-progress mb-1" value="@initialled.Count" max="@head.PageCount"></progress>
+        <p class="small mb-0" data-progress-text>@T["ContractInitialProgress", initialled.Count, head.PageCount]</p>
+    </div>
+
+    <div class="contract-pages" hidden data-needs-script data-pages>
+        @for (var number = 1; number <= head.PageCount; number++)
+        {
+            marks.TryGetValue(number, out var mark);
+            <section class="contract-page @(mark is null ? "" : "is-initialled")" data-page="@number" aria-label="@T["ContractPageOf", number, head.PageCount]">
+                <div class="contract-page-canvas" data-canvas-holder>
+                    <p class="small text-muted p-3 mb-0">@T["ContractPageLoading", number, head.PageCount]</p>
+                </div>
+                <div class="contract-page-foot" data-page-foot>
+                    <span class="small">@T["ContractPageOf", number, head.PageCount]</span>
+                    <span class="small text-success" data-initialled-note hidden="@(mark is null)"><icon name="check2-circle" />@T["ContractPageInitialled"] <span data-initialled-time>@(mark is null ? "" : OntarioClock.FromUtc(mark.InitialledUtc).ToString("HH:mm"))</span></span>
+                    <button type="button" class="btn btn-outline-primary btn-sm" data-initial-page="@number" disabled hidden="@(mark is not null)">@T["ContractInitialThisPage"]</button>
+                    <span class="text-danger small w-100" role="alert" data-page-error></span>
+                </div>
+            </section>
+        }
+    </div>
+
+    <form method="post" action="@Model.SignAction" class="border rounded p-3 mt-3" id="sign" data-sign-form
+          data-scroll-on-load="@(Model.ErrorOn is "signature" or "confirm" or "name" ? "" : null)">
+        <input type="hidden" name="ShownHash" value="@Model.DocumentHash" />
+        <input type="hidden" name="SignatureDataUrl" value="" />
+        <input type="hidden" name="SignatureStrokes" value="" />
+        <h2 class="h6">@T[employer ? "ContractCountersignTitle" : "ContractSignTitle"]</h2>
+        <p class="small text-muted" data-until-all-initialled hidden="@Model.AllInitialled">@T["ContractSignAfterPages"]</p>
+        <fieldset class="mb-2">
+            <legend class="small mb-1">@T["ContractSignatureMethod"]</legend>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="SignatureMethod" id="signature-drawn" value="drawn" checked="@(Model.Method != MarkMethod.Typed)" />
+                <label class="form-check-label" for="signature-drawn">@T["ContractMethodDraw"]</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="SignatureMethod" id="signature-typed" value="typed" checked="@(Model.Method == MarkMethod.Typed)" />
+                <label class="form-check-label" for="signature-typed">@T["ContractMethodType"]</label>
+            </div>
+        </fieldset>
+        <div class="mb-2" data-when="drawn" hidden data-needs-script>
+            <canvas class="contract-pad" data-pad="signature" tabindex="0" aria-label="@T["ContractSignaturePadLabel"]"></canvas>
+            <button type="button" class="btn btn-link btn-sm px-0" data-clear>@T["ContractClear"]</button>
+        </div>
+        <p class="small text-muted" data-when="typed" hidden>@T["ContractTypedNote"]</p>
+        <p class="text-danger small" role="alert" data-signature-error data-focus-on-load="@(Model.ErrorOn == "signature" ? "" : null)">@(Model.ErrorOn == "signature" ? Model.Error : null)</p>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="Confirmed" id="contract-confirm" value="true" />
+            <label class="form-check-label" for="contract-confirm">@T["ContractConfirmLabel"]</label>
+            @if (Model.ErrorOn == "confirm")
+            {
+                <span class="text-danger small d-block" role="alert" data-focus-on-load>@Model.Error</span>
+            }
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="contract-name">@T["SignNameLabel"]</label>
+            @* The box starts empty: each party types their own name. No autofill (shared tablets). *@
+            <input class="form-control form-control-lg" id="contract-name" name="TypedName" value="@Model.TypedName" maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" />
+            @if (Model.ErrorOn == "name")
+            {
+                <span class="text-danger small" role="alert" data-focus-on-load>@Model.Error</span>
+            }
+        </div>
+        <button type="submit" class="btn btn-lg w-100 text-white bg-brand" data-sign-submit disabled="@(!Model.AllInitialled)">@T[employer ? "ContractCountersignButton" : "ContractSignButton"]</button>
+        <p class="small text-muted mt-2 mb-0">@T["ContractRecordNote"]</p>
+    </form>
+</div>

@@ -31,6 +31,9 @@ public sealed class ContractFiles(IFileStore files, ContractData contracts)
         return new SavedMark(mark.Method, key, mark.Text, mark.Hash);
     }
 
+    /// <summary>Removes a file saved for an upload that was then refused (never a recorded one).</summary>
+    public Task DeleteAsync(string key, CancellationToken cancellationToken = default) => files.DeleteAsync(key, cancellationToken);
+
     /// <summary>The bytes of a stored file, or null when it is missing.</summary>
     public async Task<byte[]?> ReadAsync(string key, CancellationToken cancellationToken = default)
     {

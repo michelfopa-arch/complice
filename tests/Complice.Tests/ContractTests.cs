@@ -302,7 +302,7 @@ public class ContractTests : IAsyncLifetime
         var due = (await _contracts.ListDueRemindersAsync(DateTime.UtcNow.AddDays(4))).Where(d => d.TenantId == _tenantId).ToList();
         var reminder = Assert.Single(due);
         Assert.Equal((lea, 1), (reminder.ContractSignerId, reminder.ReminderNumber));
-        Assert.Empty((await _contracts.ListDueRemindersAsync(DateTime.UtcNow.AddDays(1))).Where(d => d.TenantId == _tenantId));
+        Assert.DoesNotContain(await _contracts.ListDueRemindersAsync(DateTime.UtcNow.AddDays(1)), d => d.TenantId == _tenantId);
         Assert.Equal(1, await _contracts.SendRemindersAsync(_tenantId,
             [(reminder, new ContractLinkRequest(lea, "remind-lea-" + _suffix, "Reminder", "<p>R</p>", "R"))]));
         Assert.Equal(0, await _contracts.SendRemindersAsync(_tenantId,                              // never the same reminder twice

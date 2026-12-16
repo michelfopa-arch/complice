@@ -80,7 +80,16 @@
                         {
                             <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Clients")" asp-page="/App/Clients" asp-route-culture="@language"><icon name="briefcase" />@T["NavClients"]</a></li>
                         }
-                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language"><icon name="file-earmark-text" />@T["NavPolicies"]</a></li>
+                        @* Roadmap #102: from 1200 px the business's documents (policies, contracts) sit under one "Documents" menu,
+                           so the row still fits on a 1280 laptop in French; in the folded menu they are listed like the others. *@
+                        <li class="nav-item dropdown documents-menu">
+                            <button type="button" class="btn btn-link nav-link dropdown-toggle d-none d-xl-flex @(Current("/App/Policies", "/App/Policy", "/App/PolicyDocument", "/App/OwnPolicy", "/App/PolicyUpdate", "/App/Contracts", "/App/Contract", "/App/ContractSign") is null ? "" : "active")"
+                                    id="documents-menu" data-bs-toggle="dropdown" aria-expanded="false"><icon name="folder2" />@T["NavDocumentsMenu"]</button>
+                            <ul class="dropdown-menu" aria-labelledby="documents-menu">
+                                <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language"><icon name="file-earmark-text" />@T["NavPolicies"]</a></li>
+                                <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Contracts")" asp-page="/App/Contracts" asp-route-culture="@language" data-nav-contracts><icon name="file-earmark-check" />@T["NavContracts"]</a></li>
+                            </ul>
+                        </li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language"><icon name="people" />@T["NavEmployees"]</a></li>
                         @* QT-03, QT-09: what an inspector asks for, from every page. *@
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Unsigned")" asp-page="/App/Unsigned" asp-route-culture="@language" data-nav-signatures><icon name="pen" />@T["NavSignatures"]</a></li>

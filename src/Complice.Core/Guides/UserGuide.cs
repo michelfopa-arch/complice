@@ -35,6 +35,7 @@ public static class UserGuide
         new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/PolicyUpdate"], ["policies", "policy-form"]),
         new("Signatures", "signatures-by-email", "signatures-par-courriel", ["/App/PolicyDocument", "/App/Signatures", "/App/Unsigned"], ["signatures"]),
         new("NoEmail", "staff-without-email", "personnel-sans-courriel", ["/App/SignOffSheet", "/App/SignOffSheetPerson"], ["other-ways", "sign-off-sheet"]),
+        new("Contracts", "have-contracts-signed", "faire-signer-des-contrats", ["/App/Contracts", "/App/Contract", "/App/ContractSign"], ["contracts"]),
         new("Reminders", "reminders-and-weekly-email", "rappels-et-courriel-hebdomadaire", ["/App/Calendar"], ["reminders", "emails"]),
         new("Training", "training-records", "registre-des-formations", ["/App/Training"], ["training"]),
         new("Binder", "binder-and-export", "cahier-et-exportation", ["/App/Binder"], ["binder", "export"]),
