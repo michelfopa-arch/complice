@@ -16,9 +16,12 @@ ignored by the mailbox, but Complice treats each one as a different email).
 | Use | Address | Site |
 |---|---|---|
 | Québec test business (owner) | support+test-qc@complicequebec.ca | complicequebec.ca |
-| Ontario test business (owner) | support+test-on@complicequebec.ca, or the owner's existing account | compliceontario.ca |
+| Ontario test business (owner) | support+test-on@complicequebec.ca | compliceontario.ca |
 | Test employees | support+emp1@complicequebec.ca, support+emp2@complicequebec.ca, ... | signing links by email |
 | Test subcontractors | support+sub1@complicequebec.ca, ... | document links by email |
+
+The owner's earlier Ontario account (personal Gmail) can stay as it is, but the two support+test addresses are the
+official test businesses: same inbox, same setup, one per province.
 
 ## Steps
 
