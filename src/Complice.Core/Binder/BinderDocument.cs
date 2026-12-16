@@ -98,7 +98,8 @@ public sealed record BinderContent(
 public static class BinderDocument
 {
     private static readonly string Ink = Colors.Grey.Darken4;
-    private static readonly string Muted = Colors.Grey.Darken1;
+    // Quality round 3 (paper): a darker grey and nothing under 8 pt, readable on a plain office printer.
+    private static readonly string Muted = Colors.Grey.Darken2;
     private static readonly string Rule = Colors.Grey.Lighten2;
 
     static BinderDocument()
@@ -132,7 +133,7 @@ public static class BinderDocument
 
         page.Footer().PaddingTop(8).Row(row =>
         {
-            row.RelativeItem().Text(labels.Disclaimer).FontSize(7).FontColor(Muted);
+            row.RelativeItem().Text(labels.Disclaimer).FontSize(8).FontColor(Muted);
             row.ConstantItem(80).AlignRight().Text(text =>
             {
                 text.DefaultTextStyle(style => style.FontSize(8).FontColor(Muted));
@@ -236,7 +237,7 @@ public static class BinderDocument
                 table.Cell().Element(Cell).Text(row.StatusText).FontSize(9).SemiBold().FontColor(StatusColour(row.Status));
                 table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
                 table.Cell().Element(Cell).Text(row.NextReview ?? "—").FontSize(9);
-                table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(8).FontColor(Muted);
+                table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(9).FontColor(Muted);
             }
         });
     }
@@ -312,7 +313,7 @@ public static class BinderDocument
     private static void Subcontractors(ColumnDescriptor column, IReadOnlyList<BinderSubcontractor> subcontractors, BinderLabels labels)
     {
         column.Item().Text(labels.Subcontractors).FontSize(16).Bold();
-        if (labels.SubcontractorsIntro.Length > 0) column.Item().PaddingTop(4).Text(labels.SubcontractorsIntro).FontSize(8).FontColor(Muted);
+        if (labels.SubcontractorsIntro.Length > 0) column.Item().PaddingTop(4).Text(labels.SubcontractorsIntro).FontSize(9).FontColor(Muted);
         foreach (var subcontractor in subcontractors)
         {
             column.Item().PaddingTop(14).EnsureSpace(70).Column(section =>
@@ -356,7 +357,7 @@ public static class BinderDocument
             column.Item().PaddingTop(14).EnsureSpace(70).Column(section =>
             {
                 section.Item().Text(contract.Title).FontSize(12).Bold();
-                section.Item().Text(contract.Fingerprint).FontSize(7.5f).FontColor(Muted);
+                section.Item().Text(contract.Fingerprint).FontSize(8).FontColor(Muted);
                 section.Item().PaddingTop(6).Table(table =>
                 {
                     table.ColumnsDefinition(columns =>

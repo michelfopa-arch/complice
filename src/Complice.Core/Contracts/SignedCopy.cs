@@ -36,7 +36,8 @@ public sealed record CopyContent(
 public static class SignedCopy
 {
     private static readonly string Ink = Colors.Grey.Darken4;
-    private static readonly string Muted = Colors.Grey.Darken1;
+    // Quality round 3 (paper): a darker grey, and the certificate page has nothing under 8 pt.
+    private static readonly string Muted = Colors.Grey.Darken2;
     private static readonly string Rule = Colors.Grey.Lighten2;
 
     /// <summary>The stamp's distance from the page's right and bottom edges, in points (a quarter inch and a little less).</summary>
@@ -143,7 +144,7 @@ public static class SignedCopy
                 row.RelativeItem().AlignRight().Text(t("ContractCertTitle")).FontSize(8).FontColor(Muted);
             });
             page.Footer().PaddingTop(6).Text(t("ContractCertFooter", ProofWording.SignedText(content.GeneratedUtc, content.Culture)))
-                .FontSize(7).FontColor(Muted);
+                .FontSize(8).FontColor(Muted);
             page.Content().Column(column =>
             {
                 column.Item().Text(t("ContractCertTitle")).FontSize(18).Bold();
@@ -189,7 +190,7 @@ public static class SignedCopy
                     Facts(column, facts);
                 }
 
-                column.Item().PaddingTop(12).Text(t("ContractCertCheck")).FontSize(7.5f).FontColor(Muted);
+                column.Item().PaddingTop(12).Text(t("ContractCertCheck")).FontSize(8).FontColor(Muted);
             });
         })).WithMetadata(new DocumentMetadata { Title = content.ContractTitle, Author = content.BusinessName, Creator = "Complice" })
         .GeneratePdf();

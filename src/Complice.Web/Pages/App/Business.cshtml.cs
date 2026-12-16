@@ -16,6 +16,8 @@ namespace Complice.Web.Pages.App;
 public class BusinessModel(BusinessData business, AuthData auth, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string SavedKey = "BusinessSaved";
+    /// <summary>Quality round 3: the business was just created; the first policy's form says so and links to the dashboard.</summary>
+    public const string JustSetUpKey = "BusinessJustSetUp";
     public const string LogoMessageKey = "BusinessLogoMessage";
     public const string StaffRemindersMessageKey = "BusinessStaffRemindersMessage";
 
@@ -34,6 +36,10 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
 
     /// <summary>An accountant sets up a new client of their practice (roadmap #24), even while another business is open.</summary>
     [BindProperty(SupportsGet = true)] public bool Client { get; set; }
+
+    /// <summary>Owner report, quality round 3: the page the profile was opened from (the Account menu's "Business
+    /// profile"); saving goes back there, where the layout says it was saved. Otherwise the dashboard, as before.</summary>
+    [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
 
     public IReadOnlyList<ProfileQuestion> Questions { get; private set; } = [];
     public bool IsNew { get; private set; }
@@ -109,6 +115,7 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
                 return Page();
             }
             TempData[SavedKey] = true;
+            if (Url.IsLocalUrl(ReturnUrl) && !ReturnUrl.Contains("/app/business", StringComparison.OrdinalIgnoreCase)) return LocalRedirect(ReturnUrl);
             return RedirectToDashboard();
         }
 
@@ -117,6 +124,14 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
         {
             case CreateBusinessStatus.Created:
                 await UserClaims.SignInAsync(HttpContext, created.User!);
+                // Quality round 3: the first step's form at once (the checklist's "Choose a policy", the "Start here"
+                // policy), one screen and one click less; its note links to the dashboard and the list of rules. Not for
+                // an accountant's client, nor a business with staff in another province (the dashboard explains that).
+                if (!Client && answers.GetValueOrDefault(ProfileQuestionCodes.AllInProvince) == "yes")
+                {
+                    TempData[JustSetUpKey] = true;
+                    return RedirectToPage("/App/Policies", new { culture = Culture, start = true });
+                }
                 return RedirectToDashboard();
             case CreateBusinessStatus.UserHasBusiness:
                 // Set up on another device: refresh the cookie and show that business.

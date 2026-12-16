@@ -26,6 +26,8 @@ public class SubcontractorsModel(
     BusinessData business, SubcontractorData subcontractors, BillingData billing, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string SavedKey = "SubcontractorsSaved";
+    /// <summary>Quality round 3: the document form to open after a redirect (the first one, right after adding).</summary>
+    public const string OpenKey = "SubcontractorsOpen";
 
     [BindProperty] public string? Name { get; set; }
     [BindProperty] public string? ContactEmail { get; set; }
@@ -65,6 +67,7 @@ public class SubcontractorsModel(
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         if (!await LoadAsync(tenantId, cancellationToken)) return NotFound();
         SavedMessage = TempData[SavedKey] as string;
+        OpenForm = TempData[OpenKey] as string;
         return Page();
     }
 
@@ -86,6 +89,9 @@ public class SubcontractorsModel(
         {
             case SubcontractorResultStatus.Saved:
                 TempData[SavedKey] = t["SubAdded", name!].Value;
+                // Quality round 3: the province's document form is open, the next step, one click less.
+                if (result.Id is { } newId && SubcontractorDocuments.For(JurisdictionCode).FirstOrDefault(k => !k.IsOptional) is { } first)
+                    TempData[OpenKey] = FormKey(newId, first.Code);
                 return RedirectToPage(null, null, new { culture = Culture }, $"sub-{result.Id}");
             case SubcontractorResultStatus.PlanRequired:
                 return PlanRequired();

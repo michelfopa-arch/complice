@@ -16,6 +16,9 @@
     var otherValue = Model.Values.GetValueOrDefault(otherKey);
     var open = PolicyValues.OtherLanguageOpen(field, Model.Values, culture, errors.Count > 0, Model.FromList);
     var multiLine = field.MaxLength > PolicyValues.MultiLineFrom;
+    // Quality round 3 (screen readers): the box reads its hint and its error with its label, and says when it is wrong.
+    var hint = field.Hint(culture);
+    var describedBy = string.Join(' ', new[] { hint is null ? null : Id(shownKey) + "-hint", errors.Count == 0 ? null : Id(shownKey) + "-error" }.OfType<string>());
 }
 @* QA-006: a required field with one box per language needs an answer in at least one of them. page.js marks the
    first box required while both are empty (.one-of), so the browser asks before sending; the server checks too.
@@ -30,12 +33,14 @@
         @if (multiLine)
         {
             <textarea id="@Id(shownKey)" name="Values[@shownKey]" class="form-control" rows="4" maxlength="@field.MaxLength"
-                      required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)">@Model.Values.GetValueOrDefault(shownKey)</textarea>
+                      required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)"
+                      aria-describedby="@(describedBy.Length > 0 ? describedBy : null)" aria-invalid="@(errors.Count > 0 ? "true" : null)">@Model.Values.GetValueOrDefault(shownKey)</textarea>
         }
         else
         {
             <input id="@Id(shownKey)" name="Values[@shownKey]" value="@Model.Values.GetValueOrDefault(shownKey)" class="form-control" maxlength="@field.MaxLength"
-                   required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)" />
+                   required="@(field.IsRequired && !field.IsTranslatable)" lang="@(field.IsTranslatable ? culture : null)"
+                   aria-describedby="@(describedBy.Length > 0 ? describedBy : null)" aria-invalid="@(errors.Count > 0 ? "true" : null)" />
         }
     </div>
     @if (field.IsTranslatable && field.IsRequired && ViewData["TranslateHintAbove"] is not true)
@@ -46,9 +51,9 @@
     {
         <div class="form-text" data-from-key-people="@field.FieldCode">@T["FromKeyPeople"] · <a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["FromKeyPeopleChange"]</a></div>
     }
-    @if (field.Hint(culture) is { } hint)
+    @if (hint is not null)
     {
-        <div class="form-text">@hint</div>
+        <div class="form-text" id="@Id(shownKey)-hint">@hint</div>
     }
     @if (field.IsTranslatable)
     {
@@ -75,8 +80,13 @@
             }
         </details>
     }
-    @foreach (var error in errors)
+    @if (errors.Count > 0)
     {
-        <div class="text-danger small">@error</div>
+        <div id="@Id(shownKey)-error">
+            @foreach (var error in errors)
+            {
+                <div class="text-danger small">@error</div>
+            }
+        </div>
     }
 </div>

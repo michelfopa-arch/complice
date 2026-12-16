@@ -13,6 +13,7 @@ Measured each round (new owner, phone, first policy signed without help): minute
 | 1 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor; one of the major is the unit test deadlock) | 0 | report: qa-report-loop-round1-2026-12-16.md; 3 full unit runs clean, every browser path passed; the UI reviewer's line is separate |
 | 2 (UI reviewer) | 2026-12-16 | 10.7 / 12.3 before, 9.4 / 10.8 after (policy text left out, see below) | 13 → 10 | 12 → 9 | 9 / 11 | 0 | 5 (email first, welcome email link, 3 path cuts) | the path itself is shorter; same measure in all four province-language pairs |
 | 2 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor) + 1 looks | 0 | report: qa-report-loop-round2-2026-12-16.md; first the two owner reports (empty signature lines in the Québec harassment policy, drawn as signed or to come, text unchanged; nothing said that adding a person emails nothing), the outbox claim robust to a deploy, Eastern date in the holiday pay tools, CSV export guard, binder column gap |
+| 3 (UI reviewer) | 2026-12-16 | 9.5 / 10.9 before, 7.8 / 9.1 after (same measure as round 2) | 10 → 8 | 9 → 7 | 9 / 11 | 1 (admin width) | 10 (pilot certificate, no Complice on paper, paper sizes, errors, screen readers, subcontractors, 2 path cuts, business name in the header) | keyboard-only path clean; owner rule checked on every printed document |
 
 ### Round 1, UI reviewer (2026-12-16)
 
@@ -78,3 +79,53 @@ Looked at, left as is: the employee's signing email (short, both languages) and 
 required blanks (legal content, not the reviewer's call).
 Tests: `QualityRound2Tests` (6); browser path "Quality loop round 2: checklist, policy, first person and send in four
 screens" (Québec, French) and the existing paths updated (adopted page, new hire send, Léa's pack).
+
+### Round 3, UI reviewer (2026-12-16)
+
+Same measure (`tools/browser/ui-measure.mjs`, `Complice_Dev5`, 390 px phone; instruction words at 200 a minute, the
+policy text left out, 7 s a field, 2 s a click or choice, 45 s for the email code). Before → after: ON EN 9.5 → 7.8 min,
+ON FR 10.6 → 8.7, QC FR 10.9 → 9.1, QC EN 10.2 → 8.6. Owner: 10 → 8 screens and 9 → 7 clicks in all four pairs; fields
+9 (ON) / 11 (QC) and choices 8 / 7 unchanged; phone screens ON EN 21.9 → 17.8, QC FR 32.7 → 28.1. Employee unchanged:
+2 screens, 1 tap. The path: home → trial → email → code → terms → questions → first policy form → adopted (add the
+first person and send) → sent. Keyboard only (Tab, arrows, Space, Enter, typing; a copy of ui-measure, not kept), ON EN
+and QC FR: every step reachable with a visible focus ring, the employee signs; nothing to fix.
+
+Changes made:
+1. Pilot page (both sites, both languages): "At the end of the 4 weeks" starts with the thank-you certificate in the
+   words of docs/marketing/pilot-terms.md: 3 more months free after the end-of-pilot call, no card, no commitment, not
+   exchangeable for money.
+2. Owner rule (no "Complice" in what the business adopts, prints or gives), checked on the printed policy, sign-off
+   sheets, binder, complaint form, signature certificate and contract copy. Fixed: the notice under each adopted
+   template ("Template provided by Complice…" → "Template provided for information…"), the own-policy note, the
+   complaint form footer, the binder footer, subcontractor and contract notes, the binder file name
+   (`binder-{date}.pdf`), and the obligation note "Complice template v2026.3", printed in English even in the French
+   binder, now "Template version 2026.3" / « Version 2026.3 du modèle » (binder and history; old rows too). Kept: the
+   certificate, receipt and contract certificate page name the recording system (proof pages).
+3. Paper: nothing under 8 pt on the binder, certificate or receipt and the contract certificate page (footers 7 → 8 pt,
+   fingerprint 7.5 → 8), the signed text and the facts on the certificate 9 → 10 pt, a darker grey (Grey.Darken2).
+4. Error messages that did not say what to do now do: a date in the future, a file over 5 MB, a case or incident not
+   found, a closing name that does not match (account and accountant), a logo too large or of the wrong type.
+5. Screen readers: each quiz question on the signing page is a group named by its prompt (and reads a wrong answer's
+   explanation); each policy box reads its hint and its error and says when it is wrong (`aria-invalid`).
+6. Subcontractors (one subcontractor): right after adding, its province's document form is open (one click less); the
+   two "add" links look like buttons; "Add another document" shows only the chosen kind's note (363 → 298 words with
+   both forms open, QC FR) and the name box only for "Other document", where the browser asks for it.
+7. Admin page: a long unbroken value (an exception type) made it 472 px wide; the cards now wrap it: 360 px.
+8. Path cut 1: the set-up questions open the "Start here" policy's form, with "Your business is set up. First step: fill
+   in and adopt this policy. Your list of rules is on the dashboard." (link). Not for an accountant's client or staff in
+   another province (the dashboard explains). One screen, one click and about 200 words less.
+9. Path cut 2: on the adopted policy, "Add and send to sign" adds the first person and emails their link at once (the
+   "Signatures by person" send, with its double-click guard), then shows "Signatures by person". With the email box
+   empty it says "Add" and sends nothing. Free plan: "Add" only, as before. One screen and one click less.
+10. Owner report (Director decision during the round): the signed-in header names the business on every app page (the
+    Account button's label from 1200 px, at most 7rem with an ellipsis (10rem from 1440 px), so the French row stays one row at 1280 px with
+    the wide font; a muted line under the header on a phone, cut with an ellipsis, 360 px wide). "Business profile" /
+    « Profil de l'entreprise » is the Account menu's first item (the phone menu is the same list), the profile page has
+    that title, and saving goes back to the page it was opened from with "Your business profile is saved.". An
+    accountant on a client keeps the client bar only.
+Looked at, left as is: the terms screen (Director decision of the day), the plan-required messages (shown on the
+billing page, which is the next step), the home page.
+Tests: `QualityRound3Tests` (11, one builds a binder and reads its PDF); browser path "Quality loop round 3: set-up opens
+the first policy, add and send in one step" (Ontario, English, with the printed policy and sign-off sheet), the pilot,
+admin (360 px) and subcontractor paths extended, "Owner report: the header names the business and opens its
+profile" (Ontario English and Québec French), the accountant path checks no name beside the client bar, the round 2 path and `setUpBusiness` updated.

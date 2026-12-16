@@ -86,13 +86,18 @@ public class SignaturesModel(
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         if (await EmailAsync(Send.ToHashSet(), SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
 
-        var noEmail = WithoutEmail.Count();
+        TempData[MessageKey] = SentMessage(t, queued, WithoutEmail.Count());
+        return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
+    }
+
+    /// <summary>What "Signatures by person" says after a send: how many were emailed, what comes next, who has no address.</summary>
+    public static string SentMessage(IStringLocalizer t, int queued, int noEmail)
+    {
         var message = t["SendAllSent", queued].Value;
         // Quality round 1 (UI): after the last set-up step, what happens next.
         if (queued > 0) message += " " + t["SendAllNext"].Value;
         if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
-        TempData[MessageKey] = message;
-        return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
+        return message;
     }
 
     /// <summary>"Remind" on one person (slice G): emails them a new link for everything they have to sign, worded as a
@@ -108,23 +113,32 @@ public class SignaturesModel(
 
     /// <summary>Emails the chosen people one link each; null on the free plan. People emailed since the page was shown
     /// are skipped, so a double click or a second tab sends nothing twice.</summary>
-    private async Task<int?> EmailAsync(IReadOnlySet<int> chosen, SigningEmailKind kind, CancellationToken cancellationToken)
+    private Task<int?> EmailAsync(IReadOnlySet<int> chosen, SigningEmailKind kind, CancellationToken cancellationToken) =>
+        EmailPeopleAsync(HttpContext, employees, business, outbox, signingRequests, chosen, kind, ShownTicks, cancellationToken);
+
+    /// <summary>
+    /// Emails each chosen person one link for everything they have to sign; null on the free plan. Also the staff page's
+    /// "Add and send to sign" (quality round 3), for the person just added. People emailed after <paramref name="shownTicks"/>
+    /// (or in the last <see cref="DoubleClickSeconds"/> seconds without it) are skipped, so a double click sends once.
+    /// </summary>
+    public static async Task<int?> EmailPeopleAsync(HttpContext http, EmployeeData employees, BusinessData business, OutboxSignal outbox,
+        SigningRequests signingRequests, IReadOnlySet<int> chosen, SigningEmailKind kind, long? shownTicks, CancellationToken cancellationToken)
     {
         if (chosen.Count == 0) return 0;
-        var tenantId = UserClaims.TenantId(User)!.Value;
-        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
+        var tenantId = UserClaims.TenantId(http.User)!.Value;
+        var shownUtc = shownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
             ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
         // Links store their time in whole seconds, rounded to the nearest one (DATETIME2(0)), so a link emailed just
         // before the page was shown can read up to half a second later than it. Compare from the next whole second.
         shownUtc = new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(1);
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
-        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(HttpContext, profile.JurisdictionCode, c, k),
+        var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(http, profile.JurisdictionCode, c, k),
             cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);
         int queued;
         try
         {
             queued = requests.Count == 0 ? 0 : await employees.RequestSignaturesAsync(
-                tenantId, UserClaims.UserId(User), null, requests, cancellationToken, skipEmailedAfterUtc: shownUtc);
+                tenantId, UserClaims.UserId(http.User), null, requests, cancellationToken, skipEmailedAfterUtc: shownUtc);
         }
         catch (PlanRequiredException)
         {

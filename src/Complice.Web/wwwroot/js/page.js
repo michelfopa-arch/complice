@@ -287,3 +287,30 @@ document.querySelectorAll("[data-expiry-rule=wsib_clearance]").forEach(expiry =>
         expiry.value = new Date(Math.min(next, max)).toISOString().slice(0, 10);
     });
 });
+
+// Subcontractors, "Add another document" (quality round 3): only the chosen kind's note shows under the list, and the
+// name box only for "Other document" (it is needed then). Without script, every note and the box show.
+document.querySelectorAll("[data-kind-select]").forEach(select => {
+    const notes = document.getElementById(select.getAttribute("aria-describedby"));
+    const labelBox = select.form?.querySelector("[data-kind-label]");
+    const update = () => {
+        notes?.querySelectorAll("[data-kind-about]").forEach(li => { li.hidden = li.dataset.kindAbout !== select.value; });
+        if (labelBox) {
+            labelBox.hidden = select.value !== "other";
+            labelBox.querySelector("input")?.toggleAttribute("required", select.value === "other");
+        }
+    };
+    select.addEventListener("change", update);
+    update();
+});
+
+// Quality round 3: on the adopted policy, the first person's button says "Add and send to sign" when an email address
+// is typed (the link is emailed at once) and "Add" while the box is empty (nothing is sent).
+document.querySelectorAll("[data-add-send]").forEach(button => {
+    const email = button.form?.querySelector("input[name=Email]");
+    const text = button.querySelector("span");
+    if (!email || !text) return;
+    const update = () => { text.textContent = email.value.trim() ? button.dataset.sendLabel : button.dataset.addLabel; };
+    email.addEventListener("input", update);
+    update();
+});

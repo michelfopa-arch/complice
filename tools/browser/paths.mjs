@@ -436,6 +436,9 @@ step('Pilot programme: banner, page and application', async () => {
     const quebec = squash(await page.locator('main').innerText());
     check(quebec.includes('4 semaines') && quebec.includes('au Québec') && !quebec.includes('Ontario'), 'the Québec pilot page is not about Québec only');
     check(await page.locator('#pilot-banner').count() === 0, 'the pilot page shows its own banner');
+    // Quality round 3: the thank-you certificate, as the pilot terms say it (docs/marketing/pilot-terms.md).
+    check(quebec.includes('Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
+      'the Québec pilot page does not name the thank-you certificate as the terms do');
 
     // The consent box is required: the browser refuses to send without it, and so does the server.
     await page.fill('input[name=BusinessName]', `${business} Pilote`);
@@ -464,13 +467,16 @@ step('Pilot programme: banner, page and application', async () => {
   const ontario = squash(await (await open(visitor, '/en/pilot')).locator('main').innerText());
   check(ontario.includes('in Ontario') && !ontario.includes('Québec'), 'the Ontario pilot page is not about Ontario only');
   // QA2-010: the page says what the pilot terms say.
-  for (const words of ['Your reports and suggestions are read first', 'counted from our first call', 'without your name', 'No automatic charge', 'free plan'])
+  for (const words of ['Your reports and suggestions are read first', 'counted from our first call', 'without your name', 'No automatic charge', 'free plan',
+    'Thank-you certificate: after our end-of-pilot call, 3 more months free', 'it cannot be exchanged for money'])
     check(ontario.includes(words), `the Ontario pilot page does not say "${words}" as the pilot terms do`);
   check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
 });
 
 // Fills the business set-up questions and submits; lands on the dashboard. "How did you hear about Complice?" is
-// asked after the first policy instead (simplify review 2026-12-16, change 9).
+// asked after the first policy instead (simplify review 2026-12-16, change 9). Quality round 3: a new business with
+// its staff in the province lands on the "Start here" policy's form, whose note links to the dashboard; the helper
+// follows that link, so the paths that check the dashboard go on from there.
 async function setUpBusiness(page, legalName, language = 'en') {
   await page.fill('input[name=LegalName]', legalName);
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no', subcontractors: 'no' };
@@ -484,6 +490,11 @@ async function setUpBusiness(page, legalName, language = 'en') {
   check(await page.locator('#heard-from').count() === 0, 'the set-up still asks how the business heard about Complice');
   check(await page.locator('details[data-why] p').first().isHidden(), 'the reasons under the set-up questions are not folded behind "Why?"');
   await submit(page, 'main form button[type=submit]');
+  if (/\/app\/policy\/[a-z_]+$/.test(new URL(page.url()).pathname)) {
+    const note = page.locator('[data-just-set-up]');
+    check(await note.count() === 1 && await note.locator(`a[href="/${language}/app"]`).count() === 1, 'the first policy form does not say the business is set up with a link to the dashboard');
+    await submit(page, '[data-just-set-up] a');
+  }
   check(new URL(page.url()).pathname === `/${language}/app`, `set-up went to ${page.url()}`);
 }
 
@@ -2121,7 +2132,8 @@ step('Subcontractor documents with an expiry date', async () => {
   const expiry = await form.locator('input[name=ExpiresOn]').inputValue();
   const days = (Date.parse(expiry) - Date.parse(today)) / 86400000;
   check(days > 0 && days <= 90, `the clearance's expiry is not filled in within 90 days: "${expiry}"`);
-  await section.locator('[data-doc-form] summary').first().click();
+  // Quality round 3: right after adding, the clearance's form is open (one click less).
+  check(await section.locator('[data-doc-form][open]').count() === 1, 'the clearance form is not open right after adding the subcontractor');
   await form.locator('input[name=DocumentFile]').setInputFiles({ name: 'clearance.pdf', mimeType: 'application/pdf', buffer: pdf });
   await submit(page, `[data-subcontractor="Ann Cleaning ${suffix}"] form[action*="handler=Document"] button[type=submit]`);
   check((await expectAlert(page)).includes('WSIB clearance certificate'), 'saving the clearance is not confirmed');
@@ -2142,7 +2154,14 @@ step('Subcontractor documents with an expiry date', async () => {
   check(!/\b(required|mandatory|must)\b/i.test(addText), `"Add another document" says a document is required: ${addText}`);
   check(addText.includes('municipal licence'), 'the Ontario licence hint does not give a trade or municipal licence as an example');
   await page.locator(`${add} summary`).click();
+  // Quality round 3: only the chosen kind's note shows, and the name box only for "Other document", where the
+  // browser asks for it; the server refuses it too.
+  check(await page.locator(`${add} [data-kind-about]:visible`).count() === 1 && !(await page.locator(`${add} input[name=Label]`).isVisible()),
+    'the add form shows every kind\'s note or the name box for a named kind');
   await page.selectOption(`${add} select[name=DocTypeCode]`, 'other');
+  check(await page.locator(`${add} input[name=Label]`).isVisible() && await page.locator(`${add} [data-kind-about=other]`).isVisible(), 'choosing "Other document" does not show the name box and its note');
+  check(!(await page.locator(`${add} form`).evaluate(form => form.checkValidity())), 'an "other" document with no name can be sent');
+  await page.locator(`${add} input[name=Label]`).evaluate(box => box.removeAttribute('required'));
   await submit(page, `${add} button[type=submit]`);
   check((await page.locator(`${add} .alert-danger`).innerText()).includes('short name'), 'an "other" document with no name is not refused');
   await page.selectOption(`${add} select[name=DocTypeCode]`, 'liability_insurance');
@@ -2166,7 +2185,6 @@ step('Subcontractor documents with an expiry date', async () => {
   await page.fill('form[action*="handler=Add"] input[name=Name]', `Bo Snow ${suffix}`);
   await submit(page, 'form[action*="handler=Add"] button[type=submit]');
   const bo = `[data-subcontractor="Bo Snow ${suffix}"] [data-doc] form[action*="handler=Document"]`;
-  await page.locator(`[data-subcontractor="Bo Snow ${suffix}"] [data-doc-form] summary`).first().click();
   await page.fill(`${bo} input[name=ObtainedOn]`, daysAgo(100));
   await page.fill(`${bo} input[name=ExpiresOn]`, daysAgo(10));
   await submit(page, `${bo} button[type=submit]`);
@@ -2207,7 +2225,7 @@ step('Québec: subcontractor attestations', async () => {
   check(await page.locator(`${cnesst} input[name=ExpiresOn]`).inputValue() === '', 'the CNESST attestation gets an expiry date the CNESST does not give');
   const links = await page.locator(`${section} a[target=_blank]`).evaluateAll(a => a.map(x => x.href));
   check(links.length >= 2 && links.every(href => /^https:\/\/www\.(cnesst\.gouv\.qc\.ca|revenuquebec\.ca\/fr)\//.test(href)), `the Québec links are not official Québec pages: ${links}`);
-  await page.locator(`${cnesst} [data-doc-form] summary`).click();
+  check(await page.locator(`${cnesst} [data-doc-form][open]`).count() === 1, 'the attestation form is not open right after adding the subcontractor');
   await page.locator(`${cnesst} input[name=DocumentFile]`).setInputFiles({ name: 'attestation.png', mimeType: 'image/png', buffer: png });
   await submit(page, `${cnesst} button[type=submit]`);
   check((await expectAlert(page)).includes('Attestation de conformité de la CNESST'), 'saving the attestation is not confirmed');
@@ -2330,6 +2348,8 @@ step('Accountant: set up a client and hand it to its owner', async () => {
   await open(accountant.context, '/en/app/business?client=true');
   await setUpBusiness(page, client);
   check((await page.locator('#client-bar').innerText()).includes(client), 'the client bar does not name the client');
+  // Owner report, round 3: on a client, the client bar names it; the header does not add the business name.
+  check(await page.locator('[data-header-business], [data-nav-business]').count() === 0, 'the header names the business beside the client bar');
 
   const before = Date.now();
   await open(accountant.context, '/en/app/team');
@@ -2557,6 +2577,13 @@ step('Admin page for an operator', async () => {
   check(outsider.status() !== 200, 'a non-operator can open the admin page');
   // Roadmap #57: the sign-up answer counts in "Where customers come from".
   check((await page.locator('#funnel-sources').innerText()).includes('A search engine'), 'the admin page does not count the search engine sign-up');
+  // Quality round 3: a long unbroken value (an exception type, a path) wraps in its card; the page fits a 360 px phone.
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const path of ['/en/admin', '/fr/admin', '/en/admin?ticketCategory=bug']) {
+    await page.goto(path, { waitUntil: 'load' });
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(wide <= 360, `${path} is ${wide} px wide on a 360 px phone`);
+  }
 }, ['Sign up and set up the business']);
 
 // Roadmap #56: the operator extends the business's trial by 4 weeks; the activity says so.
@@ -2706,21 +2733,113 @@ step('Quality loop round 2: checklist, policy, first person and send in four scr
   check(await page.inputValue(`${quick} #Language`) === 'fr', 'the short add form does not start in French on the French page');
   await page.fill(`${quick} #FullName`, shortHire.name);
   await page.fill(`${quick} #Email`, shortHire.email);
-  await submit(page, `${quick} button[type=submit]`);
-  const id = await addedId(page, shortHire.name);
-  check(await page.locator('[data-send-all]').count() === 0, 'the message and "send all" both offer to send');
+  // Quality round 3: "Ajouter et envoyer pour signature" adds and sends at once (before: the staff page, then "Envoyer").
+  check(squash(await page.locator(`${quick} button[data-add-send]`).innerText()) === 'Ajouter et envoyer pour signature', 'the first person\'s button does not say it sends');
   const before = Date.now();
-  await submit(page, `[data-added="${id}"] button[data-added-send]`);
-  check(/\/fr\/app\/signatures$/.test(new URL(page.url()).pathname), `"Envoyer pour signature" went to ${page.url()}`);
+  await submit(page, `${quick} button[type=submit]`);
+  check(/\/fr\/app\/signatures$/.test(new URL(page.url()).pathname), `"Ajouter et envoyer pour signature" went to ${page.url()}`);
   check((await expectAlert(page)).includes('Envoyé à 1 personne'), 'the send is not confirmed');
   linkIn(await mailTo(shortHire.email, before, /\/fr\/sign\//), '/fr/sign/');
   // Once a policy is adopted, the same link shows the list. Paper stays: a "Pas de courriel?" path under the name.
   const list = await open(shortOwner.context, '/fr/app/policies?start=true');
   check(new URL(list.url()).pathname === '/fr/app/policies', `after a first policy, ?start=true went to ${list.url()}`);
   const adopted = await open(shortOwner.context, adoptedPath);
+  const id = (await adopted.locator('[id^="employee-"]', { hasText: shortHire.name }).first().getAttribute('id')).replace('employee-', '');
   check((await adopted.locator(`#employee-${id} details summary`).innerText()).startsWith('Pas de courriel?'), 'the paper path is not "Pas de courriel?"');
   check(await adopted.locator(`#employee-${id} [data-paper-form]`).count() === 1, 'the paper signature form is gone');
 });
+
+// Quality loop round 3 (UI): on the Ontario site in English, the set-up questions open the "Start here" policy's form
+// (a note says the business is set up and links to the dashboard); on the adopted policy, "Add and send to sign" adds
+// the first person and emails their link at once; with no address the same button says "Add" and sends nothing. Then
+// the printed policy and sign-off sheet never name Complice (owner rule 2026-12-16): 8 screens and 7 clicks in all.
+const r3Owner = { email: `e2e-check-r3-${suffix}@example.com` };
+const r3Hire = { name: 'Sam Lee', email: `e2e-check-r3-emp-${suffix}@example.com` };
+step('Quality loop round 3: set-up opens the first policy, add and send in one step', async () => {
+  r3Owner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  const page = await signIn(r3Owner, 'en');
+  check(page.url().includes('/app/business'), `a new owner landed on ${page.url()}`);
+  await page.fill('input[name=LegalName]', `E2E check r3 ${suffix}`);
+  for (const name of [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))]) {
+    const yes = page.locator(`input[name="${name}"][value="yes"]`);
+    await (name.includes('all_in_province') && await yes.count() ? yes : page.locator(`input[name="${name}"]`).first()).check();
+  }
+  await submit(page, 'main form button[type=submit]');
+  check(/^\/en\/app\/policy\/[a-z_]+$/.test(new URL(page.url()).pathname), `set-up went to ${page.url()}, not the first policy's form`);
+  check(squash(await page.locator('[data-just-set-up]').innerText()) === 'Your business is set up. First step: fill in and adopt this policy. Your list of rules is on the dashboard.',
+    'the first policy form does not say the business is set up');
+  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+    if (await box.isVisible() && !(await box.inputValue()) && await box.getAttribute('required') !== null) await box.fill('Alex Martin');
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+  check(page.url().includes('/app/policydocument/'), `adopting went to ${page.url()}`);
+  const adoptedPath = new URL(page.url()).pathname;
+  const quick = '[data-just-adopted] form[data-quick-add]';
+  const button = page.locator(`${quick} button[data-add-send]`);
+  check(squash(await button.innerText()) === 'Add', 'with the email box empty, the first person\'s button does not say "Add"');
+  await page.fill(`${quick} #FullName`, r3Hire.name);
+  await page.fill(`${quick} #Email`, r3Hire.email);
+  check(squash(await button.innerText()) === 'Add and send to sign', 'with an email address, the button does not say "Add and send to sign"');
+  const before = Date.now();
+  await submit(page, `${quick} button[type=submit]`);
+  check(new URL(page.url()).pathname === '/en/app/signatures', `"Add and send to sign" went to ${page.url()}`);
+  check((await expectAlert(page)).includes('Sent to 1 person'), 'the send is not confirmed');
+  linkIn(await mailTo(r3Hire.email, before, /\/en\/sign\//), '/en/sign/');
+  // A second person without an address: added only, nothing sent, the staff page with the other ways to sign.
+  const staff = await open(r3Owner.context, '/en/app/employees');
+  await staff.fill('form[action*="handler=Add"] #FullName', 'Kim Noemail');
+  await submit(staff, 'form[action*="handler=Add"] button[type=submit]');
+  await addedId(staff, 'Kim Noemail');
+
+  // Printed (print media): the adopted policy and its sign-off sheet never name Complice.
+  const printed = await open(r3Owner.context, adoptedPath);
+  await printed.emulateMedia({ media: 'print' });
+  const policyText = await printed.locator('body').innerText();
+  check(!policyText.includes('Complice'), 'the printed policy names Complice');
+  check(policyText.includes('Template provided for information'), 'the printed policy lost its "information, not legal advice" notice');
+  const sheet = await open(r3Owner.context, adoptedPath.replace('/policydocument/', '/signoffsheet/'));
+  await sheet.emulateMedia({ media: 'print' });
+  check(!(await sheet.locator('body').innerText()).includes('Complice'), 'the printed sign-off sheet names Complice');
+});
+
+// Owner report (quality round 3, Director decision): on both sites the signed-in header names the business (the
+// Account button's label on a laptop, a muted line cut with an ellipsis on a phone); "Business profile" is the Account
+// menu's first item; the profile page says so, and saving goes back to the page it was opened from.
+step('Owner report: the header names the business and opens its profile', async () => {
+  for (const [who, language, name, label, saved] of [
+    [r3Owner, 'en', `E2E check r3 ${suffix}`, 'Business profile', 'Your business profile is saved.'],
+    [quebecOwner, 'fr', quebecBusiness, "Profil de l'entreprise", 'Le profil de votre entreprise est enregistré.']]) {
+    const page = await who.context.newPage();
+    lastPage = page;
+    await useWideFont(page);
+    try {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(`/${language}/app/training`);
+      const shown = page.locator('#account-menu [data-header-business]');
+      check(squash(await shown.innerText()) === name, `the ${language} header does not name the business: "${await shown.innerText()}"`);
+      check(await page.locator('#account-menu').getAttribute('title') === name, 'the Account button has no title with the whole name');
+      const tops = await page.$$eval('#site-menu > .navbar-nav > .nav-item', items => [...new Set(items.filter(i => i.offsetParent !== null).map(i => Math.round(i.getBoundingClientRect().top)))]);
+      check(tops.length === 1, `with the business name, the ${language} signed-in menu is on ${tops.length} rows at 1280 px`);
+      await page.click('#account-menu');
+      const first = page.locator('.account-menu .dropdown-menu.show li').first().locator('a');
+      check(squash(await first.innerText()) === label && await first.getAttribute('data-nav-business') !== null, `the Account menu's first item is "${await first.innerText()}"`);
+      await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), first.click()]);
+      check(new URL(page.url()).pathname === `/${language}/app/business`, `"${label}" went to ${page.url()}`);
+      check(squash(await page.locator('main h1').innerText()) === label, `the profile page's title is "${await page.locator('main h1').innerText()}"`);
+      await submit(page, 'main form button[type=submit]');
+      check(new URL(page.url()).pathname === `/${language}/app/training`, `saving the profile went to ${page.url()}, not back to the training page`);
+      const message = squash(await page.locator('[data-business-saved]').innerText());
+      check(message === saved, `the saved message reads "${message}"`);
+      // On a phone: a muted line under the header, cut with an ellipsis, nothing wider than the screen.
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.goto(`/${language}/app/training`);
+      const line = page.locator('p.navbar-business[data-header-business]');
+      check(await line.isVisible() && squash(await line.innerText()) === name, `the ${language} phone header does not name the business`);
+      check(await line.evaluate(p => getComputedStyle(p).textOverflow) === 'ellipsis', 'the phone line is not cut with an ellipsis');
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      check(width <= 360, `the ${language} app page is ${width} px wide on a 360 px phone`);
+    } finally { await page.close(); }
+  }
+}, ['Quality loop round 3: set-up opens the first policy, add and send in one step', 'Québec site: French first, Québec rules and sign-up']);
 
 // --- Run ---
 

@@ -6,7 +6,8 @@
     // province's own (ProvinceLocalizer): the Québec site never shows Ontario content, and the reverse.
     // Reachable by link and from the banner; left out of the sitemap, as the programme is only for a few weeks.
     // QA2-010: what the page offers and asks says what docs/marketing/pilot-terms.md says (version 2026-12-14),
-    // in the same words, so the offer people apply to is the one they then agree to.
+    // in the same words, so the offer people apply to is the one they then agree to. Quality round 3: the thank-you
+    // certificate (3 more months free after the end-of-pilot call) as the terms now say it.
     ViewData["Title"] = T["PilotTitle"];
     ViewData["Description"] = T["PilotDescription"];
 }
@@ -53,6 +54,7 @@
         <section class="mt-4" id="pilot-end" aria-labelledby="end-title">
             <h2 id="end-title" class="h5">@T["PilotEndTitle"]</h2>
             <ul>
+                <li data-pilot-certificate>@T["PilotCertificate"]</li>
                 <li>@T["PilotEnd1"]</li>
                 <li>@T["PilotEnd2"]</li>
                 <li>@T["PilotEnd3"]</li>

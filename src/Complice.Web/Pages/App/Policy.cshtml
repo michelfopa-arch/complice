@@ -6,7 +6,15 @@
     ViewData["Title"] = template.Title(culture);
 }
 
-<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+@if (Model.JustSetUp)
+{
+    @* Quality round 3: right after the set-up questions the owner lands here, the checklist's first step. *@
+    <div class="alert alert-success small py-2" role="status" data-just-set-up>@T["PolicyJustSetUp"] <a asp-page="/App/Index" asp-route-culture="@culture" class="alert-link">@T["PolicyJustSetUpDashboard"]</a></div>
+}
+else
+{
+    <p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+}
 
 <h1 class="h3 mb-1">@template.Title(culture)</h1>
 <p class="text-muted small">@T["TemplateVersionLabel", template.VersionLabel]

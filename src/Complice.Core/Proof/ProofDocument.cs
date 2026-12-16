@@ -32,7 +32,8 @@ public sealed record ProofContent(
 public static class ProofDocument
 {
     private static readonly string Ink = Colors.Grey.Darken4;
-    private static readonly string Muted = Colors.Grey.Darken1;
+    // Quality round 3 (paper): a darker grey and nothing under 8 pt, readable on a plain office printer.
+    private static readonly string Muted = Colors.Grey.Darken2;
     private static readonly string Rule = Colors.Grey.Lighten2;
 
     static ProofDocument()
@@ -151,7 +152,7 @@ public static class ProofDocument
 
         page.Footer().PaddingTop(8).Row(row =>
         {
-            row.RelativeItem().Text(content.Footer).FontSize(7).FontColor(Muted);
+            row.RelativeItem().Text(content.Footer).FontSize(8).FontColor(Muted);
             row.ConstantItem(80).AlignRight().Text(text =>
             {
                 text.DefaultTextStyle(style => style.FontSize(8).FontColor(Muted));
@@ -178,8 +179,8 @@ public static class ProofDocument
                     });
                     foreach (var step in steps)
                     {
-                        table.Cell().Element(Cell).Text(step.Label).FontSize(9).SemiBold();
-                        table.Cell().Element(Cell).Text(step.Value).FontSize(9);
+                        table.Cell().Element(Cell).Text(step.Label).FontSize(10).SemiBold();
+                        table.Cell().Element(Cell).Text(step.Value).FontSize(10);
                     }
                 });
                 first = false;
@@ -199,7 +200,7 @@ public static class ProofDocument
     {
         column.Item().Text(content.Title).FontSize(20).Bold();
         column.Item().PaddingTop(2).Text(section.Heading).FontSize(13);
-        column.Item().PaddingTop(6).PaddingBottom(10).Text(content.Intro).FontSize(9).FontColor(Muted);
+        column.Item().PaddingTop(6).PaddingBottom(10).Text(content.Intro).FontSize(10).FontColor(Muted);
 
         column.Item().Table(table =>
         {
@@ -210,8 +211,8 @@ public static class ProofDocument
             });
             foreach (var fact in section.Facts)
             {
-                table.Cell().Element(Cell).Text(fact.Label).FontSize(9).SemiBold().FontColor(Muted);
-                table.Cell().Element(Cell).Text(fact.Value).FontSize(9);
+                table.Cell().Element(Cell).Text(fact.Label).FontSize(10).SemiBold().FontColor(Muted);
+                table.Cell().Element(Cell).Text(fact.Value).FontSize(10);
             }
         });
 
@@ -231,14 +232,14 @@ public static class ProofDocument
     {
         column.Item().Text(content.AnnexTitle).FontSize(14).Bold();
         column.Item().PaddingTop(2).Text(section.Heading).FontSize(11);
-        column.Item().PaddingTop(4).PaddingBottom(10).Text(section.AnnexNote).FontSize(8).FontColor(Muted);
+        column.Item().PaddingTop(4).PaddingBottom(10).Text(section.AnnexNote).FontSize(9).FontColor(Muted);
         if (section.AnnexText is not { } text) return;
 
         // Each line of the plain text as it was hashed (headings, paragraphs and "- " list items are lines).
         column.Item().BorderLeft(1).BorderColor(Rule).PaddingLeft(10).Column(lines =>
         {
             foreach (var line in text.Split('\n').Where(l => l.Length > 0))
-                lines.Item().PaddingBottom(3).Text(line).FontSize(9);
+                lines.Item().PaddingBottom(3).Text(line).FontSize(10);
         });
     }
 
