@@ -13,7 +13,7 @@
 </div>
 
 <h2 class="h5">1. Qui nous sommes et ce que couvrent ces conditions</h2>
-<p>Complice est exploité par @Legal.OperatorName("fr") (« Complice », « nous »), @Legal.MailingAddress("fr"). Ces conditions s'appliquent au site et à l'application Complice pour les employeurs @(qc ? "du Québec" : "de l'Ontario"), y compris les outils gratuits, les guides et les forfaits payants.</p>
+<p>@Legal.Identity("fr")@Legal.OperatedBy("fr") (« Complice », « nous »). Nous ne sommes joignables que par courriel (article 14). Ces conditions s'appliquent au site et à l'application Complice pour les employeurs @(qc ? "du Québec" : "de l'Ontario"), y compris les outils gratuits, les guides et les forfaits payants.</p>
 <p>Complice s'adresse aux entreprises et aux autres employeurs, pour leurs activités. Il n'est pas offert aux consommatrices et consommateurs pour un usage personnel. En créant un compte ou en utilisant le service, vous acceptez ces conditions pour vous-même et pour l'entreprise que vous représentez (« vous », « votre entreprise »). Vous confirmez avoir le pouvoir d'engager cette entreprise. Si vous n'acceptez pas ces conditions, n'utilisez pas le service.</p>
 
 <h2 class="h5">2. De l'information et des outils, et non des conseils juridiques</h2>
@@ -108,4 +108,4 @@ else
 </ul>
 
 <h2 class="h5">14. Nous joindre</h2>
-<p>@Legal.OperatorName("fr"), @Legal.MailingAddress("fr"), @Legal.PrivacyEmail("fr").</p>
+<p>@Legal.Identity("fr"). Nous ne sommes joignables que par courriel : @Legal.PrivacyEmail("fr") pour les questions de vie privée et ces conditions, ou le formulaire de contact de la page <a asp-page="/Help" asp-route-culture="fr" asp-fragment="contact">Aide</a>.</p>
