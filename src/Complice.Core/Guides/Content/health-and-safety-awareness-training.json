@@ -25,7 +25,7 @@
       "Keep the certificate or a record with the person's name and the completion date.",
       "For a new hire who already completed it, keep their proof of completion."
     ],
-    "nextText": "Complice keeps each employee's training records and certificates in one place, ready for an inspection.",
+    "nextText": "Complice keeps each employee's training records and certificates in one place, to show during an inspection.",
     "nextButton": "Create a free account"
   },
   "fr": {
@@ -43,7 +43,7 @@
       "Conservez le certificat ou un registre avec le nom de la personne et la date.",
       "Pour une nouvelle personne qui l'a déjà suivie, conservez sa preuve."
     ],
-    "nextText": "Complice garde les registres et certificats de formation de chaque membre du personnel au même endroit, prêts pour une inspection.",
+    "nextText": "Complice garde les registres et certificats de formation de chaque membre du personnel au même endroit, à présenter lors d'une inspection.",
     "nextButton": "Créer un compte gratuit"
   }
 }
