@@ -431,3 +431,21 @@ checker before anything is built.
   protections. To do: the legal checker reads Québec's reserved-acts rules (lawyers and notaries) to confirm this
   instead of relying on memory. Commercially Québec stays first (little software competition, French advantage,
   pilots); Ontario after, which leaves time to settle the legal question.
+- Owner's idea: show only official government models or what the owner uploads, nothing written by Complice. Yes,
+  possible and strong: Complice becomes where official texts and the owner's own policies are signed, tracked and
+  proved. Official models shown word for word, labelled with source and date checked; the owner fills the blanks
+  themselves (further from "completing on their behalf" in Ontario). Benefits: we no longer author legal text, better
+  Ontario position, stronger trust ("the CNESST's own model"), a much smaller lawyer review (terms, the list, the
+  Ontario question), and value aligned with proof rather than text.
+- Gaps where no official model may exist (from memory): Ontario disconnecting from work and electronic monitoring;
+  Québec prevention program (CNESST form not yet available) and the Law 25 privacy policy (CAI guidance, model
+  unsure). For gaps: a guided checklist from the official source next to the owner's own policy (structure, not
+  text), or our own text clearly labelled "Complice draft, not an official model" until a lawyer reviews it.
+- Checks: each government's reuse terms for a paid product (else link to the official file, the owner downloads,
+  fills and uploads); display official files nicely on a phone without changing a word, with the original linked;
+  each government's own French and English versions, never our translation; the law watch follows each model and
+  tells owners of a new version.
+- Impact: replace our 4 Québec and 6 Ontario templates with official models where they exist, old adopted versions
+  and signatures stay valid, the rest become checklists or labelled drafts.
+- First step: the legal checker's sourced inventory of official models (what exists, current version, languages,
+  reuse terms, gaps); it decides how much of the switch is possible.
