@@ -3,6 +3,14 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**Government models inventory (legal checker, 2026-12-16): [docs/legal/government-models-2026-12-16.md](legal/government-models-2026-12-16.md).**
+Four templates have an official fill-in model (QC harassment: CNESST Word model; ON harassment, violence, health and
+safety policy: ministry samples). None of the publishers (CNESST, King's Printer for Ontario, CAI, Québec) allows
+commercial reproduction without permission, so: follow the model's structure and link it now, and ask the CNESST and
+the King's Printer for a licence (a person must send these). The other five have no model: keep our text, marked
+"our text". Québec English templates should be labelled an unofficial translation, French being the reference text.
+Québec guides and templates cite no Ontario source (one comparison sentence to remove).
+
 ## For the reviewing professional
 
 Complice is a bilingual web app for small employers in Québec and Ontario. Our position: it gives information and
