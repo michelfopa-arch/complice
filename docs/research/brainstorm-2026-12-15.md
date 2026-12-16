@@ -398,3 +398,17 @@ checker before anything is built.
   $6,000 instead of $5,000 to $10,000). Does not replace a Québec employment lawyer (templates, the list) or an
   Ontario lawyer. Before deciding: check the Barreau du Québec directory, and ask in writing whether the Launchpad
   covers a two-province bilingual SaaS, in Canadian dollars. Nothing sent to him.
+- Owner's challenge ("the templates are the government's, why a lawyer?"): our templates are our own texts written
+  from official sources (Ontario Code of Practice and ESA sections; the 9 elements of LNT s. 81.19 as the CNESST
+  lists them; CNESST pages for the action plan and prevention program; our own Law 25 privacy policy), filled from
+  answers, rewritten in gender-neutral French, versioned. A lawyer would review our wording. Still needed even with
+  government texts: the Ontario Law Society Act question (filling in for someone), the "what may apply" list (our
+  logic), our terms and liability, and the "reviewed by" trust badge.
+- Cost cut idea, the "official model" approach: where a current official model exists and its terms allow reuse in a
+  paid product, use it word for word with only the blanks filled, labelled "Official model from the CNESST" or "From
+  the Ontario Code of Practice" with link and date; keep our own texts only where nothing official exists
+  (disconnecting from work, electronic monitoring, Law 25 privacy policy, action plan details). The template review
+  could shrink a lot (Director's guess: phase 1 maybe halved). The legal checker first confirms which official
+  models exist and are current (the CNESST harassment model and the 2024 changes), each government's reproduction
+  terms (from memory, not automatically free for commercial use), the plain wording about following the Code of
+  Practice (helps, not the only way, from memory), and uses both official language versions, never our translation.
