@@ -205,7 +205,7 @@
                                 @* NH-14: short, the full list is just below. *@
                                 <span class="small text-success" data-just-signed title="@signedNow.Title(culture)"><icon name="check2-circle" />@T["SignJustSignedShort", Model.Position - 1]</span>
                             }
-                            <span class="small sign-list-toggle">@T["SignListTitle", all.Count]</span>
+                            <span class="small sign-list-toggle">@(all.Count == 1 ? T["SignListTitleOne"] : T["SignListTitle", all.Count])</span>
                         </summary>
                         <ol class="small mt-2 mb-0 ps-3">
                             @foreach (var policy in all)

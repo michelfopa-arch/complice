@@ -89,4 +89,13 @@ public class SimplifyTests
         }
         Assert.True(checkedHints >= 8, $"{checkedHints} hints checked");
     }
+
+    /// <summary>B3: a link with one policy says "See your policy", not "See the 1 policies".</summary>
+    [Fact]
+    public void B3_one_policy_is_not_counted_in_the_plural()
+    {
+        Assert.Contains("all.Count == 1 ? T[\"SignListTitleOne\"] : T[\"SignListTitle\", all.Count]", Web("Pages", "Sign.cshtml"));
+        Assert.Equal("See your policy", English["SignListTitleOne"]);
+        Assert.Equal("Voir votre politique", French["SignListTitleOne"]);
+    }
 }

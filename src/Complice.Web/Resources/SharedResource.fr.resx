@@ -573,6 +573,9 @@
   <data name="SignListTitle" xml:space="preserve">
     <value>Voir les {0} politiques</value>
   </data>
+  <data name="SignListTitleOne" xml:space="preserve">
+    <value>Voir votre politique</value>
+  </data>
   <data name="SignListSigned" xml:space="preserve">
     <value>Signée</value>
   </data>
