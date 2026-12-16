@@ -1079,6 +1079,30 @@ step('Adopt the harassment policy', async () => {
 
 // Roadmap #72: each adopted policy shows the template version it is on, with its date; the home page says what
 // happens when the law changes, without promising compliance.
+// Each province has its own site: a business's pages open only on its own. Signed in on the other province's site, the
+// owner sees where to continue (the same address there) and none of the business's pages or policies.
+step('An Ontario owner on the Québec site, and a Québec owner on the Ontario site', async () => {
+  for (const [person, wrongBase, rightBase, province, policyWord] of [
+    [owner, quebecBase, base, 'ON', /harassment|harcèlement/i],
+    [quebecOwner, base, quebecBase, 'QC', /harcèlement|harassment|prévention/i]]) {
+    const wrong = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: wrongBase });
+    try {
+      const page = await signIn({ email: person.email, context: wrong });
+      check(new URL(page.url()).pathname.endsWith('/other-province'), `signed in on the other province's site, ${person.email} landed on ${page.url()}`);
+      check(await page.locator(`[data-other-province="${province}"]`).count() === 1, 'the page does not name the business\'s province');
+      const main = squash(await page.locator('main').innerText());
+      check(!policyWord.test(main), `the other province's site shows the business's policies: "${main}"`);
+      const target = await page.locator('[data-other-province-continue]').getAttribute('href');
+      check(target?.startsWith(`${new URL(rightBase).origin}/`) && /\/app\/?$/.test(new URL(target).pathname), `"Continue" leads to ${target}`);
+      // The session on the wrong site was closed: the business's pages ask to sign in again there.
+      const again = await open(wrong, '/en/app/policies');
+      check(/\/account\/signin|\/other-province/.test(new URL(again.url()).pathname), `the policies page opened on the other province's site (${again.url()})`);
+    } finally {
+      await wrong.close();
+    }
+  }
+}, ['Adopt the harassment policy', 'Québec: adopt the harassment policy and the prevention program']);
+
 step('Policies list shows the adopted version', async () => {
   const list = await open(owner.context, '/en/app/policies');
   const line = list.locator('[data-policy-version="harassment_policy"]');
@@ -1494,7 +1518,9 @@ step('Send all unsigned policies to everyone from Signatures by person', async (
   check((await expectAlert(list)).startsWith('Sent to 2 people'), 'the page does not say 2 people were sent the policies');
   for (const person of [kim, sam]) {
     const mail = await mailTo(person.email, before, /\/en\/sign\//);
-    check(/3 policies/.test(mail), `the email to ${person.name} does not list 3 policies`);
+    // Change 3: Sam is a new hire, so "Send for signature" sends him the new-hire pack (the poster, then his policies).
+    if (person === sam) check(/Our policies to read and sign/.test(mail), "the email to Sam, a new hire, is not the new-hire pack");
+    else check(/3 policies/.test(mail), `the email to ${person.name} does not list 3 policies`);
     check(new Set(mail.match(/https?:\/\/[^\s"<>']*\/en\/sign\/[^\s"<>']*/g)).size === 1, `the email to ${person.name} has more than one link`);
   }
   // Right after sending, both start unchecked: a second click does not send them the same email again.

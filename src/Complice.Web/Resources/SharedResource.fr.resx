@@ -2382,6 +2382,18 @@
   <data name="UnsignedPrintLink" xml:space="preserve">
     <value>Qui n'a pas signé : imprimer pour une inspection</value>
   </data>
+  <data name="OtherProvinceTitle_ON" xml:space="preserve">
+    <value>Votre entreprise est inscrite en Ontario</value>
+  </data>
+  <data name="OtherProvinceTitle_QC" xml:space="preserve">
+    <value>Votre entreprise est inscrite au Québec</value>
+  </data>
+  <data name="OtherProvinceText" xml:space="preserve">
+    <value>Chaque province a son propre site Complice, et la connexion se fait sur chacun séparément. Les pages de votre entreprise s'ouvrent seulement sur le site de sa province.</value>
+  </data>
+  <data name="OtherProvinceContinue" xml:space="preserve">
+    <value>Continuer sur {0}</value>
+  </data>
   <data name="UnsignedIntro" xml:space="preserve">
     <value>Toutes les personnes qui ont encore des politiques à signer, et lesquelles. Cette page n'envoie rien : vous pouvez la montrer telle quelle lors d'une inspection.</value>
   </data>

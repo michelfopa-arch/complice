@@ -42,6 +42,8 @@ public class SignContractModel(
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         await LoadAsync(cancellationToken);
+        // A signing link opens only on its business's province site (ProvinceSite): the same address there.
+        if (Copy is not null && ProvinceSite.OtherSiteUrl(HttpContext, Copy.Head.JurisdictionCode) is { } site) return Redirect(site);
         return Page();
     }
 
