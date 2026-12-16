@@ -96,6 +96,9 @@ a commit that passed the release check is deployed. The site stays private (noin
 ## Rules that always apply
 
 - Never print secrets or Stripe keys; they go through user-secrets or hidden prompts.
+- When the owner types **laptop**, a computer is being set up: run `scripts/setup-laptop.ps1` (it skips what is done),
+  fix what it reports, check that this project's memory and history are present, then say what only the owner must do
+  (sign-ins). Before a move, `scripts/make-transfer.ps1` packs the history, memory and docs/private (docs/SETUP.md).
 - Never send the owner's personal details to outside services.
 - Do not stop the owner's dev app (port 7180). Build the web project to a temp folder:
   `dotnet build src/Complice.Web -o $TEMP/complice-check-build2`.

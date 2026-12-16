@@ -2,6 +2,29 @@
 
 This guide covers Windows. Each step lists the command to run in PowerShell.
 
+## Fast path: a second laptop in three steps
+
+The steps below are all done by one script, `scripts/setup-laptop.ps1` (safe to run again).
+
+1. **On the old laptop**, right before moving, in PowerShell from `C:\git\Complice`:
+   `powershell -ExecutionPolicy Bypass -File scripts\make-transfer.ps1`
+   It writes `complice-transfer.zip` on the Desktop: this project's Claude Code conversations and memory, and
+   `docs\private`. Copy it to the new laptop's Downloads folder (USB key, OneDrive or a shared folder). Keep it private.
+2. **On the new laptop**, in PowerShell (run as administrator if SQL Server Express must be installed):
+   ```powershell
+   irm https://raw.githubusercontent.com/michelfopa-arch/complice/main/scripts/setup-laptop.ps1 -OutFile $env:TEMP\setup-laptop.ps1
+   powershell -ExecutionPolicy Bypass -File $env:TEMP\setup-laptop.ps1 -Transfer "$HOME\Downloads\complice-transfer.zip"
+   ```
+   It installs the tools, makes sure SQL Server has an instance named SQLEXPRESS (adds SQL Server Express next to
+   another instance), clones the code, publishes the local database, builds, creates the desktop shortcut, and puts the
+   history and memory in place.
+3. **In VS Code** on the new laptop: install the Claude Code extension, sign in, open `C:\git\Complice`, and type
+   **laptop**. Claude checks the setup, finishes what is left, and the earlier conversations are in Claude Code's
+   history list. Then sign in once: `gh auth login` (GitHub), and `az login` only for the Azure scripts.
+
+Secrets are never in the zip: set the Stripe test keys or the Gmail app password again with `dotnet user-secrets` if
+that laptop needs them.
+
 ## 1. Install the tools
 
 | Tool | Why | Install |
