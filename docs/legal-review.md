@@ -81,6 +81,36 @@ CNESST .docx, P-39.1 on LégisQuébec, current to 2026-10-15); nothing below is 
 - **Licence still open**: (b) avoids reproducing the models; the CNESST and King's Printer licence requests in the
   inventory are still for the owner tasks page.
 
+**Subcontractor documents (developer, 2026-12-16, roadmap #101): new app page, wording to check.** Sources read that
+day and quotes: [docs/legal/subcontractor-documents-2026-12-16.md](legal/subcontractor-documents-2026-12-16.md). The
+Subcontractors page (/app/subcontractors) keeps, per subcontractor, the documents of the business's province only
+(Québec: CNESST attestation de conformité; Ontario: WSIB clearance certificate), each
+with the date obtained, an expiry date, the file and links to the official pages. Texts are in the resx under `Sub*`,
+`DashSub*`, `BinderSub*`, `UgSubcontractors*`.
+
+- **What each document is for, said as the source says it** ("According to the CNESST/the Québec government/the
+  WSIB, ..."): CNESST: requested at the end of each contract, "serves to release the client from a possible liability
+  to pay the premiums the contractor owes" (leaflet DC100-2037-4, verified); WSIB: "shows that a business is registered and up to date", "valid for up to 90 days". Check
+  that none reads as "you are protected" or "you are compliant"; the page never says either, and its footer says
+  Complice does not check the documents with the issuer nor say whether one is required for a contract.
+- **Expiry prefilled for the WSIB clearance only**: the earlier of 90 days and the next 20th of February, May, August
+  or November (both from WSIB pages); editable, and the form asks to copy the date printed on the clearance.
+  **CNESST**: no expiry (requested per contract at the end of the contract; no validity stated).
+- **The attestation de Revenu Québec is left out of the app for now** (Director, 2026-12-16): Revenu Québec's own
+  pages refused automated reading (HTTP 403), so what it is for, which contracts need it and its validity ("end of
+  the month of issue plus three months" appears only in third-party sources: Mallette, CFIB) were not read on the
+  publisher's page. **Legal checker: please open
+  https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/ (and /en/...) in a
+  browser**; once read, it can be added as a third document kind (code `rq_attestation`, Québec only). The
+  quebec.ca page read on 2026-12-16 is quoted in the sources file.
+- **Statuses** are computed from the dates the owner typed: "Valid" (an expiry date not within 30 days), "On file" (no
+  expiry date), "Expires within 30 days", "Expired", "No document". "No document" is shown for every kind of the
+  province: is the neutral "No document" enough? The app never says a document was checked with the issuer; a later
+  pack lets the owner record "I checked it on the official service" themselves.
+- **Reminder email** 14 days before an expiry date: "These subcontractor documents recorded for {business} expire
+  within 14 days" and "To keep your records up to date, get the new document from the official page and add it in
+  Complice." No claim about liability.
+
 ## For the reviewing professional
 
 Complice is a bilingual web app for small employers in Québec and Ontario. Our position: it gives information and

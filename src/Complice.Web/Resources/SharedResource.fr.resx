@@ -6324,7 +6324,7 @@
     <value>Seule la personne propriétaire télécharge toutes les données de l'entreprise. Une personne gestionnaire télécharge ce que Complice conserve à son sujet.</value>
   </data>
   <data name="UgBinderNext" xml:space="preserve">
-    <value>Choisissez ensuite un forfait avant la fin de l'essai.</value>
+    <value>Conservez ensuite les documents de vos entreprises sous-traitantes.</value>
   </data>
   <data name="UgBinderShot1" xml:space="preserve">
     <value>Le cahier, dans le tableau de bord.</value>
@@ -6838,5 +6838,233 @@
   </data>
   <data name="StaffRemindersTurnedOn" xml:space="preserve">
     <value>Les rappels automatiques au personnel sont activés.</value>
+  </data>
+  <data name="NavSubcontractors" xml:space="preserve">
+    <value>Sous-traitance</value>
+  </data>
+  <data name="SubTitle" xml:space="preserve">
+    <value>Sous-traitance</value>
+  </data>
+  <data name="SubIntro" xml:space="preserve">
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise dont vous retenez les services pour un contrat, avec ses dates et le fichier, et recevez un courriel 14 jours avant son expiration.</value>
+  </data>
+  <data name="SubIntro__QC" xml:space="preserve">
+    <value>Conservez l'attestation de la CNESST de chaque entreprise dont vous retenez les services pour un contrat, avec sa date et le fichier, au même endroit.</value>
+  </data>
+  <data name="SubAddTitle" xml:space="preserve">
+    <value>Ajouter une entreprise sous-traitante</value>
+  </data>
+  <data name="SubNameLabel" xml:space="preserve">
+    <value>Nom de l'entreprise</value>
+  </data>
+  <data name="SubEmailLabel" xml:space="preserve">
+    <value>Courriel de la personne-ressource (facultatif)</value>
+  </data>
+  <data name="SubAccountLabel" xml:space="preserve">
+    <value>Numéro de compte à la CSPAAT (facultatif)</value>
+  </data>
+  <data name="SubAccountLabel__QC" xml:space="preserve">
+    <value>NEQ (facultatif)</value>
+  </data>
+  <data name="SubAccountShown" xml:space="preserve">
+    <value>Compte à la CSPAAT : {0}</value>
+  </data>
+  <data name="SubAccountShown__QC" xml:space="preserve">
+    <value>NEQ : {0}</value>
+  </data>
+  <data name="SubAddButton" xml:space="preserve">
+    <value>Ajouter l'entreprise</value>
+  </data>
+  <data name="SubNoneYet" xml:space="preserve">
+    <value>Aucune entreprise sous-traitante pour l'instant. Ajoutez les entreprises dont vous retenez les services pour un contrat afin de conserver leurs documents ici.</value>
+  </data>
+  <data name="SubRemoveButton" xml:space="preserve">
+    <value>Retirer de la liste</value>
+  </data>
+  <data name="SubNameRequired" xml:space="preserve">
+    <value>Entrez le nom de l'entreprise.</value>
+  </data>
+  <data name="SubEmailInvalid" xml:space="preserve">
+    <value>Entrez une adresse courriel valide, ou laissez le champ vide.</value>
+  </data>
+  <data name="SubAdded" xml:space="preserve">
+    <value>Entreprise ajoutée : {0}. Ajoutez ses documents ci-dessous.</value>
+  </data>
+  <data name="SubRemoved" xml:space="preserve">
+    <value>L'entreprise a été retirée de la liste. Ses documents restent dans l'exportation de vos données.</value>
+  </data>
+  <data name="SubDoc_cnesst_attestation" xml:space="preserve">
+    <value>Attestation de conformité de la CNESST</value>
+  </data>
+  <data name="SubDoc_wsib_clearance" xml:space="preserve">
+    <value>Certificat de décharge de la CSPAAT</value>
+  </data>
+  <data name="SubDocAbout_cnesst_attestation" xml:space="preserve">
+    <value>Selon la CNESST, cette attestation se demande à la fin de chaque contrat et sert à libérer l'employeur donneur d'ouvrage d'une éventuelle responsabilité de payer la cotisation due par l'entrepreneur.</value>
+  </data>
+  <data name="SubDocAbout_wsib_clearance" xml:space="preserve">
+    <value>Selon la CSPAAT, le certificat de décharge montre qu'une entreprise est inscrite et à jour auprès de la CSPAAT. Il est valide pendant au plus 90 jours.</value>
+  </data>
+  <data name="SubDocSource_cnesst_attestation" xml:space="preserve">
+    <value>Feuillet de la CNESST</value>
+  </data>
+  <data name="SubDocSource_wsib_clearance" xml:space="preserve">
+    <value>CSPAAT : Certificats de décharge</value>
+  </data>
+  <data name="SubDocGet_cnesst_attestation" xml:space="preserve">
+    <value>La demander dans Mon espace CNESST (page de la CNESST)</value>
+  </data>
+  <data name="SubDocGet_wsib_clearance" xml:space="preserve">
+    <value>CSPAAT : obtenir ou vérifier un certificat (sans ouverture de session)</value>
+  </data>
+  <data name="SubState_Valid" xml:space="preserve">
+    <value>Valide</value>
+  </data>
+  <data name="SubState_OnFile" xml:space="preserve">
+    <value>Au dossier</value>
+  </data>
+  <data name="SubState_ExpiringSoon" xml:space="preserve">
+    <value>Expire d'ici 30 jours</value>
+  </data>
+  <data name="SubState_Expired" xml:space="preserve">
+    <value>Expiré</value>
+  </data>
+  <data name="SubState_Missing" xml:space="preserve">
+    <value>Aucun document</value>
+  </data>
+  <data name="SubState_Earlier" xml:space="preserve">
+    <value>Document antérieur</value>
+  </data>
+  <data name="SubObtainedShown" xml:space="preserve">
+    <value>Obtenu le {0}</value>
+  </data>
+  <data name="SubExpiresShown" xml:space="preserve">
+    <value>expire le {0}</value>
+  </data>
+  <data name="SubHistory" xml:space="preserve">
+    <value>Tous les documents de ce type ({0})</value>
+  </data>
+  <data name="SubDocAddLink" xml:space="preserve">
+    <value>Ajouter ce document</value>
+  </data>
+  <data name="SubDocNewerLink" xml:space="preserve">
+    <value>Ajouter un document plus récent</value>
+  </data>
+  <data name="SubObtainedLabel" xml:space="preserve">
+    <value>Date d'obtention</value>
+  </data>
+  <data name="SubExpiresLabel" xml:space="preserve">
+    <value>Date d'expiration</value>
+  </data>
+  <data name="SubFileLabel" xml:space="preserve">
+    <value>Fichier (facultatif)</value>
+  </data>
+  <data name="SubExpiryHint_wsib_clearance" xml:space="preserve">
+    <value>La date d'expiration est calculée à partir de la date d'obtention : 90 jours au plus, ou le 20 février, mai, août ou novembre qui suit, date d'expiration de la plupart des certificats, si elle vient avant. Inscrivez la date du certificat si elle est différente.</value>
+  </data>
+  <data name="SubExpiryHint_cnesst_attestation" xml:space="preserve">
+    <value>La CNESST n'indique pas de date d'expiration : c'est une attestation par contrat. Laissez la date d'expiration vide.</value>
+  </data>
+  <data name="SubDocSaveButton" xml:space="preserve">
+    <value>Enregistrer le document</value>
+  </data>
+  <data name="SubExpiryBeforeObtained" xml:space="preserve">
+    <value>La date d'expiration doit suivre la date d'obtention.</value>
+  </data>
+  <data name="SubDocAdded" xml:space="preserve">
+    <value>Document enregistré pour {1} : {0}.</value>
+  </data>
+  <data name="SubDocReplaced" xml:space="preserve">
+    <value>Document enregistré pour {1} : {0}. C'est maintenant celui qui compte; le précédent reste dans la liste des documents.</value>
+  </data>
+  <data name="SubDocRemoved" xml:space="preserve">
+    <value>Le document a été retiré.</value>
+  </data>
+  <data name="SubToolsNote" xml:space="preserve">
+    <value>Complice conserve ces documents et les dates que vous entrez. Il ne les vérifie pas auprès de l'organisme qui les délivre et n'indique pas si un document est exigé pour votre contrat : les pages officielles ci-dessus le précisent.</value>
+  </data>
+  <data name="PlanRequiredSubcontractors" xml:space="preserve">
+    <value>La conservation des documents de sous-traitance fait partie du forfait payant.</value>
+  </data>
+  <data name="DashSubTitle" xml:space="preserve">
+    <value>Des documents de sous-traitance demandent votre attention</value>
+  </data>
+  <data name="SubExpiredCount" xml:space="preserve">
+    <value>Expirés : {0}</value>
+  </data>
+  <data name="SubExpiringCount" xml:space="preserve">
+    <value>Expirent d'ici 30 jours : {0}</value>
+  </data>
+  <data name="DashSubOpen" xml:space="preserve">
+    <value>Voir la sous-traitance</value>
+  </data>
+  <data name="BinderSubIntro" xml:space="preserve">
+    <value>Les documents que l'entreprise a notés pour ses entreprises sous-traitantes, avec les dates qu'elle a entrées. Complice ne les vérifie pas auprès de l'organisme qui les délivre.</value>
+  </data>
+  <data name="BinderColDocument" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="SubRemSubject" xml:space="preserve">
+    <value>{0} : un document de sous-traitance expire bientôt</value>
+  </data>
+  <data name="SubRemIntro" xml:space="preserve">
+    <value>Ces documents de sous-traitance notés pour {0} expirent d'ici 14 jours :</value>
+  </data>
+  <data name="SubRemItem" xml:space="preserve">
+    <value>{0} : {1}, expire le {2}</value>
+  </data>
+  <data name="SubRemNext" xml:space="preserve">
+    <value>Pour garder votre registre à jour, obtenez le nouveau document sur la page officielle et ajoutez-le dans Complice.</value>
+  </data>
+  <data name="SubRemButton" xml:space="preserve">
+    <value>Ouvrir Sous-traitance</value>
+  </data>
+  <data name="UgSubcontractorsTitle" xml:space="preserve">
+    <value>Conserver les documents de sous-traitance</value>
+  </data>
+  <data name="UgSubcontractorsDescription" xml:space="preserve">
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise engagée, avec ses dates et son fichier, et un rappel 14 jours avant l'expiration.</value>
+  </data>
+  <data name="UgSubcontractorsDescription__QC" xml:space="preserve">
+    <value>Conservez l'attestation de la CNESST de chaque entreprise engagée pour un contrat, avec sa date et son fichier.</value>
+  </data>
+  <data name="UgSubcontractorsPurpose" xml:space="preserve">
+    <value>La page de la sous-traitance conserve, pour chaque entreprise engagée, les documents officiels de votre province et leur date d'expiration.</value>
+  </data>
+  <data name="UgSubcontractorsStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavEmployees]] dans le menu, puis sur [[SubStaffLink]]. Sur un téléphone, [[NavSubcontractors]] est aussi dans le menu.</value>
+  </data>
+  <data name="UgSubcontractorsStep2" xml:space="preserve">
+    <value>Sous [[SubAddTitle]], entrez le [[SubNameLabel]] et cliquez sur [[SubAddButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep3" xml:space="preserve">
+    <value>Sous un document, cliquez sur [[SubDocAddLink]], entrez la [[SubObtainedLabel]] et la [[SubExpiresLabel]], ajoutez le fichier si vous l'avez, puis cliquez sur [[SubDocSaveButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep4" xml:space="preserve">
+    <value>Chaque document a un lien vers la page de la CSPAAT où vous pouvez l'obtenir ou le vérifier.</value>
+  </data>
+  <data name="UgSubcontractorsStep4__QC" xml:space="preserve">
+    <value>Chaque document a un lien vers la page de la CNESST où vous pouvez l'obtenir ou le vérifier.</value>
+  </data>
+  <data name="UgSubcontractorsNote1" xml:space="preserve">
+    <value>Quand un document plus récent arrive, cliquez sur [[SubDocNewerLink]] : le précédent reste dans la liste des documents.</value>
+  </data>
+  <data name="UgSubcontractorsNote2" xml:space="preserve">
+    <value>Le tableau de bord montre les documents expirés ou qui expirent d'ici 30 jours, et un courriel vous est envoyé 14 jours avant l'expiration d'un document, sauf si vous avez désactivé les rappels.</value>
+  </data>
+  <data name="UgSubcontractorsNote2__QC" xml:space="preserve">
+    <value>La CNESST ne donne pas de date d'expiration à l'attestation : elle s'affiche « Au dossier », sans courriel de rappel.</value>
+  </data>
+  <data name="UgSubcontractorsNote3" xml:space="preserve">
+    <value>Complice ne vérifie pas les documents auprès de l'organisme qui les délivre et n'indique pas lesquels votre contrat exige : les pages officielles le précisent.</value>
+  </data>
+  <data name="UgSubcontractorsNext" xml:space="preserve">
+    <value>Choisissez ensuite un forfait avant la fin de l'essai.</value>
+  </data>
+  <data name="UgSubcontractorsShot1" xml:space="preserve">
+    <value>Une entreprise sous-traitante avec ses documents et leur statut.</value>
+  </data>
+  <data name="SubStaffLink" xml:space="preserve">
+    <value>Entreprises sous-traitantes et leurs documents</value>
   </data>
 </root>

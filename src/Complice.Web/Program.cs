@@ -51,6 +51,7 @@ builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.TrialEmailService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.PolicyUpdateEmailService>();
+builder.Services.AddSingleton<Complice.Web.Reminders.SubcontractorReminderService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.StaffReminderService>();
 builder.Services.AddHostedService<ReminderWorker>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();

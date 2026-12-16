@@ -45,4 +45,7 @@ BEGIN
     SELECT *, LOWER(CONVERT(CHAR(64), [RecordHash], 2)) AS [RecordHashHex], LOWER(CONVERT(CHAR(64), [PayloadHash], 2)) AS [PayloadHashHex],
            LOWER(CONVERT(CHAR(64), [PrevHash], 2)) AS [PrevHashHex], LOWER(CONVERT(CHAR(64), [EntryHash], 2)) AS [EntryHashHex]
     FROM [tenant].[ActivityLog] WHERE [TenantId] = @TenantId ORDER BY [Seq];
+    -- Contractors and their documents, removed ones included (roadmap #101): the users' ids are in team.csv.
+    SELECT * FROM [tenant].[Contractor] WHERE [TenantId] = @TenantId ORDER BY [ContractorId];
+    SELECT * FROM [tenant].[ContractorDocument] WHERE [TenantId] = @TenantId ORDER BY [ContractorDocumentId];
 END;

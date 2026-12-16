@@ -6324,7 +6324,7 @@
     <value>Only the owner downloads all of the business's data. A manager downloads what Complice keeps about them.</value>
   </data>
   <data name="UgBinderNext" xml:space="preserve">
-    <value>Next, choose a plan before your trial ends.</value>
+    <value>Next, keep your subcontractors' documents.</value>
   </data>
   <data name="UgBinderShot1" xml:space="preserve">
     <value>The binder, on the dashboard.</value>
@@ -6838,5 +6838,233 @@
   </data>
   <data name="StaffRemindersTurnedOn" xml:space="preserve">
     <value>Automatic reminders to staff are on.</value>
+  </data>
+  <data name="NavSubcontractors" xml:space="preserve">
+    <value>Subcontractors</value>
+  </data>
+  <data name="SubTitle" xml:space="preserve">
+    <value>Subcontractors</value>
+  </data>
+  <data name="SubIntro" xml:space="preserve">
+    <value>Keep the WSIB clearance of each business you hire for a contract, with its dates and file, and get an email 14 days before it expires.</value>
+  </data>
+  <data name="SubIntro__QC" xml:space="preserve">
+    <value>Keep the CNESST attestation of each business you hire for a contract, with its date and file, in one place.</value>
+  </data>
+  <data name="SubAddTitle" xml:space="preserve">
+    <value>Add a subcontractor</value>
+  </data>
+  <data name="SubNameLabel" xml:space="preserve">
+    <value>Business name</value>
+  </data>
+  <data name="SubEmailLabel" xml:space="preserve">
+    <value>Contact email (optional)</value>
+  </data>
+  <data name="SubAccountLabel" xml:space="preserve">
+    <value>WSIB account number (optional)</value>
+  </data>
+  <data name="SubAccountLabel__QC" xml:space="preserve">
+    <value>NEQ (optional)</value>
+  </data>
+  <data name="SubAccountShown" xml:space="preserve">
+    <value>WSIB account: {0}</value>
+  </data>
+  <data name="SubAccountShown__QC" xml:space="preserve">
+    <value>NEQ: {0}</value>
+  </data>
+  <data name="SubAddButton" xml:space="preserve">
+    <value>Add the subcontractor</value>
+  </data>
+  <data name="SubNoneYet" xml:space="preserve">
+    <value>No subcontractor yet. Add the businesses you hire for a contract to keep their documents here.</value>
+  </data>
+  <data name="SubRemoveButton" xml:space="preserve">
+    <value>Remove from the list</value>
+  </data>
+  <data name="SubNameRequired" xml:space="preserve">
+    <value>Enter the business name.</value>
+  </data>
+  <data name="SubEmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address, or leave it empty.</value>
+  </data>
+  <data name="SubAdded" xml:space="preserve">
+    <value>{0} was added. Add its documents below.</value>
+  </data>
+  <data name="SubRemoved" xml:space="preserve">
+    <value>The subcontractor was removed from the list. Its documents stay in your data export.</value>
+  </data>
+  <data name="SubDoc_cnesst_attestation" xml:space="preserve">
+    <value>CNESST attestation de conformité</value>
+  </data>
+  <data name="SubDoc_wsib_clearance" xml:space="preserve">
+    <value>WSIB clearance certificate</value>
+  </data>
+  <data name="SubDocAbout_cnesst_attestation" xml:space="preserve">
+    <value>According to the CNESST, this attestation is requested at the end of each contract and serves to release the client from a possible liability to pay the premiums the contractor owes to the CNESST.</value>
+  </data>
+  <data name="SubDocAbout_wsib_clearance" xml:space="preserve">
+    <value>According to the WSIB, a clearance shows that a business is registered and up to date with the WSIB. It is valid for up to 90 days.</value>
+  </data>
+  <data name="SubDocSource_cnesst_attestation" xml:space="preserve">
+    <value>CNESST leaflet (in French)</value>
+  </data>
+  <data name="SubDocSource_wsib_clearance" xml:space="preserve">
+    <value>WSIB: Clearances</value>
+  </data>
+  <data name="SubDocGet_cnesst_attestation" xml:space="preserve">
+    <value>Request it in Mon espace CNESST (CNESST page, in French)</value>
+  </data>
+  <data name="SubDocGet_wsib_clearance" xml:space="preserve">
+    <value>WSIB: get or check a clearance (no login)</value>
+  </data>
+  <data name="SubState_Valid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="SubState_OnFile" xml:space="preserve">
+    <value>On file</value>
+  </data>
+  <data name="SubState_ExpiringSoon" xml:space="preserve">
+    <value>Expires within 30 days</value>
+  </data>
+  <data name="SubState_Expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="SubState_Missing" xml:space="preserve">
+    <value>No document</value>
+  </data>
+  <data name="SubState_Earlier" xml:space="preserve">
+    <value>Earlier document</value>
+  </data>
+  <data name="SubObtainedShown" xml:space="preserve">
+    <value>Obtained on {0}</value>
+  </data>
+  <data name="SubExpiresShown" xml:space="preserve">
+    <value>expires on {0}</value>
+  </data>
+  <data name="SubHistory" xml:space="preserve">
+    <value>All documents of this kind ({0})</value>
+  </data>
+  <data name="SubDocAddLink" xml:space="preserve">
+    <value>Add this document</value>
+  </data>
+  <data name="SubDocNewerLink" xml:space="preserve">
+    <value>Add a newer one</value>
+  </data>
+  <data name="SubObtainedLabel" xml:space="preserve">
+    <value>Date obtained</value>
+  </data>
+  <data name="SubExpiresLabel" xml:space="preserve">
+    <value>Expiry date</value>
+  </data>
+  <data name="SubFileLabel" xml:space="preserve">
+    <value>File (optional)</value>
+  </data>
+  <data name="SubExpiryHint_wsib_clearance" xml:space="preserve">
+    <value>The expiry date is filled in from the date obtained: 90 days at most, or the next 20th of February, May, August or November, when most clearances expire, if that comes first. Copy the date printed on the clearance if it differs.</value>
+  </data>
+  <data name="SubExpiryHint_cnesst_attestation" xml:space="preserve">
+    <value>The CNESST gives no expiry date: it is one attestation per contract. Leave the expiry date empty.</value>
+  </data>
+  <data name="SubDocSaveButton" xml:space="preserve">
+    <value>Save the document</value>
+  </data>
+  <data name="SubExpiryBeforeObtained" xml:space="preserve">
+    <value>The expiry date must come after the date obtained.</value>
+  </data>
+  <data name="SubDocAdded" xml:space="preserve">
+    <value>{0} saved for {1}.</value>
+  </data>
+  <data name="SubDocReplaced" xml:space="preserve">
+    <value>{0} saved for {1}. It is now the one that counts; the earlier one stays in the list of documents.</value>
+  </data>
+  <data name="SubDocRemoved" xml:space="preserve">
+    <value>The document was removed.</value>
+  </data>
+  <data name="SubToolsNote" xml:space="preserve">
+    <value>Complice keeps these documents and the dates you enter. It does not check them with the body that issues them and does not say whether a document is required for your contract: the official pages linked above do.</value>
+  </data>
+  <data name="PlanRequiredSubcontractors" xml:space="preserve">
+    <value>Keeping subcontractor documents is part of the paid plan.</value>
+  </data>
+  <data name="DashSubTitle" xml:space="preserve">
+    <value>Subcontractor documents need attention</value>
+  </data>
+  <data name="SubExpiredCount" xml:space="preserve">
+    <value>{0} expired</value>
+  </data>
+  <data name="SubExpiringCount" xml:space="preserve">
+    <value>{0} expiring within 30 days</value>
+  </data>
+  <data name="DashSubOpen" xml:space="preserve">
+    <value>See subcontractors</value>
+  </data>
+  <data name="BinderSubIntro" xml:space="preserve">
+    <value>The documents the business recorded for its subcontractors, with the dates it entered. Complice does not check them with the body that issues them.</value>
+  </data>
+  <data name="BinderColDocument" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="SubRemSubject" xml:space="preserve">
+    <value>{0}: a subcontractor document expires soon</value>
+  </data>
+  <data name="SubRemIntro" xml:space="preserve">
+    <value>These subcontractor documents recorded for {0} expire within 14 days:</value>
+  </data>
+  <data name="SubRemItem" xml:space="preserve">
+    <value>{0}: {1}, expires on {2}</value>
+  </data>
+  <data name="SubRemNext" xml:space="preserve">
+    <value>To keep your records up to date, get the new document from the official page and add it in Complice.</value>
+  </data>
+  <data name="SubRemButton" xml:space="preserve">
+    <value>Open Subcontractors</value>
+  </data>
+  <data name="UgSubcontractorsTitle" xml:space="preserve">
+    <value>Keep subcontractor documents</value>
+  </data>
+  <data name="UgSubcontractorsDescription" xml:space="preserve">
+    <value>Keep the WSIB clearance of each business you hire, with its dates and file, and get an email 14 days before it expires.</value>
+  </data>
+  <data name="UgSubcontractorsDescription__QC" xml:space="preserve">
+    <value>Keep the CNESST attestation of each business you hire for a contract, with its date and file.</value>
+  </data>
+  <data name="UgSubcontractorsPurpose" xml:space="preserve">
+    <value>The subcontractors page keeps, for each business you hire, the official documents of your province and when they expire.</value>
+  </data>
+  <data name="UgSubcontractorsStep1" xml:space="preserve">
+    <value>Click [[NavEmployees]] in the menu, then [[SubStaffLink]]. On a phone, [[NavSubcontractors]] is also in the menu.</value>
+  </data>
+  <data name="UgSubcontractorsStep2" xml:space="preserve">
+    <value>Under [[SubAddTitle]], enter the [[SubNameLabel]] and click [[SubAddButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep3" xml:space="preserve">
+    <value>Under a document, click [[SubDocAddLink]], enter the [[SubObtainedLabel]] and the [[SubExpiresLabel]], add the file if you have it, and click [[SubDocSaveButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep4" xml:space="preserve">
+    <value>Each document has a link to the WSIB's page where you get or check it.</value>
+  </data>
+  <data name="UgSubcontractorsStep4__QC" xml:space="preserve">
+    <value>Each document has a link to the CNESST's page where you get or check it.</value>
+  </data>
+  <data name="UgSubcontractorsNote1" xml:space="preserve">
+    <value>When a newer document arrives, click [[SubDocNewerLink]]: the earlier one stays in the list of documents.</value>
+  </data>
+  <data name="UgSubcontractorsNote2" xml:space="preserve">
+    <value>The dashboard shows the documents expired or expiring within 30 days, and an email reaches you 14 days before a document expires, unless you turned reminders off.</value>
+  </data>
+  <data name="UgSubcontractorsNote2__QC" xml:space="preserve">
+    <value>The CNESST gives the attestation no expiry date, so it shows as on file, with no reminder email.</value>
+  </data>
+  <data name="UgSubcontractorsNote3" xml:space="preserve">
+    <value>Complice does not check the documents with the body that issues them and does not say which ones your contract requires: the official pages do.</value>
+  </data>
+  <data name="UgSubcontractorsNext" xml:space="preserve">
+    <value>Next, choose a plan before your trial ends.</value>
+  </data>
+  <data name="UgSubcontractorsShot1" xml:space="preserve">
+    <value>A subcontractor with its documents and their status.</value>
+  </data>
+  <data name="SubStaffLink" xml:space="preserve">
+    <value>Subcontractors and their documents</value>
   </data>
 </root>

@@ -199,6 +199,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["ops.PolicyUpdateEmail"] = "the reminder worker sends the policy update notices for every business (roadmap #72)",
         ["ops.TrialExtension"] = "the trial email worker reads it for every business; the admin page's activity",
         ["ops.TenantClosure"] = "outlives the business it records",
+        ["ops.ContractorReminder"] = "ids and expiry dates only; the reminder worker lists the businesses due for every business (roadmap #101)",
         ["ops.ProofChainHead"] = "only ids and hashes of each business's journal; the nightly sealed copy reads every business (roadmap #93)",
     };
 

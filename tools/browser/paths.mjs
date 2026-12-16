@@ -1708,6 +1708,92 @@ step('Training on a phone', async () => {
   } finally { await page.close(); }
 }, ['Record training with a certificate']);
 
+// Roadmap #101: subcontractor documents. Ontario: the WSIB clearance only, its expiry filled in (at most 90 days),
+// the official WSIB page linked, the file kept, an expired clearance on the dashboard and in the binder; on a phone
+// nothing goes past the right edge. Québec: the CNESST attestation (Revenu Québec's is left out until its official page is read), no Ontario wording.
+step('Subcontractor documents with an expiry date', async () => {
+  // From 1200 px the page is reached from the staff list (the French menu row is full); in the folded menu it is listed.
+  const page = await open(owner.context, '/en/app/employees');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click('#subcontractors-link')]);
+  check(new URL(page.url()).pathname === '/en/app/subcontractors', `the staff page's link went to ${page.url()}`);
+  check(await page.locator('#site-menu .nav-item.d-xl-none a[href="/en/app/subcontractors"]').count() === 1, 'the folded menu does not list the subcontractors page');
+  await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
+  await page.fill('form[action*="handler=Add"] input[name=Name]', `Ann Cleaning ${suffix}`);
+  await submit(page, 'form[action*="handler=Add"] button[type=submit]');
+  check((await expectAlert(page)).includes('Ann Cleaning'), 'adding a subcontractor is not confirmed');
+  const section = page.locator(`[data-subcontractor="Ann Cleaning ${suffix}"]`);
+  check(await section.count() === 1, 'the new subcontractor is not listed');
+  const text = squash(await section.innerText());
+  check(text.includes('WSIB clearance certificate') && !text.includes('CNESST'), `the Ontario documents are not the WSIB clearance only: ${text}`);
+  check((await section.locator('[data-official-link]').getAttribute('href')).startsWith('https://clearances.wsib.ca/'), 'the clearance does not link to the WSIB');
+  check(text.includes('No document'), 'a subcontractor without a clearance does not say "No document"');
+  const form = section.locator('form[action*="handler=Document"]');
+  const expiry = await form.locator('input[name=ExpiresOn]').inputValue();
+  const days = (Date.parse(expiry) - Date.parse(today)) / 86400000;
+  check(days > 0 && days <= 90, `the clearance's expiry is not filled in within 90 days: "${expiry}"`);
+  await section.locator('[data-doc-form] summary').first().click();
+  await form.locator('input[name=DocumentFile]').setInputFiles({ name: 'clearance.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await submit(page, `[data-subcontractor="Ann Cleaning ${suffix}"] form[action*="handler=Document"] button[type=submit]`);
+  check((await expectAlert(page)).includes('WSIB clearance certificate'), 'saving the clearance is not confirmed');
+  const state = await page.locator(`[data-subcontractor="Ann Cleaning ${suffix}"] [data-doc]`).getAttribute('data-state');
+  check(state === 'Valid' || state === 'ExpiringSoon', `a new clearance shows as ${state}`);
+  const file = page.locator(`[data-subcontractor="Ann Cleaning ${suffix}"] a[href*="handler=File"]`).first();
+  const body = await (await fetchAs(owner.context, await file.getAttribute('href'))).body();
+  check(body.subarray(0, 5).toString() === '%PDF-', 'the clearance that comes back is not the PDF that was sent');
+
+  // An expired clearance: the dashboard says so and links to the page; the binder still prints.
+  await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
+  await page.fill('form[action*="handler=Add"] input[name=Name]', `Bo Snow ${suffix}`);
+  await submit(page, 'form[action*="handler=Add"] button[type=submit]');
+  const bo = `[data-subcontractor="Bo Snow ${suffix}"] form[action*="handler=Document"]`;
+  await page.locator(`[data-subcontractor="Bo Snow ${suffix}"] [data-doc-form] summary`).first().click();
+  await page.fill(`${bo} input[name=ObtainedOn]`, daysAgo(100));
+  await page.fill(`${bo} input[name=ExpiresOn]`, daysAgo(10));
+  await submit(page, `${bo} button[type=submit]`);
+  check(await page.locator(`[data-subcontractor="Bo Snow ${suffix}"] [data-doc]`).getAttribute('data-state') === 'Expired', 'a clearance that ended 10 days ago is not expired');
+  const dashboard = await open(owner.context, '/en/app');
+  const line = dashboard.locator('#dash-subcontractors');
+  check(await line.count() === 1 && (await line.innerText()).includes('1 expired'), 'the dashboard does not show the expired clearance');
+  check(await line.locator('a[href$="/app/subcontractors"]').count() === 1, 'the dashboard line does not open the subcontractors page');
+  const binder = await (await fetchAs(owner.context, '/en/app/binder', 'application/pdf')).body();
+  check(binder.subarray(0, 5).toString() === '%PDF-', 'the binder with subcontractors is not a PDF');
+
+  // On a phone, in French: the cards fit the screen.
+  const phone = await owner.context.newPage();
+  try {
+    await phone.setViewportSize({ width: 390, height: 844 });
+    await phone.goto('/fr/app/subcontractors');
+    check((await phone.locator('main h1').innerText()).includes('Sous-traitance'), 'the French page is not titled "Sous-traitance"');
+    const wide = await phone.evaluate(() => document.documentElement.scrollWidth);
+    check(wide <= 390, `the subcontractors page is ${wide} px wide on a phone`);
+  } finally { await phone.close(); }
+}, ['Sign up and set up the business']);
+
+step('Québec: subcontractor attestations', async () => {
+  const page = await open(quebecOwner.context, '/fr/app/subcontractors');
+  await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
+  await page.fill('form[action*="handler=Add"] input[name=Name]', `Déneigement ${suffix}`);
+  check((await page.locator('form[action*="handler=Add"]').innerText()).includes('NEQ'), 'the Québec form does not ask for the NEQ');
+  await page.fill('form[action*="handler=Add"] input[name=AccountNumber]', '1170000000');
+  await submit(page, 'form[action*="handler=Add"] button[type=submit]');
+  await expectAlert(page);
+  const main = squash(await page.locator('main').innerText());
+  check(main.includes('Attestation de conformité de la CNESST'), 'the Québec page does not list the CNESST attestation');
+  check(!/CSPAAT|WSIB|Ontario/.test(main), 'the Québec subcontractors page names Ontario or the WSIB');
+  check(main.includes('NEQ'), 'the Québec page does not show the NEQ');
+  const section = `[data-subcontractor="Déneigement ${suffix}"]`;
+  const cnesst = `${section} [data-doc=cnesst_attestation]`;
+  check(await page.locator(`${cnesst} input[name=ExpiresOn]`).inputValue() === '', 'the CNESST attestation gets an expiry date the CNESST does not give');
+  const links = await page.locator(`${section} a[target=_blank]`).evaluateAll(a => a.map(x => x.href));
+  check(links.length >= 2 && links.every(href => /^https:\/\/www\.cnesst\.gouv\.qc\.ca\//.test(href)), `the Québec links are not official Québec pages: ${links}`);
+  await page.locator(`${cnesst} [data-doc-form] summary`).click();
+  await page.locator(`${cnesst} input[name=DocumentFile]`).setInputFiles({ name: 'attestation.png', mimeType: 'image/png', buffer: png });
+  await submit(page, `${cnesst} button[type=submit]`);
+  check((await expectAlert(page)).includes('Attestation de conformité de la CNESST'), 'saving the attestation is not confirmed');
+  check(await page.locator(cnesst).getAttribute('data-state') === 'Valid', 'the attestation is not on file');
+  check((await page.locator(`${cnesst} .badge`).innerText()).includes('Au dossier'), 'an attestation with no expiry does not say « Au dossier »');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 step('Record a poster with a photo', async () => {
   const page = await open(owner.context, '/en/app/posters');
   const form = '#record-poster';
