@@ -497,3 +497,13 @@ checker before anything is built.
   (we hold employee data; a Law 25 incident of our own), lost or wrong proof, an error or outdated item in our
   list. Covered by the security review before launch, the activity log chain and backups, the legal checker and
   law watch; insurance for the rest. No plan change.
+- 2026-12-16, owner: Québec content in English must not be the Ontario one; make it a priority; use government
+  policies and templates wherever possible to reduce legal risk (no lawyer, ever). Check done the same day: the
+  live Québec English pages (home, 26 guides, sitemap) show only Québec content; the one Ontario mention is a
+  comparison sentence in the notice of termination guide. The Québec templates in the database are Québec texts
+  (CNESST, Act respecting labour standards, Law 25), but written by us. DIRECTOR DECISION: first item when work
+  resumes, "government models first": the legal checker lists, for every template in both provinces, the official
+  model (CNESST, CAI, Ontario ministry) and its English and French versions, with copyright terms; a developer
+  then bases each template on that model, says "based on the official model by ..., with its link", keeps our
+  own text only where no model exists (marked "our text"), and in Québec states that the French version is the
+  official one. A browser path test checks that no Ontario law name appears on Québec pages in either language.
