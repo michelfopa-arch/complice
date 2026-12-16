@@ -492,3 +492,8 @@ checker before anything is built.
   content for legal issues (it would be an opinion on a customer's own document). Kept: government models where
   they exist, an official source for every statement, the legal checker as the only legal check, AI answers only
   quoting sources, E&O insurance at first revenue. CLAUDE.md and docs/legal-review.md updated.
+- Owner: the obligations (harassment, Law 25 and others) come from the law itself, so why would anyone complain?
+  Director agrees for the content. Remaining complaint sources are about our software, not the law: a data breach
+  (we hold employee data; a Law 25 incident of our own), lost or wrong proof, an error or outdated item in our
+  list. Covered by the security review before launch, the activity log chain and backups, the legal checker and
+  law watch; insurance for the rest. No plan change.
