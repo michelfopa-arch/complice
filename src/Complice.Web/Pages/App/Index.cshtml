@@ -102,6 +102,20 @@ else
             <a asp-page="/App/Training" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashTrainingOpen"]</a>
         </div>
     }
+    @if (Model.Subcontractors.NeedsAttention)
+    {
+        var subs = Model.Subcontractors;
+        <div class="alert @(subs.Expired > 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap justify-content-between align-items-center gap-2" id="dash-subcontractors">
+            <div>
+                <div class="fw-semibold"><icon name="truck" class="me-1" />@T["DashSubTitle"]</div>
+                <div class="small">
+                    @if (subs.Expired > 0) { <span class="me-2">@T["SubExpiredCount", subs.Expired]</span> }
+                    @if (subs.ExpiringSoon > 0) { <span class="me-2">@T["SubExpiringCount", subs.ExpiringSoon]</span> }
+                </div>
+            </div>
+            <a asp-page="/App/Subcontractors" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashSubOpen"]</a>
+        </div>
+    }
     @if (Model.NewHires.Count > 0)
     {
         <div class="alert alert-warning" id="new-hires">

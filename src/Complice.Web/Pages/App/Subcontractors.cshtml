@@ -1,0 +1,157 @@
+@page
+@model Complice.Web.Pages.App.SubcontractorsModel
+@using Complice.Core.Subcontractors
+@{
+    ViewData["Title"] = T["SubTitle"];
+    var culture = Model.Culture;
+    var none = Model.Snapshot.Rows.Count == 0;
+}
+
+<h1 class="h3">@T["SubTitle"]</h1>
+<p class="text-muted">@T["SubIntro"]</p>
+
+@if (Model.SavedMessage is { } saved)
+{
+    <div class="alert alert-success" data-sub-saved>@saved</div>
+}
+
+@* Roadmap #101: tools only. What each document is for comes from the official page linked next to it. *@
+<details class="border rounded p-3 mb-4" id="add-subcontractor" open="@(none || !ViewData.ModelState.IsValid)">
+    <summary class="fw-semibold"><icon name="plus-lg" />@T["SubAddTitle"]</summary>
+    <form method="post" asp-page-handler="Add" class="mt-3">
+        <div class="row g-2">
+            <div class="col-md-5">
+                <label asp-for="Name" class="form-label small">@T["SubNameLabel"]</label>
+                <input asp-for="Name" class="form-control" maxlength="200" required autocomplete="organization" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ContactEmail" class="form-label small">@T["SubEmailLabel"]</label>
+                <input asp-for="ContactEmail" type="email" class="form-control" maxlength="256" />
+                <span asp-validation-for="ContactEmail" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="AccountNumber" class="form-label small">@T["SubAccountLabel"]</label>
+                <input asp-for="AccountNumber" class="form-control" maxlength="40" />
+            </div>
+        </div>
+        <button type="submit" class="btn text-white mt-3 bg-brand">@T["SubAddButton"]</button>
+    </form>
+</details>
+
+@if (none)
+{
+    <p>@T["SubNoneYet"]</p>
+}
+
+@foreach (var row in Model.Snapshot.Rows)
+{
+    var sub = row.Subcontractor;
+    <section class="border rounded p-3 mb-3" id="sub-@sub.ContractorId" data-subcontractor="@sub.Name">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+            <h2 class="h5 mb-1">@sub.Name</h2>
+            <form method="post" asp-page-handler="Remove" class="d-inline">
+                <input type="hidden" name="contractorId" value="@sub.ContractorId" />
+                <button type="submit" class="btn btn-link btn-sm p-0 text-danger">@T["SubRemoveButton"]</button>
+            </form>
+        </div>
+        @if (sub.ContactEmail is not null || sub.AccountNumber is not null)
+        {
+            <p class="small text-muted mb-2">
+                @if (sub.ContactEmail is { } email) { <span class="me-2">@email</span> }
+                @if (sub.AccountNumber is { } number) { <span>@T["SubAccountShown", number]</span> }
+            </p>
+        }
+
+        @foreach (var item in row.Kinds)
+        {
+            var code = item.Kind.Code;
+            var formKey = Complice.Web.Pages.App.SubcontractorsModel.FormKey(sub.ContractorId, code);
+            var open = Model.OpenForm == formKey;
+            var css = item.State switch
+            {
+                SubcontractorDocState.Valid => "text-bg-success",
+                SubcontractorDocState.ExpiringSoon => "text-bg-warning",
+                SubcontractorDocState.Expired => "text-bg-danger",
+                _ => "text-bg-secondary",
+            };
+            var stateKey = item.State == SubcontractorDocState.Valid && item.Latest?.ExpiresOn is null ? "SubState_OnFile" : "SubState_" + item.State;
+            var defaultExpiry = Model.DefaultExpiry(code);
+            <div class="border-top pt-2 mt-2" data-doc="@code" data-state="@item.State">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                    <h3 class="h6 mb-1">@T[$"SubDoc_{code}"]</h3>
+                    <span class="badge @css">@T[stateKey]</span>
+                </div>
+                <p class="small text-muted mb-1">
+                    @T[$"SubDocAbout_{code}"]
+                    <a href="@item.Kind.Source(culture)" target="_blank" rel="noopener">@T[$"SubDocSource_{code}"]</a>
+                </p>
+                <p class="small mb-1"><a href="@item.Kind.Link(culture)" target="_blank" rel="noopener" data-official-link>@T[$"SubDocGet_{code}"]</a></p>
+                @if (item.Latest is { } latest)
+                {
+                    <p class="small mb-1">
+                        @T["SubObtainedShown", latest.ObtainedOn.ToLongText()]
+                        @if (latest.ExpiresOn is { } expires) { <span>· @T["SubExpiresShown", expires.ToLongText()]</span> }
+                        @if (latest.HasFile)
+                        {
+                            <span>· <a asp-page-handler="File" asp-route-culture="@culture" asp-route-id="@latest.ContractorDocumentId">@latest.FileName</a></span>
+                        }
+                    </p>
+                }
+                @if (item.Documents.Count > 0)
+                {
+                    <details class="small mb-1">
+                        <summary>@T["SubHistory", item.Documents.Count]</summary>
+                        <ul class="list-unstyled mb-0 mt-1">
+                            @foreach (var doc in item.Documents)
+                            {
+                                <li class="d-flex flex-wrap justify-content-between gap-2 py-1">
+                                    <span>
+                                        @doc.ObtainedOn.ToLongText()
+                                        @if (doc.ExpiresOn is { } e) { <span>→ @e.ToLongText()</span> }
+                                        @if (doc.HasFile) { <a asp-page-handler="File" asp-route-culture="@culture" asp-route-id="@doc.ContractorDocumentId" class="ms-1">@doc.FileName</a> }
+                                    </span>
+                                    <form method="post" asp-page-handler="RemoveDocument" class="d-inline">
+                                        <input type="hidden" name="documentId" value="@doc.ContractorDocumentId" />
+                                        <button type="submit" class="btn btn-link btn-sm p-0 text-danger">@T["RemoveButton"]</button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    </details>
+                }
+                <details class="small" open="@open" data-doc-form="@formKey">
+                    <summary>@T[item.Latest is null ? "SubDocAddLink" : "SubDocNewerLink"]</summary>
+                    @if (open && Model.FormError is { } error)
+                    {
+                        <div class="alert alert-danger py-2 mt-2 mb-0" role="alert">@error</div>
+                    }
+                    <form method="post" asp-page-handler="Document" enctype="multipart/form-data" class="mt-2" data-expiry-form>
+                        <input type="hidden" name="ContractorId" value="@sub.ContractorId" />
+                        <input type="hidden" name="DocTypeCode" value="@code" />
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="obtained-@formKey">@T["SubObtainedLabel"]</label>
+                                <input type="date" class="form-control form-control-sm" id="obtained-@formKey" name="ObtainedOn" required
+                                       value="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" data-obtained />
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small" for="expires-@formKey">@T["SubExpiresLabel"]</label>
+                                <input type="date" class="form-control form-control-sm" id="expires-@formKey" name="ExpiresOn"
+                                       value="@(defaultExpiry?.ToString("yyyy-MM-dd"))" data-expiry-rule="@(item.Kind.HasExpiryRule ? code : null)" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small" for="file-@formKey">@T["SubFileLabel"]</label>
+                                <input type="file" class="form-control form-control-sm" id="file-@formKey" name="DocumentFile" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                            </div>
+                        </div>
+                        <div class="form-text">@T[$"SubExpiryHint_{code}"] @T["CertificateHint"]</div>
+                        <button type="submit" class="btn btn-sm text-white mt-2 bg-brand">@T["SubDocSaveButton"]</button>
+                    </form>
+                </details>
+            </div>
+        }
+    </section>
+}
+
+<p class="small text-muted mt-4">@T["SubToolsNote"]</p>

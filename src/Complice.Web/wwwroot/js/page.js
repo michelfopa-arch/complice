@@ -204,3 +204,20 @@ document.querySelectorAll("[data-hire-choice]").forEach(choice => {
     show();
     window.addEventListener("load", show, { once: true });
 })();
+
+// Subcontractor documents (roadmap #101): the WSIB clearance's expiry follows the date obtained until the owner types
+// one: the earlier of 90 days and the next 20th of February, May, August or November (SubcontractorDocuments.DefaultExpiry).
+document.querySelectorAll("[data-expiry-rule=wsib_clearance]").forEach(expiry => {
+    const obtained = expiry.form?.querySelector("[data-obtained]");
+    if (!obtained) return;
+    let typed = false;
+    expiry.addEventListener("input", () => { typed = true; });
+    obtained.addEventListener("change", () => {
+        if (typed || !obtained.value) return;
+        const [y, m, d] = obtained.value.split("-").map(Number);
+        const start = Date.UTC(y, m - 1, d);
+        const max = start + 90 * 86400000;
+        const next = [y, y + 1].flatMap(year => [1, 4, 7, 10].map(month => Date.UTC(year, month, 20))).filter(t => t > start).sort((a, b) => a - b)[0];
+        expiry.value = new Date(Math.min(next, max)).toISOString().slice(0, 10);
+    });
+});

@@ -83,6 +83,12 @@ CREATE SECURITY POLICY [security].[TenantIsolation]
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[KeyPerson],
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[KeyPerson] AFTER INSERT,
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[KeyPerson] AFTER UPDATE,
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[Contractor],
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[Contractor] AFTER INSERT,
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[Contractor] AFTER UPDATE,
+    ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[ContractorDocument],
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ContractorDocument] AFTER INSERT,
+    ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ContractorDocument] AFTER UPDATE,
     ADD FILTER PREDICATE [security].[fn_TenantFilter]([TenantId]) ON [tenant].[ActivityLog],
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ActivityLog] AFTER INSERT,
     ADD BLOCK PREDICATE [security].[fn_TenantWrite]([TenantId]) ON [tenant].[ActivityLog] AFTER UPDATE

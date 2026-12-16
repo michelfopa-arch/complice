@@ -19,7 +19,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
     BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.IncidentData incidents, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
+    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.IncidentData incidents, Complice.Core.Subcontractors.SubcontractorData subcontractors, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -33,6 +33,8 @@ public class IndexModel(
     public Checklist? Checklist { get; private set; }
     public TrainingSnapshot Training { get; private set; } = new([]);
     public PosterSnapshot Posters { get; private set; } = new([]);
+    /// <summary>Roadmap #101: subcontractor documents expired or ending within 30 days.</summary>
+    public Complice.Core.Subcontractors.SubcontractorSnapshot Subcontractors { get; private set; } = new([]);
     public IReadOnlyList<NewHireStatus> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
@@ -84,6 +86,7 @@ public class IndexModel(
             NewHires = await newHires.OpenAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         }
 
+        Subcontractors = await subcontractors.SnapshotAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
         OpenComplaints = (await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(c => c.IsOpen).ToList();
         if (Business.JurisdictionCode == "QC")
             IncidentsToHandle = (await incidents.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Count(i => i.NotificationsMissing || i.RiskToAssess);

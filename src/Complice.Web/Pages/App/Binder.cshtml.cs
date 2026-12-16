@@ -18,7 +18,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>The proof binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing, TrainingOverview training, PosterData posters,
-    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Subcontractors.SubcontractorData subcontractors, Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
 
@@ -100,6 +100,21 @@ public class BinderModel(
                 r.IsPosted ? r.Latest!.Location : null))
             .ToList();
 
+        // Roadmap #101: each subcontractor still listed, each kind of its province: the latest document with its state,
+        // then the earlier ones as history; a kind with no document says so.
+        var subcontractorSections = (await subcontractors.SnapshotAsync(tenantId, profile.JurisdictionCode, today, cancellationToken)).Rows
+            .Select(r => new BinderSubcontractor(r.Subcontractor.Name, r.Kinds.SelectMany(k =>
+            {
+                var name = t[$"SubDoc_{k.Kind.Code}"].Value;
+                var state = k.State == Complice.Core.Subcontractors.SubcontractorDocState.Valid && k.Latest?.ExpiresOn is null ? "SubState_OnFile" : "SubState_" + k.State;
+                var latest = new BinderSubcontractorRow(name,
+                    k.State is Complice.Core.Subcontractors.SubcontractorDocState.Valid or Complice.Core.Subcontractors.SubcontractorDocState.ExpiringSoon,
+                    t[state], k.Latest?.ObtainedOn.ToLongText(), k.Latest?.ExpiresOn?.ToLongText());
+                return k.Documents.Skip(1).Select(d => new BinderSubcontractorRow(name, true, t["SubState_Earlier"], d.ObtainedOn.ToLongText(), d.ExpiresOn?.ToLongText(), IsEarlier: true))
+                    .Prepend(latest);
+            }).ToList()))
+            .ToList();
+
         var labels = new BinderLabels
         {
             Title = t["BinderTitle"],
@@ -128,10 +143,14 @@ public class BinderModel(
             ColPoster = t["PosterLabel"],
             ColPostedOn = t["PosterPostedOnLabel"],
             ColLocation = t["PosterLocationColumn"],
+            Subcontractors = t["SubTitle"],
+            SubcontractorsIntro = t["BinderSubIntro"],
+            ColDocument = t["BinderColDocument"],
+            ColObtained = t["SubObtainedLabel"],
         };
 
         var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce, trainingSections, posterRows,
-            await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken)));
+            await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken), subcontractorSections));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
