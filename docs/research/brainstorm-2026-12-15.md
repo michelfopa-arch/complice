@@ -320,3 +320,15 @@ checker before anything is built.
   rendered and compared automatically, stopping on any real difference; the owner approves side by side ("This is
   the same document"); the certificate says "Rebuilt from the original (fingerprint …): form fields flattened,
   margin added. Original kept." Avoid Ghostscript (AGPL); use qpdf for repair and PDFium (BSD) for rendering.
+- Raising concerns about a contract's content: we can raise topics, never judge a clause. Saying a clause is
+  invalid is legal services (Ontario Law Society Act) and a reserved act in Québec (legal advice and opinions, Barreau
+  law, from memory); and flagging some issues gives false comfort about the rest. So: AI recognises the topics the
+  contract covers (non-compete, probation, termination and notice, overtime, vacation, language) and shows, per
+  topic, what the official source says (for example Civil Code art. 2089 for non-compete, from memory), each read by
+  the legal checker with its date. Same disclaimer every time ("information, not a review; only a lawyer can tell
+  you whether your clauses are valid"); never "no issues found" ("we didn't recognise any of the topics we cover;
+  that doesn't mean the contract is fine"); sending is always the owner's choice; a lawyer link per province (Barreau
+  du Québec and Law Society of Ontario referral services), later maybe a partner firm's fixed-price review paid to
+  the firm directly (referral only, legal checker reviews the arrangement). Firmer only on the plain fact of
+  language in Québec. Edge: DocuSign and SignWell say nothing about content. Legal checker approves the wording
+  before any build.
