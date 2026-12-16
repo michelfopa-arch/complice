@@ -387,3 +387,14 @@ checker before anything is built.
   (3) guides by sample, the legal checker keeps verifying sources; (4) yearly upkeep perhaps $5,000 to $10,000 per
   province. Lower it with fixed-price packages, the legal checker's ranked file, the notary for Québec
   non-contentious items, a mid-size or small firm. Not included: E&O insurance, translation, the two companies.
+- SJ Laliberté (https://www.sjlaliberte.com/, read 2026-12-15, owner's suggestion): Me Renaud Laliberté, Barreau du
+  Québec since 2011 and State Bar of California; about 15 years in technology law (Fasken, then legal lead at a
+  public gaming tech company); IAPP CIPP/C and CIPP/E. Covers Law 25 and privacy (privacy policies, DPAs, external
+  privacy officer), SaaS terms and contracts, AI governance. Not mentioned: employment law, workplace policies,
+  Ontario. French-page prices (CAD, plus taxes): self-serve launch documents $700; Launchpad $2,200 one time with 3
+  hours included; $550 an hour; part-time legal department from $9,500 a month, 6-month minimum (English pages show
+  US$500, US$1,500, US$400 an hour, US$7,000 a month). Fit: our own SaaS terms, privacy policy, service-provider
+  section, Law 25 assessment sheet, later AI use rules, probably the Launchpad plus a few hours (perhaps $3,000 to
+  $6,000 instead of $5,000 to $10,000). Does not replace a Québec employment lawyer (templates, the list) or an
+  Ontario lawyer. Before deciding: check the Barreau du Québec directory, and ask in writing whether the Launchpad
+  covers a two-province bilingual SaaS, in Canadian dollars. Nothing sent to him.
