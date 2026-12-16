@@ -459,3 +459,14 @@ checker before anything is built.
   and the list), the notary friend for non-contentious items, sending docs/legal-review.md so they confirm rather than
   research, and a fixed price on a listed scope. Realistic target about $5,000 to $10,000. Not covered: Ontario,
   guides, future changes (a small yearly fixed fee later).
+- Does the business work if every law change needs review? Yes: legal upkeep is a fixed cost shared by all
+  customers (each owner alone would pay per change). Rough figures (Director's estimates, not quotes): 2 to 6
+  template-affecting changes a year per province (from memory: QC harassment 2024, Law 25 2022 to 2024, health and
+  safety reform phased to 2025 and beyond, Charter 2022 to 2025; ON a Working for Workers act almost yearly); a
+  narrow review 1 to 3 h, about $500 to $2,000 each; about $2,000 to $8,000 per province per year (cap with a yearly
+  fixed fee); E&O perhaps $1,000 to $3,000 a year (check at first revenue). At $29 a month, about $300 a year net per
+  customer: 10 to 35 customers per province cover upkeep and insurance; the first Québec review ($5,000 to $10,000)
+  pays back with 20 to 35 customers in a year. Kept cheap by official models (government updates the text), the AI
+  law watch (the lawyer reviews only the difference), the legal checker's preparation, and "information, not advice"
+  (no lawyer per guide). Fails if we stay under about 20 to 30 paying customers per province for long, or add
+  provinces too early (each adds a fixed legal cost; Alberta stays proposed).
