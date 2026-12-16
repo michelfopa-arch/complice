@@ -1110,7 +1110,8 @@ step('An Ontario owner on the Québec site, and a Québec owner on the Ontario s
     [quebecOwner, base, quebecBase, 'QC', /harcèlement|harassment|prévention/i]]) {
     const wrong = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: wrongBase });
     try {
-      const page = await signIn({ email: person.email, context: wrong });
+      // The province message comes first: no terms to accept on a site where the business's pages do not open.
+      const page = await signIn({ email: person.email, context: wrong, termsAccepted: true });
       check(new URL(page.url()).pathname.endsWith('/other-province'), `signed in on the other province's site, ${person.email} landed on ${page.url()}`);
       check(await page.locator(`[data-other-province="${province}"]`).count() === 1, 'the page does not name the business\'s province');
       const main = squash(await page.locator('main').innerText());
