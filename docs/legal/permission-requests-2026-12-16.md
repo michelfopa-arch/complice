@@ -2,7 +2,7 @@
 
 From the legal checker's inventory (docs/legal/government-models-2026-12-16.md). Until a licence is granted, our
 templates only follow each model's structure, in our own words, with a link to the model (option b). A licence would
-let us show the official text itself (option a). The owner sends each from the province's support@ address shown in it, signing with
+let us show the official text itself (option a). The owner sends both from the support@complicequebec.ca mailbox (the Ontario address is a second address of the same mailbox), signing with
 the business name; nothing personal is needed.
 
 ## 1. CNESST (French) — dcom.propriete.intellectuelle@cnesst.gouv.qc.ca
@@ -44,4 +44,4 @@ Our questions:
 3. What attribution and update rules apply when a sample is revised?
 
 Thank you.
-The Complice team — support@compliceontario.ca
+The Complice team — support@complicequebec.ca
