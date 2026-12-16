@@ -1,5 +1,6 @@
 -- What an employee sees on their signing page (roadmap #87). Runs on a connection for the token's business
 -- (Row-Level Security); the app passes only the token's TenantId, EmployeeId and SigningTokenId.
+-- BusinessClosed: the business closed its account (tenant.Tenant_Close); its links say so and offer nothing to do.
 -- Result 1 also gives the employee's first day and how they were added (the rights box of a new hire, NH-03), and
 -- NewerLinkEmailed: a later link was emailed to them (the page of a replaced link says so, NH-02).
 -- RightsDoneOn (roadmap #103, the "Your rights" step of the new-hire checklist): the first day the person opened their
@@ -31,7 +32,8 @@ BEGIN
            (SELECT MIN(s.[DoneOn]) FROM [tenant].[NewHireStep] s
             WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = @EmployeeId
               AND s.[StepCode] IN (CASE tn.[JurisdictionCode] WHEN 'QC' THEN 'rights_open' ELSE 'esa_poster_open' END,
-                                   CASE tn.[JurisdictionCode] WHEN 'QC' THEN 'rights_open' ELSE 'esa_poster' END)) AS [RightsDoneOn]
+                                   CASE tn.[JurisdictionCode] WHEN 'QC' THEN 'rights_open' ELSE 'esa_poster' END)) AS [RightsDoneOn],
+           tn.[IsArchived] AS [BusinessClosed]
     FROM [tenant].[Employee] e
     JOIN [tenant].[Tenant] tn ON tn.[TenantId] = e.[TenantId]
     WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId;

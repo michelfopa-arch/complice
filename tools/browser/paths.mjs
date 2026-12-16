@@ -1575,6 +1575,7 @@ step('Remind one person, and an expired link asks for a new one', async () => {
   check(await expired.locator('[data-renew]').count() === 0, 'the page still offers to ask again');
   const renewed = linkIn(await mailTo(kim.email, before, /Here is the new link you asked for/), '/en/sign/');
   check(renewed !== firstLink, 'the new link is the old one');
+  kim.lastLink = renewed;   // quality loop round 1: opened again once the business is closed
   const sign = await open(employeeBrowser, renewed);
   check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === 'Policy 1 of 3', 'the new link does not open the first of the 3 policies');
 
@@ -2561,6 +2562,12 @@ step('Close the business', async () => {
   check(page.url().includes('/account/closed'), `closing went to ${page.url()}`);
   const app = await owner.context.request.get('/en/app', { maxRedirects: 0 });
   check(app.status() === 302, 'the closed business still opens');
+  // Quality loop round 1: a closed business's signing link says so and offers nothing ("Ask for a new link" crashed).
+  if (kim.lastLink) {
+    const closedLink = await open(employeeBrowser, kim.lastLink);
+    check(await closedLink.locator('[data-business-closed]').count() === 1, 'a closed business\'s signing link does not say the business closed');
+    check(await closedLink.locator('main form').count() === 0, 'a closed business\'s signing link still offers a form');
+  }
 
   const mail = await mailTo(owner.email, before, /closed-download/);
   check(/deleted on/.test(mail), 'the closing email does not say when the records are deleted');

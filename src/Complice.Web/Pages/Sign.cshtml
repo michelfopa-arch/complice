@@ -89,7 +89,13 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        @if (Model.ShowHome)
+        @if (link is { BusinessClosed: true })
+        {
+            @* Quality loop round 1: the business closed its account. "Ask for a new link" crashed (TENANT_NOT_FOUND). *@
+            <h1 class="h4 mb-3">@T["SignTitle"]</h1>
+            <div class="alert alert-warning" data-business-closed>@T["SignBusinessClosed", link.LegalName]</div>
+        }
+        else if (Model.ShowHome)
         {
             @* Roadmap #103 (NH-A): a new hire's checklist, or "All done" once every step is done. *@
             <partial name="_SignPackHome" model="Model" />
@@ -102,7 +108,7 @@
         {
             <h1 class="h4 mb-3">@T["SignTitle"]</h1>
         }
-        @if (Model.ShowHome || Model.ShowRightsStep)
+        @if (Model.ShowHome || Model.ShowRightsStep || link is { BusinessClosed: true })
         {
             @* Shown above. *@
         }

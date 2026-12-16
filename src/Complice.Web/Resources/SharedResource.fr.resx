@@ -570,6 +570,9 @@
   <data name="SignLinkExpired" xml:space="preserve">
     <value>Ce lien de {0} a expiré. Demandez à {0} de vous en envoyer un nouveau.</value>
   </data>
+  <data name="SignBusinessClosed" xml:space="preserve">
+    <value>Ce lien de {0} ne fonctionne plus : {0} a fermé son compte Complice. Pour obtenir une copie de ce que vous avez signé, adressez-vous à {0}.</value>
+  </data>
   <data name="SignLinkUnknown" xml:space="preserve">
     <value>Ce lien ne fonctionne pas. Vérifiez que vous l'avez copié au complet.</value>
   </data>

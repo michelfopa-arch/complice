@@ -63,14 +63,14 @@ public partial class SignModel(
     public int Position => Link is null || Current is null ? 0 : Link.SignedThroughLink.Count + 1;
     public SigningPolicy? JustSigned => DoneId is { } done ? Link?.SignedThroughLink.FirstOrDefault(p => p.AdoptedPolicyId == done) : null;
     /// <summary>A one-policy link may lead on to a per-person link for the rest (roadmap #87).</summary>
-    public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false } link && Current is null && link.Pending.Count > 0;
+    public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false, BusinessClosed: false } link && Current is null && link.Pending.Count > 0;
     /// <summary>"Ask for a new link" (slice G): an expired link of a person who still has something to sign.</summary>
-    public bool CanRenew => Link is { LinkStatus: "expired" } link && Current is null && link.Pending.Count > 0 && !Renewed;
+    public bool CanRenew => Link is { LinkStatus: "expired", BusinessClosed: false } link && Current is null && link.Pending.Count > 0 && !Renewed;
     /// <summary>
     /// "Download your receipt" (roadmap #93): something was signed through this link and the link is not past its
     /// date. The receipt holds only this link's own signatures.
     /// </summary>
-    public bool CanDownloadReceipt => Link is { IsPastExpiry: false } link && link.SignedThroughLink.Count > 0;
+    public bool CanDownloadReceipt => Link is { IsPastExpiry: false, BusinessClosed: false } link && link.SignedThroughLink.Count > 0;
     /// <summary>The receipt's address: tokens are case-sensitive, so never through lowercase page URLs.</summary>
     public string ReceiptUrl(string handler = "Receipt") => $"/{Culture}/sign/{Uri.EscapeDataString(Token)}?handler={handler}";
 
@@ -88,6 +88,8 @@ public partial class SignModel(
         await LoadAsync(PolicyId, cancellationToken);
         // A signing link opens only on its business's province site (ProvinceSite): the same address there.
         if (Link is not null && ProvinceSite.OtherSiteUrl(HttpContext, Link.JurisdictionCode) is { } site) return Redirect(site);
+        // Quality loop round 1: the business closed its account; the page says so and offers nothing to do.
+        if (Link is { BusinessClosed: true }) return Page();
         if (await PackPageAsync(cancellationToken) is { } pack) return pack;
         // NH-05: the box starts empty: the person types their own name. On a later policy of the same link it starts with
         // what this person typed on the earlier one; never with the name the owner entered.
@@ -238,7 +240,8 @@ public partial class SignModel(
     public async Task<IActionResult> OnPostRenewAsync(CancellationToken cancellationToken)
     {
         Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
-        if (Link is not { LinkStatus: "expired" } link || link.Pending.Count == 0) return Back();
+        // Quality loop round 1: a closed business sends no new link (building it failed with TENANT_NOT_FOUND).
+        if (Link is not { LinkStatus: "expired", BusinessClosed: false } link || link.Pending.Count == 0) return Back();
 
         var request = (await signingRequests.BuildAsync(link.TenantId, link.JurisdictionCode, link.LegalName,
             (c, k) => SiteLinks.Signing(HttpContext, link.JurisdictionCode, c, k), cancellationToken: cancellationToken,
@@ -258,7 +261,7 @@ public partial class SignModel(
     private async Task LoadAsync(int? wanted, CancellationToken cancellationToken)
     {
         Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
-        if (Link is null) return;
+        if (Link is null || Link.BusinessClosed) return;
 
         if (Link.IsPerPerson)
         {

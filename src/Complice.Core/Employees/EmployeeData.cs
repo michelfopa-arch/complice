@@ -131,6 +131,8 @@ public sealed record SigningBundle
     /// <summary>Roadmap #103: the day the "Your rights" step was done (opened through the link, or in Ontario recorded as
     /// given by the owner); null when not yet.</summary>
     public DateTime? RightsDoneOn { get; init; }
+    /// <summary>The business closed its account (quality loop round 1): its links show only that, with nothing to do.</summary>
+    public bool BusinessClosed { get; init; }
     /// <summary>In the suggested order (template order, then the business's own policies).</summary>
     public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
 
