@@ -45,4 +45,16 @@ BEGIN
     SELECT *, LOWER(CONVERT(CHAR(64), [RecordHash], 2)) AS [RecordHashHex], LOWER(CONVERT(CHAR(64), [PayloadHash], 2)) AS [PayloadHashHex],
            LOWER(CONVERT(CHAR(64), [PrevHash], 2)) AS [PrevHashHex], LOWER(CONVERT(CHAR(64), [EntryHash], 2)) AS [EntryHashHex]
     FROM [tenant].[ActivityLog] WHERE [TenantId] = @TenantId ORDER BY [Seq];
+    -- Contracts (roadmap #102): the uploaded files and the signed copies (FileKey columns: the files are in the ZIP),
+    -- each copy, each page initialled and each signature with its fingerprints as lowercase hex.
+    SELECT *, LOWER(CONVERT(CHAR(64), [FileHash], 2)) AS [FileHashHex] FROM [tenant].[Contract] WHERE [TenantId] = @TenantId ORDER BY [ContractId];
+    SELECT *, LOWER(CONVERT(CHAR(64), [SignedFileHash], 2)) AS [SignedFileHashHex]
+    FROM [tenant].[ContractSigner] WHERE [TenantId] = @TenantId ORDER BY [ContractSignerId];
+    SELECT *, LOWER(CONVERT(CHAR(64), [MarkHash], 2)) AS [MarkHashHex]
+    FROM [tenant].[ContractInitial] WHERE [TenantId] = @TenantId ORDER BY [ContractInitialId];
+    SELECT g.*, LOWER(CONVERT(CHAR(64), g.[DocumentHash], 2)) AS [DocumentHashHex], LOWER(CONVERT(CHAR(64), g.[MarkHash], 2)) AS [MarkHashHex],
+           t.[Channel] AS [LinkChannel], t.[SentTo] AS [LinkSentTo], t.[CreatedUtc] AS [LinkCreatedUtc]
+    FROM [tenant].[ContractSignature] g
+    LEFT JOIN [auth].[ContractToken] t ON t.[ContractTokenId] = g.[ContractTokenId] AND t.[TenantId] = @TenantId
+    WHERE g.[TenantId] = @TenantId ORDER BY g.[ContractSignatureId];
 END;

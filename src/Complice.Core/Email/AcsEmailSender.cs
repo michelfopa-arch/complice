@@ -24,6 +24,8 @@ public sealed class AcsEmailSender(Uri endpoint, string from) : IEmailSender
             email.Headers.Add("List-Unsubscribe", $"<{message.ListUnsubscribeUrl}>");
             email.Headers.Add("List-Unsubscribe-Post", "List-Unsubscribe=One-Click");
         }
+        if (message.Attachment is { } file)
+            email.Attachments.Add(new Azure.Communication.Email.EmailAttachment(file.Name, file.ContentType, BinaryData.FromBytes(file.Content)));
         await _client.SendAsync(WaitUntil.Started, email, cancellationToken);
     }
 }

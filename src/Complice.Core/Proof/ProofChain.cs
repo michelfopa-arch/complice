@@ -96,11 +96,70 @@ public sealed class AdoptedPolicyRow
     public string? AdoptedVia { get; init; }
 }
 
-/// <summary>The proof rows the journal entries record.</summary>
+/// <summary>A contract as uploaded (tenant.Contract, roadmap #102); its archive date is not part of the proof.</summary>
+public sealed class ContractRow
+{
+    public int ContractId { get; init; }
+    public int TenantId { get; init; }
+    public string Title { get; init; } = "";
+    public string? Description { get; init; }
+    public string FileKey { get; init; } = "";
+    public string FileName { get; init; } = "";
+    public int FileSize { get; init; }
+    public int PageCount { get; init; }
+    public byte[] FileHash { get; init; } = [];
+    public DateTime CreatedUtc { get; init; }
+    public int CreatedByUserId { get; init; }
+}
+
+/// <summary>One page of a contract initialled by one party (tenant.ContractInitial, roadmap #102).</summary>
+public sealed class ContractInitialRow
+{
+    public int ContractInitialId { get; init; }
+    public int TenantId { get; init; }
+    public int ContractSignerId { get; init; }
+    public string Party { get; init; } = "";
+    public int? EmployeeId { get; init; }
+    public int? UserId { get; init; }
+    public int PageNumber { get; init; }
+    public DateTime InitialledUtc { get; init; }
+    public string Method { get; init; } = "";
+    public string? InitialsText { get; init; }
+    public string? MarkFileKey { get; init; }
+    public byte[] MarkHash { get; init; } = [];
+    public int? ContractTokenId { get; init; }
+}
+
+/// <summary>One party's signature of a copy of a contract (tenant.ContractSignature, roadmap #102).</summary>
+public sealed class ContractSignatureRow
+{
+    public int ContractSignatureId { get; init; }
+    public int TenantId { get; init; }
+    public int ContractSignerId { get; init; }
+    public string Party { get; init; } = "";
+    public int? EmployeeId { get; init; }
+    public int? UserId { get; init; }
+    public DateTime SignedUtc { get; init; }
+    public string TypedName { get; init; } = "";
+    public string NameEntry { get; init; } = "";
+    public string Culture { get; init; } = "";
+    public byte[] DocumentHash { get; init; } = [];
+    public string Method { get; init; } = "";
+    public string? MarkFileKey { get; init; }
+    public byte[]? MarkHash { get; init; }
+    public string? IpAddress { get; init; }
+    public string? UserAgent { get; init; }
+    public int? ContractTokenId { get; init; }
+}
+
+/// <summary>The proof rows the journal entries record. Contract rows (roadmap #102) default to none.</summary>
 public sealed record ProofRows(
     IReadOnlyList<AcknowledgmentRow> Acknowledgments,
     IReadOnlyList<PaperSignatureRow> PaperSignatures,
-    IReadOnlyList<AdoptedPolicyRow> AdoptedPolicies);
+    IReadOnlyList<AdoptedPolicyRow> AdoptedPolicies,
+    IReadOnlyList<ContractRow>? Contracts = null,
+    IReadOnlyList<ContractInitialRow>? ContractInitials = null,
+    IReadOnlyList<ContractSignatureRow>? ContractSignatures = null);
 
 /// <summary>What a check of the journal found.</summary>
 /// <param name="Problem">Null when intact; otherwise <see cref="ProofChain.Problems"/>: where the chain first breaks.</param>
@@ -200,6 +259,20 @@ public static class ProofChain
         Time(a.AdoptedUtc), Int(a.AdoptedByUserId), Hex(a.ContentHashEn), Hex(a.ContentHashFr), Int(a.OwnPolicyId),
         a.TitleEn, a.TitleFr, a.BodyEn, a.BodyFr, Time(a.FormOpenedUtc), a.AdoptedVia);
 
+    public static string ContractCanonical(ContractRow c) => Canonical(
+        Version, "contract", Int(c.ContractId), Int(c.TenantId), c.Title, c.Description, c.FileKey, c.FileName, Int(c.FileSize),
+        Int(c.PageCount), Hex(c.FileHash), Time(c.CreatedUtc), Int(c.CreatedByUserId));
+
+    public static string ContractInitialCanonical(ContractInitialRow i) => Canonical(
+        Version, "contract_initial", Int(i.ContractInitialId), Int(i.TenantId), Int(i.ContractSignerId), i.Party, Int(i.EmployeeId),
+        Int(i.UserId), Int(i.PageNumber), Time(i.InitialledUtc), i.Method, i.InitialsText, i.MarkFileKey, Hex(i.MarkHash),
+        Int(i.ContractTokenId));
+
+    public static string ContractSignatureCanonical(ContractSignatureRow g) => Canonical(
+        Version, "contract_signature", Int(g.ContractSignatureId), Int(g.TenantId), Int(g.ContractSignerId), g.Party, Int(g.EmployeeId),
+        Int(g.UserId), Time(g.SignedUtc), g.TypedName, g.NameEntry, g.Culture, Hex(g.DocumentHash), g.Method, g.MarkFileKey,
+        Hex(g.MarkHash), g.IpAddress, g.UserAgent, Int(g.ContractTokenId));
+
     /// <summary>The canonical form of the proof row an entry records, or null when it no longer exists.</summary>
     private static string? RecordCanonical(ActivityEntry e, ProofRows rows) => e.Action switch
     {
@@ -211,6 +284,12 @@ public static class ProofChain
             ? PaperRemovalCanonical(p) : null,
         "policy.adopted" or "policy.updated" => rows.AdoptedPolicies.FirstOrDefault(a => a.AdoptedPolicyId == e.RecordId) is { } a
             ? AdoptedPolicyCanonical(a) : null,
+        "contract.uploaded" => rows.Contracts?.FirstOrDefault(c => c.ContractId == e.RecordId) is { } c
+            ? ContractCanonical(c) : null,
+        "contract.initialled" => rows.ContractInitials?.FirstOrDefault(i => i.ContractInitialId == e.RecordId) is { } i
+            ? ContractInitialCanonical(i) : null,
+        "contract.signed" or "contract.countersigned" => rows.ContractSignatures?.FirstOrDefault(g => g.ContractSignatureId == e.RecordId) is { } g
+            ? ContractSignatureCanonical(g) : null,
         _ => null,
     };
 

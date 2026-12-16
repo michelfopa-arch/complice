@@ -80,4 +80,66 @@ RETURN
         [tenant].[fn_ProofField](ap.[BodyFr]),
         [tenant].[fn_ProofField](CONVERT(NVARCHAR(19), ap.[FormOpenedUtc], 126) + N'Z'),
         [tenant].[fn_ProofField](ap.[AdoptedVia])) AS [Canonical]) c
-    WHERE ap.[TenantId] = @TenantId;
+    WHERE ap.[TenantId] = @TenantId
+    UNION ALL
+    -- Roadmap #102: a contract as uploaded (its archive date is not part of it).
+    SELECT 'contract', k.[ContractId], c.[Canonical], HASHBYTES('SHA2_256', c.[Canonical])
+    FROM [tenant].[Contract] k
+    CROSS APPLY (SELECT CONCAT_WS(N'|',
+        [tenant].[fn_ProofField](N'v1'), [tenant].[fn_ProofField](N'contract'),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), k.[ContractId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), k.[TenantId])),
+        [tenant].[fn_ProofField](k.[Title]),
+        [tenant].[fn_ProofField](k.[Description]),
+        [tenant].[fn_ProofField](k.[FileKey]),
+        [tenant].[fn_ProofField](k.[FileName]),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), k.[FileSize])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), k.[PageCount])),
+        [tenant].[fn_ProofField](LOWER(CONVERT(NVARCHAR(64), k.[FileHash], 2))),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(19), k.[CreatedUtc], 126) + N'Z'),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), k.[CreatedByUserId]))) AS [Canonical]) c
+    WHERE k.[TenantId] = @TenantId
+    UNION ALL
+    -- Roadmap #102: one page initialled by one party (never changes).
+    SELECT 'contract_initial', i.[ContractInitialId], c.[Canonical], HASHBYTES('SHA2_256', c.[Canonical])
+    FROM [tenant].[ContractInitial] i
+    CROSS APPLY (SELECT CONCAT_WS(N'|',
+        [tenant].[fn_ProofField](N'v1'), [tenant].[fn_ProofField](N'contract_initial'),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[ContractInitialId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[TenantId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[ContractSignerId])),
+        [tenant].[fn_ProofField](i.[Party]),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[EmployeeId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[UserId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[PageNumber])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(19), i.[InitialledUtc], 126) + N'Z'),
+        [tenant].[fn_ProofField](i.[Method]),
+        [tenant].[fn_ProofField](i.[InitialsText]),
+        [tenant].[fn_ProofField](i.[MarkFileKey]),
+        [tenant].[fn_ProofField](LOWER(CONVERT(NVARCHAR(64), i.[MarkHash], 2))),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), i.[ContractTokenId]))) AS [Canonical]) c
+    WHERE i.[TenantId] = @TenantId
+    UNION ALL
+    -- Roadmap #102: one party's signature of their copy of a contract (never changes).
+    SELECT 'contract_signature', g.[ContractSignatureId], c.[Canonical], HASHBYTES('SHA2_256', c.[Canonical])
+    FROM [tenant].[ContractSignature] g
+    CROSS APPLY (SELECT CONCAT_WS(N'|',
+        [tenant].[fn_ProofField](N'v1'), [tenant].[fn_ProofField](N'contract_signature'),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[ContractSignatureId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[TenantId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[ContractSignerId])),
+        [tenant].[fn_ProofField](g.[Party]),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[EmployeeId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[UserId])),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(19), g.[SignedUtc], 126) + N'Z'),
+        [tenant].[fn_ProofField](g.[TypedName]),
+        [tenant].[fn_ProofField](g.[NameEntry]),
+        [tenant].[fn_ProofField](g.[Culture]),
+        [tenant].[fn_ProofField](LOWER(CONVERT(NVARCHAR(64), g.[DocumentHash], 2))),
+        [tenant].[fn_ProofField](g.[Method]),
+        [tenant].[fn_ProofField](g.[MarkFileKey]),
+        [tenant].[fn_ProofField](LOWER(CONVERT(NVARCHAR(64), g.[MarkHash], 2))),
+        [tenant].[fn_ProofField](g.[IpAddress]),
+        [tenant].[fn_ProofField](g.[UserAgent]),
+        [tenant].[fn_ProofField](CONVERT(NVARCHAR(11), g.[ContractTokenId]))) AS [Canonical]) c
+    WHERE g.[TenantId] = @TenantId;

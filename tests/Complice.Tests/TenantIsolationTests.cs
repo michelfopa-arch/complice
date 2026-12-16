@@ -191,6 +191,7 @@ public class TenantIsolationTests : IAsyncLifetime
         ["auth.Invitation"] = "the invited person opens the link before joining the business",
         ["auth.PracticeClient"] = "an accountant's practice lists all its client businesses at once (roadmap #24)",
         ["auth.SigningToken"] = "the employee opens the link without signing in",
+        ["auth.ContractToken"] = "the person opens the contract signing link without signing in (roadmap #102)",
         ["billing.StripeEvent"] = "Stripe's webhook has no business in the session",
         ["ops.ContactMessage"] = "operator inbox; the business is only a note",
         ["ops.SupportTicket"] = "operator inbox of the support agent (roadmap #80); the business is only a note, never shown to businesses",

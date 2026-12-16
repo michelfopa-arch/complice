@@ -24,4 +24,16 @@ BEGIN
     SELECT [AdoptedPolicyId], [TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedUtc], [AdoptedByUserId],
            [ContentHashEn], [ContentHashFr], [OwnPolicyId], [TitleEn], [TitleFr], [BodyEn], [BodyFr], [FormOpenedUtc], [AdoptedVia]
     FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
+
+    -- Roadmap #102: contracts as uploaded, pages initialled and signatures.
+    SELECT [ContractId], [TenantId], [Title], [Description], [FileKey], [FileName], [FileSize], [PageCount], [FileHash], [CreatedUtc], [CreatedByUserId]
+    FROM [tenant].[Contract] WHERE [TenantId] = @TenantId;
+
+    SELECT [ContractInitialId], [TenantId], [ContractSignerId], [Party], [EmployeeId], [UserId], [PageNumber], [InitialledUtc], [Method],
+           [InitialsText], [MarkFileKey], [MarkHash], [ContractTokenId]
+    FROM [tenant].[ContractInitial] WHERE [TenantId] = @TenantId;
+
+    SELECT [ContractSignatureId], [TenantId], [ContractSignerId], [Party], [EmployeeId], [UserId], [SignedUtc], [TypedName], [NameEntry],
+           [Culture], [DocumentHash], [Method], [MarkFileKey], [MarkHash], [IpAddress], [UserAgent], [ContractTokenId]
+    FROM [tenant].[ContractSignature] WHERE [TenantId] = @TenantId;
 END;
