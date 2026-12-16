@@ -1049,3 +1049,10 @@ main li + li {
 .pack-steps .pack-mark.is-next { color: var(--brand); }
 .pack-steps .pack-step-text { flex: 1 1 auto; min-width: 0; }
 .pack-steps a, .pack-page .pack-action { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Text tables on legal pages: long French words wrap inside their cell on a 360 px phone instead of widening the page. */
+.table-wrap th,
+.table-wrap td {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
