@@ -28,17 +28,19 @@ a commit that passed the release check is deployed. The site stays private (noin
   | Québec French editor | a reviser with the language brief (added 2026-12-14) | natural Québec French, official terminology (OQLF, CNESST), the gender-neutral rule, in pages, emails and guides |
   | SEO specialist | a specialist with the SEO brief (added 2026-12-14) | sitemap, hreflang, canonical URLs, structured data, Search Console; the site stays noindex until launch |
 
-  | Legal checker | a checker with the legal brief (added 2026-12-15; not a lawyer, gives no legal opinion) | before any real lawyer or notary: reads the official text behind every legal statement (no "from memory" left), flags wording that recommends, promises compliance or reads as advice (we suggest what may apply, with the source), keeps docs/legal-review.md short and ranked so a professional's review is fast |
+  | Legal checker | a checker with the legal brief (added 2026-12-15; not a lawyer, gives no legal opinion) | the only legal check we have (no lawyer, see below): reads the official text behind every legal statement (no "from memory" left), flags wording that recommends, promises compliance or reads as advice (we suggest what may apply, with the source), keeps docs/legal-review.md short and ranked |
   | Customer education | a writer and trainer with the education brief (added 2026-12-14) | the bilingual user guide (one page per task, screenshots on a test business), the "?" help link on every app page, the welcome email series of the trial, later short how-to videos with the video studio |
 
   Customer support (reading support@ and answering) is added when the pilots start. At most about 5 agents work at
   the same time: 9 at once used the 5-hour usage limit in about 2 hours on 2026-12-14.
 
-  People the team cannot replace (asked of the owner when due): later an accountant for sales taxes, and a lawyer for
-  Québec and Ontario employment law once the business is successful (owner decision 2026-12-14: no lawyer for now;
-  docs/legal-review.md stays as that lawyer's future list). Until then protection comes from strong terms and
-  disclaimer, the acknowledgement before every purchase, an official source for every legal statement, never
-  promising compliance in marketing, and professional liability (E&O) insurance, asked of the owner at first revenue.
+  People the team cannot replace (asked of the owner when due): later an accountant for sales taxes. No lawyer in
+  either province, ever (owner decision 2026-12-15, accepted by the Director): small businesses only, and we say
+  clearly that we cannot guarantee compliance. docs/legal-review.md is the legal checker's own list. Protection comes
+  from: staying information and tools (government models where they exist, an official source for every legal
+  statement, no opinion on a customer's own situation or documents), "no guarantee" stated in the terms, before every
+  purchase, on every template and in the footer, never promising compliance in marketing, and professional liability
+  (E&O) insurance, asked of the owner at first revenue.
 
   They work in parallel: marketing writes only under docs/marketing/, the architect only under docs/design/, and
   epics broken down ahead of time go under docs/epics/. Extra developers each work in their own git worktree with
@@ -89,7 +91,7 @@ a commit that passed the release check is deployed. The site stays private (noin
 3. Commit, push to main, update docs/roadmap.html and republish the roadmap artifact. While the repository variable
    `DEPLOY_MODE` is `auto`, a push to main whose CI run is green deploys to Azure (`.github/workflows/deploy.yml`):
    push only what may go live; a red CI run deploys nothing.
-4. Note anything a lawyer should check one day in docs/legal-review.md, with the sources used and what came from memory.
+4. Note anything the legal checker must verify in docs/legal-review.md, with the sources used and what came from memory.
 
 ## Rules that always apply
 

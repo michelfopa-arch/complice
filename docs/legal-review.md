@@ -1,5 +1,8 @@
 # Legal texts: review before launch
 
+Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
+item is closed by reading the official text, choosing the government model, or removing the wording.
+
 ## For the reviewing professional
 
 Complice is a bilingual web app for small employers in Québec and Ontario. Our position: it gives information and

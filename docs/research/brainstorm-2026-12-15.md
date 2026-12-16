@@ -486,3 +486,9 @@ checker before anything is built.
   version kept, marketing read as a promise). Likelihood low, size limited (small claims, about $15,000 QC and
   $35,000 ON from memory; terms cap liability). Supports "no lawyer for now"; a later lawyer reviews the
   applicability rules, our terms and marketing wording, not the policy text.
+- DECISION (owner 2026-12-15, accepted by the Director): no lawyer in either province, ever. Small businesses only;
+  "we cannot guarantee compliance" stated clearly in the terms, before every purchase, on every template and in the
+  footer. This drops the partner lawyer idea (section 15), any "lawyer-reviewed" claim, and checking contract
+  content for legal issues (it would be an opinion on a customer's own document). Kept: government models where
+  they exist, an official source for every statement, the legal checker as the only legal check, AI answers only
+  quoting sources, E&O insurance at first revenue. CLAUDE.md and docs/legal-review.md updated.
