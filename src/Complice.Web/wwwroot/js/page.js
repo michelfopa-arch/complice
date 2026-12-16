@@ -186,6 +186,12 @@ document.querySelectorAll("[data-hire-choice]").forEach(choice => {
         form.querySelectorAll("[data-hire-hint]").forEach(hint => { hint.hidden = (hint.dataset.hireHint === "new") !== isNew; });
     };
     choice.querySelectorAll("input[name=Hire]").forEach(radio => radio.addEventListener("change", update));
+    // NH-10: no choice is made in advance; a first day still to come means a new hire.
+    date?.addEventListener("change", () => {
+        const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+        const isNew = form.querySelector("#hire-new");
+        if (date.value && date.value > today && isNew && !isNew.checked) { isNew.checked = true; update(); }
+    });
     update();
 });
 

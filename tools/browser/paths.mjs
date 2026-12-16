@@ -32,6 +32,7 @@ const failDir = path.join(path.dirname(outFile), 'failures');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
 const daysAgo = n => new Date(Date.now() - n * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+const daysAhead = n => daysAgo(-n);
 const squash = text => text.replace(/\s+/g, ' ').trim();
 
 // A real one-pixel PNG and a small PDF, for the poster photo and the training certificate.
@@ -51,6 +52,13 @@ quebecOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseUR
 const employeeBrowser = await newContext();
 
 class PathError extends Error {}
+// Screenshots of chosen screens, only when COMPLICE_SHOTS names a folder (for a report; the check never needs them).
+const shotsDir = process.env.COMPLICE_SHOTS;
+async function shot(page, name) {
+  if (!shotsDir) return;
+  fs.mkdirSync(shotsDir, { recursive: true });
+  await page.screenshot({ path: path.join(shotsDir, `${name}.png`), fullPage: true });
+}
 function check(condition, message) { if (!condition) throw new PathError(message); }
 
 // --- Helpers ---
@@ -1156,12 +1164,18 @@ step('Business logo on the policy', async () => {
 
 step('Add employees', async () => {
   // QA2-001: the first day is asked for, never filled in with today (which made everyone a late new hire).
-  // Roadmap #87: first "already working here / new hire". The first person added defaults to already working here,
-  // whose date is optional; a new hire needs the first day.
+  // Roadmap #87: first "already working here / new hire". NH-10: neither is chosen in advance, and a first day still
+  // to come picks "a new hire"; someone already working here may leave the date out, a new hire needs it.
   const empty = await open(owner.context, '/en/app/employees');
   const addForm = 'form[action*="handler=Add"]';
   check(await empty.inputValue(`${addForm} #StartedOn`) === '', 'the first day is filled in before the owner types it');
-  check(await empty.isChecked(`${addForm} #hire-existing`), 'the first person added is not "already working here" by default');
+  check(!(await empty.isChecked(`${addForm} #hire-existing`)) && !(await empty.isChecked(`${addForm} #hire-new`)),
+    'the add form chooses "already working here" or "a new hire" before the owner does (NH-10)');
+  await empty.fill(`${addForm} #StartedOn`, daysAhead(5));
+  await empty.locator(`${addForm} #StartedOn`).dispatchEvent('change');
+  check(await empty.isChecked(`${addForm} #hire-new`), 'a first day still to come does not choose "a new hire" (NH-10)');
+  await empty.fill(`${addForm} #StartedOn`, '');
+  await empty.check(`${addForm} #hire-existing`);
   check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 0, 'the date is required for someone already working here');
   await empty.check(`${addForm} #hire-new`);
   check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding a new hire');
@@ -1191,7 +1205,8 @@ step('Add employees', async () => {
     // QT-01: the next person keeps the choice just made: "already working here" after Dana, "a new hire" after Sam.
     check(await page.isChecked(`${form} #hire-${hire}`), `after adding ${person.name}, the form is not on "${hire}"`);
   }
-  check(await (await open(owner.context, '/en/app/employees')).isChecked(`${addForm} #hire-existing`), 'a new visit to the staff page is not on "already working here"');
+  const again = await open(owner.context, '/en/app/employees');
+  check(!(await again.isChecked(`${addForm} #hire-existing`)) && !(await again.isChecked(`${addForm} #hire-new`)), 'a new visit to the staff page has a choice made in advance');
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
@@ -1200,8 +1215,13 @@ step('Add employees', async () => {
   check((await danaPage.locator('#new-hire').count()) === 0, 'an employee already working here is shown as a new hire');
   const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
   check((await samPage.locator('#new-hire').count()) === 1, 'an employee who started 3 days ago is not shown as a new hire');
+  // NH-11: the page is headed with the person's name, and a new hire's first day under it.
+  check(squash(await samPage.locator('h1[data-person-name]').innerText()) === sam.name, "Sam's page is not headed with his name");
+  check(squash(await samPage.locator('[data-person-subtitle]').innerText()).startsWith('New hire · first day'), "Sam's page does not say he is a new hire with his first day");
+  check(/^0 of \d+ done$/.test(squash(await samPage.locator('#new-hire [data-pack-progress]').innerText())), "Sam's page does not show his pack as 0 done");
   const newHires = await (await open(owner.context, '/en/app')).locator('#new-hires').innerText();
   check(newHires.includes(sam.name) && !newHires.includes(dana.name), `the dashboard new hires are not only Sam: ${newHires}`);
+  check(/0 of \d+ done/.test(newHires), `the dashboard line does not show Sam's pack: ${newHires}`);
 }, ['Sign up and set up the business']);
 
 step('Your own policy: add, sign list, binder, edit, remove', async () => {
@@ -1323,7 +1343,7 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     check(await receiptLink.count() === 1 && squash(await receiptLink.innerText()) === 'Télécharger votre reçu (PDF)', 'the last screen offers no receipt');
     const receipt = await fetchAs(phone, new URL(await receiptLink.getAttribute('href'), base).href, 'application/pdf');
     check((await receipt.body()).subarray(0, 5).toString() === '%PDF-', 'the receipt is not a PDF');
-    check(/receipt-dana-tremblay-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
+    check(/recu-dana-tremblay-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
     const texts = sign.locator('[data-receipt-text]');
     check(await texts.count() === 3, `the last screen offers ${await texts.count()} exact texts, not 3`);
     const text = await fetchAs(phone, new URL(await texts.first().getAttribute('href'), base).href, 'text/plain');
@@ -1394,8 +1414,12 @@ step('Send the new-hire information', async () => {
   check(await page.locator('[data-poster-emailed]').count() === 1, 'the page does not say the poster link was emailed');
   check(await page.locator('[data-poster-given]').count() === 1, 'the poster is counted as given because the pack was emailed');
 
-  // The signing page shows the poster through our link, which records the first open.
-  const signPage = await open(owner.context, firstLink);
+  // Roadmap #103: the link opens Sam's checklist; its first step, his rights, shows the poster through our link,
+  // which records the first open.
+  const home = await open(owner.context, firstLink);
+  check(squash(await home.locator('[data-pack-business]').innerText()) === business, 'the checklist is not titled with the business name');
+  check(await home.locator('[data-pack-step="rights"][aria-current="step"] [data-pack-start]').count() === 1, 'the first step of the checklist is not his rights');
+  const signPage = await open(owner.context, new URL(await home.locator('[data-pack-start]').getAttribute('href'), base).href);
   const poster = signPage.locator('[data-rights-link]').first();
   check(await poster.count() === 1, 'the new hire\'s signing page does not show the poster');
   const posterHref = new URL(await poster.getAttribute('href'), base).href;
@@ -1917,6 +1941,117 @@ step('Accountant: set up a client and hand it to its owner', async () => {
   await submit(page, 'form[action*="handler=Open"]:not(:has(input[name=tenantId])) button[type=submit]');
   check(await page.locator('#client-bar').count() === 0, 'the client stays open after leaving it');
 });
+
+// Roadmap #103 (NH-A and NH-B): a new hire's link opens a checklist. Léa, who reads French, starts in 5 days. On a
+// phone she sees the business, a welcome, her first day, the steps and the minutes; her rights come first (the French
+// poster first), then the 3 policies in order. She stops after one policy and comes back: "Bon retour". At the end,
+// "Tout est fait" and a receipt named in French. The owner sees "0 of 4" then "4 of 4" and gets one email.
+const lea = { name: 'Léa Roy', email: `e2e-check-lea-${suffix}@example.com` };
+step('New-hire checklist on a phone, and the owner sees it finished', async () => {
+  const answers = [];
+  for (const code of ['harassment_policy', 'ohs_policy', 'violence_policy']) {
+    const french = await open(owner.context, `/fr/app/policydocument/${code}`);
+    answers.push(...await french.$$eval('details ol li', items => items.map(li => {
+      const span = li.querySelector('span');
+      return { prompt: li.textContent.replace(span?.textContent ?? '', '').trim(), answer: (span?.textContent ?? '').replace(/^\(|\)$/g, '').split(/:\s*/).slice(1).join(': ').trim() };
+    })));
+  }
+  const add = await open(owner.context, '/en/app/employees');
+  const form = 'form[action*="handler=Add"]';
+  await add.fill(`${form} #FullName`, lea.name);
+  await add.fill(`${form} #Email`, lea.email);
+  await add.selectOption(`${form} #Language`, 'fr');
+  await add.fill(`${form} #StartedOn`, daysAhead(5));
+  await add.locator(`${form} #StartedOn`).dispatchEvent('change');   // NH-10: a first day to come picks "a new hire"
+  check(await add.isChecked(`${form} #hire-new`), 'a first day in 5 days does not choose "a new hire"');
+  await submit(add, `${form} button[type=submit]`);
+  lea.id = await addedId(add, lea.name);
+  const before = Date.now();
+  await submit(add, `[data-added="${lea.id}"] [data-added-send-pack]`);
+  const link = linkIn(await mailTo(lea.email, before, /\/fr\/sign\//), '/fr/sign/');
+
+  const line = async () => squash(await (await open(owner.context, '/en/app')).locator(`#new-hires [data-new-hire="${lea.id}"]`).innerText());
+  check((await line()).includes('0 of 4 done'), `the dashboard line for Léa reads "${await line()}"`);
+  await shot(await open(owner.context, `/en/app/employee/${lea.id}`), 'nh-b-01-person-page-sent-desktop');
+
+  const phoneContext = () => browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const tapTarget = async (page, selector) => {
+    const box = await page.locator(selector).first().boundingBox();
+    check(box && box.height >= 44 && box.width >= 44, `${selector} is ${box?.width}x${box?.height}, under 44 px`);
+  };
+  const signPolicy = async (page, n) => {
+    check(squash(await page.locator('[data-progress] [data-position]').first().innerText()) === `Étape ${n} sur 4`, `policy step ${n}: no "Étape ${n} sur 4"`);
+    for (const question of await page.locator('form [id^="q-"]:has(input[type=radio])').all()) {
+      const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
+      const right = answers.find(a => squash(a.prompt) === prompt);
+      check(right, `no right answer found for "${prompt}"`);
+      await question.getByLabel(right.answer, { exact: true }).check();
+    }
+    await page.check('input[type=checkbox][name=Confirmed]');
+    await page.fill('input[name=TypedName]', lea.name);
+    await submit(page, 'main form button[type=submit]');
+  };
+
+  let phone = await phoneContext();
+  try {
+    const home = await phone.newPage();
+    lastPage = home;
+    await home.goto(link, { waitUntil: 'load' });
+    check(squash(await home.locator('[data-pack-business]').innerText()) === business && (await home.title()).startsWith(business), 'the checklist is not titled with the business name');
+    check(squash(await home.locator('[data-pack-welcome]').innerText()) === 'Bienvenue, Léa', 'the checklist does not welcome Léa');
+    check(squash(await home.locator('[data-pack-first-day]').innerText()).startsWith('Premier jour'), 'the checklist does not give the first day');
+    check(/^4 étapes, environ \d+ minutes$/.test(squash(await home.locator('[data-pack-size]').innerText())), 'the checklist does not say 4 steps and the minutes');
+    check(await home.locator('[data-pack-quiz]').count() === 1, 'the checklist does not say there is a quiz');
+    check(await home.locator('[data-pack-steps] > li').count() === 4 && await home.locator('[data-pack-start]').count() === 1, 'the checklist does not list 4 steps with one button');
+    check(await home.evaluate(() => document.documentElement.scrollWidth) <= 390, 'the checklist is wider than the phone');
+    await tapTarget(home, '[data-pack-start]');
+    await shot(home, 'nh-a-01-home-phone-fr');
+    // A policy cannot be opened before her rights (the order is fixed).
+    await home.goto(link + '?p=1', { waitUntil: 'load' });
+    check(new URL(home.url()).searchParams.get('step') === 'rights', 'a policy opens before the rights step is done');
+
+    // Her rights: the French poster first, "(page en anglais)" for the English source page.
+    const rights = home.locator('[data-rights-link]');
+    check(await rights.count() === 2 && squash(await rights.first().innerText()).includes('version française'), 'the rights step does not offer the French poster first');
+    check((await home.locator('[data-rights-why]').innerText()).includes('(page en anglais)'), 'the link to the English source page does not say so');
+    await submit(home, '[data-pack-next]');
+    check(await home.locator('[data-rights-not-opened]').count() === 1, '"Terminé, étape suivante" goes on before the poster was opened');
+    await shot(home, 'nh-a-02-rights-not-opened-phone-fr');
+    const poster = await phone.request.get(new URL(await rights.first().getAttribute('href'), base).href, { maxRedirects: 0 });
+    check(poster.status() === 302 && (poster.headers()['location'] ?? '').includes('-fr-'), 'the French poster does not open');
+    await submit(home, '[data-pack-next]');
+    await shot(home, 'nh-a-03-policy-step-2-phone-fr');
+    await signPolicy(home, 2);
+  } finally { await phone.close(); }
+
+  // The next day, the same link: "Bon retour", and on from step 3.
+  phone = await phoneContext();
+  try {
+    const back = await phone.newPage();
+    lastPage = back;
+    await back.goto(link, { waitUntil: 'load' });
+    check(squash(await back.locator('[data-pack-welcome]').innerText()) === 'Bon retour, Léa. Vous en étiez à l\'étape 3.', `returning reads "${await back.locator('[data-pack-welcome]').innerText()}"`);
+    check(await back.locator('[data-pack-step][data-step-done="true"]').count() === 2, 'the checklist does not show 2 steps done');
+    await shot(back, 'nh-a-04-welcome-back-phone-fr');
+    await Promise.all([back.waitForNavigation({ waitUntil: 'load' }), back.locator('[data-pack-start]').click()]);
+    await signPolicy(back, 3);
+    await signPolicy(back, 4);
+    const done = squash(await back.locator('[data-pack-done]').innerText());
+    check(done.startsWith('Tout est fait, Léa. Merci.'), `the last screen reads "${done}"`);
+    await shot(back, 'nh-a-05-all-done-phone-fr');
+    check(!(await back.locator('main').innerText()).includes('Demandez une copie'), 'the last screen still says to ask for a copy (NH-15)');
+    const receipt = await fetchAs(phone, new URL(await back.locator('[data-receipt-download]').getAttribute('href'), base).href, 'application/pdf');
+    check(/recu-lea-roy-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
+  } finally { await phone.close(); }
+
+  check((await line()).includes('4 of 4 done'), `after Léa finished, the dashboard line reads "${await line()}"`);
+  const person = await open(owner.context, `/en/app/employee/${lea.id}`);
+  check(squash(await person.locator('#new-hire [data-pack-progress]').innerText()) === '4 of 4 done', "Léa's page does not show 4 of 4 done");
+  await shot(person, 'nh-b-02-person-page-done-desktop');
+  await shot(await open(owner.context, '/en/app'), 'nh-b-03-dashboard-desktop');
+  const finished = await mailTo(owner.email, before, /Léa Roy has done every step of the new-hire pack/);
+  check(finished.includes(`/en/app/employee/${lea.id}`), 'the "finished" email does not lead to her page');
+}, ['Ask for signatures; the employee signs three policies from one link on a phone, in French']);
 
 step('Reminder email and email preferences', async () => {
   const before = Date.now();

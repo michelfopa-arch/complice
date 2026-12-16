@@ -1,7 +1,8 @@
 @page "{token}"
 @model Complice.Web.Pages.SignModel
 @{
-    ViewData["Title"] = T["SignTitle"];
+    // Roadmap #103: a new hire's checklist is titled with the business's name (NH-13).
+    ViewData["Title"] = (Model.ShowHome || Model.ShowRightsStep) && Model.Link is { } business ? business.LegalName : T["SignTitle"].Value;
     var link = Model.Link;
     var culture = Model.Culture;
     var all = Model.All;
@@ -88,8 +89,24 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <h1 class="h4 mb-3">@T["SignTitle"]</h1>
-        @if (link is null)
+        @if (Model.ShowHome)
+        {
+            @* Roadmap #103 (NH-A): a new hire's checklist, or "All done" once every step is done. *@
+            <partial name="_SignPackHome" model="Model" />
+        }
+        else if (Model.ShowRightsStep)
+        {
+            <partial name="_SignPackRights" model="Model" />
+        }
+        else
+        {
+            <h1 class="h4 mb-3">@T["SignTitle"]</h1>
+        }
+        @if (Model.ShowHome || Model.ShowRightsStep)
+        {
+            @* Shown above. *@
+        }
+        else if (link is null)
         {
             <div class="alert alert-warning">@T["SignLinkUnknown"]</div>
         }
@@ -157,7 +174,15 @@
             var current = Model.Current!;
             var last = !link.IsPerPerson || Model.Position >= all.Count;
             // NH-03: a new hire's rights come first: in full before the first signature, then in one line.
-            await Rights(link.SignedThroughLink.Count == 0);
+            if (Model.IsPack)
+            {
+                @* Roadmap #103: a step of the new hire's checklist; their rights are a step of their own. *@
+                <p class="mb-2"><a href="@Model.HomeUrl" class="d-inline-block py-2" data-pack-back>← @T["PackBackToSteps"]</a></p>
+            }
+            else
+            {
+                await Rights(link.SignedThroughLink.Count == 0);
+            }
             @if (Model.JustSigned is { } justSigned && !(link.IsPerPerson && all.Count > 1))
             {
                 <div class="alert alert-success py-2" data-just-signed>@T["SignJustSigned", justSigned.Title(culture)]</div>
@@ -166,14 +191,15 @@
             {
                 <div class="alert alert-warning" data-text-changed>@T["SignTextChanged"]</div>
             }
-            @if (link.IsPerPerson && all.Count > 1)
+            @if ((link.IsPerPerson && all.Count > 1) || Model.IsPack)
             {
+                var position = Model.IsPack ? T["PackStepOf", Model.PackPosition, Model.PackTotal] : T["SignProgress", Model.Position, all.Count];
                 @* One line for where the employee is: the position, the policy just signed, and the list on demand. *@
                 <div class="mb-3" data-progress>
-                    <progress class="sign-progress mb-2" value="@(Model.Position - 1)" max="@all.Count" aria-label="@T["SignProgress", Model.Position, all.Count]"></progress>
+                    <progress class="sign-progress mb-2" value="@(Model.IsPack ? Model.PackPosition - 1 : Model.Position - 1)" max="@(Model.IsPack ? Model.PackTotal : all.Count)" aria-label="@position"></progress>
                     <details class="sign-list">
                         <summary class="sign-status">
-                            <span class="fw-semibold" data-position>@T["SignProgress", Model.Position, all.Count]</span>
+                            <span class="fw-semibold" data-position>@position</span>
                             @if (Model.JustSigned is { } signedNow)
                             {
                                 @* NH-14: short, the full list is just below. *@
@@ -192,6 +218,11 @@
                                     else if (policy.AdoptedPolicyId == current.AdoptedPolicyId)
                                     {
                                         <span class="fw-semibold" aria-current="step">@policy.Title(culture)</span>
+                                    }
+                                    else if (Model.IsPack)
+                                    {
+                                        @* Roadmap #103: the order is fixed in a new hire's checklist. *@
+                                        <span>@policy.Title(culture)</span>
                                     }
                                     else
                                     {

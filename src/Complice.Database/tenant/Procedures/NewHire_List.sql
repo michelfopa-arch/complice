@@ -4,6 +4,8 @@
 -- EsaPosterOpenedOn: the first time the person opened it through our link; EsaPosterMethod: how the owner gave it.
 -- AddedUtc: when the employee was added to Complice (NewHireData.IsNewHire compares it with the first day).
 -- AddedAsNewHire: the owner's answer when adding the person by hand (0: already working here, never a new hire).
+-- RightsOpenedOn (Québec, roadmap #103): the first time the person opened the CNESST rights page through our link.
+-- PackDoneUtc (roadmap #103): when every step of the new-hire pack was done (the owners were emailed then).
 -- @EmployeeId: only that employee.
 CREATE PROCEDURE [tenant].[NewHire_List]
     @TenantId   INT,
@@ -20,7 +22,9 @@ BEGIN
            (SELECT TOP (1) s.[Method] FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster' ORDER BY s.[NewHireStepId] DESC) AS [EsaPosterMethod],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'esa_poster') AS [EsaPosterOn],
            (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'job_info') AS [JobInfoOn],
-           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'safety_info') AS [SafetyInfoOn]
+           (SELECT MAX(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'safety_info') AS [SafetyInfoOn],
+           (SELECT MIN(s.[DoneOn]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'rights_open') AS [RightsOpenedOn],
+           (SELECT MIN(s.[RecordedUtc]) FROM [tenant].[NewHireStep] s WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[StepCode] = 'pack_done') AS [PackDoneUtc]
     FROM [tenant].[Employee] e
     WHERE e.[TenantId] = @TenantId AND e.[IsArchived] = 0 AND e.[StartedOn] IS NOT NULL
       AND (@EmployeeId IS NULL OR e.[EmployeeId] = @EmployeeId)

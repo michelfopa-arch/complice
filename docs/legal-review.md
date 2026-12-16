@@ -302,6 +302,16 @@ These are business choices written into the terms. Change any of them before rev
 
 These were written from memory and have not been checked against a source.
 
+- **New hire's checklist, "Your rights" step (roadmap #103, NH-A, 2026-12-16).** The Ontario step says "Ontario's
+  Employment Standards Act, 2000 (s. 2) has {business} give you a copy of this poster, which explains your rights at
+  work. Source: ontario.ca" (FR « La Loi de 2000 sur les normes d'emploi de l'Ontario (art. 2) prévoit que
+  {entreprise} vous remet une copie de cette affiche [...] Source : ontario.ca (page en anglais) »), linking
+  https://www.ontario.ca/page/posters-required-workplace. Not read by the developer: ontario.ca refuses automated
+  reading; the statement repeats the owner's hint already on the person's page (ESA s. 2(5) and (7), the legal
+  checker's reading of 2026-12-15). Please confirm "s. 2" and that the French reader may be sent to the English page
+  (marked "(page en anglais)"; a French ontario.ca page may exist). The Québec step reuses the existing CNESST
+  sentence (information, no obligation stated). The owner's "finished" email states no rule.
+
 - **Québec notice of termination guide, comparison removed (2026-12-16, Director: no Ontario name on Québec pages).**
   "Québec labour standards have no severance pay like Ontario's" became "Apart from the notice or the indemnity in
   lieu of notice, Québec labour standards provide no separate severance pay." / « En dehors de l'avis ou de l'indemnité

@@ -29,6 +29,64 @@ public sealed record NewHire
     public DateTime? EsaPosterOn { get; init; }
     public DateTime? JobInfoOn { get; init; }
     public DateTime? SafetyInfoOn { get; init; }
+    /// <summary>Québec (roadmap #103): the first day the person opened the CNESST rights page through Complice's link.</summary>
+    public DateTime? RightsOpenedOn { get; init; }
+    /// <summary>Roadmap #103: when every step of the new-hire pack was done (UTC); the owners were emailed then.</summary>
+    public DateTime? PackDoneUtc { get; init; }
+}
+
+/// <summary>
+/// Roadmap #103 (NH-08): where a new hire stands on their new-hire pack, as the owner sees it: "2 of 4 done". The steps
+/// are their rights (Ontario: the poster opened through the link or recorded as given; Québec: the CNESST page opened
+/// through the link) and one step per policy in force to sign. Computed, never stored.
+/// </summary>
+/// <param name="RightsDoneOn">The day the rights step was done; null when not yet.</param>
+/// <param name="Signed">Policies in force the person has signed.</param>
+/// <param name="Policies">Policies in force (every one applies to every employee).</param>
+public sealed record NewHirePack(DateOnly? RightsDoneOn, int Signed, int Policies)
+{
+    public int Total => 1 + Policies;
+    public int Done => (RightsDoneOn is null ? 0 : 1) + Math.Min(Signed, Policies);
+    public bool IsComplete => Done == Total;
+
+    /// <summary>The rights step for the business's province: the first open through the link, else (Ontario) the day the
+    /// owner recorded the poster as given.</summary>
+    public static DateOnly? RightsDone(NewHire hire, string jurisdictionCode)
+    {
+        var dates = jurisdictionCode == "QC" ? new[] { hire.RightsOpenedOn } : new[] { hire.EsaPosterOpenedOn, hire.EsaPosterOn };
+        return dates.Where(d => d is not null).Select(d => DateOnly.FromDateTime(d!.Value)).Order().Cast<DateOnly?>().FirstOrDefault();
+    }
+
+    public static NewHirePack For(NewHire hire, string jurisdictionCode, int signed, int policies) =>
+        new(RightsDone(hire, jurisdictionCode), signed, policies);
+
+    /// <summary>Reading speed for the minutes a new hire is shown (the same as the QA report's estimate).</summary>
+    public const int WordsPerMinute = 200;
+
+    /// <summary>Minutes to read a text at <see cref="WordsPerMinute"/>, rounded up; at least one.</summary>
+    public static int ReadingMinutes(string text)
+    {
+        var words = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+        return Math.Max(1, (words + WordsPerMinute - 1) / WordsPerMinute);
+    }
+}
+
+/// <summary>
+/// One line of the dashboard block "New hires" (roadmap #103, NH-08): the person, their pack and the owner's own steps.
+/// </summary>
+public sealed record NewHireLine(NewHireStatus Status, NewHirePack Pack)
+{
+    public NewHire Employee => Status.Employee;
+    public DateOnly FirstDay => DateOnly.FromDateTime(Status.Employee.StartedOn);
+    /// <summary>Red: the first day has passed and pack steps are left.</summary>
+    public bool IsLate(DateOnly today) => today > FirstDay && !Pack.IsComplete;
+
+    /// <summary>
+    /// Kept on the dashboard until every pack step is done and the first day has passed, within the pack's 30 days
+    /// after the first day (the rights step's window); and, as before, while the owner has a step of their own left.
+    /// </summary>
+    public bool IsShown(DateOnly today) =>
+        !Status.IsComplete || (today <= FirstDay.AddDays(NewHireData.EsaPosterDays) && (!Pack.IsComplete || today <= FirstDay));
 }
 
 public static class NewHireSteps
@@ -125,6 +183,37 @@ public sealed class NewHireData(SqlConnectionFactory connections)
             .OrderBy(s => s.Open.Min(t => t.DueOn))
             .ToList();
 
+    /// <summary>
+    /// Roadmap #103 (NH-08): the dashboard's new hires, one line each with their pack ("2 of 4 done"), kept until every
+    /// step is done and the first day has passed (<see cref="NewHireLine.IsShown"/>). Soonest first day first.
+    /// <paramref name="staff"/>: the active employees with their signed count (EmployeeData.ListAsync).
+    /// </summary>
+    public async Task<IReadOnlyList<NewHireLine>> LinesAsync(int tenantId, string jurisdictionCode, bool jobInfoApplies,
+        IReadOnlyList<Employee> staff, DateOnly today, CancellationToken cancellationToken = default)
+    {
+        var counts = staff.ToDictionary(e => e.EmployeeId);
+        return (await ListAsync(tenantId, null, cancellationToken))
+            .Where(IsNewHire)
+            .Select(h => new NewHireLine(Tasks(h, jurisdictionCode, jobInfoApplies), NewHirePack.For(h, jurisdictionCode,
+                counts.GetValueOrDefault(h.EmployeeId)?.SignedCount ?? 0, counts.GetValueOrDefault(h.EmployeeId)?.PolicyCount ?? 0)))
+            .Where(l => l.IsShown(today))
+            .OrderBy(l => l.FirstDay).ThenBy(l => l.Employee.FullName)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Roadmap #103 (NH-08): when the new hire has just done every step of their pack, records it once and queues the
+    /// owners' email (<paramref name="ownerNotes"/>, one per language). True when it was recorded now.
+    /// </summary>
+    public async Task<bool> PackFinishedAsync(int tenantId, int employeeId, IReadOnlyList<OwnerNote> ownerNotes, CancellationToken cancellationToken = default)
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(ownerNotes.Select(n => new { culture = n.Culture, subject = n.Subject, html = n.HtmlBody, text = n.TextBody }));
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<bool>(new CommandDefinition("tenant.NewHirePack_Finished",
+            new { TenantId = tenantId, EmployeeId = employeeId, OwnerNotesJson = json },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
     /// <summary>Records a step done by hand; for the poster, <paramref name="method"/> says how it was given (NH-04).
     /// False when the date, the method or the employee is not valid.</summary>
     public async Task<bool> RecordStepAsync(int tenantId, int actorUserId, int employeeId, string stepCode, DateOnly doneOn,
@@ -146,7 +235,8 @@ public sealed class NewHireData(SqlConnectionFactory connections)
         }
     }
 
-    /// <summary>NH-04: the person opened the Ontario poster through Complice's link; recorded the first time only.</summary>
+    /// <summary>NH-04: the person opened the Ontario poster through Complice's link; recorded the first time only.
+    /// Roadmap #103: in Québec, the CNESST rights page ('rights_open').</summary>
     public async Task PosterOpenedAsync(int tenantId, int employeeId, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);

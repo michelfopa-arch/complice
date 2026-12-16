@@ -35,7 +35,8 @@ public class IndexModel(
     public PosterSnapshot Posters { get; private set; } = new([]);
     /// <summary>Roadmap #101: subcontractor documents expired or ending within 30 days.</summary>
     public Complice.Core.Subcontractors.SubcontractorSnapshot Subcontractors { get; private set; } = new([]);
-    public IReadOnlyList<NewHireStatus> NewHires { get; private set; } = [];
+    /// <summary>Roadmap 103 (NH-08): one line per new hire with their pack, kept until done and the first day has passed.</summary>
+    public IReadOnlyList<NewHireLine> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
     /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
@@ -83,7 +84,8 @@ public class IndexModel(
             OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
-            NewHires = await newHires.OpenAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
+            NewHires = await newHires.LinesAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"),
+                await employees.ListAsync(tenantId, cancellationToken: cancellationToken), OntarioClock.Today, cancellationToken);
         }
 
         Subcontractors = await subcontractors.SnapshotAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);

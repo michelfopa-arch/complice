@@ -289,7 +289,7 @@ public class ProofTests : IAsyncLifetime
         Assert.Contains("Mozilla/5.0 (iPhone) Test", facts);
         Assert.Contains("December 15, 2026, 08:44 (Toronto time) · 2026-12-15 13:44:02 UTC", facts);
         Assert.Contains("Dana T.", facts);
-        Assert.Contains("Complice template harassment_policy, version 2026.1", facts);
+        Assert.Contains("Complice template “Workplace harassment policy”, version 2026.1", facts);   // NH-15: the title, not the code
         Assert.Contains($"signed-text-{ProofText.Hex(ProofText.Hash(Signed))[..8]}.txt", facts);
         Assert.Equal(("Qui contacter?", "La personne désignée"), Assert.Single(content.Sections[0].Quiz));
         Assert.Equal(Signed, content.Sections[0].AnnexText);

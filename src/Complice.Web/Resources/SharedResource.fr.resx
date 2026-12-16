@@ -529,7 +529,7 @@
     <value>Merci, {0}. Votre signature a été enregistrée le {1}.</value>
   </data>
   <data name="SignDoneNote" xml:space="preserve">
-    <value>Vous pouvez fermer cette page. Demandez une copie à {0} si vous le souhaitez.</value>
+    <value>Vous pouvez fermer cette page.</value>
   </data>
   <data name="SignReceiptDownload" xml:space="preserve">
     <value>Télécharger votre reçu (PDF)</value>
@@ -597,6 +597,129 @@
   <data name="SignNothingLeft" xml:space="preserve">
     <value>Il ne reste rien à signer : toutes les politiques que {0} vous a demandé de signer sont signées. Vous pouvez fermer cette page.</value>
   </data>
+  <data name="PersonNewHireSubtitle" xml:space="preserve">
+    <value>Nouvelle embauche · premier jour : {0}</value>
+  </data>
+  <data name="PackProgress" xml:space="preserve">
+    <value>{0} sur {1} faits</value>
+  </data>
+  <data name="PackStepRights" xml:space="preserve">
+    <value>Affiche sur les normes d'emploi</value>
+  </data>
+  <data name="PackStepRightsQuebec" xml:space="preserve">
+    <value>Droits au travail (page de la CNESST)</value>
+  </data>
+  <data name="PackStepDoneOn" xml:space="preserve">
+    <value>Faite le {0}</value>
+  </data>
+  <data name="PackStepRightsNotYet" xml:space="preserve">
+    <value>pas encore ouverte</value>
+  </data>
+  <data name="PackStepSignedOn" xml:space="preserve">
+    <value>Signée le {0}</value>
+  </data>
+  <data name="PackStepToSign" xml:space="preserve">
+    <value>à signer</value>
+  </data>
+  <data name="DashNewHireStarts" xml:space="preserve">
+    <value>commence le {0}</value>
+  </data>
+  <data name="DashNewHireStarted" xml:space="preserve">
+    <value>a commencé le {0}</value>
+  </data>
+  <data name="DashNewHirePackNotSent" xml:space="preserve">
+    <value>trousse non envoyée</value>
+  </data>
+  <data name="PackDoneEmailSubject" xml:space="preserve">
+    <value>{0} a terminé sa trousse d'accueil</value>
+  </data>
+  <data name="PackDoneEmailBody" xml:space="preserve">
+    <value>{0} a terminé toutes les étapes de sa trousse d'accueil : ses droits ont été ouverts, et toutes les politiques à signer sont signées. Sa fiche présente chaque étape avec sa date, ainsi que les certificats.</value>
+  </data>
+  <data name="PackDoneEmailButton" xml:space="preserve">
+    <value>Ouvrir sa fiche</value>
+  </data>
+  <data name="PackDoneEmailWhy" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que le rappel hebdomadaire est activé dans votre compte. Le désactiver arrête aussi ce courriel.</value>
+  </data>
+  <data name="PackStepRightsEmployee" xml:space="preserve">
+    <value>Vos droits</value>
+  </data>
+  <data name="PackStepRightsEmployeeQuebec" xml:space="preserve">
+    <value>Vos droits au travail</value>
+  </data>
+  <data name="PackWelcome" xml:space="preserve">
+    <value>Bienvenue, {0}</value>
+  </data>
+  <data name="PackWelcomeBack" xml:space="preserve">
+    <value>Bon retour, {0}. Vous en étiez à l'étape {1}.</value>
+  </data>
+  <data name="PackFirstDay" xml:space="preserve">
+    <value>Premier jour : {0}</value>
+  </data>
+  <data name="PackSize" xml:space="preserve">
+    <value>{0} {0:plural:étape|étapes}, environ {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackSizeLeft" xml:space="preserve">
+    <value>Encore {0} {0:plural:étape|étapes}, environ {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackQuizNotice" xml:space="preserve">
+    <value>Comprend un court questionnaire.</value>
+  </data>
+  <data name="PackMinutes" xml:space="preserve">
+    <value>Environ {0} min</value>
+  </data>
+  <data name="PackStart" xml:space="preserve">
+    <value>Commencer</value>
+  </data>
+  <data name="PackOpenAgain" xml:space="preserve">
+    <value>Rouvrir</value>
+  </data>
+  <data name="PackSeeSigned" xml:space="preserve">
+    <value>Ce que j'ai signé</value>
+  </data>
+  <data name="PackAllDone" xml:space="preserve">
+    <value>Tout est fait, {0}. Merci.</value>
+  </data>
+  <data name="PackReceiptHint" xml:space="preserve">
+    <value>Il indique chaque étape et quand vous l'avez faite, avec le texte exact de chaque politique. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
+  </data>
+  <data name="PackDoneClose" xml:space="preserve">
+    <value>Vous pouvez fermer cette page.</value>
+  </data>
+  <data name="PackBackToSteps" xml:space="preserve">
+    <value>Vos étapes</value>
+  </data>
+  <data name="PackStepOf" xml:space="preserve">
+    <value>Étape {0} sur {1}</value>
+  </data>
+  <data name="PackRightsWhy" xml:space="preserve">
+    <value>La Loi de 2000 sur les normes d'emploi de l'Ontario (art. 2) prévoit que {0} vous remet une copie de cette affiche, qui explique vos droits au travail. Source :</value>
+  </data>
+  <data name="PageInEnglish" xml:space="preserve">
+    <value>(page en anglais)</value>
+  </data>
+  <data name="PackRightsOpenFirst" xml:space="preserve">
+    <value>Ouvrez d'abord l'affiche ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+  </data>
+  <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
+    <value>Ouvrez d'abord la page de la CNESST ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+  </data>
+  <data name="PackRightsDoneNext" xml:space="preserve">
+    <value>Terminé, étape suivante</value>
+  </data>
+  <data name="PackReceiptStepsTitle" xml:space="preserve">
+    <value>Vos étapes d'accueil</value>
+  </data>
+  <data name="PackReceiptRightsOpened" xml:space="preserve">
+    <value>Faite le {0}</value>
+  </data>
+  <data name="PackReceiptNotDone" xml:space="preserve">
+    <value>Pas encore faite</value>
+  </data>
+  <data name="PackReceiptSigned" xml:space="preserve">
+    <value>Signée le {0}</value>
+  </data>
   <data name="SignTextChanged" xml:space="preserve">
     <value>Cette politique a été mise à jour pendant votre lecture. Veuillez lire la nouvelle version.</value>
   </data>
@@ -655,7 +778,7 @@
     <value>Version</value>
   </data>
   <data name="ProofVersionTemplate" xml:space="preserve">
-    <value>Modèle Complice {0}, version {1}</value>
+    <value>Modèle Complice « {0} », version {1}</value>
   </data>
   <data name="ProofVersionOwn" xml:space="preserve">
     <value>Politique propre à l'entreprise</value>
@@ -2359,7 +2482,7 @@
     <value>{0} : {1}, en retard depuis le {2}</value>
   </data>
   <data name="DashNewHiresTitle" xml:space="preserve">
-    <value>Nouvelles embauches : étapes à terminer</value>
+    <value>Nouvelles embauches</value>
   </data>
   <data name="NewHireStep_safety_info" xml:space="preserve">
     <value>Information en santé et en sécurité</value>
