@@ -2,6 +2,9 @@
 -- (Row-Level Security); the app passes only the token's TenantId, EmployeeId and SigningTokenId.
 -- Result 1 also gives the employee's first day and how they were added (the rights box of a new hire, NH-03), and
 -- NewerLinkEmailed: a later link was emailed to them (the page of a replaced link says so, NH-02).
+-- RightsDoneOn (roadmap #103, the "Your rights" step of the new-hire checklist): the first day the person opened their
+-- rights through the link (Ontario poster 'esa_poster_open', Québec CNESST page 'rights_open'), or, in Ontario, the
+-- owner recorded the poster as given ('esa_poster').
 -- Result 1: the employee and the business (with its logo, roadmap #33), and the name typed for the last signature
 -- through this link (the next one starts with it). No row for an unknown employee.
 -- Result 2: the policies the page deals with, in the suggested order (template SortOrder, then the business's own
@@ -24,7 +27,11 @@ BEGIN
            e.[StartedOn], e.[AddedAsNewHire], e.[CreatedUtc] AS [AddedUtc],
            CAST(CASE WHEN EXISTS (SELECT 1 FROM [auth].[SigningToken] n
                                   WHERE n.[TenantId] = @TenantId AND n.[EmployeeId] = @EmployeeId AND n.[SigningTokenId] > @SigningTokenId
-                                    AND n.[Channel] IN ('email', 'reminder', 'renew')) THEN 1 ELSE 0 END AS BIT) AS [NewerLinkEmailed]
+                                    AND n.[Channel] IN ('email', 'reminder', 'renew')) THEN 1 ELSE 0 END AS BIT) AS [NewerLinkEmailed],
+           (SELECT MIN(s.[DoneOn]) FROM [tenant].[NewHireStep] s
+            WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = @EmployeeId
+              AND s.[StepCode] IN (CASE tn.[JurisdictionCode] WHEN 'QC' THEN 'rights_open' ELSE 'esa_poster_open' END,
+                                   CASE tn.[JurisdictionCode] WHEN 'QC' THEN 'rights_open' ELSE 'esa_poster' END)) AS [RightsDoneOn]
     FROM [tenant].[Employee] e
     JOIN [tenant].[Tenant] tn ON tn.[TenantId] = e.[TenantId]
     WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId;

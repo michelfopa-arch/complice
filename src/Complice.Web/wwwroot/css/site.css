@@ -1033,3 +1033,14 @@ main li + li {
 @media (max-width: 575.98px) {
   .sign-status [data-just-signed] { flex: 1 1 100%; order: 3; }
 }
+
+/* Roadmap #103 (NH-A): a new hire's checklist. One column at most 640 px wide, every tap target at least 44 px. */
+.pack-page { max-width: 640px; margin: 0 auto; }
+.pack-page .business-logo { max-height: 56px; max-width: 160px; }
+.pack-steps { padding-left: 0; list-style: none; }
+.pack-steps > li { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid #e9ecef; min-height: 3.5rem; }
+.pack-steps .pack-mark { flex: 0 0 1.5rem; text-align: center; font-size: 1.1rem; line-height: 1; }
+.pack-steps .pack-mark.is-done { color: #198754; }
+.pack-steps .pack-mark.is-next { color: var(--brand); }
+.pack-steps .pack-step-text { flex: 1 1 auto; min-width: 0; }
+.pack-steps a, .pack-page .pack-action { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }

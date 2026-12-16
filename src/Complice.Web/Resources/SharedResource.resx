@@ -529,7 +529,7 @@
     <value>Thank you, {0}. Your signature was recorded on {1}.</value>
   </data>
   <data name="SignDoneNote" xml:space="preserve">
-    <value>You can close this page. Ask {0} if you would like a copy.</value>
+    <value>You can close this page.</value>
   </data>
   <data name="SignReceiptDownload" xml:space="preserve">
     <value>Download your receipt (PDF)</value>
@@ -597,6 +597,129 @@
   <data name="SignNothingLeft" xml:space="preserve">
     <value>Nothing left to sign: every policy {0} asked you to sign is signed. You can close this page.</value>
   </data>
+  <data name="PersonNewHireSubtitle" xml:space="preserve">
+    <value>New hire · first day {0}</value>
+  </data>
+  <data name="PackProgress" xml:space="preserve">
+    <value>{0} of {1} done</value>
+  </data>
+  <data name="PackStepRights" xml:space="preserve">
+    <value>Employment standards poster</value>
+  </data>
+  <data name="PackStepRightsQuebec" xml:space="preserve">
+    <value>Rights at work (CNESST page)</value>
+  </data>
+  <data name="PackStepDoneOn" xml:space="preserve">
+    <value>Done on {0}</value>
+  </data>
+  <data name="PackStepRightsNotYet" xml:space="preserve">
+    <value>not opened yet</value>
+  </data>
+  <data name="PackStepSignedOn" xml:space="preserve">
+    <value>Signed on {0}</value>
+  </data>
+  <data name="PackStepToSign" xml:space="preserve">
+    <value>to sign</value>
+  </data>
+  <data name="DashNewHireStarts" xml:space="preserve">
+    <value>starts {0}</value>
+  </data>
+  <data name="DashNewHireStarted" xml:space="preserve">
+    <value>started {0}</value>
+  </data>
+  <data name="DashNewHirePackNotSent" xml:space="preserve">
+    <value>pack not sent</value>
+  </data>
+  <data name="PackDoneEmailSubject" xml:space="preserve">
+    <value>{0} has finished the new-hire pack</value>
+  </data>
+  <data name="PackDoneEmailBody" xml:space="preserve">
+    <value>{0} has done every step of the new-hire pack: their rights were opened, and every policy to sign is signed. Their page shows each step with its date, and the certificates.</value>
+  </data>
+  <data name="PackDoneEmailButton" xml:space="preserve">
+    <value>Open their page</value>
+  </data>
+  <data name="PackDoneEmailWhy" xml:space="preserve">
+    <value>You get this email because the weekly reminder is on in your account. Turning it off also stops this email.</value>
+  </data>
+  <data name="PackStepRightsEmployee" xml:space="preserve">
+    <value>Your rights</value>
+  </data>
+  <data name="PackStepRightsEmployeeQuebec" xml:space="preserve">
+    <value>Your rights at work</value>
+  </data>
+  <data name="PackWelcome" xml:space="preserve">
+    <value>Welcome, {0}</value>
+  </data>
+  <data name="PackWelcomeBack" xml:space="preserve">
+    <value>Welcome back, {0}. You stopped at step {1}.</value>
+  </data>
+  <data name="PackFirstDay" xml:space="preserve">
+    <value>First day: {0}</value>
+  </data>
+  <data name="PackSize" xml:space="preserve">
+    <value>{0} {0:plural:step|steps}, about {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackSizeLeft" xml:space="preserve">
+    <value>{0} {0:plural:step|steps} left, about {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackQuizNotice" xml:space="preserve">
+    <value>Includes a short quiz.</value>
+  </data>
+  <data name="PackMinutes" xml:space="preserve">
+    <value>About {0} min</value>
+  </data>
+  <data name="PackStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="PackOpenAgain" xml:space="preserve">
+    <value>Open again</value>
+  </data>
+  <data name="PackSeeSigned" xml:space="preserve">
+    <value>What I signed</value>
+  </data>
+  <data name="PackAllDone" xml:space="preserve">
+    <value>All done, {0}. Thank you.</value>
+  </data>
+  <data name="PackReceiptHint" xml:space="preserve">
+    <value>It lists every step and when you did it, with the exact text of each policy. Save it, or forward it to a personal address.</value>
+  </data>
+  <data name="PackDoneClose" xml:space="preserve">
+    <value>You can close this page.</value>
+  </data>
+  <data name="PackBackToSteps" xml:space="preserve">
+    <value>Your steps</value>
+  </data>
+  <data name="PackStepOf" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="PackRightsWhy" xml:space="preserve">
+    <value>Ontario's Employment Standards Act, 2000 (s. 2) has {0} give you a copy of this poster, which explains your rights at work. Source:</value>
+  </data>
+  <data name="PageInEnglish" xml:space="preserve">
+    <value>(page in English)</value>
+  </data>
+  <data name="PackRightsOpenFirst" xml:space="preserve">
+    <value>Open the poster above first, then tap “Done, next step”.</value>
+  </data>
+  <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
+    <value>Open the CNESST page above first, then tap “Done, next step”.</value>
+  </data>
+  <data name="PackRightsDoneNext" xml:space="preserve">
+    <value>Done, next step</value>
+  </data>
+  <data name="PackReceiptStepsTitle" xml:space="preserve">
+    <value>Your new-hire steps</value>
+  </data>
+  <data name="PackReceiptRightsOpened" xml:space="preserve">
+    <value>Done on {0}</value>
+  </data>
+  <data name="PackReceiptNotDone" xml:space="preserve">
+    <value>Not done yet</value>
+  </data>
+  <data name="PackReceiptSigned" xml:space="preserve">
+    <value>Signed on {0}</value>
+  </data>
   <data name="SignTextChanged" xml:space="preserve">
     <value>This policy was updated while you were reading. Please read the new version.</value>
   </data>
@@ -655,7 +778,7 @@
     <value>Version</value>
   </data>
   <data name="ProofVersionTemplate" xml:space="preserve">
-    <value>Complice template {0}, version {1}</value>
+    <value>Complice template “{0}”, version {1}</value>
   </data>
   <data name="ProofVersionOwn" xml:space="preserve">
     <value>The business's own policy</value>
@@ -2338,7 +2461,7 @@
     <value>{0}: {1}, late since {2}</value>
   </data>
   <data name="DashNewHiresTitle" xml:space="preserve">
-    <value>New employees: steps to finish</value>
+    <value>New hires</value>
   </data>
   <data name="NewHireStep_safety_info" xml:space="preserve">
     <value>Health and safety information</value>

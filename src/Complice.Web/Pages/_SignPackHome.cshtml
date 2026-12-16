@@ -1,0 +1,94 @@
+@* Roadmap #103 (NH-A, E1 and E5): a new hire's checklist on their signing link. The business is the title (NH-13), then
+   a welcome, the first day, how many steps and minutes, the quiz notice, and the steps in their fixed order with one
+   primary button on the next one. Once every step is done: "All done", each step with its date, and the receipt (NH-15:
+   no "ask for a copy"). *@
+@model Complice.Web.Pages.SignModel
+@{
+    var link = Model.Link!;
+    var culture = Model.Culture;
+    var next = Model.NextIndex;
+    string Done(Complice.Web.Pages.PackStep step) => step.Kind == "rights"
+        ? T["PackStepDoneOn", step.DoneOn!.Value.ToLongText()].Value
+        : T["PackStepSignedOn", OntarioClock.FromUtc(step.SignedUtc!.Value).ToLongText()].Value;
+    string Url(Complice.Web.Pages.PackStep step) => step.Kind == "rights" ? Model.StepUrl("rights") : Model.PolicyUrl(step.AdoptedPolicyId!.Value);
+}
+<div class="pack-page" data-pack-home>
+    <div class="d-flex align-items-center gap-3 mb-3">
+        @if (Model.LogoDataUrl is { } logo)
+        {
+            <img src="@logo" alt="@T["LogoAlt", link.LegalName]" class="business-logo" />
+        }
+        <h1 class="h4 mb-0" data-pack-business>@link.LegalName</h1>
+    </div>
+
+    @if (Model.AllDone)
+    {
+        <div class="alert alert-success" role="status" data-pack-done>
+            <p class="fw-semibold mb-2">@T["PackAllDone", Model.FirstName]</p>
+            <ul class="list-unstyled mb-0">
+                @foreach (var step in Model.Steps)
+                {
+                    <li class="mb-1"><icon name="check2-circle" />@step.Title
+                        <span class="small">· @(step.Kind == "rights"
+                            ? T["PackStepDoneOn", step.DoneOn!.Value.ToLongText()]
+                            : T["PackReceiptSigned", Complice.Core.Proof.ProofWording.SignedText(step.SignedUtc!.Value, culture)])</span></li>
+                }
+            </ul>
+        </div>
+        @if (Model.CanDownloadReceipt)
+        {
+            <div class="mt-3" data-receipt>
+                <a class="btn btn-lg btn-outline-success w-100 pack-action" href="@Model.ReceiptUrl()" target="_blank" rel="noopener" data-receipt-download><icon name="file-earmark-text" />@T["SignReceiptDownload"]</a>
+                <p class="small mt-2 mb-0">@T["PackReceiptHint"]</p>
+            </div>
+        }
+        <p class="small text-muted mt-3 mb-0">@T["PackDoneClose"]</p>
+    }
+    else
+    {
+        <p class="fs-5 mb-1" data-pack-welcome>@(Model.IsReturning ? T["PackWelcomeBack", Model.FirstName, next + 1] : T["PackWelcome", Model.FirstName])</p>
+        @if (Model.FirstDayText.Length > 0)
+        {
+            <p class="mb-1" data-pack-first-day>@T["PackFirstDay", Model.FirstDayText]</p>
+        }
+        <p class="mb-1" data-pack-size>@(Model.StepsLeft == Model.Steps.Count
+            ? T["PackSize", Model.Steps.Count, Model.MinutesLeft]
+            : T["PackSizeLeft", Model.StepsLeft, Model.MinutesLeft])</p>
+        @if (Model.QuizLeft)
+        {
+            <p class="small text-muted mb-0" data-pack-quiz>@T["PackQuizNotice"]</p>
+        }
+
+        <ol class="pack-steps mt-3 mb-3" data-pack-steps>
+            @for (var i = 0; i < Model.Steps.Count; i++)
+            {
+                var step = Model.Steps[i];
+                var isNext = i == next;
+                <li data-pack-step="@step.Kind" data-step-done="@(step.IsDone ? "true" : "false")" aria-current="@(isNext ? "step" : null)">
+                    <span class="pack-mark @(step.IsDone ? "is-done" : isNext ? "is-next" : "")" aria-hidden="true">@(step.IsDone ? "✓" : isNext ? "●" : "○")</span>
+                    <span class="pack-step-text">
+                        <span class="d-block @(isNext ? "fw-semibold" : "")">@step.Title</span>
+                        <span class="d-block small text-muted">@(step.IsDone ? Done(step) : T["PackMinutes", step.Minutes])</span>
+                    </span>
+                    @if (isNext)
+                    {
+                        <a class="btn text-white bg-brand px-3" href="@Url(step)" data-pack-start>@T["PackStart"]</a>
+                    }
+                    else if (step.IsDone && step.Kind == "rights")
+                    {
+                        @* The rights can be opened again at any time. *@
+                        <a class="small px-2" href="@Url(step)" data-pack-reopen>@T["PackOpenAgain"]</a>
+                    }
+                    else if (step.IsDone && Model.CanDownloadReceipt)
+                    {
+                        <a class="small px-2" href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@step.AdoptedPolicyId" target="_blank" rel="noopener" data-receipt-text>@T["PackSeeSigned"]</a>
+                    }
+                </li>
+            }
+        </ol>
+        @if (Model.CanDownloadReceipt)
+        {
+            <p class="small mb-0" data-receipt-so-far><a href="@Model.ReceiptUrl()" target="_blank" rel="noopener"><icon name="file-earmark-text" />@T["SignReceiptSoFar"]</a></p>
+        }
+    }
+</div>

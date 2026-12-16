@@ -16,7 +16,12 @@ public sealed record ProofSection(
 /// <summary>A certificate or a receipt, every word already written out.</summary>
 public sealed record ProofContent(
     ProofMode Mode, string Title, string BusinessName, string Intro, IReadOnlyList<ProofSection> Sections,
-    string QuizTitle, string CheckTitle, string AnnexTitle, string Footer, string Page, string Of);
+    string QuizTitle, string CheckTitle, string AnnexTitle, string Footer, string Page, string Of)
+{
+    /// <summary>Roadmap #103: a new hire's receipt starts with every step of their checklist and when it was done.</summary>
+    public IReadOnlyList<ProofFact>? Steps { get; init; }
+    public string? StepsTitle { get; init; }
+}
 
 /// <summary>
 /// The signature certificate the owner prints and the receipt the employee keeps (roadmap #93): for each signature a
@@ -69,7 +74,7 @@ public static class ProofDocument
         if (r.TypedName is { } typed)
             facts.Add(new(t(r.NameEntry switch { "typed" => "ProofTypedName", "kept" => "ProofTypedNameKept", _ => "ProofNameConfirmed" }), typed));
         facts.Add(new(t("ProofPolicy"), r.Title(culture)));
-        facts.Add(new(t("ProofVersion"), r.IsOwnPolicy ? t("ProofVersionOwn") : t("ProofVersionTemplate", r.TemplateCode, r.VersionLabel ?? "")));
+        facts.Add(new(t("ProofVersion"), r.IsOwnPolicy ? t("ProofVersionOwn") : t("ProofVersionTemplate", r.Title(culture), r.VersionLabel ?? "")));
         facts.Add(new(t("ProofAdoptedOn"), LongDate.Format(r.AdoptedOn, culture)));
 
         if (r.IsOnPaper)
@@ -160,6 +165,25 @@ public static class ProofDocument
         page.Content().Column(column =>
         {
             var first = true;
+            if (content.Steps is { Count: > 0 } steps)
+            {
+                column.Item().Text(content.Title).FontSize(20).Bold();
+                column.Item().PaddingTop(2).PaddingBottom(10).Text(content.StepsTitle ?? "").FontSize(13);
+                column.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(3);
+                        columns.RelativeColumn(4);
+                    });
+                    foreach (var step in steps)
+                    {
+                        table.Cell().Element(Cell).Text(step.Label).FontSize(9).SemiBold();
+                        table.Cell().Element(Cell).Text(step.Value).FontSize(9);
+                    }
+                });
+                first = false;
+            }
             foreach (var section in content.Sections)
             {
                 if (!first) column.Item().PageBreak();

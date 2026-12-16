@@ -29,12 +29,12 @@ public class QaTimedTests
     private static readonly Dictionary<string, string> English = Texts("SharedResource.resx");
     private static readonly Dictionary<string, string> French = Texts("SharedResource.fr.resx");
 
-    /// <summary>QT-01: "already working here" unless the owner just chose "a new hire"; errors in words by the field.</summary>
+    /// <summary>QT-01, then NH-10 (roadmap 103): no choice made in advance unless the owner just made one; errors in words by the field.</summary>
     [Fact]
     public void Adding_staff_defaults_to_already_working_here_and_says_what_is_missing()
     {
         var model = Web("Pages", "App", "Employees.cshtml.cs");
-        Assert.Contains("Hire = TempData[LastHireKey] as string == \"new\" ? \"new\" : \"existing\";", model);
+        Assert.Contains("Hire = TempData[LastHireKey] as string is (\"new\" or \"existing\") and var last ? last : null;", model);
         Assert.DoesNotContain("Employees.Count == 0 ? \"existing\" : \"new\"", model);
         Assert.Contains("novalidate", Web("Pages", "App", "Employees.cshtml"));
         var fields = Web("Pages", "App", "_EmployeeFields.cshtml");

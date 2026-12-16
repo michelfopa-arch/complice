@@ -36,15 +36,17 @@ public static class ProofFiles
         return Pdf(page, t, [signature], mode);
     }
 
-    /// <summary>The PDF of one or more signatures, shown in the browser and saved as "signature-{person}-{policy}-{date}.pdf".</summary>
-    public static IActionResult Pdf(PageModel page, IStringLocalizer t, IReadOnlyList<ProofSignature> signatures, ProofMode mode)
+    /// <summary>
+    /// The PDF of one or more signatures, shown in the browser and saved as "signature-{person}-{policy}-{date}.pdf".
+    /// <paramref name="steps"/>: a new hire's checklist, printed first on the receipt (roadmap 103).
+    /// </summary>
+    public static IActionResult Pdf(PageModel page, IStringLocalizer t, IReadOnlyList<ProofSignature> signatures, ProofMode mode,
+        IReadOnlyList<ProofFact>? steps = null)
     {
-        var content = ProofDocument.Build(signatures, mode, SignatureProof.Words(t), CultureInfo.CurrentCulture.TwoLetterISOLanguageName, DateTime.UtcNow);
-        var first = signatures[0].Record;
-        var name = $"{(mode == ProofMode.Receipt ? "receipt" : "signature")}-{Slug(first.EmployeeName)}-"
-            + (signatures.Count == 1 ? $"{Slug(first.TemplateCode)}-" : "")
-            + $"{signatures[^1].Record.SignedUtc:yyyyMMdd}.pdf";
-        return Inline(page, ProofDocument.Generate(content), "application/pdf", name);
+        var culture = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+        var content = ProofDocument.Build(signatures, mode, SignatureProof.Words(t), culture, DateTime.UtcNow);
+        if (steps is { Count: > 0 }) content = content with { Steps = steps, StepsTitle = t["PackReceiptStepsTitle"].Value };
+        return Inline(page, ProofDocument.Generate(content), "application/pdf", ProofFileName.Pdf(signatures, mode, culture));
     }
 
     /// <summary>The exact text as UTF-8 without a byte order mark: its SHA-256 is the fingerprint. 404 when it does not match.</summary>
@@ -68,18 +70,5 @@ public static class ProofFiles
     {
         await using var stream = await files.OpenReadAsync(key, cancellationToken);
         return stream is null ? null : ProofText.Hex(await SHA256.HashDataAsync(stream, cancellationToken));
-    }
-
-    /// <summary>"Marc-André Gagné" → "marc-andre-gagne", for file names.</summary>
-    private static string Slug(string value)
-    {
-        var plain = new StringBuilder();
-        foreach (var c in value.Normalize(NormalizationForm.FormD))
-        {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark) continue;
-            plain.Append(char.IsAsciiLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-');
-        }
-        var slug = string.Join('-', plain.ToString().Split('-', StringSplitOptions.RemoveEmptyEntries));
-        return slug.Length == 0 ? "x" : slug[..Math.Min(slug.Length, 40)];
     }
 }
