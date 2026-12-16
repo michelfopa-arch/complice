@@ -94,7 +94,7 @@
     <value>Set up your business</value>
   </data>
   <data name="BusinessEditTitle" xml:space="preserve">
-    <value>Your business</value>
+    <value>Business profile</value>
   </data>
   <data name="BusinessIntro" xml:space="preserve">
     <value>A few questions about your business. Your answers decide which obligations we show you. You can change them later.</value>
@@ -301,7 +301,7 @@
     <value>Enter the date it was done.</value>
   </data>
   <data name="DateInFuture" xml:space="preserve">
-    <value>The date cannot be in the future.</value>
+    <value>The date cannot be in the future. Enter today's date or an earlier one.</value>
   </data>
   <data name="NavPolicies" xml:space="preserve">
     <value>Policies</value>
@@ -376,7 +376,7 @@
     <value>Print or save as PDF</value>
   </data>
   <data name="PolicyDisclaimer" xml:space="preserve">
-    <value>Template provided by Complice for information. Check it against the official sources and adapt it to your workplace: adopting it is your decision. It is not legal advice.</value>
+    <value>Template provided for information. Check it against the official sources and adapt it to your workplace: adopting it is your decision. It is not legal advice.</value>
   </data>
   <data name="TemplateNotice" xml:space="preserve">
     <value>Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance.</value>
@@ -907,7 +907,7 @@
     <value>This binder gathers what {0} has in place for its workplace obligations: where each one stands, the policies in force, and which employees have signed them. Keep it at hand for an inspection, and print a fresh copy after each change.</value>
   </data>
   <data name="BinderDisclaimer" xml:space="preserve">
-    <value>Prepared with Complice from what the business recorded. General information, not legal advice.</value>
+    <value>Prepared from what the business recorded. General information, not legal advice.</value>
   </data>
   <data name="BinderObligations" xml:space="preserve">
     <value>Obligations and their status</value>
@@ -2089,7 +2089,7 @@
     <value>The expiry date must come after the date the training was done.</value>
   </data>
   <data name="CertificateTooLarge" xml:space="preserve">
-    <value>The file is larger than 5 MB.</value>
+    <value>The file is larger than 5 MB. Choose a smaller file, for example a photo or a scan at a lower resolution.</value>
   </data>
   <data name="CertificateWrongType" xml:space="preserve">
     <value>Upload a PDF, PNG or JPEG file.</value>
@@ -3066,6 +3066,9 @@
   <data name="NavAccount" xml:space="preserve">
     <value>My account</value>
   </data>
+  <data name="NavBusinessProfile" xml:space="preserve">
+    <value>Business profile</value>
+  </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>My account</value>
   </data>
@@ -3178,7 +3181,7 @@
     <value>Close the business</value>
   </data>
   <data name="AccountCloseNameMismatch" xml:space="preserve">
-    <value>The name does not match. Nothing was closed.</value>
+    <value>The name does not match. Nothing was closed. Type the business name exactly as shown, then try again.</value>
   </data>
   <data name="AccountCloseBillingError" xml:space="preserve">
     <value>We could not cancel your subscription with Stripe. Nothing was closed; try again in a few minutes.</value>
@@ -3837,7 +3840,7 @@
     <value>This business is not one of your clients.</value>
   </data>
   <data name="PracticeRemoveNameMismatch" xml:space="preserve">
-    <value>The name typed does not match the business. Nothing was closed.</value>
+    <value>The name typed does not match the business. Nothing was closed. Type it exactly as shown, then try again.</value>
   </data>
   <data name="PracticeClientRemoved" xml:space="preserve">
     <value>The business is no longer in your clients. Its owner keeps everything.</value>
@@ -4098,7 +4101,7 @@
     <value>Case deleted.</value>
   </data>
   <data name="CaseNotFound" xml:space="preserve">
-    <value>That case was not found.</value>
+    <value>That case was not found. Open it again from the list of cases.</value>
   </data>
   <data name="CaseOwnerOnly" xml:space="preserve">
     <value>Only the owner can open or change complaint cases.</value>
@@ -4146,7 +4149,7 @@
     <value>Keep the filled-in form in a locked, confidential file. Do not upload it to Complice.</value>
   </data>
   <data name="ComplaintFormFooter" xml:space="preserve">
-    <value>{0} · Complice: information, not legal advice.</value>
+    <value>{0} · Information, not legal advice.</value>
   </data>
   <data name="DashComplaintsTitle" xml:space="preserve">
     <value>Harassment complaint kit</value>
@@ -4578,7 +4581,7 @@
     <value>Describe what happened and the kinds of information involved.</value>
   </data>
   <data name="IncidentNotFound" xml:space="preserve">
-    <value>That incident is no longer in the register.</value>
+    <value>That incident is no longer in the register. Choose one from the list.</value>
   </data>
   <data name="IncidentRecorded" xml:space="preserve">
     <value>Incident "{0}" recorded.</value>
@@ -4632,10 +4635,10 @@
     <value>Choose a file first.</value>
   </data>
   <data name="LogoTooLarge" xml:space="preserve">
-    <value>The logo is too large: at most 1 MB.</value>
+    <value>The logo is too large: at most 1 MB. Choose a smaller image.</value>
   </data>
   <data name="LogoWrongType" xml:space="preserve">
-    <value>The logo must be a PNG or JPEG image.</value>
+    <value>Choose a PNG or JPEG image for the logo.</value>
   </data>
   <data name="OwnPoliciesTitle" xml:space="preserve">
     <value>Your own policies</value>
@@ -4722,7 +4725,7 @@
     <value>Your own policy · adopted on {0} by {1}</value>
   </data>
   <data name="OwnPolicyDisclaimer" xml:space="preserve">
-    <value>Written by your business: Complice did not review its content.</value>
+    <value>Written by your business. Its content was not reviewed.</value>
   </data>
   <data name="OwnPolicyBadge" xml:space="preserve">
     <value>Your own</value>
@@ -5302,6 +5305,9 @@
   </data>
   <data name="PilotEndTitle" xml:space="preserve">
     <value>At the end of the 4 weeks</value>
+  </data>
+  <data name="PilotCertificate" xml:space="preserve">
+    <value>Thank-you certificate: after our end-of-pilot call, 3 more months free, every paid feature included, starting when the 4 weeks end. No card, no commitment; it cannot be exchanged for money.</value>
   </data>
   <data name="PilotEnd1" xml:space="preserve">
     <value>No automatic charge: we never ask for a card during the pilot, so nothing can be charged.</value>
@@ -7503,7 +7509,7 @@
     <value>Contracts</value>
   </data>
   <data name="BinderContractsNote" xml:space="preserve">
-    <value>The business's own contracts signed through Complice: the fingerprint of each original, and who signed each copy when. Complice does not review their content.</value>
+    <value>The business's own contracts signed electronically: the fingerprint of each original, and who signed each copy when. Their content is not reviewed.</value>
   </data>
   <data name="BinderColCountersigned" xml:space="preserve">
     <value>Countersigned</value>
@@ -7713,7 +7719,7 @@
     <value>See subcontractors</value>
   </data>
   <data name="BinderSubIntro" xml:space="preserve">
-    <value>The documents the business recorded for its subcontractors, with the dates it entered. Complice does not check them with the body that issues them.</value>
+    <value>The documents the business recorded for its subcontractors, with the dates it entered. They are not checked with the body that issues them.</value>
   </data>
   <data name="BinderColDocument" xml:space="preserve">
     <value>Document</value>
@@ -7783,6 +7789,15 @@
   </data>
   <data name="QuickAddMore" xml:space="preserve">
     <value>More people, a new hire or a list? Open the staff page</value>
+  </data>
+  <data name="AddAndSendButton" xml:space="preserve">
+    <value>Add and send to sign</value>
+  </data>
+  <data name="PolicyJustSetUp" xml:space="preserve">
+    <value>Your business is set up. First step: fill in and adopt this policy.</value>
+  </data>
+  <data name="PolicyJustSetUpDashboard" xml:space="preserve">
+    <value>Your list of rules is on the dashboard.</value>
   </data>
   <data name="NoEmailAddEmail" xml:space="preserve">
     <value>Add their email address: their link then arrives by email.</value>

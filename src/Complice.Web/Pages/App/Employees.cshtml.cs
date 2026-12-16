@@ -9,7 +9,8 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.App;
 
 /// <summary>The business's employees: add, archive when they leave, restore.</summary>
-public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.BillingData billing, IStringLocalizer<SharedResource> t) : PageModel
+public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.BillingData billing, IStringLocalizer<SharedResource> t,
+    Complice.Core.Tenants.BusinessData business, Complice.Core.Email.OutboxSignal outbox, Complice.Web.Signing.SigningRequests signingRequests) : PageModel
 {
     [BindProperty] public string? FullName { get; set; }
     [BindProperty] public string? Email { get; set; }
@@ -17,6 +18,11 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     [BindProperty] public string? Language { get; set; } = "en";
     [BindProperty] public DateOnly? StartedOn { get; set; }
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
+    /// <summary>Quality round 3: "Add and send to sign" on the adopted policy (the first person): with an email address,
+    /// their link is emailed at once and "Signatures by person" says so; one screen and one click less.</summary>
+    [BindProperty] public bool SendNow { get; set; }
+    /// <summary>When the form was shown (UTC ticks), for the send's double-click guard.</summary>
+    [BindProperty] public long? ShownTicks { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
     /// <summary>Who has anything to sign, for "Send all unsigned policies" (roadmap #87). Empty on the free plan.</summary>
@@ -73,6 +79,16 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         TempData[AddedNameKey] = FullName!.Trim();
         TempData[AddedNewHireKey] = isNewHire;
         TempData[AddedEmailKey] = !string.IsNullOrWhiteSpace(Email);
+        if (SendNow && !string.IsNullOrWhiteSpace(Email)
+            && await SignaturesModel.EmailPeopleAsync(HttpContext, employees, business, outbox, signingRequests, new HashSet<int> { result.Value },
+                Complice.Web.Signing.SigningEmailKind.Request, ShownTicks, cancellationToken) is int queued && queued > 0)
+        {
+            var noEmail = (await employees.PeopleToSignAsync(tenantId, cancellationToken)).Count(p => p.Email is null);
+            TempData[SignaturesModel.MessageKey] = SignaturesModel.SentMessage(t, queued, noEmail);
+            foreach (var key in new[] { AddedIdKey, AddedNameKey, AddedNewHireKey, AddedEmailKey }) TempData.Remove(key);   // said on the next page instead
+            return RedirectToPage("/App/Signatures", new { culture = Culture });
+        }
+        // Nothing sent (no address, nothing to sign, or the free plan): the staff page, with its next step.
         return RedirectToPage(new { culture = Culture });
     }
 

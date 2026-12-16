@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**Quality loop round 3, UI reviewer (2026-12-16): wording to check; no new legal fact, nothing from memory.**
+- The pilot page now repeats the thank-you certificate of docs/marketing/pilot-terms.md (#107) in its words: "Thank-you
+  certificate: after our end-of-pilot call, 3 more months free, every paid feature included, starting when the 4 weeks
+  end. No card, no commitment; it cannot be exchanged for money." / « Certificat de remerciement : après notre appel de
+  fin de projet pilote, 3 mois de plus gratuits [...]; il ne peut pas être échangé contre de l'argent. » **Check:** it
+  matches the terms (same promise, same limits).
+- Owner rule 2026-12-16 (no "Complice" in what the business adopts, prints or gives): the notice printed under each
+  adopted template now reads "Template provided for information. [...] It is not legal advice." (was "provided by
+  Complice"); own policies "Written by your business. Its content was not reviewed."; the complaint form footer
+  "{business} · Information, not legal advice."; the binder footer "Prepared from what the business recorded. General
+  information, not legal advice." The no-guarantee and not-legal-advice meaning is unchanged. **Check:** each still
+  says it is information, not advice, with no guarantee where it said so before.
+
 **HR-extension positioning (Clio, 2026-12-16, Director decision of the same day): wording to check.** Home and pricing
 pages, both sites and languages; no new legal fact (docs/marketing/positioning-hr-extension-2026-12-16.md). New headline
 "Keep up with your HR obligations, even without an HR department" / Â« Gardez le fil de vos obligations RH, mÃªme sans

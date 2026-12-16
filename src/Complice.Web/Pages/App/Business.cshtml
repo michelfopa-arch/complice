@@ -27,6 +27,7 @@
                 {
                     <input type="hidden" name="Client" value="true" />
                 }
+                <input type="hidden" asp-for="ReturnUrl" />
                 <div class="mb-4">
                     <label asp-for="LegalName" class="form-label fw-semibold">@T["BusinessNameLabel"]</label>
                     <input asp-for="LegalName" class="form-control form-control-lg" maxlength="200" autocomplete="organization" required autofocus="@Model.IsNew" />

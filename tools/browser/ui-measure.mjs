@@ -80,14 +80,16 @@ for (const name of names) {
   await choose(page, (await no.count()) ? no : page.locator(`input[name="${name}"]`).nth(1).or(page.locator(`input[name="${name}"]`).first()).first());
 }
 await click(page, 'main form button[type=submit]', 'dashboard');
+// Round 3: set-up opens the "Start here" policy's form; before, the dashboard and its checklist first.
+if (new URL(page.url()).pathname.includes('/app/policy/')) stats[who].pages.at(-1).label = 'policy-form';
 // Checklist: adopt (round 2: the checklist opens the "Start here" policy's form; before, the policies list first)
-await click(page, '#checklist a.checklist-go[href*="/app/policies"]', 'policies');
-if (!new URL(page.url()).pathname.includes('/app/policy/')) {
+else await click(page, '#checklist a.checklist-go[href*="/app/policies"]', 'policies');
+if (!new URL(page.url()).pathname.includes('/app/policy/') && !new URL(page.url()).pathname.includes('/app/policydocument/')) {
   const start = page.locator('main .list-group-item:has([data-start-here]) a.btn').first();
   stats[who].clicks++;
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), start.click()]);
   await record(page, 'policy-form');
-} else stats[who].pages.at(-1).label = 'policy-form';
+} else if (stats[who].pages.at(-1).label !== 'policy-form') stats[who].pages.at(-1).label = 'policy-form';
 for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form input[type=email], #policy-form input[type=tel], #policy-form textarea').all()) {
   if (!(await box.isVisible()) || await box.inputValue()) continue;
   if (await box.getAttribute('required') === null) continue;
@@ -100,11 +102,13 @@ const policyPath = new URL(page.url()).pathname;
 if (!(await page.locator('[data-quick-add]').count())) await click(page, 'main a[data-next-step]', 'employees');
 await fill(page, 'form[action*="handler=Add"] #FullName', 'Jordan Roy');
 await fill(page, 'form[action*="handler=Add"] #Email', empEmail);
-await click(page, 'form[action*="handler=Add"] button[type=submit]', 'added');
 before = Date.now();
+await click(page, 'form[action*="handler=Add"] button[type=submit]', 'added');
 // Round 2: "Send for signature" in the message sends at once; before, it opened "Signatures by person" to send from.
 const send = page.locator('[data-added-send]');
-if (await page.locator('button[data-added-send]').count()) await click(page, 'button[data-added-send]', 'sent');
+// Round 3: "Add and send to sign" on the adopted policy sends at once and opens "Signatures by person".
+if (new URL(page.url()).pathname.endsWith('/app/signatures')) stats[who].pages.at(-1).label = 'sent';
+else if (await page.locator('button[data-added-send]').count()) await click(page, 'button[data-added-send]', 'sent');
 else {
   if (await send.count()) await click(page, '[data-added-send]', 'signatures');
   else await click(page, '[data-send-all] a', 'signatures');

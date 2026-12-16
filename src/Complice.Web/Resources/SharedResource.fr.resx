@@ -94,7 +94,7 @@
     <value>Configurer votre entreprise</value>
   </data>
   <data name="BusinessEditTitle" xml:space="preserve">
-    <value>Votre entreprise</value>
+    <value>Profil de l'entreprise</value>
   </data>
   <data name="BusinessIntro" xml:space="preserve">
     <value>Quelques questions sur votre entreprise. Vos réponses déterminent les obligations que nous vous montrons. Vous pourrez les modifier plus tard.</value>
@@ -301,7 +301,7 @@
     <value>Entrez la date de réalisation.</value>
   </data>
   <data name="DateInFuture" xml:space="preserve">
-    <value>La date ne peut pas être dans le futur.</value>
+    <value>La date ne peut pas être dans le futur. Entrez la date d'aujourd'hui ou une date passée.</value>
   </data>
   <data name="NavPolicies" xml:space="preserve">
     <value>Politiques</value>
@@ -376,7 +376,7 @@
     <value>Imprimer ou enregistrer en PDF</value>
   </data>
   <data name="PolicyDisclaimer" xml:space="preserve">
-    <value>Modèle fourni par Complice à titre informatif. Vérifiez-le auprès des sources officielles et adaptez-le à votre milieu de travail : l'adopter est votre décision. Il ne constitue pas un avis juridique.</value>
+    <value>Modèle fourni à titre informatif. Vérifiez-le auprès des sources officielles et adaptez-le à votre milieu de travail : l'adopter est votre décision. Il ne constitue pas un avis juridique.</value>
   </data>
   <data name="TemplateNotice" xml:space="preserve">
     <value>Modèle à examiner et à adapter à votre entreprise. Information, et non un avis juridique; aucune garantie de conformité.</value>
@@ -907,7 +907,7 @@
     <value>Ce cahier rassemble ce que {0} a mis en place pour ses obligations en milieu de travail : où en est chacune, les politiques en vigueur et les membres du personnel qui les ont signées. Gardez-le à portée de main en cas d&apos;inspection et imprimez-en une nouvelle copie après chaque changement.</value>
   </data>
   <data name="BinderDisclaimer" xml:space="preserve">
-    <value>Préparé avec Complice à partir de ce que l&apos;entreprise a inscrit. Information générale, pas un avis juridique.</value>
+    <value>Préparé à partir de ce que l'entreprise a inscrit. Information générale, pas un avis juridique.</value>
   </data>
   <data name="BinderObligations" xml:space="preserve">
     <value>Obligations et leur statut</value>
@@ -2089,7 +2089,7 @@
     <value>La date d&apos;expiration doit suivre la date de la formation.</value>
   </data>
   <data name="CertificateTooLarge" xml:space="preserve">
-    <value>Le fichier dépasse 5 Mo.</value>
+    <value>Le fichier dépasse 5 Mo. Choisissez un fichier plus léger, par exemple une photo ou une numérisation en plus basse résolution.</value>
   </data>
   <data name="CertificateWrongType" xml:space="preserve">
     <value>Téléversez un fichier PDF, PNG ou JPEG.</value>
@@ -3066,6 +3066,9 @@
   <data name="NavAccount" xml:space="preserve">
     <value>Mon compte</value>
   </data>
+  <data name="NavBusinessProfile" xml:space="preserve">
+    <value>Profil de l'entreprise</value>
+  </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>Mon compte</value>
   </data>
@@ -3178,7 +3181,7 @@
     <value>Fermer l&apos;entreprise</value>
   </data>
   <data name="AccountCloseNameMismatch" xml:space="preserve">
-    <value>Le nom ne correspond pas. Rien n&apos;a été fermé.</value>
+    <value>Le nom ne correspond pas. Rien n'a été fermé. Tapez le nom de l'entreprise exactement comme il est affiché, puis réessayez.</value>
   </data>
   <data name="AccountCloseBillingError" xml:space="preserve">
     <value>Nous n&apos;avons pas pu annuler votre abonnement auprès de Stripe. Rien n&apos;a été fermé; réessayez dans quelques minutes.</value>
@@ -3837,7 +3840,7 @@
     <value>Cette entreprise ne fait pas partie de vos clients.</value>
   </data>
   <data name="PracticeRemoveNameMismatch" xml:space="preserve">
-    <value>Le nom tapé ne correspond pas à l'entreprise. Rien n'a été fermé.</value>
+    <value>Le nom tapé ne correspond pas à l'entreprise. Rien n'a été fermé. Tapez-le exactement comme il est affiché, puis réessayez.</value>
   </data>
   <data name="PracticeClientRemoved" xml:space="preserve">
     <value>L'entreprise ne fait plus partie de vos clients. La personne propriétaire garde tout.</value>
@@ -4098,7 +4101,7 @@
     <value>Dossier supprimé.</value>
   </data>
   <data name="CaseNotFound" xml:space="preserve">
-    <value>Ce dossier est introuvable.</value>
+    <value>Ce dossier est introuvable. Ouvrez-le de nouveau à partir de la liste des dossiers.</value>
   </data>
   <data name="CaseOwnerOnly" xml:space="preserve">
     <value>Seule la personne propriétaire peut ouvrir ou modifier les dossiers de plainte.</value>
@@ -4146,7 +4149,7 @@
     <value>Gardez le formulaire rempli dans un dossier confidentiel sous clé. Ne le téléversez pas dans Complice.</value>
   </data>
   <data name="ComplaintFormFooter" xml:space="preserve">
-    <value>{0} · Complice : information, pas un avis juridique.</value>
+    <value>{0} · Information, pas un avis juridique.</value>
   </data>
   <data name="DashComplaintsTitle" xml:space="preserve">
     <value>Trousse de plainte pour harcèlement</value>
@@ -4578,7 +4581,7 @@
     <value>Décrivez ce qui s'est passé et les types de renseignements touchés.</value>
   </data>
   <data name="IncidentNotFound" xml:space="preserve">
-    <value>Cet incident n'est plus dans le registre.</value>
+    <value>Cet incident n'est plus dans le registre. Choisissez-en un dans la liste.</value>
   </data>
   <data name="IncidentRecorded" xml:space="preserve">
     <value>Incident « {0} » noté.</value>
@@ -4632,10 +4635,10 @@
     <value>Choisissez d'abord un fichier.</value>
   </data>
   <data name="LogoTooLarge" xml:space="preserve">
-    <value>Le logo est trop lourd : au plus 1 Mo.</value>
+    <value>Le logo est trop lourd : au plus 1 Mo. Choisissez une image plus légère.</value>
   </data>
   <data name="LogoWrongType" xml:space="preserve">
-    <value>Le logo doit être une image PNG ou JPEG.</value>
+    <value>Choisissez une image PNG ou JPEG pour le logo.</value>
   </data>
   <data name="OwnPoliciesTitle" xml:space="preserve">
     <value>Vos propres politiques</value>
@@ -4722,7 +4725,7 @@
     <value>Votre propre politique · adoptée le {0} par {1}</value>
   </data>
   <data name="OwnPolicyDisclaimer" xml:space="preserve">
-    <value>Rédigée par votre entreprise : Complice n'en a pas vérifié le contenu.</value>
+    <value>Rédigée par votre entreprise. Son contenu n'a pas été vérifié.</value>
   </data>
   <data name="OwnPolicyBadge" xml:space="preserve">
     <value>La vôtre</value>
@@ -5302,6 +5305,9 @@
   </data>
   <data name="PilotEndTitle" xml:space="preserve">
     <value>À la fin des 4 semaines</value>
+  </data>
+  <data name="PilotCertificate" xml:space="preserve">
+    <value>Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines. Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.</value>
   </data>
   <data name="PilotEnd1" xml:space="preserve">
     <value>Aucun prélèvement automatique : nous ne demandons jamais de carte pendant le programme pilote, donc rien ne peut être facturé.</value>
@@ -7503,7 +7509,7 @@
     <value>Contrats</value>
   </data>
   <data name="BinderContractsNote" xml:space="preserve">
-    <value>Les contrats propres à l'entreprise signés dans Complice : l'empreinte de chaque original, et qui a signé chaque copie, et quand. Complice n'en examine pas le contenu.</value>
+    <value>Les contrats propres à l'entreprise signés électroniquement : l'empreinte de chaque original, et qui a signé chaque copie, et quand. Leur contenu n'est pas examiné.</value>
   </data>
   <data name="BinderColCountersigned" xml:space="preserve">
     <value>Contresigné</value>
@@ -7713,7 +7719,7 @@
     <value>Voir les documents de sous-traitance</value>
   </data>
   <data name="BinderSubIntro" xml:space="preserve">
-    <value>Les documents que l'entreprise a notés pour ses entreprises sous-traitantes, avec les dates qu'elle a entrées. Complice ne les vérifie pas auprès de l'organisme qui les délivre.</value>
+    <value>Les documents que l'entreprise a notés pour ses entreprises sous-traitantes, avec les dates qu'elle a entrées. Ils ne sont pas vérifiés auprès de l'organisme qui les délivre.</value>
   </data>
   <data name="BinderColDocument" xml:space="preserve">
     <value>Document</value>
@@ -7783,6 +7789,15 @@
   </data>
   <data name="QuickAddMore" xml:space="preserve">
     <value>Plus de personnes, une nouvelle embauche ou une liste? Ouvrez la page du personnel</value>
+  </data>
+  <data name="AddAndSendButton" xml:space="preserve">
+    <value>Ajouter et envoyer pour signature</value>
+  </data>
+  <data name="PolicyJustSetUp" xml:space="preserve">
+    <value>Votre entreprise est enregistrée. Première étape : remplir et adopter cette politique.</value>
+  </data>
+  <data name="PolicyJustSetUpDashboard" xml:space="preserve">
+    <value>Votre liste de règles est au tableau de bord.</value>
   </data>
   <data name="NoEmailAddEmail" xml:space="preserve">
     <value>Ajoutez son adresse courriel : son lien arrivera alors par courriel.</value>

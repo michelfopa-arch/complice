@@ -23,6 +23,11 @@ public class BinderModel(
 {
     public string Culture => Cultures.Current(HttpContext);
 
+    /// <summary>A done obligation's note as printed or shown: an adoption's "Complice template v2026.3" reads "Template
+    /// version 2026.3" in the page's language (<see cref="AdoptionNote"/>); the owner's own notes are unchanged.</summary>
+    public static string? NoteText(IStringLocalizer t, string? note) =>
+        AdoptionNote.TemplateVersion(note) is { } version ? t["TemplateVersionLabel", version].Value : note;
+
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
@@ -45,7 +50,7 @@ public class BinderModel(
             if (obligation.Status != ObligationStatus.Missing)
             {
                 var latest = (await obligations.HistoryAsync(tenantId, obligation.ObligationCode, cancellationToken)).FirstOrDefault();
-                note = latest is { IsDone: true } ? latest.Note : null;
+                note = latest is { IsDone: true } ? NoteText(t, latest.Note) : null;
             }
             rows.Add(new BinderObligationRow(
                 obligation.Title(culture),
@@ -165,7 +170,7 @@ public class BinderModel(
             await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken), subcontractorSections, contractSections));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
-        Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
+        Response.Headers.ContentDisposition = $"inline; filename=\"binder-{today:yyyy-MM-dd}.pdf\"";
         Response.Headers.CacheControl = "no-store";
         return File(pdf, "application/pdf");
     }

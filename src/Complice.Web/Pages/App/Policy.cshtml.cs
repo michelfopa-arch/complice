@@ -31,6 +31,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
 
     public TemplateVersion? Template { get; private set; }
     public AdoptedPolicy? Latest { get; private set; }
+    /// <summary>Quality round 3: opened right after the set-up questions (the note above the form says so).</summary>
+    public bool JustSetUp { get; private set; }
     /// <summary>Which answers came from the key people, as they are now in the form.</summary>
     public PolicyPrefill? Prefill { get; private set; }
 
@@ -50,6 +52,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
             return RedirectToPage("/App/OwnPolicy", new { culture = Culture, id = ownPolicyId });
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
 
+        JustSetUp = TempData[BusinessModel.JustSetUpKey] is true;
         Values = Prefill!.Values;
         AdoptedOn = Today;
         FormOpenedUtc = DateTime.UtcNow;

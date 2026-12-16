@@ -1,5 +1,6 @@
 ﻿@inject Complice.Core.Admin.OperatorOptions Operators
 @inject Complice.Core.Support.PilotOptions Pilot
+@inject Complice.Core.Tenants.BusinessData Businesses
 @{
     var language = Cultures.Current(ViewContext.HttpContext);
     var signedIn = User.Identity?.IsAuthenticated == true;
@@ -17,6 +18,13 @@
     var showPilotBanner = Pilot.Open && !signedIn && currentPage is not null
         && !currentPage.StartsWith("/App/") && !currentPage.StartsWith("/Admin/") && !currentPage.StartsWith("/Account/")
         && currentPage is not ("/Pilot" or "/Sign" or "/EmailPreferences" or "/Error" or "/News/Confirm" or "/News/Unsubscribe");
+    // Owner report, quality round 3: the business's name in the signed-in header on every app page (a muted line
+    // under the header below 1200 px, the Account menu's label from 1200 px), and "Business profile" first in the Account menu. An
+    // accountant working on a client keeps the client bar instead (one name on screen, not two).
+    var tenantId = signedIn ? Complice.Web.Auth.UserClaims.TenantId(User) : null;
+    var businessName = tenantId is { } headerTenant && !employeeView && Complice.Web.Auth.UserClaims.ClientName(User) is null
+        ? (await Businesses.GetAsync(headerTenant, Context.RequestAborted))?.LegalName : null;
+    var here = Context.Request.Path + Context.Request.QueryString;
 }
 <!DOCTYPE html>
 <html lang="@(language)-CA" data-province="@province">
@@ -106,8 +114,19 @@
                            other links. *@
                         <li class="nav-item dropdown account-menu">
                             <button type="button" class="btn btn-link nav-link dropdown-toggle d-none d-xl-flex @(Current("/App/Account", "/App/Team", "/App/Billing", "/Admin/Index") is null ? "" : "active")"
-                                    id="account-menu" data-bs-toggle="dropdown" aria-expanded="false"><icon name="person-circle" />@T["NavAccountMenu"]</button>
+                                    id="account-menu" data-bs-toggle="dropdown" aria-expanded="false" title="@businessName"><icon name="person-circle" />@if (businessName is not null)
+                                    {
+                                        <span class="visually-hidden">@T["NavAccountMenu"]@Cultures.Colon(language)</span><span class="account-menu-business text-truncate" data-header-business>@businessName</span>
+                                    }
+                                    else
+                                    {
+                                        @T["NavAccountMenu"]
+                                    }</button>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="account-menu">
+                                @if (tenantId is not null && Complice.Web.Auth.UserClaims.ClientName(User) is null)
+                                {
+                                    <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Business")" href="/@language/app/business@(currentPage is "/App/Business" ? "" : "?returnUrl=" + Uri.EscapeDataString(here))" data-nav-business><icon name="pen" />@T["NavBusinessProfile"]</a></li>
+                                }
                                 <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Account")" asp-page="/App/Account" asp-route-culture="@language"><icon name="person-circle" />@T["NavAccount"]</a></li>
                                 <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Team")" asp-page="/App/Team" asp-route-culture="@language"><icon name="person-gear" />@T["NavTeam"]</a></li>
                                 @if (Complice.Web.Auth.UserClaims.IsOwner(User))
@@ -151,12 +170,23 @@
         }
     </header>
     <div class="container">
+        @if (businessName is not null)
+        {
+            @* Below 1200 px (folded menu) the name is a muted line under the header, cut with an ellipsis on a phone. *@
+            <p class="navbar-business d-xl-none d-print-none text-muted small text-truncate" title="@businessName" data-header-business>@businessName</p>
+        }
         @if (signedIn && Complice.Web.Auth.UserClaims.ClientName(User) is { } clientName)
         {
             <div class="alert alert-secondary d-print-none d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 small" role="note" id="client-bar">
                 <span>@T["ClientBarWorkingOn", clientName]</span>
                 <a asp-page="/App/Clients" asp-route-culture="@language">@T["ClientBarSwitch"]</a>
             </div>
+        }
+        @if (signedIn && currentPage is not ("/App/Index" or "/App/Business") && TempData.Peek(Complice.Web.Pages.App.BusinessModel.SavedKey) is true)
+        {
+            @* Quality round 3: the business profile saved, back on the page the owner came from. *@
+            TempData.Remove(Complice.Web.Pages.App.BusinessModel.SavedKey);
+            <div class="alert alert-success d-print-none" role="status" data-business-saved>@T["BusinessSaved"]</div>
         }
         <main id="main" tabindex="-1" class="pb-5">
             @RenderBody()

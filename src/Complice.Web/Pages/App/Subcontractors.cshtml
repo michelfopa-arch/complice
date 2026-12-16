@@ -130,7 +130,7 @@
                     </details>
                 }
                 <details class="small" open="@open" data-doc-form="@formKey">
-                    <summary>@T[item.Latest is null ? "SubDocAddLink" : "SubDocNewerLink"]</summary>
+                    <summary class="btn btn-sm btn-outline-secondary">@T[item.Latest is null ? "SubDocAddLink" : "SubDocNewerLink"]</summary>
                     @if (open && Model.FormError is { } error)
                     {
                         <div class="alert alert-danger py-2 mt-2 mb-0" role="alert">@error</div>
@@ -172,38 +172,40 @@
             var addOpen = Model.OpenForm == addKey;
         }
         <details class="border-top pt-2 mt-2 small" open="@addOpen" data-add-doc="@addKey">
-            <summary>@T["SubDocAddOther"]</summary>
+            @* Quality round 3: an action that looks like one; the kind first, then only that kind's note under it
+               (page.js; without script every note shows), and the name box only for "Other document". *@
+            <summary class="btn btn-sm btn-outline-secondary"><icon name="plus-lg" />@T["SubDocAddOther"]</summary>
             @if (addOpen && Model.FormError is { } addError)
             {
                 <div class="alert alert-danger py-2 mt-2 mb-0" role="alert">@addError</div>
             }
             <p class="text-muted mt-2 mb-1">@T["SubDocAddOtherIntro"]</p>
-            <ul class="text-muted mb-2 ps-3">
-                @foreach (var kind in optionalKinds)
-                {
-                    <li data-kind-about="@kind.Code">
-                        <strong>@T[$"SubDoc_{kind.Code}"]</strong>@Cultures.Colon(culture)@T[$"SubDocAbout_{kind.Code}"]
-                        @if (kind.Source(culture) is { } kindSource)
-                        {
-                            <a href="@kindSource" target="_blank" rel="noopener">@T[$"SubDocSource_{kind.Code}"]</a>
-                        }
-                    </li>
-                }
-            </ul>
             <form method="post" asp-page-handler="Document" enctype="multipart/form-data" data-expiry-form>
                 <input type="hidden" name="ContractorId" value="@sub.ContractorId" />
                 <input type="hidden" name="FormSource" value="@addKey" />
                 <div class="row g-2">
                     <div class="col-md-6">
                         <label class="form-label small" for="kind-@addKey">@T["SubKindLabel"]</label>
-                        <select class="form-select form-select-sm" id="kind-@addKey" name="DocTypeCode" required>
+                        <select class="form-select form-select-sm" id="kind-@addKey" name="DocTypeCode" required data-kind-select aria-describedby="about-@addKey">
                             @foreach (var kind in optionalKinds)
                             {
                                 <option value="@kind.Code">@T[$"SubDoc_{kind.Code}"]</option>
                             }
                         </select>
+                        <ul class="list-unstyled text-muted mt-1 mb-0" id="about-@addKey">
+                            @foreach (var kind in optionalKinds)
+                            {
+                                <li data-kind-about="@kind.Code" class="mt-1">
+                                    <strong>@T[$"SubDoc_{kind.Code}"]</strong>@Cultures.Colon(culture)@T[$"SubDocAbout_{kind.Code}"]
+                                    @if (kind.Source(culture) is { } kindSource)
+                                    {
+                                        <a href="@kindSource" target="_blank" rel="noopener">@T[$"SubDocSource_{kind.Code}"]</a>
+                                    }
+                                </li>
+                            }
+                        </ul>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6" data-kind-label>
                         <label class="form-label small" for="label-@addKey">@T["SubLabelLabel"]</label>
                         <input class="form-control form-control-sm" id="label-@addKey" name="Label" maxlength="@SubcontractorDocuments.LabelMaxLength" />
                     </div>

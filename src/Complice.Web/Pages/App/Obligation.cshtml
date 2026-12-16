@@ -124,7 +124,7 @@
                         <div class="text-muted">@(entry.RecordedByName is { } recorder
                             ? T["HistoryBy", recorder, Complice.Web.Signing.SignatureProof.SignedText(entry.RecordedUtc)]
                             : T["HistoryRecordedOn", Complice.Web.Signing.SignatureProof.SignedText(entry.RecordedUtc)])</div>
-                        @if (entry.Note is { } note)
+                        @if (Complice.Web.Pages.App.BinderModel.NoteText(T, entry.Note) is { } note)
                         {
                             <div>@note</div>
                         }

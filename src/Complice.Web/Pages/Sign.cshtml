@@ -283,8 +283,11 @@
                             var question = Model.Questions[i];
                             var wrong = Model.WrongAnswers.Contains(question.QuestionCode);
                             Model.Answers.TryGetValue(question.QuestionCode, out var given);
-                            <div class="mb-3 @(wrong ? "border-start border-3 border-danger ps-2" : "")" id="q-@question.QuestionCode">
-                                <div class="fw-semibold mb-1">@(i + 1). @question.Prompt(culture)</div>
+                            @* Quality round 3 (screen readers): each question is a group named by its prompt, and a wrong
+                               answer's explanation is read with it. *@
+                            <div class="mb-3 @(wrong ? "border-start border-3 border-danger ps-2" : "")" id="q-@question.QuestionCode"
+                                 role="radiogroup" aria-labelledby="q-@question.QuestionCode-prompt" aria-describedby="@(wrong ? $"q-{question.QuestionCode}-why" : null)">
+                                <div class="fw-semibold mb-1" id="q-@question.QuestionCode-prompt">@(i + 1). @question.Prompt(culture)</div>
                                 @foreach (var choice in question.Choices)
                                 {
                                     var id = $"q-{question.QuestionCode}-{choice.ChoiceCode}";
@@ -295,7 +298,7 @@
                                 }
                                 @if (wrong)
                                 {
-                                    <div class="small text-danger mt-1">@(given is null ? T["SignQuizNotAnswered"] : T["SignQuizNotRight"]) @question.Explanation(culture)</div>
+                                    <div class="small text-danger mt-1" id="q-@question.QuestionCode-why">@(given is null ? T["SignQuizNotAnswered"] : T["SignQuizNotRight"]) @question.Explanation(culture)</div>
                                 }
                             </div>
                         }

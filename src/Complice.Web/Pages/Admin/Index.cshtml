@@ -268,7 +268,7 @@
     @foreach (var s in Model.SupportTickets)
     {
         var open = s.Status is "new" or "drafted";
-        <article class="border rounded p-3 mb-2 @(s.IsUrgent && open ? "border-danger" : open ? "border-warning" : "opacity-75")" id="ticket-@s.SupportTicketId">
+        <article class="border rounded p-3 mb-2 text-break @(s.IsUrgent && open ? "border-danger" : open ? "border-warning" : "opacity-75")" id="ticket-@s.SupportTicketId">
             <div class="d-flex flex-wrap justify-content-between gap-2 small">
                 <div>
                     <strong>#@s.SupportTicketId</strong>
@@ -341,7 +341,7 @@
     }
     @foreach (var m in Model.Messages)
     {
-        <article class="border rounded p-3 mb-2 @(m.Status == "N" ? "border-warning" : "opacity-75")">
+        <article class="border rounded p-3 mb-2 text-break @(m.Status == "N" ? "border-warning" : "opacity-75")">
             <div class="d-flex flex-wrap justify-content-between gap-2 small">
                 <div>
                     <span class="badge @(m.Status == "N" ? "text-bg-warning" : "text-bg-light border")">@T["AdminMessageStatus_" + m.Status]</span>
@@ -386,7 +386,7 @@
     }
     @foreach (var a in Model.PilotApplications)
     {
-        <article class="border rounded p-3 mb-2">
+        <article class="border rounded p-3 mb-2 text-break">
             <div class="d-flex flex-wrap justify-content-between gap-2 small">
                 <div>
                     <span class="badge text-bg-light border">@a.JurisdictionCode</span>
@@ -410,7 +410,7 @@
     }
     @foreach (var s in Model.Suggestions)
     {
-        <article class="border rounded p-3 mb-2 @(s.Status == "N" ? "border-warning" : "opacity-75")">
+        <article class="border rounded p-3 mb-2 text-break @(s.Status == "N" ? "border-warning" : "opacity-75")">
             <div class="d-flex flex-wrap justify-content-between gap-2 small">
                 <div>
                     <span class="badge @(s.Status == "N" ? "text-bg-warning" : "text-bg-light border")">@T["AdminSuggestionStatus_" + s.Status]</span>
@@ -456,7 +456,7 @@
     }
     @foreach (var e in Model.Errors)
     {
-        <article class="border rounded p-3 mb-2 @(e.IsOpen ? "border-danger" : "opacity-75")">
+        <article class="border rounded p-3 mb-2 text-break @(e.IsOpen ? "border-danger" : "opacity-75")">
             <div class="d-flex flex-wrap justify-content-between gap-2 small">
                 <div>
                     <span class="badge @(e.IsOpen ? "text-bg-danger" : "text-bg-light border")">@T[e.IsOpen ? "AdminErrorOpen" : "AdminErrorFixed"]</span>
