@@ -7104,7 +7104,7 @@
     <value>The document was removed.</value>
   </data>
   <data name="SubToolsNote" xml:space="preserve">
-    <value>Complice keeps these documents and the dates you enter. It does not check them with the body that issues them and does not say whether a document is required for your contract: the official pages linked above do.</value>
+    <value>Complice keeps these documents and the dates you enter. It does not check them with the body that issues them and does not say whether a document is required for your contract: see the official pages linked above.</value>
   </data>
   <data name="PlanRequiredSubcontractors" xml:space="preserve">
     <value>Keeping subcontractor documents is part of the paid plan.</value>
