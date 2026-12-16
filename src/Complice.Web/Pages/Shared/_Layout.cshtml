@@ -7,6 +7,7 @@
     var currentPage = ViewContext.RouteData.Values["page"] as string;
     // The province picks the brand colour (CSS variables under :root[data-province] in site.css, roadmap #34).
     var province = RequestJurisdiction.Get(Context).ToLowerInvariant();
+    var icons = Complice.Core.Seo.SiteIcons.For(RequestJurisdiction.Get(Context));
     string? Current(params string[] pages) => pages.Contains(currentPage) ? "page" : null;
     // The signing page is the employee's: no app or site menu on it, signed in or not.
     var employeeView = currentPage is "/Sign";
@@ -23,6 +24,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <partial name="_SeoHead" />
+    @* Roadmap #98: the header's mark as the tab icon, in this site's colour; the phone's home screen icon; the bar colour. *@
+    <link rel="icon" href="@icons.Ico" sizes="32x32" />
+    <link rel="icon" href="@icons.Svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="@icons.AppleTouch" />
+    <meta name="theme-color" content="@icons.ThemeColor" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>

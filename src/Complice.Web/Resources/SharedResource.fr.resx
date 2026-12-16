@@ -30,6 +30,9 @@
   <data name="SignInTitle" xml:space="preserve">
     <value>Connexion à Complice</value>
   </data>
+  <data name="SignInTabTitle" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
   <data name="SignInIntro" xml:space="preserve">
     <value>Entrez votre courriel. Nous vous enverrons un code à 6 chiffres. Aucun mot de passe requis.</value>
   </data>
