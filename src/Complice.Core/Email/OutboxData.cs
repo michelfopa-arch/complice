@@ -12,13 +12,35 @@ public sealed record OutboxEmail(int EmailOutboxId, string ToAddress, string Sub
 /// <summary>Calls the [ops] outbox procedures used by the background sender (AD-9).</summary>
 public sealed class OutboxData(SqlConnectionFactory connections)
 {
+    /// <summary>
+    /// Claims due emails (status C). The rows are read by column name, never through a constructor: while a deploy has
+    /// the code and the database briefly out of step (a column missing, added or of another type), the claimed rows are
+    /// still read and sent, never left claimed with an error (quality loop round 2, LR2-02).
+    /// </summary>
     public async Task<IReadOnlyList<OutboxEmail>> ClaimAsync(int batchSize = 20, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenAsync(cancellationToken);
-        var rows = await connection.QueryAsync<OutboxEmail>(new CommandDefinition(
+        await using var reader = await connection.ExecuteReaderAsync(new CommandDefinition(
             "ops.EmailOutbox_Claim", new { BatchSize = batchSize },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-        return rows.AsList();
+        return await ReadAsync(reader, cancellationToken);
+    }
+
+    /// <summary>LR2-02: one email per row, each column by its name; a column that is not there reads as null.</summary>
+    public static async Task<IReadOnlyList<OutboxEmail>> ReadAsync(System.Data.Common.DbDataReader reader, CancellationToken cancellationToken = default)
+    {
+        var columns = Enumerable.Range(0, reader.FieldCount).ToDictionary(reader.GetName, i => i, StringComparer.OrdinalIgnoreCase);
+        string? Text(string name) =>
+            columns.TryGetValue(name, out var i) && !reader.IsDBNull(i) ? Convert.ToString(reader.GetValue(i), System.Globalization.CultureInfo.InvariantCulture) : null;
+        var emails = new List<OutboxEmail>();
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            emails.Add(new OutboxEmail(
+                Convert.ToInt32(reader.GetValue(columns["EmailOutboxId"]), System.Globalization.CultureInfo.InvariantCulture),
+                Text("ToAddress") ?? "", Text("Subject") ?? "", Text("HtmlBody"), Text("TextBody"), Text("ListUnsubscribeUrl"),
+                Text("JurisdictionCode")?.Trim(), Text("FromName"), Text("AttachmentFileKey"), Text("AttachmentName"), Text("AttachmentContentType")));
+        }
+        return emails;
     }
 
     public async Task MarkSentAsync(int emailOutboxId, CancellationToken cancellationToken = default)

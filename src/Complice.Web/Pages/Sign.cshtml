@@ -256,7 +256,7 @@
                 {
                     <img src="@logo" alt="@T["LogoAlt", link.LegalName]" class="business-logo mb-3" />
                 }
-                <partial name="_PolicyDocument" model="Model.Document" />
+                <partial name="_PolicyDocument" model="Model.Document" view-data="@(new ViewDataDictionary(ViewData) { ["SignatureSigners"] = Model.Signers })" />
             </div>
 
             <form method="post" class="border rounded p-3">

@@ -30,10 +30,10 @@ public class HolidayPayModel(IStringLocalizer<SharedResource> t, Complice.Web.To
 
     /// <summary>This year's and next year's holidays, for the list.</summary>
     public IReadOnlyList<PublicHoliday> Choices { get; } =
-        [.. PublicHolidays.For(DateTime.Today.Year), .. PublicHolidays.For(DateTime.Today.Year + 1)];
+        [.. PublicHolidays.For(OntarioClock.Today.Year), .. PublicHolidays.For(OntarioClock.Today.Year + 1)];
 
     /// <summary>The holiday to select when the form is empty: the next one.</summary>
-    public string DefaultHoliday => Choices.First(h => h.Date >= DateOnly.FromDateTime(DateTime.Today)).Date.ToString("yyyy-MM-dd");
+    public string DefaultHoliday => Choices.First(h => h.Date >= OntarioClock.Today).Date.ToString("yyyy-MM-dd");
 
     public IActionResult OnGet()
     {

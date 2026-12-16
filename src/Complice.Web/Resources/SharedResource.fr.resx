@@ -2400,8 +2400,23 @@
   <data name="EmployeeAdded" xml:space="preserve">
     <value>{0} fait maintenant partie de votre personnel.</value>
   </data>
+  <data name="EmployeeAddedNothingSent" xml:space="preserve">
+    <value>Aucun courriel n'est encore envoyé : {0} en recevra un seulement quand vous enverrez des politiques à signer.</value>
+  </data>
+  <data name="DashNothingSentYet" xml:space="preserve">
+    <value>Rien n'a encore été envoyé à {0} {0:plural:personne|personnes} : envoyez pour signature.</value>
+  </data>
+  <data name="SignatureLineSigned" xml:space="preserve">
+    <value>Signature : signée électroniquement le {0}</value>
+  </data>
+  <data name="SignatureLineSignedPaper" xml:space="preserve">
+    <value>Signature : signée sur papier le {0}</value>
+  </data>
+  <data name="SignatureLineToCome" xml:space="preserve">
+    <value>Signature : à venir (signature électronique ou copie imprimée)</value>
+  </data>
   <data name="EmployeeAddedNewHire" xml:space="preserve">
-    <value>{0} fait partie du personnel comme nouvelle embauche. Prochaine étape : envoyer pour signature.</value>
+    <value>{0} fait partie du personnel comme nouvelle embauche. Aucun courriel n'est encore envoyé : envoyez pour signature pour lui transmettre son lien.</value>
   </data>
   <data name="EmployeeAddedNewHireNoEmail" xml:space="preserve">
     <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche, sans adresse courriel. Sa fiche indique quoi lui remettre et à quelle date, avec un lien, un code QR ou un ensemble imprimé à signer.</value>

@@ -235,6 +235,11 @@ else
                     <div class="fs-3 fw-bold">@Model.Signatures.Signed / @Model.Signatures.Expected</div>
                     @* QT-10: what the numbers count. QT-03: one tap to who has not signed. *@
                     <div class="small text-muted" data-signatures-progress>@T["SignaturesProgress", Model.Signatures.Signed, Model.Signatures.Expected, Model.PeopleToSign]</div>
+                    @if (Model.NothingSentYet > 0)
+                    {
+                        @* LR2-03: adding a person emails nothing; say who has not been sent anything yet. *@
+                        <div class="small fw-semibold" data-signatures-not-sent>@T["DashNothingSentYet", Model.NothingSentYet]</div>
+                    }
                     <a asp-page="/App/Signatures" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
                 }
                 else if (Model.AdoptedPolicies > 0)

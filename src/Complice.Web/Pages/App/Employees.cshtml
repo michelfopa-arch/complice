@@ -18,7 +18,16 @@
        round 2 (UI): it sends to this person at once, from here, for a new hire and for someone already on staff. *@
     var fragment = added.IsNewHire ? "new-hire" : null;
     <div class="alert alert-success" role="status" data-added="@added.Id">
-        <p class="mb-2">@(added.IsNewHire ? T[added.HasEmail ? "EmployeeAddedNewHire" : "EmployeeAddedNewHireNoEmail", added.Name] : T["EmployeeAdded", added.Name])</p>
+        <p class="mb-2">@(added.IsNewHire ? T[added.HasEmail ? "EmployeeAddedNewHire" : "EmployeeAddedNewHireNoEmail", added.Name] : T["EmployeeAdded", added.Name])
+            @* Quality loop round 2 (LR2-03): adding a person emails nothing; owners waited for an email that was never sent. *@
+            @if (added.HasEmail && !added.IsNewHire)
+            {
+                <span data-added-nothing-sent>@T["EmployeeAddedNothingSent", added.Name]</span>
+                @if (Model.SendAll.WithEmail == 0)
+                {
+                    <a asp-page="/App/Policies" asp-route-culture="@culture" class="alert-link" data-added-adopt>@T["ChecklistGo_adopt"]</a>
+                }
+            }</p>
         <div class="d-flex flex-wrap gap-2 align-items-center">
             @if (Model.JustAddedCanSend)
             {

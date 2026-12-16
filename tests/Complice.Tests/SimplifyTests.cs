@@ -157,7 +157,7 @@ public class SimplifyTests
         Assert.Contains("WHERE r.[IsPack] = 1", send);
         Assert.DoesNotContain("DashNewHirePackNotSent", Web("Pages", "App", "Index.cshtml"));
         Assert.DoesNotContain("NewHirePackSendTo", English.Keys);
-        Assert.Equal("{0} fait partie du personnel comme nouvelle embauche. Prochaine étape : envoyer pour signature.", French["EmployeeAddedNewHire"]);
+        Assert.Equal("{0} fait partie du personnel comme nouvelle embauche. Aucun courriel n'est encore envoyé : envoyez pour signature pour lui transmettre son lien.", French["EmployeeAddedNewHire"]);   // LR2-03
     }
 
     /// <summary>B6: once the person opened the poster from their link (their list says done), the owner's side says so and

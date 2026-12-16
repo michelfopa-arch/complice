@@ -65,7 +65,7 @@
                         value="@(Model.PreviewCulture == culture ? Model.OtherCulture : culture)" formnovalidate
                         class="btn btn-link btn-sm p-0">@(Model.PreviewCulture == culture ? T["PreviewInOther"] : T["PreviewInPage"])</button>
             </div>
-            <partial name="_PolicyDocument" model="Model.Preview" />
+            <partial name="_PolicyDocument" model="Model.Preview" view-data="@(new ViewDataDictionary(ViewData) { ["DocumentCulture"] = Model.PreviewCulture })" />
         </div>
         </details>
         <p class="small text-muted mt-2">@T["PolicyDisclaimer"]</p>

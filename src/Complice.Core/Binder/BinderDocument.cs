@@ -461,8 +461,8 @@ public static class BinderDocument
     };
 
     private static IContainer HeaderCell(IContainer container) =>
-        container.BorderBottom(1).BorderColor(Muted).PaddingVertical(4).PaddingRight(6);
+        container.BorderBottom(1).BorderColor(Muted).PaddingVertical(4).PaddingRight(10);
 
     private static IContainer Cell(IContainer container) =>
-        container.BorderBottom(0.5f).BorderColor(Rule).PaddingVertical(5).PaddingRight(6);
+        container.BorderBottom(0.5f).BorderColor(Rule).PaddingVertical(5).PaddingRight(10);
 }

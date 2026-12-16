@@ -86,7 +86,7 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
     }
 
     /// <summary>RFC 4180 CSV. Dates in UTC as yyyy-MM-dd HH:mm:ss. Text that a spreadsheet would run as a formula
-    /// (starting with = + - @) gets a leading apostrophe.</summary>
+    /// (starting with = + - @, a tab or a carriage return, OWASP CSV injection) gets a leading apostrophe.</summary>
     internal static string Csv(ExportTable table)
     {
         var csv = new StringBuilder();
@@ -106,7 +106,7 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
         DateTimeOffset d => d.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
         bool b => b ? "true" : "false",
         IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
-        string s when s.Length > 0 && s[0] is '=' or '+' or '-' or '@' => "'" + s,
+        string s when s.Length > 0 && s[0] is '=' or '+' or '-' or '@' or '\t' or '\r' => "'" + s,
         _ => value.ToString() ?? "",
     };
 
