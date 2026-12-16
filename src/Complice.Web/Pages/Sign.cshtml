@@ -205,7 +205,7 @@
                                 @* NH-14: short, the full list is just below. *@
                                 <span class="small text-success" data-just-signed title="@signedNow.Title(culture)"><icon name="check2-circle" />@T["SignJustSignedShort", Model.Position - 1]</span>
                             }
-                            <span class="small sign-list-toggle">@T["SignListTitle", all.Count]</span>
+                            <span class="small sign-list-toggle">@(all.Count == 1 ? T["SignListTitleOne"] : T["SignListTitle", all.Count])</span>
                         </summary>
                         <ol class="small mt-2 mb-0 ps-3">
                             @foreach (var policy in all)
@@ -259,7 +259,7 @@
                 @if (Model.Questions.Count > 0)
                 {
                     @* NH-01: after a refused try the page opens here, with the message at the top of the quiz and the focus on it. *@
-                    <fieldset class="mb-4" id="quiz" data-scroll-on-load="@(Model.FocusOn == "quiz" ? "" : null)">
+                    <fieldset class="mb-4" id="quiz" scroll-on-load="@(Model.FocusOn == "quiz")">
                         <legend class="h6">@T["SignQuizTitle"]</legend>
                         @if (Model.FocusOn == "quiz")
                         {
@@ -269,7 +269,7 @@
                         }
                         else
                         {
-                            <p class="small text-muted">@T["SignQuizIntro"]</p>
+                            <p class="small text-muted">@T["SignQuizIntro", Model.Questions.Count]</p>
                         }
                         @for (var i = 0; i < Model.Questions.Count; i++)
                         {
@@ -294,17 +294,17 @@
                         }
                     </fieldset>
                 }
-                <div class="form-check mb-3" data-scroll-on-load="@(Model.FocusOn == "confirm" ? "" : null)">
+                <div class="form-check mb-3" scroll-on-load="@(Model.FocusOn == "confirm")">
                     <input asp-for="Confirmed" class="form-check-input" type="checkbox" />
                     <label asp-for="Confirmed" class="form-check-label">@T["SignConfirmLabel"]</label>
-                    <span asp-validation-for="Confirmed" class="text-danger small d-block" data-focus-on-load="@(Model.FocusOn == "confirm" ? "" : null)"></span>
+                    <span asp-validation-for="Confirmed" class="text-danger small d-block" focus-on-load="@(Model.FocusOn == "confirm")"></span>
                 </div>
                 @* NH-05: the box starts empty (on a later policy of this link, with what this person typed before); the
                    person types their own name. No autofill: on a shared tablet it would offer someone else's name. *@
-                <div class="mb-3" data-scroll-on-load="@(Model.FocusOn == "name" ? "" : null)">
+                <div class="mb-3" scroll-on-load="@(Model.FocusOn == "name")">
                     <label asp-for="TypedName" class="form-label">@T["SignNameLabel"]</label>
                     <input asp-for="TypedName" class="form-control form-control-lg" maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" />
-                    <span asp-validation-for="TypedName" class="text-danger small" data-focus-on-load="@(Model.FocusOn == "name" && !Model.NameDiffers ? "" : null)"></span>
+                    <span asp-validation-for="TypedName" class="text-danger small" focus-on-load="@(Model.FocusOn == "name" && !Model.NameDiffers)"></span>
                     @if (Model.NameDiffers)
                     {
                         <div class="alert alert-warning small mt-2 mb-0" role="alert" data-name-differs data-focus-on-load>@T["SignNameDiffers", link.FullName, link.LegalName]</div>

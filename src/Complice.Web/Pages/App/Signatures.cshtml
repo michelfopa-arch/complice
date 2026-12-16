@@ -87,9 +87,22 @@
     }
 }
 
-<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+@* Simplify review 2026-12-16 (change 8): back to the dashboard when the owner came from its checklist. *@
+@if (Model.FromDashboard)
+{
+    <p><a asp-page="/App/Index" asp-route-culture="@culture" data-back-dashboard>← @T["DashboardTitle"]</a></p>
+}
+else
+{
+    <p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+}
 <h1 class="h3">@T["SignaturesByPersonTitle"]</h1>
 <p class="text-muted">@T["SignaturesByPersonIntro"]</p>
+@if (Model.People.Count > 0)
+{
+    @* Simplification 11: the read-only "Who has not signed" list is this page's print view for an inspection. *@
+    <p class="small"><a asp-page="/App/Unsigned" asp-route-culture="@culture" data-print-unsigned><icon name="printer" class="me-1" />@T["UnsignedPrintLink"]</a></p>
+}
 @if (Model.Message is { } message)
 {
     <div class="alert alert-success" role="status">@message</div>
@@ -109,7 +122,6 @@ else
     {
         <section class="mb-4" aria-labelledby="by-email-title">
             <h2 class="h5" id="by-email-title">@T["SignaturesByEmailTitle", Model.WithEmail.Count()]</h2>
-            <p class="small text-muted">@T["SignaturesByEmailHint"]</p>
             <p class="small text-muted" data-staff-reminders>
                 @(Model.StaffRemindersOn ? T["StaffRemindersOnNote"] : T["StaffRemindersOffNote"])
                 <a asp-page="/App/Business" asp-route-culture="@culture" asp-fragment="staff-reminders">@T["StaffRemindersChange"]</a>
@@ -135,12 +147,16 @@ else
                             {
                                 <span data-reminded>· @T["PersonRemindedOn", OntarioClock.FromUtc(reminded).ToLongText(), person.Reminders]</span>
                             }
-                            <form method="post" asp-page-handler="Remind" asp-route-culture="@culture" asp-fragment="person-@person.EmployeeId" class="d-inline ms-1">
-                                <input type="hidden" name="EmployeeId" value="@person.EmployeeId" />
-                                <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
-                                <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" data-remind
-                                        aria-label="@T["PersonRemindLabel", person.FullName]">@T["PersonRemindButton"]</button>
-                            </form>
+                            @if (person.LastEmailedUtc is not null)
+                            {
+                                @* Change 8: "Remind" only once a link was emailed. *@
+                                <form method="post" asp-page-handler="Remind" asp-route-culture="@culture" asp-fragment="person-@person.EmployeeId" class="d-inline ms-1">
+                                    <input type="hidden" name="EmployeeId" value="@person.EmployeeId" />
+                                    <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
+                                    <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" data-remind
+                                            aria-label="@T["PersonRemindLabel", person.FullName]">@T["PersonRemindButton"]</button>
+                                </form>
+                            }
                             <details class="mt-1">
                                 <summary>@T["PersonPoliciesSummary"]</summary>
                                 <span>@Titles(person)</span>
@@ -153,7 +169,7 @@ else
                     </li>
                 }
             </ul>
-            <form method="post" asp-page-handler="Send" asp-route-culture="@culture" id="send-form">
+            <form method="post" asp-page-handler="Send" asp-route-culture="@culture" asp-route-from="@(Model.FromDashboard ? "dashboard" : null)" id="send-form">
                 <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
                 <button type="submit" class="btn text-white bg-brand"><icon name="send" />@T["SendAllConfirm"]</button>
                 <p class="small text-muted mt-1 mb-0">@T["SendAllConfirmHint"]</p>

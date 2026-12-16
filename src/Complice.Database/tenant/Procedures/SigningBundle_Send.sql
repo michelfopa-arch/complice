@@ -1,6 +1,9 @@
 -- Emails each person one link for every policy they have to sign (roadmap #87, AD-9), and queues the emails.
 -- Replaces the one-policy requests: the link covers what is pending when it is opened (tenant.fn_PendingSignatures).
--- @RequestsJson: [{"employeeId":1,"tokenHash":"<64 hex>","subject":"...","html":"...","text":"..."}].
+-- @RequestsJson: [{"employeeId":1,"tokenHash":"<64 hex>","subject":"...","html":"...","text":"...","isPack":false}].
+-- isPack (simplify review 2026-12-16, change 3): the email is a new hire's pack (their rights, then the policies), the
+-- only way a pack is sent: records 'pack_sent' for today, and in Ontario 'esa_poster_link' too (the email links to the
+-- poster; the owner confirms later that it was given, NH-04).
 -- Skips people who are archived, have no email, belong to another business, or have nothing pending; with
 -- @AdoptedPolicyId (the policy page's button), people who have nothing pending for that policy.
 -- Earlier unused emailed links of the same people stop working (links shown to the owner keep working).
@@ -35,12 +38,12 @@ BEGIN
     DECLARE @Request TABLE
     (
         [EmployeeId] INT PRIMARY KEY, [Email] NVARCHAR(256), [TokenHash] BINARY(32),
-        [Subject] NVARCHAR(400), [HtmlBody] NVARCHAR(MAX), [TextBody] NVARCHAR(MAX)
+        [Subject] NVARCHAR(400), [HtmlBody] NVARCHAR(MAX), [TextBody] NVARCHAR(MAX), [IsPack] BIT
     );
     INSERT INTO @Request
-    SELECT r.[employeeId], e.[Email], CONVERT(BINARY(32), r.[tokenHash], 2), r.[subject], r.[html], r.[text]
+    SELECT r.[employeeId], e.[Email], CONVERT(BINARY(32), r.[tokenHash], 2), r.[subject], r.[html], r.[text], ISNULL(r.[isPack], 0)
     FROM OPENJSON(@RequestsJson) WITH
-        ([employeeId] INT, [tokenHash] CHAR(64), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX)) r
+        ([employeeId] INT, [tokenHash] CHAR(64), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX), [isPack] BIT) r
     JOIN [tenant].[Employee] e ON e.[EmployeeId] = r.[employeeId] AND e.[TenantId] = @TenantId
     WHERE e.[IsArchived] = 0 AND e.[Email] IS NOT NULL
       AND EXISTS (SELECT 1 FROM @Pending p
@@ -66,6 +69,13 @@ BEGIN
     INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
     SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId), (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
     FROM @Request;
+
+    INSERT INTO [tenant].[NewHireStep] ([TenantId], [EmployeeId], [StepCode], [DoneOn], [RecordedByUserId])
+    SELECT @TenantId, r.[EmployeeId], s.[StepCode], [rules].[fn_Today](), @ActorUserId
+    FROM @Request r
+    CROSS JOIN (VALUES ('pack_sent'), ('esa_poster_link')) s ([StepCode])
+    WHERE r.[IsPack] = 1
+      AND (s.[StepCode] = 'pack_sent' OR EXISTS (SELECT 1 FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [JurisdictionCode] = 'ON'));
 
     -- Roadmap #93: one journal entry per person, with the number of policies the link covers.
     DECLARE @EmployeeId INT, @LogDetail NVARCHAR(400);

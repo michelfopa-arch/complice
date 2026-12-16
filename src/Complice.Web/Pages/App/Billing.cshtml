@@ -6,6 +6,10 @@
     var plan = Model.Plan;
     var culture = Model.Culture;
     var offer = Model.PlanToOffer;
+    // Simplification 14: when the subscribe form is shown, its one terms box also covers the policies bought once
+    // (their buttons submit that form to the Buy handler), so the notice is read once, above both choices.
+    var oneTermsBox = Model.PaymentsReady && plan.Access != Access.Paid
+        && !(plan.CoveredBy is not null && plan.Status is not ("active" or "trialing" or "past_due"));
 }
 
 <p><a asp-page="/App/Index" asp-route-culture="@culture">← @T["BackToDashboard"]</a></p>
@@ -82,13 +86,13 @@
             </ul>
             @if (Model.PaymentsReady)
             {
-                <form method="post" asp-page-handler="Checkout" asp-route-culture="@culture">
+                <form method="post" asp-page-handler="Checkout" asp-route-culture="@culture" id="purchase">
+                    <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Subscribe)" />
                     <fieldset class="mb-3">
                         <legend class="small fw-semibold mb-1">@T["BillingIntervalLegend"]</legend>
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-month" value="month" checked /><label class="form-check-label" for="interval-month">@T["BillingMonthly", Model.Price(offer)]</label></div>
                         <div class="form-check"><input class="form-check-input" type="radio" name="interval" id="interval-year" value="year" /><label class="form-check-label" for="interval-year">@T["BillingYearly", Model.Price(offer, BillingIntervals.Year)]</label></div>
                     </fieldset>
-                    <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Subscribe)" />
                     <button type="submit" class="btn text-white bg-brand">@T["BillingSubscribe", T["PlanName_" + offer]]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">@T["BillingSecure"]</p>
@@ -123,9 +127,15 @@
         }
         else
         {
-            @* One form, one terms box: each button sends its policy code; "every policy" sends none. *@
+            @* One terms box: each button sends its policy code; "every policy" sends none. With the subscribe form
+               on the page, the buttons submit it (form="purchase") to the Buy handler, under its terms box. *@
+            var buyForm = oneTermsBox ? "purchase" : null;
+            var buyAction = oneTermsBox ? Url.Page("/App/Billing", "Buy", new { culture }) : null;
             <form method="post" asp-page-handler="Buy" asp-route-culture="@culture">
-                <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Once)" />
+                @if (!oneTermsBox)
+                {
+                    <partial name="_PurchaseTerms" model="Model.TermsBox(BillingModel.Once)" />
+                }
                 <ul class="list-group mb-3">
                     @foreach (var policy in Model.ToBuy)
                     {
@@ -137,7 +147,7 @@
                                     <span class="small text-danger-emphasis d-block">@T["PolicyRequired"]</span>
                                 }
                             </span>
-                            <button type="submit" name="code" value="@policy.TemplateCode" class="btn btn-sm btn-outline-secondary">
+                            <button type="submit" name="code" value="@policy.TemplateCode" form="@buyForm" formaction="@buyAction" class="btn btn-sm btn-outline-secondary">
                                 @T[policy.BoughtUpdatesUntil is null ? "OnceBuy" : "OnceBuyAgain", T["PriceOnePolicy"]]
                             </button>
                         </li>
@@ -145,7 +155,7 @@
                 </ul>
                 @if (Model.OfferAll)
                 {
-                    <button type="submit" class="btn text-white bg-brand">@T["OnceAll", Model.Policies.Count, T["PriceAllPolicies"]]</button>
+                    <button type="submit" form="@buyForm" formaction="@buyAction" class="btn text-white bg-brand">@T["OnceAll", Model.Policies.Count, T["PriceAllPolicies"]]</button>
                     <p class="small text-muted mt-2 mb-0">@T["OnceAllHint"]</p>
                 }
             </form>

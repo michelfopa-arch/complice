@@ -27,13 +27,14 @@
                 }
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-            <p class="small text-muted">@T["PolicyFormIntro"]</p>
-            @* QT-12: the hint about the EN and FR boxes once, above the form, not under every box. *@
-            @if (template.Fields.Any(f => f.IsTranslatable && f.IsRequired))
-            {
-                <p class="small text-muted" data-translate-hint>@T["TranslateHintOnce"]</p>
-                ViewData["TranslateHintAbove"] = true;
-            }
+            @* QT-12: the hint about the EN and FR boxes once, above the form, not under every box. Simplify review
+               2026-12-16 (change 7): one line for both. *@
+            @{ var translateHint = template.Fields.Any(f => f.IsTranslatable && f.IsRequired); }
+            <p class="small text-muted" data-form-intro>@T["PolicyFormIntro"]@if (translateHint)
+                {
+                    <span data-translate-hint> @T["TranslateHintOnce"]</span>
+                    ViewData["TranslateHintAbove"] = true;
+                }</p>
             @* Roadmap #87: when the form was first shown, to measure the time to adopt (kept through previews). *@
             <input type="hidden" name="FormOpenedUtc" value="@(Model.FormOpenedUtc?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture))" />
             @foreach (var field in template.Fields)
@@ -53,6 +54,10 @@
     </div>
     <div class="col-lg-8">
         <partial name="_TemplateNotice" model="template.ObligationCode" />
+        @* Simplify review 2026-12-16 (change 5): on a phone the whole policy folds under "See the whole policy" (page.js),
+           so Adopt is seen next to the fields; a preview asked for opens unfolded. *@
+        <details class="policy-preview" open data-fold-on-phone="@(Model.PreviewIn is null ? "true" : "false")">
+        <summary class="d-lg-none btn btn-outline-secondary w-100 mb-2">@T["PolicySeeWhole"]</summary>
         <div class="border rounded p-4 bg-white">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
                 <div class="small text-muted text-uppercase">@T["PreviewTitle"]@(Model.PreviewCulture != culture ? $" · {T["PreviewOtherLanguage"]}" : "")</div>
@@ -62,6 +67,7 @@
             </div>
             <partial name="_PolicyDocument" model="Model.Preview" />
         </div>
+        </details>
         <p class="small text-muted mt-2">@T["PolicyDisclaimer"]</p>
     </div>
 </div>

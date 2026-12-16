@@ -25,13 +25,13 @@ INSERT INTO @QcQuestion VALUES
 ('harassment_policy', 'sexual', 30,
     N'A coworker keeps sending you jokes of a sexual nature by text message. Is that covered by the policy?',
     N'Une ou un collègue vous envoie sans cesse des blagues à caractère sexuel par texto. Est-ce visé par la politique?',
-    N'See "Conduct of a sexual nature": jokes and messages of a sexual nature are never tolerated, including by text message.',
-    N'Voir « Conduites à caractère sexuel » : les blagues et les messages à caractère sexuel ne sont jamais tolérés, y compris par texto.'),
+    N'See "Appendix 1 – Recognizing psychological or sexual harassment": jokes and messages of a sexual nature are never tolerated, including by text message.',
+    N'Voir « Annexe 1 – Reconnaître le harcèlement psychologique ou sexuel » : les blagues et les messages à caractère sexuel ne sont jamais tolérés, y compris par texto.'),
 ('harassment_policy', 'reprisal', 40,
     N'Can you be punished for making a complaint in good faith?',
     N'Pouvez-vous subir une sanction pour avoir fait une plainte de bonne foi?',
-    N'See "Protecting the people involved": no one suffers reprisals for a complaint or a report made in good faith.',
-    N'Voir « Protection des personnes concernées » : personne ne subit de représailles pour une plainte ou un signalement fait de bonne foi.');
+    N'See "Our commitments when a situation is reported": no one suffers reprisals for a complaint or a report made in good faith.',
+    N'Voir « Nos engagements quand une situation nous est signalée » : personne ne subit de représailles pour une plainte ou un signalement fait de bonne foi.');
 
 INSERT INTO @QcChoice VALUES
 ('harassment_policy', 'alternate', 'a', N'Say nothing', N'Ne rien dire', 0),

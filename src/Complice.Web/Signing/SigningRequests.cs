@@ -37,7 +37,7 @@ public sealed record SheetPolicy(string TemplateCode, TemplateVersion Version, A
 /// Builds the per-person "read and sign" emails (roadmap #87): one email and one link per person, listing what they
 /// have to sign (tenant.fn_PendingSignatures). The tokens stay here; only their hashes reach the database.
 /// </summary>
-public sealed class SigningRequests(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, IStringLocalizer<SharedResource> t)
+public sealed class SigningRequests(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, NewHireData newHires, IStringLocalizer<SharedResource> t)
 {
     /// <summary>The policies in force, in the list's order, with their title and reading time in each language.</summary>
     public async Task<IReadOnlyDictionary<int, PolicyToRead>> PoliciesAsync(int tenantId, string jurisdictionCode, CancellationToken cancellationToken = default)
@@ -85,6 +85,8 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
     /// <paramref name="linkFor"/> makes the address of the signing page from the employee's language and the token.
     /// <paramref name="onlyPeople"/>: only these employees (the people checked on "Signatures by person").
     /// <paramref name="kind"/>: a request from the owner, an automatic reminder or a renewed link (slice G).
+    /// Simplify review 2026-12-16 (change 3): the owner's request to a new hire whose link opens on their rights
+    /// (<see cref="SigningBundle.ShowsRights"/>) is their new-hire pack email, the only way a pack is sent.
     /// </summary>
     public async Task<IReadOnlyList<SignatureRequest>> BuildAsync(
         int tenantId, string jurisdictionCode, string businessName, Func<string, string, string> linkFor, int? onlyForPolicy = null,
@@ -95,6 +97,12 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
         var pending = await employees.PendingAsync(tenantId, cancellationToken);
         if (!pending.Any(p => people.ContainsKey(p.EmployeeId))) return [];
         var toRead = await PoliciesAsync(tenantId, jurisdictionCode, cancellationToken);
+        var today = OntarioClock.Today;
+        var packFor = kind == SigningEmailKind.Request
+            ? (await newHires.ListAsync(tenantId, null, cancellationToken))
+                .Where(h => NewHireData.IsNewHire(h) && today <= DateOnly.FromDateTime(h.StartedOn).AddDays(NewHireData.EsaPosterDays))
+                .ToDictionary(h => h.EmployeeId)
+            : [];
 
         var requests = new List<SignatureRequest>();
         foreach (var person in pending.GroupBy(p => p.EmployeeId))
@@ -107,9 +115,14 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
 
             var language = employee.PreferredCulture;
             var token = LoginCodes.GenerateLinkToken();
-            var (subject, html, text) = SigningBundleEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName,
-                list.Select(p => p.Title(language)).ToList(), list.Sum(p => p.Minutes(language)), linkFor(language, token), kind);
-            requests.Add(new SignatureRequest(employee.EmployeeId, token, subject, html, text));
+            var titles = list.Select(p => p.Title(language)).ToList();
+            var isPack = packFor.TryGetValue(employee.EmployeeId, out var hire);
+            var (subject, html, text) = isPack
+                ? NewHirePackEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName, titles, linkFor(language, token),
+                    DateOnly.FromDateTime(hire!.StartedOn))
+                : SigningBundleEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName,
+                    titles, list.Sum(p => p.Minutes(language)), linkFor(language, token), kind);
+            requests.Add(new SignatureRequest(employee.EmployeeId, token, subject, html, text, isPack));
         }
         return requests;
     }

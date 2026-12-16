@@ -1,0 +1,25 @@
+@page "/other-province"
+@model Complice.Web.Pages.OtherProvinceModel
+@{
+    ViewData["Title"] = T["OtherProvinceTitle_" + Model.To];
+    ViewData["NoIndex"] = true;
+    var culture = Cultures.Current(ViewContext.HttpContext);
+}
+
+@* Each province has its own site (ProvinceSite): the business's pages open only on its own. *@
+<div class="row justify-content-center" data-other-province="@Model.To">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+        <p>@T["OtherProvinceText"]</p>
+        @if (Model.Target is { } target)
+        {
+            <p><a href="@target" class="btn text-white bg-brand" data-other-province-continue>@T["OtherProvinceContinue", Model.Host!]</a></p>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form method="post" asp-page="/Account/SignOut" asp-route-culture="@culture">
+                <button type="submit" class="btn btn-link px-0">@T["NavSignOut"]</button>
+            </form>
+        }
+    </div>
+</div>

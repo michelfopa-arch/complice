@@ -58,7 +58,8 @@ public enum SignatureActionStatus { Done, PolicyNotInForce, EmployeeInvalid, Alr
 public sealed record SignatureSummary(int Expected, int Signed);
 
 /// <summary>One email to send with a per-person signing link (roadmap #87). The token itself never reaches the database.</summary>
-public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody);
+/// <param name="IsPack">The email is a new hire's pack (simplify review 2026-12-16, change 3): sending it records the pack as sent.</param>
+public sealed record SignatureRequest(int EmployeeId, string Token, string Subject, string HtmlBody, string TextBody, bool IsPack = false);
 
 /// <summary>A short note to the business's owners in one language (roadmap #87): someone without an email address
 /// asked for a new signing link.</summary>
@@ -295,6 +296,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             subject = r.Subject,
             html = r.HtmlBody,
             text = r.TextBody,
+            isPack = r.IsPack,
         }));
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try

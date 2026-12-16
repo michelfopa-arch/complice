@@ -35,11 +35,9 @@ public class QaRound2Tests
     {
         var model = Web("Pages", "App", "Employees.cshtml.cs");
         Assert.DoesNotContain("StartedOn = OntarioClock.Today", model);
-        Assert.Contains("requireStartedOn: isNewHire", model);   // roadmap #87: required for a new hire; optional for someone already working here
-        Assert.Contains("t[\"StartedOnRequired\"]", model);
-        Assert.Contains("[\"RequireStartedOn\"] = true", Web("Pages", "App", "Employees.cshtml"));
-        Assert.DoesNotContain("RequireStartedOn", Web("Pages", "App", "Employee.cshtml"));   // editing: a person imported without a date can be saved
-        Assert.Contains("required=\"@requireStart\"", Web("Pages", "App", "_EmployeeFields.cshtml"));
+        // Simplify review 2026-12-16 (change 2): the first day decides who is a new hire, and stays optional.
+        Assert.Contains("var isNewHire = StartedOn is { } firstDay && firstDay >= OntarioClock.Today.AddDays(-NewHireData.NewHireWindowDays);", model);
+        Assert.DoesNotContain("required=", Web("Pages", "App", "_EmployeeFields.cshtml").Split("id=\"StartedOn\"")[1].Split("/>")[0]);
     }
 
     /// <summary>QA2-004: 0 and 1 take the singular in French, and "1 policy" in English.</summary>
@@ -49,7 +47,7 @@ public class QaRound2Tests
         Assert.Equal("1 sur 5 a signé", TextFormat.Format(French["SignaturesCount"], [1, 5], Fr, Fr));
         Assert.Equal("3 sur 5 ont signé", TextFormat.Format(French["SignaturesCount"], [3, 5], Fr, Fr));
         Assert.Equal("1 sur 4 terminée", TextFormat.Format(French["ChecklistProgress"], [1, 4], Fr, Fr));
-        Assert.Equal("0 sur 7 notée comme affichée", TextFormat.Format(French["PostersProgress"], [0, 7], Fr, Fr));
+        Assert.Equal("Affichage noté\u00a0: 0 sur 7", TextFormat.Format(French["PostersProgress"], [0, 7], Fr, Fr));
         Assert.Equal("0 of 1 policy signed", TextFormat.Format(English["SignedCountLabel"], [0, 1], En, En));
         Assert.Equal("2 of 3 policies signed", TextFormat.Format(English["SignedCountLabel"], [2, 3], En, En));
     }
@@ -115,7 +113,6 @@ public class QaRound2Tests
         Assert.Contains("NewHirePackHintAllSigned", Web("Pages", "App", "Employee.cshtml"));   // NH-12: all signed is not "no policy"
         Assert.DoesNotContain("{0}", English["NewHirePackHintNoPolicy"] + French["NewHirePackHintNoPolicy"]);
         Assert.DoesNotContain("CNESST", English["NewHirePackHintNoPolicy"] + French["NewHirePackHintNoPolicy"]);
-        Assert.Contains("CNESST", English["NewHirePackHintNoPolicyQuebec"] + French["NewHirePackHintNoPolicyQuebec"]);
     }
 
     /// <summary>QA2-020: "toutes les politiques" takes "les"; Plus says it has the same features as Essentials.</summary>

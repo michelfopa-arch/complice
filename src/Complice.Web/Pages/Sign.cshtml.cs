@@ -86,6 +86,8 @@ public partial class SignModel(
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         await LoadAsync(PolicyId, cancellationToken);
+        // A signing link opens only on its business's province site (ProvinceSite): the same address there.
+        if (Link is not null && ProvinceSite.OtherSiteUrl(HttpContext, Link.JurisdictionCode) is { } site) return Redirect(site);
         if (await PackPageAsync(cancellationToken) is { } pack) return pack;
         // NH-05: the box starts empty: the person types their own name. On a later policy of the same link it starts with
         // what this person typed on the earlier one; never with the name the owner entered.

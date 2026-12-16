@@ -47,6 +47,9 @@ public class PolicyDocumentModel(
     public TemplateVersion? Version { get; private set; }
     public bool IsOutdated { get; private set; }
     public bool JustAdopted { get; private set; }
+    /// <summary>Simplify review 2026-12-16 (change 9): after a policy is adopted, the optional "How did you hear about
+    /// Complice?" while the business has not answered it.</summary>
+    public bool AskHeardFrom { get; private set; }
     public int? JustRequested { get; private set; }
     public string? Message { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
@@ -78,9 +81,22 @@ public class PolicyDocumentModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         JustAdopted = TempData[PolicyModel.AdoptedKey] is true;
+        if (JustAdopted) AskHeardFrom = await business.HeardFromAsync(UserClaims.TenantId(User)!.Value, cancellationToken: cancellationToken);
         JustRequested = TempData[RequestedKey] as int?;
         Message = TempData[MessageKey] as string;
         return Page();
+    }
+
+    /// <summary>Records the optional "How did you hear about Complice?" (change 9), once.</summary>
+    public async Task<IActionResult> OnPostHeardFromAsync(string? heardFrom, CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (Complice.Core.Tenants.HeardFrom.Clean(heardFrom) is not null)
+        {
+            await business.HeardFromAsync(tenantId, heardFrom, cancellationToken);
+            TempData[MessageKey] = t["HeardFromThanks"].Value;
+        }
+        return RedirectToPage(new { culture = Culture, code = Code });
     }
 
     public async Task<IActionResult> OnPostRequestSignaturesAsync(CancellationToken cancellationToken)

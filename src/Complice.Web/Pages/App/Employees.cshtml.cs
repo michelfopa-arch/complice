@@ -16,11 +16,6 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     [BindProperty] public string? JobTitle { get; set; }
     [BindProperty] public string? Language { get; set; } = "en";
     [BindProperty] public DateOnly? StartedOn { get; set; }
-    /// <summary>
-    /// Roadmap #87: "existing" (already working here: never a new hire, the date is optional and may be approximate) or
-    /// "new" (a new hire: the first day is required).
-    /// </summary>
-    [BindProperty] public string? Hire { get; set; }
     [BindProperty(SupportsGet = true)] public bool ShowArchived { get; set; }
 
     public IReadOnlyList<Employee> Employees { get; private set; } = [];
@@ -35,7 +30,6 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     private const string AddedNameKey = "EmployeeAddedName";
     private const string AddedNewHireKey = "EmployeeAddedNewHire";
     private const string AddedEmailKey = "EmployeeAddedEmail";
-    private const string LastHireKey = "EmployeeLastHire";
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
@@ -44,10 +38,6 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         // QA2-001: the first day is left empty and asked for. Today would make someone on staff for years a late new hire.
         StartedOn = null;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
-        // QT-01: the choice made for the person just added stays for the next one. NH-10: on a first visit neither is
-        // chosen (defaulting to "already working here" made every new hire a change); a first day in the future picks
-        // "a new hire" (page.js, and on the server when the form comes without a choice).
-        Hire = TempData[LastHireKey] as string is ("new" or "existing") and var last ? last : null;
         if (TempData[AddedIdKey] is int addedId && TempData[AddedNameKey] is string addedName)
             JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true, TempData[AddedEmailKey] is true);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
@@ -60,23 +50,20 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
 
-        if (string.IsNullOrEmpty(Hire) && StartedOn > OntarioClock.Today) Hire = "new";   // NH-10: a first day still to come is a new hire
-        if (Hire is not ("existing" or "new")) ModelState.AddModelError(nameof(Hire), t["HireKindRequired"]);
-        var isNewHire = Hire == "new";
-        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken,
-            requireStartedOn: isNewHire, addedAsNewHire: isNewHire);
+        // Simplify review 2026-12-16 (change 2): no "already working here / new hire" question. The first day decides, as
+        // NewHireData.IsNewHire does: a day still to come, or within the last 30 days, is a new hire. No date: not a new hire.
+        var isNewHire = StartedOn is { } firstDay && firstDay >= OntarioClock.Today.AddDays(-NewHireData.NewHireWindowDays);
+        var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken);
         if (result is null)
         {
             Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
             return Page();
         }
-        // QT-04: back to the list, which confirms and links to their page (where a new hire's pack is sent), with the
-        // form ready for the next person and the same choice of "already working here / new hire".
+        // QT-04: back to the list, which confirms and links to their page, with the form ready for the next person.
         TempData[AddedIdKey] = result.Value;
         TempData[AddedNameKey] = FullName!.Trim();
         TempData[AddedNewHireKey] = isNewHire;
         TempData[AddedEmailKey] = !string.IsNullOrWhiteSpace(Email);
-        TempData[LastHireKey] = Hire;
         return RedirectToPage(new { culture = Culture });
     }
 
@@ -94,13 +81,10 @@ public static class EmployeeForm
     public static async Task<int?> SaveAsync(
         PageModel page, EmployeeData employees, IStringLocalizer<SharedResource> t, int tenantId, int? employeeId,
         string? fullName, string? email, string? jobTitle, string? language, DateOnly? startedOn, CancellationToken cancellationToken,
-        bool requireStartedOn = false, bool? addedAsNewHire = null)
+        bool? addedAsNewHire = null)
     {
         var name = fullName?.Trim() ?? "";
         if (name.Length == 0) page.ModelState.AddModelError("FullName", t["NameRequired"]);
-        // Adding someone asks for their first day (QA2-001): it decides whether they are a new hire (the 30-day rule).
-        // Editing does not, so a person imported without a date can still be saved.
-        if (requireStartedOn && startedOn is null) page.ModelState.AddModelError("StartedOn", t["StartedOnRequired"]);
 
         string? normalized = null;
         if (!string.IsNullOrWhiteSpace(email))

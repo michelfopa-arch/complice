@@ -112,6 +112,8 @@ public class ProvinceWordingTests
         "NewHireStepHint_esa_poster", "PersonSheetPoster", "SignRightsText",
         // Roadmap 103: the "Your rights" step of a new hire's checklist in Ontario (Québec has its own text, SignRightsTextQuebec).
         "PackRightsWhy",
+        // The other-province page: names the business's own province, on purpose, on either site (ProvinceSite).
+        "OtherProvinceTitle_ON",
     ];
 
     private static string Resources()

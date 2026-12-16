@@ -111,6 +111,9 @@
   <data name="WhyWeAsk" xml:space="preserve">
     <value>Pourquoi cette question :</value>
   </data>
+  <data name="WhyWeAskLink" xml:space="preserve">
+    <value>Pourquoi?</value>
+  </data>
   <data name="BusinessCreateButton" xml:space="preserve">
     <value>Continuer</value>
   </data>
@@ -137,6 +140,9 @@
   </data>
   <data name="ObligationsIntro" xml:space="preserve">
     <value>Selon vos réponses. Chacune indique pourquoi elle est dans la liste et renvoie à sa source officielle : vérifiez-la avant d'agir. C'est vous qui décidez quoi faire. Information, et non avis juridique.</value>
+  </data>
+  <data name="DashObligationsWhy" xml:space="preserve">
+    <value>Pourquoi chacune est dans la liste, avec sa source officielle</value>
   </data>
   <data name="SourcesLabel" xml:space="preserve">
     <value>Sources officielles :</value>
@@ -304,7 +310,7 @@
     <value>Politiques</value>
   </data>
   <data name="PoliciesIntro" xml:space="preserve">
-    <value>Remplissez un modèle, relisez-le et adoptez-le. L'adoption d'une politique indique que son obligation est faite.</value>
+    <value>Remplissez, relisez et adoptez. L'adoption marque l'obligation comme faite.</value>
   </data>
   <data name="PolicyRequired" xml:space="preserve">
     <value>Peut s'appliquer selon vos réponses</value>
@@ -327,6 +333,9 @@
   <data name="PolicyFillIn" xml:space="preserve">
     <value>Remplir et adopter</value>
   </data>
+  <data name="PolicyStartHere" xml:space="preserve">
+    <value>Commencez ici</value>
+  </data>
   <data name="PolicyUpdate" xml:space="preserve">
     <value>Modifier ou adopter de nouveau</value>
   </data>
@@ -337,7 +346,7 @@
     <value>Version {0} du modèle</value>
   </data>
   <data name="PolicyFormIntro" xml:space="preserve">
-    <value>Remplissez les espaces, puis cliquez sur Aperçu pour voir la politique avec vos réponses.</value>
+    <value>Remplissez les espaces et adoptez.</value>
   </data>
   <data name="AdoptedOnLabel" xml:space="preserve">
     <value>Date d'adoption</value>
@@ -351,14 +360,17 @@
   <data name="PreviewTitle" xml:space="preserve">
     <value>Aperçu</value>
   </data>
+  <data name="PolicySeeWhole" xml:space="preserve">
+    <value>Voir toute la politique</value>
+  </data>
   <data name="FieldRequired" xml:space="preserve">
     <value>Remplissez ce champ.</value>
   </data>
   <data name="PolicyAdoptedMessage" xml:space="preserve">
-    <value>Politique adoptée. Son obligation est indiquée comme faite.</value>
+    <value>Politique adoptée.</value>
   </data>
   <data name="PostReminder" xml:space="preserve">
-    <value>Affichez-la au travail et assurez-vous que votre personnel sait où la trouver.</value>
+    <value>Affichez-la là où le personnel peut la voir.</value>
   </data>
   <data name="PolicyAdoptedBy" xml:space="preserve">
     <value>Version {0} · adoptée le {1} par {2}</value>
@@ -385,7 +397,7 @@
     <value>Personnel</value>
   </data>
   <data name="EmployeesIntro" xml:space="preserve">
-    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent vos politiques au moyen d'un lien envoyé par courriel ou par texto, d'un code QR ou sur papier, sans compte à créer.</value>
+    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent par lien, code QR ou sur papier, sans compte.</value>
   </data>
   <data name="AddEmployeeTitle" xml:space="preserve">
     <value>Ajouter un membre du personnel</value>
@@ -489,6 +501,9 @@
   <data name="SignaturesKpiNone" xml:space="preserve">
     <value>Aucune politique adoptée pour l'instant</value>
   </data>
+  <data name="SignaturesKpiNoStaff" xml:space="preserve">
+    <value>Aucun membre du personnel pour l'instant</value>
+  </data>
   <data name="SignEmailButton" xml:space="preserve">
     <value>Lire et signer</value>
   </data>
@@ -573,6 +588,9 @@
   <data name="SignListTitle" xml:space="preserve">
     <value>Voir les {0} politiques</value>
   </data>
+  <data name="SignListTitleOne" xml:space="preserve">
+    <value>Voir votre politique</value>
+  </data>
   <data name="SignListSigned" xml:space="preserve">
     <value>Signée</value>
   </data>
@@ -627,8 +645,8 @@
   <data name="DashNewHireStarted" xml:space="preserve">
     <value>a commencé le {0}</value>
   </data>
-  <data name="DashNewHirePackNotSent" xml:space="preserve">
-    <value>trousse non envoyée</value>
+  <data name="DashNewHirePosterOpened" xml:space="preserve">
+    <value>affiche ouverte le {0} : notez comment elle a été remise</value>
   </data>
   <data name="PackDoneEmailSubject" xml:space="preserve">
     <value>{0} a terminé sa trousse d'accueil</value>
@@ -700,13 +718,16 @@
     <value>(page en anglais)</value>
   </data>
   <data name="PackRightsOpenFirst" xml:space="preserve">
-    <value>Ouvrez d'abord l'affiche ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+    <value>L'affiche ne s'est pas encore ouverte. Touchez « Ouvrir l'affiche, puis continuer ».</value>
   </data>
   <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
-    <value>Ouvrez d'abord la page de la CNESST ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+    <value>La page de la CNESST ne s'est pas encore ouverte. Touchez « Ouvrir la page de la CNESST, puis continuer ».</value>
   </data>
-  <data name="PackRightsDoneNext" xml:space="preserve">
-    <value>Terminé, étape suivante</value>
+  <data name="PackRightsOpenContinueQuebec" xml:space="preserve">
+    <value>Ouvrir la page de la CNESST, puis continuer</value>
+  </data>
+  <data name="PackRightsOpenContinue" xml:space="preserve">
+    <value>Ouvrir l'affiche, puis continuer</value>
   </data>
   <data name="PackReceiptStepsTitle" xml:space="preserve">
     <value>Vos étapes d'accueil</value>
@@ -952,7 +973,7 @@
     <value>désactivé</value>
   </data>
   <data name="RemindersHint" xml:space="preserve">
-    <value>Au plus une fois par semaine : échéances et révisions à venir, règles qui ont changé, personnes qui ont des politiques à signer, formations à renouveler et affiches à installer.</value>
+    <value>Une fois par semaine au plus : ce qui est à faire et qui n'a pas signé.</value>
   </data>
   <data name="RemindersTurnOff" xml:space="preserve">
     <value>Désactiver</value>
@@ -1057,7 +1078,7 @@
     <value>Rappels hebdomadaires avant les révisions</value>
   </data>
   <data name="BillingTrial" xml:space="preserve">
-    <value>Essai gratuit, jours restants : {0}</value>
+    <value>Essai gratuit : {0} {0:plural:jour restant|jours restants}</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
     <value>Toutes les fonctionnalités sont accessibles jusqu'au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste d'obligations et une politique.</value>
@@ -2152,7 +2173,7 @@
     <value>Quelques questions avant de signer</value>
   </data>
   <data name="SignQuizIntro" xml:space="preserve">
-    <value>Elles vérifient que les points principaux sont clairs. Si une réponse n&apos;est pas la bonne, vous verrez où la politique l&apos;explique et vous pourrez réessayer.</value>
+    <value>{0} questions rapides. Vous pouvez réessayer.</value>
   </data>
   <data name="SignQuizAnswerAll" xml:space="preserve">
     <value>Répondez à toutes les questions avant de signer.</value>
@@ -2191,7 +2212,7 @@
     <value>Aucune affiche ne s&apos;applique à votre entreprise selon vos réponses.</value>
   </data>
   <data name="PostersProgress" xml:space="preserve">
-    <value>{0} sur {1} {0:plural:notée comme affichée|notées comme affichées}</value>
+    <value>Affichage noté : {0} sur {1}</value>
   </data>
   <data name="PosterPostedOn" xml:space="preserve">
     <value>Affichée depuis le {0}</value>
@@ -2219,9 +2240,6 @@
   </data>
   <data name="PosterTakeDownButton" xml:space="preserve">
     <value>Retirée</value>
-  </data>
-  <data name="PosterRecordTitle" xml:space="preserve">
-    <value>Noter une affiche comme affichée</value>
   </data>
   <data name="PosterLabel" xml:space="preserve">
     <value>Affiche</value>
@@ -2278,13 +2296,10 @@
     <value>Premier jour de travail</value>
   </data>
   <data name="StartedOnHint" xml:space="preserve">
-    <value>Sert à suivre ce qu'il faut remettre à une personne nouvellement embauchée, et pour quand.</value>
+    <value>Indique qui est une nouvelle embauche. Une date approximative suffit.</value>
   </data>
   <data name="StartedOnInvalid" xml:space="preserve">
     <value>Entrez un premier jour postérieur à 1950 et à moins d'un an d'aujourd'hui.</value>
-  </data>
-  <data name="StartedOnRequired" xml:space="preserve">
-    <value>Entrez le premier jour de travail de la personne : il indique si elle vient d'être embauchée.</value>
   </data>
   <data name="NewHireTitle" xml:space="preserve">
     <value>Nouvelle embauche</value>
@@ -2305,13 +2320,7 @@
     <value>Renseignements écrits sur l'emploi</value>
   </data>
   <data name="NewHireStepHint_esa_poster" xml:space="preserve">
-    <value>La Loi de 2000 sur les normes d'emploi (art. 2, par. 5 et 7) prévoit que l'employeur remet à chaque personne employée une copie de la plus récente affiche sur les normes d'emploi dans les 30 jours suivant le début de son emploi. Le guide de l'Ontario mentionne une copie imprimée, une pièce jointe à un courriel ou un lien vers l'affiche, à certaines conditions (accès à un appareil et à une imprimante). Source :</value>
-  </data>
-  <data name="NewHirePosterPathEmail" xml:space="preserve">
-    <value>Le courriel de la trousse contient le lien vers l'affiche en PDF. L'envoi ne la note pas comme remise : notez-la ci-dessous une fois remise.</value>
-  </data>
-  <data name="NewHirePosterPathNoEmail" xml:space="preserve">
-    <value>Sans adresse courriel : le lien de signature et le code QR présentent d'abord l'affiche, et l'ensemble imprimé commence par son lien et son code QR. Notez ci-dessous comment elle a été remise.</value>
+    <value>La Loi de 2000 sur les normes d'emploi (art. 2, par. 5 et 7) prévoit que l'employeur remet à chaque personne employée une copie de la plus récente affiche sur les normes d'emploi dans les 30 jours suivant le début de son emploi. Source :</value>
   </data>
   <data name="NewHirePosterEmailedOn" xml:space="preserve">
     <value>Affiche envoyée par courriel le {0} (lien vers l'affiche en PDF)</value>
@@ -2319,8 +2328,11 @@
   <data name="NewHirePosterOpenedOn" xml:space="preserve">
     <value>Ouverte depuis la page de signature le {0}</value>
   </data>
+  <data name="NewHirePosterOpenedToRecord" xml:space="preserve">
+    <value>Ouverte le {0} : notez comment elle a été remise</value>
+  </data>
   <data name="NewHirePosterRecordHow" xml:space="preserve">
-    <value>Date de remise, puis comment :</value>
+    <value>Noter comme remise :</value>
   </data>
   <data name="NewHirePosterHowButton_printed" xml:space="preserve">
     <value>Copie imprimée</value>
@@ -2370,29 +2382,14 @@
   <data name="NewHirePackTitle" xml:space="preserve">
     <value>Trousse d'accueil</value>
   </data>
-  <data name="NewHirePackHint" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
-  </data>
   <data name="NewHirePackHintNoPolicy" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF). Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
+    <value>Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
   </data>
   <data name="NewHirePackHintAllSigned" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : le lien vers l'affiche sur les normes d'emploi (PDF). Toutes ses politiques sont signées.</value>
+    <value>Toutes ses politiques sont signées.</value>
   </data>
-  <data name="NewHirePackSendTo" xml:space="preserve">
-    <value>Envoyer la trousse d'accueil à {0}</value>
-  </data>
-  <data name="NewHirePackResend" xml:space="preserve">
-    <value>Renvoyer la trousse</value>
-  </data>
-  <data name="NewHirePackResendConfirm" xml:space="preserve">
-    <value>Une trousse a été envoyée à {0} le {1}. L'envoyer de nouveau? Le premier lien cessera de fonctionner.</value>
-  </data>
-  <data name="NewHirePackResendYes" xml:space="preserve">
-    <value>L'envoyer de nouveau</value>
-  </data>
-  <data name="NewHirePackResendNo" xml:space="preserve">
-    <value>Annuler</value>
+  <data name="NewHirePackHintSend" xml:space="preserve">
+    <value>« Envoyer pour signature » lui envoie un seul lien : d'abord ses droits, puis chaque politique à signer ({0}).</value>
   </data>
   <data name="EmployeePoliciesTitle" xml:space="preserve">
     <value>Politiques et signatures</value>
@@ -2407,7 +2404,7 @@
     <value>{0} fait maintenant partie de votre personnel.</value>
   </data>
   <data name="EmployeeAddedNewHire" xml:space="preserve">
-    <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche. Prochaine étape : lui envoyer la trousse d'accueil. Sa fiche indique quoi lui remettre et à quelle date.</value>
+    <value>{0} fait partie du personnel comme nouvelle embauche. Prochaine étape : envoyer pour signature.</value>
   </data>
   <data name="EmployeeAddedNewHireNoEmail" xml:space="preserve">
     <value>{0} fait maintenant partie de votre personnel, comme nouvelle embauche, sans adresse courriel. Sa fiche indique quoi lui remettre et à quelle date, avec un lien, un code QR ou un ensemble imprimé à signer.</value>
@@ -2417,6 +2414,21 @@
   </data>
   <data name="UnsignedTitle" xml:space="preserve">
     <value>Qui n'a pas encore signé</value>
+  </data>
+  <data name="UnsignedPrintLink" xml:space="preserve">
+    <value>Qui n'a pas signé : imprimer pour une inspection</value>
+  </data>
+  <data name="OtherProvinceTitle_ON" xml:space="preserve">
+    <value>Votre entreprise est inscrite en Ontario</value>
+  </data>
+  <data name="OtherProvinceTitle_QC" xml:space="preserve">
+    <value>Votre entreprise est inscrite au Québec</value>
+  </data>
+  <data name="OtherProvinceText" xml:space="preserve">
+    <value>Chaque province a son propre site Complice, et la connexion se fait sur chacun séparément. Les pages de votre entreprise s'ouvrent seulement sur le site de sa province.</value>
+  </data>
+  <data name="OtherProvinceContinue" xml:space="preserve">
+    <value>Continuer sur {0}</value>
   </data>
   <data name="UnsignedIntro" xml:space="preserve">
     <value>Toutes les personnes qui ont encore des politiques à signer, et lesquelles. Cette page n'envoie rien : vous pouvez la montrer telle quelle lors d'une inspection.</value>
@@ -2454,29 +2466,17 @@
   <data name="PaperSignedOnRange" xml:space="preserve">
     <value>Du {0} (jour de l'adoption de cette version) à aujourd'hui.</value>
   </data>
-  <data name="LegalInfoOnly" xml:space="preserve">
-    <value>Complice donne de l'information et des outils, et non des conseils juridiques.</value>
-  </data>
   <data name="TranslateHintOnce" xml:space="preserve">
-    <value>Pour une case marquée EN ou FR qui est obligatoire, une seule langue suffit. L'écrire dans les deux langues permet à chaque version de bien se lire.</value>
+    <value>Français et anglais : une langue suffit.</value>
   </data>
   <data name="HistoryRecordedOn" xml:space="preserve">
     <value>Date d'inscription : {0}</value>
-  </data>
-  <data name="NewHireNoEmail" xml:space="preserve">
-    <value>Ajoutez une adresse courriel pour envoyer la trousse.</value>
-  </data>
-  <data name="NewHirePackSent" xml:space="preserve">
-    <value>Trousse envoyée à {0}. Le lien vers l'affiche est noté comme envoyé aujourd'hui; notez ci-dessous comment l'affiche a été remise.</value>
   </data>
   <data name="NewHireStepSaved" xml:space="preserve">
     <value>Étape enregistrée.</value>
   </data>
   <data name="NewHireStepDateInvalid" xml:space="preserve">
     <value>Entrez une date qui n'est pas dans le futur.</value>
-  </data>
-  <data name="PlanRequiredNewHire" xml:space="preserve">
-    <value>L'envoi de la trousse d'accueil fait partie du forfait payant.</value>
   </data>
   <data name="PackEmailSubject" xml:space="preserve">
     <value>Bienvenue chez {0} : documents pour vos premiers jours</value>
@@ -2525,18 +2525,6 @@
   </data>
   <data name="NewHireStepHint_safety_info" xml:space="preserve">
     <value>Dès la première journée, avant le début du travail : informez la personne des risques liés à son travail et de la façon de le faire en sécurité, puis assurez la formation et la supervision nécessaires.</value>
-  </data>
-  <data name="NewHirePackHintQuebec" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique qu'elle n'a pas encore signée ({0}).</value>
-  </data>
-  <data name="NewHirePackHintNoPolicyQuebec" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail. Aucune politique à signer pour l'instant : adoptez-en une d'abord.</value>
-  </data>
-  <data name="NewHirePackHintAllSignedQuebec" xml:space="preserve">
-    <value>Un courriel à la personne, dans sa langue : un lien vers la page de la CNESST sur les droits au travail. Toutes ses politiques sont signées.</value>
-  </data>
-  <data name="NewHirePackSentQuebec" xml:space="preserve">
-    <value>Trousse envoyée à {0}.</value>
   </data>
   <data name="PackEmailIntroQuebec" xml:space="preserve">
     <value>Bienvenue chez {0}. Voici de l'information pour vos premiers jours et nos politiques à lire.</value>
@@ -3343,7 +3331,7 @@
     <value>Ordinateurs et téléphones connectés</value>
   </data>
   <data name="AccountSessionsHelp" xml:space="preserve">
-    <value>Une session est restée ouverte sur un ordinateur ou un téléphone partagé, perdu ou volé? Fermez les sessions ailleurs : dans la minute qui suit, tout autre navigateur demande une nouvelle connexion. Ce navigateur reste connecté. La déconnexion à partir du menu ferme aussi toutes vos sessions.</value>
+    <value>Téléphone perdu ou ordinateur partagé? Fermez les sessions ailleurs. Ce navigateur reste connecté.</value>
   </data>
   <data name="AccountSessionsButton" xml:space="preserve">
     <value>Fermer les sessions ailleurs</value>
@@ -4973,8 +4961,11 @@
   <data name="HeardFromQuestion" xml:space="preserve">
     <value>Comment avez-vous connu Complice?</value>
   </data>
-  <data name="HeardFromWhy" xml:space="preserve">
-    <value>Pour savoir quels moyens de découvrir Complice fonctionnent. La réponse est liée à votre entreprise et n&apos;est jamais partagée.</value>
+  <data name="HeardFromThanks" xml:space="preserve">
+    <value>Merci de nous l'avoir dit.</value>
+  </data>
+  <data name="HeardFromSend" xml:space="preserve">
+    <value>Envoyer</value>
   </data>
   <data name="HeardFrom_search" xml:space="preserve">
     <value>Un moteur de recherche (Google, Bing…)</value>
@@ -6066,10 +6057,10 @@
     <value>Tapez le nom de votre entreprise sous [[BusinessNameLabel]]. Il paraît sur vos politiques et votre cahier de preuves.</value>
   </data>
   <data name="UgSetupStep3" xml:space="preserve">
-    <value>Répondez à chaque question. Sous chacune, [[WhyWeAsk]] explique ce que votre réponse change.</value>
+    <value>Répondez à chaque question. Sous chacune, [[WhyWeAskLink]] explique ce que votre réponse change.</value>
   </data>
   <data name="UgSetupStep4" xml:space="preserve">
-    <value>La dernière question, [[HeardFromQuestion]], est facultative.</value>
+    <value>La question [[HeardFromQuestion]] est posée une fois, après votre première politique, et elle est facultative.</value>
   </data>
   <data name="UgSetupStep5" xml:space="preserve">
     <value>Cliquez sur [[BusinessCreateButton]]. Votre tableau de bord s'ouvre, avec les obligations qui correspondent à vos réponses.</value>
@@ -6150,7 +6141,7 @@
     <value>Cliquez sur [[NavEmployees]] dans le menu.</value>
   </data>
   <data name="UgStaffStep2" xml:space="preserve">
-    <value>Sous [[AddEmployeeTitle]], choisissez [[HireKindExisting]] ou [[HireKindNew]].</value>
+    <value>Sous [[AddEmployeeTitle]], indiquez le [[StartedOnLabel]] : un jour à venir, ou dans les 30 derniers jours, en fait une nouvelle embauche. Pour une personne qui travaille déjà ici, une date approximative suffit.</value>
   </data>
   <data name="UgStaffStep3" xml:space="preserve">
     <value>Tapez le [[FullNameLabel]] et l'adresse courriel : elle sert à envoyer les liens de signature par courriel. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
@@ -6174,10 +6165,10 @@
     <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer au moyen d'un lien que vous lui envoyez par texto, d'un code QR ou sur papier, comme l'explique la page « Personnel sans courriel » de ce guide.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
-    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[NewHirePackSendTo|Sam]] : un seul courriel avec un lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique. L'envoi ne compte pas comme la remise de l'affiche : sur sa page, indiquez en un clic comment vous l'avez remise (imprimée, par courriel ou par lien).</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique. L'envoi ne compte pas comme la remise de l'affiche : sur sa page, indiquez en un clic comment vous l'avez remise (imprimée, par courriel ou par lien).</value>
   </data>
   <data name="UgStaffNote3__QC" xml:space="preserve">
-    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[NewHirePackSendTo|Sam]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
     <value>Une fois vos politiques adoptées, le bouton [[SendAllButton|3]] en haut de la page du personnel envoie à chaque personne un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer.</value>
@@ -6704,35 +6695,17 @@
   <data name="PolicyNamesChanged" xml:space="preserve">
     <value>Noms modifiés : à revoir</value>
   </data>
-  <data name="HireKindLegend" xml:space="preserve">
-    <value>Cette personne</value>
-  </data>
-  <data name="HireKindExisting" xml:space="preserve">
-    <value>Travaille déjà ici</value>
-  </data>
-  <data name="HireKindNew" xml:space="preserve">
-    <value>Vient d'être embauchée</value>
-  </data>
-  <data name="HireKindRequired" xml:space="preserve">
-    <value>Indiquez si cette personne travaille déjà ici ou si elle vient d'être embauchée.</value>
-  </data>
-  <data name="StartedOnExistingHint" xml:space="preserve">
-    <value>Facultatif : une date approximative suffit. Une personne qui travaille déjà ici n'est pas comptée comme une nouvelle embauche.</value>
-  </data>
   <data name="SignaturesByPersonTitle" xml:space="preserve">
     <value>Signatures par personne</value>
   </data>
   <data name="SignaturesByPersonIntro" xml:space="preserve">
-    <value>Toutes les personnes qui ont encore des politiques à signer. Chaque personne reçoit un seul lien pour toutes ses politiques et les signe l'une après l'autre.</value>
+    <value>Chaque personne reçoit un seul lien pour toutes ses politiques.</value>
   </data>
   <data name="SignaturesByPersonNone" xml:space="preserve">
     <value>Personne n'a de politique à signer.</value>
   </data>
   <data name="SignaturesByEmailTitle" xml:space="preserve">
     <value>Par courriel ({0})</value>
-  </data>
-  <data name="SignaturesByEmailHint" xml:space="preserve">
-    <value>Chaque personne cochée reçoit un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer. Les personnes qui ont reçu un courriel dans les 24 dernières heures ne sont pas cochées, pour éviter un envoi en double.</value>
   </data>
   <data name="SignaturesNoEmailTitle" xml:space="preserve">
     <value>Sans adresse courriel ({0})</value>
@@ -6756,7 +6729,7 @@
     <value>Envoyer aux personnes cochées</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>Les personnes qui ont reçu un courriel dans les dernières 24 heures sont décochées, pour que personne ne reçoive le même courriel deux fois. Le lien est valide pendant 30 jours. Un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
+    <value>Personne ne reçoit le même courriel deux fois en 24 heures : les personnes qui en ont reçu un depuis sont décochées. Le lien est valide pendant 30 jours, et un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Envoyé à {0} {0:plural:personne|personnes}.</value>
@@ -7704,7 +7677,7 @@
     <value>Le document a été retiré.</value>
   </data>
   <data name="SubToolsNote" xml:space="preserve">
-    <value>Complice conserve ces documents et les dates que vous entrez. Il ne les vérifie pas auprès de l'organisme qui les délivre et n'indique pas si un document est exigé pour votre contrat : consultez les pages officielles ci-dessus.</value>
+    <value>Complice conserve vos documents et leurs dates. Il ne les vérifie pas et n'indique pas si votre contrat les exige : consultez la page officielle liée à chaque document.</value>
   </data>
   <data name="PlanRequiredSubcontractors" xml:space="preserve">
     <value>La conservation des documents de sous-traitance fait partie du forfait payant.</value>

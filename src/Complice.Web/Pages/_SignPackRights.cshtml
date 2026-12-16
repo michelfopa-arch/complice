@@ -1,11 +1,13 @@
 @* Roadmap #103 (NH-A, E2): the "Your rights" step of a new hire's checklist. Ontario: the employment standards poster
    PDFs (the French one first for a French reader), with the official source; Québec: the CNESST page. Each opens through
-   the signing link, which records the first open (opened = done). "Done, next step" goes on once it was opened. NH-16:
-   a link to a page in the other language says so. *@
+   the signing link, which records the first open (opened = done). NH-16: a link to a page in the other language says so.
+   Simplify review 2026-12-16 (change 10): one button opens the document in a new tab and moves this tab to the next
+   step (page.js, data-rights-continue): no refused tap. A document in the other language stays a plain link. *@
 @model Complice.Web.Pages.SignModel
 @{
     var link = Model.Link!;
     var quebec = link.JurisdictionCode == "QC";
+    var documents = Model.RightsDocuments;
 }
 <div class="pack-page" data-pack-rights>
     <p class="mb-1"><a href="@Model.HomeUrl" class="d-inline-block py-2" data-pack-back>← @T["PackBackToSteps"]</a></p>
@@ -24,11 +26,11 @@
     {
         <div class="alert alert-warning" role="alert" data-rights-not-opened data-focus-on-load>@T[quebec ? "PackRightsOpenFirstQuebec" : "PackRightsOpenFirst"]</div>
     }
-    <ul class="list-unstyled mb-3">
-        @foreach (var (label, url) in Model.RightsDocuments)
-        {
-            <li class="mb-2"><a class="btn btn-outline-secondary w-100 pack-action" href="@url" target="_blank" rel="noopener" data-rights-link><icon name="file-earmark-text" />@label</a></li>
-        }
-    </ul>
-    <a class="btn btn-lg text-white bg-brand w-100 pack-action" href="@(Model.StepUrl("rights"))&amp;next=true" data-pack-next>@T["PackRightsDoneNext"]</a>
+    <a class="btn btn-lg text-white bg-brand w-100 pack-action" href="@documents[0].Url" target="_blank" rel="noopener" data-rights-link
+       data-rights-continue="@(Model.StepUrl("rights"))&amp;next=true"><icon name="file-earmark-text" />@T[quebec ? "PackRightsOpenContinueQuebec" : "PackRightsOpenContinue"]</a>
+    <p class="small text-muted mt-1 mb-2">@documents[0].Label</p>
+    @foreach (var (label, url) in documents.Skip(1))
+    {
+        <p class="small mb-1"><a href="@url" target="_blank" rel="noopener" data-rights-link>@label</a></p>
+    }
 </div>

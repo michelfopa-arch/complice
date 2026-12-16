@@ -39,6 +39,8 @@ public class IndexModel(
     public IReadOnlyList<NewHireLine> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
+    /// <summary>How many policies are adopted (B4: the signatures tile says "no employees yet" rather than "no policy").</summary>
+    public int AdoptedPolicies { get; private set; }
     /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
     public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> OpenComplaints { get; private set; } = [];
     /// <summary>Confidentiality incidents whose risk is not assessed or whose notifications are missing (roadmap #32).</summary>
@@ -81,7 +83,9 @@ public class IndexModel(
             Obligations = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
             Signatures = await employees.SummaryAsync(tenantId, cancellationToken);
             if (Signatures.Expected > Signatures.Signed) PeopleToSign = (await employees.PeopleToSignAsync(tenantId, cancellationToken)).Count;
-            OutdatedPolicies = (await policies.ListAsync(tenantId, cancellationToken)).Where(p => p.IsOutdated).ToList();
+            var adopted = await policies.ListAsync(tenantId, cancellationToken);
+            AdoptedPolicies = adopted.Count;
+            OutdatedPolicies = adopted.Where(p => p.IsOutdated).ToList();
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             NewHires = await newHires.LinesAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"),

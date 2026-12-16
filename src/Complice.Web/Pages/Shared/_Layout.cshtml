@@ -93,8 +93,9 @@
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language"><icon name="people" />@T["NavEmployees"]</a></li>
-                        @* QT-03, QT-09: what an inspector asks for, from every page. *@
-                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Unsigned")" asp-page="/App/Unsigned" asp-route-culture="@language" data-nav-signatures><icon name="pen" />@T["NavSignatures"]</a></li>
+                        @* QT-03, QT-09: what an inspector asks for, from every page. Simplification 11: one Signatures page; its
+                           "Who has not signed" print view is a link on it. *@
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Signatures", "/App/Unsigned")" asp-page="/App/Signatures" asp-route-culture="@language" data-nav-signatures><icon name="pen" />@T["NavSignatures"]</a></li>
                         @* In the folded menu only: from 1200 px the menu is one row, and the dashboard has the binder. *@
                         <li class="nav-item d-xl-none"><a class="nav-link" asp-page="/App/Binder" asp-route-culture="@language" target="_blank" data-nav-binder><icon name="folder2-open" />@T["NavBinder"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Training")" asp-page="/App/Training" asp-route-culture="@language"><icon name="mortarboard" />@T["NavTraining"]</a></li>

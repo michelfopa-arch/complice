@@ -273,6 +273,8 @@ app.Use(async (context, next) =>
 
 app.UseRateLimiter();
 app.UseAuthentication();
+// A business's pages open only on its own province's site (AD-5); the other site shows where to continue.
+app.Use(Complice.Web.ProvinceSite.GuardAsync);
 app.UseAuthorization();
 
 app.MapGet("/", (HttpContext context) =>
