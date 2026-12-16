@@ -1944,8 +1944,8 @@ step('Accountant: set up a client and hand it to its owner', async () => {
 
 // Roadmap #103 (NH-A and NH-B): a new hire's link opens a checklist. Léa, who reads French, starts in 5 days. On a
 // phone she sees the business, a welcome, her first day, the steps and the minutes; her rights come first (the French
-// poster first), then the 3 policies in order. She stops after one policy and comes back: "Bon retour". At the end,
-// "Tout est fait" and a receipt named in French. The owner sees "0 of 4" then "4 of 4" and gets one email.
+// poster first), then the 3 policies in order. She stops after one policy and comes back: "Rebonjour". At the end,
+// "Tout est terminé" and a receipt named in French. The owner sees "0 of 4" then "4 of 4" and gets one email.
 const lea = { name: 'Léa Roy', email: `e2e-check-lea-${suffix}@example.com` };
 step('New-hire checklist on a phone, and the owner sees it finished', async () => {
   const answers = [];
@@ -2024,20 +2024,20 @@ step('New-hire checklist on a phone, and the owner sees it finished', async () =
     await signPolicy(home, 2);
   } finally { await phone.close(); }
 
-  // The next day, the same link: "Bon retour", and on from step 3.
+  // The next day, the same link: "Rebonjour", and on from step 3.
   phone = await phoneContext();
   try {
     const back = await phone.newPage();
     lastPage = back;
     await back.goto(link, { waitUntil: 'load' });
-    check(squash(await back.locator('[data-pack-welcome]').innerText()) === 'Bon retour, Léa. Vous en étiez à l\'étape 3.', `returning reads "${await back.locator('[data-pack-welcome]').innerText()}"`);
+    check(squash(await back.locator('[data-pack-welcome]').innerText()) === 'Rebonjour, Léa. Vous en étiez à l\'étape 3.', `returning reads "${await back.locator('[data-pack-welcome]').innerText()}"`);
     check(await back.locator('[data-pack-step][data-step-done="true"]').count() === 2, 'the checklist does not show 2 steps done');
     await shot(back, 'nh-a-04-welcome-back-phone-fr');
     await Promise.all([back.waitForNavigation({ waitUntil: 'load' }), back.locator('[data-pack-start]').click()]);
     await signPolicy(back, 3);
     await signPolicy(back, 4);
     const done = squash(await back.locator('[data-pack-done]').innerText());
-    check(done.startsWith('Tout est fait, Léa. Merci.'), `the last screen reads "${done}"`);
+    check(done.startsWith('Tout est terminé, Léa. Merci.'), `the last screen reads "${done}"`);
     await shot(back, 'nh-a-05-all-done-phone-fr');
     check(!(await back.locator('main').innerText()).includes('Demandez une copie'), 'the last screen still says to ask for a copy (NH-15)');
     const receipt = await fetchAs(phone, new URL(await back.locator('[data-receipt-download]').getAttribute('href'), base).href, 'application/pdf');

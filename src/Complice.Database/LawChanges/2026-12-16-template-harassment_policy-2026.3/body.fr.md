@@ -20,7 +20,7 @@ Aucune personne ne subira de sanction, de mesure disciplinaire ni de menace pour
 ## Aide supplémentaire
 Une personne qui a besoin d'aide supplémentaire peut aussi s'adresser :
 - à son syndicat, s'il y en a un;
-- au comité mixte sur la santé et la sécurité ou au délégué à la santé et à la sécurité, s'il y en a un;
+- au comité mixte sur la santé et la sécurité ou à la déléguée ou au délégué à la santé et à la sécurité, s'il y en a un;
 - au Centre d'assistance juridique en matière de droits de la personne;
 - à notre programme d'aide au personnel, si nous en avons un.
 ## Révision

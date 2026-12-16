@@ -10,7 +10,7 @@ Les personnes qui supervisent sont responsables de la santé et de la sécurité
 ## Membres du personnel
 Chaque membre du personnel protège sa propre santé et sa sécurité en travaillant conformément à la loi et aux méthodes et procédures de travail sécuritaires que nous établissons. Les membres du personnel utilisent l'équipement et les dispositifs de protection requis et signalent immédiatement les dangers, les blessures et les incidents à la personne qui les supervise. Chaque membre du personnel reçoit l'information, la formation et la supervision compétente nécessaires à ses tâches.
 ## Travailler ensemble
-Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l'entremise du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s'il y en a un, et de refuser un travail en ayant des raisons de croire qu'il est dangereux.
+Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l'entremise de la déléguée ou du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s'il y en a un, et de refuser un travail en ayant des raisons de croire qu'il est dangereux.
 La santé et la sécurité font partie de chaque activité de {{business_name}}.
 ## Révision
 Cette politique est affichée au travail et sera révisée au moins une fois par année. Un programme l'applique.

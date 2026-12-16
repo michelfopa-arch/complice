@@ -6,7 +6,7 @@ Elle n'est pas la politique de confidentialité prévue à l'article 8.2 de la l
 {{officer_name}}, {{officer_title}}, est la personne responsable de la protection des renseignements personnels de {{business_name}}. Vous pouvez la joindre à : {{officer_contact}}. Elle veille au respect de cette politique, répond aux demandes et aux plaintes, tient le registre des incidents de confidentialité et évalue les facteurs relatifs à la vie privée des nouveaux projets qui touchent des renseignements personnels.
 ## Rôles et responsabilités du personnel
 - Les personnes qui recueillent des renseignements personnels ne demandent que ceux qui sont nécessaires et disent pourquoi ils sont recueillis.
-- Les personnes qui utilisent ou communiquent des renseignements le font seulement pour les fins prévues et seulement si leur travail l'exige.
+- Les personnes qui utilisent ou communiquent des renseignements le font seulement aux fins prévues et seulement si leur travail l'exige.
 - Les personnes qui conservent des dossiers les gardent en lieu sûr et respectent les délais de conservation de cette politique.
 - La personne responsable approuve cette politique, répond aux questions du personnel et autorise la destruction ou l'anonymisation des renseignements à la fin de leur délai.
 - Chaque membre du personnel signale sans délai à la personne responsable tout incident de confidentialité et toute plainte reçue.

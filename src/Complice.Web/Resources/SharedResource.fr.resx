@@ -601,7 +601,7 @@
     <value>Nouvelle embauche · premier jour : {0}</value>
   </data>
   <data name="PackProgress" xml:space="preserve">
-    <value>{0} sur {1} faits</value>
+    <value>{0} sur {1} {0:plural:faite|faites}</value>
   </data>
   <data name="PackStepRights" xml:space="preserve">
     <value>Affiche sur les normes d'emploi</value>
@@ -634,13 +634,13 @@
     <value>{0} a terminé sa trousse d'accueil</value>
   </data>
   <data name="PackDoneEmailBody" xml:space="preserve">
-    <value>{0} a terminé toutes les étapes de sa trousse d'accueil : ses droits ont été ouverts, et toutes les politiques à signer sont signées. Sa fiche présente chaque étape avec sa date, ainsi que les certificats.</value>
+    <value>{0} a terminé toutes les étapes de sa trousse d'accueil : l'information sur ses droits a été consultée, et toutes les politiques à signer sont signées. Sa fiche présente chaque étape avec sa date, ainsi que les certificats.</value>
   </data>
   <data name="PackDoneEmailButton" xml:space="preserve">
     <value>Ouvrir sa fiche</value>
   </data>
   <data name="PackDoneEmailWhy" xml:space="preserve">
-    <value>Vous recevez ce courriel parce que le rappel hebdomadaire est activé dans votre compte. Le désactiver arrête aussi ce courriel.</value>
+    <value>Vous recevez ce courriel parce que le rappel hebdomadaire est activé dans votre compte. Si vous le désactivez, vous ne recevrez plus ce courriel non plus.</value>
   </data>
   <data name="PackStepRightsEmployee" xml:space="preserve">
     <value>Vos droits</value>
@@ -652,7 +652,7 @@
     <value>Bienvenue, {0}</value>
   </data>
   <data name="PackWelcomeBack" xml:space="preserve">
-    <value>Bon retour, {0}. Vous en étiez à l'étape {1}.</value>
+    <value>Rebonjour, {0}. Vous en étiez à l'étape {1}.</value>
   </data>
   <data name="PackFirstDay" xml:space="preserve">
     <value>Premier jour : {0}</value>
@@ -679,10 +679,10 @@
     <value>Ce que j'ai signé</value>
   </data>
   <data name="PackAllDone" xml:space="preserve">
-    <value>Tout est fait, {0}. Merci.</value>
+    <value>Tout est terminé, {0}. Merci.</value>
   </data>
   <data name="PackReceiptHint" xml:space="preserve">
-    <value>Il indique chaque étape et quand vous l'avez faite, avec le texte exact de chaque politique. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
+    <value>Ce document indique chaque étape et quand vous l'avez faite, avec le texte exact de chaque politique. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
   </data>
   <data name="PackDoneClose" xml:space="preserve">
     <value>Vous pouvez fermer cette page.</value>
@@ -6396,7 +6396,7 @@
     <value>Sous [[TrainingAddTitle]], choisissez la formation, puis cochez chaque personne qui l'a suivie. [[TrainingSelectAll]] coche toute l'équipe. La [[CompletedOnLabel]] est celle d'aujourd'hui : changez-la si la formation a eu lieu un autre jour.</value>
   </data>
   <data name="UgTrainingStep3" xml:space="preserve">
-    <value>La date d'expiration se remplit d'elle-même selon la validité habituelle. Sous [[TrainingDetailsToggle]], vous pouvez ajouter l'organisme de formation, une autre date d'expiration ou le certificat (PDF, PNG ou JPEG).</value>
+    <value>La date d'expiration se remplit automatiquement selon la validité habituelle. Sous [[TrainingDetailsToggle]], vous pouvez ajouter l'organisme de formation, une autre date d'expiration ou le certificat (PDF, PNG ou JPEG).</value>
   </data>
   <data name="UgTrainingStep4" xml:space="preserve">
     <value>Cliquez sur [[TrainingAddButton]].</value>
@@ -6465,7 +6465,7 @@
     <value>L'essai gratuit ouvre toutes les fonctionnalités pendant 14 jours; ensuite, choisissez un forfait, achetez une politique à l'unité, ou gardez le forfait gratuit.</value>
   </data>
   <data name="UgBillingStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavAccountMenu]], puis sur [[NavBilling]] (la personne propriétaire seulement, dans le menu sur un téléphone). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
+    <value>Cliquez sur [[NavAccountMenu]], puis sur [[NavBilling]] (la personne propriétaire seulement; sur un téléphone, le lien est dans le menu). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
     <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l'année.</value>
@@ -6969,10 +6969,10 @@
     <value>Sous-traitance</value>
   </data>
   <data name="SubIntro" xml:space="preserve">
-    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise dont vous retenez les services pour un contrat, avec ses dates et le fichier, et recevez un courriel 14 jours avant son expiration.</value>
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise dont vous retenez les services pour un contrat, avec ses dates et son fichier, et recevez un courriel 14 jours avant son expiration.</value>
   </data>
   <data name="SubIntro__QC" xml:space="preserve">
-    <value>Conservez l'attestation de la CNESST de chaque entreprise dont vous retenez les services pour un contrat, avec sa date et le fichier, au même endroit.</value>
+    <value>Conservez au même endroit l'attestation de la CNESST de chaque entreprise dont vous retenez les services pour un contrat, avec sa date et son fichier.</value>
   </data>
   <data name="SubAddTitle" xml:space="preserve">
     <value>Ajouter une entreprise sous-traitante</value>
@@ -7026,7 +7026,7 @@
     <value>Selon la CNESST, cette attestation se demande à la fin de chaque contrat et sert à libérer l'employeur donneur d'ouvrage d'une éventuelle responsabilité de payer la cotisation due par l'entrepreneur.</value>
   </data>
   <data name="SubDocAbout_wsib_clearance" xml:space="preserve">
-    <value>Selon la CSPAAT, le certificat de décharge montre qu'une entreprise est inscrite et à jour auprès de la CSPAAT. Il est valide pendant au plus 90 jours.</value>
+    <value>Selon la CSPAAT, le certificat de décharge montre qu'une entreprise est inscrite et à jour auprès de la CSPAAT. Il est valide 90 jours au plus.</value>
   </data>
   <data name="SubDocSource_cnesst_attestation" xml:space="preserve">
     <value>Feuillet de la CNESST</value>
@@ -7038,7 +7038,7 @@
     <value>La demander dans Mon espace CNESST (page de la CNESST)</value>
   </data>
   <data name="SubDocGet_wsib_clearance" xml:space="preserve">
-    <value>CSPAAT : obtenir ou vérifier un certificat (sans ouverture de session)</value>
+    <value>CSPAAT : obtenir ou vérifier un certificat (sans connexion)</value>
   </data>
   <data name="SubState_Valid" xml:space="preserve">
     <value>Valide</value>
@@ -7083,7 +7083,7 @@
     <value>Fichier (facultatif)</value>
   </data>
   <data name="SubExpiryHint_wsib_clearance" xml:space="preserve">
-    <value>La date d'expiration est calculée à partir de la date d'obtention : 90 jours au plus, ou le 20 février, mai, août ou novembre qui suit, date d'expiration de la plupart des certificats, si elle vient avant. Inscrivez la date du certificat si elle est différente.</value>
+    <value>La date d'expiration est calculée à partir de la date d'obtention : 90 jours plus tard au plus, ou le 20 février, mai, août ou novembre suivant si cette date arrive avant (c'est la date d'expiration de la plupart des certificats). Inscrivez la date imprimée sur le certificat si elle est différente.</value>
   </data>
   <data name="SubExpiryHint_cnesst_attestation" xml:space="preserve">
     <value>La CNESST n'indique pas de date d'expiration : c'est une attestation par contrat. Laissez la date d'expiration vide.</value>
@@ -7092,13 +7092,13 @@
     <value>Enregistrer le document</value>
   </data>
   <data name="SubExpiryBeforeObtained" xml:space="preserve">
-    <value>La date d'expiration doit suivre la date d'obtention.</value>
+    <value>La date d'expiration doit être postérieure à la date d'obtention.</value>
   </data>
   <data name="SubDocAdded" xml:space="preserve">
     <value>Document enregistré pour {1} : {0}.</value>
   </data>
   <data name="SubDocReplaced" xml:space="preserve">
-    <value>Document enregistré pour {1} : {0}. C'est maintenant celui qui compte; le précédent reste dans la liste des documents.</value>
+    <value>Document enregistré pour {1} : {0}. C'est maintenant le document en vigueur; le précédent reste dans la liste des documents.</value>
   </data>
   <data name="SubDocRemoved" xml:space="preserve">
     <value>Le document a été retiré.</value>
@@ -7119,7 +7119,7 @@
     <value>Expirent d'ici 30 jours : {0}</value>
   </data>
   <data name="DashSubOpen" xml:space="preserve">
-    <value>Voir la sous-traitance</value>
+    <value>Voir les documents de sous-traitance</value>
   </data>
   <data name="BinderSubIntro" xml:space="preserve">
     <value>Les documents que l'entreprise a notés pour ses entreprises sous-traitantes, avec les dates qu'elle a entrées. Complice ne les vérifie pas auprès de l'organisme qui les délivre.</value>
@@ -7140,19 +7140,19 @@
     <value>Pour garder votre registre à jour, obtenez le nouveau document sur la page officielle et ajoutez-le dans Complice.</value>
   </data>
   <data name="SubRemButton" xml:space="preserve">
-    <value>Ouvrir Sous-traitance</value>
+    <value>Ouvrir la page Sous-traitance</value>
   </data>
   <data name="UgSubcontractorsTitle" xml:space="preserve">
     <value>Conserver les documents de sous-traitance</value>
   </data>
   <data name="UgSubcontractorsDescription" xml:space="preserve">
-    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise engagée, avec ses dates et son fichier, et un rappel 14 jours avant l'expiration.</value>
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise engagée, ses dates et son fichier, et recevez un rappel 14 jours avant l'expiration.</value>
   </data>
   <data name="UgSubcontractorsDescription__QC" xml:space="preserve">
     <value>Conservez l'attestation de la CNESST de chaque entreprise engagée pour un contrat, avec sa date et son fichier.</value>
   </data>
   <data name="UgSubcontractorsPurpose" xml:space="preserve">
-    <value>La page de la sous-traitance conserve, pour chaque entreprise engagée, les documents officiels de votre province et leur date d'expiration.</value>
+    <value>La page Sous-traitance conserve, pour chaque entreprise engagée, les documents officiels de votre province et leur date d'expiration.</value>
   </data>
   <data name="UgSubcontractorsStep1" xml:space="preserve">
     <value>Cliquez sur [[NavEmployees]] dans le menu, puis sur [[SubStaffLink]]. Sur un téléphone, [[NavSubcontractors]] est aussi dans le menu.</value>
