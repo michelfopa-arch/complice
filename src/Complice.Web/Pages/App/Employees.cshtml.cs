@@ -28,7 +28,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     /// message's "Send for signature" emails them their link at once (no second page to confirm on).</summary>
     public bool JustAddedCanSend { get; private set; }
     /// <summary>When this page was shown, for the send's double-click guard (as on "Signatures by person").</summary>
-    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
 
     private const string AddedIdKey = "EmployeeAddedId";

@@ -64,8 +64,8 @@ public class SignaturesModel(
     /// <summary>The person whose sheet form had an error, so it opens again with what was entered.</summary>
     public int? SheetFormFor { get; private set; }
     public DateOnly Today => OntarioClock.Today;
-    /// <summary>Now, in whole seconds (the database keeps link times in whole seconds).</summary>
-    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+    /// <summary>When this page was shown, to the tick (LR3-05: the send guard rounds it the way the database rounds link times).</summary>
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
 
     public bool IsRecent(PersonToSign person) => person.LastEmailedUtc is { } sent && sent > DateTime.UtcNow.AddHours(-RecentHours);
@@ -117,18 +117,20 @@ public class SignaturesModel(
 
     /// <summary>
     /// The time from which a link emailed means "already sent from this page": people emailed a link stored after it are
-    /// skipped. The page gives the second it was shown (S, cut to the second) and links store their time rounded to the
-    /// nearest second (DATETIME2(0)), so a link emailed right after the page was shown can be stored as S itself.
-    /// LR3-05: this was S + 1 second, which let a double click within about a second of the page appearing (a quick owner,
-    /// the instant "Send for signature" after adding someone) email the person twice, the first link ended by the second.
-    /// From S - 1 second, every link emailed after the page was shown is seen; a link emailed in the second before it is
-    /// seen too, and sending again a moment after an email is never needed.
+    /// skipped. Links store their time rounded to the nearest second (DATETIME2(0)).
+    /// LR3-05: the page gave the second it was shown cut to the second (S) and the guard started at S + 1 second, so a
+    /// link emailed in the first moments after the page appeared could be stored as S or S + 1 and not be seen: a double
+    /// click soon after the page appeared (a quick owner, the instant "Send for signature" after adding someone) emailed
+    /// the person twice, the first link ended by the second. Now the page gives the exact time it was shown, rounded here
+    /// the way the database rounds (R): every link emailed after the page was shown is stored at R or later and is seen,
+    /// and only a link emailed less than a second before the page was shown is seen too.
     /// </summary>
     private DateTime ShownUtc()
     {
-        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
+        var shownUtc = ShownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks - TimeSpan.TicksPerSecond
             ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
-        return new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(-1);
+        var rounded = (shownUtc.Ticks + TimeSpan.TicksPerSecond / 2) / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+        return new DateTime(rounded, DateTimeKind.Utc).AddSeconds(-1);   // stored after this = stored at R or later
     }
 
     /// <summary>Emails the chosen people one link each; null on the free plan. People emailed since the page was shown
