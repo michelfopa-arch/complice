@@ -18,8 +18,33 @@
             <p class="mb-2">@T["PolicyAdoptedMessage"] @T["PostReminder"]</p>
             @if (Model.Signatures.Count == 0)
             {
+                @* Quality loop round 2 (UI): the first person is added here, without opening the staff page first; the
+                   staff page then offers "Send for signature" for them. More people, a first day or a list: the staff page. *@
                 <p class="fw-semibold mb-2">@T["PolicyNextAddStaff"]</p>
-                <a asp-page="/App/Employees" asp-route-culture="@culture" class="btn text-white bg-brand" data-next-step><icon name="people" />@T["AddEmployeesLink"]</a>
+                <form method="post" asp-page="/App/Employees" asp-page-handler="Add" asp-route-culture="@culture" novalidate data-quick-add>
+                    <div class="row g-2 align-items-start">
+                        <div class="col-md-4">
+                            <label for="FullName" class="form-label small fw-semibold">@T["FullNameLabel"]</label>
+                            <input id="FullName" name="FullName" class="form-control" maxlength="200" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-5">
+                            <label for="Email" class="form-label small fw-semibold">@T["EmployeeEmailLabel"]</label>
+                            <input id="Email" name="Email" type="email" class="form-control" maxlength="256" autocomplete="off" aria-describedby="EmailHelp" />
+                            <div class="form-text" id="EmailHelp">@T["EmployeeEmailHint"]</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="Language" class="form-label small fw-semibold">@T["LanguageLabel"]</label>
+                            <select id="Language" name="Language" class="form-select">
+                                <option value="en" selected="@(culture == "en")">@T["LanguageEnglish"]</option>
+                                <option value="fr" selected="@(culture == "fr")">@T["LanguageFrench"]</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 align-items-center mt-2">
+                        <button type="submit" class="btn text-white bg-brand" data-next-step><icon name="plus-lg" />@T["AddButton"]</button>
+                        <a asp-page="/App/Employees" asp-route-culture="@culture" class="alert-link small" data-add-more>@T["QuickAddMore"]</a>
+                    </div>
+                </form>
             }
             else if (Model.HasPaidFeatures && Model.SendAll.WithEmail + Model.SendAll.WithoutEmail > 0)
             {
@@ -271,13 +296,11 @@
                 <p class="small text-muted mt-1 mb-0">@T["RequestSignaturesHint"]</p>
             </form>
         }
-        @if (Model.Signatures.Any(s => s.SignedUtc is null && s.Email is null) && Model.CanCollect)
-        {
-            <p class="small text-muted mt-2">@T["SignaturesNoEmailNote"]</p>
-        }
+        @* Quality loop round 2 (UI), Director decision 2026-12-16: email is the way; paper is a small "No email?" path
+           (under each name, and one printed sheet for everyone below). *@
         @if (Model.Signatures.Any(s => s.SignedUtc is null) && Model.CanCollect)
         {
-            <p class="small mt-2"><a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code"><icon name="printer" />@T["SignOffSheetAll"]</a></p>
+            <p class="small text-muted mt-2" data-sheet-all><a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code" class="link-secondary">@T["SignOffSheetAll"]</a></p>
         }
         @if (Model.Questions.Count > 0)
         {

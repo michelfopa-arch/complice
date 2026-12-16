@@ -6,7 +6,7 @@
     // Simplify review 2026-12-16 (change 6): required policies first; before any is adopted, the first gets "Start here".
     var anyAdopted = Model.Policies.Any(p => p.AdoptedPolicyId is not null);
     var ordered = Model.Policies.OrderBy(p => p.IsRequired ? 0 : 1).ToList();
-    var startHere = anyAdopted ? null : ordered.FirstOrDefault(p => p.CanAdopt)?.TemplateCode;
+    var startHere = Complice.Web.Pages.App.PoliciesModel.StartHere(Model.Policies);
 }
 
 <h1 class="h3">@T["PoliciesTitle"]</h1>

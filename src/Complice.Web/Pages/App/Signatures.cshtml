@@ -179,7 +179,8 @@ else
                 @foreach (var person in Model.WithoutEmail)
                 {
                     <li class="list-group-item" id="person-@person.EmployeeId" data-person="@person.EmployeeId">
-                        <div><span class="fw-semibold">@person.FullName</span> · @T["PersonPendingCount", person.Pending]</div>
+                        @* Quality loop round 2 (UI): the name opens their page, where an email address is added. *@
+                        <div><a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@person.EmployeeId" asp-fragment="details" class="fw-semibold" data-add-email>@person.FullName</a> · @T["PersonPendingCount", person.Pending]</div>
                         <div class="small text-muted">
                             @if (person.LastShownUtc is { } shownOn)
                             {

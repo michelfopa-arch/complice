@@ -394,7 +394,7 @@
     <value>Employees</value>
   </data>
   <data name="EmployeesIntro" xml:space="preserve">
-    <value>Add the people who work for you. They sign by link, QR code or on paper, with no account.</value>
+    <value>Add the people who work for you. Each one gets their link to sign by email, with no account. No email? A QR code or paper works too.</value>
   </data>
   <data name="AddEmployeeTitle" xml:space="preserve">
     <value>Add an employee</value>
@@ -406,10 +406,10 @@
     <value>Full name</value>
   </data>
   <data name="EmployeeEmailLabel" xml:space="preserve">
-    <value>Email (optional)</value>
+    <value>Email</value>
   </data>
   <data name="EmployeeEmailHint" xml:space="preserve">
-    <value>Needed to send signing links.</value>
+    <value>Their signing link is sent here. No email? Leave it blank: they can sign with a QR code or on paper.</value>
   </data>
   <data name="JobTitleLabel" xml:space="preserve">
     <value>Job title (optional)</value>
@@ -488,9 +488,6 @@
   </data>
   <data name="AddEmployeesLink" xml:space="preserve">
     <value>Add employees</value>
-  </data>
-  <data name="SignaturesNoEmailNote" xml:space="preserve">
-    <value>Employees without an email address cannot get a link by email: under their name, "Other ways to sign" lets you text them their link, show a QR code or record a signature on paper.</value>
   </data>
   <data name="SignaturesKpi" xml:space="preserve">
     <value>Employee signatures</value>
@@ -5766,7 +5763,7 @@
     <value>Send it only to this person: anyone holding the link can sign in their name. It can be opened again until everything is signed, at the latest on {0}. Complice does not keep it: if it is lost, make a new one (this one keeps working).</value>
   </data>
   <data name="OtherWaysToSign" xml:space="preserve">
-    <value>Other ways to sign: text message, QR code, paper</value>
+    <value>No email? Sign by text message, QR code or paper</value>
   </data>
   <data name="SigningLinkHint" xml:space="preserve">
     <value>Get this person's signing link to send by text message, or show it as a QR code.</value>
@@ -5799,7 +5796,7 @@
     <value>Enter a date between {0} (adoption of this version) and today.</value>
   </data>
   <data name="SignOffSheetAll" xml:space="preserve">
-    <value>Print a sign-off sheet for those who have not signed</value>
+    <value>No email? Print one sign-off sheet for everyone who has not signed</value>
   </data>
   <data name="BinderPaperSigned" xml:space="preserve">
     <value>On paper, {0} · recorded by {1} on {2}</value>
@@ -5835,7 +5832,7 @@
     <value>Print the policy too, so each person reads it before signing. Then record each signature from the policy page, under the person's name.</value>
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
-    <value>No email address: show them one link or QR code for all their policies, or print the policies with one sign-off sheet.</value>
+    <value>No email? Show them one link or QR code for all their policies, or print the policies with one sign-off sheet.</value>
   </data>
   <data name="NewHireNoEmailRights" xml:space="preserve">
     <value>The link opens the employment standards poster first (PDF). On paper, the printed set starts with the poster's link and QR code; hand over the poster too.</value>
@@ -6711,7 +6708,7 @@
     <value>Without an email address ({0})</value>
   </data>
   <data name="SignaturesNoEmailHint" xml:space="preserve">
-    <value>Show them one link or QR code for all their policies, or print the policies with one sign-off sheet, then record the signed sheet once.</value>
+    <value>Open a name to add their email address and send the link by email. No email? Show them one link or QR code for all their policies, or print one sign-off sheet, then record it once.</value>
   </data>
   <data name="PersonPendingCount" xml:space="preserve">
     <value>{0} {0:plural:policy|policies} to sign</value>
@@ -6738,7 +6735,7 @@
     <value>Each signature will show here and on the dashboard.</value>
   </data>
   <data name="SendAllNoEmail" xml:space="preserve">
-    <value>{0} {0:plural:person has|people have} no email address: give them a QR code or a sheet.</value>
+    <value>{0} {0:plural:person has|people have} no email address: add it on their page, or use a QR code or a sheet.</value>
   </data>
   <data name="SendAllButton" xml:space="preserve">
     <value>Send all unsigned policies to your staff ({0} {0:plural:person|people})</value>
@@ -7768,5 +7765,11 @@
   </data>
   <data name="SubStaffLink" xml:space="preserve">
     <value>Subcontractors and their documents</value>
+  </data>
+  <data name="QuickAddMore" xml:space="preserve">
+    <value>More people, a new hire or a list? Open the staff page</value>
+  </data>
+  <data name="NoEmailAddEmail" xml:space="preserve">
+    <value>Add their email address: their link then arrives by email.</value>
   </data>
 </root>

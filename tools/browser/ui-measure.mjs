@@ -22,11 +22,14 @@ async function record(page, label) {
   const s = stats[who];
   s.screens++;
   const words = await page.evaluate(() => (document.querySelector('main')?.innerText ?? document.body.innerText).split(/\s+/).filter(Boolean).length);
+  // The policy's own text (read once, not part of the path's instructions): the time estimate leaves it out.
+  const policyWords = await page.evaluate(() => [...document.querySelectorAll('main .policy-document')].map(d => d.innerText).join(' ').split(/\s+/).filter(Boolean).length);
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth);
   s.words += words;
   s.phoneScreens += height / 844;
-  s.pages.push({ label, path: new URL(page.url()).pathname, words, phoneScreens: +(height / 844).toFixed(1), overflow: wide > 390 });
+  s.policyWords = (s.policyWords ?? 0) + policyWords;
+  s.pages.push({ label, path: new URL(page.url()).pathname, words, policyWords, phoneScreens: +(height / 844).toFixed(1), overflow: wide > 390 });
   await page.screenshot({ path: path.join(shots, `${String(++n).padStart(2, '0')}-${who}-${label}.png`), fullPage: true });
 }
 async function click(page, selector, label) {
@@ -77,12 +80,14 @@ for (const name of names) {
   await choose(page, (await no.count()) ? no : page.locator(`input[name="${name}"]`).nth(1).or(page.locator(`input[name="${name}"]`).first()).first());
 }
 await click(page, 'main form button[type=submit]', 'dashboard');
-// Checklist: adopt
+// Checklist: adopt (round 2: the checklist opens the "Start here" policy's form; before, the policies list first)
 await click(page, '#checklist a.checklist-go[href*="/app/policies"]', 'policies');
-const start = page.locator('main .list-group-item:has([data-start-here]) a.btn').first();
-stats[who].clicks++;
-await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), start.click()]);
-await record(page, 'policy-form');
+if (!new URL(page.url()).pathname.includes('/app/policy/')) {
+  const start = page.locator('main .list-group-item:has([data-start-here]) a.btn').first();
+  stats[who].clicks++;
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), start.click()]);
+  await record(page, 'policy-form');
+} else stats[who].pages.at(-1).label = 'policy-form';
 for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form input[type=email], #policy-form input[type=tel], #policy-form textarea').all()) {
   if (!(await box.isVisible()) || await box.inputValue()) continue;
   if (await box.getAttribute('required') === null) continue;
@@ -91,15 +96,21 @@ for (const box of await page.locator('#policy-form input:not([type]), #policy-fo
 }
 await click(page, '#policy-form button[formaction*="handler=Adopt"]', 'adopted');
 const policyPath = new URL(page.url()).pathname;
-await click(page, 'main a[data-next-step]', 'employees');
+// Round 2: the first person is added on the adopted policy's page; before, "Add employees" opened the staff page.
+if (!(await page.locator('[data-quick-add]').count())) await click(page, 'main a[data-next-step]', 'employees');
 await fill(page, 'form[action*="handler=Add"] #FullName', 'Jordan Roy');
 await fill(page, 'form[action*="handler=Add"] #Email', empEmail);
 await click(page, 'form[action*="handler=Add"] button[type=submit]', 'added');
-const send = page.locator('[data-added-send]');
-if (await send.count()) await click(page, '[data-added-send]', 'signatures');
-else await click(page, '[data-send-all] a', 'signatures');
 before = Date.now();
-await click(page, '#send-form button[type=submit]', 'sent');
+// Round 2: "Send for signature" in the message sends at once; before, it opened "Signatures by person" to send from.
+const send = page.locator('[data-added-send]');
+if (await page.locator('button[data-added-send]').count()) await click(page, 'button[data-added-send]', 'sent');
+else {
+  if (await send.count()) await click(page, '[data-added-send]', 'signatures');
+  else await click(page, '[data-send-all] a', 'signatures');
+  before = Date.now();
+  await click(page, '#send-form button[type=submit]', 'sent');
+}
 const ownerSeconds = (Date.now() - t0) / 1000;
 
 // Answers from the owner's policy page (the employee's language)

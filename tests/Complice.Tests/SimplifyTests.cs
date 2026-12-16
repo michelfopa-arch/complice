@@ -149,7 +149,7 @@ public class SimplifyTests
         Assert.Contains("data-send-for-signature", person);
         var added = Web("Pages", "App", "Employees.cshtml");
         Assert.DoesNotContain("handler=SendPack", added);
-        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@culture\" asp-fragment=\"person-@hire.Id\"", added);
+        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@culture\" asp-fragment=\"person-@added.Id\"", added);
         var requests = Web("Signing", "SigningRequests.cs");
         Assert.Contains("NewHirePackEmail.Build(", requests);
         Assert.Contains("kind == SigningEmailKind.Request", requests);
