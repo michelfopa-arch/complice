@@ -283,3 +283,12 @@ checker before anything is built.
   (4) Notarius for Québec later if pilots or accountants ask.
 - Message: "Use DocuSign for your sales contracts. Use Complice for everything your employees sign, all in one link,
   with the proof ready for an inspector."
+- Owner's refinement (adopted for contracts): "Create your signature" once at the start, like DocuSign's "adopt your
+  signature": full name typed (always required, it identifies the person and is the legal signature); initials
+  filled from the name, editable; style Typed (default, always available) or Drawn (picture only, never stroke speed
+  or pressure). Then on each page an "I initial this page" button, shown once the bottom of the page is reached,
+  placing her initials at once and recording the time of each tap in the journal. At the end a summary ("4 pages, all
+  initialled"), "By signing, I agree to this contract", Sign, her signature placed on the final page with name, date
+  and time. The employer does the same to countersign; signatures and initials saved per person and per business,
+  confirmed each time, never reusable by anyone else. Certificate: "Name typed · Signature style: drawn · Initials on
+  4 of 4 pages, times listed". Policies keep the typed name and quiz, no per-page initials.
