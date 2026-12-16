@@ -101,4 +101,15 @@ public class QaLoopRound2Tests
             Assert.False(Regex.IsMatch(text, @"DateTime\.(Today|Now)\b"), $"{path} uses the server's date");
         }
     }
+
+    /// <summary>LR2-05: in the data export, a text starting with a tab or a carriage return also gets the leading
+    /// apostrophe (OWASP CSV injection), as text starting with = + - @ already did.</summary>
+    [Fact]
+    public void LR2_05_the_csv_export_neutralises_every_formula_start()
+    {
+        var source = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Account", "BusinessExport.cs"));
+        var rule = Regex.Match(source, @"string s when s\.Length > 0 && s\[0\] is (?<chars>[^=]+?=[^>]*?) => ""'"" \+ s").Groups["chars"].Value;
+        foreach (var start in new[] { "'='", "'+'", "'-'", "'@'", @"'\t'", @"'\r'" })
+            Assert.Contains(start, rule);
+    }
 }
