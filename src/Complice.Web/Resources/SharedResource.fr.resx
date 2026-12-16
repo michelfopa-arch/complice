@@ -25,7 +25,7 @@
     <value>English</value>
   </data>
   <data name="Disclaimer" xml:space="preserve">
-    <value>Information générale, et non un avis juridique.</value>
+    <value>Information et outils, et non des conseils juridiques. Aucune garantie de conformité.</value>
   </data>
   <data name="SignInTitle" xml:space="preserve">
     <value>Connexion à Complice</value>
@@ -365,6 +365,9 @@
   </data>
   <data name="PolicyDisclaimer" xml:space="preserve">
     <value>Modèle fourni par Complice à titre informatif. Vérifiez-le auprès des sources officielles et adaptez-le à votre milieu de travail : l'adopter est votre décision. Il ne constitue pas un avis juridique.</value>
+  </data>
+  <data name="TemplateNotice" xml:space="preserve">
+    <value>Modèle à examiner et à adapter à votre entreprise. Information, et non un avis juridique; aucune garantie de conformité.</value>
   </data>
   <data name="UseTemplate" xml:space="preserve">
     <value>Utiliser le modèle : {0}</value>
@@ -946,7 +949,7 @@
     <value>Paiement sécurisé par Stripe. Annulable en tout temps.</value>
   </data>
   <data name="PurchaseTermsText" xml:space="preserve">
-    <value>Je comprends que Complice donne de l'information et des outils, et non des conseils juridiques. Je vérifie que les documents conviennent à mon entreprise et j'accepte les</value>
+    <value>Je comprends que Complice donne de l'information et des outils, et non des conseils juridiques, et ne garantit pas que mon entreprise respecte la loi. Je vérifie que les documents conviennent à mon entreprise et j'accepte les</value>
   </data>
   <data name="PurchaseTermsLink" xml:space="preserve">
     <value>conditions d'utilisation</value>
@@ -6258,7 +6261,7 @@
     <value>Imprimez le cahier de preuves de Complice (PDF) avec vos obligations, politiques et signatures, et téléchargez toutes les données de l'entreprise en ZIP.</value>
   </data>
   <data name="UgBinderPurpose" xml:space="preserve">
-    <value>Le cahier réunit vos preuves dans un PDF, prêt pour une inspection; l'exportation vous donne une copie de toutes vos données.</value>
+    <value>Le cahier réunit vos preuves dans un PDF, à présenter lors d'une inspection; l'exportation vous donne une copie de toutes vos données.</value>
   </data>
   <data name="UgBinderStep1" xml:space="preserve">
     <value>Dans le tableau de bord, sous [[BinderDownload]], cliquez sur [[BinderOpen]]. Le PDF s'ouvre dans un autre onglet.</value>

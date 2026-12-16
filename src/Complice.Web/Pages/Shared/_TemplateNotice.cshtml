@@ -1,0 +1,23 @@
+@model string
+@inject Complice.Core.Rules.ObligationData Obligations
+@* Owner decision 2026-12-15 (no lawyer, ever): every template shown to the owner says it is a model to review and
+   adapt, information and not legal advice, with no guarantee of compliance, next to the official sources of the rule
+   it answers. The model is the template's obligation code. Not shown to employees (signing pages). *@
+@{
+    var culture = Cultures.Current(Context);
+    IReadOnlyList<Complice.Core.Rules.ObligationSource> sources = string.IsNullOrEmpty(Model)
+        ? []
+        : (await Obligations.PublicListAsync(RequestJurisdiction.Get(Context))).FirstOrDefault(o => o.ObligationCode == Model)?.Sources ?? [];
+}
+<div class="alert alert-info small d-print-none" data-template-notice>
+    <p class="mb-0 fw-semibold">@T["TemplateNotice"]</p>
+    @if (sources.Count > 0)
+    {
+        <p class="mb-0 mt-1" data-template-sources>@T["PublicSourcesTitle"]@(culture == "fr" ? " :" : ":")
+            @for (var i = 0; i < sources.Count; i++)
+            {
+                <a href="@sources[i].Url(culture)" target="_blank" rel="noopener">@sources[i].Title(culture)</a>@(i < sources.Count - 1 ? " · " : "")
+            }
+        </p>
+    }
+</div>

@@ -39,7 +39,7 @@ public class LegalTextsTests
     public void New_acceptances_record_the_new_terms_version()
     {
         // The test project does not reference the web project: read the date from the source.
-        Assert.Contains("Updated = new(2026, 12, 14);", File.ReadAllText(Path.Combine(WebFolder(), "Legal", "LegalInfo.cs")));
+        Assert.Contains("Updated = new(2026, 12, 16);", File.ReadAllText(Path.Combine(WebFolder(), "Legal", "LegalInfo.cs")));
     }
 
     [Theory]
@@ -130,5 +130,76 @@ public class LegalTextsTests
             "fait partie de votre contrat", "Divisibilité", "Intégralité de l'entente", "Les deux versions ont la même valeur",
         })
             Assert.Contains(phrase, fr, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Owner decision 2026-12-15: no lawyer in either province, ever. "No guarantee of compliance" is said in the terms,
+    // before every purchase, on every template shown to the owner and in the footer of every page.
+
+    [Fact]
+    public void The_terms_say_complice_does_not_guarantee_compliance_and_the_owner_decides()
+    {
+        var en = Page("Legal", "_TermsEn.cshtml");
+        var fr = Page("Legal", "_TermsFr.cshtml");
+        Assert.Contains("<li><strong>No guarantee of compliance.</strong> Complice does not guarantee that your business complies with the law", en);
+        Assert.Contains("The owner of your business reviews each document and result, and decides what to adopt and do.", en);
+        Assert.Contains("Complice does not guarantee that your business complies with the law, that its content", en);
+        Assert.Contains("<li><strong>Aucune garantie de conformité.</strong> Complice ne garantit pas que votre entreprise respecte la loi", fr);
+        Assert.Contains("La personne propriétaire de votre entreprise examine chaque document et chaque résultat, et décide", fr);
+        Assert.Contains("Complice ne garantit pas que votre entreprise respecte la loi, que son contenu", fr);
+        // In section 2 (information and tools, not legal advice), before section 3.
+        Assert.True(en.IndexOf("No guarantee of compliance.", StringComparison.Ordinal) < en.IndexOf("<h2 class=\"h5\">3.", StringComparison.Ordinal));
+        Assert.True(fr.IndexOf("Aucune garantie de conformité.", StringComparison.Ordinal) < fr.IndexOf("<h2 class=\"h5\">3.", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void The_box_ticked_before_every_purchase_says_there_is_no_guarantee_of_compliance()
+    {
+        Assert.StartsWith("I understand that Complice gives information and tools, not legal advice, and does not guarantee that my business complies with the law.",
+            Value("SharedResource.resx", "PurchaseTermsText"));
+        Assert.StartsWith("Je comprends que Complice donne de l'information et des outils, et non des conseils juridiques, et ne garantit pas que mon entreprise respecte la loi.",
+            Value("SharedResource.fr.resx", "PurchaseTermsText"));
+        // Every purchase form uses the one box: subscriptions and buying once (Billing, Policies) and the accountant plan (Clients).
+        foreach (var page in new[] { Page("App", "Billing.cshtml"), Page("App", "Policies.cshtml"), Page("App", "Clients.cshtml") })
+            Assert.Contains("<partial name=\"_PurchaseTerms\"", page);
+    }
+
+    [Fact]
+    public void Every_template_shown_to_the_owner_says_it_is_a_model_with_no_guarantee_next_to_its_sources()
+    {
+        Assert.Equal("Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance.", Value("SharedResource.resx", "TemplateNotice"));
+        Assert.Equal("Modèle à examiner et à adapter à votre entreprise. Information, et non un avis juridique; aucune garantie de conformité.", Value("SharedResource.fr.resx", "TemplateNotice"));
+        var notice = Page("Shared", "_TemplateNotice.cshtml");
+        Assert.Contains("T[\"TemplateNotice\"]", notice);
+        Assert.Contains("T[\"PublicSourcesTitle\"]", notice);
+        Assert.Contains(".Sources", notice);
+        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"template.ObligationCode\" />", Page("App", "Policy.cshtml"));
+        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"to.ObligationCode\" />", Page("App", "PolicyUpdate.cshtml"));
+        var document = Page("App", "PolicyDocument.cshtml");
+        Assert.Matches(@"@if \(!version\.IsOwn\)\s*\{\s*<partial name=""_TemplateNotice"" model=""version\.ObligationCode"" />", document);
+        // Not in the text employees read and sign.
+        Assert.DoesNotContain("_TemplateNotice", Page("Sign.cshtml"));
+    }
+
+    [Fact]
+    public void The_footer_of_every_page_says_no_guarantee_of_compliance()
+    {
+        Assert.Equal("Information and tools, not legal advice. No guarantee of compliance.", Value("SharedResource.resx", "Disclaimer"));
+        Assert.Equal("Information et outils, et non des conseils juridiques. Aucune garantie de conformité.", Value("SharedResource.fr.resx", "Disclaimer"));
+        var layout = Page("Shared", "_Layout.cshtml");
+        var footer = layout[layout.IndexOf("<footer", StringComparison.Ordinal)..];
+        Assert.Contains("@T[\"Disclaimer\"]", footer);
+    }
+
+    [Fact]
+    public void No_text_promises_compliance()
+    {
+        // Information and tools: we may say "no guarantee", never "compliant" or "guaranteed" as a promise.
+        var promise = new Regex(@"(?<!not |no |ne |pas |aucune )\b(guarantees?|guaranteed|garanti[et]?s?|100\s?%\s?(compliant|conforme))\b|\b(stay|be|keep you|make you|become) compliant\b|\b(restez|soyez|devenez) conformes?\b", RegexOptions.IgnoreCase);
+        foreach (var file in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
+        {
+            var found = XDocument.Load(Path.Combine(WebFolder(), "Resources", file)).Root!.Elements("data")
+                .Where(d => promise.IsMatch((string)d.Element("value")!)).Select(d => (string)d.Attribute("name")!).ToList();
+            Assert.True(found.Count == 0, $"{file}: {string.Join(", ", found)}");
+        }
     }
 }

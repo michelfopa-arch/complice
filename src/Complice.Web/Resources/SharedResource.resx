@@ -25,7 +25,7 @@
     <value>Français</value>
   </data>
   <data name="Disclaimer" xml:space="preserve">
-    <value>General information, not legal advice.</value>
+    <value>Information and tools, not legal advice. No guarantee of compliance.</value>
   </data>
   <data name="SignInTitle" xml:space="preserve">
     <value>Sign in to Complice</value>
@@ -365,6 +365,9 @@
   </data>
   <data name="PolicyDisclaimer" xml:space="preserve">
     <value>Template provided by Complice for information. Check it against the official sources and adapt it to your workplace: adopting it is your decision. It is not legal advice.</value>
+  </data>
+  <data name="TemplateNotice" xml:space="preserve">
+    <value>Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance.</value>
   </data>
   <data name="UseTemplate" xml:space="preserve">
     <value>Use the template: {0}</value>
@@ -946,7 +949,7 @@
     <value>Secure payment by Stripe. Cancel any time.</value>
   </data>
   <data name="PurchaseTermsText" xml:space="preserve">
-    <value>I understand that Complice gives information and tools, not legal advice. I check that the documents fit my business, and I accept the</value>
+    <value>I understand that Complice gives information and tools, not legal advice, and does not guarantee that my business complies with the law. I check that the documents fit my business, and I accept the</value>
   </data>
   <data name="PurchaseTermsLink" xml:space="preserve">
     <value>terms of use</value>
@@ -6258,7 +6261,7 @@
     <value>Print the Complice proof binder (PDF) with your obligations, policies and signatures, and download all your business's data as a ZIP file.</value>
   </data>
   <data name="UgBinderPurpose" xml:space="preserve">
-    <value>The binder puts your proof in one PDF, ready for an inspection; the export gives you a copy of all your data.</value>
+    <value>The binder puts your proof in one PDF, to show during an inspection; the export gives you a copy of all your data.</value>
   </data>
   <data name="UgBinderStep1" xml:space="preserve">
     <value>On the dashboard, under [[BinderDownload]], click [[BinderOpen]]. The PDF opens in a new tab.</value>

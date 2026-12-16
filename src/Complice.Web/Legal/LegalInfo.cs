@@ -27,7 +27,7 @@ public sealed class LegalOptions
 public sealed class LegalInfo(LegalOptions legal, NewsletterOptions newsletter, IHttpContextAccessor accessor)
 {
     /// <summary>Date of the current texts. Change it with every change to the terms or the privacy policy.</summary>
-    public static readonly DateOnly Updated = new(2026, 12, 14);
+    public static readonly DateOnly Updated = new(2026, 12, 16);
 
     /// <summary>The version of the terms a buyer accepts before paying (billing.PurchaseAcceptance.TermsVersion).</summary>
     public static string TermsVersion => Updated.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
