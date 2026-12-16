@@ -199,3 +199,21 @@ checker before anything is built.
   complaint.
 - Order: pilot testimonials on the site first, then Capterra and GetApp at about 10 paying customers, then G2 if
   accountants use it.
+
+## 13. Contracts, signed like policies
+
+- Yes to signing, no to writing. Value: the new hire's first day complete in one link (contract, policies,
+  course); one tool fewer than Word + email + DocuSign; the same proof.
+- Different from policies: individual fields (salary, title, hours, start date); two parties sign (employee, then
+  the owner countersigns); much higher legal risk if we provide the text (Ontario courts often strike down
+  termination clauses, Waksdale from memory; Québec non-compete and probation clauses need care; templates would
+  read as legal advice, Ontario Law Society Act line); Québec language rule (a written individual employment
+  contract in French unless both parties expressly wish otherwise after seeing the French, from memory, linked to the
+  Charter s. 41 work of 2026-12-15); salaries are sensitive personal information.
+- Shape: bring your own contract (upload, mark the personal fields, filled per person, wording never touched); the
+  employee signs by link, the owner countersigns in one tap, both get certificate and receipt; a factual French-first
+  notice for Québec with the source, leading to the paid translation; reminders for end of probation, fixed-term end
+  and renewal; contracts with pay visible to the owner and the person only; no contract templates from us (maybe
+  later a sourced list of topics with "have a lawyer review it").
+- Same mechanism, lower risk, first: offer letters, confidentiality agreements, equipment acknowledgements.
+- Order: after the document import (same upload-and-fill pipeline). Pilot question: "How do you do contracts today?"
