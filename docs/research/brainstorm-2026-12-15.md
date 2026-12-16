@@ -449,3 +449,13 @@ checker before anything is built.
   and signatures stay valid, the rest become checklists or labelled drafts.
 - First step: the legal checker's sourced inventory of official models (what exists, current version, languages,
   reuse terms, gaps); it decides how much of the switch is possible.
+- Québec-only review, keeping our texts as they are (Director's extrapolation, $300 to $600 an hour, not quotes):
+  Option A, the 4 Québec templates in French and English (harassment policy 3 to 5 h, action plan 2 to 4 h,
+  prevention program 3 to 5 h, Law 25 privacy policy 3 to 5 h, English checked against French 2 to 3 h): 13 to 22 h,
+  about $4,000 to $12,000. Option B, A plus the Québec "what may apply" list (6 to 12 h), our Québec terms,
+  disclaimer, privacy policy and purchase acknowledgement (8 to 15 h) and the signature proof wording (3 to 6 h):
+  30 to 55 h, about $9,000 to $30,000. Low end by splitting (SJ Laliberté Launchpad $2,200 plus a few hours for
+  terms, privacy policy and the Law 25 template; a Québec employment lawyer or small firm for the other 3 templates
+  and the list), the notary friend for non-contentious items, sending docs/legal-review.md so they confirm rather than
+  research, and a fixed price on a listed scope. Realistic target about $5,000 to $10,000. Not covered: Ontario,
+  guides, future changes (a small yearly fixed fee later).
