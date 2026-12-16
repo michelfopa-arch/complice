@@ -318,9 +318,6 @@
   <data name="PolicyNotRequired" xml:space="preserve">
     <value>Pas une obligation selon vos réponses</value>
   </data>
-  <data name="PolicyNotAdopted" xml:space="preserve">
-    <value>À adopter</value>
-  </data>
   <data name="PolicyAdoptedOn" xml:space="preserve">
     <value>Adoptée le {0} (version {1})</value>
   </data>
@@ -6734,6 +6731,9 @@
   <data name="SendAllSent" xml:space="preserve">
     <value>Envoyé à {0} {0:plural:personne|personnes}.</value>
   </data>
+  <data name="SendAllNext" xml:space="preserve">
+    <value>Chaque signature s&apos;affichera ici et au tableau de bord.</value>
+  </data>
   <data name="SendAllNoEmail" xml:space="preserve">
     <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : donnez-leur un code QR ou une feuille de signature.</value>
   </data>
@@ -6856,6 +6856,9 @@
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>
+  </data>
+  <data name="LawyerLink" xml:space="preserve">
+    <value>Besoin d&apos;une avocate ou d&apos;un avocat?</value>
   </data>
   <data name="HomeOffer" xml:space="preserve">
     <value>À partir de {0}. Aucun contrat : annulez en ligne en tout temps. Essai gratuit de {1} jours, sans carte de crédit.</value>

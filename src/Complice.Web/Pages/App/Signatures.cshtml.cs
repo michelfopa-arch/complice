@@ -88,6 +88,8 @@ public class SignaturesModel(
 
         var noEmail = WithoutEmail.Count();
         var message = t["SendAllSent", queued].Value;
+        // Quality round 1 (UI): after the last set-up step, what happens next.
+        if (queued > 0) message += " " + t["SendAllNext"].Value;
         if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
         TempData[MessageKey] = message;
         return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });

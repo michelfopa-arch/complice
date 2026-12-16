@@ -830,6 +830,8 @@ main li + li {
   .alert { --bs-alert-padding-x: 0.875rem; }
   /* QA-010: the dashboard's first steps: the button under the text, full width, on one line. */
   .checklist-step { flex-wrap: wrap; }
+  /* Quality round 1 (UI): the mark and its text share the first line; only the button wraps under them. */
+  .checklist-step > .flex-grow-1 { flex: 1 1 0; min-width: 0; }
   .checklist-step .checklist-go { flex: 1 0 100%; margin-left: calc(1.4em + 0.5rem); max-width: calc(100% - 1.4em - 0.5rem); }
   /* QA-008: tables marked table-stack show one card per row; each value with its column name (data-label). */
   .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -875,6 +877,9 @@ main li + li {
   background: #fff3cd;
   color: #7a5a00;
 }
+
+/* Quality round 1 (UI): on the signing page the person reads a finished document, so the filled-in blanks are not tinted. */
+.signed-text .policy-document .policy-field { background: none; padding: 0; }
 
 /* Icons from the self-hosted sprite (wwwroot/lib/bootstrap-icons/icons.svg), drawn in the text colour. */
 .bi {

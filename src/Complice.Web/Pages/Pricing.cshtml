@@ -42,7 +42,7 @@
                 </div>
             }
         </section>
-        <p class="small text-muted mt-3 mb-1" id="not-law-firm">@T["NotLawFirm"]</p>
+        <p class="small text-muted mt-3 mb-1" id="not-law-firm">@T["NotLawFirm"] <partial name="_LawyerLink" /></p>
         <p class="small mt-2 mb-1">@T["PrOnce", T["PriceOnePolicy"], T["PriceAllPolicies"], Purchases.UpdateMonths]</p>
         <p class="small mb-3">@T["PrFree"] <a asp-page="/Partners/Accountants" asp-route-culture="@culture">@T["PrAccountants", T["PriceAccountant"]]</a></p>
         <p>

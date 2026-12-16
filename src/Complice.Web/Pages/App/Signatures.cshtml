@@ -87,15 +87,9 @@
     }
 }
 
-@* Simplify review 2026-12-16 (change 8): back to the dashboard when the owner came from its checklist. *@
-@if (Model.FromDashboard)
-{
-    <p><a asp-page="/App/Index" asp-route-culture="@culture" data-back-dashboard>← @T["DashboardTitle"]</a></p>
-}
-else
-{
-    <p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
-}
+@* Simplify review 2026-12-16 (change 8), quality round 1 (UI): back to the dashboard, wherever the owner came from
+   (the menu, the employees list, a policy or the checklist), never "← Policies". *@
+<p><a asp-page="/App/Index" asp-route-culture="@culture" data-back-dashboard>← @T["DashboardTitle"]</a></p>
 <h1 class="h3">@T["SignaturesByPersonTitle"]</h1>
 <p class="text-muted">@T["SignaturesByPersonIntro"]</p>
 @if (Model.People.Count > 0)

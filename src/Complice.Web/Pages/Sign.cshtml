@@ -244,7 +244,8 @@
             <p class="mb-1">@T["SignHello", link.FullName]</p>
             <p class="text-muted">@T[all.Count > 1 ? "SignIntroMany" : "SignIntro", link.LegalName]</p>
 
-            <div class="border rounded p-3 p-md-4 bg-white mb-3">
+            @* Quality round 1 (UI): the person reads a finished document; the filled-in blanks are not tinted as on the owner's form. *@
+            <div class="border rounded p-3 p-md-4 bg-white mb-3 signed-text" data-signed-document>
                 @if (Model.LogoDataUrl is { } logo)
                 {
                     <img src="@logo" alt="@T["LogoAlt", link.LegalName]" class="business-logo mb-3" />

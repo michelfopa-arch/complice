@@ -23,24 +23,22 @@
                         <a class="fw-semibold stretched-link text-reset text-decoration-none" asp-page="/App/Obligation" asp-route-culture="@culture"
                            asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a>
                     </div>
-                    <div class="small text-muted">
-                        @if (obligation.CompletedOn is { } done)
-                        {
+                    @* Quality round 1 (UI): no summary paragraph here; it is the first line of the obligation's own page,
+                       one tap away. The list keeps the status, the dates and why it is listed, with its source. *@
+                    @if (obligation.CompletedOn is { } done)
+                    {
+                        <div class="small text-muted">
                             @T["DoneOn", done.ToLongText()]
                             @if (obligation.NextReviewOn is { } review)
                             {
                                 @(" · ")@T["NextReviewOn", review.ToLongText()]
                             }
-                        }
-                        else
-                        {
-                            @if (obligation.DueOn is { } due)
-                            {
-                                <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" · ")
-                            }
-                            @obligation.Summary(culture)
-                        }
-                    </div>
+                        </div>
+                    }
+                    else if (obligation.DueOn is { } due)
+                    {
+                        <div class="small fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</div>
+                    }
                     <partial name="_ObligationWhy" model="obligation" />
                 </div>
             }
@@ -189,7 +187,9 @@ else
             </ul>
         </div>
     }
-    @if (Model.Posters.Missing > 0)
+    @* Quality round 1 (UI): during set-up the checklist is the path. The posters are among the titles to do, and the
+       three tiles (obligations, next review, signatures) repeat the checklist's own steps: shown once it is done. *@
+    @if (Model.Posters.Missing > 0 && !setup)
     {
         <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
@@ -199,7 +199,9 @@ else
             <a asp-page="/App/Posters" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashPostersOpen"]</a>
         </div>
     }
-    <div class="row g-3 mb-4">
+    @if (!setup)
+    {
+    <div class="row g-3 mb-4" data-dashboard-tiles>
         <div class="col-md-4">
             <div class="border rounded p-3 h-100">
                 <div class="text-muted small"><icon name="check2-circle" class="card-icon me-1" />@T["ProgressLabel"]</div>
@@ -249,6 +251,7 @@ else
             </div>
         </div>
     </div>
+    }
 
     @if (!setup)
     {
