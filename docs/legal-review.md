@@ -47,6 +47,23 @@ same day): to check.** Nothing below comes from a legal source; no official text
   "Valid" / Â« Valide Â»): we record the expiry date, we do not check with the issuer (WSIB, CNESST).
 
 **Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
+**Revenu Québec attestation as a subcontractor document (Director, 2026-12-16): to check before round 3 ships it.**
+- **Source read:** Revenu Québec, « Attestation de Revenu Québec » (Entreprises > Mesures particulières), text copied from the
+  page by the owner on 2026-12-16 because the site refuses automated reading (kept in docs/private/revenu-quebec/).
+  Address inferred from the breadcrumb, to confirm: https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/
+- **What the page says, used as is:** the attestation confirms, at the date of the request, that the filings required by
+  Québec tax laws are made and there is no unpaid account (or a payment agreement is respected); it is requested in
+  Mon dossier pour les entreprises and can be downloaded as a PDF; « Un hyperlien est inclus dans l'attestation [...] afin
+  de faciliter sa vérification »; it « est requise pour certains contrats dans certains secteurs d'activité, comme le
+  secteur de la construction et celui de l'entretien d'édifices publics », and for most public contracts.
+- **Planned wording in the app:** only that sentence, quoted with the link; the owner chooses whether to ask a
+  subcontractor for it. No amount threshold, no statement that a given contract needs it (the page does not say which
+  contracts; the construction details page was not read). The app records the date and the file; it does not check
+  validity: it tells the owner to use the link inside the attestation.
+- **Check:** (1) the exact address and the English page; (2) whether the attestation has a validity period the app
+  should show (not on this page; from memory it is short, so we record no expiry unless the owner types one); (3) the
+  wording of the planned sentence in both languages.
+
 ## Legal checker pass on the 2026-12-16 items (2026-12-16, afternoon)
 
 Not legal advice: what the official pages say, and what the code does. **Reading conditions today:** LÃ©gisQuÃ©bec,
