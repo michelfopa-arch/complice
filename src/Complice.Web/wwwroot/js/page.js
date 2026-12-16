@@ -204,3 +204,47 @@ document.querySelectorAll("[data-hire-choice]").forEach(choice => {
     show();
     window.addEventListener("load", show, { once: true });
 })();
+
+// Roadmap #95: "Select all" (data-check-all) ticks or unticks every box of its group, and shows "some" while only
+// part of them is ticked.
+document.querySelectorAll("[data-check-group]").forEach(group => {
+    const all = group.querySelector("[data-check-all]");
+    if (!all) return;
+    const boxes = [...group.querySelectorAll("input[type=checkbox]:not([data-check-all])")];
+    const update = () => {
+        const ticked = boxes.filter(b => b.checked).length;
+        all.checked = ticked === boxes.length;
+        all.indeterminate = ticked > 0 && ticked < boxes.length;
+    };
+    all.addEventListener("change", () => { boxes.forEach(b => { b.checked = all.checked; }); update(); });
+    boxes.forEach(b => b.addEventListener("change", update));
+    update();
+});
+
+// Roadmap #95: the expiry the training form will record (data-expiry-preview), from the date done and the chosen
+// course's validity (data-valid-months), as tenant.TrainingRecord_AddMany computes it (the end of a shorter month is
+// its last day). Hidden when the course does not expire or an expiry date was typed under "Add details".
+document.querySelectorAll("form[data-training-form]").forEach(form => {
+    const preview = form.querySelector("[data-expiry-preview]");
+    const done = form.querySelector("input[name=CompletedOn]");
+    const typed = form.querySelector("input[name=ExpiresOn]");
+    if (!preview || !done) return;
+    const french = preview.dataset.culture === "fr";
+    const format = date => {
+        const text = date.toLocaleDateString(french ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric" });
+        return french && date.getDate() === 1 ? text.replace(/^1 /, "1er ") : text;
+    };
+    const update = () => {
+        const months = Number(form.querySelector("input[name=TrainingCode]:checked")?.dataset.validMonths);
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(done.value);
+        if (!months || !match || typed?.value) { preview.hidden = true; return; }
+        const [year, month, day] = [Number(match[1]), Number(match[2]) - 1 + months, Number(match[3])];
+        const last = new Date(year, month + 1, 0).getDate();
+        preview.textContent = preview.dataset.template.replace("{0}", format(new Date(year, month, Math.min(day, last))));
+        preview.hidden = false;
+    };
+    form.querySelectorAll("input[name=TrainingCode]").forEach(r => r.addEventListener("change", update));
+    done.addEventListener("input", update);
+    typed?.addEventListener("input", update);
+    update();
+});

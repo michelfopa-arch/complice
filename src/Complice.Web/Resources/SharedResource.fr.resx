@@ -1902,8 +1902,8 @@
   <data name="PlanRequiredTraining" xml:space="preserve">
     <value>L&apos;inscription des formations fait partie du forfait payant.</value>
   </data>
-  <data name="TrainingEmployeeRequired" xml:space="preserve">
-    <value>Choisissez un membre actif du personnel.</value>
+  <data name="TrainingPeopleRequired" xml:space="preserve">
+    <value>Cochez au moins une personne qui a suivi la formation.</value>
   </data>
   <data name="TrainingCourseRequired" xml:space="preserve">
     <value>Choisissez une formation.</value>
@@ -1917,8 +1917,29 @@
   <data name="CertificateWrongType" xml:space="preserve">
     <value>Téléversez un fichier PDF, PNG ou JPEG.</value>
   </data>
-  <data name="TrainingSaved" xml:space="preserve">
-    <value>La formation a été inscrite.</value>
+  <data name="TrainingSavedFor" xml:space="preserve">
+    <value>La formation a été inscrite pour {0}.</value>
+  </data>
+  <data name="TrainingSavedMany" xml:space="preserve">
+    <value>La formation a été inscrite pour {0} personnes.</value>
+  </data>
+  <data name="TrainingPeopleLabel" xml:space="preserve">
+    <value>Personnes qui l'ont suivie</value>
+  </data>
+  <data name="TrainingSelectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="TrainingDetailsToggle" xml:space="preserve">
+    <value>Ajouter des détails (facultatif)</value>
+  </data>
+  <data name="TrainingExpiresAuto" xml:space="preserve">
+    <value>Expire le {0} (validité habituelle).</value>
+  </data>
+  <data name="TrainingNoStaff" xml:space="preserve">
+    <value>Ajoutez d'abord les membres du personnel, puis inscrivez leur formation ici.</value>
+  </data>
+  <data name="TrainingRecordThis" xml:space="preserve">
+    <value>Inscrire cette formation</value>
   </data>
   <data name="TrainingRemoved" xml:space="preserve">
     <value>L&apos;inscription a été retirée.</value>
@@ -6237,10 +6258,10 @@
     <value>Cliquez sur [[NavTraining]] dans le menu. Chaque formation qui s'applique à votre entreprise a sa propre case, avec le statut de chaque personne.</value>
   </data>
   <data name="UgTrainingStep2" xml:space="preserve">
-    <value>Sous [[TrainingAddTitle]], choisissez le [[TrainingEmployeeLabel]] et la [[TrainingCourseLabel]], et entrez la [[CompletedOnLabel]].</value>
+    <value>Sous [[TrainingAddTitle]], choisissez la formation, puis cochez chaque personne qui l'a suivie. [[TrainingSelectAll]] coche toute l'équipe. La [[CompletedOnLabel]] est celle d'aujourd'hui : changez-la si la formation a eu lieu un autre jour.</value>
   </data>
   <data name="UgTrainingStep3" xml:space="preserve">
-    <value>Laissez [[TrainingExpiresLabel]] vide pour la validité habituelle. Ajoutez le certificat si vous l'avez (PDF, PNG ou JPEG).</value>
+    <value>La date d'expiration se remplit d'elle-même selon la validité habituelle. Sous [[TrainingDetailsToggle]], vous pouvez ajouter l'organisme de formation, une autre date d'expiration ou le certificat (PDF, PNG ou JPEG).</value>
   </data>
   <data name="UgTrainingStep4" xml:space="preserve">
     <value>Cliquez sur [[TrainingAddButton]].</value>
@@ -6253,6 +6274,9 @@
   </data>
   <data name="UgTrainingNote3" xml:space="preserve">
     <value>Le tableau de bord et le courriel hebdomadaire vous avertissent quand une formation manque ou expire bientôt.</value>
+  </data>
+  <data name="UgTrainingNote4" xml:space="preserve">
+    <value>Sur la page d'un membre du personnel, [[EmployeeRecordTraining]] ouvre le formulaire avec cette personne déjà cochée.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
     <value>Imprimez ensuite votre cahier de preuves.</value>

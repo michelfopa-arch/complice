@@ -220,5 +220,8 @@
             }
         </ul>
     }
-    <a asp-page="/App/Training" asp-route-culture="@Model.Culture" class="small">@T["EmployeeRecordTraining"]</a>
+    @if (Model.Current is { IsArchived: false } current)
+    {
+        <a asp-page="/App/Training" asp-route-culture="@Model.Culture" asp-route-employeeIds="@current.EmployeeId" asp-fragment="add-training" class="d-inline-block small py-2">@T["EmployeeRecordTraining"]</a>
+    }
 </section>

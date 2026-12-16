@@ -1611,16 +1611,44 @@ step('Mark an obligation done', async () => {
   await expectAlert(page);
 }, ['Sign up and set up the business']);
 
+// Roadmap #95: pick the course once, tick everyone who attended, save. The date is today and the expiry comes from the
+// course; provider and certificate wait under "Add details (optional)". Opened from an employee's page, they are ticked.
 step('Record training with a certificate', async () => {
-  const page = await open(owner.context, '/en/app/training');
+  const fromEmployee = await open(owner.context, `/en/app/employee/${dana.id}`);
+  await Promise.all([fromEmployee.waitForNavigation({ waitUntil: 'load' }), fromEmployee.locator('a[href*="/app/training"][href*="employeeIds="]').click()]);
   const form = '#add-training';
-  await page.selectOption(`${form} select[name=EmployeeId]`, dana.id);
-  const course = await page.$$eval(`${form} select[name=TrainingCode] option`, options => options.map(o => o.value).find(v => v));
-  await page.selectOption(`${form} select[name=TrainingCode]`, course);
-  await page.fill(`${form} input[name=CompletedOn]`, today);
+  const ticked = await fromEmployee.locator(`${form} input[name=EmployeeIds]:checked`).evaluateAll(boxes => boxes.map(b => b.value));
+  check(ticked.length === 1 && ticked[0] === String(dana.id), `opened from Dana's page, the form ticks ${ticked.join(', ') || 'nobody'}`);
+
+  const page = await open(owner.context, '/en/app/training');
+  check(await page.inputValue(`${form} input[name=CompletedOn]`) === today, 'the date done is not today by default');
+  check(!(await page.locator(`${form} details`).evaluate(d => d.open)), 'the optional details are open before they are asked for');
+  const withValidity = page.locator(`${form} input[name=TrainingCode][data-valid-months]:not([data-valid-months=""])`);
+  const expires = await withValidity.count() > 0;
+  await (expires ? withValidity : page.locator(`${form} input[name=TrainingCode]`)).first().check();
+  if (expires) {
+    const preview = page.locator(`${form} [data-expiry-preview]`);
+    check(await preview.isVisible() && (await preview.innerText()).includes('Expires on'), 'the expiry does not fill itself from the course');
+  }
+
+  const all = page.locator(`${form} [data-check-all]`);
+  const boxes = page.locator(`${form} input[name=EmployeeIds]`);
+  await all.check();
+  check(await boxes.evaluateAll(b => b.every(x => x.checked)), '"Select all" did not tick everyone');
+  await all.uncheck();
+  check(await boxes.evaluateAll(b => b.every(x => !x.checked)), 'unticking "Select all" left people ticked');
+  await page.check(`${form} input[name=EmployeeIds][value="${dana.id}"]`);
+  await page.check(`${form} input[name=EmployeeIds][value="${sam.id}"]`);
+  check(await all.evaluate(a => a.indeterminate) || await boxes.count() === 2, '"Select all" does not show that only some are ticked');
+
+  await page.locator(`${form} details summary`).click();
+  await page.fill(`${form} input[name=Provider]`, 'Red Cross');
   await page.setInputFiles(`${form} input[name=Certificate]`, { name: 'certificate.pdf', mimeType: 'application/pdf', buffer: pdf });
   await submit(page, `${form} button[type=submit]`);
-  await expectAlert(page);
+  const saved = await expectAlert(page);
+  check(saved.includes('for 2 people'), `the saved message does not count the two people: ${saved}`);
+  const listed = squash(await page.locator('main').innerText());
+  check(listed.includes(dana.name) && listed.includes(sam.name), 'the two people trained are not both listed');
   const certificate = page.locator('a[href*="handler=Certificate"]').first();
   check(await certificate.count(), 'no link to the certificate');
   const body = await (await fetchAs(owner.context, await certificate.getAttribute('href'))).body();
@@ -1639,6 +1667,14 @@ step('Training on a phone', async () => {
     check(right <= 390, `the training table goes past the right edge (${right} px)`);
     const labels = await table.locator('td[data-label]').evaluateAll(cells => cells.map(c => getComputedStyle(c, '::before').content));
     check(labels.some(l => l.includes('Expire le')), `the stacked training rows do not name the expiry column: ${labels.slice(0, 4)}`);
+    // Roadmap #95: the recording form fits, and each course and person is a row at least 44 px tall to tap.
+    const form = page.locator('#add-training');
+    const formRight = await form.evaluate(f => f.getBoundingClientRect().right);
+    check(formRight <= 390, `the training form goes past the right edge (${formRight} px)`);
+    const rows = await form.locator('label.list-group-item').evaluateAll(labels => labels.map(l => l.getBoundingClientRect().height));
+    check(rows.length > 0 && rows.every(h => h >= 44), `a course or person row is less than 44 px tall: ${rows.join(', ')}`);
+    const button = await form.locator('button[type=submit]').evaluate(b => b.getBoundingClientRect().height);
+    check(button >= 44, `the record button is less than 44 px tall (${button} px)`);
   } finally { await page.close(); }
 }, ['Record training with a certificate']);
 
