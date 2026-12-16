@@ -10,6 +10,11 @@ The steps below are all done by one script, `scripts/setup-laptop.ps1` (safe to 
    `powershell -ExecutionPolicy Bypass -File scripts\make-transfer.ps1`
    It writes `complice-transfer.zip` on the Desktop: this project's Claude Code conversations and memory, and
    `docs\private`. Copy it to the new laptop's Downloads folder (USB key, OneDrive or a shared folder). Keep it private.
+   **Shared folder on the home network:** the old laptop shares `C:\Complice-transfer` read-only for its own Windows
+   account. On the new laptop, in File Explorer, type `\\<old laptop name>\Complice-transfer`, sign in with the old
+   laptop's Windows user name and password (for a Microsoft account, its email and password, not the PIN), and copy the
+   zip to Downloads. Make the zip again right before copying (step 1 with `-Out C:\Complice-transfer\complice-transfer.zip`).
+   Afterwards the Director removes the share.
 2. **On the new laptop**, in PowerShell (run as administrator if SQL Server Express must be installed):
    ```powershell
    irm https://raw.githubusercontent.com/michelfopa-arch/complice/main/scripts/setup-laptop.ps1 -OutFile $env:TEMP\setup-laptop.ps1
