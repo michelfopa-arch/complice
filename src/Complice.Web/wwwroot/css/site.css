@@ -328,27 +328,70 @@ header .navbar {
 
 .navbar-nav .nav-link .bi { opacity: 0.85; }
 
-/* QA-009: the signed-in menu opens into one row at 1400 px and up. With icons, the French labels (about 1,290 px)
-   did not fit the 1,155 px left next to the word mark, so the last links dropped to a second row. On that row the
-   links are text only and a little closer; the icons stay in the stacked menu below 1400 px. Text only, the French
-   row was about 1,035 px with the Windows font, but about 1,140 px with the wider Linux font (DejaVu Sans), more
-   than the 1,050 px left next to the word mark and the "?" button. So on that row the header uses the screen's
-   width (up to 1,560 px) instead of the page's 1,320 px, the links are 14 px and a little closer: about 1,030 px with
-   the wide font for 1,165 px of room at 1,440 px, which leaves room for the Clients link too. */
+/* QA-009: the signed-in menu opens into one row. With icons, the French labels did not fit next to the word mark, so on
+   that row the links are text only, 14 px and a little closer; the icons stay in the stacked menu. Roadmap #97: My
+   account, Team, Plan, Admin and Sign out moved under one "Account" menu, so the French row is about 700 px with the
+   Windows font (about 770 px with the wider Linux font, DejaVu Sans) and fits from 1200 px, a 1280 laptop included,
+   in the page's 1,140 px. From 1400 px the header still uses the screen's width (up to 1,560 px), which leaves room
+   for the Clients link of an accountant. */
+@media (min-width: 1200px) {
+  header .navbar.navbar-expand-xl { --bs-navbar-nav-link-padding-x: 0.375rem; }
+  header .navbar-expand-xl .navbar-nav .nav-link { font-size: 0.875rem; }
+  header .navbar-expand-xl .navbar-nav .nav-link .bi { display: none; }
+
+  /* The account menu: a list under its button, so its icons come back (a vertical list, docs/design/menu-icons). */
+  header .navbar .account-menu .dropdown-toggle { display: flex; align-items: center; gap: 0.25rem; }
+  header .navbar .account-menu .dropdown-menu { min-width: 13rem; padding: var(--space-1) 0; }
+  header .navbar .account-menu .dropdown-menu .nav-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border-radius: 0;
+    font-size: 0.9375rem;
+    text-align: start;
+  }
+  header .navbar .account-menu .dropdown-menu .nav-link .bi { display: inline-block; }
+  header .navbar .account-menu .dropdown-menu .nav-link:active { color: var(--ink); background: var(--surface-sunken); }
+}
 @media (min-width: 1400px) {
-  header .navbar.navbar-expand-xxl { --bs-navbar-nav-link-padding-x: 0.375rem; }
-  header .navbar-expand-xxl > .container { max-width: 1560px; }
-  header .navbar-expand-xxl .navbar-nav .nav-link { font-size: 0.875rem; }
-  header .navbar-expand-xxl .navbar-nav .nav-link .bi { display: none; }
+  header .navbar-expand-xl > .container { max-width: 1560px; }
 }
 
-/* Sign out is a form button that looks like the other links. */
+/* The page being shown is in the account menu: its button gets the same pill as a current link. */
+.navbar-nav .account-menu .dropdown-toggle.active {
+  color: var(--brand);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+
+/* Folded menu (phones, and the signed-in menu below 1200 px): the account links are listed like the others (their
+   button is hidden), the pill of the current link and the language chip keep the icon off their edge, and each row
+   is at least 44 px tall (WCAG 2.5.5, Apple's guideline). */
+header .navbar-nav { --bs-nav-link-padding-x: 0.75rem; }
+@media (max-width: 1199.98px) {
+  header .navbar-expand-xl .account-menu .dropdown-menu {
+    display: block;
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  header .navbar-expand-xl .navbar-nav .nav-link { display: flex; align-items: center; min-height: 2.75rem; }
+}
+@media (max-width: 767.98px) {
+  header .navbar-expand-md .navbar-nav .nav-link { display: flex; align-items: center; min-height: 2.75rem; }
+}
+
+/* Sign out and the account menu button are form or menu buttons that look like the other links. */
 .navbar .btn-link.nav-link {
   --bs-btn-font-weight: 500;
   border: 0;
   text-decoration: none;
   color: var(--bs-navbar-color);
-  padding: var(--bs-nav-link-padding-y) var(--bs-navbar-nav-link-padding-x);
+  text-align: start;
 }
 
 .navbar .btn-link.nav-link:hover { color: var(--ink); }
@@ -366,7 +409,7 @@ header .navbar {
   padding: 0.4rem 0.75rem;
 }
 
-/* Collapsed menu (phones, and the signed-in menu below 1400px): it scrolls if it is taller than the screen. */
+/* Collapsed menu (phones, and the signed-in menu below 1200px): it scrolls if it is taller than the screen. */
 .navbar-collapse.show, .navbar-collapse.collapsing {
   max-height: calc(100vh - 4.5rem);
   overflow-y: auto;
@@ -375,7 +418,7 @@ header .navbar {
 
 .navbar-collapse.show .navbar-nav .nav-link[lang] {
   margin: var(--space-2) 0 0;
-  display: inline-block;
+  display: inline-flex;
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -922,8 +965,8 @@ main li + li {
 @media (min-width: 768px) {
   .navbar-expand-md .navbar-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.25rem; }
 }
-@media (min-width: 1400px) {
-  .navbar-expand-xxl .navbar-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.25rem; }
+@media (min-width: 1200px) {
+  .navbar-expand-xl .navbar-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.25rem; }
 }
 
 /* Pricing comparison (roadmap #71): on a phone the table keeps readable columns and scrolls in its own box. */

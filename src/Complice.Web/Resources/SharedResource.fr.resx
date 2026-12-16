@@ -2865,6 +2865,9 @@
   <data name="SignInExternalFailed" xml:space="preserve">
     <value>La connexion avec ce compte n'a pas fonctionné. Réessayez, ou utilisez le code par courriel ci-dessus.</value>
   </data>
+  <data name="NavAccountMenu" xml:space="preserve">
+    <value>Compte</value>
+  </data>
   <data name="NavAccount" xml:space="preserve">
     <value>Mon compte</value>
   </data>
@@ -5838,7 +5841,7 @@
     <value>Pas de code? Vérifiez vos courriels indésirables et l'orthographe de votre adresse, attendez une minute, puis cliquez sur [[UseAnotherEmail]]. Seul le dernier code fonctionne.</value>
   </data>
   <data name="UgStartNote3" xml:space="preserve">
-    <value>Votre session reste ouverte 30 jours sur le même appareil. Sur un ordinateur partagé, cliquez sur [[NavSignOut]] dans le menu quand vous avez terminé.</value>
+    <value>Votre session reste ouverte 30 jours sur le même appareil. Sur un ordinateur partagé, cliquez sur [[NavAccountMenu]], puis sur [[NavSignOut]] quand vous avez terminé (sur un téléphone, [[NavSignOut]] est dans le menu).</value>
   </data>
   <data name="UgStartNote4" xml:space="preserve">
     <value>Une adresse courriel correspond à un compte et à une entreprise. Pour qu'une autre personne vous aide, invitez-la à partir de [[NavTeam]] plutôt que de partager votre connexion.</value>
@@ -6300,7 +6303,7 @@
     <value>L'essai gratuit ouvre toutes les fonctionnalités pendant 14 jours; ensuite, choisissez un forfait, achetez une politique à l'unité, ou gardez le forfait gratuit.</value>
   </data>
   <data name="UgBillingStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavBilling]] dans le menu (la personne propriétaire seulement). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
+    <value>Cliquez sur [[NavAccountMenu]], puis sur [[NavBilling]] (la personne propriétaire seulement, dans le menu sur un téléphone). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
     <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l'année.</value>

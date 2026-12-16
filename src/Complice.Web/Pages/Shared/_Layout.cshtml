@@ -60,13 +60,13 @@
         }
         else
         {
-        <nav class="navbar @(signedIn ? "navbar-expand-xxl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
+        <nav class="navbar @(signedIn ? "navbar-expand-xl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold text-brand" asp-page="/Index" asp-route-culture="@language">Complice</a>
                 @if (signedIn)
                 {
                     @* The "?" link, always in view: the user guide page about this screen, else the guide's contents (Complice.Core.Guides.UserGuide). *@
-                    <a class="btn btn-sm btn-outline-secondary ms-auto me-2 order-xxl-last ms-xxl-3 me-xxl-0" id="page-help" href="@Complice.Core.Guides.UserGuide.HelpPath(currentPage, language)" title="@T["UgHelpLink"]"><icon name="question-circle" />@T["UgHelpShort"]</a>
+                    <a class="btn btn-sm btn-outline-secondary ms-auto me-2 order-xl-last ms-xl-3 me-xl-0" id="page-help" href="@Complice.Core.Guides.UserGuide.HelpPath(currentPage, language)" title="@T["UgHelpLink"]"><icon name="question-circle" />@T["UgHelpShort"]</a>
                 }
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false">
                     <span class="navbar-toggler-icon" aria-hidden="true"></span> <span class="ms-1">@T["NavMenu"]</span>
@@ -84,25 +84,35 @@
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language"><icon name="people" />@T["NavEmployees"]</a></li>
                         @* QT-03, QT-09: what an inspector asks for, from every page. *@
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Unsigned")" asp-page="/App/Unsigned" asp-route-culture="@language" data-nav-signatures><icon name="pen" />@T["NavSignatures"]</a></li>
-                        @* In the folded menu only: from 1400 px the menu is one row, and the dashboard has the binder. *@
-                        <li class="nav-item d-xxl-none"><a class="nav-link" asp-page="/App/Binder" asp-route-culture="@language" target="_blank" data-nav-binder><icon name="folder2-open" />@T["NavBinder"]</a></li>
+                        @* In the folded menu only: from 1200 px the menu is one row, and the dashboard has the binder. *@
+                        <li class="nav-item d-xl-none"><a class="nav-link" asp-page="/App/Binder" asp-route-culture="@language" target="_blank" data-nav-binder><icon name="folder2-open" />@T["NavBinder"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Training")" asp-page="/App/Training" asp-route-culture="@language"><icon name="mortarboard" />@T["NavTraining"]</a></li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Posters")" asp-page="/App/Posters" asp-route-culture="@language"><icon name="pin-angle" />@T["NavPosters"]</a></li>
-                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Calendar")" asp-page="/App/Calendar" asp-route-culture="@language"><icon name="calendar3" />@T["NavCalendar"]</a></li>
-                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Team")" asp-page="/App/Team" asp-route-culture="@language"><icon name="person-gear" />@T["NavTeam"]</a></li>
-                        @if (Complice.Web.Auth.UserClaims.IsOwner(User))
-                        {
-                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Billing")" asp-page="/App/Billing" asp-route-culture="@language"><icon name="credit-card" />@T["NavBilling"]</a></li>
-                        }
-                        @if (Operators.IsOperator(User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value))
-                        {
-                            <li class="nav-item"><a class="nav-link" aria-current="@Current("/Admin/Index")" asp-page="/Admin/Index" asp-route-culture="@language"><icon name="shield-lock" />@T["NavAdmin"]</a></li>
-                        }
-                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Account")" asp-page="/App/Account" asp-route-culture="@language"><icon name="person-circle" />@T["NavAccount"]</a></li>
-                        <li class="nav-item">
-                            <form method="post" asp-page="/Account/SignOut" asp-route-culture="@language" class="d-inline">
-                                <button type="submit" class="btn btn-link nav-link"><icon name="box-arrow-right" />@T["NavSignOut"]</button>
-                            </form>
+                        <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Calendar")" asp-page="/App/Calendar" asp-route-culture="@language"><icon name="calendar-event" />@T["NavCalendar"]</a></li>
+                        @* Roadmap #97: from 1200 px the account pages and Sign out sit under one "Account" menu, so the row fits
+                           on a 1280 laptop in French; in the folded menu the button is hidden and they are listed like the
+                           other links. *@
+                        <li class="nav-item dropdown account-menu">
+                            <button type="button" class="btn btn-link nav-link dropdown-toggle d-none d-xl-flex @(Current("/App/Account", "/App/Team", "/App/Billing", "/Admin/Index") is null ? "" : "active")"
+                                    id="account-menu" data-bs-toggle="dropdown" aria-expanded="false"><icon name="person-circle" />@T["NavAccountMenu"]</button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="account-menu">
+                                <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Account")" asp-page="/App/Account" asp-route-culture="@language"><icon name="person-circle" />@T["NavAccount"]</a></li>
+                                <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Team")" asp-page="/App/Team" asp-route-culture="@language"><icon name="person-gear" />@T["NavTeam"]</a></li>
+                                @if (Complice.Web.Auth.UserClaims.IsOwner(User))
+                                {
+                                    <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Billing")" asp-page="/App/Billing" asp-route-culture="@language"><icon name="credit-card" />@T["NavBilling"]</a></li>
+                                }
+                                @if (Operators.IsOperator(User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value))
+                                {
+                                    <li><a class="nav-link dropdown-item" aria-current="@Current("/Admin/Index")" asp-page="/Admin/Index" asp-route-culture="@language"><icon name="shield-lock" />@T["NavAdmin"]</a></li>
+                                }
+                                <li class="d-none d-xl-block"><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form method="post" asp-page="/Account/SignOut" asp-route-culture="@language" class="m-0">
+                                        <button type="submit" class="btn btn-link nav-link dropdown-item" data-nav-sign-out><icon name="box-arrow-right" />@T["NavSignOut"]</button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
                     }
                     else
