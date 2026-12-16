@@ -245,6 +245,32 @@ document.querySelectorAll("form[data-training-form]").forEach(form => {
     update();
 });
 
+// Quality loop round 1: a file over its limit (data-max-bytes) is refused before it is sent, with the page's own message
+// (data-too-large). Sent anyway, a file over the server's request limit (about 28 MB) ended on "Something went wrong".
+document.querySelectorAll("input[type=file][data-max-bytes]").forEach(input => {
+    const message = document.createElement("div");
+    message.className = "text-danger small fw-semibold";
+    message.id = `${input.id || input.name}-too-large`;
+    message.hidden = true;
+    message.setAttribute("data-file-too-large", "");
+    input.insertAdjacentElement("afterend", message);
+    input.setAttribute("aria-describedby", `${input.getAttribute("aria-describedby") ?? ""} ${message.id}`.trim());
+    const tooLarge = () => [...input.files].some(f => f.size > Number(input.dataset.maxBytes));
+    const update = () => {
+        const over = tooLarge();
+        message.textContent = over ? input.dataset.tooLarge : "";
+        message.hidden = !over;
+        input.classList.toggle("is-invalid", over);
+        return over;
+    };
+    input.addEventListener("change", update);
+    input.form?.addEventListener("submit", event => {
+        if (!update()) return;
+        event.preventDefault();
+        input.focus();
+    });
+});
+
 // Subcontractor documents (roadmap #101): the WSIB clearance's expiry follows the date obtained until the owner types
 // one: the earlier of 90 days and the next 20th of February, May, August or November (SubcontractorDocuments.DefaultExpiry).
 document.querySelectorAll("[data-expiry-rule=wsib_clearance]").forEach(expiry => {

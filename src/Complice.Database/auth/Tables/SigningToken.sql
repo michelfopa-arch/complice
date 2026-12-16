@@ -45,3 +45,11 @@ GO
 -- The reminders of one emailed link (ops.StaffReminder_ListDue, tenant.StaffReminder_Send).
 CREATE NONCLUSTERED INDEX [IX_SigningToken_ReminderOf] ON [auth].[SigningToken] ([ReminderOfTokenId])
     INCLUDE ([CreatedUtc], [UsedUtc]) WHERE [ReminderOfTokenId] IS NOT NULL;
+GO
+
+-- Deleting a row checks the foreign keys that point to it: without an index on the pointing column the check scans the
+-- whole table and waits on other businesses' locked rows, which made parallel deletes deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_SigningToken_EmployeeId] ON [auth].[SigningToken] ([EmployeeId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_SigningToken_AdoptedPolicy] ON [auth].[SigningToken] ([AdoptedPolicyId]);

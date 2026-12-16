@@ -88,7 +88,7 @@ else
                             </div>
                             <div class="col-md-6">
                                 <label for="photo-@code" class="form-label small">@T["PosterPhotoLabel"]</label>
-                                <input id="photo-@code" name="Photo" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                                <input id="photo-@code" name="Photo" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" data-max-bytes="@Complice.Core.Storage.ProofFile.MaxBytes" data-too-large="@T["CertificateTooLarge"]" />
                                 <div class="form-text">@T["CertificateHint"]</div>
                                 @if (openForm) { <span asp-validation-for="Photo" class="text-danger small"></span> }
                             </div>

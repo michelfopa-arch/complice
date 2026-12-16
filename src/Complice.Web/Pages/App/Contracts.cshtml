@@ -76,7 +76,7 @@ else
         </div>
         <div class="mb-3">
             <label asp-for="Pdf" class="form-label">@T["ContractFileLabel"]</label>
-            <input asp-for="Pdf" type="file" class="form-control" accept="@ContractPdf.Accept" />
+            <input asp-for="Pdf" type="file" class="form-control" accept="@ContractPdf.Accept" data-max-bytes="@ContractPdf.MaxBytes" data-too-large="@T[ContractPdf.MessageKey(ContractPdfStatus.TooLarge)]" />
             <div class="form-text">@T["ContractFileHint", ContractPdf.MaxBytes / 1024 / 1024, ContractPdf.MaxPages]</div>
             <span asp-validation-for="Pdf" class="text-danger small d-block" data-upload-error></span>
         </div>

@@ -21,3 +21,8 @@ GO
 CREATE UNIQUE INDEX [UX_PracticeClient_Tenant] ON [auth].[PracticeClient] ([TenantId]) WHERE [RemovedUtc] IS NULL;
 GO
 CREATE INDEX [IX_PracticeClient_Practice] ON [auth].[PracticeClient] ([PracticeId]) INCLUDE ([TenantId], [RemovedUtc]);
+GO
+
+-- tenant.Tenant_Purge deletes a closed business's rows by TenantId, and deleting the business checks this column: without
+-- this index both scanned (and locked) every business's rows, which made parallel purges deadlock (quality loop round 1).
+CREATE INDEX [IX_PracticeClient_TenantId] ON [auth].[PracticeClient] ([TenantId]);

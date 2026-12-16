@@ -49,7 +49,7 @@ public class ProofTests : IAsyncLifetime
         await using var plain = await Connections.OpenAsync();
         await plain.ExecuteAsync("""
             DELETE FROM ops.TenantClosure WHERE TenantId IN @Tenants;
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             DELETE FROM auth.AppUser WHERE UserId IN @Users;
             """, new { Tenants = _tenants, Users = _users, Pattern = $"%-{_suffix}@test.complice.local" });
     }

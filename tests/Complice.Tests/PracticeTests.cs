@@ -95,7 +95,7 @@ public class PracticeTests : IAsyncLifetime
             JOIN auth.AppUser u ON u.UserId = p.OwnerUserId WHERE u.UserId IN @Users;
             DELETE p FROM auth.Practice p JOIN auth.AppUser u ON u.UserId = p.OwnerUserId WHERE u.UserId IN @Users;
             DELETE FROM billing.StripeEvent WHERE EventId LIKE @Events;
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             DELETE FROM auth.AppUser WHERE UserId IN @Users;
             """, new { Pattern = pattern, Events = $"evt_{_suffix}%", Users = users });
     }

@@ -96,8 +96,8 @@ public class TenantIsolationTests : IAsyncLifetime
         }
         await using var cleanup = await Connections.OpenAsync();
         await cleanup.ExecuteAsync("""
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
-            DELETE FROM auth.AppUser WHERE Email LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
+            DECLARE @users TABLE (Id INT); INSERT @users SELECT UserId FROM auth.AppUser WHERE Email LIKE @Pattern; DELETE FROM auth.AppUser WHERE UserId IN (SELECT Id FROM @users);
             """, new { Pattern = $"%-{_suffix}@test.complice.local" });
     }
 

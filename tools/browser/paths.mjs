@@ -1603,6 +1603,7 @@ step('Remind one person, and an expired link asks for a new one', async () => {
   check(await expired.locator('[data-renew]').count() === 0, 'the page still offers to ask again');
   const renewed = linkIn(await mailTo(kim.email, before, /Here is the new link you asked for/), '/en/sign/');
   check(renewed !== firstLink, 'the new link is the old one');
+  kim.lastLink = renewed;   // quality loop round 1: opened again once the business is closed
   const sign = await open(employeeBrowser, renewed);
   check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === 'Policy 1 of 3', 'the new link does not open the first of the 3 policies');
 
@@ -1874,6 +1875,14 @@ step('Contracts: upload refusals, then a contract for two people', async () => {
     const error = await page.locator('[data-upload-error]').innerText();
     check(error.includes(message), `${file.name} was not refused with "${message}": ${error}`);
   }
+  // Quality loop round 1: a file over 10 MB is refused in the page before it is sent (above about 28 MB the server
+  // could not even read the form and answered "Something went wrong").
+  await page.setInputFiles(`${form} #Pdf`, { name: 'scan.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 0x20) });
+  await page.locator(`${form} button[type=submit]`).click();
+  await sleep(300);
+  check(new URL(page.url()).pathname === '/en/app/contracts', `a file over 10 MB was sent (now on ${page.url()})`);
+  const tooLarge = page.locator(`${form} [data-file-too-large]`);
+  check(await tooLarge.isVisible() && (await tooLarge.innerText()).includes('over 10 MB'), 'a file over 10 MB is not refused in the page');
   await page.fill(`${form} #Title`, contract.title);
   await page.fill(`${form} #Description`, 'Employment contract, check only.');
   await page.setInputFiles(`${form} #Pdf`, { name: 'contract.pdf', mimeType: 'application/pdf', buffer: contractFile });
@@ -2581,6 +2590,12 @@ step('Close the business', async () => {
   check(page.url().includes('/account/closed'), `closing went to ${page.url()}`);
   const app = await owner.context.request.get('/en/app', { maxRedirects: 0 });
   check(app.status() === 302, 'the closed business still opens');
+  // Quality loop round 1: a closed business's signing link says so and offers nothing ("Ask for a new link" crashed).
+  if (kim.lastLink) {
+    const closedLink = await open(employeeBrowser, kim.lastLink);
+    check(await closedLink.locator('[data-business-closed]').count() === 1, 'a closed business\'s signing link does not say the business closed');
+    check(await closedLink.locator('main form').count() === 0, 'a closed business\'s signing link still offers a form');
+  }
 
   const mail = await mailTo(owner.email, before, /closed-download/);
   check(/deleted on/.test(mail), 'the closing email does not say when the records are deleted');

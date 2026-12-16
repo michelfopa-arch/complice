@@ -118,7 +118,7 @@
                 <form method="post" asp-page-handler="Logo" asp-route-culture="@culture" enctype="multipart/form-data" class="d-flex flex-wrap align-items-end gap-2">
                     <div>
                         <label for="Logo" class="form-label small">@(Model.LogoDataUrl is null ? T["LogoChoose"] : T["LogoReplace"])</label>
-                        <input type="file" id="Logo" name="Logo" class="form-control" accept="@Complice.Core.Storage.LogoFile.Accept" required />
+                        <input type="file" id="Logo" name="Logo" class="form-control" accept="@Complice.Core.Storage.LogoFile.Accept" data-max-bytes="@Complice.Core.Storage.LogoFile.MaxBytes" data-too-large="@T["LogoTooLarge"]" required />
                     </div>
                     <button type="submit" class="btn text-white bg-brand"><icon name="upload" />@T["LogoUpload"]</button>
                 </form>

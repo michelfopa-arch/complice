@@ -567,6 +567,9 @@
   <data name="SignLinkExpired" xml:space="preserve">
     <value>This link from {0} has expired. Ask {0} to send you a new one.</value>
   </data>
+  <data name="SignBusinessClosed" xml:space="preserve">
+    <value>This link from {0} no longer works: {0} closed its Complice account. For a copy of what you signed, ask {0}.</value>
+  </data>
   <data name="SignLinkUnknown" xml:space="preserve">
     <value>This link does not work. Check that you copied all of it.</value>
   </data>

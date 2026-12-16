@@ -238,7 +238,7 @@
                                         </div>
                                         <div class="col-12 col-md">
                                             <label class="form-label" for="signed-sheet-@signature.EmployeeId">@T["PaperSheetLabel"]</label>
-                                            <input type="file" class="form-control form-control-sm" id="signed-sheet-@signature.EmployeeId" name="SignedSheet" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                                            <input type="file" class="form-control form-control-sm" id="signed-sheet-@signature.EmployeeId" name="SignedSheet" accept="@Complice.Core.Storage.ProofFile.Accept" data-max-bytes="@Complice.Core.Storage.ProofFile.MaxBytes" data-too-large="@T["CertificateTooLarge"]" />
                                             @if (errorsHere)
                                             {
                                                 <span asp-validation-for="SignedSheet" class="text-danger small"></span>
