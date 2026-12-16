@@ -1846,6 +1846,14 @@ step('Contracts: upload refusals, then a contract for two people', async () => {
     const error = await page.locator('[data-upload-error]').innerText();
     check(error.includes(message), `${file.name} was not refused with "${message}": ${error}`);
   }
+  // Quality loop round 1: a file over 10 MB is refused in the page before it is sent (above about 28 MB the server
+  // could not even read the form and answered "Something went wrong").
+  await page.setInputFiles(`${form} #Pdf`, { name: 'scan.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 0x20) });
+  await page.locator(`${form} button[type=submit]`).click();
+  await sleep(300);
+  check(new URL(page.url()).pathname === '/en/app/contracts', `a file over 10 MB was sent (now on ${page.url()})`);
+  const tooLarge = page.locator(`${form} [data-file-too-large]`);
+  check(await tooLarge.isVisible() && (await tooLarge.innerText()).includes('over 10 MB'), 'a file over 10 MB is not refused in the page');
   await page.fill(`${form} #Title`, contract.title);
   await page.fill(`${form} #Description`, 'Employment contract, check only.');
   await page.setInputFiles(`${form} #Pdf`, { name: 'contract.pdf', mimeType: 'application/pdf', buffer: contractFile });

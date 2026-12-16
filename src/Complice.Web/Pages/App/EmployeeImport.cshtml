@@ -83,7 +83,7 @@ else
 
     <form method="post" asp-page-handler="Preview" enctype="multipart/form-data" class="border rounded p-3">
         <label asp-for="Upload" class="form-label small fw-semibold">@T["ImportFileLabel"]</label>
-        <input asp-for="Upload" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="form-control mb-2" />
+        <input asp-for="Upload" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-max-bytes="@Complice.Core.Employees.EmployeeImport.MaxBytes" data-too-large="@T["ImportFileTooBig"]" class="form-control mb-2" />
         @if (Model.FileError is { } error)
         {
             <div class="text-danger small mb-2" id="import-error">@error</div>

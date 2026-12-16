@@ -142,7 +142,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small" for="file-@formKey">@T["SubFileLabel"]</label>
-                                <input type="file" class="form-control form-control-sm" id="file-@formKey" name="DocumentFile" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                                <input type="file" class="form-control form-control-sm" id="file-@formKey" name="DocumentFile" accept="@Complice.Core.Storage.ProofFile.Accept" data-max-bytes="@Complice.Core.Storage.ProofFile.MaxBytes" data-too-large="@T["CertificateTooLarge"]" />
                             </div>
                         </div>
                         <div class="form-text">@T[$"SubExpiryHint_{code}"] @T["CertificateHint"]</div>
