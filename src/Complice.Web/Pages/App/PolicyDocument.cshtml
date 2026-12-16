@@ -96,7 +96,7 @@
     {
         <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
     }
-    <partial name="_PolicyDocument" model="Model.Document" />
+    <partial name="_PolicyDocument" model="Model.Document" view-data="@(new ViewDataDictionary(ViewData) { ["SignatureSigners"] = Complice.Web.Signing.SignatureProof.Signers(Model.Signatures) })" />
 </div>
 <p class="small text-muted mt-2">@(version.IsOwn ? T["OwnPolicyDisclaimer"].Value : $"{T["TemplateVersionLabel", version.VersionLabel]} · {T["PolicyDisclaimer"]}")</p>
 

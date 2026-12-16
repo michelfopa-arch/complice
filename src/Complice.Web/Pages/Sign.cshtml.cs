@@ -43,6 +43,8 @@ public partial class SignModel(
     public TemplateVersion? Version { get; private set; }
     public IReadOnlyList<DocumentBlock> Document { get; private set; } = [];
     public string DocumentHash { get; private set; } = "";
+    /// <summary>LR2-04: staff who signed this adopted policy, for its signature lines.</summary>
+    public IReadOnlyList<SignatureLineSigner> Signers { get; private set; } = [];
     public string? LogoDataUrl { get; private set; }
     public IReadOnlyList<QuizQuestion> Questions { get; private set; } = [];
     /// <summary>Questions answered wrongly on the last try: their explanation is shown.</summary>
@@ -286,6 +288,11 @@ public partial class SignModel(
         }
         Document = PolicyText.Render(Version, Current.Values, Link.LegalName, Current.AdoptedOn, Culture);
         DocumentHash = Convert.ToHexString(EmployeeData.HashDocument(TemplateRenderer.ToPlainText(Document)));
+        // LR2-04: who signed, for the policy's "Signature : ____ Date : ____" lines (display only, after the hash).
+        if (SignatureLines.AnyIn(Document)
+            && await employees.SignaturesForPolicyAsync(Link.TenantId, Current.TemplateCode, cancellationToken) is { } signed
+            && signed.AdoptedPolicyId == Current.AdoptedPolicyId)
+            Signers = SignatureProof.Signers(signed.Employees);
         Questions = await quiz.ForTemplateAsync(Link.JurisdictionCode, Current.TemplateCode, cancellationToken);
         LogoDataUrl = await LogoFile.DataUrlAsync(files, Link.LogoFileKey, Link.LogoContentType, cancellationToken);
     }

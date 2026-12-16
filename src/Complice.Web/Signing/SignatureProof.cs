@@ -34,5 +34,32 @@ public static class SignatureProof
     /// <summary>The page's localizer as the wording's text source.</summary>
     public static ProofWords Words(IStringLocalizer t) => (key, arguments) => t[key, arguments!].Value;
 
+    /// <summary>LR2-04: who signed the adopted policy, for drawing its "Signature : ____ Date : ____" lines (SignatureLines).</summary>
+    public static IReadOnlyList<Complice.Core.Policies.SignatureLineSigner> Signers(IEnumerable<PolicySignature> signatures) =>
+        signatures.Where(s => s.SignedUtc is not null)
+            .Select(s => s.IsOnPaper && s.PaperSignedOn is { } paper
+                ? new Complice.Core.Policies.SignatureLineSigner(s.FullName, DateOnly.FromDateTime(paper), true)
+                : new Complice.Core.Policies.SignatureLineSigner(s.FullName, DateOnly.FromDateTime(Localization.OntarioClock.FromUtc(s.SignedUtc!.Value)), false))
+            .ToList();
+
+    /// <summary>LR2-04: in the document's language, "Signature: signed electronically on December 16, 2026"
+    /// (or on paper), or for nobody "Signature: to come (electronic signature or printed copy)". Never names Complice: the text is the business's policy.</summary>
+    public static string LineText(IStringLocalizer t, Complice.Core.Policies.SignatureLineSigner? signer, string culture)
+    {
+        var (current, currentUi) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Localization.Cultures.ToCultureInfo(culture);
+        try
+        {
+            return signer is null
+                ? t["SignatureLineToCome"].Value
+                : t[signer.OnPaper ? "SignatureLineSignedPaper" : "SignatureLineSigned",
+                    Complice.Core.Text.LongDate.Format(signer.SignedOn.ToDateTime(TimeOnly.MinValue), culture)].Value;
+        }
+        finally
+        {
+            (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (current, currentUi);
+        }
+    }
+
     private static string Language => CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
 }

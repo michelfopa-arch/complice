@@ -67,7 +67,8 @@ public class BinderModel(
 
             // The same proof as on the screens (QT-02, QT-06). A signature on paper (QA-002) is never printed as an
             // electronic one: it says who recorded it and when.
-            var signatures = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees
+            var signed = (await employees.SignaturesForPolicyAsync(tenantId, summary.TemplateCode, cancellationToken)).Employees;
+            var signatures = signed
                 .Select(s => SignatureProof.Text(t, s) is { } proof
                     ? new BinderSignatureRow(s.FullName, true, proof)
                     : new BinderSignatureRow(s.FullName, false, t["NotSigned"]))
@@ -76,7 +77,10 @@ public class BinderModel(
             inForce.Add(new BinderPolicy(
                 version.Title(culture),
                 PolicyText.AdoptedByLine(t, version, adopted),
-                PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture),
+                // LR2-04: a "Signature : ____ Date : ____" pair prints the date of the named person's signature, else its lines.
+                Complice.Core.Policies.SignatureLines.ForPrint(
+                    PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture),
+                    SignatureProof.Signers(signed), signer => SignatureProof.LineText(t, signer, culture)),
                 signatures));
         }
 

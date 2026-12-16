@@ -568,6 +568,22 @@ step('Québec: adopt the harassment policy and the prevention program', async ()
     await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
     check(page.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${page.url()}`);
     await expectAlert(page);
+    if (code === 'harassment_policy') {
+      // Quality loop round 2 (LR2-04): Annexe 2's "Signature : ____ Date : ____" lines read "à venir" on screen, keep
+      // their lines when printed, and the policy never names Complice.
+      const doc = page.locator('.policy-document');
+      const shownText = await doc.innerText();
+      check(!shownText.includes('____'), 'the adopted harassment policy shows empty signature lines on screen');
+      check((await page.locator('[data-signature-to-come]').filter({ visible: true }).count()) === 2,
+        'the two designated persons do not read "signature à venir"');
+      check(shownText.includes('Signature : à venir (signature électronique ou copie imprimée)'), 'the "à venir" wording is missing');
+      check(!/Complice/.test(shownText), 'the adopted policy text names Complice');
+      await page.emulateMedia({ media: 'print' });
+      check((await page.locator('[data-signature-paper]').filter({ visible: true }).count()) === 2
+        && (await page.locator('[data-signature-to-come]').filter({ visible: true }).count()) === 0,
+        'the printed policy does not keep the signature lines');
+      await page.emulateMedia({ media: 'screen' });
+    }
     if (code === 'prevention_program') {
       const items = await page.locator('main li').allInnerTexts();
       check(items.some(t => t.trim() === 'Plancher glissant') && items.some(t => t.trim() === 'Charges lourdes'),

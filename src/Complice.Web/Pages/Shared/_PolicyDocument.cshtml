@@ -14,12 +14,45 @@
     // (OQLF; QA-019). Display only: the signed text and its hash keep the template's own characters.
     private static readonly System.Text.RegularExpressions.Regex BreakingSpace = new(@" (?=[:;?!»])|(?<=«) ");
 
+    private string Encode(string text) => Encoder.Encode(BreakingSpace.Replace(text, " "));
+
+    // LR2-04 (owner report, Director decision 2026-12-16): a "Signature : ____ Date : ____" pair of the template (the
+    // Québec harassment policy, Annexe 2) reads "signed electronically on {date}" when the person named on its line
+    // signed this adopted policy (ViewData["SignatureSigners"]); else "to come" on screen and the real lines on paper.
+    // Display only: the signed text and its hash keep the template's characters. Never names Complice.
+    private IReadOnlyList<SignatureLineSigner> Signers => ViewData["SignatureSigners"] as IReadOnlyList<SignatureLineSigner> ?? [];
+    private string DocumentCulture => ViewData["DocumentCulture"] as string ?? Cultures.Current(ViewContext.HttpContext);
+
+    private string SignaturePair(DocumentBlock block, TextSegment segment)
+    {
+        var html = new StringBuilder();
+        foreach (var part in SignatureLines.Split(block, segment, Signers))
+        {
+            html.Append(part switch
+            {
+                SignatureLine { Signer: { } signer } =>
+                    $"<span data-signature-signed>{Encode(Complice.Web.Signing.SignatureProof.LineText(T, signer, DocumentCulture))}</span>",
+                SignatureLine line =>
+                    $"<span class=\"text-muted d-print-none\" data-signature-to-come>{Encode(Complice.Web.Signing.SignatureProof.LineText(T, null, DocumentCulture))}</span>"
+                    + $"<span class=\"d-none d-print-inline\" data-signature-paper>{Encode(line.Original)}</span>",
+                string text => Encode(text),
+                _ => "",
+            });
+        }
+        return html.ToString();
+    }
+
     private IHtmlContent Line(DocumentBlock block)
     {
         var html = new StringBuilder();
         foreach (var segment in block.Segments)
         {
-            var text = Encoder.Encode(BreakingSpace.Replace(segment.Text, " "));
+            if (!segment.IsField && SignatureLines.Pair().IsMatch(segment.Text))
+            {
+                html.Append(SignaturePair(block, segment));
+                continue;
+            }
+            var text = Encode(segment.Text);
             html.Append(segment switch
             {
                 { IsMissing: true } => $"<mark class=\"policy-blank\">{text}</mark>",
