@@ -231,6 +231,9 @@ app.Use(async (context, next) =>
 {
     var resolver = context.RequestServices.GetRequiredService<JurisdictionResolver>();
     context.Items[RequestJurisdiction.ItemKey] = resolver.Resolve(context.Request.Host.Host, context.Request.Query["jurisdiction"]);
+    // Roadmap #98: tools that ask for /favicon.ico without reading the page get the icon of this domain's province.
+    if (context.Request.Path == "/favicon.ico")
+        context.Request.Path = Complice.Core.Seo.SiteIcons.For(RequestJurisdiction.Get(context)).Ico;
     await next();
 });
 

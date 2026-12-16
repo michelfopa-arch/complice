@@ -5,7 +5,8 @@
     // new email creates the account and its one business, whose trial runs PlanInfo.TrialDays days with no card asked
     // (billing.fn_Access). An existing account signs in the same way.
     var trialDays = Complice.Core.Billing.PlanInfo.TrialDays;
-    ViewData["Title"] = Model.Trial ? T["SignInTrialTitle", trialDays] : T["SignInTitle"];
+    // Roadmap #98: the tab says "Sign in · Complice", not the heading "Sign in to Complice · Complice".
+    ViewData["Title"] = Model.Trial ? T["SignInTrialTitle", trialDays] : T["SignInTabTitle"];
 }
 
 <div class="row justify-content-center">

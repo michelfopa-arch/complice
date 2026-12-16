@@ -30,6 +30,9 @@
   <data name="SignInTitle" xml:space="preserve">
     <value>Sign in to Complice</value>
   </data>
+  <data name="SignInTabTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
   <data name="SignInIntro" xml:space="preserve">
     <value>Enter your email. We will send you a 6-digit code. No password needed.</value>
   </data>
@@ -2864,6 +2867,9 @@
   </data>
   <data name="SignInExternalFailed" xml:space="preserve">
     <value>Signing in with that account did not work. Try again, or use the email code above.</value>
+  </data>
+  <data name="NavAccountMenu" xml:space="preserve">
+    <value>Account</value>
   </data>
   <data name="NavAccount" xml:space="preserve">
     <value>My account</value>
@@ -5838,7 +5844,7 @@
     <value>No code? Check your spam folder and the spelling of your address, wait a minute, then click [[UseAnotherEmail]]. Only the latest code works.</value>
   </data>
   <data name="UgStartNote3" xml:space="preserve">
-    <value>You stay signed in for 30 days on the same device. On a shared computer, click [[NavSignOut]] in the menu when you are done.</value>
+    <value>You stay signed in for 30 days on the same device. On a shared computer, click [[NavAccountMenu]], then [[NavSignOut]] when you are done (on a phone, [[NavSignOut]] is in the menu).</value>
   </data>
   <data name="UgStartNote4" xml:space="preserve">
     <value>One email address is one account and one business. To let someone help you, invite them from [[NavTeam]] instead of sharing your sign-in.</value>
@@ -6300,7 +6306,7 @@
     <value>The free trial opens every feature for 14 days; then choose a plan, buy a policy once, or keep the free plan.</value>
   </data>
   <data name="UgBillingStep1" xml:space="preserve">
-    <value>Click [[NavBilling]] in the menu (the owner only). The page shows the days left in your trial and the plan for your business.</value>
+    <value>Click [[NavAccountMenu]], then [[NavBilling]] (the owner only; on a phone, it is in the menu). The page shows the days left in your trial and the plan for your business.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
     <value>Under [[BillingIntervalLegend]], choose to pay monthly or yearly.</value>

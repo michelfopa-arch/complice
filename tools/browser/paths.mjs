@@ -932,7 +932,9 @@ step('Sign up and set up the business', async () => {
 });
 
 // QA-010, QA-012, QA-009: on a phone the first-step buttons sit under their text on one line, and Escape closes the
-// open menu; on a 1440 px desktop the French signed-in menu fits on one row.
+// open menu. Roadmap #97: on the phone every menu row is at least 44 px tall and starts at the same place (Sign out
+// included) with its icon off the edge; from a 1280 px laptop the French signed-in menu is one row, the account pages
+// and Sign out under one "Account" menu.
 step('Phone and desktop layout of the signed-in pages', async () => {
   const page = await owner.context.newPage();
   await useWideFont(page);
@@ -947,14 +949,31 @@ step('Phone and desktop layout of the signed-in pages', async () => {
     await page.focus('.navbar-toggler');
     await page.keyboard.press('Enter');
     await page.locator('#site-menu.show').waitFor();
+    check(await page.locator('#account-menu').isHidden() && await page.locator('[data-nav-sign-out]').isVisible(), 'the folded menu does not list the account links');
+    const rows = await page.$$eval('#site-menu .nav-link', links => links.filter(a => a.offsetParent !== null).map(a => {
+      const box = a.getBoundingClientRect(), icon = a.querySelector('.bi')?.getBoundingClientRect();
+      return { text: a.innerText.trim(), left: Math.round(box.left), height: Math.round(box.height), inset: icon ? Math.round(icon.left - box.left) : 0 };
+    }));
+    for (const row of rows) {
+      check(row.height >= 44, `the menu row "${row.text}" is ${row.height} px tall on the phone`);
+      check(row.left === rows[0].left, `the menu row "${row.text}" starts at ${row.left} px, the others at ${rows[0].left} px`);
+      check(row.inset >= 8, `the icon of "${row.text}" is ${row.inset} px from the edge of its row`);
+    }
     await page.keyboard.press('Escape');
     await page.locator('#site-menu:not(.show):not(.collapsing)').waitFor({ state: 'attached' });
     check(await page.evaluate(() => document.activeElement?.classList.contains('navbar-toggler')), 'Escape did not put the focus back on "Menu"');
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/fr/app');
-    check(await page.locator('#site-menu').isVisible() && await page.locator('.navbar-toggler').isHidden(), 'the signed-in menu is not open at 1440 px');
-    const tops = await page.$$eval('#site-menu .nav-item', items => [...new Set(items.filter(i => i.offsetParent !== null).map(i => Math.round(i.getBoundingClientRect().top)))]);   // the binder entry is only in the folded menu
-    check(tops.length === 1, `the French signed-in menu is on ${tops.length} rows at 1440 px`);
+    for (const width of [1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/fr/app');
+      check(await page.locator('#site-menu').isVisible() && await page.locator('.navbar-toggler').isHidden(), `the signed-in menu is not open at ${width} px`);
+      const tops = await page.$$eval('#site-menu > .navbar-nav > .nav-item', items => [...new Set(items.filter(i => i.offsetParent !== null).map(i => Math.round(i.getBoundingClientRect().top)))]);   // the binder entry is only in the folded menu
+      check(tops.length === 1, `the French signed-in menu is on ${tops.length} rows at ${width} px`);
+      check(await page.locator('[data-nav-sign-out]').isHidden(), `Sign out is not under the account menu at ${width} px`);
+    }
+    await page.click('#account-menu');
+    const account = squash(await page.locator('.account-menu .dropdown-menu.show').innerText());
+    for (const label of ['Mon compte', 'Équipe', 'Abonnement', 'Se déconnecter'])
+      check(account.includes(label), `the account menu does not offer "${label}": ${account}`);
   } finally { await page.close(); }
 }, ['Sign up and set up the business']);
 
@@ -1903,8 +1922,9 @@ step('Sign out everywhere else', async () => {
 
 step('Sign out and back in', async () => {
   const page = await open(owner.context, '/en/app');
-  const menu = page.locator('.navbar-toggler');   // the signed-in menu folds behind "Menu" below 1400 px
-  if (await menu.isVisible()) await menu.click();
+  // Below 1200 px the signed-in menu folds behind "Menu"; from 1200 px Sign out is under the account menu (roadmap #97).
+  const menu = page.locator('.navbar-toggler');
+  await (await menu.isVisible() ? menu : page.locator('#account-menu')).click();
   await submit(page, 'form[action*="signout" i] button[type=submit]');
   const after = await owner.context.request.get('/en/app', { maxRedirects: 0 });
   check(after.status() === 302 && (after.headers().location ?? '').includes('/account/signin'), 'the app still opens after signing out');

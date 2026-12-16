@@ -35,7 +35,7 @@ public class ProvinceLinkTests
         var layout = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "Shared", "_Layout.cshtml"));
         Assert.Contains("var employeeView = currentPage is \"/Sign\";", layout);
         var minimal = layout.IndexOf("@if (employeeView)", StringComparison.Ordinal);
-        var full = layout.IndexOf("navbar-expand-xxl", StringComparison.Ordinal);
+        var full = layout.IndexOf("navbar-expand-xl", StringComparison.Ordinal);
         Assert.True(minimal > 0 && minimal < full, "The employee header must come before, and replace, the full menu.");
         var block = layout[minimal..full];
         Assert.DoesNotContain("NavDashboard", block);
