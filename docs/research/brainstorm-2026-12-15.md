@@ -238,3 +238,13 @@ checker before anything is built.
   Winston chooses.
 - Order: level 1 with typed name and one-tap countersignature; level 2 when pilots want the name on the line;
   level 3 when signed documents often leave our system.
+- Owner's simplification (adopted as the new level 2): PDF only (Word users save as PDF); the employee types their
+  initials once and every page gets the same small block in the same corner ("Initials: M.F. · Employer: J.T."
+  with dates), the owner's initials added at countersigning; a page added after the last page with both typed
+  names, dates and times, the original's fingerprint, the journal entry and the certificate summary; the uploaded
+  PDF and its fingerprint kept untouched. Nothing to detect, works for scans, familiar from paper, and the employee
+  goes through every page first ("page 3 of 5 viewed" in the journal). To handle: a free corner checked, else
+  another corner, else a thin band below the page; locked PDFs refused; form fields flattened at signing; QuestPDF
+  can merge and overlay existing PDFs in recent versions (from memory, Winston confirms); personal fields prepared
+  by the owner in each PDF for now. New order: certificate appended (level 1), then this, then the Adobe-recognised
+  seal; Word markers become "maybe later".
