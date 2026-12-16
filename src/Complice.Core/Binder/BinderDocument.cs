@@ -34,6 +34,11 @@ public sealed record BinderLabels
     public string ColLocation { get; init; } = "";
     public string Page { get; init; } = "";
     public string Of { get; init; } = "";
+    /// <summary>Roadmap #102: the contracts section, its note, and its columns.</summary>
+    public string Contracts { get; init; } = "";
+    public string ContractsNote { get; init; } = "";
+    public string ColPerson { get; init; } = "";
+    public string ColEmployer { get; init; } = "";
 }
 
 /// <param name="Status">The raw status (missing, done, review_due, changed), which sets the colour.</param>
@@ -55,6 +60,13 @@ public sealed record BinderTraining(string Title, IReadOnlyList<BinderTrainingRo
 /// <param name="IsPosted">False prints the status in red.</param>
 public sealed record BinderPosterRow(string Title, bool IsPosted, string StatusText, string? PostedOn, string? Location);
 
+/// <summary>One person's copy of a contract (roadmap #102): when they signed and when the employer countersigned, or
+/// the status text. <paramref name="IsComplete"/> false prints the row in red.</summary>
+public sealed record BinderContractRow(string Person, string PersonSigned, string EmployerSigned, bool IsComplete);
+
+/// <param name="Fingerprint">"SHA-256 of the original file: …" (the exact file every party signed).</param>
+public sealed record BinderContract(string Title, string Fingerprint, IReadOnlyList<BinderContractRow> Rows);
+
 /// <summary>What goes in the binder, with dates and statuses already written out.</summary>
 public sealed record BinderContent(
     string BusinessName,
@@ -64,7 +76,8 @@ public sealed record BinderContent(
     IReadOnlyList<BinderPolicy> Policies,
     IReadOnlyList<BinderTraining>? Training = null,
     IReadOnlyList<BinderPosterRow>? Posters = null,
-    byte[]? Logo = null);
+    byte[]? Logo = null,
+    IReadOnlyList<BinderContract>? Contracts = null);
 
 /// <summary>
 /// The proof binder: one PDF with the business's obligations and their status,
@@ -134,6 +147,12 @@ public static class BinderDocument
                 if (content.Posters is { Count: > 0 }) column.Item().PaddingTop(24);
                 else column.Item().PageBreak();
                 Training(column, training, labels);
+            }
+
+            if (content.Contracts is { Count: > 0 } contracts)
+            {
+                column.Item().PageBreak();
+                Contracts(column, contracts, labels);
             }
 
             if (content.Policies.Count == 0)
@@ -266,6 +285,42 @@ public static class BinderDocument
                         table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
                         table.Cell().Element(Cell).Text(row.Expires ?? "—").FontSize(9);
                         table.Cell().Element(Cell).Text(row.Provider ?? "").FontSize(8).FontColor(Muted);
+                    }
+                });
+            });
+        }
+    }
+
+    /// <summary>Roadmap #102: each contract with its original's fingerprint and who signed which copy when. The
+    /// contracts themselves are the business's own documents and are not printed here.</summary>
+    private static void Contracts(ColumnDescriptor column, IReadOnlyList<BinderContract> contracts, BinderLabels labels)
+    {
+        column.Item().Text(labels.Contracts).FontSize(16).Bold();
+        column.Item().PaddingTop(4).Text(labels.ContractsNote).FontSize(9).FontColor(Muted);
+        foreach (var contract in contracts)
+        {
+            column.Item().PaddingTop(14).EnsureSpace(70).Column(section =>
+            {
+                section.Item().Text(contract.Title).FontSize(12).Bold();
+                section.Item().Text(contract.Fingerprint).FontSize(7.5f).FontColor(Muted);
+                section.Item().PaddingTop(6).Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(3);
+                        columns.RelativeColumn(3);
+                        columns.RelativeColumn(3);
+                    });
+                    table.Header(header =>
+                    {
+                        foreach (var title in new[] { labels.ColPerson, labels.ColSigned, labels.ColEmployer })
+                            header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
+                    });
+                    foreach (var row in contract.Rows)
+                    {
+                        table.Cell().Element(Cell).Text(row.Person);
+                        table.Cell().Element(Cell).Text(row.PersonSigned).FontSize(9).FontColor(row.IsComplete ? Ink : Colors.Red.Darken2);
+                        table.Cell().Element(Cell).Text(row.EmployerSigned).FontSize(9).FontColor(row.IsComplete ? Ink : Colors.Red.Darken2);
                     }
                 });
             });

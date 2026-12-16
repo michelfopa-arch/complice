@@ -56,6 +56,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<EmployeeData>();
         services.AddSingleton<NewHireData>();
         services.AddSingleton<Proof.SignatureProofData>();
+        services.AddSingleton<Contracts.ContractData>();
+        services.AddSingleton<Contracts.ContractFiles>();
         services.AddSingleton<ReminderData>();
         services.AddSingleton<StaffReminderData>();
         services.AddSingleton<BillingData>();

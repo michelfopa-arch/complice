@@ -18,7 +18,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>The proof binder: obligations, policies in force and their signatures, in one PDF in the page's language.</summary>
 public class BinderModel(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees, BillingData billing, TrainingOverview training, PosterData posters,
-    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t, Complice.Core.Contracts.ContractData contracts) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
 
@@ -128,10 +128,17 @@ public class BinderModel(
             ColPoster = t["PosterLabel"],
             ColPostedOn = t["PosterPostedOnLabel"],
             ColLocation = t["PosterLocationColumn"],
+            Contracts = t["BinderContracts"],
+            ContractsNote = t["BinderContractsNote"],
+            ColPerson = t["BinderColEmployee"],
+            ColEmployer = t["BinderColCountersigned"],
         };
+        // Roadmap #102: who signed which contract, with each original's fingerprint (never the contracts' content).
+        var contractSections = Complice.Core.Contracts.ContractBinder.Sections(
+            await contracts.CopiesAsync(tenantId, cancellationToken: cancellationToken), SignatureProof.Words(t), culture);
 
         var pdf = BinderDocument.Generate(new BinderContent(profile.LegalName, profile.JurisdictionName(culture), labels, rows, inForce, trainingSections, posterRows,
-            await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken)));
+            await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken), contractSections));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
         Response.Headers.ContentDisposition = $"inline; filename=\"complice-binder-{today:yyyy-MM-dd}.pdf\"";
