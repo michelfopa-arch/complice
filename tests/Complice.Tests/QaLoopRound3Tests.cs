@@ -43,6 +43,7 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
             EXEC sp_set_session_context N'TenantId', @TenantId;
             DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
             DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
+            DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
             DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
             DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
             DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
@@ -106,6 +107,32 @@ public class QaLoopRound3DatabaseTests : IAsyncLifetime
         Assert.NotEqual(back.AdoptedPolicyId, reopened.AdoptedPolicyId);
         Assert.Equal(4, await AdoptionsAsync());
         Assert.Equal(4, await JournalEntriesAsync());
+    }
+
+    /// <summary>LR3-02: a double click on "Add" (the staff page, or the quick add under an adopted policy) added the person
+    /// twice when they had no address, and answered the second click with "address already used" (or an error page when
+    /// both ran at once) when they had one. Added by hand, the same person within a minute is now the same form sent
+    /// twice; an import keeps every row.</summary>
+    [Fact]
+    public async Task LR3_02_adding_the_same_person_twice_from_the_form_adds_them_once()
+    {
+        var employees = new Complice.Core.Employees.EmployeeData(Connections);
+        Task<Complice.Core.Employees.SaveEmployeeResult> Add(string name, string? email, int? guard = 60) =>
+            employees.SaveAsync(_tenantId, null, name, email, null, "fr", null, default, null, guard);
+
+        var withEmail = await Task.WhenAll(Add("Léa Côté", "lea@example.com"), Add("Léa Côté", "lea@example.com"));
+        Assert.All(withEmail, r => Assert.Equal(Complice.Core.Employees.SaveEmployeeStatus.Saved, r.Status));
+        Assert.Equal(withEmail[0].EmployeeId, withEmail[1].EmployeeId);
+        var noEmail = await Task.WhenAll(Add("Marc Roy", null), Add("Marc Roy", null));
+        Assert.Equal(noEmail[0].EmployeeId, noEmail[1].EmployeeId);
+        // Another person, or the same address under another name, is not a double click.
+        Assert.NotEqual(noEmail[0].EmployeeId, (await Add("Marc Roy-Tremblay", null)).EmployeeId);
+        Assert.Equal(Complice.Core.Employees.SaveEmployeeStatus.EmailTaken, (await Add("Léa Tremblay", "lea@example.com")).Status);
+        // An import (no guard) keeps two rows of the same name.
+        Assert.NotEqual((await Add("Ana Gagnon", null, null)).EmployeeId, (await Add("Ana Gagnon", null, null)).EmployeeId);
+
+        await using var connection = await Connections.OpenForTenantAsync(_tenantId);
+        Assert.Equal(5, await connection.QuerySingleAsync<int>("SELECT COUNT(*) FROM tenant.Employee WHERE TenantId = @TenantId", new { TenantId = _tenantId }));
     }
 }
 

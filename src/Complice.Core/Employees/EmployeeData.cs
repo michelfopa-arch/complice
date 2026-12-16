@@ -233,9 +233,11 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     /// <summary>Adds an employee (<paramref name="employeeId"/> null) or changes one.</summary>
     /// <param name="addedAsNewHire">The owner's answer when adding by hand (roadmap #87): true a new hire, false already
     /// working here (never a new hire). Null keeps what was saved.</param>
+    /// <param name="doubleClickSeconds">Adding by hand (LR3-02): the same person added this many seconds ago is the same form
+    /// sent twice; their id is returned and nothing is added. Null for an import.</param>
     public async Task<SaveEmployeeResult> SaveAsync(
         int tenantId, int? employeeId, string fullName, string? email, string? jobTitle, string culture, DateOnly? startedOn = null,
-        CancellationToken cancellationToken = default, bool? addedAsNewHire = null)
+        CancellationToken cancellationToken = default, bool? addedAsNewHire = null, int? doubleClickSeconds = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -243,7 +245,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             var id = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.Employee_Save", new
             {
                 TenantId = tenantId, EmployeeId = employeeId, FullName = fullName, Email = email, JobTitle = jobTitle, PreferredCulture = culture,
-                StartedOn = startedOn?.ToDateTime(TimeOnly.MinValue), AddedAsNewHire = addedAsNewHire,
+                StartedOn = startedOn?.ToDateTime(TimeOnly.MinValue), AddedAsNewHire = addedAsNewHire, DoubleClickSeconds = doubleClickSeconds,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new SaveEmployeeResult(SaveEmployeeStatus.Saved, id);
         }
