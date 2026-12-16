@@ -16,6 +16,10 @@ BEGIN
     WHERE [TenantId] = @TenantId AND [AcceptedUtc] IS NULL AND [RevokedUtc] IS NULL;
     UPDATE [auth].[SigningToken] SET [ExpiresUtc] = @Now
     WHERE [TenantId] = @TenantId AND [UsedUtc] IS NULL AND [ExpiresUtc] > @Now;
+    -- Contract links too (quality loop round 1): a closed business's contract could still be initialled and signed.
+    -- Not a person's link to their own signed copy ('copy'): it only downloads what both parties signed.
+    UPDATE [auth].[ContractToken] SET [ExpiresUtc] = @Now
+    WHERE [TenantId] = @TenantId AND [UsedUtc] IS NULL AND [ExpiresUtc] > @Now AND [Channel] <> 'copy';
     DELETE FROM [auth].[CalendarFeed] WHERE [TenantId] = @TenantId;
 
     UPDATE [auth].[AppUser] SET [TenantId] = NULL, [Role] = 'owner'

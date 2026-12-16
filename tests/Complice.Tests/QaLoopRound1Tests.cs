@@ -115,4 +115,38 @@ public class QaLoopRound1DataTests : IAsyncLifetime
         var closed = (await _employees.GetSigningBundleAsync(token))!;
         Assert.True(closed.BusinessClosed);
     }
+
+    /// <summary>LR1-03: closing the business ends its contract links too; one could still be initialled and signed.</summary>
+    [Fact]
+    public async Task LR1_03_closing_the_business_ends_its_contract_links()
+    {
+        var store = Path.Combine(Path.GetTempPath(), "complice-lr1-" + _suffix);
+        try
+        {
+            var contracts = new Complice.Core.Contracts.ContractData(Connections);
+            var files = new Complice.Core.Contracts.ContractFiles(new Complice.Core.Storage.LocalFileStore(store), contracts);
+            var employeeId = (await _employees.SaveAsync(_tenantId, null, "Léa Côté", Email("lea"), null, "fr", new DateOnly(2020, 1, 6))).EmployeeId!.Value;
+            var original = ContractPdfTests.SamplePdf(1);
+            var publicId = (await new Complice.Core.Tenants.BusinessData(Connections).GetAsync(_tenantId))!.PublicId;
+            var key = await files.SaveOriginalAsync(publicId, original);
+            var (created, contractId) = await contracts.CreateAsync(_tenantId, _ownerId, new Complice.Core.Contracts.NewContract(
+                "Contrat", null, key, "contrat.pdf", original.Length, 1, System.Security.Cryptography.SHA256.HashData(original), [employeeId]));
+            Assert.Equal(Complice.Core.Contracts.ContractResult.Ok, created);
+            var signer = (await contracts.CopiesAsync(_tenantId, contractId)).Single().ContractSignerId;
+            var token = "lr1-contract-" + _suffix;
+            Assert.Equal(Complice.Core.Contracts.ContractResult.Ok, (await contracts.CreateLinkAsync(_tenantId, _ownerId, signer, token)).Result);
+            Assert.Equal("ok", (await contracts.FindLinkAsync(token))!.Status);
+
+            Assert.Equal(Complice.Core.Account.CloseBusinessStatus.Closed,
+                await new Complice.Core.Account.AccountData(Connections).CloseBusinessAsync(_tenantId, _ownerId, "Fermeture Test inc."));
+            await using var connection = await Connections.OpenForTenantAsync(_tenantId);
+            Assert.Equal(0, await Dapper.SqlMapper.QuerySingleAsync<int>(connection,
+                "SELECT COUNT(*) FROM auth.ContractToken WHERE TenantId = @TenantId AND UsedUtc IS NULL AND ExpiresUtc > DATEADD(SECOND, 1, SYSUTCDATETIME())",
+                new { TenantId = _tenantId }));
+        }
+        finally
+        {
+            if (Directory.Exists(store)) Directory.Delete(store, true);
+        }
+    }
 }
