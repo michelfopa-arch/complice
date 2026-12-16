@@ -29,3 +29,8 @@ CREATE TABLE [tenant].[NewHireStep]
 GO
 
 CREATE NONCLUSTERED INDEX [IX_NewHireStep_Employee] ON [tenant].[NewHireStep] ([TenantId], [EmployeeId], [StepCode]);
+GO
+
+-- Deleting a row checks the foreign keys that point to it: without an index on the pointing column the check scans the
+-- whole table and waits on other businesses' locked rows, which made parallel deletes deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_NewHireStep_EmployeeId] ON [tenant].[NewHireStep] ([EmployeeId]);

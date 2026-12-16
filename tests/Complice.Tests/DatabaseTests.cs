@@ -58,6 +58,39 @@ public class DatabaseTests
     }
 
     [Fact]
+    public async Task Every_purged_row_is_found_by_an_index_so_parallel_purges_do_not_deadlock()
+    {
+        // tenant.Tenant_Purge deletes a business's rows table by table. A delete without an index on TenantId, or a
+        // foreign key check without an index on the pointing column, scans the whole table and waits on other
+        // businesses' locked rows: two purges (or a purge and a signature) then deadlocked (error 1205, quality loop
+        // round 1). An index filtered on "IS NOT NULL" counts: an equality never matches NULL.
+        await using var connection = await Connections.OpenAsync();
+        var missing = (await connection.QueryAsync<string>("""
+            WITH Purged AS (
+                SELECT DISTINCT t.object_id
+                FROM sys.tables t
+                CROSS APPLY (SELECT OBJECT_DEFINITION(OBJECT_ID(N'tenant.Tenant_Purge')) AS Body) p
+                WHERE p.Body LIKE N'%DELETE FROM [[]' + SCHEMA_NAME(t.schema_id) + N'].[[]' + t.name + N']%'),
+            Needed AS (
+                -- Each column the purge deletes by...
+                SELECT c.object_id, c.column_id FROM Purged p JOIN sys.columns c ON c.object_id = p.object_id AND c.name = N'TenantId'
+                UNION
+                -- ...and each column pointing to a purged table (its foreign key is checked on every delete).
+                SELECT fkc.parent_object_id, fkc.parent_column_id
+                FROM sys.foreign_key_columns fkc JOIN Purged p ON p.object_id = fkc.referenced_object_id
+                WHERE fkc.constraint_column_id = 1)
+            SELECT OBJECT_SCHEMA_NAME(n.object_id) + N'.' + OBJECT_NAME(n.object_id) + N'.' + COL_NAME(n.object_id, n.column_id)
+            FROM Needed n
+            WHERE NOT EXISTS (
+                SELECT 1 FROM sys.index_columns ic JOIN sys.indexes i ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+                WHERE ic.object_id = n.object_id AND ic.column_id = n.column_id AND ic.key_ordinal = 1
+                  AND (i.has_filter = 0 OR i.filter_definition = N'([' + COL_NAME(n.object_id, n.column_id) + N'] IS NOT NULL)'))
+            ORDER BY 1
+            """)).AsList();
+        Assert.Empty(missing);
+    }
+
+    [Fact]
     public async Task A_pooled_connection_does_not_keep_the_previous_tenant()
     {
         // A pool of one connection: the second open reuses the same physical session as the first, so a tenant left

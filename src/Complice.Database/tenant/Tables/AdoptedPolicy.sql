@@ -46,3 +46,8 @@ CREATE NONCLUSTERED INDEX [IX_AdoptedPolicy_Tenant] ON [tenant].[AdoptedPolicy] 
 GO
 
 CREATE NONCLUSTERED INDEX [IX_AdoptedPolicy_OwnPolicy] ON [tenant].[AdoptedPolicy] ([TenantId], [OwnPolicyId], [AdoptedPolicyId]) WHERE [OwnPolicyId] IS NOT NULL;
+GO
+
+-- Deleting a row checks the foreign keys that point to it: without an index on the pointing column the check scans the
+-- whole table and waits on other businesses' locked rows, which made parallel deletes deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_AdoptedPolicy_OwnPolicyId] ON [tenant].[AdoptedPolicy] ([OwnPolicyId]) WHERE [OwnPolicyId] IS NOT NULL;

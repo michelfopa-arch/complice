@@ -28,3 +28,8 @@ GO
 
 -- Two employees of one business cannot share an email address.
 CREATE UNIQUE NONCLUSTERED INDEX [UX_Employee_TenantEmail] ON [tenant].[Employee] ([TenantId], [Email]) WHERE [Email] IS NOT NULL;
+GO
+
+-- tenant.Tenant_Purge deletes a closed business's rows by TenantId, and deleting the business checks this column: without
+-- this index both scanned (and locked) every business's rows, which made parallel purges deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_Employee_Tenant] ON [tenant].[Employee] ([TenantId]);

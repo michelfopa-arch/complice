@@ -56,8 +56,8 @@ public class TeamTests : IAsyncLifetime
                 """, new { TenantId = tenantId });
         }
         await connection.ExecuteAsync("""
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
-            DELETE FROM auth.AppUser WHERE Email LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
+            DECLARE @users TABLE (Id INT); INSERT @users SELECT UserId FROM auth.AppUser WHERE Email LIKE @Pattern; DELETE FROM auth.AppUser WHERE UserId IN (SELECT Id FROM @users);
             """, new { Pattern = $"%-{_suffix}@test.complice.local" });
     }
 

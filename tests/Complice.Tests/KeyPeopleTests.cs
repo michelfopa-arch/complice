@@ -75,7 +75,7 @@ public class KeyPeopleTests : IAsyncLifetime
                 """, new { TenantId = tenantId });
         }
         await using var cleanup = await Connections.OpenAsync();
-        await cleanup.ExecuteAsync("DELETE FROM auth.AppUser WHERE Email LIKE @Pattern", new { Pattern = $"%-{_suffix}@test.complice.local" });
+        await cleanup.ExecuteAsync("DECLARE @users TABLE (Id INT); INSERT @users SELECT UserId FROM auth.AppUser WHERE Email LIKE @Pattern; DELETE FROM auth.AppUser WHERE UserId IN (SELECT Id FROM @users)", new { Pattern = $"%-{_suffix}@test.complice.local" });
     }
 
     private static KeyPersonInput Person(string role, string name, string? code = null, string? en = null, string? fr = null, string? contact = null) =>

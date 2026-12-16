@@ -70,7 +70,7 @@ public class TermsAcceptanceTests : IAsyncLifetime
                 DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
                 """, new { TenantId = tenantId });
         }
-        await connection.ExecuteAsync("DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern", new { Pattern = $"%-{_suffix}@test.complice.local" });
+        await connection.ExecuteAsync("DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox)", new { Pattern = $"%-{_suffix}@test.complice.local" });
         await connection.ExecuteAsync("DELETE FROM auth.AppUser WHERE UserId IN @Users", new { Users = users });
     }
 

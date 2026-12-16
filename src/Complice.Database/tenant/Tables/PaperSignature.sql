@@ -38,3 +38,11 @@ CREATE TABLE [tenant].[PaperSignature]
 GO
 
 CREATE NONCLUSTERED INDEX [IX_PaperSignature_Policy] ON [tenant].[PaperSignature] ([TenantId], [AdoptedPolicyId], [EmployeeId]);
+GO
+
+-- Deleting a row checks the foreign keys that point to it: without an index on the pointing column the check scans the
+-- whole table and waits on other businesses' locked rows, which made parallel deletes deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_PaperSignature_Employee] ON [tenant].[PaperSignature] ([EmployeeId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_PaperSignature_AdoptedPolicy] ON [tenant].[PaperSignature] ([AdoptedPolicyId]);

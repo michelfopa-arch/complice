@@ -79,7 +79,7 @@ public class ContractTests : IAsyncLifetime
                 DELETE FROM auth.AppUser WHERE UserId = @UserId;
                 """, new { TenantId = tenantId, UserId = userId });
         }
-        await connection.ExecuteAsync("DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern", new { Pattern = $"%-{_suffix}@test.complice.local" });
+        await connection.ExecuteAsync("DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox)", new { Pattern = $"%-{_suffix}@test.complice.local" });
         try { Directory.Delete(_storeRoot, true); } catch (IOException) { }
     }
 

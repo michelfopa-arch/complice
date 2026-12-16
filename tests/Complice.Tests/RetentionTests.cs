@@ -23,7 +23,7 @@ public class RetentionTests : IAsyncLifetime
     {
         await using var connection = await Connections.OpenAsync();
         await connection.ExecuteAsync("""
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Like;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Like; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             DELETE FROM news.Subscriber WHERE Email LIKE @Like;
             DELETE FROM ops.ToolEmail WHERE ToolCode = @Tool;
             """, new { Like = $"retention-%-{_tag}@example.com", Tool = Tool });

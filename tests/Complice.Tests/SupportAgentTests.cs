@@ -56,7 +56,7 @@ public class SupportAgentTests : IAsyncLifetime
         await connection.ExecuteAsync("""
             DELETE FROM ops.SupportTicket WHERE FromAddress LIKE @Pattern OR Subject LIKE '%' + @Suffix + '%';
             DELETE FROM ops.ContactMessage WHERE Email LIKE @Pattern;
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             """, new { Pattern = $"%-{_suffix}@test.complice.local", Suffix = _suffix });
         foreach (var (tenant, user) in _tenants.Zip(_users))
         {

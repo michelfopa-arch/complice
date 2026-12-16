@@ -243,7 +243,7 @@ public class MonitoringTests
         {
             await ExecAsync("""
                 DELETE FROM ops.AppError WHERE Source = @Source;
-                DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+                DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
                 """, 0, new { Source = source, Pattern = $"%-{_suffix}@test.complice.local" });
         }
     }

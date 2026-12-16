@@ -61,7 +61,7 @@ public class AccountTests : IAsyncLifetime
             """, new { TenantId = _tenantId });
         await using var plain = await Connections.OpenAsync();
         await plain.ExecuteAsync("""
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             DELETE FROM auth.LoginCode WHERE Email LIKE @Pattern;
             DELETE FROM auth.EmailChange WHERE UserId IN @Users;
             DELETE FROM auth.AppUser WHERE UserId IN @Users;

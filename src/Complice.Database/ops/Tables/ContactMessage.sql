@@ -29,3 +29,8 @@ CREATE INDEX [IX_ContactMessage_Email] ON [ops].[ContactMessage] ([Email], [Crea
 GO
 
 CREATE INDEX [IX_ContactMessage_CreatedUtc] ON [ops].[ContactMessage] ([CreatedUtc]);
+GO
+
+-- tenant.Tenant_Purge deletes a closed business's rows by TenantId, and deleting the business checks this column: without
+-- this index both scanned (and locked) every business's rows, which made parallel purges deadlock (quality loop round 1).
+CREATE INDEX [IX_ContactMessage_Tenant] ON [ops].[ContactMessage] ([TenantId]) WHERE [TenantId] IS NOT NULL;

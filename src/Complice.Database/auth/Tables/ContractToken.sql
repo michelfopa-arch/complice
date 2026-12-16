@@ -41,3 +41,8 @@ CREATE NONCLUSTERED INDEX [IX_ContractToken_Employee] ON [auth].[ContractToken] 
 GO
 
 CREATE NONCLUSTERED INDEX [IX_ContractToken_CreatedBy] ON [auth].[ContractToken] ([CreatedByUserId]) WHERE [CreatedByUserId] IS NOT NULL;
+GO
+
+-- Deleting a row checks the foreign keys that point to it: without an index on the pointing column the check scans the
+-- whole table and waits on other businesses' locked rows, which made parallel deletes deadlock (quality loop round 1).
+CREATE NONCLUSTERED INDEX [IX_ContractToken_ContractSigner] ON [auth].[ContractToken] ([ContractSignerId]);

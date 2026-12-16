@@ -42,7 +42,7 @@ public class ChecklistTests : IAsyncLifetime
     {
         await using var connection = await Connections.OpenAsync();
         await connection.ExecuteAsync("""
-            DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern;
+            DECLARE @outbox TABLE (Id INT); INSERT @outbox SELECT EmailOutboxId FROM ops.EmailOutbox WHERE ToAddress LIKE @Pattern; DELETE FROM ops.EmailOutbox WHERE EmailOutboxId IN (SELECT Id FROM @outbox);
             DELETE FROM auth.SigningToken WHERE TenantId = @TenantId;
             UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
             EXEC sp_set_session_context N'TenantId', @TenantId;
