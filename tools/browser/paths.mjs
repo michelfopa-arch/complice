@@ -26,6 +26,7 @@ const clientOwner = { email: `e2e-check-client-${suffix}@example.com` };
 const client = `E2E check ${suffix} Client Bakery`;
 const quebecOwner = { email: `e2e-check-qc-${suffix}@example.com` };   // roadmap #28
 const quebecBusiness = `E2E check ${suffix} Dépanneur`;
+let quebecHire = null;   // the Québec new hire: { id, signLink }
 const quebecBase = (() => { const url = new URL(base); url.hostname = 'quebec.dev.localhost'; return url.origin; })();
 const failDir = path.join(path.dirname(outFile), 'failures');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -548,8 +549,37 @@ step('Québec: posters, first aid training and a new hire', async () => {
   const mail = await mailTo(hire.email, before, /cnesst\.gouv\.qc\.ca\/fr\/droits-obligations-travailleuses-travailleurs/);
   check(!mail.includes('ontario.ca'), 'the Québec pack links to Ontario');
   check(!mail.includes('#0f6e6a') && mail.includes('#a4461f'), 'the Québec pack email does not use the Québec colour');
-  linkIn(mail, '/fr/sign/');
+  quebecHire = { id: leaId, signLink: linkIn(mail, '/fr/sign/') };
 }, ['Québec: adopt the harassment policy and the prevention program']);
+
+step('Québec: no Ontario law or source in the app, the signing page and the emails', async () => {
+  check(quebecHire, 'the Québec new hire was not added');
+  const problems = [];
+  for (const language of ['en', 'fr'])
+    problems.push(...await ontarioOnPages(quebecOwner.context, [
+      `/${language}/app`, `/${language}/app/obligation/harassment_policy`, `/${language}/app/policies`, `/${language}/app/policy/harassment_policy`,
+      `/${language}/app/policydocument/harassment_policy`, `/${language}/app/employees`, `/${language}/app/employee/${quebecHire.id}`,
+      `/${language}/app/training`, `/${language}/app/posters`, `/${language}/app/signatures`, `/${language}/help`,
+    ]));
+  // The page the employee opens from the new-hire email, in a browser of their own, in French and in English.
+  const employee = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    for (const link of [quebecHire.signLink, quebecHire.signLink.replace('/fr/sign/', '/en/sign/')])
+      problems.push(...await ontarioOnPages(employee, [link]));
+  } finally {
+    await employee.close();
+  }
+  // Every email this run sent to a Québec address (the owner's sign-in codes, the new-hire pack).
+  const mails = fs.readdirSync(mailFolder).filter(f => f.endsWith('.eml')).map(f => path.join(mailFolder, f))
+    .map(f => [f, fs.readFileSync(f, 'utf8')])
+    .filter(([, text]) => new RegExp(`^To: e2e-check-qc-[^\\s]*${suffix}@example\\.com\\s*$`, 'mi').test(text));
+  check(mails.length >= 2, `only ${mails.length} emails to Québec addresses found`);
+  for (const [file, text] of mails) {
+    problems.push(...ontarioIn(text, `email ${path.basename(file)}`));
+    if (ontarioLinks.test(text)) problems.push(`email ${path.basename(file)}: links to ${text.match(ontarioLinks)[0]}`);
+  }
+  check(problems.length === 0, `Ontario content for a Québec business:\n${problems.join('\n')}`);
+}, ['Québec: posters, first aid training and a new hire']);
 
 // Roadmap #31: the Québec site has its own calculators and guides; Ontario's calculators are not there.
 step('Québec: free calculators and guides', async () => {
@@ -608,6 +638,57 @@ step('Québec: free calculators and guides', async () => {
   const ontarioGuide = await quiz.goto('/en/guides/wsib-clearance-certificate');
   check(ontarioGuide?.status() === 404, `the WSIB clearance guide answered ${ontarioGuide?.status()} on the Québec site`);
 }, ['Québec site: French first, Québec rules and sign-up']);
+
+// Québec content never comes from the Ontario domain (CLAUDE.md): on the Québec site, in English and in French, no page
+// names Ontario or an Ontario law or source, or links to one (Director decision 2026-12-16: no exception, not even a
+// comparison). The public pages, the help and the user guide; then the app of a Québec business, the page an employee
+// signs on and the emails sent to Québec addresses.
+const ontarioWords = [
+  /Employment Standards Act/i, /Occupational Health and Safety Act/, /\bESA\b/, /\bWSIB\b/, /\bCSPAAT\b/, /e-Laws/i,
+  /Lois-en-ligne/i, /ontario\.ca/i, /normes d['’]emploi/i, /\bOntario\b/,
+];
+const ontarioLinks = /ontario\.ca|e-laws|wsib\.ca|wsib\.on\.ca|labour\.gov\.on\.ca/i;
+function ontarioIn(text, where) {
+  const problems = [];
+  for (const word of ontarioWords) {
+    const found = text.match(word);
+    if (found) problems.push(`${where}: "${text.slice(Math.max(0, found.index - 60), found.index + 60)}"`);
+  }
+  return problems;
+}
+// Visits each page (and, with `follow`, the pages its main part links to under that path) and lists what names Ontario.
+async function ontarioOnPages(context, urls, follow = []) {
+  const problems = [];
+  const visit = async url => {
+    const page = await open(context, url);
+    problems.push(...ontarioIn(squash(await page.locator('main').innerText()), url));
+    for (const href of await page.locator('main a[href]').evaluateAll(links => links.map(a => a.href)))
+      if (ontarioLinks.test(href)) problems.push(`${url}: links to ${href}`);
+    return page;
+  };
+  for (const url of urls) await visit(url);
+  for (const url of follow) {
+    const prefix = new URL(url, quebecBase).pathname.replace(/\/$/, '');
+    const page = await visit(url);
+    const pages = [...new Set(await page.locator(`main a[href^="${prefix}/"]`).evaluateAll(links => links.map(a => new URL(a.href).pathname)))];
+    check(pages.length > 0, `the Québec page ${url} links to no page under it`);
+    for (const linked of pages) await visit(linked);
+  }
+  return problems;
+}
+
+step('Québec site: no Ontario law or source on the public pages', async () => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    const problems = [];
+    for (const language of ['en', 'fr'])
+      problems.push(...await ontarioOnPages(context, [`/${language}`, `/${language}/pricing`, `/${language}/help`],
+        ['guides', 'tools', 'obligations', language === 'en' ? 'user-guide' : 'guide-utilisation'].map(list => `/${language}/${list}`)));
+    check(problems.length === 0, `Ontario content on the Québec site:\n${problems.join('\n')}`);
+  } finally {
+    await context.close();
+  }
+});
 
 // QA-001, QA-004, QA-015: "Email me this result" on the Québec site, on a phone: the box offers Québec law updates,
 // the page comes back to the box with "Sent" in view, and the result email does not say "no other emails".
@@ -879,6 +960,11 @@ step('Phone and desktop layout of the signed-in pages', async () => {
 
 step('Adopt the harassment policy', async () => {
   const page = await open(owner.context, '/en/app/policy/harassment_policy');
+  // Owner decision 2026-12-15 (no lawyer): the template says it is a model, not legal advice, with no guarantee, next to its official sources.
+  const notice = page.locator('[data-template-notice]');
+  check(await notice.count() === 1 && (await notice.innerText()).includes('no guarantee of compliance') && await notice.locator('a[href^="http"]').count() > 0,
+    'the template page does not say "no guarantee of compliance" next to its official sources');
+  check(squash(await page.locator('footer').innerText()).includes('No guarantee of compliance.'), 'the footer does not say "No guarantee of compliance."');
   const boxes = '#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea';
   // QA-006: a job title with one box per language is required in one of them: the browser asks before sending.
   for (const box of await page.locator(boxes).all())
@@ -897,6 +983,7 @@ step('Adopt the harassment policy', async () => {
   await expectAlert(page);
   // QT-13: no "#form-errors" left in the address. QT-05: the next step is the main button, above the text; Print is secondary.
   check(!page.url().includes('form-errors'), `the address after adopting is ${page.url()}`);
+  check(await page.locator('[data-template-notice]').count() === 1, 'the adopted policy page does not say it is a model with no guarantee');
   const next = page.locator('[data-just-adopted] a[data-next-step]');
   check(await next.count() === 1 && (await next.getAttribute('href')).includes('/app/employees') && (await next.getAttribute('class')).includes('bg-brand'),
     'after adopting with no staff, the next step is not "Add employees" as the main button');
