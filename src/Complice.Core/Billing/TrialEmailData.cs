@@ -8,7 +8,8 @@ namespace Complice.Core.Billing;
 /// <summary>The trial email due for a business, with what the email needs about it.</summary>
 public sealed record TrialEmailDue(string EmailCode, DateTime TrialEndsUtc, string JurisdictionCode, string LegalName, string PreferredCulture);
 
-public sealed record TrialEmailMessage(string To, string Subject, string HtmlBody, string TextBody);
+/// <summary>One trial email. UnsubscribeUrl: the "stop these emails" link, also sent as the List-Unsubscribe header.</summary>
+public sealed record TrialEmailMessage(string To, string Subject, string HtmlBody, string TextBody, string? UnsubscribeUrl = null);
 
 /// <summary>The three emails of the 14-day trial (roadmap #50): welcome, day 7, and 2 days before it ends. Each goes once.</summary>
 public sealed class TrialEmailData(SqlConnectionFactory connections)
@@ -37,7 +38,7 @@ public sealed class TrialEmailData(SqlConnectionFactory connections)
         int tenantId, string emailCode, string jurisdictionCode, IEnumerable<TrialEmailMessage> emails, DateTime? nowUtc = null,
         CancellationToken cancellationToken = default)
     {
-        var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody }));
+        var json = JsonSerializer.Serialize(emails.Select(e => new { to = e.To, subject = e.Subject, html = e.HtmlBody, text = e.TextBody, unsubscribe = e.UnsubscribeUrl }));
         await using var connection = await connections.OpenAsync(cancellationToken);
         var queued = await connection.QuerySingleAsync<int>(new CommandDefinition("ops.TrialEmail_Record",
             new { TenantId = tenantId, EmailCode = emailCode, JurisdictionCode = jurisdictionCode, EmailsJson = json, Now = nowUtc },

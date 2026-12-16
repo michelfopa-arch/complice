@@ -27,6 +27,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<SqlConnectionFactory>();
         services.AddSingleton<JurisdictionData>();
         services.AddSingleton<AuthData>();
+        services.AddSingleton<Complice.Core.Legal.TermsAcceptanceData>();
         services.AddSingleton<TeamData>();
         services.AddSingleton<Complice.Core.Proof.ProofData>();
         services.AddSingleton<PracticeData>();

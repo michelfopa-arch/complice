@@ -17,9 +17,10 @@ public static class TrialEmailText
     /// <param name="checklist">What the business has done: the welcome and day 7 list only the steps left (QA2-012).</param>
     /// <param name="openObligations">Obligations not done yet (day 7).</param>
     /// <param name="jurisdictionCode">The business's province ("ON", "QC"): the colour of the button and links.</param>
+    /// <param name="unsubscribeUrl">The owner's "stop these emails" link (email preferences), as in the other non-essential emails.</param>
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string emailCode, string businessName, DateTime trialEndsUtc,
-        Checklist? checklist, int openObligations, string baseUrl, string jurisdictionCode)
+        Checklist? checklist, int openObligations, string baseUrl, string jurisdictionCode, string? unsubscribeUrl = null)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -63,12 +64,17 @@ public static class TrialEmailText
                     break;
             }
             var footer = t["TrialFooter", businessName].Value;
+            var stop = t["PolUpdStop"].Value;
+            var manage = t["ReminderManage"].Value;
+            var account = $"{app}/account#emails";
 
             var text = new StringBuilder().Append(intro).Append("\n\n");
             foreach (var (item, link) in items) text.Append("- ").Append(item).Append("\n  ").Append(link).Append('\n');
             if (items.Count > 0) text.Append('\n');
             foreach (var paragraph in paragraphs) text.Append(paragraph).Append("\n\n");
             text.Append(button).Append(Cultures.Colon(language)).Append(buttonLink).Append("\n\n").Append(footer).Append('\n');
+            if (unsubscribeUrl is not null) text.Append(stop).Append(Cultures.Colon(language)).Append(unsubscribeUrl).Append('\n');
+            text.Append(manage).Append(Cultures.Colon(language)).Append(account).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
@@ -84,7 +90,10 @@ public static class TrialEmailText
             html.Append("<p><a href='").Append(Encode(buttonLink))
                 .Append("' style='").Append(EmailBrand.ButtonStyle(jurisdictionCode)).Append("'>")
                 .Append(Encode(button)).Append("</a></p>")
-                .Append("<p style='font-size:12px;color:#5b6b75'>").Append(Encode(footer)).Append("</p></div>");
+                .Append("<p style='font-size:12px;color:#5b6b75'>").Append(Encode(footer)).Append("<br>");
+            if (unsubscribeUrl is not null)
+                html.Append("<a style='color:#5b6b75' href='").Append(Encode(unsubscribeUrl)).Append("'>").Append(Encode(stop)).Append("</a> · ");
+            html.Append("<a style='color:#5b6b75' href='").Append(Encode(account)).Append("'>").Append(Encode(manage)).Append("</a></p></div>");
             return (subject, html.ToString(), text.ToString());
         }
         finally

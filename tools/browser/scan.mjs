@@ -165,6 +165,13 @@ await signIn.waitForLoadState('load');
 await signIn.fill('input[name=Code]', await readSignInCode(before));
 await signIn.click('main form button[type=submit]');
 await signIn.waitForLoadState('load');
+// Director decision 2026-12-16: the terms of use are accepted once before the app; the page is checked like the others.
+if (signIn.url().includes('/account/acceptterms')) {
+  results.push({ url: '/en/account/acceptterms', area: 'app', status: 200, axe: axeFindings(await new AxeBuilder({ page: signIn }).withTags(tags).analyze()), overflow: [], print: [], skipLink: 'ok' });
+  await signIn.check('#accept-terms');
+  await signIn.click('main [data-accept-terms-button]');
+  await signIn.waitForLoadState('load');
+}
 await signIn.close();
 await crawl(owner, langs.flatMap(l => [`/${l}/app`, `/${l}/admin`, `/${l}/app/account`, `/${l}/app/billing`, `/${l}/app/business`, `/${l}/app/clients`, `/${l}/app/business?client=true`, `/${l}/app/complaints`, `/${l}/app/incidents`, `/${l}/app/ownpolicy`, `/${l}/app/employeeimport`, `/${l}/app/key-people`, `/${l}/app/signatures`, `/${l}/app/unsigned`, `/${l}/app/policy/harassment_policy`, ...['complaint', 'interview', 'results-complainant', 'results-respondent', 'file-checklist'].map(f => `/${l}/app/complaintform/${f}`)]), 'app', 200);
 

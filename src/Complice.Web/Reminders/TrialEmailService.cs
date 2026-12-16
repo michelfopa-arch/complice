@@ -10,7 +10,7 @@ using Microsoft.Extensions.Localization;
 
 namespace Complice.Web.Reminders;
 
-/// <summary>Sends the trial email due for a business, if any (roadmap #50), to its owners.</summary>
+/// <summary>Sends the trial email due for a business, if any (roadmap #50), to its owners who keep reminder emails on, with the "stop these emails" link like the other non-essential emails.</summary>
 public sealed class TrialEmailService(
     TrialEmailData trialEmails, ReminderData reminders, ChecklistData checklists, ObligationData obligations,
     JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
@@ -30,12 +30,13 @@ public sealed class TrialEmailService(
             : 0;
 
         var emails = (await reminders.RecipientsAsync(tenantId, cancellationToken))
-            .Where(r => r.Role == UserRoles.Owner)
+            .Where(r => r.Role == UserRoles.Owner && r.WeeklyReminders)
             .Select(r =>
             {
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : due.PreferredCulture;
-                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl, due.JurisdictionCode);
-                return new TrialEmailMessage(r.Email, subject, html, text);
+                var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
+                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl, due.JurisdictionCode, unsubscribe);
+                return new TrialEmailMessage(r.Email, subject, html, text, unsubscribe);
             })
             .ToList();
 

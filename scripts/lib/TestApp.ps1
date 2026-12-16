@@ -121,6 +121,8 @@ DELETE FROM ops.TenantClosure WHERE TenantId = $id;
 -- Purchase acceptances of an accountant plan have no business: only the operator sees them (RLS).
 EXEC sp_set_session_context N'Operator', 1;
 DELETE FROM billing.PurchaseAcceptance WHERE UserId IN (SELECT UserId FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%');
+-- Terms of use accepted before having a business (Director decision 2026-12-16): no tenant either.
+DELETE FROM auth.TermsAcceptance WHERE UserId IN (SELECT UserId FROM auth.AppUser WHERE Email LIKE '$EmailPrefix%');
 DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE '$EmailPrefix%';
 DELETE FROM auth.LoginCode WHERE Email LIKE '$EmailPrefix%';
 DELETE FROM news.Subscriber WHERE Email LIKE '$EmailPrefix%';
