@@ -377,3 +377,13 @@ checker before anything is built.
     https://lawyerinfo.ca/guides/money-taxes-ip/how-much-does-it-cost-to-draft-a-workplace-harassment-policy-in-canada/ ,
     https://silaws.com/workplace-policies-harassment-remote-ai-canada-2026-fr/ ,
     https://cms.barreau.qc.ca/media/deknztxe/aide-memoire-loi-25.pdf
+- Budget estimate (Director's extrapolation from $300 to $600 an hour, not quotes): 10 templates both languages
+  30 to 50 h; terms, privacy, disclaimer, purchase acknowledgement per province 15 to 25 h; the "what may apply"
+  list (30 to 40 obligations) 15 to 30 h; Ontario Law Society Act or Access to Innovation 5 to 15 h; signature
+  proof QC and ON 5 to 10 h; subtotal about 70 to 130 h, about $25,000 to $60,000; guides 20 to 40 h more if all
+  are reviewed. Phases: (1) before the paid Québec launch, about $10,000 to $20,000 (Québec templates, terms and
+  privacy, the Québec list, signature proof); (2) before the paid Ontario launch, the Law Society Act question
+  first ($2,000 to $5,000, or Access to Innovation), then Ontario templates and terms ($10,000 to $20,000);
+  (3) guides by sample, the legal checker keeps verifying sources; (4) yearly upkeep perhaps $5,000 to $10,000 per
+  province. Lower it with fixed-price packages, the legal checker's ranked file, the notary for Québec
+  non-contentious items, a mid-size or small firm. Not included: E&O insurance, translation, the two companies.
