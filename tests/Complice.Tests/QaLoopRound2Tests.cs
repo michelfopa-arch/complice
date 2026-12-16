@@ -52,4 +52,23 @@ public class QaLoopRound2Tests
         var source = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Core", "Email", "OutboxData.cs"));
         Assert.DoesNotContain("QueryAsync<OutboxEmail>", source);
     }
+
+    /// <summary>LR2-04 (owner report): the current Québec harassment policy (2026.3) ended with empty lines
+    /// "Signature : ____ Date : ____" on every page and PDF. The current version of every template has no blank line
+    /// to fill by hand: every blank is a field filled from the form.</summary>
+    [Fact]
+    public void LR2_04_no_current_template_has_an_empty_signature_or_date_line()
+    {
+        var folders = Directory.GetDirectories(Path.Combine(Root(), "src", "Complice.Database", "LawChanges"), "*-template-*");
+        var latest = folders
+            .Select(f => (Folder: f, Match: Regex.Match(Path.GetFileName(f), @"^\d{4}-\d{2}-\d{2}-template-(?<t>.+)-(?<v>\d{4}\.\d+)$")))
+            .Where(x => x.Match.Success)
+            .GroupBy(x => x.Match.Groups["t"].Value)
+            .Select(g => g.OrderBy(x => Version.Parse(x.Match.Groups["v"].Value)).Last().Folder)
+            .ToList();
+        Assert.Contains(latest, f => f.EndsWith("qc-harassment_policy-2026.4"));
+        foreach (var folder in latest)
+        foreach (var body in Directory.GetFiles(folder, "body.*.md"))
+            Assert.DoesNotContain("___", File.ReadAllText(body));
+    }
 }
