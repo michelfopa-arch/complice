@@ -35,6 +35,11 @@ public sealed record SignatureRecord
     public string TitleFr { get; init; } = "";
     public string? BodyEn { get; init; }
     public string? BodyFr { get; init; }
+    /// <summary>Roadmap #109: the PDF of an own policy that is a file; its signatures record PolicyFileHash as DocumentHash.</summary>
+    public string? PolicyFileKey { get; init; }
+    public string? PolicyFileName { get; init; }
+    public int? PolicyPageCount { get; init; }
+    public byte[]? PolicyFileHash { get; init; }
     /// <summary>When it was signed (UTC); for a paper record, the date written on the sheet.</summary>
     public DateTime SignedUtc { get; init; }
     /// <summary>The language of the text read.</summary>
@@ -70,6 +75,8 @@ public sealed record SignatureRecord
 
     public bool IsOnPaper => PaperSignatureId is not null;
     public bool IsOwnPolicy => OwnPolicyId is not null;
+    /// <summary>The PDF signed, when the policy is a file (roadmap #109).</summary>
+    public Policies.PolicyPdf? Pdf => Policies.PolicyPdf.Of(PolicyFileKey, PolicyFileName, PolicyPageCount, PolicyFileHash);
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 
     public Dictionary<string, string?> Values => JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];
@@ -98,7 +105,14 @@ public sealed record ProofSignature(SignatureRecord Record, string Text)
     /// <summary>The fingerprint to print: the one recorded with the signature, else (paper) the text's.</summary>
     public byte[] Fingerprint => Record.DocumentHash ?? TextHash;
 
-    public bool TextMatches => Record.IsOnPaper || ProofText.Matches(Text, Record.DocumentHash);
+    /// <remarks>Roadmap #109: for a PDF policy the fingerprint recorded is the file's SHA-256: it matches when it is the
+    /// adoption's file fingerprint (the file itself is checked against it when it is read).</remarks>
+    public bool TextMatches => Record.IsOnPaper || (Record.Pdf is { } pdf
+        ? Record.DocumentHash is { Length: 32 } signed && System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(signed, pdf.FileHash)
+        : ProofText.Matches(Text, Record.DocumentHash));
+
+    /// <summary>An electronic signature of a PDF policy (roadmap #109): what was signed is the file, not a text.</summary>
+    public bool SignedPdf => !Record.IsOnPaper && Record.Pdf is not null;
 
     /// <summary>SHA-256 (hex) of the scanned sheet as stored today, read only when no hash was kept at upload (set by the web app).</summary>
     public string? ScanSha256Today { get; init; }
@@ -154,7 +168,7 @@ public sealed class SignatureProofData(SqlConnectionFactory connections, PolicyD
     private async Task<ProofSignature> BuildAsync(SignatureRecord record, CancellationToken cancellationToken)
     {
         var version = record.OwnPolicyId is { } ownPolicyId
-            ? OwnPolicies.AsVersion(ownPolicyId, null, record.TitleEn, record.TitleFr, record.BodyEn, record.BodyFr, record.AdoptedOn)
+            ? OwnPolicies.AsVersion(ownPolicyId, null, record.TitleEn, record.TitleFr, record.BodyEn, record.BodyFr, record.AdoptedOn, record.Pdf)
             : await policies.GetVersionAsync(record.JurisdictionCode, record.TemplateCode, record.TemplateVersionId, cancellationToken);
         var text = version is null ? "" : ProofText.Build(version, record.Values, record.LegalName, record.AdoptedOn, record.Culture);
         return new ProofSignature(record, text);

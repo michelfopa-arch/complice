@@ -43,6 +43,7 @@ BEGIN
     DELETE FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[OwnPolicyDraft] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[OwnPolicy] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[ObligationEvidence] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId;

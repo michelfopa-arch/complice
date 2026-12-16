@@ -2878,6 +2878,97 @@ step('Owner report: the header names the business and opens its profile', async 
   }
 }, ['Quality loop round 3: set-up opens the first policy, add and send in one step', 'Québec site: French first, Québec rules and sign-up']);
 
+// Roadmap #108 and #109 (step 1): a business brings its own policies as PDFs, several at once. A new owner in each
+// province uploads four, sees a Word file refused, removes one draft, adopts the three others in one click with a
+// review every 24 months; an employee signs one on a phone, the PDF drawn page by page; the binder lists all three.
+for (const [where, language, siteBase] of [['on', 'en', base], ['qc', 'fr', quebecBase]]) {
+  const pdfOwner = { email: `e2e-check-pdfs-${where}-${suffix}@example.com` };
+  const worker = { name: where === 'qc' ? 'Camille Gagnon' : 'Alex Morgan', email: `e2e-check-pdfs-emp-${where}-${suffix}@example.com` };
+  const names = where === 'qc'
+    ? ['Code de conduite', 'Politique sur les vacances', 'Utilisation des véhicules', 'Brouillon à retirer']
+    : ['Code of conduct', 'Vacation policy', 'Vehicle use', 'Draft to remove'];
+  const files = names.map((name, i) => ({ name: `${name}.pdf`, mimeType: 'application/pdf', buffer: contractPdf(i + 1) }));
+  const hashes = files.map(f => crypto.createHash('sha256').update(f.buffer).digest('hex'));
+  step(`Own policies as PDFs (${where === 'qc' ? 'Québec' : 'Ontario'}): upload several, adopt all, sign on a phone, binder`, async () => {
+    pdfOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: siteBase });
+    const start = await signIn(pdfOwner, language);
+    await setUpBusiness(start, `E2E check pdfs ${where} ${suffix}`, language);
+    const add = await open(pdfOwner.context, `/${language}/app/employees`);
+    const form = 'form[action*="handler=Add"]';
+    await add.fill(`${form} #FullName`, worker.name);
+    await add.fill(`${form} #Email`, worker.email);
+    await add.selectOption(`${form} #Language`, language);
+    await submit(add, `${form} button[type=submit]`);
+    worker.id = await addedId(add, worker.name);
+
+    const policies = await open(pdfOwner.context, `/${language}/app/policies`);
+    await submit(policies, '[data-add-pdfs]');
+    check(new URL(policies.url()).pathname === `/${language}/app/ownpolicypdfs`, `"Add several PDFs" went to ${policies.url()}`);
+    const page = policies;
+    check(await page.locator('#Files[multiple][data-max-bytes]').count() === 1, 'the upload does not take several files with their size limit');
+    // A Word file is refused by name, with the contract upload's message; nothing becomes a draft.
+    await page.setInputFiles('#Files', [{ name: 'notes.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK\u0003\u0004 not a pdf') }]);
+    await submit(page, '[data-own-pdfs-upload] button[type=submit]');
+    const refused = squash(await page.locator('[data-own-pdfs-refused]').innerText());
+    check(refused.includes('notes.docx'), `the Word file is not refused by name: "${refused}"`);
+    check(await page.locator('[data-draft]').count() === 0, 'a refused file became a draft');
+    // Four PDFs at once: four drafts named after their files, in the page's language by default.
+    await page.setInputFiles('#Files', files);
+    await submit(page, '[data-own-pdfs-upload] button[type=submit]');
+    check(await page.locator('[data-own-pdfs-message]').count() === 1, 'the upload is not confirmed');
+    const titles = await page.locator('[data-draft-title]').evaluateAll(inputs => inputs.map(i => i.value));
+    check(names.every(n => titles.includes(n)) && titles.length === 4, `the drafts are titled ${JSON.stringify(titles)}`);
+    const languages = await page.locator('[data-draft] select[data-pdf-language]').evaluateAll(s => s.map(x => x.value));
+    check(languages.every(l => l === language), `the drafts' languages start as ${JSON.stringify(languages)}`);
+    check(await page.locator('[data-adopt-all]').count() === 1 && await page.locator('[data-own-pdf]').count() === 0, 'drafts are adopted before "Adopt all"');
+    // An edited title survives removing another draft.
+    const first = page.locator('[data-draft]', { has: page.locator(`[data-draft-title][value="${names[0]}"]`) });
+    const edited = `${names[0]} 2027`;
+    await first.locator('[data-draft-title]').fill(edited);
+    await submit(page, `[data-draft]:has([data-draft-title][value="${names[3]}"]) [data-draft-remove]`);
+    const left = await page.locator('[data-draft-title]').evaluateAll(inputs => inputs.map(i => i.value));
+    check(left.length === 3 && left.includes(edited) && !left.includes(names[3]), `after removing a draft the titles are ${JSON.stringify(left)}`);
+    // Adopt all, with a review every 24 months (the owner's own choice).
+    await page.selectOption('[data-own-pdfs-review] select[data-review-months]', '24');
+    await submit(page, '[data-adopt-all]');
+    check(new URL(page.url()).pathname === `/${language}/app/policies`, `"Adopt all" went to ${page.url()}`);
+    await expectAlert(page);
+    check(await page.locator('#own [data-own-pdf]').count() === 3, `the policies page lists ${await page.locator('#own [data-own-pdf]').count()} PDF policies, not 3`);
+    const ownText = await page.locator('#own').innerText();
+    check([edited, names[1], names[2]].every(t => ownText.includes(t)) && !ownText.includes(names[3]), 'the policies page does not list the three adopted PDFs by title');
+    check(await page.locator('#own [data-own-review]').count() === 3, 'the adopted PDFs do not show their next review');
+
+    // The employee signs the first policy of the link on a phone; the PDF is drawn and is the uploaded file.
+    const before = Date.now();
+    await sendForSignature(pdfOwner.context, language, worker.id);
+    const link = linkIn(await mailTo(worker.email, before, new RegExp(`/${language}/sign/`)), `/${language}/sign/`);
+    const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: siteBase, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      const sign = await phone.newPage();
+      lastPage = sign;
+      await sign.goto(link, { waitUntil: 'load' });
+      await sign.locator('[data-pdf-view][data-rendered="1"] .pdf-view-page canvas').first().waitFor({ timeout: 20000 });
+      check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, 'the PDF policy is wider than the phone');
+      const shown = await pdfFacts(sign, await sign.locator('[data-pdf-open]').getAttribute('href'));
+      check(shown.status === 200 && (shown.type ?? '').includes('application/pdf'), `the policy file answered ${shown.status} ${shown.type}`);
+      check(hashes.slice(0, 3).includes(shown.hash), 'the PDF shown is not one of the files uploaded, byte for byte');
+      check(await sign.locator('.pdf-view-page canvas').count() === shown.pages, 'not every page of the PDF is drawn');
+      await sign.check('input[type=checkbox][name=Confirmed]');
+      await sign.fill('input[name=TypedName]', worker.name);
+      await submit(sign, 'main form button[type=submit]');
+      check(await sign.locator('[data-just-signed]').count() === 1, 'the signature of the PDF policy is not confirmed');
+    } finally { await phone.close(); }
+
+    // The binder lists the three policies, and who signed.
+    const binder = await pdfFacts(await open(pdfOwner.context, `/${language}/app`), `/${language}/app/binder`);
+    check(binder.status === 200 && binder.type.includes('application/pdf'), `the binder answered ${binder.status} ${binder.type}`);
+    const text = squash(binder.texts.join(' '));
+    check([edited, names[1], names[2]].every(t => text.includes(t)), 'the binder does not list the three PDF policies');
+    check(text.includes(worker.name), 'the binder does not name the employee who signed');
+    check(!text.includes(names[3]), 'the binder lists the removed draft');
+  });
+}
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with

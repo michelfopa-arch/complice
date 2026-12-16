@@ -111,10 +111,24 @@ public static class ProofDocument
             facts.Add(new(t("ProofBrowser"), r.UserAgent ?? "—"));
         }
 
-        facts.Add(new(t(r.IsOnPaper ? "ProofFingerprintPaper" : "ProofFingerprint"), ProofText.Hex(signature.Fingerprint)));
+        // Roadmap #109: a PDF policy is signed as its file; the fingerprint is the file's SHA-256.
+        var pdf = signature.SignedPdf ? r.Pdf : null;
+        facts.Add(new(t(r.IsOnPaper ? "ProofFingerprintPaper" : pdf is not null ? "ProofFingerprintPdf" : "ProofFingerprint"), ProofText.Hex(signature.Fingerprint)));
         // The journal entry that recorded the signature (tenant.ActivityLog Seq and EntryHash), in both modes.
         if (signature.Journal is { } journal)
             facts.Add(new(t("ProofJournal"), t("ProofJournalValue", journal.Seq, ProofText.Hex(journal.EntryHash))));
+
+        if (pdf is not null)
+        {
+            facts.Add(new(t("ProofCheckTitle"), t("ProofCheckStepsPdf", pdf.FileName)));
+            return new ProofSection(
+                r.Title(culture),
+                facts,
+                r.Quiz,
+                null,
+                signature.TextMatches ? t("ProofAnnexNotePdf", pdf.FileName, pdf.PageCount) : t("ProofAnnexMismatch"),
+                pdf.FileName);
+        }
 
         var fileName = ProofText.FileName(signature.Fingerprint);
         facts.Add(new(t("ProofCheckTitle"), t("ProofCheckSteps", fileName)));

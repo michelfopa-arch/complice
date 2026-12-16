@@ -134,7 +134,17 @@
     {
         <img src="@logo" alt="@T["LogoAlt", Model.LegalName]" class="business-logo mb-3" />
     }
+    @if (version.Pdf is { } pdf)
+    {
+        @* Roadmap #109: the policy is the PDF the business uploaded. *@
+        <h1 class="h4">@version.Title(culture)</h1>
+        <partial name="_PdfView" model="@((Url.Page("/App/PolicyDocument", "PolicyFile", new { culture, code = Model.Code })!, pdf.PageCount, pdf.FileName))" />
+        <p class="small text-muted mb-0 text-break" data-pdf-fingerprint>@T["OwnPdfFingerprint", pdf.Sha256]</p>
+    }
+    else
+    {
     <partial name="_PolicyDocument" model="Model.Document" view-data="@(new ViewDataDictionary(ViewData) { ["SignatureSigners"] = Complice.Web.Signing.SignatureProof.Signers(Model.Signatures) })" />
+    }
 </div>
 <p class="small text-muted mt-2">@(version.IsOwn ? T["OwnPolicyDisclaimer"].Value : $"{T["TemplateVersionLabel", version.VersionLabel]} · {T["PolicyDisclaimer"]}")</p>
 

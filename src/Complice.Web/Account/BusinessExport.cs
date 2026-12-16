@@ -122,8 +122,9 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
                     obligation-records, training, posters, new-hire-steps, subscription, paper-signatures,
                     subcontractors, subcontractor-documents.
         policies/   The text of each policy in force, in English (-en) and French (-fr).
-        files/      The proof files you uploaded (training certificates, poster photos, signed paper sheets, subcontractor documents) and your logo.
-                    The FileKey column of training.csv, posters.csv, paper-signatures.csv and subcontractor-documents.csv gives each file's place here.
+        files/      The proof files you uploaded (training certificates, poster photos, signed paper sheets, subcontractor documents),
+                    your own policies uploaded as PDF and your logo.
+                    The FileKey column of training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv and policies-adopted.csv gives each file's place here.
 
         ---
 
@@ -131,8 +132,9 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
 
         data/       Un fichier CSV par type de données (UTF-8, séparé par des virgules). Heures en UTC.
         policies/   Le texte de chaque politique en vigueur, en anglais (-en) et en français (-fr).
-        files/      Les preuves téléversées (attestations de formation, photos d'affiches, feuilles signées sur papier, documents de sous-traitance) et votre logo.
-                    La colonne FileKey de training.csv, posters.csv, paper-signatures.csv et subcontractor-documents.csv indique où trouver chaque fichier.
+        files/      Les preuves téléversées (attestations de formation, photos d'affiches, feuilles signées sur papier, documents de sous-traitance),
+                    vos propres politiques téléversées en PDF et votre logo.
+                    La colonne FileKey de training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv et policies-adopted.csv indique où trouver chaque fichier.
 
         """;
 }

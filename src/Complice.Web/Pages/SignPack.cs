@@ -126,10 +126,11 @@ public partial class SignModel
             if (!policy.SignedThroughLink)
             {
                 var version = policy.OwnPolicyId is { } ownPolicyId
-                    ? OwnPolicies.AsVersion(ownPolicyId, null, policy.TitleEn, policy.TitleFr, policy.BodyEn, policy.BodyFr, policy.AdoptedOn)
+                    ? OwnPolicies.AsVersion(ownPolicyId, null, policy.TitleEn, policy.TitleFr, policy.BodyEn, policy.BodyFr, policy.AdoptedOn, policy.Pdf)
                     : await policyData.GetVersionAsync(link.JurisdictionCode, policy.TemplateCode, policy.TemplateVersionId, cancellationToken);
                 hasQuiz = (await quizzes.ForTemplateAsync(link.JurisdictionCode, policy.TemplateCode, cancellationToken)).Count > 0;
-                minutes = (version is null ? 1 : NewHirePack.ReadingMinutes(TemplateRenderer.ToPlainText(PolicyText.Render(version, policy.Values, link.LegalName, policy.AdoptedOn, Culture))))
+                // Roadmap item 109: a PDF counts about two minutes a page.
+                minutes = (policy.Pdf is { } pdf ? 2 * pdf.PageCount : version is null ? 1 : NewHirePack.ReadingMinutes(TemplateRenderer.ToPlainText(PolicyText.Render(version, policy.Values, link.LegalName, policy.AdoptedOn, Culture))))
                     + (hasQuiz ? 1 : 0);
             }
             steps.Add(new("policy", policy.AdoptedPolicyId, policy.Title(Culture), policy.SignedThroughLink, policy.SignedUtc, null, minutes, hasQuiz));

@@ -1,6 +1,6 @@
 -- The policy in force for a template: the business's latest adoption. No row if never adopted.
 -- @TemplateCode "own-{OwnPolicyId}" names one of the business's own policies (roadmap #40): its latest adoption,
--- with its text, while it is not removed.
+-- with its text (or its PDF file, roadmap #109) and the review the owner chose (roadmap #108), while it is not removed.
 CREATE PROCEDURE [tenant].[AdoptedPolicy_GetLatest]
     @TenantId     INT,
     @TemplateCode VARCHAR(60)
@@ -14,7 +14,8 @@ BEGIN
     BEGIN
         SELECT TOP (1) a.[AdoptedPolicyId], a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn], a.[AdoptedUtc],
                COALESCE(u.[DisplayName], u.[Email]) AS [AdoptedBy], tn.[LegalName],
-               a.[OwnPolicyId], o.[ObligationCode], a.[TitleEn], a.[TitleFr], a.[BodyEn], a.[BodyFr]
+               a.[OwnPolicyId], o.[ObligationCode], a.[TitleEn], a.[TitleFr], a.[BodyEn], a.[BodyFr], o.[ReviewMonths],
+               a.[FileKey], a.[FileName], a.[FileSize], a.[PageCount], a.[FileHash]
         FROM [tenant].[AdoptedPolicy] a
         JOIN [tenant].[Tenant] tn ON tn.[TenantId] = a.[TenantId]
         JOIN [tenant].[OwnPolicy] o ON o.[TenantId] = a.[TenantId] AND o.[OwnPolicyId] = a.[OwnPolicyId] AND o.[RemovedUtc] IS NULL

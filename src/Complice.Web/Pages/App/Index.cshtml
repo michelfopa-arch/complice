@@ -126,6 +126,26 @@ else
             </ul>
         </div>
     }
+    @if (Model.OwnReviews.Count > 0)
+    {
+        @* Roadmap #108: the reviews the owner chose for their own policies, next to the obligation reviews. Their own
+           choice when saving the policy, never a legal requirement. *@
+        var today = OntarioClock.Today;
+        <div class="alert @(Model.OwnReviews.Any(p => p.IsReviewDue(today)) ? "alert-warning" : "alert-info")" id="own-reviews" data-own-reviews>
+            <div class="fw-semibold mb-1"><icon name="calendar-event" class="me-1" />@T["DashOwnReviewsTitle"]</div>
+            <ul class="mb-0 small ps-3">
+                @foreach (var own in Model.OwnReviews)
+                {
+                    var due = own.IsReviewDue(today);
+                    <li data-own-review="@own.OwnPolicyId">
+                        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" asp-route-id="@own.OwnPolicyId">@own.Title(culture)</a>
+                        · <span class="@(due ? "fw-semibold" : "")">@T[due ? "OwnReviewDueOn" : "OwnReviewOn", own.NextReviewOn!.Value.ToLongText()]</span>
+                    </li>
+                }
+            </ul>
+            <div class="small text-muted mt-1">@T["DashOwnReviewsHint"]</div>
+        </div>
+    }
     @if (Model.Training.NeedsAttention)
     {
         var training = Model.Training;

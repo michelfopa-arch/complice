@@ -4,7 +4,8 @@
 -- Give one of: @AcknowledgmentId (one electronic signature), @PaperSignatureId (one paper record, not removed), or
 -- @SigningTokenId (every electronic signature made through that link, for the receipt on the signing page).
 -- One row a signature, oldest first. The adoption's answers and own text come with it, so the app rebuilds the exact
--- text signed (Complice.Core.Proof.ProofText) and checks it against DocumentHash before printing it.
+-- text signed (Complice.Core.Proof.ProofText) and checks it against DocumentHash before printing it. Policy*: the PDF of an
+-- own policy that is a file (roadmap #109); its signatures record the file's SHA-256 (PolicyFileHash) as DocumentHash.
 -- Link*: how the link reached the person (Channel, the address it was emailed to, who made it, a name or NULL);
 -- LinkIsShown covers links made before #87 (Channel NULL). Paper*: the sheet's date, who recorded it and when, and
 -- the scan's key and name, if uploaded, and its SHA-256 computed at upload (PaperFileHash; NULL before slice 4).
@@ -22,7 +23,7 @@ BEGIN
 
     SELECT [AcknowledgmentId], [PaperSignatureId], [EmployeeId], [EmployeeName], [EmployeeEmail], [LegalName], [JurisdictionCode],
            [AdoptedPolicyId], [TemplateCode], [TemplateVersionId], [VersionLabel], [ValuesJson], [AdoptedOn], [OwnPolicyId],
-           [TitleEn], [TitleFr], [BodyEn], [BodyFr], [SignedUtc], [Culture], [TypedName], [DocumentHash], [IpAddress], [UserAgent],
+           [TitleEn], [TitleFr], [BodyEn], [BodyFr], [PolicyFileKey], [PolicyFileName], [PolicyPageCount], [PolicyFileHash], [SignedUtc], [Culture], [TypedName], [DocumentHash], [IpAddress], [UserAgent],
            [QuizJson], [NameEntry], [SigningTokenId], [LinkChannel], [LinkIsShown], [LinkSentTo], [LinkCreatedUtc], [LinkCreatedBy],
            [PaperRecordedUtc], [PaperRecordedBy], [PaperFileKey], [PaperFileName], [PaperFileHash],
            j.[Seq] AS [JournalSeq], j.[EntryHash] AS [JournalEntryHash], j.[EmployerSignedIn]
@@ -32,7 +33,7 @@ BEGIN
                a.[AdoptedPolicyId], COALESCE(t.[TemplateCode], 'own-' + CAST(a.[OwnPolicyId] AS VARCHAR(20))) AS [TemplateCode],
                a.[TemplateVersionId], v.[VersionLabel], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
                COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]) AS [TitleEn], COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]) AS [TitleFr],
-               a.[BodyEn], a.[BodyFr],
+               a.[BodyEn], a.[BodyFr], a.[FileKey] AS [PolicyFileKey], a.[FileName] AS [PolicyFileName], a.[PageCount] AS [PolicyPageCount], a.[FileHash] AS [PolicyFileHash],
                k.[SignedUtc], k.[Culture], k.[TypedName], k.[DocumentHash], k.[IpAddress], k.[UserAgent], k.[QuizJson], k.[NameEntry],
                k.[SigningTokenId], tok.[Channel] AS [LinkChannel], tok.[IsShownLink] AS [LinkIsShown], tok.[SentTo] AS [LinkSentTo],
                tok.[CreatedUtc] AS [LinkCreatedUtc], lu.[DisplayName] AS [LinkCreatedBy],
@@ -57,7 +58,7 @@ BEGIN
                a.[AdoptedPolicyId], COALESCE(t.[TemplateCode], 'own-' + CAST(a.[OwnPolicyId] AS VARCHAR(20))),
                a.[TemplateVersionId], v.[VersionLabel], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
                COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]), COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]),
-               a.[BodyEn], a.[BodyFr],
+               a.[BodyEn], a.[BodyFr], a.[FileKey], a.[FileName], a.[PageCount], a.[FileHash],
                CAST(p.[SignedOn] AS DATETIME2(0)), p.[Culture], NULL, NULL, NULL, NULL, NULL, NULL,
                NULL, NULL, NULL, NULL, NULL, NULL,
                p.[RecordedUtc], u.[DisplayName], p.[FileKey], p.[FileName], p.[FileHash]

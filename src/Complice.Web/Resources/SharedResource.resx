@@ -6288,7 +6288,7 @@
     <value>Each week we check the official sources. When a change affects a template, we publish a new version with its date: the dashboard and an email tell you, and the policy shows [[PolicyAdoptNewVersion|…]]. You see only what changes, your answers are kept, and only the people whose text changed are asked to sign again.</value>
   </data>
   <data name="UgPolicyNote4" xml:space="preserve">
-    <value>Already have a policy of your own? Under [[OwnPoliciesTitle]], click [[OwnPolicyAdd]]: your staff sign it the same way.</value>
+    <value>Already have a policy of your own? Under [[OwnPoliciesTitle]], click [[OwnPolicyAdd]]: your staff sign it the same way. Have several as PDF files? Click [[OwnPdfsAdd]], upload up to 20, check the titles and the language of each, then click [[OwnPdfAdoptAll|…]]: your staff read and sign each PDF on their phone. When you save your own policy, choose its [[OwnReviewLabel]] (every 12 months by default): the review then shows on the dashboard and in the weekly email. It is your own choice, not a legal requirement.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
     <value>A template is information, not legal advice: adapt it to your workplace.</value>
@@ -7867,5 +7867,161 @@
   </data>
   <data name="SubRemExpiredNext" xml:space="preserve">
     <value>Ask the subcontractor for a new one and add it in Complice. This is the last email about these documents.</value>
+  </data>
+  <data name="OwnReviewLabel" xml:space="preserve">
+    <value>Review reminder</value>
+  </data>
+  <data name="OwnReviewHint" xml:space="preserve">
+    <value>Your own choice: you get a reminder on the dashboard and in the weekly email. Not a legal requirement.</value>
+  </data>
+  <data name="OwnReview_12" xml:space="preserve">
+    <value>Every 12 months</value>
+  </data>
+  <data name="OwnReview_24" xml:space="preserve">
+    <value>Every 24 months</value>
+  </data>
+  <data name="OwnReview_0" xml:space="preserve">
+    <value>No reminder</value>
+  </data>
+  <data name="OwnReviewOn" xml:space="preserve">
+    <value>Review planned on {0}</value>
+  </data>
+  <data name="OwnReviewDueOn" xml:space="preserve">
+    <value>Review due (planned on {0})</value>
+  </data>
+  <data name="DashOwnReviewsTitle" xml:space="preserve">
+    <value>Your own policies to review</value>
+  </data>
+  <data name="DashOwnReviewsHint" xml:space="preserve">
+    <value>The review dates you chose when saving these policies. Saving a new version starts the count again.</value>
+  </data>
+  <data name="ReminderOwnReviews" xml:space="preserve">
+    <value>Your own policies to review</value>
+  </data>
+  <data name="ReminderOwnReviewItem" xml:space="preserve">
+    <value>{0}: the review you planned for {1}</value>
+  </data>
+  <data name="ReminderOwnReviewDueItem" xml:space="preserve">
+    <value>{0}: the review you planned for {1} is due</value>
+  </data>
+  <data name="OwnPdfEditIntro" xml:space="preserve">
+    <value>This policy is a PDF. Change its title or its language, or upload a new PDF: each save is a new adoption, kept in your records. Employees who signed the same file keep their signature; a new file is signed again.</value>
+  </data>
+  <data name="OwnPdfTitleRequired" xml:space="preserve">
+    <value>Give the policy a title.</value>
+  </data>
+  <data name="OwnPdfFrenchRequired" xml:space="preserve">
+    <value>In Québec, a policy given to staff is in French: choose French, or English and French.</value>
+  </data>
+  <data name="OwnPdfCurrentFile" xml:space="preserve">
+    <value>Current file: {0} ({1} pages).</value>
+  </data>
+  <data name="OwnPdfOpen" xml:space="preserve">
+    <value>Open the PDF</value>
+  </data>
+  <data name="OwnPdfReplaceLabel" xml:space="preserve">
+    <value>Replace with a new PDF</value>
+  </data>
+  <data name="OwnPdfReplaceHint" xml:space="preserve">
+    <value>PDF only, 10 MB and 50 pages at most. Employees then sign the new file.</value>
+  </data>
+  <data name="OwnPdfLanguageLabel" xml:space="preserve">
+    <value>Language of the document</value>
+  </data>
+  <data name="OwnPdfLanguage_en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="OwnPdfLanguage_fr" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="OwnPdfLanguage_both" xml:space="preserve">
+    <value>English and French</value>
+  </data>
+  <data name="OwnPdfOpenNamed" xml:space="preserve">
+    <value>Open {0} ({1} pages)</value>
+  </data>
+  <data name="OwnPdfRenderFailed" xml:space="preserve">
+    <value>The pages cannot be shown here. Open the PDF with the link above.</value>
+  </data>
+  <data name="OwnPdfFingerprint" xml:space="preserve">
+    <value>SHA-256 fingerprint of the file: {0}</value>
+  </data>
+  <data name="OwnPdfsTitle" xml:space="preserve">
+    <value>Add several PDFs</value>
+  </data>
+  <data name="OwnPdfsIntro" xml:space="preserve">
+    <value>Already have your policies as PDF files? Upload up to 20 at once. Each one becomes a draft named after its file; check the titles, then adopt them all. The PDF is the policy: its content is not changed or reviewed.</value>
+  </data>
+  <data name="OwnPdfsAdd" xml:space="preserve">
+    <value>Add several PDFs</value>
+  </data>
+  <data name="OwnPdfRefusedTitle" xml:space="preserve">
+    <value>These files were not added:</value>
+  </data>
+  <data name="OwnPdfFilesLabel" xml:space="preserve">
+    <value>PDF files</value>
+  </data>
+  <data name="OwnPdfFilesHint" xml:space="preserve">
+    <value>Up to {0} files now, PDF only, {1} MB and {2} pages at most each. A Word file: save it as PDF first (File, Save as, PDF).</value>
+  </data>
+  <data name="OwnPdfUploadButton" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="OwnPdfReviewTitle" xml:space="preserve">
+    <value>Review before adopting ({0})</value>
+  </data>
+  <data name="OwnPdfReviewIntro" xml:space="preserve">
+    <value>Nothing is adopted until you click the button below. Check each title and the language of each document; remove what you do not want.</value>
+  </data>
+  <data name="OwnPdfReplacesLabel" xml:space="preserve">
+    <value>Replaces a template? (optional)</value>
+  </data>
+  <data name="OwnPdfPages" xml:space="preserve">
+    <value>Pages: {0}</value>
+  </data>
+  <data name="OwnPdfRemoveDraft" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="OwnPdfAttestHint" xml:space="preserve">
+    <value>Needed only when a document replaces one of the templates.</value>
+  </data>
+  <data name="OwnPdfQuebecFrench" xml:space="preserve">
+    <value>In Québec, choose French, or English and French, for each document given to staff.</value>
+  </data>
+  <data name="OwnPdfAdoptAll" xml:space="preserve">
+    <value>Adopt all ({0})</value>
+  </data>
+  <data name="OwnPdfAdoptNote" xml:space="preserve">
+    <value>Employees then sign each one like your other policies; they go in your binder and in your export.</value>
+  </data>
+  <data name="OwnPdfNoDrafts" xml:space="preserve">
+    <value>No PDF waiting. Choose files above.</value>
+  </data>
+  <data name="OwnPdfChooseFiles" xml:space="preserve">
+    <value>Choose one or more PDF files.</value>
+  </data>
+  <data name="OwnPdfTooManyFiles" xml:space="preserve">
+    <value>At most {0} PDFs wait for review at once. You can add {1} more now: adopt or remove some first.</value>
+  </data>
+  <data name="OwnPdfFileRefused" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="OwnPdfAdded" xml:space="preserve">
+    <value>PDFs added: {0}. Check them below, then adopt them.</value>
+  </data>
+  <data name="OwnPdfRemoved" xml:space="preserve">
+    <value>The draft was removed.</value>
+  </data>
+  <data name="OwnPdfAdopted" xml:space="preserve">
+    <value>Policies adopted: {0}. Send them to your employees for signature.</value>
+  </data>
+  <data name="ProofFingerprintPdf" xml:space="preserve">
+    <value>SHA-256 fingerprint of the PDF file signed</value>
+  </data>
+  <data name="ProofCheckStepsPdf" xml:space="preserve">
+    <value>Save the PDF file {0}, then run certutil -hashfile with its name and SHA256 (Windows) or shasum -a 256 with its name (Mac, Linux). The result equals the fingerprint above when the file is the one signed.</value>
+  </data>
+  <data name="ProofAnnexNotePdf" xml:space="preserve">
+    <value>The document signed is the PDF file {0} ({1} pages), kept by the business exactly as it was uploaded. Its SHA-256 is the fingerprint recorded with the signature; the file is not printed again here.</value>
   </data>
 </root>

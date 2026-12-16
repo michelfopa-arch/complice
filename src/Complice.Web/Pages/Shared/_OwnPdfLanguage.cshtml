@@ -1,0 +1,10 @@
+@model (string Name, string Id, string Selected)
+@* Roadmap #109: the language of an own policy's PDF. In Québec a document in English only cannot be adopted
+   (Charter of the French language); the page says so when it is chosen. *@
+<label for="@Model.Id" class="form-label small fw-semibold">@T["OwnPdfLanguageLabel"]</label>
+<select id="@Model.Id" name="@Model.Name" class="form-select" data-pdf-language>
+    @foreach (var language in new[] { "en", "fr", "both" })
+    {
+        <option value="@language" selected="@(language == Model.Selected)">@T["OwnPdfLanguage_" + language]</option>
+    }
+</select>

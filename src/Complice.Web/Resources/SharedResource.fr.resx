@@ -6288,7 +6288,7 @@
     <value>Chaque semaine, nous consultons les sources officielles. Quand un changement touche un modèle, nous publions une nouvelle version datée : le tableau de bord et un courriel vous en avisent, et la politique affiche [[PolicyAdoptNewVersion|…]]. Vous voyez seulement ce qui change, vos réponses sont conservées, et seules les personnes dont le texte a changé sont invitées à signer de nouveau.</value>
   </data>
   <data name="UgPolicyNote4" xml:space="preserve">
-    <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon.</value>
+    <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon. Vous en avez plusieurs en fichiers PDF? Cliquez sur [[OwnPdfsAdd]], téléversez-en jusqu'à 20, vérifiez le titre et la langue de chacun, puis cliquez sur [[OwnPdfAdoptAll|…]] : votre personnel lit et signe chaque PDF sur son téléphone. Quand vous enregistrez votre propre politique, choisissez son [[OwnReviewLabel]] (tous les 12 mois par défaut) : la révision s'affiche alors au tableau de bord et dans le courriel hebdomadaire. C'est votre propre choix, pas une exigence légale.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
     <value>Un modèle est de l'information, et non un avis juridique : adaptez-le à votre milieu de travail.</value>
@@ -7867,5 +7867,161 @@
   </data>
   <data name="SubRemExpiredNext" xml:space="preserve">
     <value>Demandez-en un nouveau à l'entreprise sous-traitante et ajoutez-le dans Complice. C'est le dernier courriel au sujet de ces documents.</value>
+  </data>
+  <data name="OwnReviewLabel" xml:space="preserve">
+    <value>Rappel de révision</value>
+  </data>
+  <data name="OwnReviewHint" xml:space="preserve">
+    <value>Votre propre choix : un rappel s'affiche au tableau de bord et dans le courriel hebdomadaire. Ce n'est pas une exigence légale.</value>
+  </data>
+  <data name="OwnReview_12" xml:space="preserve">
+    <value>Tous les 12 mois</value>
+  </data>
+  <data name="OwnReview_24" xml:space="preserve">
+    <value>Tous les 24 mois</value>
+  </data>
+  <data name="OwnReview_0" xml:space="preserve">
+    <value>Aucun rappel</value>
+  </data>
+  <data name="OwnReviewOn" xml:space="preserve">
+    <value>Révision prévue le {0}</value>
+  </data>
+  <data name="OwnReviewDueOn" xml:space="preserve">
+    <value>Révision à faire (prévue le {0})</value>
+  </data>
+  <data name="DashOwnReviewsTitle" xml:space="preserve">
+    <value>Vos propres politiques à réviser</value>
+  </data>
+  <data name="DashOwnReviewsHint" xml:space="preserve">
+    <value>Les dates de révision que vous avez choisies en enregistrant ces politiques. Enregistrer une nouvelle version recommence le décompte.</value>
+  </data>
+  <data name="ReminderOwnReviews" xml:space="preserve">
+    <value>Vos propres politiques à réviser</value>
+  </data>
+  <data name="ReminderOwnReviewItem" xml:space="preserve">
+    <value>{0} : la révision que vous avez prévue le {1}</value>
+  </data>
+  <data name="ReminderOwnReviewDueItem" xml:space="preserve">
+    <value>{0} : la révision que vous avez prévue le {1} est à faire</value>
+  </data>
+  <data name="OwnPdfEditIntro" xml:space="preserve">
+    <value>Cette politique est un PDF. Modifiez son titre ou sa langue, ou téléversez un nouveau PDF : chaque enregistrement est une nouvelle adoption, conservée dans vos dossiers. Les membres du personnel qui ont signé le même fichier gardent leur signature; un nouveau fichier est signé de nouveau.</value>
+  </data>
+  <data name="OwnPdfTitleRequired" xml:space="preserve">
+    <value>Donnez un titre à la politique.</value>
+  </data>
+  <data name="OwnPdfFrenchRequired" xml:space="preserve">
+    <value>Au Québec, une politique remise au personnel est en français : choisissez français, ou anglais et français.</value>
+  </data>
+  <data name="OwnPdfCurrentFile" xml:space="preserve">
+    <value>Fichier actuel : {0} ({1} pages).</value>
+  </data>
+  <data name="OwnPdfOpen" xml:space="preserve">
+    <value>Ouvrir le PDF</value>
+  </data>
+  <data name="OwnPdfReplaceLabel" xml:space="preserve">
+    <value>Remplacer par un nouveau PDF</value>
+  </data>
+  <data name="OwnPdfReplaceHint" xml:space="preserve">
+    <value>PDF seulement, 10 Mo et 50 pages au maximum. Le personnel signe ensuite le nouveau fichier.</value>
+  </data>
+  <data name="OwnPdfLanguageLabel" xml:space="preserve">
+    <value>Langue du document</value>
+  </data>
+  <data name="OwnPdfLanguage_en" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="OwnPdfLanguage_fr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="OwnPdfLanguage_both" xml:space="preserve">
+    <value>Anglais et français</value>
+  </data>
+  <data name="OwnPdfOpenNamed" xml:space="preserve">
+    <value>Ouvrir {0} ({1} pages)</value>
+  </data>
+  <data name="OwnPdfRenderFailed" xml:space="preserve">
+    <value>Les pages ne peuvent pas s'afficher ici. Ouvrez le PDF avec le lien ci-dessus.</value>
+  </data>
+  <data name="OwnPdfFingerprint" xml:space="preserve">
+    <value>Empreinte SHA-256 du fichier : {0}</value>
+  </data>
+  <data name="OwnPdfsTitle" xml:space="preserve">
+    <value>Ajouter plusieurs PDF</value>
+  </data>
+  <data name="OwnPdfsIntro" xml:space="preserve">
+    <value>Vos politiques existent déjà en fichiers PDF? Téléversez-en jusqu'à 20 à la fois. Chacune devient une ébauche portant le nom de son fichier; vérifiez les titres, puis adoptez-les toutes. Le PDF est la politique : son contenu n'est ni modifié ni révisé.</value>
+  </data>
+  <data name="OwnPdfsAdd" xml:space="preserve">
+    <value>Ajouter plusieurs PDF</value>
+  </data>
+  <data name="OwnPdfRefusedTitle" xml:space="preserve">
+    <value>Ces fichiers n'ont pas été ajoutés :</value>
+  </data>
+  <data name="OwnPdfFilesLabel" xml:space="preserve">
+    <value>Fichiers PDF</value>
+  </data>
+  <data name="OwnPdfFilesHint" xml:space="preserve">
+    <value>Jusqu'à {0} fichiers maintenant, PDF seulement, {1} Mo et {2} pages au maximum chacun. Un fichier Word : enregistrez-le d'abord en PDF (Fichier, Enregistrer sous, PDF).</value>
+  </data>
+  <data name="OwnPdfUploadButton" xml:space="preserve">
+    <value>Téléverser</value>
+  </data>
+  <data name="OwnPdfReviewTitle" xml:space="preserve">
+    <value>Vérifier avant d'adopter ({0})</value>
+  </data>
+  <data name="OwnPdfReviewIntro" xml:space="preserve">
+    <value>Rien n'est adopté avant que vous cliquiez sur le bouton ci-dessous. Vérifiez chaque titre et la langue de chaque document; retirez ce que vous ne voulez pas.</value>
+  </data>
+  <data name="OwnPdfReplacesLabel" xml:space="preserve">
+    <value>Remplace un modèle? (facultatif)</value>
+  </data>
+  <data name="OwnPdfPages" xml:space="preserve">
+    <value>Pages : {0}</value>
+  </data>
+  <data name="OwnPdfRemoveDraft" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="OwnPdfAttestHint" xml:space="preserve">
+    <value>Nécessaire seulement quand un document remplace l'un des modèles.</value>
+  </data>
+  <data name="OwnPdfQuebecFrench" xml:space="preserve">
+    <value>Au Québec, choisissez français, ou anglais et français, pour chaque document remis au personnel.</value>
+  </data>
+  <data name="OwnPdfAdoptAll" xml:space="preserve">
+    <value>Tout adopter ({0})</value>
+  </data>
+  <data name="OwnPdfAdoptNote" xml:space="preserve">
+    <value>Le personnel signe ensuite chacune comme vos autres politiques; elles vont dans votre cahier de preuves et dans votre exportation.</value>
+  </data>
+  <data name="OwnPdfNoDrafts" xml:space="preserve">
+    <value>Aucun PDF en attente. Choisissez des fichiers ci-dessus.</value>
+  </data>
+  <data name="OwnPdfChooseFiles" xml:space="preserve">
+    <value>Choisissez un ou plusieurs fichiers PDF.</value>
+  </data>
+  <data name="OwnPdfTooManyFiles" xml:space="preserve">
+    <value>Au plus {0} PDF attendent une vérification à la fois. Vous pouvez en ajouter {1} de plus maintenant : adoptez-en ou retirez-en d'abord.</value>
+  </data>
+  <data name="OwnPdfFileRefused" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="OwnPdfAdded" xml:space="preserve">
+    <value>PDF ajoutés : {0}. Vérifiez-les ci-dessous, puis adoptez-les.</value>
+  </data>
+  <data name="OwnPdfRemoved" xml:space="preserve">
+    <value>L'ébauche a été retirée.</value>
+  </data>
+  <data name="OwnPdfAdopted" xml:space="preserve">
+    <value>Politiques adoptées : {0}. Envoyez-les à votre personnel pour signature.</value>
+  </data>
+  <data name="ProofFingerprintPdf" xml:space="preserve">
+    <value>Empreinte SHA-256 du fichier PDF signé</value>
+  </data>
+  <data name="ProofCheckStepsPdf" xml:space="preserve">
+    <value>Enregistrez le fichier PDF {0}, puis exécutez certutil -hashfile avec son nom et SHA256 (Windows) ou shasum -a 256 avec son nom (Mac, Linux). Le résultat est identique à l'empreinte ci-dessus lorsque le fichier est celui qui a été signé.</value>
+  </data>
+  <data name="ProofAnnexNotePdf" xml:space="preserve">
+    <value>Le document signé est le fichier PDF {0} ({1} pages), conservé par l'entreprise tel qu'il a été téléversé. Son empreinte SHA-256 est celle qui a été enregistrée avec la signature; le fichier n'est pas réimprimé ici.</value>
   </data>
 </root>
