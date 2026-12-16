@@ -12,10 +12,11 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Reminders;
 
 /// <summary>
-/// The reminder 14 days before a subcontractor document expires (roadmap #101): one email for the business listing
-/// every document due, to each person who keeps reminder emails on, in their language and from the province's address,
-/// like the policy update notice. Each document is recorded once, so it is never reminded twice; a business that
-/// turned reminders off, or whose plan has no reminders, is recorded with no email.
+/// The reminder 14 days before a subcontractor document expires (roadmap #101), and the final notice on the day it
+/// expires (Director, 2026-12-16): one email per notice for the business listing every document due, to each person
+/// who keeps reminder emails on, in their language and from the province's address, like the policy update notice.
+/// Each notice is recorded once per document, so it is never sent twice; a document replaced by a newer one of the same
+/// kind gets neither; a business that turned reminders off, or whose plan has no reminders, is recorded with no email.
 /// </summary>
 public sealed class SubcontractorReminderService(
     SubcontractorData subcontractors, ReminderData reminders, BillingData billing, JurisdictionOptions jurisdictions, OutboxSignal outbox,
@@ -26,10 +27,24 @@ public sealed class SubcontractorReminderService(
     {
         var notice = await subcontractors.NextReminderAsync(tenantId, today, cancellationToken);
         if (notice.Items.Count == 0) return null;
+        var sendEmails = notice.Business is { RemindersEnabled: true }
+            && (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
 
+        int? total = null;
+        foreach (var group in notice.Items.GroupBy(i => i.Notice).OrderBy(g => g.Key == SubcontractorDocuments.NoticeExpired ? 0 : 1))
+        {
+            var queued = await RecordAsync(tenantId, notice.Business, group.Key, group.ToList(), sendEmails, cancellationToken);
+            if (queued is { } n) total = (total ?? 0) + n;
+        }
+        if (total > 0) outbox.Notify();
+        return total;
+    }
+
+    private async Task<int?> RecordAsync(int tenantId, SubcontractorReminderBusiness? businessOrNull, string kind,
+        IReadOnlyList<SubcontractorReminderItem> items, bool sendEmails, CancellationToken cancellationToken)
+    {
         var emails = new List<ReminderEmail>();
-        if (notice.Business is { RemindersEnabled: true } business
-            && (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true)
+        if (sendEmails && businessOrNull is { } business)
         {
             if (!jurisdictions.BaseUrls.TryGetValue(business.JurisdictionCode, out var baseUrl))
             {
@@ -41,24 +56,23 @@ public sealed class SubcontractorReminderService(
                 {
                     var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : business.PreferredCulture;
                     var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
-                    var (subject, html, text) = SubcontractorReminderText.Build(t, language, business.LegalName, business.JurisdictionCode, notice.Items, baseUrl, unsubscribe);
+                    var (subject, html, text) = SubcontractorReminderText.Build(t, language, business.LegalName, business.JurisdictionCode, items, baseUrl, unsubscribe, kind);
                     return new ReminderEmail(r.Email, subject, html, text, unsubscribe);
                 }));
         }
 
-        var queued = await subcontractors.RecordReminderAsync(tenantId, notice.Business?.JurisdictionCode,
-            notice.Items.Select(i => i.ContractorDocumentId).ToList(), emails, cancellationToken: cancellationToken);
-        if (queued > 0) outbox.Notify();
-        return queued;
+        return await subcontractors.RecordReminderAsync(tenantId, businessOrNull?.JurisdictionCode,
+            items.Select(i => i.ContractorDocumentId).ToList(), emails, cancellationToken: cancellationToken, notice: kind);
     }
 }
 
-/// <summary>The subcontractor reminder email in the recipient's language. Dates and kinds only: no wording on what the documents prove.</summary>
+/// <summary>The subcontractor reminder email in the recipient's language. Dates and kinds only: no wording on what the
+/// documents prove. <c>notice</c>: "expiring" (14 days before) or "expired" (the final notice, its own texts "SubRemExpired…").</summary>
 public static class SubcontractorReminderText
 {
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string businessName, string jurisdictionCode,
-        IReadOnlyList<SubcontractorReminderItem> items, string baseUrl, string? unsubscribeUrl = null)
+        IReadOnlyList<SubcontractorReminderItem> items, string baseUrl, string? unsubscribeUrl = null, string notice = SubcontractorDocuments.NoticeExpiring)
     {
         var brand = EmailBrand.Color(jurisdictionCode);
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
@@ -67,10 +81,11 @@ public static class SubcontractorReminderText
         {
             var app = $"{baseUrl.TrimEnd('/')}/{language}/app";
             var page = $"{app}/subcontractors";
-            var subject = t["SubRemSubject", businessName].Value;
-            var intro = t["SubRemIntro", businessName].Value;
-            var lines = items.Select(i => t["SubRemItem", i.ContractorName, t[$"SubDoc_{i.DocTypeCode}"].Value, i.ExpiresOn.ToLongText()].Value).ToList();
-            var next = t["SubRemNext"].Value;
+            var prefix = notice == SubcontractorDocuments.NoticeExpired ? "SubRemExpired" : "SubRem";
+            var subject = t[prefix + "Subject", businessName].Value;
+            var intro = t[prefix + "Intro", businessName].Value;
+            var lines = items.Select(i => t[prefix + "Item", i.ContractorName, DocName(t, i.DocTypeCode, i.Label), i.ExpiresOn.ToLongText()].Value).ToList();
+            var next = t[prefix + "Next"].Value;
             var button = t["SubRemButton"].Value;
             var stop = t["PolUpdStop"].Value;
             var manage = t["ReminderManage"].Value;
@@ -102,6 +117,10 @@ public static class SubcontractorReminderText
             (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, uiCulture);
         }
     }
+
+    /// <summary>A document's name as the owner sees it: the name they gave an "other" document, else the kind's name.</summary>
+    public static string DocName(IStringLocalizer t, string code, string? label) =>
+        code == SubcontractorDocuments.Other && !string.IsNullOrWhiteSpace(label) ? label : t[$"SubDoc_{code}"].Value;
 
     private static string Encode(string value) => WebUtility.HtmlEncode(value);
 }

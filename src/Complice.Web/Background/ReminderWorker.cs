@@ -14,6 +14,7 @@ namespace Complice.Web.Background;
 /// Then the automatic reminders to staff (roadmap #87, slice G): 3 and 7 days after a signing link was emailed, only on
 /// weekdays between 9:00 and 17:00 in Toronto (StaffReminderSchedule); tenant.StaffReminder_Send never sends one twice.
 /// And the subcontractor document reminders (roadmap #101): one email per business 14 days before a document expires,
+/// and a final notice the day it expires,
 /// never twice for a document (ops.SubcontractorReminder_Record).
 /// </summary>
 public sealed class ReminderWorker(

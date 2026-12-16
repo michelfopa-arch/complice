@@ -4,6 +4,7 @@ using Complice.Core.Subcontractors;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
+using Complice.Web.Reminders;
 using Complice.Web.Storage;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -17,6 +18,9 @@ namespace Complice.Web.Pages.App;
 /// date obtained, the expiry date and the official page to get or check it. Tools only: Complice says what the official
 /// page says the document is for, and tracks the dates. Seeing is free; recording needs a paid plan, like training.
 /// Documents are never edited: a newer one replaces the older as the one that counts, a mistake is removed.
+/// Roadmap item 104: the owner may also keep documents they choose to ask for (Revenu Québec attestation in Québec, liability
+/// insurance, a licence, another named document), added under "Add another document"; the page never says they are
+/// required, and each shows for a subcontractor only once one is on file.
 /// </summary>
 public class SubcontractorsModel(
     BusinessData business, SubcontractorData subcontractors, BillingData billing, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
@@ -32,6 +36,10 @@ public class SubcontractorsModel(
     [BindProperty] public DateOnly? ObtainedOn { get; set; }
     [BindProperty] public DateOnly? ExpiresOn { get; set; }
     [BindProperty] public IFormFile? DocumentFile { get; set; }
+    /// <summary>The owner's name for an "other" document.</summary>
+    [BindProperty] public string? Label { get; set; }
+    /// <summary>The form the document was sent from, to open it again with the error.</summary>
+    [BindProperty] public string? FormSource { get; set; }
 
     public string JurisdictionCode { get; private set; } = "ON";
     public SubcontractorSnapshot Snapshot { get; private set; } = new([]);
@@ -45,6 +53,9 @@ public class SubcontractorsModel(
     public string Culture => Cultures.Current(HttpContext);
 
     public static string FormKey(int contractorId, string code) => $"{contractorId}-{code}";
+
+    /// <summary>The "Add another document" form of a subcontractor.</summary>
+    public static string AddFormKey(int contractorId) => FormKey(contractorId, "add");
 
     /// <summary>The expiry date to show in a new document's form: from the source's validity, from today.</summary>
     public DateOnly? DefaultExpiry(string code) => SubcontractorDocuments.DefaultExpiry(code, Today);
@@ -100,10 +111,13 @@ public class SubcontractorsModel(
         if (!await HasPlanAsync(tenantId, cancellationToken)) return PlanRequired();
 
         var row = Snapshot.Rows.FirstOrDefault(r => r.Subcontractor.ContractorId == ContractorId);
-        var kind = row?.Kinds.FirstOrDefault(k => k.Kind.Code == DocTypeCode)?.Kind;
+        var kind = SubcontractorDocuments.For(JurisdictionCode).FirstOrDefault(k => k.Code == DocTypeCode);
         if (row is null || kind is null) return RedirectToPage(new { culture = Culture });
-        OpenForm = FormKey(row.Subcontractor.ContractorId, kind.Code);
+        var id = row.Subcontractor.ContractorId;
+        OpenForm = FormSource is { } source && source.StartsWith($"{id}-", StringComparison.Ordinal) ? source : FormKey(id, kind.Code);
 
+        var label = SubcontractorDocuments.CleanLabel(kind.Code, Label);
+        if (kind.NeedsLabel && label is null) return FormFailed("SubLabelRequired");
         if (ObtainedOn is null) return FormFailed("DateRequired");
         if (ObtainedOn > Today) return FormFailed("DateInFuture");
         if (ExpiresOn is { } end && end <= ObtainedOn) return FormFailed("SubExpiryBeforeObtained");
@@ -119,12 +133,12 @@ public class SubcontractorsModel(
         }
 
         var result = await subcontractors.AddDocumentAsync(tenantId, UserClaims.UserId(User),
-            new NewSubcontractorDocument(row.Subcontractor.ContractorId, kind.Code, ObtainedOn.Value, ExpiresOn, file), cancellationToken);
+            new NewSubcontractorDocument(id, kind.Code, ObtainedOn.Value, ExpiresOn, file, label), cancellationToken);
         switch (result.Status)
         {
             case SubcontractorResultStatus.Saved:
-                TempData[SavedKey] = t[result.Replaced ? "SubDocReplaced" : "SubDocAdded", t[$"SubDoc_{kind.Code}"].Value, row.Subcontractor.Name].Value;
-                return RedirectToPage(null, null, new { culture = Culture }, $"sub-{row.Subcontractor.ContractorId}");
+                TempData[SavedKey] = t[result.Replaced ? "SubDocReplaced" : "SubDocAdded", SubcontractorReminderText.DocName(t, kind.Code, label), row.Subcontractor.Name].Value;
+                return RedirectToPage(null, null, new { culture = Culture }, $"sub-{id}");
             case SubcontractorResultStatus.PlanRequired:
                 return PlanRequired();
             case SubcontractorResultStatus.InvalidDate:

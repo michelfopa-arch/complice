@@ -5,6 +5,7 @@
     ViewData["Title"] = T["SubTitle"];
     var culture = Model.Culture;
     var none = Model.Snapshot.Rows.Count == 0;
+    var optionalKinds = SubcontractorDocuments.Optional(Model.JurisdictionCode);
 }
 
 <h1 class="h3">@T["SubTitle"]</h1>
@@ -63,10 +64,12 @@
             </p>
         }
 
-        @foreach (var item in row.Kinds)
+        @for (var index = 0; index < row.Kinds.Count; index++)
         {
+            var item = row.Kinds[index];
             var code = item.Kind.Code;
-            var formKey = Complice.Web.Pages.App.SubcontractorsModel.FormKey(sub.ContractorId, code);
+            @* An "other" document is listed once per name: its form key carries its place in the list. *@
+            var formKey = Complice.Web.Pages.App.SubcontractorsModel.FormKey(sub.ContractorId, item.Kind.NeedsLabel ? $"{code}-{index}" : code);
             var open = Model.OpenForm == formKey;
             var css = item.State switch
             {
@@ -77,16 +80,22 @@
             };
             var stateKey = item.State == SubcontractorDocState.Valid && item.Latest?.ExpiresOn is null ? "SubState_OnFile" : "SubState_" + item.State;
             var defaultExpiry = Model.DefaultExpiry(code);
-            <div class="border-top pt-2 mt-2" data-doc="@code" data-state="@item.State">
+            <div class="border-top pt-2 mt-2" data-doc="@code" data-label="@item.Label" data-state="@item.State">
                 <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                    <h3 class="h6 mb-1">@T[$"SubDoc_{code}"]</h3>
+                    <h3 class="h6 mb-1">@Complice.Web.Reminders.SubcontractorReminderText.DocName(T, code, item.Label)</h3>
                     <span class="badge @css">@T[stateKey]</span>
                 </div>
                 <p class="small text-muted mb-1">
                     @T[$"SubDocAbout_{code}"]
-                    <a href="@item.Kind.Source(culture)" target="_blank" rel="noopener">@T[$"SubDocSource_{code}"]</a>
+                    @if (item.Kind.Source(culture) is { } source)
+                    {
+                        <a href="@source" target="_blank" rel="noopener">@T[$"SubDocSource_{code}"]</a>
+                    }
                 </p>
-                <p class="small mb-1"><a href="@item.Kind.Link(culture)" target="_blank" rel="noopener" data-official-link>@T[$"SubDocGet_{code}"]</a></p>
+                @if (item.Kind.Link(culture) is { } link)
+                {
+                    <p class="small mb-1"><a href="@link" target="_blank" rel="noopener" data-official-link>@T[$"SubDocGet_{code}"]</a></p>
+                }
                 @if (item.Latest is { } latest)
                 {
                     <p class="small mb-1">
@@ -129,6 +138,11 @@
                     <form method="post" asp-page-handler="Document" enctype="multipart/form-data" class="mt-2" data-expiry-form>
                         <input type="hidden" name="ContractorId" value="@sub.ContractorId" />
                         <input type="hidden" name="DocTypeCode" value="@code" />
+                        <input type="hidden" name="FormSource" value="@formKey" />
+                        @if (item.Label is { } label)
+                        {
+                            <input type="hidden" name="Label" value="@label" />
+                        }
                         <div class="row g-2">
                             <div class="col-6 col-md-3">
                                 <label class="form-label small" for="obtained-@formKey">@T["SubObtainedLabel"]</label>
@@ -145,12 +159,72 @@
                                 <input type="file" class="form-control form-control-sm" id="file-@formKey" name="DocumentFile" accept="@Complice.Core.Storage.ProofFile.Accept" data-max-bytes="@Complice.Core.Storage.ProofFile.MaxBytes" data-too-large="@T["CertificateTooLarge"]" />
                             </div>
                         </div>
-                        <div class="form-text">@T[$"SubExpiryHint_{code}"] @T["CertificateHint"]</div>
+                        <div class="form-text">@T[item.Kind.IsOptional ? "SubExpiryHint_optional" : $"SubExpiryHint_{code}"] @T["CertificateHint"]</div>
                         <button type="submit" class="btn btn-sm text-white mt-2 bg-brand">@T["SubDocSaveButton"]</button>
                     </form>
                 </details>
             </div>
         }
+
+        @* Roadmap #104: documents the owner chooses to ask for. None is said to be required; a kind shows above once one is on file. *@
+        @{
+            var addKey = Complice.Web.Pages.App.SubcontractorsModel.AddFormKey(sub.ContractorId);
+            var addOpen = Model.OpenForm == addKey;
+        }
+        <details class="border-top pt-2 mt-2 small" open="@addOpen" data-add-doc="@addKey">
+            <summary>@T["SubDocAddOther"]</summary>
+            @if (addOpen && Model.FormError is { } addError)
+            {
+                <div class="alert alert-danger py-2 mt-2 mb-0" role="alert">@addError</div>
+            }
+            <p class="text-muted mt-2 mb-1">@T["SubDocAddOtherIntro"]</p>
+            <ul class="text-muted mb-2 ps-3">
+                @foreach (var kind in optionalKinds)
+                {
+                    <li data-kind-about="@kind.Code">
+                        <strong>@T[$"SubDoc_{kind.Code}"]</strong>@Cultures.Colon(culture)@T[$"SubDocAbout_{kind.Code}"]
+                        @if (kind.Source(culture) is { } kindSource)
+                        {
+                            <a href="@kindSource" target="_blank" rel="noopener">@T[$"SubDocSource_{kind.Code}"]</a>
+                        }
+                    </li>
+                }
+            </ul>
+            <form method="post" asp-page-handler="Document" enctype="multipart/form-data" data-expiry-form>
+                <input type="hidden" name="ContractorId" value="@sub.ContractorId" />
+                <input type="hidden" name="FormSource" value="@addKey" />
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label small" for="kind-@addKey">@T["SubKindLabel"]</label>
+                        <select class="form-select form-select-sm" id="kind-@addKey" name="DocTypeCode" required>
+                            @foreach (var kind in optionalKinds)
+                            {
+                                <option value="@kind.Code">@T[$"SubDoc_{kind.Code}"]</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small" for="label-@addKey">@T["SubLabelLabel"]</label>
+                        <input class="form-control form-control-sm" id="label-@addKey" name="Label" maxlength="@SubcontractorDocuments.LabelMaxLength" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="obtained-@addKey">@T["SubObtainedLabel"]</label>
+                        <input type="date" class="form-control form-control-sm" id="obtained-@addKey" name="ObtainedOn" required
+                               value="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" data-obtained />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="expires-@addKey">@T["SubExpiresLabel"]</label>
+                        <input type="date" class="form-control form-control-sm" id="expires-@addKey" name="ExpiresOn" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small" for="file-@addKey">@T["SubFileLabel"]</label>
+                        <input type="file" class="form-control form-control-sm" id="file-@addKey" name="DocumentFile" accept="@Complice.Core.Storage.ProofFile.Accept" data-max-bytes="@Complice.Core.Storage.ProofFile.MaxBytes" data-too-large="@T["CertificateTooLarge"]" />
+                    </div>
+                </div>
+                <div class="form-text">@T["SubExpiryHint_optional"] @T["CertificateHint"]</div>
+                <button type="submit" class="btn btn-sm text-white mt-2 bg-brand">@T["SubDocSaveButton"]</button>
+            </form>
+        </details>
     </section>
 }
 

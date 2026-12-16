@@ -7749,7 +7749,7 @@
     <value>Quand un document plus récent arrive, cliquez sur [[SubDocNewerLink]] : le précédent reste dans la liste des documents.</value>
   </data>
   <data name="UgSubcontractorsNote2" xml:space="preserve">
-    <value>Le tableau de bord montre les documents expirés ou qui expirent d'ici 30 jours, et un courriel vous est envoyé 14 jours avant l'expiration d'un document, sauf si vous avez désactivé les rappels.</value>
+    <value>Le tableau de bord montre les documents expirés ou qui expirent d'ici 30 jours, et un courriel vous est envoyé 14 jours avant l'expiration d'un document, puis un dernier le jour où il expire, sauf si vous avez désactivé les rappels ou ajouté un document plus récent.</value>
   </data>
   <data name="UgSubcontractorsNote2__QC" xml:space="preserve">
     <value>La CNESST ne donne pas de date d'expiration à l'attestation : elle s'affiche « Au dossier », sans courriel de rappel.</value>
@@ -7771,5 +7771,71 @@
   </data>
   <data name="NoEmailAddEmail" xml:space="preserve">
     <value>Ajoutez son adresse courriel : son lien arrivera alors par courriel.</value>
+  </data>
+  <data name="SubDoc_rq_attestation" xml:space="preserve">
+    <value>Attestation de Revenu Québec</value>
+  </data>
+  <data name="SubDoc_liability_insurance" xml:space="preserve">
+    <value>Certificat d'assurance responsabilité</value>
+  </data>
+  <data name="SubDoc_licence" xml:space="preserve">
+    <value>Licence ou permis</value>
+  </data>
+  <data name="SubDoc_other" xml:space="preserve">
+    <value>Autre document</value>
+  </data>
+  <data name="SubDocAbout_rq_attestation" xml:space="preserve">
+    <value>Selon la page de Revenu Québec : « L'attestation de Revenu Québec est requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics. » Vérifiez-la avec l'hyperlien inclus dans l'attestation.</value>
+  </data>
+  <data name="SubDocSource_rq_attestation" xml:space="preserve">
+    <value>Revenu Québec : Attestation de Revenu Québec</value>
+  </data>
+  <data name="SubDocAbout_liability_insurance" xml:space="preserve">
+    <value>Un certificat de l'assureur de l'entreprise sous-traitante, si vous choisissez d'en demander un.</value>
+  </data>
+  <data name="SubDocAbout_licence" xml:space="preserve">
+    <value>Une licence ou un permis que vous choisissez de conserver, par exemple une licence de métier ou un permis municipal.</value>
+  </data>
+  <data name="SubDocAbout_licence__QC" xml:space="preserve">
+    <value>Une licence ou un permis que vous choisissez de conserver, par exemple une licence de la RBQ.</value>
+  </data>
+  <data name="SubDocAbout_other" xml:space="preserve">
+    <value>Tout autre document que vous choisissez de conserver, sous un nom court que vous lui donnez.</value>
+  </data>
+  <data name="SubExpiryHint_optional" xml:space="preserve">
+    <value>La date d'expiration est facultative : Complice n'en propose aucune. Entrez celle qui figure sur le document pour la suivre et recevoir le courriel de rappel.</value>
+  </data>
+  <data name="SubDocAddOther" xml:space="preserve">
+    <value>Ajouter un autre document</value>
+  </data>
+  <data name="SubDocAddOtherIntro" xml:space="preserve">
+    <value>Conservez d'autres documents que vous choisissez de demander à cette entreprise sous-traitante. Complice n'indique pas lesquels votre contrat exige.</value>
+  </data>
+  <data name="SubKindLabel" xml:space="preserve">
+    <value>Type de document</value>
+  </data>
+  <data name="SubLabelLabel" xml:space="preserve">
+    <value>Nom du document (pour « Autre document »)</value>
+  </data>
+  <data name="SubLabelRequired" xml:space="preserve">
+    <value>Entrez un nom court pour l'autre document.</value>
+  </data>
+  <data name="UgSubcontractorsNote4" xml:space="preserve">
+    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver un certificat d'assurance responsabilité, une licence ou un permis, ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier${N}; Complice n'indique pas lesquels votre contrat exige.</value>
+  </data>
+  <data name="UgSubcontractorsNote4__QC" xml:space="preserve">
+    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver l'attestation de Revenu Québec, un certificat d'assurance responsabilité, une licence ou un permis (par exemple une licence de la RBQ), ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier${N}; Complice n'indique pas lesquels votre contrat exige.</value>
+  </data>
+  <data name="SubRemExpiredSubject" xml:space="preserve">
+    <value>{0} : un document de sous-traitance est expiré</value>
+  </data>
+  <data name="SubRemExpiredIntro" xml:space="preserve">
+    <value>Ces documents de sous-traitance notés pour {0} ont atteint leur date d'expiration :</value>
+  </data>
+  <data name="SubRemExpiredItem" xml:space="preserve">
+    <value>{0} : {1}, expiré le {2}</value>
+  </data>
+  <data name="SubRemExpiredNext" xml:space="preserve">
+    <value>Demandez-en un nouveau à l'entreprise sous-traitante et ajoutez-le dans Complice. C'est le dernier courriel au sujet de ces documents.</value>
   </data>
 </root>

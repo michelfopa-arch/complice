@@ -106,7 +106,7 @@ public class BinderModel(
         var subcontractorSections = (await subcontractors.SnapshotAsync(tenantId, profile.JurisdictionCode, today, cancellationToken)).Rows
             .Select(r => new BinderSubcontractor(r.Subcontractor.Name, r.Kinds.SelectMany(k =>
             {
-                var name = t[$"SubDoc_{k.Kind.Code}"].Value;
+                var name = Complice.Web.Reminders.SubcontractorReminderText.DocName(t, k.Kind.Code, k.Label);
                 var state = k.State == Complice.Core.Subcontractors.SubcontractorDocState.Valid && k.Latest?.ExpiresOn is null ? "SubState_OnFile" : "SubState_" + k.State;
                 var latest = new BinderSubcontractorRow(name,
                     k.State is Complice.Core.Subcontractors.SubcontractorDocState.Valid or Complice.Core.Subcontractors.SubcontractorDocState.ExpiringSoon,

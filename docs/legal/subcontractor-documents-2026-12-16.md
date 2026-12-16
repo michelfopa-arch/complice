@@ -56,6 +56,13 @@ publisher's own page could not be read, so neither its purpose for private contr
 **Legal checker: please open the Revenu Québec page above in a browser; once read, it can be added as a Québec
 document kind (code `rq_attestation`), with an expiry prefill only if the publisher states a validity.**
 
+Update the same day (roadmap #104, round 3): the owner copied the Revenu Québec page « Attestation de Revenu Québec »
+from a browser. The app now offers `rq_attestation` in Québec as a document the owner chooses to keep, quoting only
+« L'attestation de Revenu Québec est requise pour certains contrats dans certains secteurs d'activité, comme le
+secteur de la construction et celui de l'entretien d'édifices publics. » with the French page's link (from both
+languages: the English address is not confirmed), and "Check it with the link inside the attestation". No validity is
+stated on that page: no expiry is prefilled. Exact wording: docs/legal-review.md.
+
 ## Ontario
 
 ### WSIB clearance certificate
