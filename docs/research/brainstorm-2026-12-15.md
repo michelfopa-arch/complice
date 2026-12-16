@@ -481,3 +481,8 @@ checker before anything is built.
   monitoring guidance only. Limits: Crown copyright (link and help fill, ask permission before copying; Ontario
   limits commercial reuse, from memory); models may lag the law (law watch compares dates, warns owners); models
   are generic (our value is choosing, filling, signing, proof); where no model exists most legal cost remains.
+- Owner reviewed all policies: harmless. Director agrees the text is low risk; the risk is reliance after a
+  customer's own problem (an inspection finds a missing required element, a wrong "doesn't apply", an outdated
+  version kept, marketing read as a promise). Likelihood low, size limited (small claims, about $15,000 QC and
+  $35,000 ON from memory; terms cap liability). Supports "no lawyer for now"; a later lawyer reviews the
+  applicability rules, our terms and marketing wording, not the policy text.
