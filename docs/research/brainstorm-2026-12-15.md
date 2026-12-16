@@ -412,3 +412,13 @@ checker before anything is built.
   models exist and are current (the CNESST harassment model and the 2024 changes), each government's reproduction
   terms (from memory, not automatically free for commercial use), the plain wording about following the Code of
   Practice (helps, not the only way, from memory), and uses both official language versions, never our translation.
+- "Our text is always a suggestion, the owner reviews and approves": that is our model and our main protection
+  (terms, acknowledgement before purchase, the Ontario safe line, information not advice). It reduces the risk, it
+  does not remove it: the owner usually cannot judge whether a policy has every required element, so a wrong
+  suggestion is still our mistake; disclaimers cannot exclude intentional or gross fault in Québec (Civil Code
+  art. 1474, from memory) and courts may weigh reasonable reliance; the Ontario question is about our activity, not
+  the customer's consent; marketing claims stand on their own (Competition Act). The lawyer is not what makes us
+  legal: sources, "may apply", owner chooses and completes, the acknowledgement, terms with a cap, E&O at first
+  revenue and the official-model approach make us defensible for Québec pilots and early paid customers (owner
+  decision "no lawyer for now" stands). A lawyer becomes worth it before the paid Ontario launch (Law Society Act or
+  Access to Innovation) and when revenue allows (our own texts, the "reviewed by" badge).
