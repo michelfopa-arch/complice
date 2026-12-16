@@ -331,7 +331,7 @@ public class KeyPeopleTests : IAsyncLifetime
     {
         var opened = DateTime.UtcNow.AddMinutes(-7);
         var id = await AdoptAsync(_tenantOn, _userOn, "ON", "harassment_policy", _ => "x", new AdoptTiming(opened));
-        var future = await AdoptAsync(_tenantOn, _userOn, "ON", "harassment_policy", _ => "x", new AdoptTiming(DateTime.UtcNow.AddHours(2)));
+        var future = await AdoptAsync(_tenantOn, _userOn, "ON", "harassment_policy", _ => "y", new AdoptTiming(DateTime.UtcNow.AddHours(2)));
 
         await using var connection = await Connections.OpenForTenantAsync(_tenantOn);
         var row = await connection.QuerySingleAsync<(DateTime? FormOpenedUtc, string? AdoptedVia)>(
