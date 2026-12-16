@@ -37,6 +37,9 @@ the English site shows the same French URL, marked "in French").
   https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/ ,
   https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/
 - LégisQuébec (Loi sur l'administration fiscale) also answers 403. **Not read.**
+- Legal checker, second try 2026-12-16 (afternoon): the French and English Revenu Québec pages above answered HTTP 403
+  again. **Still not read**: who must ask, the threshold and the validity stay unconfirmed. A person must open the page
+  in a browser.
 - Québec government page "Attestation de Revenu Québec" (gestion contractuelle), French,
   https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec.
   **Verified 2026-12-16.**

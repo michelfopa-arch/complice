@@ -17,6 +17,128 @@ notice is true as worded (no lawyer has reviewed the templates; government model
 none needed (no legal statement added); the terms §2 and §9.1 already say the same.
 
 **Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
+## Legal checker pass on the 2026-12-16 items (2026-12-16, afternoon)
+
+Not legal advice: what the official pages say, and what the code does. **Reading conditions today:** LégisQuébec,
+Justice Laws (laws-lois.justice.gc.ca), ontario.ca (pages and e-Laws, EN and FR), crtc.gc.ca (EN and FR) and
+revenuquebec.ca (EN and FR) all answered HTTP 403 to automated reading; cnesst.gouv.qc.ca and wsib.ca were readable.
+Statements resting on the refused sites are marked "not read".
+
+**Verified and closed today**
+
+- **Help page, Québec site, CNESST links.** Verified 2026-12-16: https://www.cnesst.gouv.qc.ca/fr/conditions-travail
+  (« Conditions de travail », index of labour standards: leave, wages, schedule, end of employment, categories of
+  workers; « Les contenus de ce site sont informatifs et ont pour objectif d'aider à la compréhension », the law
+  prevailing) and https://www.cnesst.gouv.qc.ca/en/working-conditions ("The site's content is informative and has no
+  legal value"). _HelpEn/_HelpFr link exactly these on the Québec site; the Ontario site keeps the ESA guide (EN) and
+  the Act (FR). Closed.
+- **Québec notice of termination sentence** ("Apart from the notice or the indemnity in lieu of notice, Québec labour
+  standards provide no separate severance pay", quebec-notice-of-termination.json). Verified 2026-12-16 on the
+  CNESST interpretation guide, s. 83
+  (https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-83):
+  s. 83 "An employer who does not give the notice prescribed by section 82, or who gives insufficient notice, must pay
+  the employee a compensatory indemnity equal to his regular wage excluding overtime for a period equal to the period
+  or remaining period of notice"; the guide: "it is important to distinguish the indemnity for termination of
+  employment (stipulated in section 83 ALS) from severance pay", a special indemnity for loss of a job being something
+  a labour agreement may provide; "The indemnities mentioned in section 84.0.13 ALS (collective dismissal) and in this
+  section are not cumulative." The collective dismissal page
+  (https://www.cnesst.gouv.qc.ca/en/working-conditions/termination-employment/collective-dismissal) describes its
+  indemnity as compensation for missing notice ("the worker is entitled to an indemnity, that is, monetary
+  compensation"; the worker receives "only the higher of the compensatory indemnities"). So the collective dismissal
+  indemnity is also an indemnity in lieu of notice and the sentence holds without naming it. The Act on LégisQuébec
+  was not read (403); the guide quotes s. 83. Closed.
+- **No-guarantee wording.** Our own wording (no official text to compare). Checked 2026-12-16: the four places (Terms
+  §2 EN/FR, PurchaseTermsText, TemplateNotice, Disclaimer footer) say the same thing in plain words, none promises
+  anything; a search of both resx files and every page for "stay/be/become compliant", "ensure compliance", "peace of
+  mind", « être conforme », « assurer la conformité » and similar found no promise. Only difference: FR TemplateNotice
+  says « et non un avis juridique », the others « et non des conseils juridiques » (both correct; the Québec French
+  editor may align them). Closed.
+- **Subcontractor documents texts.** WSIB re-read 2026-12-16 (https://www.wsib.ca/en/businesses/premiums-and-payment/clearances):
+  "A clearance is a unique number issued by the WSIB to registered businesses", it "shows that a business, contractor
+  or subcontractor is registered and up-to-date with us"; "valid for all your contracts and is valid for up to 90
+  days". SubDocAbout_wsib_clearance matches. CNESST: the leaflet PDF could not be parsed by the reader today; the
+  quotes in docs/legal/subcontractor-documents-2026-12-16.md (read by the developer the same morning) match
+  SubDocAbout_cnesst_attestation word for word in French (« sert à libérer l'employeur donneur d'ouvrage d'une
+  éventuelle responsabilité de payer la cotisation due par l'entrepreneur »), each statement prefixed "According to the
+  CNESST". No text says the business is protected, released or compliant. **Changed:** SubToolsNote ended "the official
+  pages linked above do" / « les pages officielles ci-dessus le précisent », which promised that the linked pages say
+  whether a document is required for the business's contract (the WSIB page does not); now "see the official pages
+  linked above" / « consultez les pages officielles ci-dessus ». "No document" / « Aucun document » is neutral (it says
+  nothing about a requirement): keep. Subcontractor reminder emails go only to the business's own users, carry an
+  unsubscribe link and no offer; the subcontractor's contact email is stored but never emailed (code checked:
+  SubcontractorReminderService). Closed, except the "Valid" label (open list, item 6).
+- **Information security and data retention pages, claim by claim against the code** (scripts/azure-provision.ps1,
+  azure-monitoring.ps1, azure-support-mailbox.ps1, Program.cs, UserClaims, LoginCode_Create/Verify, Retention_Purge,
+  Tenant_Close, GitHub ruleset). Matches: codes valid 10 minutes, typed codes refused for 24 hours after repeated
+  failures, hashes only; HttpOnly + Secure cookie; HSTS 365 days; TLS 1.2 minimum (web app and storage); Entra-only
+  SQL, firewall limited to the web app's outbound addresses; storage without shared keys or public access, GRS (two
+  Canadian regions); key vault with RBAC; data protection keys wrapped by Key Vault; backups 7 days point in time, LTR
+  P5W/P12M/P7Y, geo-redundant backup storage; blob soft delete and old versions 30 days; Log Analytics 30 days; login
+  codes deleted 30 days after expiry, sent emails 90 days, unconfirmed newsletter 30 days, tool-email counts 30 days,
+  contact and pilot messages 1 year, support text 90 days and ticket 1 year, errors 30 days; closed business purged
+  after 30 days; main branch protected ("Protect main" ruleset: no force push, no deletion, active). **Changed:** the
+  session cookie is sliding (ExpireTimeSpan 30 days, SlidingExpiration, ShouldRenew), so "lasts at most 30 days" / « dure
+  au plus 30 jours » was wrong: now "expires after 30 days without use" / « expire après 30 jours sans utilisation ».
+  Still ours, not from the code: yearly review, telling a business promptly, the vulnerability process, "if the law
+  requires us to keep longer". Open: the mailbox nuance (item 7) and P-39.1 ss. 3.5/3.8 (item 8).
+- **New hire's checklist, Ontario "Your rights" step.** "s. 2" is right as far as the Act could be read: the ESA
+  Policy and Interpretation Manual read 2026-12-15 quotes s. 2(5) "Every employer shall provide each of his or her
+  employees with a copy of the most recent poster" (see item A of the new-hire pack below). The step gives the poster
+  PDFs themselves (_SignPackRights, Sign.cshtml.cs: French PDF first for a French reader, then English), and "has
+  {business} give you a copy" matches "provide ... with a copy". The Act on e-Laws not read today (403). Closed, with
+  the French link suggestion in the open list (item 5).
+
+**Not verified today, ranked for the Director (one recommendation each)**
+
+1. **CASL: trial welcome series without identification or unsubscribe. High.** TrialEmailService sends three emails
+   to owners; the third ("Your Complice trial ends", button "See the plans" to /billing) invites a purchase, and none
+   carries a mailing address or an unsubscribe link (only "there are three of these emails, then they stop"). The Act
+   (Justice Laws, EN and FR, section page and PDF) and the CRTC FAQ (EN and FR) were **not read** (403). Search-engine
+   summaries of the Act's text (not a reading) say s. 6(6) (factual information about an ongoing subscription, account
+   or use of a service) lifts only the consent requirement of s. 6(1)(a), not the form requirements of s. 6(2)
+   (identification and an unsubscribe mechanism). *Recommendation:* treat the three trial emails as commercial
+   electronic messages: add the existing email-preferences unsubscribe link now, and the sender identification with a
+   mailing address as soon as the company exists (whether a post office box or a virtual office address is enough
+   must be read on the CRTC's pages: from memory only, the CRTC regulations ask for a "mailing address" plus a phone
+   number, email or web address). Until then, start trials only for invited pilots. A person should open
+   https://laws-lois.justice.gc.ca/eng/acts/E-1.6/section-6.html and https://crtc.gc.ca/eng/com500/faq500.htm in a browser.
+2. **Pages without the operator's legal name before the company exists. High.** What official texts say, as read:
+   P-39.1 s. 3.1 para. 3 (read 2026-12-15 on LégisQuébec): « Le titre et les coordonnées du responsable [...] sont
+   publiés sur le site Internet de l'entreprise »: a title and contact details, not a name or a postal address; the
+   pages give a role ("the person with the highest authority in the business that operates Complice") and the privacy
+   email. **Not read** (403): PIPEDA Schedule 1 principle 4.1.4 (identity of the accountable person), the federal and
+   provincial company laws on showing the corporate name on contracts and invoices, and P-39.1 s. 8 on naming who
+   collects. *Recommendation:* no paid plan and no terms acceptance by the public until the company exists and
+   `Legal:OperatorNames:QC` is set; then show the company name in the terms' "Who we are" and the person in charge's
+   title (for example « la présidence » / "the president") instead of the description. Free pilots may go ahead.
+3. **Ontario templates (b) against the ministry samples. Medium.** Not compared today: ontario.ca refused (EN and FR).
+   QC harassment_policy 2026.3 compared with the CNESST .docx (downloaded today from
+   https://www.cnesst.gouv.qc.ca/sites/default/files/documents/modele-politique-harcelement.docx): out of 1,818 words,
+   16 shared runs of 7 to 13 words, all titles (the policy's name), statutory wording quoted by both (LNT definition of
+   harassment, Charter s. 10 grounds, LSST ss. 49 and 51, the Acts' names) or short common phrases ("recevoir les
+   plaintes et les signalements"). Closest: our "what is not harassment" sentence follows the model's list in the same
+   order (« un conflit [...] stress lié au travail, des contraintes professionnelles difficiles ou l'exercice normal
+   du droit de gérance »). *Recommendation:* reword that one sentence in the next template version; have a person
+   compare the three Ontario templates with Schedule C, guide section 5 and Appendix A in a browser.
+4. **Attestation de Revenu Québec. Medium.** Tried again 2026-12-16, FR and EN: HTTP 403. Not read; stays out of the
+   app. *Recommendation:* a person opens the page in a browser and pastes who must ask, the threshold and the validity
+   into docs/legal/subcontractor-documents-2026-12-16.md; add the document kind only after that.
+5. **Ontario "Your rights" step, French source link. Low.** A French page appears in the search index:
+   https://www.ontario.ca/fr/page/affiches-requises-en-milieu-de-travail (not read, 403). *Recommendation:* once a person
+   confirms it in a browser, link it for French readers and drop « (page en anglais) ».
+6. **Subcontractor status "Valid". Low.** Computed only from the date the owner typed; "Valid" / « Valide » can read as
+   checked with the issuer (the page's note says it is not). *Recommendation:* rename to "Not expired" / « Non expiré »
+   (UI wording, Director's call; tests reference the key, not the text).
+7. **Support mailbox "deleted after 1 year". Low.** The Exchange tag is `DeleteAndAllowRecovery`: deleted emails stay
+   recoverable for a period afterwards (Exchange's recoverable items; length from memory, about 14 days by default).
+   *Recommendation:* switch the tag to `PermanentlyDelete`, or say "deleted after 1 year, then recoverable by us for a
+   short time".
+8. **P-39.1 ss. 3.5 and 3.8 on the Québec security page. Low.** "Reasonable measures to reduce the risk of injury",
+   notification of the CAI and the people concerned for a "risk of serious injury", and the register: from memory,
+   LégisQuébec refused today (and 2026-12-16 morning). *Recommendation:* read ss. 3.5 to 3.8 in a browser; until then the
+   wording stays (it paraphrases, does not quote).
+
+**Identity and trust pages (developer, 2026-12-16, Director decisions of the same day).** Status 2026-12-16: security and retention pages checked against the code (one fix); identity and CASL still open, items 1, 2, 7, 8 of the pass above. The legal pages no
 longer show an operator name or a mailing address. They say "Complice, a Canadian service based in Québec" / « Complice,
 un service canadien établi au Québec » on the Québec site and "Complice, a Canadian service" / « Complice, un service
 canadien » on the Ontario site (one Québec company serves both); contact by email only (the privacy address). The
@@ -52,7 +174,7 @@ the King's Printer for a licence (a person must send these). The other five have
 "our text". Québec English templates should be labelled an unofficial translation, French being the reference text.
 Québec guides and templates cite no Ontario source (one comparison sentence to remove).
 
-**Templates rewritten after the inventory (developer, 2026-12-16, roadmap #99): to compare.** New versions dated
+**Templates rewritten after the inventory (developer, 2026-12-16, roadmap #99).** Status 2026-12-16: QC harassment compared with the CNESST model, Ontario ones not (item 3 of the pass above). New versions dated
 2026-12-16, in src/Complice.Database/LawChanges/2026-12-16-template-*; published versions unchanged (pinned by hash in
 tests/Complice.Tests/GovernmentModelTests.cs). Models and laws were downloaded and read that day (ontario.ca pages, the
 CNESST .docx, P-39.1 on LégisQuébec, current to 2026-10-15); nothing below is from memory unless said.
@@ -94,7 +216,7 @@ CNESST .docx, P-39.1 on LégisQuébec, current to 2026-10-15); nothing below is 
 - **Licence still open**: (b) avoids reproducing the models; the CNESST and King's Printer licence requests in the
   inventory are still for the owner tasks page.
 
-**Subcontractor documents (developer, 2026-12-16, roadmap #101): new app page, wording to check.** Sources read that
+**Subcontractor documents (developer, 2026-12-16, roadmap #101).** Status 2026-12-16: verified, one wording fix; "Valid" label and Revenu Québec open (items 4 and 6 of the pass above). Sources read that
 day and quotes: [docs/legal/subcontractor-documents-2026-12-16.md](legal/subcontractor-documents-2026-12-16.md). The
 Subcontractors page (/app/subcontractors) keeps, per subcontractor, the documents of the business's province only
 (Québec: CNESST attestation de conformité; Ontario: WSIB clearance certificate), each
@@ -302,7 +424,7 @@ These are business choices written into the terms. Change any of them before rev
 | Acknowledgement before purchase | The confirmation recorded in billing.PurchaseAcceptance (date, terms version) is part of the contract | Terms §4 |
 | Reporting errors | "Report a problem" link; known errors corrected within a reasonable time, without creating liability | Terms §7 |
 | No guarantee | "As is"; no warranty of accuracy, completeness, being up to date, fitness, or that Complice makes a business compliant or avoids fines, claims or inspections | Terms §9.1 |
-| No guarantee of compliance (2026-12-16, terms version 2026-12-16) | Same words in four places, EN and FR. Terms §2, new first item: "No guarantee of compliance. Complice does not guarantee that your business complies with the law, even if it uses every feature and adopts every template. The owner of your business reviews each document and result, and decides what to adopt and do." / « Aucune garantie de conformité. Complice ne garantit pas que votre entreprise respecte la loi, même si elle utilise toutes les fonctions et adopte tous les modèles. La personne propriétaire de votre entreprise examine chaque document et chaque résultat, et décide de ce qu'elle adopte et de ce qu'elle fait. » (and the "In short" box). Purchase box (PurchaseTermsText): "…not legal advice, and does not guarantee that my business complies with the law." / « …et non des conseils juridiques, et ne garantit pas que mon entreprise respecte la loi. » Template pages (TemplateNotice, with the rule's official sources): "Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance." / « Modèle à examiner et à adapter à votre entreprise. Information, et non un avis juridique; aucune garantie de conformité. » Footer (Disclaimer): "Information and tools, not legal advice. No guarantee of compliance." / « Information et outils, et non des conseils juridiques. Aucune garantie de conformité. » To check: plain, consistent, no promise; acceptances recorded before 2026-12-16 keep the old version | Terms §2, billing and policies pages, footer |
+| No guarantee of compliance (2026-12-16, terms version 2026-12-16) | Same words in four places, EN and FR. Terms §2, new first item: "No guarantee of compliance. Complice does not guarantee that your business complies with the law, even if it uses every feature and adopts every template. The owner of your business reviews each document and result, and decides what to adopt and do." / « Aucune garantie de conformité. Complice ne garantit pas que votre entreprise respecte la loi, même si elle utilise toutes les fonctions et adopte tous les modèles. La personne propriétaire de votre entreprise examine chaque document et chaque résultat, et décide de ce qu'elle adopte et de ce qu'elle fait. » (and the "In short" box). Purchase box (PurchaseTermsText): "…not legal advice, and does not guarantee that my business complies with the law." / « …et non des conseils juridiques, et ne garantit pas que mon entreprise respecte la loi. » Template pages (TemplateNotice, with the rule's official sources): "Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance." / « Modèle à examiner et à adapter à votre entreprise. Information, et non un avis juridique; aucune garantie de conformité. » Footer (Disclaimer): "Information and tools, not legal advice. No guarantee of compliance." / « Information et outils, et non des conseils juridiques. Aucune garantie de conformité. » Checked 2026-12-16: plain, consistent, no promise (see the pass at the top); acceptances recorded before 2026-12-16 keep the old version | Terms §2, billing and policies pages, footer |
 | Liability cap | The greater of the fees paid in the 12 months before the claim and $100 (Director 2026-12-14: a zero cap for free accounts risked the whole clause being set aside); no indirect, consequential, special or punitive damages, lost profits, or fines and penalties imposed on the business; all "to the extent permitted by law", with liability the law does not allow to exclude kept | Terms §9.2 |
 | Indemnity | The business indemnifies Complice for misuse, for the documents it adopts and for its employment decisions, except for Complice's own fault | Terms §9.3 |
 | General terms | Entire agreement (terms, disclaimer, privacy policy, prices, purchase confirmation), severability, no waiver, transfer | Terms §13 |
@@ -315,7 +437,7 @@ These are business choices written into the terms. Change any of them before rev
 
 These were written from memory and have not been checked against a source.
 
-- **New hire's checklist, "Your rights" step (roadmap #103, NH-A, 2026-12-16).** The Ontario step says "Ontario's
+- **New hire's checklist, "Your rights" step (roadmap #103, NH-A, 2026-12-16).** Closed 2026-12-16 (see the pass at the top; French link: item 5). The Ontario step says "Ontario's
   Employment Standards Act, 2000 (s. 2) has {business} give you a copy of this poster, which explains your rights at
   work. Source: ontario.ca" (FR « La Loi de 2000 sur les normes d'emploi de l'Ontario (art. 2) prévoit que
   {entreprise} vous remet une copie de cette affiche [...] Source : ontario.ca (page en anglais) »), linking
@@ -325,13 +447,13 @@ These were written from memory and have not been checked against a source.
   (marked "(page en anglais)"; a French ontario.ca page may exist). The Québec step reuses the existing CNESST
   sentence (information, no obligation stated). The owner's "finished" email states no rule.
 
-- **Québec notice of termination guide, comparison removed (2026-12-16, Director: no Ontario name on Québec pages).**
+- **Québec notice of termination guide, comparison removed (2026-12-16, Director: no Ontario name on Québec pages).** Verified 2026-12-16 (CNESST interpretation guide s. 83; see the pass at the top).
   "Québec labour standards have no severance pay like Ontario's" became "Apart from the notice or the indemnity in
   lieu of notice, Québec labour standards provide no separate severance pay." / « En dehors de l'avis ou de l'indemnité
   qui le remplace, les normes du travail du Québec ne prévoient pas d'indemnité de licenciement distincte. » Same claim,
   from memory; to check against the sources the guide cites (CNESST page on notice and indemnity; Act respecting labour
   standards ss. 82, 83 and 124), and whether the collective dismissal indemnity (s. 84.0.1 and following) needs naming.
-- **Help page, Québec site (2026-12-16, owner report: it linked Ontario's ESA).** "Can you tell me what to do?" now
+- **Help page, Québec site (2026-12-16, owner report: it linked Ontario's ESA).** Verified 2026-12-16 (see the pass at the top). "Can you tell me what to do?" now
   links the CNESST "Working conditions" / « Conditions de travail » pages on the Québec site
   (https://www.cnesst.gouv.qc.ca/en/working-conditions, https://www.cnesst.gouv.qc.ca/fr/conditions-travail; both read
   2026-12-16: the overview of labour standards; the pages say they are information without legal value). The Ontario
