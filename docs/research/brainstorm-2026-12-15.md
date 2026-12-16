@@ -217,3 +217,24 @@ checker before anything is built.
   later a sourced list of topics with "have a lawyer review it").
 - Same mechanism, lower risk, first: offer letters, confidentiality agreements, equipment acknowledgements.
 - Order: after the document import (same upload-and-fill pipeline). Pilot question: "How do you do contracts today?"
+
+## 14. Contracts: signing without a drawing, and placing the signature in a file we don't own
+
+- A typed name entered by the person through their own link is a valid electronic signature (Québec: Civil Code
+  art. 2827 with C-1.1 s. 39, read 2026-12-15; Ontario: Electronic Commerce Act s. 11, which from memory excludes
+  wills, powers of attorney and land transfers, not employment contracts; to confirm). A drawing is not required.
+- Level 1, simplest and safest: keep the owner's PDF exactly as uploaded with its fingerprint; the signed version is
+  the original plus our certificate pages appended (typed name, date and time, the original's fingerprint, journal
+  entry, countersignature). Same as policy certificates; the original pages stay untouched. Downside: the name is
+  not on the document's own signature line.
+- Level 2, in place like DocuSign: (a) markers in the owner's Word file ({{employee_signature}}, {{date}},
+  {{salary}}), filled with Microsoft's Open XML SDK, converted to PDF, the marker positions found in the PDF and the
+  name and date placed there ("anchor tags"); (b) drag-and-drop boxes on a page preview once, saved as a template;
+  (c) automatic suggestions from "Signature:", "Signé par", underscore lines, confirmed by the owner. Word to PDF
+  needs a converter (QuestPDF only writes PDFs): LibreOffice on the server or a paid library; the owner approves the
+  converted PDF, which becomes the document of record.
+- Level 3, seal: a PDF digital signature so Adobe Reader shows "not modified since signing"; a certificate trusted
+  by Adobe costs a few hundred dollars a year (from memory); mind PDF library licences (iText is AGPL unless paid).
+  Winston chooses.
+- Order: level 1 with typed name and one-tap countersignature; level 2 when pilots want the name on the line;
+  level 3 when signed documents often leave our system.
