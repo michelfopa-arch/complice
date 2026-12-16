@@ -7848,7 +7848,7 @@
     <value>Ces documents de sous-traitance notés pour {0} ont atteint leur date d'expiration :</value>
   </data>
   <data name="SubRemExpiredItem" xml:space="preserve">
-    <value>{0} : {1}, expiré le {2}</value>
+    <value>{0} : {1}, a expiré le {2}</value>
   </data>
   <data name="SubRemExpiredNext" xml:space="preserve">
     <value>Demandez-en un nouveau à l'entreprise sous-traitante et ajoutez-le dans Complice. C'est le dernier courriel au sujet de ces documents.</value>

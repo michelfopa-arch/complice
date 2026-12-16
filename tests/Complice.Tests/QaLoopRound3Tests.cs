@@ -185,3 +185,29 @@ public class QaLoopRound3DeploySafetyTests
         Assert.Equal(("q", "o"), row);
     }
 }
+
+/// <summary>Quality loop, round 3: the bugs that live in the texts and pages.</summary>
+public class QaLoopRound3Tests
+{
+    private static string Root()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Complice.slnx"))) dir = dir.Parent;
+        return dir!.FullName;
+    }
+
+    private static string Resource(string culture, string name)
+    {
+        var text = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Resources", culture == "fr" ? "SharedResource.fr.resx" : "SharedResource.resx"));
+        return System.Text.RegularExpressions.Regex.Match(text, $@"name=""{name}""[^>]*>\s*<value>([^<]*)<").Groups[1].Value;
+    }
+
+    /// <summary>LR3-04: the final expiry notice listed « Attestation de Revenu Québec, expiré le … »: the participle agreed
+    /// with no document of the feminine kinds (attestation, licence). « a expiré le » agrees with every kind and name.</summary>
+    [Fact]
+    public void LR3_04_the_french_final_notice_agrees_with_every_document_kind()
+    {
+        Assert.Equal("{0}\u00A0: {1}, a expiré le {2}", Resource("fr", "SubRemExpiredItem"));
+        Assert.Equal("{0}\u00A0: {1}, expire le {2}", Resource("fr", "SubRemItem"));
+    }
+}
