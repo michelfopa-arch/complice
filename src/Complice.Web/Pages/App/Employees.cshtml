@@ -43,7 +43,8 @@ else if (Model.JustAdded is { } added)
 {
     <partial name="_SendAll" model="Model.SendAll" />
 }
-<p class="small"><a asp-page="/App/EmployeeImport" asp-route-culture="@culture" id="import-link">@T["ImportLink"]</a></p>
+<p class="small"><a asp-page="/App/EmployeeImport" asp-route-culture="@culture" id="import-link">@T["ImportLink"]</a>
+    <span class="ms-3"><a asp-page="/App/Subcontractors" asp-route-culture="@culture" id="subcontractors-link"><icon name="truck" class="me-1" />@T["SubStaffLink"]</a></span></p>
 
 @* QT-01: novalidate, so a missing field is said in words next to it (from the server), not only in the browser's
    bubble, which is easy to miss on a phone. *@

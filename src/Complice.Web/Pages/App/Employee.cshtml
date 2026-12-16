@@ -1,11 +1,20 @@
 @page "{id:int}"
 @model Complice.Web.Pages.App.EmployeeModel
 @{
-    ViewData["Title"] = T["EditEmployeeTitle"];
+    // NH-11: the page is headed with the person's name, and a new hire's first day under it.
+    ViewData["Title"] = Model.Current?.FullName ?? T["EditEmployeeTitle"].Value;
 }
 
 <p><a asp-page="/App/Employees" asp-route-culture="@Model.Culture">← @T["EmployeesTitle"]</a></p>
-<h1 class="h3">@T["EditEmployeeTitle"]</h1>
+<h1 class="h3 mb-1" data-person-name>@(Model.Current?.FullName ?? T["EditEmployeeTitle"].Value)</h1>
+@if (Model.NewHire is { } heading)
+{
+    <p class="text-muted mb-3" data-person-subtitle>@T["PersonNewHireSubtitle", DateOnly.FromDateTime(heading.Employee.StartedOn).ToLongText()]</p>
+}
+else
+{
+    <div class="mb-3"></div>
+}
 
 @if (Model.Message is { } message)
 {
@@ -150,7 +159,42 @@
                     </li>
                 }
             </ul>
-            <h3 class="h6">@T["NewHirePackTitle"]</h3>
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                <h3 class="h6 mb-1">@T["NewHirePackTitle"]</h3>
+                @if (Model.Pack is { } pack)
+                {
+                    <span class="small fw-semibold @(pack.IsComplete ? "text-success" : "")" data-pack-progress>@T["PackProgress", pack.Done, pack.Total]</span>
+                }
+            </div>
+            @if (Model.Pack is { } steps)
+            {
+                @* Roadmap #103 (NH-08): each step of the pack and where the person stands: their rights, then each policy. *@
+                <ul class="list-unstyled small mb-2" data-pack-steps>
+                    <li data-pack-step="rights" class="@(steps.RightsDoneOn is null ? "" : "text-success")">
+                        @if (steps.RightsDoneOn is { } rightsOn)
+                        {
+                            <icon name="check2-circle" />@T[Model.IsQuebec ? "PackStepRightsQuebec" : "PackStepRights"]<span> · @T["PackStepDoneOn", rightsOn.ToLongText()]</span>
+                        }
+                        else
+                        {
+                            <span aria-hidden="true">○ </span>@T[Model.IsQuebec ? "PackStepRightsQuebec" : "PackStepRights"]<span class="text-muted"> · @T["PackStepRightsNotYet"]</span>
+                        }
+                    </li>
+                    @foreach (var (policy, signature) in Model.Policies)
+                    {
+                        <li data-pack-step="policy" class="@(signature.SignedUtc is null ? "" : "text-success")">
+                            @if (signature.SignedUtc is { } signedUtc)
+                            {
+                                <icon name="check2-circle" />@policy.Title(Model.Culture)<span> · @T["PackStepSignedOn", OntarioClock.FromUtc(signedUtc).ToLongText()]</span>
+                            }
+                            else
+                            {
+                                <span aria-hidden="true">○ </span>@policy.Title(Model.Culture)<span class="text-muted"> · @T["PackStepToSign"]</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
             @* QA2-021: no "(0)" before any policy is adopted. NH-12: everything signed is not "adopt one first". *@
             <p class="small text-muted mb-2" data-pack-hint>@(Model.ToSign.Count > 0
                 ? T[Model.IsQuebec ? "NewHirePackHintQuebec" : "NewHirePackHint", Model.ToSign.Count]
@@ -191,6 +235,7 @@
 
 
 <form method="post" class="border rounded p-3">
+    <h2 class="h5">@T["EditEmployeeTitle"]</h2>
     <div class="row g-2 align-items-start">
         <partial name="_EmployeeFields" model="Model" />
     </div>
@@ -223,5 +268,8 @@
             }
         </ul>
     }
-    <a asp-page="/App/Training" asp-route-culture="@Model.Culture" class="small">@T["EmployeeRecordTraining"]</a>
+    @if (Model.Current is { IsArchived: false } current)
+    {
+        <a asp-page="/App/Training" asp-route-culture="@Model.Culture" asp-route-employeeIds="@current.EmployeeId" asp-fragment="add-training" class="d-inline-block small py-2">@T["EmployeeRecordTraining"]</a>
+    }
 </section>

@@ -529,7 +529,7 @@
     <value>Merci, {0}. Votre signature a été enregistrée le {1}.</value>
   </data>
   <data name="SignDoneNote" xml:space="preserve">
-    <value>Vous pouvez fermer cette page. Demandez une copie à {0} si vous le souhaitez.</value>
+    <value>Vous pouvez fermer cette page.</value>
   </data>
   <data name="SignReceiptDownload" xml:space="preserve">
     <value>Télécharger votre reçu (PDF)</value>
@@ -597,6 +597,129 @@
   <data name="SignNothingLeft" xml:space="preserve">
     <value>Il ne reste rien à signer : toutes les politiques que {0} vous a demandé de signer sont signées. Vous pouvez fermer cette page.</value>
   </data>
+  <data name="PersonNewHireSubtitle" xml:space="preserve">
+    <value>Nouvelle embauche · premier jour : {0}</value>
+  </data>
+  <data name="PackProgress" xml:space="preserve">
+    <value>{0} sur {1} faits</value>
+  </data>
+  <data name="PackStepRights" xml:space="preserve">
+    <value>Affiche sur les normes d'emploi</value>
+  </data>
+  <data name="PackStepRightsQuebec" xml:space="preserve">
+    <value>Droits au travail (page de la CNESST)</value>
+  </data>
+  <data name="PackStepDoneOn" xml:space="preserve">
+    <value>Faite le {0}</value>
+  </data>
+  <data name="PackStepRightsNotYet" xml:space="preserve">
+    <value>pas encore ouverte</value>
+  </data>
+  <data name="PackStepSignedOn" xml:space="preserve">
+    <value>Signée le {0}</value>
+  </data>
+  <data name="PackStepToSign" xml:space="preserve">
+    <value>à signer</value>
+  </data>
+  <data name="DashNewHireStarts" xml:space="preserve">
+    <value>commence le {0}</value>
+  </data>
+  <data name="DashNewHireStarted" xml:space="preserve">
+    <value>a commencé le {0}</value>
+  </data>
+  <data name="DashNewHirePackNotSent" xml:space="preserve">
+    <value>trousse non envoyée</value>
+  </data>
+  <data name="PackDoneEmailSubject" xml:space="preserve">
+    <value>{0} a terminé sa trousse d'accueil</value>
+  </data>
+  <data name="PackDoneEmailBody" xml:space="preserve">
+    <value>{0} a terminé toutes les étapes de sa trousse d'accueil : ses droits ont été ouverts, et toutes les politiques à signer sont signées. Sa fiche présente chaque étape avec sa date, ainsi que les certificats.</value>
+  </data>
+  <data name="PackDoneEmailButton" xml:space="preserve">
+    <value>Ouvrir sa fiche</value>
+  </data>
+  <data name="PackDoneEmailWhy" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que le rappel hebdomadaire est activé dans votre compte. Le désactiver arrête aussi ce courriel.</value>
+  </data>
+  <data name="PackStepRightsEmployee" xml:space="preserve">
+    <value>Vos droits</value>
+  </data>
+  <data name="PackStepRightsEmployeeQuebec" xml:space="preserve">
+    <value>Vos droits au travail</value>
+  </data>
+  <data name="PackWelcome" xml:space="preserve">
+    <value>Bienvenue, {0}</value>
+  </data>
+  <data name="PackWelcomeBack" xml:space="preserve">
+    <value>Bon retour, {0}. Vous en étiez à l'étape {1}.</value>
+  </data>
+  <data name="PackFirstDay" xml:space="preserve">
+    <value>Premier jour : {0}</value>
+  </data>
+  <data name="PackSize" xml:space="preserve">
+    <value>{0} {0:plural:étape|étapes}, environ {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackSizeLeft" xml:space="preserve">
+    <value>Encore {0} {0:plural:étape|étapes}, environ {1} {1:plural:minute|minutes}</value>
+  </data>
+  <data name="PackQuizNotice" xml:space="preserve">
+    <value>Comprend un court questionnaire.</value>
+  </data>
+  <data name="PackMinutes" xml:space="preserve">
+    <value>Environ {0} min</value>
+  </data>
+  <data name="PackStart" xml:space="preserve">
+    <value>Commencer</value>
+  </data>
+  <data name="PackOpenAgain" xml:space="preserve">
+    <value>Rouvrir</value>
+  </data>
+  <data name="PackSeeSigned" xml:space="preserve">
+    <value>Ce que j'ai signé</value>
+  </data>
+  <data name="PackAllDone" xml:space="preserve">
+    <value>Tout est fait, {0}. Merci.</value>
+  </data>
+  <data name="PackReceiptHint" xml:space="preserve">
+    <value>Il indique chaque étape et quand vous l'avez faite, avec le texte exact de chaque politique. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
+  </data>
+  <data name="PackDoneClose" xml:space="preserve">
+    <value>Vous pouvez fermer cette page.</value>
+  </data>
+  <data name="PackBackToSteps" xml:space="preserve">
+    <value>Vos étapes</value>
+  </data>
+  <data name="PackStepOf" xml:space="preserve">
+    <value>Étape {0} sur {1}</value>
+  </data>
+  <data name="PackRightsWhy" xml:space="preserve">
+    <value>La Loi de 2000 sur les normes d'emploi de l'Ontario (art. 2) prévoit que {0} vous remet une copie de cette affiche, qui explique vos droits au travail. Source :</value>
+  </data>
+  <data name="PageInEnglish" xml:space="preserve">
+    <value>(page en anglais)</value>
+  </data>
+  <data name="PackRightsOpenFirst" xml:space="preserve">
+    <value>Ouvrez d'abord l'affiche ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+  </data>
+  <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
+    <value>Ouvrez d'abord la page de la CNESST ci-dessus, puis touchez « Terminé, étape suivante ».</value>
+  </data>
+  <data name="PackRightsDoneNext" xml:space="preserve">
+    <value>Terminé, étape suivante</value>
+  </data>
+  <data name="PackReceiptStepsTitle" xml:space="preserve">
+    <value>Vos étapes d'accueil</value>
+  </data>
+  <data name="PackReceiptRightsOpened" xml:space="preserve">
+    <value>Faite le {0}</value>
+  </data>
+  <data name="PackReceiptNotDone" xml:space="preserve">
+    <value>Pas encore faite</value>
+  </data>
+  <data name="PackReceiptSigned" xml:space="preserve">
+    <value>Signée le {0}</value>
+  </data>
   <data name="SignTextChanged" xml:space="preserve">
     <value>Cette politique a été mise à jour pendant votre lecture. Veuillez lire la nouvelle version.</value>
   </data>
@@ -655,7 +778,7 @@
     <value>Version</value>
   </data>
   <data name="ProofVersionTemplate" xml:space="preserve">
-    <value>Modèle Complice {0}, version {1}</value>
+    <value>Modèle Complice « {0} », version {1}</value>
   </data>
   <data name="ProofVersionOwn" xml:space="preserve">
     <value>Politique propre à l'entreprise</value>
@@ -1902,8 +2025,8 @@
   <data name="PlanRequiredTraining" xml:space="preserve">
     <value>L&apos;inscription des formations fait partie du forfait payant.</value>
   </data>
-  <data name="TrainingEmployeeRequired" xml:space="preserve">
-    <value>Choisissez un membre actif du personnel.</value>
+  <data name="TrainingPeopleRequired" xml:space="preserve">
+    <value>Cochez au moins une personne qui a suivi la formation.</value>
   </data>
   <data name="TrainingCourseRequired" xml:space="preserve">
     <value>Choisissez une formation.</value>
@@ -1917,8 +2040,29 @@
   <data name="CertificateWrongType" xml:space="preserve">
     <value>Téléversez un fichier PDF, PNG ou JPEG.</value>
   </data>
-  <data name="TrainingSaved" xml:space="preserve">
-    <value>La formation a été inscrite.</value>
+  <data name="TrainingSavedFor" xml:space="preserve">
+    <value>La formation a été inscrite pour {0}.</value>
+  </data>
+  <data name="TrainingSavedMany" xml:space="preserve">
+    <value>La formation a été inscrite pour {0} personnes.</value>
+  </data>
+  <data name="TrainingPeopleLabel" xml:space="preserve">
+    <value>Personnes qui l'ont suivie</value>
+  </data>
+  <data name="TrainingSelectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="TrainingDetailsToggle" xml:space="preserve">
+    <value>Ajouter des détails (facultatif)</value>
+  </data>
+  <data name="TrainingExpiresAuto" xml:space="preserve">
+    <value>Expire le {0} (validité habituelle).</value>
+  </data>
+  <data name="TrainingNoStaff" xml:space="preserve">
+    <value>Ajoutez d'abord les membres du personnel, puis inscrivez leur formation ici.</value>
+  </data>
+  <data name="TrainingRecordThis" xml:space="preserve">
+    <value>Inscrire cette formation</value>
   </data>
   <data name="TrainingRemoved" xml:space="preserve">
     <value>L&apos;inscription a été retirée.</value>
@@ -2338,7 +2482,7 @@
     <value>{0} : {1}, en retard depuis le {2}</value>
   </data>
   <data name="DashNewHiresTitle" xml:space="preserve">
-    <value>Nouvelles embauches : étapes à terminer</value>
+    <value>Nouvelles embauches</value>
   </data>
   <data name="NewHireStep_safety_info" xml:space="preserve">
     <value>Information en santé et en sécurité</value>
@@ -2840,6 +2984,18 @@
   </data>
   <data name="LegalDisclaimerDescription" xml:space="preserve">
     <value>Complice donne de l&apos;information générale sur les règles du travail en Ontario, pas des conseils juridiques.</value>
+  </data>
+  <data name="LegalSecurityTitle" xml:space="preserve">
+    <value>Politique de sécurité de l'information</value>
+  </data>
+  <data name="LegalSecurityDescription" xml:space="preserve">
+    <value>Comment Complice protège vos renseignements : accès, chiffrement, sauvegardes au Canada, fournisseurs, incidents et signalement d'une vulnérabilité.</value>
+  </data>
+  <data name="LegalRetentionTitle" xml:space="preserve">
+    <value>Politique de conservation et de destruction des données</value>
+  </data>
+  <data name="LegalRetentionDescription" xml:space="preserve">
+    <value>Combien de temps Complice conserve chaque type de renseignements, pourquoi, et comment ils sont supprimés : comptes, signatures, courriels, sauvegardes.</value>
   </data>
   <data name="LegalUpdated" xml:space="preserve">
     <value>Dernière mise à jour : {0}</value>
@@ -6237,10 +6393,10 @@
     <value>Cliquez sur [[NavTraining]] dans le menu. Chaque formation qui s'applique à votre entreprise a sa propre case, avec le statut de chaque personne.</value>
   </data>
   <data name="UgTrainingStep2" xml:space="preserve">
-    <value>Sous [[TrainingAddTitle]], choisissez le [[TrainingEmployeeLabel]] et la [[TrainingCourseLabel]], et entrez la [[CompletedOnLabel]].</value>
+    <value>Sous [[TrainingAddTitle]], choisissez la formation, puis cochez chaque personne qui l'a suivie. [[TrainingSelectAll]] coche toute l'équipe. La [[CompletedOnLabel]] est celle d'aujourd'hui : changez-la si la formation a eu lieu un autre jour.</value>
   </data>
   <data name="UgTrainingStep3" xml:space="preserve">
-    <value>Laissez [[TrainingExpiresLabel]] vide pour la validité habituelle. Ajoutez le certificat si vous l'avez (PDF, PNG ou JPEG).</value>
+    <value>La date d'expiration se remplit d'elle-même selon la validité habituelle. Sous [[TrainingDetailsToggle]], vous pouvez ajouter l'organisme de formation, une autre date d'expiration ou le certificat (PDF, PNG ou JPEG).</value>
   </data>
   <data name="UgTrainingStep4" xml:space="preserve">
     <value>Cliquez sur [[TrainingAddButton]].</value>
@@ -6253,6 +6409,9 @@
   </data>
   <data name="UgTrainingNote3" xml:space="preserve">
     <value>Le tableau de bord et le courriel hebdomadaire vous avertissent quand une formation manque ou expire bientôt.</value>
+  </data>
+  <data name="UgTrainingNote4" xml:space="preserve">
+    <value>Sur la page d'un membre du personnel, [[EmployeeRecordTraining]] ouvre le formulaire avec cette personne déjà cochée.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
     <value>Imprimez ensuite votre cahier de preuves.</value>
@@ -6288,7 +6447,7 @@
     <value>Seule la personne propriétaire télécharge toutes les données de l'entreprise. Une personne gestionnaire télécharge ce que Complice conserve à son sujet.</value>
   </data>
   <data name="UgBinderNext" xml:space="preserve">
-    <value>Choisissez ensuite un forfait avant la fin de l'essai.</value>
+    <value>Conservez ensuite les documents de vos entreprises sous-traitantes.</value>
   </data>
   <data name="UgBinderShot1" xml:space="preserve">
     <value>Le cahier, dans le tableau de bord.</value>
@@ -7357,5 +7516,233 @@
   </data>
   <data name="UgContractsShot1" xml:space="preserve">
     <value>Un contrat, avec la copie de chaque personne et où elle en est.</value>
+  </data>
+  <data name="NavSubcontractors" xml:space="preserve">
+    <value>Sous-traitance</value>
+  </data>
+  <data name="SubTitle" xml:space="preserve">
+    <value>Sous-traitance</value>
+  </data>
+  <data name="SubIntro" xml:space="preserve">
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise dont vous retenez les services pour un contrat, avec ses dates et le fichier, et recevez un courriel 14 jours avant son expiration.</value>
+  </data>
+  <data name="SubIntro__QC" xml:space="preserve">
+    <value>Conservez l'attestation de la CNESST de chaque entreprise dont vous retenez les services pour un contrat, avec sa date et le fichier, au même endroit.</value>
+  </data>
+  <data name="SubAddTitle" xml:space="preserve">
+    <value>Ajouter une entreprise sous-traitante</value>
+  </data>
+  <data name="SubNameLabel" xml:space="preserve">
+    <value>Nom de l'entreprise</value>
+  </data>
+  <data name="SubEmailLabel" xml:space="preserve">
+    <value>Courriel de la personne-ressource (facultatif)</value>
+  </data>
+  <data name="SubAccountLabel" xml:space="preserve">
+    <value>Numéro de compte à la CSPAAT (facultatif)</value>
+  </data>
+  <data name="SubAccountLabel__QC" xml:space="preserve">
+    <value>NEQ (facultatif)</value>
+  </data>
+  <data name="SubAccountShown" xml:space="preserve">
+    <value>Compte à la CSPAAT : {0}</value>
+  </data>
+  <data name="SubAccountShown__QC" xml:space="preserve">
+    <value>NEQ : {0}</value>
+  </data>
+  <data name="SubAddButton" xml:space="preserve">
+    <value>Ajouter l'entreprise</value>
+  </data>
+  <data name="SubNoneYet" xml:space="preserve">
+    <value>Aucune entreprise sous-traitante pour l'instant. Ajoutez les entreprises dont vous retenez les services pour un contrat afin de conserver leurs documents ici.</value>
+  </data>
+  <data name="SubRemoveButton" xml:space="preserve">
+    <value>Retirer de la liste</value>
+  </data>
+  <data name="SubNameRequired" xml:space="preserve">
+    <value>Entrez le nom de l'entreprise.</value>
+  </data>
+  <data name="SubEmailInvalid" xml:space="preserve">
+    <value>Entrez une adresse courriel valide, ou laissez le champ vide.</value>
+  </data>
+  <data name="SubAdded" xml:space="preserve">
+    <value>Entreprise ajoutée : {0}. Ajoutez ses documents ci-dessous.</value>
+  </data>
+  <data name="SubRemoved" xml:space="preserve">
+    <value>L'entreprise a été retirée de la liste. Ses documents restent dans l'exportation de vos données.</value>
+  </data>
+  <data name="SubDoc_cnesst_attestation" xml:space="preserve">
+    <value>Attestation de conformité de la CNESST</value>
+  </data>
+  <data name="SubDoc_wsib_clearance" xml:space="preserve">
+    <value>Certificat de décharge de la CSPAAT</value>
+  </data>
+  <data name="SubDocAbout_cnesst_attestation" xml:space="preserve">
+    <value>Selon la CNESST, cette attestation se demande à la fin de chaque contrat et sert à libérer l'employeur donneur d'ouvrage d'une éventuelle responsabilité de payer la cotisation due par l'entrepreneur.</value>
+  </data>
+  <data name="SubDocAbout_wsib_clearance" xml:space="preserve">
+    <value>Selon la CSPAAT, le certificat de décharge montre qu'une entreprise est inscrite et à jour auprès de la CSPAAT. Il est valide pendant au plus 90 jours.</value>
+  </data>
+  <data name="SubDocSource_cnesst_attestation" xml:space="preserve">
+    <value>Feuillet de la CNESST</value>
+  </data>
+  <data name="SubDocSource_wsib_clearance" xml:space="preserve">
+    <value>CSPAAT : Certificats de décharge</value>
+  </data>
+  <data name="SubDocGet_cnesst_attestation" xml:space="preserve">
+    <value>La demander dans Mon espace CNESST (page de la CNESST)</value>
+  </data>
+  <data name="SubDocGet_wsib_clearance" xml:space="preserve">
+    <value>CSPAAT : obtenir ou vérifier un certificat (sans ouverture de session)</value>
+  </data>
+  <data name="SubState_Valid" xml:space="preserve">
+    <value>Valide</value>
+  </data>
+  <data name="SubState_OnFile" xml:space="preserve">
+    <value>Au dossier</value>
+  </data>
+  <data name="SubState_ExpiringSoon" xml:space="preserve">
+    <value>Expire d'ici 30 jours</value>
+  </data>
+  <data name="SubState_Expired" xml:space="preserve">
+    <value>Expiré</value>
+  </data>
+  <data name="SubState_Missing" xml:space="preserve">
+    <value>Aucun document</value>
+  </data>
+  <data name="SubState_Earlier" xml:space="preserve">
+    <value>Document antérieur</value>
+  </data>
+  <data name="SubObtainedShown" xml:space="preserve">
+    <value>Obtenu le {0}</value>
+  </data>
+  <data name="SubExpiresShown" xml:space="preserve">
+    <value>expire le {0}</value>
+  </data>
+  <data name="SubHistory" xml:space="preserve">
+    <value>Tous les documents de ce type ({0})</value>
+  </data>
+  <data name="SubDocAddLink" xml:space="preserve">
+    <value>Ajouter ce document</value>
+  </data>
+  <data name="SubDocNewerLink" xml:space="preserve">
+    <value>Ajouter un document plus récent</value>
+  </data>
+  <data name="SubObtainedLabel" xml:space="preserve">
+    <value>Date d'obtention</value>
+  </data>
+  <data name="SubExpiresLabel" xml:space="preserve">
+    <value>Date d'expiration</value>
+  </data>
+  <data name="SubFileLabel" xml:space="preserve">
+    <value>Fichier (facultatif)</value>
+  </data>
+  <data name="SubExpiryHint_wsib_clearance" xml:space="preserve">
+    <value>La date d'expiration est calculée à partir de la date d'obtention : 90 jours au plus, ou le 20 février, mai, août ou novembre qui suit, date d'expiration de la plupart des certificats, si elle vient avant. Inscrivez la date du certificat si elle est différente.</value>
+  </data>
+  <data name="SubExpiryHint_cnesst_attestation" xml:space="preserve">
+    <value>La CNESST n'indique pas de date d'expiration : c'est une attestation par contrat. Laissez la date d'expiration vide.</value>
+  </data>
+  <data name="SubDocSaveButton" xml:space="preserve">
+    <value>Enregistrer le document</value>
+  </data>
+  <data name="SubExpiryBeforeObtained" xml:space="preserve">
+    <value>La date d'expiration doit suivre la date d'obtention.</value>
+  </data>
+  <data name="SubDocAdded" xml:space="preserve">
+    <value>Document enregistré pour {1} : {0}.</value>
+  </data>
+  <data name="SubDocReplaced" xml:space="preserve">
+    <value>Document enregistré pour {1} : {0}. C'est maintenant celui qui compte; le précédent reste dans la liste des documents.</value>
+  </data>
+  <data name="SubDocRemoved" xml:space="preserve">
+    <value>Le document a été retiré.</value>
+  </data>
+  <data name="SubToolsNote" xml:space="preserve">
+    <value>Complice conserve ces documents et les dates que vous entrez. Il ne les vérifie pas auprès de l'organisme qui les délivre et n'indique pas si un document est exigé pour votre contrat : les pages officielles ci-dessus le précisent.</value>
+  </data>
+  <data name="PlanRequiredSubcontractors" xml:space="preserve">
+    <value>La conservation des documents de sous-traitance fait partie du forfait payant.</value>
+  </data>
+  <data name="DashSubTitle" xml:space="preserve">
+    <value>Des documents de sous-traitance demandent votre attention</value>
+  </data>
+  <data name="SubExpiredCount" xml:space="preserve">
+    <value>Expirés : {0}</value>
+  </data>
+  <data name="SubExpiringCount" xml:space="preserve">
+    <value>Expirent d'ici 30 jours : {0}</value>
+  </data>
+  <data name="DashSubOpen" xml:space="preserve">
+    <value>Voir la sous-traitance</value>
+  </data>
+  <data name="BinderSubIntro" xml:space="preserve">
+    <value>Les documents que l'entreprise a notés pour ses entreprises sous-traitantes, avec les dates qu'elle a entrées. Complice ne les vérifie pas auprès de l'organisme qui les délivre.</value>
+  </data>
+  <data name="BinderColDocument" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="SubRemSubject" xml:space="preserve">
+    <value>{0} : un document de sous-traitance expire bientôt</value>
+  </data>
+  <data name="SubRemIntro" xml:space="preserve">
+    <value>Ces documents de sous-traitance notés pour {0} expirent d'ici 14 jours :</value>
+  </data>
+  <data name="SubRemItem" xml:space="preserve">
+    <value>{0} : {1}, expire le {2}</value>
+  </data>
+  <data name="SubRemNext" xml:space="preserve">
+    <value>Pour garder votre registre à jour, obtenez le nouveau document sur la page officielle et ajoutez-le dans Complice.</value>
+  </data>
+  <data name="SubRemButton" xml:space="preserve">
+    <value>Ouvrir Sous-traitance</value>
+  </data>
+  <data name="UgSubcontractorsTitle" xml:space="preserve">
+    <value>Conserver les documents de sous-traitance</value>
+  </data>
+  <data name="UgSubcontractorsDescription" xml:space="preserve">
+    <value>Conservez le certificat de décharge de la CSPAAT de chaque entreprise engagée, avec ses dates et son fichier, et un rappel 14 jours avant l'expiration.</value>
+  </data>
+  <data name="UgSubcontractorsDescription__QC" xml:space="preserve">
+    <value>Conservez l'attestation de la CNESST de chaque entreprise engagée pour un contrat, avec sa date et son fichier.</value>
+  </data>
+  <data name="UgSubcontractorsPurpose" xml:space="preserve">
+    <value>La page de la sous-traitance conserve, pour chaque entreprise engagée, les documents officiels de votre province et leur date d'expiration.</value>
+  </data>
+  <data name="UgSubcontractorsStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavEmployees]] dans le menu, puis sur [[SubStaffLink]]. Sur un téléphone, [[NavSubcontractors]] est aussi dans le menu.</value>
+  </data>
+  <data name="UgSubcontractorsStep2" xml:space="preserve">
+    <value>Sous [[SubAddTitle]], entrez le [[SubNameLabel]] et cliquez sur [[SubAddButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep3" xml:space="preserve">
+    <value>Sous un document, cliquez sur [[SubDocAddLink]], entrez la [[SubObtainedLabel]] et la [[SubExpiresLabel]], ajoutez le fichier si vous l'avez, puis cliquez sur [[SubDocSaveButton]].</value>
+  </data>
+  <data name="UgSubcontractorsStep4" xml:space="preserve">
+    <value>Chaque document a un lien vers la page de la CSPAAT où vous pouvez l'obtenir ou le vérifier.</value>
+  </data>
+  <data name="UgSubcontractorsStep4__QC" xml:space="preserve">
+    <value>Chaque document a un lien vers la page de la CNESST où vous pouvez l'obtenir ou le vérifier.</value>
+  </data>
+  <data name="UgSubcontractorsNote1" xml:space="preserve">
+    <value>Quand un document plus récent arrive, cliquez sur [[SubDocNewerLink]] : le précédent reste dans la liste des documents.</value>
+  </data>
+  <data name="UgSubcontractorsNote2" xml:space="preserve">
+    <value>Le tableau de bord montre les documents expirés ou qui expirent d'ici 30 jours, et un courriel vous est envoyé 14 jours avant l'expiration d'un document, sauf si vous avez désactivé les rappels.</value>
+  </data>
+  <data name="UgSubcontractorsNote2__QC" xml:space="preserve">
+    <value>La CNESST ne donne pas de date d'expiration à l'attestation : elle s'affiche « Au dossier », sans courriel de rappel.</value>
+  </data>
+  <data name="UgSubcontractorsNote3" xml:space="preserve">
+    <value>Complice ne vérifie pas les documents auprès de l'organisme qui les délivre et n'indique pas lesquels votre contrat exige : les pages officielles le précisent.</value>
+  </data>
+  <data name="UgSubcontractorsNext" xml:space="preserve">
+    <value>Choisissez ensuite un forfait avant la fin de l'essai.</value>
+  </data>
+  <data name="UgSubcontractorsShot1" xml:space="preserve">
+    <value>Une entreprise sous-traitante avec ses documents et leur statut.</value>
+  </data>
+  <data name="SubStaffLink" xml:space="preserve">
+    <value>Entreprises sous-traitantes et leurs documents</value>
   </data>
 </root>

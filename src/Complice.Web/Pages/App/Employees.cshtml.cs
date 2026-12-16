@@ -44,9 +44,10 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
         // QA2-001: the first day is left empty and asked for. Today would make someone on staff for years a late new hire.
         StartedOn = null;
         Employees = await employees.ListAsync(tenantId, ShowArchived, cancellationToken);
-        // QT-01: "already working here" unless the owner chose "a new hire" for the person just added. On the first
-        // day the owner enters the staff already there; defaulting to "a new hire" made the date required and "Add" fail.
-        Hire = TempData[LastHireKey] as string == "new" ? "new" : "existing";
+        // QT-01: the choice made for the person just added stays for the next one. NH-10: on a first visit neither is
+        // chosen (defaulting to "already working here" made every new hire a change); a first day in the future picks
+        // "a new hire" (page.js, and on the server when the form comes without a choice).
+        Hire = TempData[LastHireKey] as string is ("new" or "existing") and var last ? last : null;
         if (TempData[AddedIdKey] is int addedId && TempData[AddedNameKey] is string addedName)
             JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true, TempData[AddedEmailKey] is true);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
@@ -59,6 +60,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
 
+        if (string.IsNullOrEmpty(Hire) && StartedOn > OntarioClock.Today) Hire = "new";   // NH-10: a first day still to come is a new hire
         if (Hire is not ("existing" or "new")) ModelState.AddModelError(nameof(Hire), t["HireKindRequired"]);
         var isNewHire = Hire == "new";
         var result = await EmployeeForm.SaveAsync(this, employees, t, tenantId, null, FullName, Email, JobTitle, Language, StartedOn, cancellationToken,

@@ -39,6 +39,7 @@ public static class UserGuide
         new("Reminders", "reminders-and-weekly-email", "rappels-et-courriel-hebdomadaire", ["/App/Calendar"], ["reminders", "emails"]),
         new("Training", "training-records", "registre-des-formations", ["/App/Training"], ["training"]),
         new("Binder", "binder-and-export", "cahier-et-exportation", ["/App/Binder"], ["binder", "export"]),
+        new("Subcontractors", "subcontractor-documents", "documents-de-sous-traitance", ["/App/Subcontractors"], ["subcontractors"]),
         new("Billing", "plans-and-billing", "abonnement-et-facturation", ["/App/Billing"], ["billing"]),
         new("Close", "close-your-account", "fermer-votre-compte", ["/App/Account"], ["close"]),
         new("Help", "get-help", "obtenir-de-l-aide", [], ["help-link", "help"]),

@@ -12,7 +12,7 @@
 </div>
 
 <h2 class="h5">1. Who we are and what these terms cover</h2>
-<p>Complice is operated by @Legal.OperatorName("en") (“Complice”, “we”, “us”), @Legal.MailingAddress("en"). These terms apply to the Complice website and app for @(qc ? "Québec" : "Ontario") employers, including the free tools, the guides and the paid plans.</p>
+<p>@Legal.Identity("en")@Legal.OperatedBy("en") (“Complice”, “we”, “us”). We are reached by email only (section 14). These terms apply to the Complice website and app for @(qc ? "Québec" : "Ontario") employers, including the free tools, the guides and the paid plans.</p>
 <p>Complice is made for businesses and other employers, for their work. It is not offered to consumers for personal use. By creating an account or using the service, you accept these terms on behalf of yourself and the business you represent (“you”, “your business”). You confirm that you are allowed to bind that business. If you do not accept these terms, do not use the service.</p>
 
 <h2 class="h5">2. Information and tools, not legal advice</h2>
@@ -107,4 +107,4 @@ else
 </ul>
 
 <h2 class="h5">14. Contact</h2>
-<p>@Legal.OperatorName("en"), @Legal.MailingAddress("en"), @Legal.PrivacyEmail("en").</p>
+<p>@Legal.Identity("en"). We are reached by email only: @Legal.PrivacyEmail("en") for privacy questions and these terms, or the contact form on the <a asp-page="/Help" asp-route-culture="en" asp-fragment="contact">Help</a> page.</p>

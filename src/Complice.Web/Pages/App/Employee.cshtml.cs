@@ -38,6 +38,8 @@ public class EmployeeModel(
     public IReadOnlyDictionary<string, string> CourseTitles { get; private set; } = new Dictionary<string, string>();
     /// <summary>Null when the employee has no start date.</summary>
     public NewHireStatus? NewHire { get; private set; }
+    /// <summary>Roadmap 103 (NH-08): the new hire's pack, "2 of 4 done"; null when not a new hire.</summary>
+    public NewHirePack? Pack { get; private set; }
     /// <summary>Started more than NewHireData.NewHireWindowDays before being added: already on staff, no new-hire section.</summary>
     public bool ExistingStaff { get; private set; }
     /// <summary>Policies in force the employee has not signed: the pack asks them to sign these.</summary>
@@ -216,6 +218,7 @@ public class EmployeeModel(
         }
         Policies = rows;
         ToSign = rows.Where(r => r.Item2.SignedUtc is null).Select(r => r.Item1).ToList();
+        if (NewHire is { } status) Pack = NewHirePack.For(status.Employee, Jurisdiction, rows.Count - ToSign.Count, rows.Count);
         return true;
     }
 }

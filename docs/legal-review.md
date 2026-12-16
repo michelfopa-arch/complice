@@ -3,6 +3,34 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+**Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
+longer show an operator name or a mailing address. They say "Complice, a Canadian service based in Québec" / « Complice,
+un service canadien établi au Québec » on the Québec site and "Complice, a Canadian service" / « Complice, un service
+canadien » on the Ontario site (one Québec company serves both); contact by email only (the privacy address). The
+company's legal name (`Legal:OperatorNames:QC`/`ON`, else `Legal:OperatorName`, Azure app settings only) shows only in
+the terms' "Who we are" line ("operated by ...") when set. Law 25: the person in charge is "the person with the highest
+authority in the business that operates Complice", without naming it. New pages, both sites and languages:
+`/information-security` and `/data-retention`, linked from the footer, the legal header and the privacy policy.
+- **Check:** (1) whether a privacy policy and terms without the operator's legal name are enough before the company exists
+  (P-39.1 s. 3.2 and s. 8 ask for the person in charge's title and contact, and who collects; PIPEDA principle 4.1.4 asks
+  for the identity of the person accountable: neither was read today); (2) CASL: newsletter and tool-result emails stay
+  off while `Newsletter:MailingAddress` is empty (code checked, no newsletter has ever been sent: production has no
+  address). The trial welcome series (TrialEmailService) carries no mailing address: is it a commercial electronic
+  message that needs one (CASL s. 6(2)), or exempt as information about the subscription? Not read today.
+- **Read today (2026-12-16):** OPC "What you need to know about mandatory reporting of breaches of security
+  safeguards" (EN and FR: report to the OPC and notify people when there is a real risk of significant harm; records
+  of every breach kept two years); CRA "Where to keep your records, for how long..." (EN and FR: generally six years from
+  the end of the last tax year they relate to); Microsoft Learn: Azure Storage encryption at rest (always on, cannot be
+  disabled) and Azure SQL TDE (on by default for new databases, backups included). **Not read today:** P-39.1 ss. 3.5
+  and 3.8 (cited from the reading of 2026-12-15 above; LégisQuébec and the Justice Laws site refused automated reading
+  today) and the breach regulations (SOR/2018-64: "two years" comes from the OPC page). "Reasonable measures to reduce
+  the risk of injury" (s. 3.5 para. 1) is from memory.
+- **Commitments that are ours, not from the code:** the yearly review of both policies, telling a business promptly when
+  an incident touches its records, the vulnerability report process (to the province's support@ with "Security" in the
+  subject: no security@ exists), "if the law requires us to keep information longer", and the monthly restore drill
+  (docs/ops/restore-drill.md; the page only says a drill script exists). Everything else on both pages comes from
+  scripts/azure-*.ps1, Program.cs, SecurityHeaders, Retention_Purge, Tenant_Close/Tenant_Purge and AppUser_Delete.
+
 **Government models inventory (legal checker, 2026-12-16): [docs/legal/government-models-2026-12-16.md](legal/government-models-2026-12-16.md).**
 Four templates have an official fill-in model (QC harassment: CNESST Word model; ON harassment, violence, health and
 safety policy: ministry samples). None of the publishers (CNESST, King's Printer for Ontario, CAI, Québec) allows
@@ -52,6 +80,36 @@ CNESST .docx, P-39.1 on LégisQuébec, current to 2026-10-15); nothing below is 
   French version is the one given to staff and is the reference text."; French has no such line.
 - **Licence still open**: (b) avoids reproducing the models; the CNESST and King's Printer licence requests in the
   inventory are still for the owner tasks page.
+
+**Subcontractor documents (developer, 2026-12-16, roadmap #101): new app page, wording to check.** Sources read that
+day and quotes: [docs/legal/subcontractor-documents-2026-12-16.md](legal/subcontractor-documents-2026-12-16.md). The
+Subcontractors page (/app/subcontractors) keeps, per subcontractor, the documents of the business's province only
+(Québec: CNESST attestation de conformité; Ontario: WSIB clearance certificate), each
+with the date obtained, an expiry date, the file and links to the official pages. Texts are in the resx under `Sub*`,
+`DashSub*`, `BinderSub*`, `UgSubcontractors*`.
+
+- **What each document is for, said as the source says it** ("According to the CNESST/the Québec government/the
+  WSIB, ..."): CNESST: requested at the end of each contract, "serves to release the client from a possible liability
+  to pay the premiums the contractor owes" (leaflet DC100-2037-4, verified); WSIB: "shows that a business is registered and up to date", "valid for up to 90 days". Check
+  that none reads as "you are protected" or "you are compliant"; the page never says either, and its footer says
+  Complice does not check the documents with the issuer nor say whether one is required for a contract.
+- **Expiry prefilled for the WSIB clearance only**: the earlier of 90 days and the next 20th of February, May, August
+  or November (both from WSIB pages); editable, and the form asks to copy the date printed on the clearance.
+  **CNESST**: no expiry (requested per contract at the end of the contract; no validity stated).
+- **The attestation de Revenu Québec is left out of the app for now** (Director, 2026-12-16): Revenu Québec's own
+  pages refused automated reading (HTTP 403), so what it is for, which contracts need it and its validity ("end of
+  the month of issue plus three months" appears only in third-party sources: Mallette, CFIB) were not read on the
+  publisher's page. **Legal checker: please open
+  https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/ (and /en/...) in a
+  browser**; once read, it can be added as a third document kind (code `rq_attestation`, Québec only). The
+  quebec.ca page read on 2026-12-16 is quoted in the sources file.
+- **Statuses** are computed from the dates the owner typed: "Valid" (an expiry date not within 30 days), "On file" (no
+  expiry date), "Expires within 30 days", "Expired", "No document". "No document" is shown for every kind of the
+  province: is the neutral "No document" enough? The app never says a document was checked with the issuer; a later
+  pack lets the owner record "I checked it on the official service" themselves.
+- **Reminder email** 14 days before an expiry date: "These subcontractor documents recorded for {business} expire
+  within 14 days" and "To keep your records up to date, get the new document from the official page and add it in
+  Complice." No claim about liability.
 
 ## For the reviewing professional
 
@@ -244,6 +302,16 @@ These are business choices written into the terms. Change any of them before rev
 
 These were written from memory and have not been checked against a source.
 
+- **New hire's checklist, "Your rights" step (roadmap #103, NH-A, 2026-12-16).** The Ontario step says "Ontario's
+  Employment Standards Act, 2000 (s. 2) has {business} give you a copy of this poster, which explains your rights at
+  work. Source: ontario.ca" (FR « La Loi de 2000 sur les normes d'emploi de l'Ontario (art. 2) prévoit que
+  {entreprise} vous remet une copie de cette affiche [...] Source : ontario.ca (page en anglais) »), linking
+  https://www.ontario.ca/page/posters-required-workplace. Not read by the developer: ontario.ca refuses automated
+  reading; the statement repeats the owner's hint already on the person's page (ESA s. 2(5) and (7), the legal
+  checker's reading of 2026-12-15). Please confirm "s. 2" and that the French reader may be sent to the English page
+  (marked "(page en anglais)"; a French ontario.ca page may exist). The Québec step reuses the existing CNESST
+  sentence (information, no obligation stated). The owner's "finished" email states no rule.
+
 - **Québec notice of termination guide, comparison removed (2026-12-16, Director: no Ontario name on Québec pages).**
   "Québec labour standards have no severance pay like Ontario's" became "Apart from the notice or the indemnity in
   lieu of notice, Québec labour standards provide no separate severance pay." / « En dehors de l'avis ou de l'indemnité
@@ -406,14 +474,14 @@ From Winston's design (docs/design/proof-that-holds-up.md), 2026-12-15. **All ar
 
 ## 3. Settings to fill in
 
-Until each value is set, the pages show a highlighted *[to be completed: …]* placeholder.
+Until the privacy address is set, the pages show a highlighted *[to be completed: …]* placeholder.
 
 | Setting | What it is | Example |
 |---|---|---|
-| `Legal:OperatorName` | The legal name of the business that runs Complice | "9999-9999 Québec inc." or your name |
+| `Legal:OperatorNames:QC` / `:ON` (or `Legal:OperatorName`) | Optional: the legal name shown only in the terms' "Who we are" line; no address anywhere | "9999-9999 Québec inc." |
 | `Legal:PrivacyEmail` | The address for privacy requests | privacy@ your domain |
 | `Legal:PrivacyEmails:QC` | The privacy address shown on the Québec site (its own domain); without it, the Québec site shows `Legal:PrivacyEmail` | confidentialite@complicequebec.ca |
-| `Newsletter:MailingAddress` | The postal address shown on the pages and in every newsletter (CASL) | A street address or PO box |
+| `Newsletter:MailingAddress` | The postal address in every newsletter and tool-result email (CASL), never on the pages; both stay off until it is set | A PO box |
 | `Support:Email` | Where contact-form messages are sent (they are also stored in the database) | support@ your domain |
 | `Legal:Reviewed` | Set to `true` after the lawyer's review; this hides the draft notice | `true` |
 

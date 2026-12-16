@@ -1,0 +1,61 @@
+-- Records a subcontractor's official document (roadmap #101). Returns the new ContractorDocumentId and whether it
+-- replaced an earlier document of the same kind (Replaced). Writes one journal entry, 'contractor.document_added' or
+-- 'contractor.document_replaced' (an earlier one of the same kind is still on file; it stays as history), with the
+-- kind and the dates as Detail. @ExpiresOn NULL: no expiry (the app fills the WSIB default itself).
+-- Errors: 50141 CONTRACTOR_NOT_FOUND, 50142 DOCUMENT_INVALID (a kind of another province), 50143 OBTAINED_DATE_INVALID,
+-- 50144 EXPIRY_INVALID, 50060 PLAN_REQUIRED.
+CREATE PROCEDURE [tenant].[ContractorDocument_Add]
+    @TenantId        INT,
+    @ActorUserId     INT,
+    @ContractorId INT,
+    @DocTypeCode    VARCHAR(30),
+    @ObtainedOn      DATE,
+    @ExpiresOn       DATE          = NULL,
+    @FileKey         NVARCHAR(400) = NULL,
+    @FileName        NVARCHAR(200) = NULL,
+    @ContentType     VARCHAR(100)  = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @Jurisdiction CHAR(2) = (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0);
+    IF @Jurisdiction IS NULL OR NOT EXISTS (SELECT 1 FROM [tenant].[Contractor]
+                                            WHERE [TenantId] = @TenantId AND [ContractorId] = @ContractorId AND [RemovedUtc] IS NULL)
+        THROW 50141, N'CONTRACTOR_NOT_FOUND', 1;
+    IF NOT ((@Jurisdiction = 'QC' AND @DocTypeCode = 'cnesst_attestation')
+         OR (@Jurisdiction = 'ON' AND @DocTypeCode = 'wsib_clearance'))
+        THROW 50142, N'DOCUMENT_INVALID', 1;
+    IF @ObtainedOn IS NULL OR @ObtainedOn > [rules].[fn_Today]() OR @ObtainedOn < '1980-01-01'
+        THROW 50143, N'OBTAINED_DATE_INVALID', 1;
+    IF @ExpiresOn IS NOT NULL AND @ExpiresOn <= @ObtainedOn
+        THROW 50144, N'EXPIRY_INVALID', 1;
+    IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
+        THROW 50060, N'PLAN_REQUIRED', 1;
+
+    BEGIN TRANSACTION;
+
+    DECLARE @Replaced BIT = CASE WHEN EXISTS (
+        SELECT 1 FROM [tenant].[ContractorDocument] WITH (UPDLOCK, HOLDLOCK)
+        WHERE [TenantId] = @TenantId AND [ContractorId] = @ContractorId AND [DocTypeCode] = @DocTypeCode AND [RemovedUtc] IS NULL)
+        THEN 1 ELSE 0 END;
+
+    INSERT INTO [tenant].[ContractorDocument]
+        ([TenantId], [ContractorId], [DocTypeCode], [ObtainedOn], [ExpiresOn], [FileKey], [FileName], [ContentType], [RecordedByUserId])
+    VALUES
+        (@TenantId, @ContractorId, @DocTypeCode, @ObtainedOn, @ExpiresOn,
+         @FileKey, CASE WHEN @FileKey IS NULL THEN NULL ELSE @FileName END, CASE WHEN @FileKey IS NULL THEN NULL ELSE @ContentType END,
+         @ActorUserId);
+    DECLARE @Id INT = CAST(SCOPE_IDENTITY() AS INT);
+
+    EXEC [tenant].[ContractorReminder_Sync] @TenantId = @TenantId, @ContractorId = @ContractorId;
+
+    DECLARE @Action VARCHAR(40) = CASE WHEN @Replaced = 1 THEN 'contractor.document_replaced' ELSE 'contractor.document_added' END;
+    DECLARE @Detail NVARCHAR(400) = CONCAT_WS(N' ', @DocTypeCode, CONVERT(NVARCHAR(10), @ObtainedOn, 23), CONVERT(NVARCHAR(10), @ExpiresOn, 23));
+    EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = @Action, @ActorUserId = @ActorUserId,
+        @SubjectKind = 'contractor_document', @SubjectId = @Id, @Detail = @Detail;
+
+    COMMIT TRANSACTION;
+
+    SELECT @Id AS [ContractorDocumentId], @Replaced AS [Replaced];
+END;

@@ -5,6 +5,10 @@
     ViewData["Title"] = T["TrainingTitle"];
     var culture = Model.Culture;
     var courseTitles = Model.Snapshot.Courses.ToDictionary(c => c.Course.TrainingCode, c => c.Course.Title(culture));
+    var selectedMonths = Model.Snapshot.Courses.FirstOrDefault(c => c.Course.TrainingCode == Model.TrainingCode)?.Course.ValidMonths;
+    DateOnly? previewExpiry = Model.ExpiresOn is null && selectedMonths is { } m && Model.CompletedOn is { } done ? done.AddMonths(m) : null;
+    var detailsOpen = Model.Provider is not null || Model.ExpiresOn is not null
+        || ViewData.ModelState[nameof(Model.ExpiresOn)]?.Errors.Count > 0 || ViewData.ModelState[nameof(Model.Certificate)]?.Errors.Count > 0;
 }
 
 <h1 class="h3">@T["TrainingTitle"]</h1>
@@ -21,6 +25,91 @@
 }
 else
 {
+    @* Roadmap #95: course, who attended, save. The date is today and the expiry comes from the course unless changed
+       under "Add details". One save records everyone ticked (tenant.TrainingRecord_AddMany). *@
+    <form method="post" asp-page-handler="Add" enctype="multipart/form-data" class="border rounded p-3 mb-4" id="add-training" data-training-form>
+        <h2 class="h5">@T["TrainingAddTitle"]</h2>
+
+        <fieldset class="mb-3">
+            <legend class="form-label fw-semibold fs-6">@T["TrainingCourseLabel"]</legend>
+            <div class="list-group">
+                @foreach (var course in Model.Snapshot.Courses)
+                {
+                    var code = course.Course.TrainingCode;
+                    <label class="list-group-item d-flex align-items-center gap-3 py-2 lh-lg">
+                        <input class="form-check-input flex-shrink-0 m-0" type="radio" name="TrainingCode" value="@code" required
+                               checked="@(Model.TrainingCode == code)" data-valid-months="@course.Course.ValidMonths" />
+                        <span class="lh-sm py-1">
+                            @course.Course.Title(culture)
+                            <span class="d-block small text-muted">@(course.Course.ValidMonths is { } months ? T["TrainingValidFor", months] : T["TrainingNoExpiry"])</span>
+                        </span>
+                    </label>
+                }
+            </div>
+            <span asp-validation-for="TrainingCode" class="text-danger small"></span>
+        </fieldset>
+
+        @if (Model.ActiveEmployees.Count == 0)
+        {
+            <p class="mb-0">@T["TrainingNoStaff"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["NavEmployees"]</a></p>
+        }
+        else
+        {
+            <fieldset class="mb-3" data-check-group>
+                <legend class="form-label fw-semibold fs-6">@T["TrainingPeopleLabel"]</legend>
+                <div class="list-group">
+                    @if (Model.ActiveEmployees.Count > 1)
+                    {
+                        <label class="list-group-item list-group-item-light d-flex align-items-center gap-3 py-2 lh-lg fw-semibold">
+                            <input class="form-check-input flex-shrink-0 m-0" type="checkbox" data-check-all />
+                            @T["TrainingSelectAll"]
+                        </label>
+                    }
+                    @foreach (var employee in Model.ActiveEmployees)
+                    {
+                        <label class="list-group-item d-flex align-items-center gap-3 py-2 lh-lg">
+                            <input class="form-check-input flex-shrink-0 m-0" type="checkbox" name="EmployeeIds" value="@employee.EmployeeId"
+                                   checked="@Model.EmployeeIds.Contains(employee.EmployeeId)" />
+                            @employee.FullName
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="EmployeeIds" class="text-danger small"></span>
+            </fieldset>
+
+            <div class="mb-3">
+                <label asp-for="CompletedOn" class="form-label fw-semibold">@T["CompletedOnLabel"]</label>
+                <input asp-for="CompletedOn" type="date" class="form-control form-control-lg w-auto mw-100" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+                <span asp-validation-for="CompletedOn" class="text-danger small"></span>
+                <div class="form-text" data-expiry-preview data-template="@T["TrainingExpiresAuto"]" data-culture="@culture" hidden="@(previewExpiry is null)">@(previewExpiry is { } e ? T["TrainingExpiresAuto", e.ToLongText()] : "")</div>
+            </div>
+
+            <details class="mb-3" open="@detailsOpen">
+                <summary class="py-2">@T["TrainingDetailsToggle"]</summary>
+                <div class="row g-2 mt-1">
+                    <div class="col-md-6">
+                        <label asp-for="Provider" class="form-label small">@T["TrainingProviderLabel"]</label>
+                        <input asp-for="Provider" class="form-control" maxlength="200" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ExpiresOn" class="form-label small">@T["TrainingExpiresLabel"]</label>
+                        <input asp-for="ExpiresOn" type="date" class="form-control" />
+                        <div class="form-text">@T["TrainingExpiresHint"]</div>
+                        <span asp-validation-for="ExpiresOn" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Certificate" class="form-label small">@T["CertificateLabel"]</label>
+                        <input asp-for="Certificate" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                        <div class="form-text">@T["CertificateHint"]</div>
+                        <span asp-validation-for="Certificate" class="text-danger small"></span>
+                    </div>
+                </div>
+            </details>
+
+            <button type="submit" class="btn btn-lg text-white bg-brand"><icon name="plus-lg" />@T["TrainingAddButton"]</button>
+        }
+    </form>
+
     @foreach (var course in Model.Snapshot.Courses)
     {
         <section class="border rounded p-3 mb-3" id="course-@course.Course.TrainingCode">
@@ -38,7 +127,7 @@ else
             </p>
             @if (course.Rows.Count == 0)
             {
-                <p class="small mb-0">@T["TrainingNobodyYet"]</p>
+                <p class="small mb-2">@T["TrainingNobodyYet"]</p>
             }
             else
             {
@@ -74,58 +163,10 @@ else
                     </table>
                 </div>
             }
+            <a asp-page="/App/Training" asp-route-culture="@culture" asp-route-trainingCode="@course.Course.TrainingCode" asp-fragment="add-training" class="d-inline-block small mt-2 py-2">@T["TrainingRecordThis"]</a>
         </section>
     }
 
-    <form method="post" asp-page-handler="Add" enctype="multipart/form-data" class="border rounded p-3 my-4" id="add-training">
-        <h2 class="h6">@T["TrainingAddTitle"]</h2>
-        <div class="row g-2">
-            <div class="col-md-6">
-                <label asp-for="EmployeeId" class="form-label small">@T["TrainingEmployeeLabel"]</label>
-                <select asp-for="EmployeeId" class="form-select" required>
-                    <option value="">@T["TrainingChoose"]</option>
-                    @foreach (var employee in Model.ActiveEmployees)
-                    {
-                        <option value="@employee.EmployeeId">@employee.FullName</option>
-                    }
-                </select>
-                <span asp-validation-for="EmployeeId" class="text-danger small"></span>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="TrainingCode" class="form-label small">@T["TrainingCourseLabel"]</label>
-                <select asp-for="TrainingCode" class="form-select" required>
-                    <option value="">@T["TrainingChoose"]</option>
-                    @foreach (var course in Model.Snapshot.Courses)
-                    {
-                        <option value="@course.Course.TrainingCode">@course.Course.Title(culture)</option>
-                    }
-                </select>
-                <span asp-validation-for="TrainingCode" class="text-danger small"></span>
-            </div>
-            <div class="col-md-3">
-                <label asp-for="CompletedOn" class="form-label small">@T["CompletedOnLabel"]</label>
-                <input asp-for="CompletedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required />
-                <span asp-validation-for="CompletedOn" class="text-danger small"></span>
-            </div>
-            <div class="col-md-3">
-                <label asp-for="ExpiresOn" class="form-label small">@T["TrainingExpiresLabel"]</label>
-                <input asp-for="ExpiresOn" type="date" class="form-control" />
-                <div class="form-text">@T["TrainingExpiresHint"]</div>
-                <span asp-validation-for="ExpiresOn" class="text-danger small"></span>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="Provider" class="form-label small">@T["TrainingProviderLabel"]</label>
-                <input asp-for="Provider" class="form-control" maxlength="200" />
-            </div>
-            <div class="col-12">
-                <label asp-for="Certificate" class="form-label small">@T["CertificateLabel"]</label>
-                <input asp-for="Certificate" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
-                <div class="form-text">@T["CertificateHint"]</div>
-                <span asp-validation-for="Certificate" class="text-danger small"></span>
-            </div>
-        </div>
-        <button type="submit" class="btn text-white mt-3 bg-brand"><icon name="plus-lg" />@T["TrainingAddButton"]</button>
-    </form>
 
     @if (Model.Records.Count > 0)
     {

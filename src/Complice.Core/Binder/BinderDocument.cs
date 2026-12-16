@@ -32,6 +32,10 @@ public sealed record BinderLabels
     public string ColPoster { get; init; } = "";
     public string ColPostedOn { get; init; } = "";
     public string ColLocation { get; init; } = "";
+    public string Subcontractors { get; init; } = "";
+    public string SubcontractorsIntro { get; init; } = "";
+    public string ColDocument { get; init; } = "";
+    public string ColObtained { get; init; } = "";
     public string Page { get; init; } = "";
     public string Of { get; init; } = "";
     /// <summary>Roadmap #102: the contracts section, its note, and its columns.</summary>
@@ -60,12 +64,19 @@ public sealed record BinderTraining(string Title, IReadOnlyList<BinderTrainingRo
 /// <param name="IsPosted">False prints the status in red.</param>
 public sealed record BinderPosterRow(string Title, bool IsPosted, string StatusText, string? PostedOn, string? Location);
 
+/// <param name="IsOk">False when the document is missing or expired, which prints in red.</param>
+/// <param name="IsEarlier">An earlier document of the same kind, kept as history: printed in grey.</param>
+public sealed record BinderSubcontractorRow(string Document, bool IsOk, string StateText, string? Obtained, string? Expires, bool IsEarlier = false);
+
 /// <summary>One person's copy of a contract (roadmap #102): when they signed and when the employer countersigned, or
 /// the status text. <paramref name="IsComplete"/> false prints the row in red.</summary>
 public sealed record BinderContractRow(string Person, string PersonSigned, string EmployerSigned, bool IsComplete);
 
 /// <param name="Fingerprint">"SHA-256 of the original file: …" (the exact file every party signed).</param>
 public sealed record BinderContract(string Title, string Fingerprint, IReadOnlyList<BinderContractRow> Rows);
+
+/// <summary>A subcontractor and its documents (roadmap #101).</summary>
+public sealed record BinderSubcontractor(string Name, IReadOnlyList<BinderSubcontractorRow> Rows);
 
 /// <summary>What goes in the binder, with dates and statuses already written out.</summary>
 public sealed record BinderContent(
@@ -77,6 +88,7 @@ public sealed record BinderContent(
     IReadOnlyList<BinderTraining>? Training = null,
     IReadOnlyList<BinderPosterRow>? Posters = null,
     byte[]? Logo = null,
+    IReadOnlyList<BinderSubcontractor>? Subcontractors = null,
     IReadOnlyList<BinderContract>? Contracts = null);
 
 /// <summary>
@@ -148,11 +160,17 @@ public static class BinderDocument
                 else column.Item().PageBreak();
                 Training(column, training, labels);
             }
-
             if (content.Contracts is { Count: > 0 } contracts)
             {
                 column.Item().PageBreak();
                 Contracts(column, contracts, labels);
+            }
+
+            if (content.Subcontractors is { Count: > 0 } subcontractors)
+            {
+                if (content.Posters is { Count: > 0 } || content.Training is { Count: > 0 }) column.Item().PaddingTop(24);
+                else column.Item().PageBreak();
+                Subcontractors(column, subcontractors, labels);
             }
 
             if (content.Policies.Count == 0)
@@ -285,6 +303,42 @@ public static class BinderDocument
                         table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
                         table.Cell().Element(Cell).Text(row.Expires ?? "—").FontSize(9);
                         table.Cell().Element(Cell).Text(row.Provider ?? "").FontSize(8).FontColor(Muted);
+                    }
+                });
+            });
+        }
+    }
+
+    private static void Subcontractors(ColumnDescriptor column, IReadOnlyList<BinderSubcontractor> subcontractors, BinderLabels labels)
+    {
+        column.Item().Text(labels.Subcontractors).FontSize(16).Bold();
+        if (labels.SubcontractorsIntro.Length > 0) column.Item().PaddingTop(4).Text(labels.SubcontractorsIntro).FontSize(8).FontColor(Muted);
+        foreach (var subcontractor in subcontractors)
+        {
+            column.Item().PaddingTop(14).EnsureSpace(70).Column(section =>
+            {
+                section.Item().Text(subcontractor.Name).FontSize(12).Bold();
+                section.Item().PaddingTop(6).Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(4);
+                        columns.RelativeColumn(2.4f);
+                        columns.RelativeColumn(2.4f);
+                        columns.RelativeColumn(2.4f);
+                    });
+                    table.Header(header =>
+                    {
+                        foreach (var title in new[] { labels.ColDocument, labels.ColStatus, labels.ColObtained, labels.ColExpires })
+                            header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
+                    });
+                    foreach (var row in subcontractor.Rows)
+                    {
+                        Color colour = row.IsEarlier ? Muted : row.IsOk ? Colors.Green.Darken2 : Colors.Red.Darken2;
+                        table.Cell().Element(Cell).Text(row.Document).FontColor(row.IsEarlier ? Muted : Ink);
+                        table.Cell().Element(Cell).Text(row.StateText).FontSize(9).SemiBold().FontColor(colour);
+                        table.Cell().Element(Cell).Text(row.Obtained ?? "—").FontSize(9);
+                        table.Cell().Element(Cell).Text(row.Expires ?? "—").FontSize(9);
                     }
                 });
             });

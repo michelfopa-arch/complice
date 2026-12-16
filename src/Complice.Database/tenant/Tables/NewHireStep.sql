@@ -4,7 +4,9 @@
 -- NULL), 'esa_poster_link' (Ontario: the pack email linked to the poster PDF; never "given" by itself, NH-04),
 -- 'esa_poster_open' (Ontario: the person opened the poster through Complice's link, the first time only; no user,
 -- RecordedByUserId NULL), 'job_info' (Ontario: they were given the written job information), 'safety_info' (Québec:
--- they were told about the risks of their work and how to work safely).
+-- they were told about the risks of their work and how to work safely), 'rights_open' (Québec, roadmap #103: the
+-- person opened the CNESST rights page through Complice's link, the first time only; no user), 'pack_done' (roadmap
+-- #103: every step of the new-hire pack was done; recorded once, no user, and the owners were emailed).
 -- Method ('esa_poster' only): 'printed' (a printed copy), 'email' (by email) or 'link' (a link to the poster).
 CREATE TABLE [tenant].[NewHireStep]
 (
@@ -20,9 +22,9 @@ CREATE TABLE [tenant].[NewHireStep]
     CONSTRAINT [FK_NewHireStep_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_NewHireStep_Employee] FOREIGN KEY ([EmployeeId]) REFERENCES [tenant].[Employee] ([EmployeeId]),
     CONSTRAINT [FK_NewHireStep_RecordedBy] FOREIGN KEY ([RecordedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),
-    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'esa_poster_link', 'esa_poster_open', 'job_info', 'safety_info')),
+    CONSTRAINT [CK_NewHireStep_Code] CHECK ([StepCode] IN ('pack_sent', 'esa_poster', 'esa_poster_link', 'esa_poster_open', 'job_info', 'safety_info', 'rights_open', 'pack_done')),
     CONSTRAINT [CK_NewHireStep_Method] CHECK ([Method] IS NULL OR [Method] IN ('printed', 'email', 'link')),
-    CONSTRAINT [CK_NewHireStep_RecordedBy] CHECK ([RecordedByUserId] IS NOT NULL OR [StepCode] = 'esa_poster_open')
+    CONSTRAINT [CK_NewHireStep_RecordedBy] CHECK ([RecordedByUserId] IS NOT NULL OR [StepCode] IN ('esa_poster_open', 'rights_open', 'pack_done'))
 );
 GO
 

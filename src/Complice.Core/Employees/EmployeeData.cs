@@ -127,6 +127,9 @@ public sealed record SigningBundle
     public DateTime AddedUtc { get; init; }
     /// <summary>A later link was emailed to this person: the page of this one says to use the latest email (NH-02).</summary>
     public bool NewerLinkEmailed { get; init; }
+    /// <summary>Roadmap #103: the day the "Your rights" step was done (opened through the link, or in Ontario recorded as
+    /// given by the owner); null when not yet.</summary>
+    public DateTime? RightsDoneOn { get; init; }
     /// <summary>In the suggested order (template order, then the business's own policies).</summary>
     public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
 

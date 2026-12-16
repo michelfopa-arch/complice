@@ -17,7 +17,7 @@ namespace Complice.Web.Pages;
 /// used up when nothing is left. A one-policy link made before #87 signs its policy as before, then offers to continue.
 /// </summary>
 [EnableRateLimiting("signing")]
-public class SignModel(
+public partial class SignModel(
     EmployeeData employees, NewHireData newHires, PolicyData policies, PolicyQuiz quiz, IFileStore files, SigningRequests signingRequests,
     Complice.Core.Email.OutboxSignal outbox, Complice.Core.Proof.SignatureProofData proof, IStringLocalizer<SharedResource> t) : PageModel
 {
@@ -77,9 +77,16 @@ public class SignModel(
     /// <summary>A new link was asked for: the page says the same thing whatever happened.</summary>
     [BindProperty(SupportsGet = true, Name = "renewed")] public bool Renewed { get; set; }
 
+    // Roadmap 103 (NH-A): a new hire's per-person link opens a checklist (SignPack.cs).
+    /// <summary>"rights": the "Your rights" step; "home": the checklist.</summary>
+    [BindProperty(SupportsGet = true, Name = "step")] public string? Step { get; set; }
+    /// <summary>"Done, next step" on the rights step: on to the next step once the rights were opened.</summary>
+    [BindProperty(SupportsGet = true, Name = "next")] public bool Next { get; set; }
+
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         await LoadAsync(PolicyId, cancellationToken);
+        if (await PackPageAsync(cancellationToken) is { } pack) return pack;
         // NH-05: the box starts empty: the person types their own name. On a later policy of the same link it starts with
         // what this person typed on the earlier one; never with the name the owner entered.
         TypedName ??= Link?.LastTypedName;
@@ -91,6 +98,8 @@ public class SignModel(
         var posted = PolicyId;
         await LoadAsync(posted, cancellationToken);
         if (Link is not { LinkStatus: "ok" } link || Current is not { } current || Version is null) return Back();
+        // Roadmap 103: the steps of a new hire's checklist are done in order; their rights come first.
+        if (IsPack && !RightsDone) return LocalRedirect(StepUrl("rights"));
 
         // The policy posted is no longer to sign: signed in another tab (move on), or adopted again: its new text is
         // shown with a notice, never signed without being read.
@@ -154,7 +163,11 @@ public class SignModel(
                 TextChanged = true;
                 return Page();
             case SignStatus.Signed when link.IsPerPerson:
+                await NewHireDoneEmail.NotifyAsync(HttpContext, newHires, outbox, t, link, cancellationToken);   // roadmap 103
                 return Back(done: current.AdoptedPolicyId);
+            case SignStatus.Signed:
+                await NewHireDoneEmail.NotifyAsync(HttpContext, newHires, outbox, t, link, cancellationToken);
+                return Back();
             default:
                 return Back();
         }
@@ -167,7 +180,8 @@ public class SignModel(
     public async Task<IActionResult> OnGetReceiptAsync(CancellationToken cancellationToken)
     {
         if (await proof.ForLinkAsync(Token, cancellationToken) is not { Count: > 0 } signed) return NotFound();
-        return ProofFiles.Pdf(this, t, signed, Complice.Core.Proof.ProofMode.Receipt);
+        Link = await employees.GetSigningBundleAsync(Token, cancellationToken);   // roadmap 103: a new hire's receipt lists every step
+        return ProofFiles.Pdf(this, t, signed, Complice.Core.Proof.ProofMode.Receipt, ReceiptSteps(signed));
     }
 
     /// <summary>The exact text of one policy signed through this link, as a .txt file whose SHA-256 is the fingerprint.</summary>
@@ -186,8 +200,13 @@ public class SignModel(
     public async Task<IActionResult> OnGetPosterAsync(string? doc, CancellationToken cancellationToken)
     {
         var url = doc == "fr" ? NewHirePackEmail.EsaPosterPdfFr : NewHirePackEmail.EsaPosterPdfEn;
-        if (await employees.GetSigningBundleAsync(Token, cancellationToken) is { JurisdictionCode: "ON" } link)
+        // Roadmap 103: in Québec the same address records the first open of the CNESST rights page ("Your rights").
+        if (await employees.GetSigningBundleAsync(Token, cancellationToken) is { } link)
+        {
+            if (link.JurisdictionCode == "QC") url = NewHirePackEmail.QuebecRightsUrl;
             await newHires.PosterOpenedAsync(link.TenantId, link.EmployeeId, cancellationToken);
+            await NewHireDoneEmail.NotifyAsync(HttpContext, newHires, outbox, t, link, cancellationToken);
+        }
         return Redirect(url);
     }
 
@@ -195,7 +214,7 @@ public class SignModel(
     /// French reader; opened through <see cref="OnGetPosterAsync"/>) or the CNESST page (information, not a required step).</summary>
     public IReadOnlyList<(string Label, string Url)> Rights => Link is { } link && link.ShowsRights(OntarioClock.Today)
         ? link.JurisdictionCode == "QC"
-            ? [(t["SignRightsCnesst"].Value, NewHirePackEmail.QuebecRightsUrl)]
+            ? [(t["SignRightsCnesst"].Value, ReceiptUrl("Poster") + "&doc=cnesst")]
             : NewHirePackEmail.EsaPosters(Culture).Select(p => (t["PackEmailPosterPdf_" + p.Language].Value, ReceiptUrl("Poster") + "&doc=" + p.Language)).ToList()
         : [];
 

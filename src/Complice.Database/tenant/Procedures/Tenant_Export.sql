@@ -57,4 +57,7 @@ BEGIN
     FROM [tenant].[ContractSignature] g
     LEFT JOIN [auth].[ContractToken] t ON t.[ContractTokenId] = g.[ContractTokenId] AND t.[TenantId] = @TenantId
     WHERE g.[TenantId] = @TenantId ORDER BY g.[ContractSignatureId];
+    -- Contractors and their documents, removed ones included (roadmap #101): the users' ids are in team.csv.
+    SELECT * FROM [tenant].[Contractor] WHERE [TenantId] = @TenantId ORDER BY [ContractorId];
+    SELECT * FROM [tenant].[ContractorDocument] WHERE [TenantId] = @TenantId ORDER BY [ContractorDocumentId];
 END;

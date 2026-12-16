@@ -110,6 +110,8 @@ public class ProvinceWordingTests
         "PackEmailPosterText", "PrGovSourceOnHarassment", "PrGovSourceOnTraining",
         // NH-03, NH-04: the Ontario poster step on the person's page, the printed set and the signing page (Ontario businesses only).
         "NewHireStepHint_esa_poster", "PersonSheetPoster", "SignRightsText",
+        // Roadmap 103: the "Your rights" step of a new hire's checklist in Ontario (Québec has its own text, SignRightsTextQuebec).
+        "PackRightsWhy",
     ];
 
     private static string Resources()

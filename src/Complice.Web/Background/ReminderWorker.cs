@@ -13,12 +13,15 @@ namespace Complice.Web.Background;
 /// never twice for a version (ops.PolicyUpdateEmail_Record).
 /// Then the automatic reminders to staff (roadmap #87, slice G): 3 and 7 days after a signing link was emailed, only on
 /// weekdays between 9:00 and 17:00 in Toronto (StaffReminderSchedule); tenant.StaffReminder_Send never sends one twice.
+/// And the subcontractor document reminders (roadmap #101): one email per business 14 days before a document expires,
+/// never twice for a document (ops.SubcontractorReminder_Record).
 /// </summary>
 public sealed class ReminderWorker(
     ReminderData reminders, ReminderService service, Complice.Core.Billing.TrialEmailData trialEmails, TrialEmailService trial,
     Complice.Core.Policies.PolicyUpdateEmailData policyUpdates, PolicyUpdateEmailService policyUpdate,
     StaffReminderData staffReminders, StaffReminderService staffReminder,
     Complice.Core.Contracts.ContractData contracts, Complice.Web.Signing.ContractCompletion contractReminder,
+    Complice.Core.Subcontractors.SubcontractorData subcontractors, SubcontractorReminderService subcontractorReminder,
     ILogger<ReminderWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
@@ -72,6 +75,7 @@ public sealed class ReminderWorker(
 
         await SendTrialEmailsAsync(cancellationToken);
         await SendPolicyUpdatesAsync(cancellationToken);
+        await SendSubcontractorRemindersAsync(cancellationToken);
         if (StaffReminderSchedule.IsSendingTime(OntarioClock.Now))
         {
             await SendStaffRemindersAsync(cancellationToken);
@@ -130,6 +134,33 @@ public sealed class ReminderWorker(
             catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
             {
                 logger.LogError(ex, "Staff reminders for business {TenantId} failed; they will be tried again at the next run.", business.Key);
+            }
+        }
+    }
+
+    private async Task SendSubcontractorRemindersAsync(CancellationToken cancellationToken)
+    {
+        IReadOnlyList<int> due;
+        try
+        {
+            due = await subcontractors.ListRemindersDueAsync(cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            logger.LogError(ex, "Could not list the businesses due for a subcontractor reminder; trying again at the next run.");
+            return;
+        }
+
+        foreach (var tenantId in due)
+        {
+            try
+            {
+                if (await subcontractorReminder.RunAsync(tenantId, cancellationToken: cancellationToken) is > 0 and var queued)
+                    logger.LogInformation("Subcontractor reminder for business {TenantId}: {Queued} email(s).", tenantId, queued);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                logger.LogError(ex, "Subcontractor reminder for business {TenantId} failed; it will be tried again at the next run.", tenantId);
             }
         }
     }

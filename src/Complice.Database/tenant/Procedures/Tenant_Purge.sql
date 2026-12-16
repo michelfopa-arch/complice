@@ -24,6 +24,9 @@ BEGIN
     DELETE FROM [ops].[TrialEmail] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[PolicyUpdateEmail] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[TrialExtension] WHERE [TenantId] = @TenantId;
+    DELETE FROM [ops].[ContractorReminder] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[ContractorDocument] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[Contractor] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[KeyPerson] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId;

@@ -83,11 +83,13 @@
                         @* Roadmap #102: from 1200 px the business's documents (policies, contracts) sit under one "Documents" menu,
                            so the row still fits on a 1280 laptop in French; in the folded menu they are listed like the others. *@
                         <li class="nav-item dropdown documents-menu">
-                            <button type="button" class="btn btn-link nav-link dropdown-toggle d-none d-xl-flex @(Current("/App/Policies", "/App/Policy", "/App/PolicyDocument", "/App/OwnPolicy", "/App/PolicyUpdate", "/App/Contracts", "/App/Contract", "/App/ContractSign") is null ? "" : "active")"
+                            <button type="button" class="btn btn-link nav-link dropdown-toggle d-none d-xl-flex @(Current("/App/Policies", "/App/Policy", "/App/PolicyDocument", "/App/OwnPolicy", "/App/PolicyUpdate", "/App/Contracts", "/App/Contract", "/App/ContractSign", "/App/Subcontractors") is null ? "" : "active")"
                                     id="documents-menu" data-bs-toggle="dropdown" aria-expanded="false"><icon name="folder2" />@T["NavDocumentsMenu"]</button>
                             <ul class="dropdown-menu" aria-labelledby="documents-menu">
                                 <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Policies")" asp-page="/App/Policies" asp-route-culture="@language"><icon name="file-earmark-text" />@T["NavPolicies"]</a></li>
                                 <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Contracts")" asp-page="/App/Contracts" asp-route-culture="@language" data-nav-contracts><icon name="file-earmark-check" />@T["NavContracts"]</a></li>
+                                @* Roadmap #101 and #102: subcontractors' documents join the business's documents here (in the folded menu, listed like the others). *@
+                                <li><a class="nav-link dropdown-item" aria-current="@Current("/App/Subcontractors")" asp-page="/App/Subcontractors" asp-route-culture="@language"><icon name="truck" />@T["NavSubcontractors"]</a></li>
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link" aria-current="@Current("/App/Employees")" asp-page="/App/Employees" asp-route-culture="@language"><icon name="people" />@T["NavEmployees"]</a></li>
@@ -177,6 +179,8 @@
                 <a class="text-muted footer-link" asp-page="/Partners/SupportOrganizations" asp-route-culture="@language">@T["FooterSupportNetworks"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Terms" asp-route-culture="@language">@T["LegalTermsTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Privacy" asp-route-culture="@language">@T["LegalPrivacyTitle"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Legal/InformationSecurity" asp-route-culture="@language">@T["LegalSecurityTitle"]</a> ·
+                <a class="text-muted footer-link" asp-page="/Legal/DataRetention" asp-route-culture="@language">@T["LegalRetentionTitle"]</a> ·
                 <a class="text-muted footer-link" asp-page="/Legal/Disclaimer" asp-route-culture="@language">@T["LegalDisclaimerTitle"]</a>
             </span>
         </div>

@@ -81,6 +81,7 @@ $settings = @{
     Storage__LocalRoot                   = $files
     RateLimits__RequestsPerMinute        = "10000"
     RateLimits__SignInPerMinute          = "1000"
+    RateLimits__ToolsPerMinute           = "1000"
     Authentication__Google__ClientId     = " "
     Authentication__Microsoft__ClientId  = " "
 }

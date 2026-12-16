@@ -42,8 +42,8 @@ param(
     [int]$MonthlyBudget = 50,
     [string]$SupportEmail,     # contact-form notices; default: the current setting, else -AlertEmail
     [string]$OperatorEmail,    # the admin sign-in address (Operator:Emails); default: the current setting, else -AlertEmail
-    [string]$OperatorName,     # Legal:OperatorName on the legal pages; kept when not given
-    [string]$MailingAddress,   # Newsletter:MailingAddress (CASL); the newsletter stays off until it is set
+    [string]$OperatorName,     # Legal:OperatorName, only in the terms' "Who we are" line (per province: app setting Legal__OperatorNames__QC/ON); kept when not given
+    [string]$MailingAddress,   # Newsletter:MailingAddress (CASL): only in newsletter and tool-result emails, never on the pages; both stay off until it is set
     [switch]$LegalReviewed,    # Legal:Reviewed=true once the lawyer has reviewed the texts
     [switch]$Public            # launch: lets search engines list the site
 )
