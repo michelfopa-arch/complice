@@ -302,3 +302,10 @@ checker before anything is built.
   original fingerprint kept), limits about 10 MB and 30 pages. Avoid iText (AGPL unless paid). Size: 2 or 3 slices,
   like the certificate work: (1) upload, viewer, initials, final page, statuses; (2) create your signature,
   countersign, certificate, binder; (3) tricky PDFs and the 6-digit code.
+- Unsupported PDFs: checked at upload, before anything is sent, with the preview showing exactly what the employee
+  will see. Refused, each with one clear action: not a PDF (how to save as PDF from Word, Google Docs, Pages);
+  password-protected; over the limit (size or pages, with a tip); damaged; already digitally signed (initials would
+  break it; upload the unsigned version); dynamic Adobe forms (print to PDF). Warnings that still go ahead: scanned
+  pages (band below the page), no free corner, fill-in fields locked at sending, Québec English-only check. An "I'm
+  stuck" link to the help page for that case, and support sees which check failed. Refusals counted by type (counts
+  only) to decide what to support next.
