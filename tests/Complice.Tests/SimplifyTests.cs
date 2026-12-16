@@ -98,4 +98,15 @@ public class SimplifyTests
         Assert.Equal("See your policy", English["SignListTitleOne"]);
         Assert.Equal("Voir votre politique", French["SignListTitleOne"]);
     }
+
+    /// <summary>B4: once a policy is adopted, the signatures tile says nobody is there to sign, not "No policy adopted yet".</summary>
+    [Fact]
+    public void B4_the_signatures_tile_knows_a_policy_is_adopted()
+    {
+        var page = Web("Pages", "App", "Index.cshtml");
+        Assert.True(page.IndexOf("Model.AdoptedPolicies > 0", StringComparison.Ordinal) < page.IndexOf("T[\"SignaturesKpiNone\"]", StringComparison.Ordinal));
+        Assert.Contains("T[\"SignaturesKpiNoStaff\"]", page);
+        Assert.Contains("AdoptedPolicies = adopted.Count;", Web("Pages", "App", "Index.cshtml.cs"));
+        Assert.Equal("No employees yet", English["SignaturesKpiNoStaff"]);
+    }
 }

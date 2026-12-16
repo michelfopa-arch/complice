@@ -489,6 +489,9 @@
   <data name="SignaturesKpiNone" xml:space="preserve">
     <value>Aucune politique adoptée pour l'instant</value>
   </data>
+  <data name="SignaturesKpiNoStaff" xml:space="preserve">
+    <value>Aucun membre du personnel pour l'instant</value>
+  </data>
   <data name="SignEmailButton" xml:space="preserve">
     <value>Lire et signer</value>
   </data>

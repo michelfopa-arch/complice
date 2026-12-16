@@ -192,6 +192,12 @@ else
                     <div class="small text-muted" data-signatures-progress>@T["SignaturesProgress", Model.Signatures.Signed, Model.Signatures.Expected, Model.PeopleToSign]</div>
                     <a asp-page="/App/Unsigned" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
                 }
+                else if (Model.AdoptedPolicies > 0)
+                {
+                    @* B4 (simplify 2026-12-16): a policy is adopted, nobody to sign it yet. *@
+                    <div class="fs-5" data-signatures-no-staff>@T["SignaturesKpiNoStaff"]</div>
+                    <a asp-page="/App/Employees" asp-route-culture="@culture" class="small">@T["AddEmployeesLink"]</a>
+                }
                 else
                 {
                     <div class="fs-5">@T["SignaturesKpiNone"]</div>
