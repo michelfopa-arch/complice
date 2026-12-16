@@ -266,3 +266,20 @@ checker before anything is built.
     email); "I have a question" sends a message to the owner, no editing in Complice; no email: QR on the owner's
     tablet with the device line on the certificate.
   - Left out on purpose: drawing, dragging fields, editing the contract in Complice.
+- Compared with DocuSign and SignWell: they win on fields anywhere, many signers, identity checks, the
+  Adobe-recognised seal, templates and bulk send; we win on contract + policies + training in one link, proof in the
+  inspection binder and journal, Québec French and the Charter check, included in the plan. Don't compete on general
+  e-signature; win on signing within onboarding.
+- Their APIs (from memory, prices to check): DocuSign (complete, best known, costly per envelope at small volume);
+  SignWell (simple, cheaper, made for embedding); Dropbox Sign and Adobe Acrobat Sign (in between); Notarius /
+  ConsignO (Québec, certificate-based signatures used by Québec professionals, stronger legal weight, data in
+  Canada, harder to integrate). Calling them means a cost per contract (we pay and charge, or the owner connects
+  their own account), Law 25 transfers if documents are stored in the US (some offer Canadian storage, DocuSign from
+  memory), proof split between their audit trail and our journal (fetch their signed PDF and certificate into the
+  binder), and a different screen in the middle of our one-link checklist.
+- Order: (1) our simple flow, included; (2) close the gap cheaply: a 6-digit code emailed (later by text) before
+  signing, recorded on the certificate, then the Adobe-recognised seal; (3) "Already using DocuSign or SignWell?
+  Connect it": send through the owner's own account, bring the signed PDF and certificate back into the binder;
+  (4) Notarius for Québec later if pilots or accountants ask.
+- Message: "Use DocuSign for your sales contracts. Use Complice for everything your employees sign, all in one link,
+  with the proof ready for an inspector."
