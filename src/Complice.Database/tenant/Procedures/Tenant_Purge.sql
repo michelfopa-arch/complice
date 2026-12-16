@@ -33,6 +33,12 @@ BEGIN
     DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
+    -- Contracts (roadmap #102): proof rows, then the links they point to, then the copies and the contracts.
+    DELETE FROM [tenant].[ContractInitial] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[ContractSignature] WHERE [TenantId] = @TenantId;
+    DELETE FROM [auth].[ContractToken] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[ContractSigner] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[Contract] WHERE [TenantId] = @TenantId;
     -- After Acknowledgment, which points to the link used (roadmap #87).
     DELETE FROM [auth].[SigningToken] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;

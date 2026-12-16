@@ -1,0 +1,102 @@
+@page
+@model Complice.Web.Pages.App.ContractsModel
+@using Complice.Core.Contracts
+@{
+    ViewData["Title"] = T["ContractsTitle"];
+    var culture = Model.Culture;
+}
+
+<h1 class="h3">@T["ContractsTitle"]</h1>
+<p class="text-muted">@T["ContractsIntro"]</p>
+@* Roadmap #102: never a word about what the contract says. *@
+<div class="alert alert-info small" data-own-document>@T["ContractOwnDocument"]</div>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+@if (Model.Contracts.Count > 0)
+{
+    <div class="list-group mb-4" data-contract-list>
+        @foreach (var contract in Model.Contracts)
+        {
+            <a class="list-group-item list-group-item-action py-3" asp-page="/App/Contract" asp-route-culture="@culture" asp-route-id="@contract.ContractId" data-contract="@contract.ContractId">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <span class="fw-semibold">@contract.Title</span>
+                    <span class="small" data-contract-count>@T["ContractSignedCount", contract.Completed, contract.Signers]</span>
+                </div>
+                <div class="small text-muted">
+                    @T["ContractListFacts", contract.PageCount, OntarioClock.FromUtc(contract.CreatedUtc).ToLongText()]
+                    @if (contract.WaitingEmployer > 0)
+                    {
+                        <span class="badge text-bg-warning ms-1" data-waiting-you>@T["ContractWaitingYouCount", contract.WaitingEmployer]</span>
+                    }
+                    @if (contract.ArchivedUtc is not null)
+                    {
+                        <span class="badge text-bg-secondary ms-1">@T["ContractArchivedBadge"]</span>
+                    }
+                </div>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <p class="mb-4" data-no-contracts>@T["ContractsNone"]</p>
+}
+<p class="small mb-4">
+    @if (Model.ShowArchived)
+    {
+        <a asp-page="/App/Contracts" asp-route-culture="@culture">@T["ContractsHideArchived"]</a>
+    }
+    else
+    {
+        <a asp-page="/App/Contracts" asp-route-culture="@culture" asp-route-archived="true">@T["ContractsShowArchived"]</a>
+    }
+</p>
+
+@if (Model.CanManage)
+{
+    <h2 class="h5" id="upload">@T["ContractUploadTitle"]</h2>
+    @if (!Model.HasPaidFeatures)
+    {
+        <div class="alert alert-warning" data-plan-required>@T["PlanRequiredContracts"] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["NavBilling"]</a></div>
+    }
+    <form method="post" enctype="multipart/form-data" class="border rounded p-3 bg-white" data-contract-upload>
+        <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">@T["ContractTitleLabel"]</label>
+            <input asp-for="Title" class="form-control" maxlength="200" />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">@T["ContractDescriptionLabel"] <span class="text-muted small">@T["Optional"]</span></label>
+            <textarea asp-for="Description" class="form-control" rows="2" maxlength="1000"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Pdf" class="form-label">@T["ContractFileLabel"]</label>
+            <input asp-for="Pdf" type="file" class="form-control" accept="@ContractPdf.Accept" />
+            <div class="form-text">@T["ContractFileHint", ContractPdf.MaxBytes / 1024 / 1024, ContractPdf.MaxPages]</div>
+            <span asp-validation-for="Pdf" class="text-danger small d-block" data-upload-error></span>
+        </div>
+        <fieldset class="mb-3">
+            <legend class="form-label fs-6">@T["ContractSignersLabel"]</legend>
+            @if (Model.Staff.Count == 0)
+            {
+                <p class="small">@T["ContractNoStaff"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["NavEmployees"]</a></p>
+            }
+            @foreach (var person in Model.Staff)
+            {
+                var id = $"signer-{person.EmployeeId}";
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="EmployeeIds" id="@id" value="@person.EmployeeId" checked="@Model.EmployeeIds.Contains(person.EmployeeId)" />
+                    <label class="form-check-label" for="@id">@person.FullName <span class="small text-muted">@(person.Email ?? T["ContractNoEmail"].Value)</span></label>
+                </div>
+            }
+            <span asp-validation-for="EmployeeIds" class="text-danger small d-block"></span>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">@T["ContractUploadButton"]</button>
+        <p class="small text-muted mt-2 mb-0">@T["ContractUploadNote"]</p>
+    </form>
+}

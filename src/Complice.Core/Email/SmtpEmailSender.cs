@@ -16,6 +16,8 @@ public sealed class SmtpEmailSender(SmtpOptions options, string from) : IEmailSe
         var sender = new MailAddress(message.From ?? from, message.FromName, System.Text.Encoding.UTF8);
         using var mail = new MailMessage(sender, new MailAddress(message.To)) { Subject = message.Subject, Body = message.TextBody };
         mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, null, MediaTypeNames.Text.Html));
+        if (message.Attachment is { } file)
+            mail.Attachments.Add(new Attachment(new MemoryStream(file.Content), file.Name, file.ContentType));
         if (message.ListUnsubscribeUrl is not null)
         {
             mail.Headers.Add("List-Unsubscribe", $"<{message.ListUnsubscribeUrl}>");

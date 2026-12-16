@@ -23,6 +23,11 @@ CREATE TABLE [ops].[EmailOutbox]
     -- NH-07: the business an email to its staff is sent for; the sender name reads "{FromName} via Complice" where the
     -- provider allows it (File and Smtp; Azure Communication Services uses the name set on the sender address). NULL: Complice.
     [FromName] NVARCHAR(200) NULL,
+    -- Roadmap #102: one file attached from the file store (a signed contract to keep), read when the email is sent.
+    -- AttachmentFileKey is a relative key (AD-8); the file stays in the business's storage, never in this table.
+    [AttachmentFileKey]     NVARCHAR(400) NULL,
+    [AttachmentName]        NVARCHAR(200) NULL,
+    [AttachmentContentType] VARCHAR(100)  NULL,
     CONSTRAINT [PK_EmailOutbox] PRIMARY KEY CLUSTERED ([EmailOutboxId]),
     CONSTRAINT [CK_EmailOutbox_Status] CHECK ([Status] IN ('P', 'C', 'S', 'F'))
 );

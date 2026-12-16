@@ -27,6 +27,7 @@ public sealed class FileEmailSender : IEmailSender
     public async Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
         var boundary = "complice-" + Guid.NewGuid().ToString("N");
+        var mixed = "complice-mixed-" + Guid.NewGuid().ToString("N");
         var eml = new StringBuilder()
             .AppendLine($"From: {FromHeader(message.FromName, message.From ?? _from)}")
             .AppendLine($"To: {message.To}")
@@ -34,6 +35,8 @@ public sealed class FileEmailSender : IEmailSender
             .AppendLine($"Date: {DateTimeOffset.UtcNow:R}")
             .Append(message.ListUnsubscribeUrl is null ? "" : $"List-Unsubscribe: <{message.ListUnsubscribeUrl}>\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n")
             .AppendLine("MIME-Version: 1.0")
+            // Roadmap #102: with a file, the text and HTML parts go inside a multipart/mixed message with the file.
+            .Append(message.Attachment is null ? "" : $"Content-Type: multipart/mixed; boundary=\"{mixed}\"\r\n\r\n--{mixed}\r\n")
             .AppendLine($"Content-Type: multipart/alternative; boundary=\"{boundary}\"")
             .AppendLine()
             .AppendLine($"--{boundary}")
@@ -45,6 +48,10 @@ public sealed class FileEmailSender : IEmailSender
             .AppendLine()
             .AppendLine(message.HtmlBody)
             .AppendLine($"--{boundary}--")
+            .Append(message.Attachment is not { } file ? "" :
+                $"--{mixed}\r\nContent-Type: {file.ContentType}\r\nContent-Transfer-Encoding: base64\r\n"
+                + $"Content-Disposition: attachment; filename=\"{file.Name.Replace("\"", "")}\"\r\n\r\n"
+                + Convert.ToBase64String(file.Content, Base64FormattingOptions.InsertLineBreaks) + $"\r\n--{mixed}--\r\n")
             .ToString();
 
         var path = Path.Combine(_folder, $"{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.eml");

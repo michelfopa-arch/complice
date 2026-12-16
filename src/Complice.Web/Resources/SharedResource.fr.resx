@@ -6171,7 +6171,7 @@
     <value>Vos politiques nomment souvent les mêmes personnes. Nommez-les ici une seule fois, et chaque formulaire de politique est rempli à partir de ces renseignements.</value>
   </data>
   <data name="UgKeyPeopleStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavPolicies]] dans le menu, puis sur [[KeyPeopleLink]] en haut de la liste.</value>
+    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavPolicies]] (sur un téléphone, dans le menu), puis sur [[KeyPeopleLink]] en haut de la liste.</value>
   </data>
   <data name="UgKeyPeopleStep2" xml:space="preserve">
     <value>Sous [[KeyPersonRole_signer]], tapez le [[KeyPeopleName]] et le [[KeyPeoplePosition]]. Choisissez un poste dans la liste : il remplit les deux langues. Ou écrivez le vôtre, puis donnez-le dans l'autre langue dans la case en dessous, ou cochez [[KeyPeopleSameInBothLanguages]].</value>
@@ -6213,7 +6213,7 @@
     <value>Adopter une politique remplit un modèle avec vos réponses et indique que son obligation est faite.</value>
   </data>
   <data name="UgPolicyStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavPolicies]] dans le menu. Les politiques marquées [[PolicyRequired]] viennent en premier.</value>
+    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavPolicies]] (sur un téléphone, dans le menu). Les politiques marquées [[PolicyRequired]] viennent en premier.</value>
   </data>
   <data name="UgPolicyStep2" xml:space="preserve">
     <value>Cliquez sur [[PolicyFillIn]] à côté d'une politique.</value>
@@ -6333,7 +6333,7 @@
     <value>Une politique à la fois reste possible : sur la page d'une politique, ouvrez [[OtherWaysToSign]] sous un nom, ou cliquez sur [[SignOffSheetAll]]. Consignée par erreur? Sur la page de la politique, cliquez sur [[PaperSignatureRemove]].</value>
   </data>
   <data name="UgNoEmailNext" xml:space="preserve">
-    <value>Laissez ensuite Complice vous rappeler ce qui est à faire.</value>
+    <value>Faites ensuite signer vos propres contrats.</value>
   </data>
   <data name="UgNoEmailShot1" xml:space="preserve">
     <value>Un seul lien et un code QR pour toutes les politiques qu'une personne doit signer.</value>
@@ -6970,6 +6970,561 @@
   </data>
   <data name="StaffRemindersTurnedOn" xml:space="preserve">
     <value>Les rappels automatiques au personnel sont activés.</value>
+  </data>
+  <data name="NavDocumentsMenu" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="NavContracts" xml:space="preserve">
+    <value>Contrats</value>
+  </data>
+  <data name="ContractsTitle" xml:space="preserve">
+    <value>Contrats</value>
+  </data>
+  <data name="ContractsIntro" xml:space="preserve">
+    <value>Faites signer vos propres contrats par votre personnel : téléversez le PDF et choisissez qui signe. Chaque personne appose ses initiales sur chaque page et signe à partir d'un lien, puis vous contresignez, et les deux parties reçoivent la copie signée.</value>
+  </data>
+  <data name="ContractOwnDocument" xml:space="preserve">
+    <value>Ce document est le vôtre. Complice n'en examine pas le contenu et ne le commente pas. Il consigne qui a signé quel fichier exact, et quand.</value>
+  </data>
+  <data name="ContractSignedCount" xml:space="preserve">
+    <value>{0} sur {1} signés par toutes les parties</value>
+  </data>
+  <data name="ContractListFacts" xml:space="preserve">
+    <value>{0} pages · téléversé le {1}</value>
+  </data>
+  <data name="ContractWaitingYouCount" xml:space="preserve">
+    <value>{0} en attente de votre contresignature</value>
+  </data>
+  <data name="ContractArchivedBadge" xml:space="preserve">
+    <value>Archivé</value>
+  </data>
+  <data name="ContractsNone" xml:space="preserve">
+    <value>Aucun contrat pour l'instant. Téléversez le premier ci-dessous.</value>
+  </data>
+  <data name="ContractsShowArchived" xml:space="preserve">
+    <value>Afficher les contrats archivés</value>
+  </data>
+  <data name="ContractsHideArchived" xml:space="preserve">
+    <value>Masquer les contrats archivés</value>
+  </data>
+  <data name="ContractUploadTitle" xml:space="preserve">
+    <value>Téléverser un contrat</value>
+  </data>
+  <data name="PlanRequiredContracts" xml:space="preserve">
+    <value>Les contrats à signer font partie des forfaits payants.</value>
+  </data>
+  <data name="ContractTitleLabel" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="ContractDescriptionLabel" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="ContractFileLabel" xml:space="preserve">
+    <value>Contrat (PDF)</value>
+  </data>
+  <data name="ContractFileHint" xml:space="preserve">
+    <value>PDF seulement, jusqu'à {0} Mo et {1} pages. Un fichier Word? Enregistrez-le en PDF dans Word (Fichier, Enregistrer sous, PDF) et importez le PDF.</value>
+  </data>
+  <data name="ContractSignersLabel" xml:space="preserve">
+    <value>Qui le signe</value>
+  </data>
+  <data name="ContractNoStaff" xml:space="preserve">
+    <value>Ajoutez d'abord votre personnel.</value>
+  </data>
+  <data name="ContractNoEmail" xml:space="preserve">
+    <value>aucune adresse courriel</value>
+  </data>
+  <data name="ContractUploadButton" xml:space="preserve">
+    <value>Téléverser le contrat</value>
+  </data>
+  <data name="ContractUploadNote" xml:space="preserve">
+    <value>Complice garde le fichier tel que téléversé, avec son empreinte (SHA-256). Chaque personne reçoit sa propre copie à signer.</value>
+  </data>
+  <data name="ContractTitleRequired" xml:space="preserve">
+    <value>Entrez un titre.</value>
+  </data>
+  <data name="ContractTitleTooLong" xml:space="preserve">
+    <value>Le titre est trop long ({0} caractères au plus).</value>
+  </data>
+  <data name="ContractDescriptionTooLong" xml:space="preserve">
+    <value>La description est trop longue ({0} caractères au plus).</value>
+  </data>
+  <data name="ContractSignersRequired" xml:space="preserve">
+    <value>Choisissez au moins une personne qui signe.</value>
+  </data>
+  <data name="ContractUploaded" xml:space="preserve">
+    <value>Contrat téléversé. Envoyez les liens aux personnes qui le signent.</value>
+  </data>
+  <data name="ContractUpload_Empty" xml:space="preserve">
+    <value>Choisissez le fichier PDF du contrat.</value>
+  </data>
+  <data name="ContractUpload_WordFile" xml:space="preserve">
+    <value>C'est un fichier Word. Enregistrez-le en PDF dans Word (Fichier, Enregistrer sous, PDF) et importez le PDF.</value>
+  </data>
+  <data name="ContractUpload_NotPdf" xml:space="preserve">
+    <value>Ce fichier n'est pas un PDF. Seuls les fichiers PDF peuvent être signés.</value>
+  </data>
+  <data name="ContractUpload_TooLarge" xml:space="preserve">
+    <value>Ce fichier dépasse 10 Mo. Enregistrez un PDF plus léger (par exemple avec des images plus petites) et réessayez.</value>
+  </data>
+  <data name="ContractUpload_Encrypted" xml:space="preserve">
+    <value>Ce PDF est protégé par un mot de passe ou chiffré. Enregistrez une copie sans protection et importez-la.</value>
+  </data>
+  <data name="ContractUpload_TooManyPages" xml:space="preserve">
+    <value>Ce PDF compte plus de 50 pages. Divisez-le en documents plus courts.</value>
+  </data>
+  <data name="ContractUpload_Unreadable" xml:space="preserve">
+    <value>Ce PDF ne peut pas être lu. Enregistrez-le de nouveau en PDF et importez le nouveau fichier.</value>
+  </data>
+  <data name="ContractWhen" xml:space="preserve">
+    <value>{0} à {1}</value>
+  </data>
+  <data name="ContractsBack" xml:space="preserve">
+    <value>Tous les contrats</value>
+  </data>
+  <data name="ContractArchivedOn" xml:space="preserve">
+    <value>Archivé le {0}. Ses traces et ses copies signées sont conservées.</value>
+  </data>
+  <data name="ContractUploadedBy" xml:space="preserve">
+    <value>Téléversé le {0} par {1}</value>
+  </data>
+  <data name="ContractFileFacts" xml:space="preserve">
+    <value>{0} pages · {1}</value>
+  </data>
+  <data name="ContractFingerprint" xml:space="preserve">
+    <value>Empreinte de l'original (SHA-256)</value>
+  </data>
+  <data name="ContractDownloadPdf" xml:space="preserve">
+    <value>Ouvrir le PDF</value>
+  </data>
+  <data name="ContractSendLinks" xml:space="preserve">
+    <value>Envoyer les liens par courriel</value>
+  </data>
+  <data name="ContractSendLinksHint" xml:space="preserve">
+    <value>À chaque personne qui n'a pas encore signé et qui a une adresse courriel : {0}.</value>
+  </data>
+  <data name="ContractTurn_WaitingForPerson" xml:space="preserve">
+    <value>En attente de {0}</value>
+  </data>
+  <data name="ContractTurn_WaitingForEmployer" xml:space="preserve">
+    <value>En attente de votre contresignature</value>
+  </data>
+  <data name="ContractTurn_Signed" xml:space="preserve">
+    <value>Signé par toutes les parties</value>
+  </data>
+  <data name="ContractPartyPerson" xml:space="preserve">
+    <value>Personne</value>
+  </data>
+  <data name="ContractPartyEmployer" xml:space="preserve">
+    <value>Contresignature</value>
+  </data>
+  <data name="ContractSignedBy" xml:space="preserve">
+    <value>signé par {0}, {1} ({2})</value>
+  </data>
+  <data name="ContractSignatureAlt" xml:space="preserve">
+    <value>Signature de {0}</value>
+  </data>
+  <data name="ContractPagesInitialled" xml:space="preserve">
+    <value>initiales sur {0} pages sur {1}</value>
+  </data>
+  <data name="ContractLinkShownOn" xml:space="preserve">
+    <value>lien affiché le {0}</value>
+  </data>
+  <data name="ContractLinkEmailedOn" xml:space="preserve">
+    <value>lien envoyé par courriel le {0}</value>
+  </data>
+  <data name="ContractNotYet" xml:space="preserve">
+    <value>pas encore</value>
+  </data>
+  <data name="ContractSignedCopyFingerprint" xml:space="preserve">
+    <value>Empreinte de la copie signée (SHA-256)</value>
+  </data>
+  <data name="ContractShowLink" xml:space="preserve">
+    <value>Afficher un lien ou un code QR</value>
+  </data>
+  <data name="ContractArchiveHint" xml:space="preserve">
+    <value>L'archivage retire le contrat de la liste et arrête ses liens et ses rappels. Les signatures et les copies signées sont conservées.</value>
+  </data>
+  <data name="ContractArchiveButton" xml:space="preserve">
+    <value>Archiver ce contrat</value>
+  </data>
+  <data name="ContractLinksSent" xml:space="preserve">
+    <value>Liens envoyés par courriel : {0}.</value>
+  </data>
+  <data name="ContractArchived" xml:space="preserve">
+    <value>« {0} » archivé.</value>
+  </data>
+  <data name="ContractBackTo" xml:space="preserve">
+    <value>Retour à « {0} »</value>
+  </data>
+  <data name="ContractCountersignTitle" xml:space="preserve">
+    <value>Contresigner</value>
+  </data>
+  <data name="ContractCountersignIntro" xml:space="preserve">
+    <value>{0} a signé le {1}. Apposez vos initiales sur chaque page et signez de la même façon pour terminer le contrat.</value>
+  </data>
+  <data name="ContractCountersigned" xml:space="preserve">
+    <value>Contresigné. La copie signée est prête et est envoyée par courriel aux deux parties ({0} et vous).</value>
+  </data>
+  <data name="ContractPageOf" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="ContractInitialProgress" xml:space="preserve">
+    <value>Initiales sur {0} pages sur {1}</value>
+  </data>
+  <data name="ContractInitialsFirst" xml:space="preserve">
+    <value>Préparez d'abord vos initiales (étape 1).</value>
+  </data>
+  <data name="ContractScrollToInitial" xml:space="preserve">
+    <value>Lisez d'abord la page jusqu'en bas.</value>
+  </data>
+  <data name="ContractInitialFailed" xml:space="preserve">
+    <value>Non enregistré. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="ContractNeedsScript" xml:space="preserve">
+    <value>Cette page a besoin de JavaScript pour afficher le document page par page. Vous pouvez quand même ouvrir le PDF ci-dessus.</value>
+  </data>
+  <data name="ContractRenderFailed" xml:space="preserve">
+    <value>Le document ne peut pas être affiché ici. Ouvrez le PDF ci-dessus pour le lire.</value>
+  </data>
+  <data name="ContractStepInitials" xml:space="preserve">
+    <value>Préparez vos initiales, dessinées ou tapées.</value>
+  </data>
+  <data name="ContractStepPages" xml:space="preserve">
+    <value>Lisez chacune des {0} pages et cliquez sur « J'appose mes initiales sur cette page » sous chacune.</value>
+  </data>
+  <data name="ContractStepSign" xml:space="preserve">
+    <value>Signez en bas.</value>
+  </data>
+  <data name="ContractStepCountersign" xml:space="preserve">
+    <value>Contresignez en bas.</value>
+  </data>
+  <data name="ContractInitialsTitle" xml:space="preserve">
+    <value>1. Vos initiales</value>
+  </data>
+  <data name="ContractInitialsHint" xml:space="preserve">
+    <value>Dessinez vos initiales dans le cadre avec le doigt, une souris ou un stylet, ou tapez-les. Elles sont placées dans la marge de chaque page où vous les apposez.</value>
+  </data>
+  <data name="ContractMethodLegend" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="ContractMethodDraw" xml:space="preserve">
+    <value>Dessiner</value>
+  </data>
+  <data name="ContractMethodType" xml:space="preserve">
+    <value>Taper</value>
+  </data>
+  <data name="ContractInitialsPadLabel" xml:space="preserve">
+    <value>Cadre pour dessiner vos initiales</value>
+  </data>
+  <data name="ContractClear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="ContractInitialsTextLabel" xml:space="preserve">
+    <value>Vos initiales</value>
+  </data>
+  <data name="ContractInitialsUse" xml:space="preserve">
+    <value>Utiliser ces initiales</value>
+  </data>
+  <data name="ContractInitialsReady" xml:space="preserve">
+    <value>Vos initiales sont prêtes. Apposez-les sur chaque page ci-dessous.</value>
+  </data>
+  <data name="ContractInitialsAlt" xml:space="preserve">
+    <value>Vos initiales</value>
+  </data>
+  <data name="ContractInitialsChange" xml:space="preserve">
+    <value>Changer mes initiales</value>
+  </data>
+  <data name="ContractPageLoading" xml:space="preserve">
+    <value>Chargement de la page {0} sur {1}…</value>
+  </data>
+  <data name="ContractPageInitialled" xml:space="preserve">
+    <value>Initiales apposées</value>
+  </data>
+  <data name="ContractInitialThisPage" xml:space="preserve">
+    <value>J'appose mes initiales sur cette page</value>
+  </data>
+  <data name="ContractSignTitle" xml:space="preserve">
+    <value>3. Votre signature</value>
+  </data>
+  <data name="ContractSignAfterPages" xml:space="preserve">
+    <value>Vous pourrez signer quand chaque page portera vos initiales.</value>
+  </data>
+  <data name="ContractSignatureMethod" xml:space="preserve">
+    <value>Votre signature</value>
+  </data>
+  <data name="ContractSignaturePadLabel" xml:space="preserve">
+    <value>Cadre pour dessiner votre signature</value>
+  </data>
+  <data name="ContractTypedNote" xml:space="preserve">
+    <value>Votre nom tapé ci-dessous sert de signature.</value>
+  </data>
+  <data name="ContractConfirmLabel" xml:space="preserve">
+    <value>J'ai lu ce document et je le signe.</value>
+  </data>
+  <data name="ContractConfirmRequired" xml:space="preserve">
+    <value>Cochez la case pour confirmer que vous avez lu le document et que vous le signez.</value>
+  </data>
+  <data name="ContractSignButton" xml:space="preserve">
+    <value>Signer</value>
+  </data>
+  <data name="ContractCountersignButton" xml:space="preserve">
+    <value>Contresigner</value>
+  </data>
+  <data name="ContractRecordNote" xml:space="preserve">
+    <value>Comme preuve de votre signature, Complice consigne la date et l'heure, vos initiales et votre signature, l'empreinte du fichier lu ainsi que votre appareil et votre adresse IP.</value>
+  </data>
+  <data name="ContractMark_Empty_initials" xml:space="preserve">
+    <value>Dessinez d'abord vos initiales dans le cadre.</value>
+  </data>
+  <data name="ContractMark_Empty_signature" xml:space="preserve">
+    <value>Dessinez votre signature dans le cadre, ou choisissez Taper.</value>
+  </data>
+  <data name="ContractMark_TooSmall_initials" xml:space="preserve">
+    <value>Vos initiales sont trop petites. Effacez-les et dessinez-les plus grandes.</value>
+  </data>
+  <data name="ContractMark_TooSmall_signature" xml:space="preserve">
+    <value>Votre signature est trop petite ou trop courte. Effacez-la et dessinez-la de nouveau, plus grande.</value>
+  </data>
+  <data name="ContractMark_Invalid_initials" xml:space="preserve">
+    <value>Vos initiales n'ont pas pu être lues. Effacez-les et dessinez-les de nouveau.</value>
+  </data>
+  <data name="ContractMark_Invalid_signature" xml:space="preserve">
+    <value>Votre signature n'a pas pu être lue. Effacez-la et dessinez-la de nouveau.</value>
+  </data>
+  <data name="ContractMark_TypedInitials" xml:space="preserve">
+    <value>Tapez vos initiales : des lettres seulement, avec des points ou des traits d'union, 12 caractères au plus.</value>
+  </data>
+  <data name="ContractResult_NotFound" xml:space="preserve">
+    <value>Cette copie du contrat n'existe plus.</value>
+  </data>
+  <data name="ContractResult_SignersInvalid" xml:space="preserve">
+    <value>Choisissez au moins une personne qui signe.</value>
+  </data>
+  <data name="ContractResult_PageInvalid" xml:space="preserve">
+    <value>Cette page ne fait pas partie du document.</value>
+  </data>
+  <data name="ContractResult_NotYourTurn" xml:space="preserve">
+    <value>Ce n'est pas votre tour de signer cette copie.</value>
+  </data>
+  <data name="ContractResult_PagesNotInitialled" xml:space="preserve">
+    <value>Apposez vos initiales sur chaque page avant de signer.</value>
+  </data>
+  <data name="ContractResult_FileChanged" xml:space="preserve">
+    <value>Le document a changé depuis l'ouverture de cette page. Rechargez la page.</value>
+  </data>
+  <data name="ContractResult_AlreadySigned" xml:space="preserve">
+    <value>Cette copie est déjà signée.</value>
+  </data>
+  <data name="ContractResult_NameRequired" xml:space="preserve">
+    <value>Tapez votre nom.</value>
+  </data>
+  <data name="ContractResult_PlanRequired" xml:space="preserve">
+    <value>Les contrats à signer font partie des forfaits payants.</value>
+  </data>
+  <data name="ContractSignPageTitle" xml:space="preserve">
+    <value>Lire et signer un contrat</value>
+  </data>
+  <data name="ContractSignIntro" xml:space="preserve">
+    <value>{0} vous demande de lire ce document, d'apposer vos initiales sur chaque page et de le signer.</value>
+  </data>
+  <data name="ContractSignedThanks" xml:space="preserve">
+    <value>Merci, {0}. Votre signature est enregistrée.</value>
+  </data>
+  <data name="ContractSignedOn" xml:space="preserve">
+    <value>Vous avez signé « {0} » le {1} à {2}.</value>
+  </data>
+  <data name="ContractSignedByAll" xml:space="preserve">
+    <value>Toutes les parties ont signé. La copie signée ci-dessous est finale.</value>
+  </data>
+  <data name="ContractWaitingForEmployerNote" xml:space="preserve">
+    <value>{0} contresignera. Vous recevrez ensuite la copie signée par courriel si votre adresse est au dossier.</value>
+  </data>
+  <data name="ContractDownloadSigned" xml:space="preserve">
+    <value>Télécharger la copie signée</value>
+  </data>
+  <data name="ContractDownloadSoFar" xml:space="preserve">
+    <value>Télécharger la copie telle qu'elle est</value>
+  </data>
+  <data name="ContractKeepCopyHint" xml:space="preserve">
+    <value>La copie contient le document avec les initiales sur chaque page et une dernière page avec les signatures. Gardez-la.</value>
+  </data>
+  <data name="ContractWithdrawn" xml:space="preserve">
+    <value>{0} a retiré ce contrat. Il n'y a rien à signer.</value>
+  </data>
+  <data name="ContractLinkExpired" xml:space="preserve">
+    <value>Ce lien ne fonctionne plus. Demandez-en un nouveau à {0}.</value>
+  </data>
+  <data name="ContractLinkNotUsable" xml:space="preserve">
+    <value>Ce lien ne peut plus servir à signer.</value>
+  </data>
+  <data name="ContractEmailSubject" xml:space="preserve">
+    <value>{0} : un contrat à signer, « {1} »</value>
+  </data>
+  <data name="ContractEmailReminderSubject" xml:space="preserve">
+    <value>Rappel : {0} attend votre signature sur « {1} »</value>
+  </data>
+  <data name="ContractEmailIntro" xml:space="preserve">
+    <value>{0} vous demande de lire et de signer « {1} » ({2} pages). Vous apposez vos initiales sur chaque page, puis vous signez, depuis votre téléphone ou un ordinateur.</value>
+  </data>
+  <data name="ContractEmailReminderIntro" xml:space="preserve">
+    <value>{0} attend toujours votre signature sur « {1} » ({2} pages). Voici un nouveau lien.</value>
+  </data>
+  <data name="ContractEmailButton" xml:space="preserve">
+    <value>Lire et signer</value>
+  </data>
+  <data name="ContractCopyEmailSubject" xml:space="preserve">
+    <value>Copie signée : « {0} » ({1})</value>
+  </data>
+  <data name="ContractCopyEmailIntro" xml:space="preserve">
+    <value>« {0} » est maintenant signé par toutes les parties ({1}).</value>
+  </data>
+  <data name="ContractCopyEmailKeep" xml:space="preserve">
+    <value>Gardez cette copie : c'est votre contrat signé.</value>
+  </data>
+  <data name="ContractCopyEmailAttached" xml:space="preserve">
+    <value>La copie signée est jointe (PDF). Vous pouvez aussi la télécharger avec le bouton ci-dessous.</value>
+  </data>
+  <data name="ContractCopyEmailTooLarge" xml:space="preserve">
+    <value>La copie signée est trop lourde pour être jointe à un courriel. Elle n'est donc pas jointe : téléchargez-la avec le bouton ci-dessous.</value>
+  </data>
+  <data name="ContractCopyEmailDownload" xml:space="preserve">
+    <value>Télécharger la copie signée</value>
+  </data>
+  <data name="ContractCopyEmailFooter" xml:space="preserve">
+    <value>Envoyé par Complice. Complice n'examine pas le contenu du contrat. Il consigne qui a signé quel fichier exact, et quand.</value>
+  </data>
+  <data name="ContractCertTitle" xml:space="preserve">
+    <value>Certificat de signature</value>
+  </data>
+  <data name="ContractCertFooter" xml:space="preserve">
+    <value>Produit par Complice le {0}. Cette page suit la dernière page de l'original. Les pages de l'original sont inchangées, sauf les initiales dans leur marge.</value>
+  </data>
+  <data name="ContractCertIntro" xml:space="preserve">
+    <value>Cette page consigne qui a signé cette copie du document, et quand. Complice n'examine pas le contenu du document et ne le commente pas.</value>
+  </data>
+  <data name="ContractCertBusiness" xml:space="preserve">
+    <value>Entreprise</value>
+  </data>
+  <data name="ContractCertFile" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="ContractCertPages" xml:space="preserve">
+    <value>Pages de l'original</value>
+  </data>
+  <data name="ContractCertPagesValue" xml:space="preserve">
+    <value>{0} pages, suivies de ce certificat</value>
+  </data>
+  <data name="ContractCertOriginal" xml:space="preserve">
+    <value>Empreinte de l'original (SHA-256)</value>
+  </data>
+  <data name="ContractCertParty_employee" xml:space="preserve">
+    <value>Personne signataire</value>
+  </data>
+  <data name="ContractCertParty_employer" xml:space="preserve">
+    <value>Contresignature pour l'entreprise</value>
+  </data>
+  <data name="ContractCertWaiting_employee" xml:space="preserve">
+    <value>Pas encore signé.</value>
+  </data>
+  <data name="ContractCertWaiting_employer" xml:space="preserve">
+    <value>Pas encore contresigné.</value>
+  </data>
+  <data name="ContractCertName" xml:space="preserve">
+    <value>Nom tapé</value>
+  </data>
+  <data name="ContractCertSignedAt" xml:space="preserve">
+    <value>Signé le</value>
+  </data>
+  <data name="ContractCertMethod" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="ContractCertMethod_drawn" xml:space="preserve">
+    <value>dessin à l'écran</value>
+  </data>
+  <data name="ContractCertMethod_typed" xml:space="preserve">
+    <value>saisie au clavier</value>
+  </data>
+  <data name="ContractCertInitials" xml:space="preserve">
+    <value>Initiales</value>
+  </data>
+  <data name="ContractCertInitialsValue" xml:space="preserve">
+    <value>{0} pages sur {1} ({2})</value>
+  </data>
+  <data name="ContractCertInitialTimes" xml:space="preserve">
+    <value>Initiales apposées (heure de Toronto)</value>
+  </data>
+  <data name="ContractCertPageShort" xml:space="preserve">
+    <value>p. {0}</value>
+  </data>
+  <data name="ContractCertSignedInAs" xml:space="preserve">
+    <value>Connexion à Complice en tant que {0}</value>
+  </data>
+  <data name="ContractCertCheck" xml:space="preserve">
+    <value>Pour vérifier cette copie : l'empreinte SHA-256 du fichier original doit correspondre à celle ci-dessus. Chaque initiale et chaque signature sont aussi consignées dans le journal d'activité de l'entreprise dans Complice, dont les entrées sont enchaînées pour qu'une modification paraisse.</value>
+  </data>
+  <data name="ContractStatus_WaitingForPerson" xml:space="preserve">
+    <value>Pas encore signé</value>
+  </data>
+  <data name="ContractStatus_WaitingForEmployer" xml:space="preserve">
+    <value>En attente de la contresignature</value>
+  </data>
+  <data name="ContractStatus_Signed" xml:space="preserve">
+    <value>Signé par toutes les parties</value>
+  </data>
+  <data name="BinderContracts" xml:space="preserve">
+    <value>Contrats</value>
+  </data>
+  <data name="BinderContractsNote" xml:space="preserve">
+    <value>Les contrats propres à l'entreprise signés dans Complice : l'empreinte de chaque original, et qui a signé chaque copie, et quand. Complice n'en examine pas le contenu.</value>
+  </data>
+  <data name="BinderColCountersigned" xml:space="preserve">
+    <value>Contresigné</value>
+  </data>
+  <data name="BinderContractFingerprint" xml:space="preserve">
+    <value>Empreinte de l'original (SHA-256) : {0}</value>
+  </data>
+  <data name="UgContractsTitle" xml:space="preserve">
+    <value>Faire signer vos propres contrats</value>
+  </data>
+  <data name="UgContractsDescription" xml:space="preserve">
+    <value>Téléversez un contrat en PDF, faites apposer les initiales sur chaque page et signer par lien, contresignez et gardez la copie signée.</value>
+  </data>
+  <data name="UgContractsPurpose" xml:space="preserve">
+    <value>Pour vos propres documents, comme les contrats de travail : Complice consigne qui a signé quel fichier exact, et quand. Il n'examine pas ce que dit le document.</value>
+  </data>
+  <data name="UgContractsStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavContracts]] (sur un téléphone, dans le menu).</value>
+  </data>
+  <data name="UgContractsStep2" xml:space="preserve">
+    <value>Sous [[ContractUploadTitle]], entrez le [[ContractTitleLabel]], choisissez le PDF, cochez les personnes sous [[ContractSignersLabel]] et cliquez sur [[ContractUploadButton]].</value>
+  </data>
+  <data name="UgContractsStep3" xml:space="preserve">
+    <value>Sur la page du contrat, cliquez sur [[ContractSendLinks]]. Pour une personne sans adresse courriel, cliquez sur [[ContractShowLink]] et faites-lui lire le code.</value>
+  </data>
+  <data name="UgContractsStep4" xml:space="preserve">
+    <value>Chaque personne ouvre le lien, clique sur [[ContractInitialThisPage]] sous chaque page, puis signe, en dessinant ou en tapant.</value>
+  </data>
+  <data name="UgContractsStep5" xml:space="preserve">
+    <value>Quand une copie indique [[ContractTurn_WaitingForEmployer]], cliquez sur [[ContractCountersignButton]] et faites de même.</value>
+  </data>
+  <data name="UgContractsStep6" xml:space="preserve">
+    <value>Quand les deux parties ont signé, la copie signée vous est envoyée par courriel, ainsi qu'à la personne. [[ContractDownloadSigned]] permet de l'obtenir en tout temps.</value>
+  </data>
+  <data name="UgContractsNote1" xml:space="preserve">
+    <value>Fichiers PDF seulement : enregistrez d'abord un fichier Word en PDF dans Word (Fichier, Enregistrer sous, PDF).</value>
+  </data>
+  <data name="UgContractsNote2" xml:space="preserve">
+    <value>L'original n'est jamais modifié. La copie signée ajoute les initiales dans la marge de chaque page et une dernière page avec les signatures et l'empreinte de l'original.</value>
+  </data>
+  <data name="UgContractsNote3" xml:space="preserve">
+    <value>Complice n'examine pas vos contrats, ne les commente pas et ne peut pas garantir qu'ils respectent la loi.</value>
+  </data>
+  <data name="UgContractsNext" xml:space="preserve">
+    <value>Laissez ensuite Complice vous rappeler ce qui est à faire.</value>
+  </data>
+  <data name="UgContractsShot1" xml:space="preserve">
+    <value>Un contrat, avec la copie de chaque personne et où elle en est.</value>
   </data>
   <data name="NavSubcontractors" xml:space="preserve">
     <value>Sous-traitance</value>

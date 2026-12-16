@@ -18,7 +18,10 @@ public sealed class ProofData(SqlConnectionFactory connections)
         var rows = new ProofRows(
             (await results.ReadAsync<AcknowledgmentRow>()).AsList(),
             (await results.ReadAsync<PaperSignatureRow>()).AsList(),
-            (await results.ReadAsync<AdoptedPolicyRow>()).AsList());
+            (await results.ReadAsync<AdoptedPolicyRow>()).AsList(),
+            (await results.ReadAsync<ContractRow>()).AsList(),
+            (await results.ReadAsync<ContractInitialRow>()).AsList(),
+            (await results.ReadAsync<ContractSignatureRow>()).AsList());
         return (entries, head, rows);
     }
 

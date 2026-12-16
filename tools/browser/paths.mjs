@@ -1015,6 +1015,12 @@ step('Phone and desktop layout of the signed-in pages', async () => {
     const account = squash(await page.locator('.account-menu .dropdown-menu.show').innerText());
     for (const label of ['Mon compte', 'Équipe', 'Abonnement', 'Se déconnecter'])
       check(account.includes(label), `the account menu does not offer "${label}": ${account}`);
+    // Roadmap #102: policies and contracts under one Documents menu on the row.
+    await page.keyboard.press('Escape');
+    await page.click('#documents-menu');
+    const documents = squash(await page.locator('.documents-menu .dropdown-menu.show').innerText());
+    for (const label of ['Politiques', 'Contrats', 'Sous-traitance'])
+      check(documents.includes(label), `the Documents menu does not offer "${label}": ${documents}`);
   } finally { await page.close(); }
 }, ['Sign up and set up the business']);
 
@@ -1660,6 +1666,243 @@ step('Staff without email, per person: one QR code, one sheet, recorded once', a
   check(await policy.locator(`#employee-${noah.id} [data-remove-sheet]`).count() === 1, 'the policy does not offer to remove the whole sheet');
 }, ['Ask for signatures; the employee signs three policies from one link on a phone, in French']);
 
+// Roadmap #102: contracts signed like policies. A small PDF made here (two pages, Helvetica, so the viewer also needs
+// the bundled standard fonts), uploaded by the owner for Dana and Sam; refusals for a Word file and a file that is not
+// a PDF; Dana initials every page and signs with a drawn signature on a phone, in French; the owner countersigns on a
+// desktop; the final signed copy has one more page than the original, whose fingerprint never changes; both parties
+// get it by email. Sam signs with typed initials and a typed name from a link shown to the owner.
+function contractPdf(pages) {
+  const objects = [];
+  const add = body => { objects.push(body); return objects.length; };
+  const catalog = add(null), tree = add(null), font = add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  const kids = [];
+  for (let i = 1; i <= pages; i++) {
+    const text = `BT /F1 18 Tf 72 700 Td (E2E contract page ${i} of ${pages}) Tj 0 -30 Td /F1 11 Tf (Terms for the check only.) Tj ET`;
+    const content = add(`<</Length ${text.length}>>\nstream\n${text}\nendstream`);
+    kids.push(add(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 ${font} 0 R>>>>/Contents ${content} 0 R>>`));
+  }
+  objects[catalog - 1] = `<</Type/Catalog/Pages ${tree} 0 R>>`;
+  objects[tree - 1] = `<</Type/Pages/Kids[${kids.map(k => `${k} 0 R`).join(' ')}]/Count ${pages}>>`;
+  let out = '%PDF-1.4\n';
+  const offsets = objects.map((body, i) => { const at = out.length; out += `${i + 1} 0 obj\n${body}\nendobj\n`; return at; });
+  const xref = out.length;
+  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n` + offsets.map(o => `${String(o).padStart(10, '0')} 00000 n \n`).join('');
+  out += `trailer\n<</Size ${objects.length + 1}/Root ${catalog} 0 R>>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+const contractFile = contractPdf(2);
+const contractHash = crypto.createHash('sha256').update(contractFile).digest('hex');
+const contract = { title: `E2E contract ${suffix}` };
+
+// Draws on a canvas with the mouse: points are fractions of its width and height.
+async function drawOn(page, canvas, strokes) {
+  const target = page.locator(canvas);
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  for (const stroke of strokes) {
+    await page.mouse.move(box.x + stroke[0][0] * box.width, box.y + stroke[0][1] * box.height);
+    await page.mouse.down();
+    for (const [x, y] of stroke.slice(1)) await page.mouse.move(box.x + x * box.width, box.y + y * box.height, { steps: 6 });
+    await page.mouse.up();
+  }
+}
+const initialsStroke = [[[0.2, 0.7], [0.3, 0.2], [0.4, 0.7]], [[0.55, 0.2], [0.6, 0.7], [0.8, 0.3]]];
+const signatureStroke = [[[0.08, 0.7], [0.2, 0.3], [0.3, 0.75], [0.45, 0.25], [0.6, 0.7], [0.75, 0.3], [0.9, 0.6]]];
+
+// The pages, fingerprint and text of a PDF, read in the page with the site's own PDF.js.
+async function pdfFacts(page, url) {
+  return page.evaluate(async url => {
+    const pdfjs = await import('/lib/pdfjs/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = '/lib/pdfjs/pdf.worker.min.mjs';
+    const response = await fetch(url, { credentials: 'same-origin' });
+    const data = new Uint8Array(await response.arrayBuffer());
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map(b => b.toString(16).padStart(2, '0')).join('');
+    const pdf = await pdfjs.getDocument({ data: data.slice(), isEvalSupported: false }).promise;
+    const texts = [];
+    for (let i = 1; i <= pdf.numPages; i++) texts.push((await (await pdf.getPage(i)).getTextContent()).items.map(x => x.str).join(' '));
+    const images = (await (await pdf.getPage(pdf.numPages)).getOperatorList()).fnArray.filter(f => f === pdfjs.OPS.paintImageXObject).length;
+    return { status: response.status, type: response.headers.get('content-type'), pages: pdf.numPages, hash, texts, images };
+  }, url);
+}
+
+// Initials every page and signs: drawn or typed. Returns the page after the form was sent.
+async function initialAndSign(page, { typed = false, name, confirmLabel }) {
+  await page.locator('[data-page="1"][data-rendered="1"] canvas').waitFor({ timeout: 20000 });
+  if (typed) {
+    await page.check('#initials-typed');
+    await page.fill('#initials-text', 'S.L.');
+  } else {
+    // An empty pad is refused at once, with a message.
+    await page.click('[data-initials-ready]');
+    check((await page.locator('[data-initials-error]').innerText()).trim().length > 0, 'empty initials were not refused');
+    await drawOn(page, 'canvas[data-pad=initials]', initialsStroke);
+  }
+  await page.click('[data-initials-ready]');
+  await page.locator('[data-initials-preview]:not([hidden])').waitFor();
+  const count = await page.locator('[data-page]').count();
+  for (let i = 1; i <= count; i++) {
+    const foot = page.locator(`[data-page="${i}"] [data-page-foot]`);
+    await foot.scrollIntoViewIfNeeded();
+    const button = page.locator(`[data-initial-page="${i}"]`);
+    await button.waitFor({ state: 'visible' });
+    await page.waitForFunction(i => !document.querySelector(`[data-initial-page="${i}"]`).disabled, i);
+    await button.click();
+    await page.locator(`[data-page="${i}"] [data-initialled-note]:not([hidden])`).waitFor();
+  }
+  const form = page.locator('[data-sign-form]');
+  check(await form.locator('[data-sign-submit]').isEnabled(), 'signing is not offered once every page has initials');
+  if (typed) await page.check('#signature-typed');
+  else {
+    // A dot is not a signature: refused by the server with a message, the pages keep their initials.
+    await drawOn(page, 'canvas[data-pad=signature]', [[[0.5, 0.5], [0.51, 0.51]]]);
+    await page.check('#contract-confirm');
+    await page.fill('#contract-name', name);
+    await submit(page, '[data-sign-submit]');
+    check((await page.locator('[data-signature-error]').innerText()).trim().length > 0, `a dot was accepted as a signature on ${page.url()}`);
+    check(await page.locator('[data-initialled-note]:not([hidden])').count() === count, 'the initials were lost after a refused signature');
+    await drawOn(page, 'canvas[data-pad=signature]', signatureStroke);
+  }
+  check(squash(await page.locator('label[for=contract-confirm]').innerText()) === confirmLabel, `the confirmation reads "${await page.locator('label[for=contract-confirm]').innerText()}"`);
+  await page.check('#contract-confirm');
+  await page.fill('#contract-name', name);
+  await submit(page, '[data-sign-submit]');
+  return page;
+}
+
+step('Contracts: upload refusals, then a contract for two people', async () => {
+  const page = await open(owner.context, '/en/app/contracts');
+  check((await page.locator('[data-own-document]').innerText()).includes('Complice does not review or comment on its content'), 'the contracts page does not say Complice does not review the content');
+  const form = '[data-contract-upload]';
+  const tries = [
+    [{ name: 'contract.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK\u0003\u0004word/document.xml') }, 'Save it as PDF in Word (File, Save as, PDF) and import the PDF'],
+    [{ name: 'contract.pdf', mimeType: 'application/pdf', buffer: Buffer.from('Not a PDF at all, just text.') }, 'not a PDF'],
+  ];
+  for (const [file, message] of tries) {
+    await page.fill(`${form} #Title`, contract.title);
+    await page.setInputFiles(`${form} #Pdf`, file);
+    await page.check(`${form} input[name=EmployeeIds][value="${dana.id}"]`);
+    await submit(page, `${form} button[type=submit]`);
+    const error = await page.locator('[data-upload-error]').innerText();
+    check(error.includes(message), `${file.name} was not refused with "${message}": ${error}`);
+  }
+  await page.fill(`${form} #Title`, contract.title);
+  await page.fill(`${form} #Description`, 'Employment contract, check only.');
+  await page.setInputFiles(`${form} #Pdf`, { name: 'contract.pdf', mimeType: 'application/pdf', buffer: contractFile });
+  for (const person of [dana, sam]) await page.check(`${form} input[name=EmployeeIds][value="${person.id}"]`);
+  await submit(page, `${form} button[type=submit]`);
+  check(/\/app\/contract\/\d+$/.test(new URL(page.url()).pathname), `the upload went to ${page.url()}`);
+  contract.url = new URL(page.url()).pathname;
+  check((await page.locator('[data-original-hash]').innerText()).trim() === contractHash, 'the fingerprint shown is not the SHA-256 of the file uploaded');
+  const original = await fetchAs(owner.context, `${contract.url}?handler=File`, 'application/pdf');
+  check(crypto.createHash('sha256').update(await original.body()).digest('hex') === contractHash, 'the original downloaded is not the file uploaded');
+  check(squash(await page.locator('[data-contract-copies]').innerText()).includes(`Waiting for ${dana.name}`), 'the copies do not say they wait for Dana');
+  // The list says 0 of 2, and Contracts is in the Documents menu.
+  const list = await open(owner.context, '/en/app/contracts');
+  check(squash(await list.locator('[data-contract-list]').innerText()).includes('0 of 2 signed by all parties'), 'the list does not say 0 of 2 signed');
+}, ['Add employees']);
+
+step('Contracts: Dana initials every page and signs on a phone, in French', async () => {
+  const before = Date.now();
+  const page = await open(owner.context, contract.url);
+  await submit(page, '[data-send-links] button[type=submit]');
+  check((await expectAlert(page)).includes('Links sent by email: 2'), 'the links were not sent to Dana and Sam');
+  const mail = await mailTo(dana.email, before, /\/contract/);
+  check(mail.includes('vous demande de lire et de signer') && mail.includes(contract.title), 'the email to Dana is not the French contract email');
+  dana.contractLink = linkIn(mail, '/fr/sign/').replace(/&amp;/g, '&');
+  check(dana.contractLink.endsWith('/contract'), `the link in the email is ${dana.contractLink}`);
+
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 }, hasTouch: true });
+  try {
+    const sign = await phone.newPage();
+    lastPage = sign;
+    await sign.goto(dana.contractLink);
+    check((await sign.locator('h1').innerText()).includes('Lire et signer un contrat'), 'the signing page is not in French');
+    await sign.locator('[data-page="2"][data-rendered="1"] canvas').waitFor({ timeout: 20000 });
+    check(await sign.evaluate(() => document.documentElement.scrollWidth <= 392), 'the contract page scrolls sideways at 390 px');
+    const canvasWidth = await sign.locator('[data-page="1"] canvas').evaluate(c => c.getBoundingClientRect().width);
+    check(canvasWidth >= 300, `the PDF page is ${canvasWidth} px wide on the phone`);
+    check(squash(await sign.locator('[data-initial-page="1"]').innerText()) === "J'appose mes initiales sur cette page", 'the initial button is not in French');
+    await initialAndSign(sign, { name: dana.name, confirmLabel: "J'ai lu ce document et je le signe." });
+    check(await sign.locator('[data-contract-signed]').count() === 1, `Dana's signature was not recorded: ${sign.url()}`);
+    // Her copy so far: the original's pages with her initials, and the certificate page; the original is unchanged.
+    const copy = await pdfFacts(sign, `${new URL(dana.contractLink).pathname}?handler=Copy`);
+    check(copy.status === 200 && copy.pages === 3, `Dana's copy has ${copy.pages} pages (status ${copy.status})`);
+    check(copy.texts[2].includes(contractHash) && copy.texts[2].includes(dana.name), 'the certificate page does not cite the original fingerprint and Dana');
+    check(copy.texts[0].includes('E2E contract page 1 of 2'), 'the first page of the copy is not the original page');
+    check(copy.images >= 1, 'the certificate page has no drawn signature');
+  } finally { await phone.close(); }
+
+  const list = await open(owner.context, contract.url);
+  check(squash(await list.locator(`[data-copy-status="WaitingForEmployer"]`).innerText()).includes('Waiting for your countersignature'), 'the owner does not see "waiting for your countersignature"');
+  check(await list.locator('[data-person-mark]').count() === 1, "the owner does not see Dana's drawn signature");
+}, ['Contracts: upload refusals, then a contract for two people']);
+
+step('Contracts: the owner countersigns; the final copy goes to both parties', async () => {
+  const before = Date.now();
+  let page = await open(owner.context, contract.url);
+  await submit(page, '[data-copy-status="WaitingForEmployer"] [data-countersign]');
+  check(page.url().includes('/app/contractsign/'), `Countersign went to ${page.url()}`);
+  page = await initialAndSign(page, { name: 'Owner Check', confirmLabel: 'I have read this document and I sign it.' });
+  check((await expectAlert(page)).includes('Countersigned'), 'no confirmation after the countersignature');
+  const done = page.locator('[data-copy-status="Signed"]');
+  check(await done.count() === 1 && squash(await done.innerText()).includes('Signed by all'), 'the copy is not "signed by all"');
+  const signedHash = (await done.locator('[data-signed-hash]').innerText()).trim();
+  const href = await done.locator('[data-download-copy]').getAttribute('href');
+  const final = await pdfFacts(page, href);
+  check(final.pages === 3 && final.hash === signedHash, `the final copy has ${final.pages} pages, fingerprint ${final.hash} (shown ${signedHash})`);
+  check(final.texts[2].includes(contractHash) && final.texts[2].includes('Owner Check') && final.texts[2].includes(dana.name), 'the certificate does not name both parties and the original');
+  const original = await fetchAs(owner.context, `${contract.url}?handler=File`, 'application/pdf');
+  check(crypto.createHash('sha256').update(await original.body()).digest('hex') === contractHash, 'the original changed after signing');
+  // The signed copy, attached, to Dana (French) and the owner, and to nobody else.
+  const danaMail = await mailTo(dana.email, before, /Gardez cette copie/);
+  check(/Content-Disposition: attachment/i.test(danaMail) && danaMail.includes('.pdf'), 'the signed copy is not attached to the email to Dana');
+  const ownerMail = await mailTo(owner.email, before, /Keep this copy: it is your signed contract\./);
+  check(/Content-Disposition: attachment/i.test(ownerMail), 'the signed copy is not attached to the email to the owner');
+  const copies = fs.readdirSync(mailFolder).filter(f => f.endsWith('.eml')).map(f => path.join(mailFolder, f))
+    .filter(f => fs.statSync(f).mtimeMs >= before - 1000).map(f => fs.readFileSync(f, 'utf8'))
+    .filter(m => /Keep this copy|Gardez cette copie/.test(m)).map(m => m.match(/^To: (.*)$/mi)?.[1].trim());
+  check(copies.length === 2 && copies.includes(dana.email) && copies.includes(owner.email), `the signed copy went to: ${copies.join(', ')}`);
+  // Dana's link still downloads her final copy.
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  try {
+    const sign = await phone.newPage();
+    await sign.goto(dana.contractLink);
+    check((await sign.locator('[data-contract-status]').innerText()).includes('Toutes les parties ont signé'), 'Dana\'s page does not say every party signed');
+    const hers = await pdfFacts(sign, await sign.locator('[data-download-copy]').getAttribute('href'));
+    check(hers.hash === signedHash, 'Dana does not download the same final copy');
+  } finally { await phone.close(); }
+}, ['Contracts: Dana initials every page and signs on a phone, in French']);
+
+step('Contracts: typed initials and name from a shown link; binder section', async () => {
+  let page = await open(owner.context, contract.url);
+  await submit(page, `[data-copy] form[action*="handler=Link"] button[type=submit]`);
+  const link = await page.locator('#signing-link-url').inputValue();
+  check(/\/en\/sign\/[^/]+\/contract$/.test(link), `the link shown is ${link}`);
+  const other = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  try {
+    const sign = await other.newPage();
+    lastPage = sign;
+    await sign.goto(link);
+    await initialAndSign(sign, { typed: true, name: sam.name, confirmLabel: 'I have read this document and I sign it.' });
+    check(await sign.locator('[data-contract-signed]').count() === 1, 'Sam\'s typed signature was not recorded');
+  } finally { await other.close(); }
+  page = await open(owner.context, contract.url);
+  check(await page.locator('[data-copy-status="WaitingForEmployer"]').count() === 1, 'Sam\'s copy does not wait for the countersignature');
+  const binder = await fetchAs(owner.context, '/en/app/binder', 'application/pdf');
+  check((await binder.body()).length > 1000, 'the binder did not download');
+  const person = await open(owner.context, `/en/app/employee/${dana.id}`);
+  check(squash(await person.locator('[data-person-contracts]').innerText()).includes(contract.title), 'Dana\'s page does not list the contract');
+}, ['Contracts: the owner countersigns; the final copy goes to both parties']);
+
+step('Québec: contracts in French on the Québec site', async () => {
+  const page = await open(quebecOwner.context, '/fr/app/contracts');
+  check((await page.locator('h1').innerText()).includes('Contrats'), 'the Québec contracts page is not in French');
+  check((await page.locator('[data-own-document]').innerText()).includes("Complice n'en examine pas le contenu"), 'the Québec page does not say Complice does not review the content');
+  check(new URL(page.url()).hostname === 'quebec.dev.localhost', `the Québec contracts page is on ${page.url()}`);
+  await page.click('#documents-menu').catch(() => {});   // the folded menu on narrow windows
+  check(await page.locator('[data-nav-contracts]').count() === 1, 'Contracts is not in the menu');
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 step('Mark an obligation done', async () => {
   const page = await open(owner.context, '/en/app/obligation/wsib_registration');
   await page.fill('input[name=CompletedOn]', today);
@@ -1743,7 +1986,7 @@ step('Subcontractor documents with an expiry date', async () => {
   const page = await open(owner.context, '/en/app/employees');
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click('#subcontractors-link')]);
   check(new URL(page.url()).pathname === '/en/app/subcontractors', `the staff page's link went to ${page.url()}`);
-  check(await page.locator('#site-menu .nav-item.d-xl-none a[href="/en/app/subcontractors"]').count() === 1, 'the folded menu does not list the subcontractors page');
+  check(await page.locator('#site-menu .documents-menu a[href="/en/app/subcontractors"]').count() === 1, 'the Documents menu does not list the subcontractors page');
   await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
   await page.fill('form[action*="handler=Add"] input[name=Name]', `Ann Cleaning ${suffix}`);
   await submit(page, 'form[action*="handler=Add"] button[type=submit]');
@@ -2251,8 +2494,16 @@ step('Close the business', async () => {
 
 // --- Run ---
 
+// COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with
+// the paths they need.
+const only = process.env.COMPLICE_PATHS_ONLY ? new RegExp(process.env.COMPLICE_PATHS_ONLY, 'i') : null;
+const wanted = new Set();
+const want = name => { if (wanted.has(name)) return; wanted.add(name); paths.find(p => p.name === name)?.needs.forEach(want); };
+if (only) paths.filter(p => only.test(p.name)).forEach(p => want(p.name));
+
 const results = [];
 for (const p of paths) {
+  if (only && !wanted.has(p.name)) continue;
   const blocked = p.needs.filter(n => results.find(r => r.name === n)?.status !== 'passed');
   const started = Date.now();
   if (blocked.length) {

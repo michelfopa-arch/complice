@@ -1,0 +1,61 @@
+@page "/sign/{token}/contract"
+@model Complice.Web.Pages.SignContractModel
+@using Complice.Core.Contracts
+@{
+    ViewData["Title"] = T["ContractSignPageTitle"];
+    var copy = Model.Copy;
+    var link = Model.Link;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h4 mb-3">@T["ContractSignPageTitle"]</h1>
+        @if (link is null || copy is null)
+        {
+            <div class="alert alert-warning" data-link-unknown>@T["SignLinkUnknown"]</div>
+        }
+        else
+        {
+            var head = copy.Head;
+            @if (Model.LogoDataUrl is { } logo)
+            {
+                <img src="@logo" alt="@T["LogoAlt", head.LegalName]" class="business-logo mb-3" />
+            }
+            @if (Model.CanSign)
+            {
+                <p class="mb-1">@T["SignHello", head.FullName]</p>
+                <p class="text-muted">@T["ContractSignIntro", head.LegalName]</p>
+                <partial name="_ContractSigning" model="Model.View" />
+            }
+            else if (copy.SignatureOf(Party.Employee) is { } signed && Model.IsLive)
+            {
+                <div class="alert alert-success" data-contract-signed>
+                    @if (Model.JustSigned)
+                    {
+                        <p class="fw-semibold mb-1">@T["ContractSignedThanks", head.FullName]</p>
+                    }
+                    <p class="mb-1">@T["ContractSignedOn", head.Title, OntarioClock.FromUtc(signed.SignedUtc).ToLongText(), OntarioClock.FromUtc(signed.SignedUtc).ToString("HH:mm")]</p>
+                    <p class="mb-0" data-contract-status>@(copy.Status == CopyStatus.Signed ? T["ContractSignedByAll"] : T["ContractWaitingForEmployerNote", head.LegalName])</p>
+                </div>
+                <a class="btn btn-outline-success" href="@Model.PageUrl("Copy")" target="_blank" rel="noopener" data-download-copy><icon name="file-earmark-pdf" />@T[copy.Status == CopyStatus.Signed ? "ContractDownloadSigned" : "ContractDownloadSoFar"]</a>
+                <p class="small mt-2">@T["ContractKeepCopyHint"]</p>
+            }
+            else if (Model.IsWithdrawn)
+            {
+                <div class="alert alert-warning" data-contract-withdrawn>@T["ContractWithdrawn", head.LegalName]</div>
+            }
+            else
+            {
+                <div class="alert alert-warning" data-link-expired>@T["ContractLinkExpired", head.LegalName]</div>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @if (Model.CanSign)
+    {
+        <script src="~/lib/signature_pad/signature_pad.umd.min.js"></script>
+        <script type="module" src="~/js/contract-sign.js" asp-append-version="true"></script>
+    }
+}

@@ -21,5 +21,6 @@ BEGIN
     UPDATE [due]
     SET [Status] = 'C', [ClaimedUtc] = @Now
     OUTPUT [inserted].[EmailOutboxId], [inserted].[ToAddress], [inserted].[Subject],
-           [inserted].[HtmlBody], [inserted].[TextBody], [inserted].[ListUnsubscribeUrl], [inserted].[JurisdictionCode], [inserted].[FromName];
+           [inserted].[HtmlBody], [inserted].[TextBody], [inserted].[ListUnsubscribeUrl], [inserted].[JurisdictionCode], [inserted].[FromName],
+           [inserted].[AttachmentFileKey], [inserted].[AttachmentName], [inserted].[AttachmentContentType];
 END;

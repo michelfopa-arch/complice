@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model Complice.Web.Pages.App.ContractSignModel
+@using Complice.Core.Contracts
+@{
+    var head = Model.Copy!.Head;
+    var person = Model.Copy.SignatureOf(Party.Employee)!;
+    ViewData["Title"] = T["ContractCountersignTitle"];
+}
+
+<p class="small mb-2"><a asp-page="/App/Contract" asp-route-culture="@Model.Culture" asp-route-id="@head.ContractId">@T["ContractBackTo", head.Title]</a></p>
+<h1 class="h4 mb-2">@T["ContractCountersignTitle"]</h1>
+<p class="mb-1">@T["ContractCountersignIntro", head.FullName, OntarioClock.FromUtc(person.SignedUtc).ToLongText()]</p>
+<p class="small text-muted">@T["ContractOwnDocument"]</p>
+<partial name="_ContractSigning" model="Model.View" />
+
+@section Scripts {
+    <script src="~/lib/signature_pad/signature_pad.umd.min.js"></script>
+    <script type="module" src="~/js/contract-sign.js" asp-append-version="true"></script>
+}

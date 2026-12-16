@@ -1,0 +1,134 @@
+@page "{id:int}"
+@model Complice.Web.Pages.App.ContractModel
+@using Complice.Core.Contracts
+@{
+    var contract = Model.Contract!;
+    var culture = Model.Culture;
+    ViewData["Title"] = contract.Title;
+    string When(DateTime utc) => T["ContractWhen", OntarioClock.FromUtc(utc).ToLongText(), OntarioClock.FromUtc(utc).ToString("HH:mm")].Value;
+}
+
+<p class="small mb-2"><a asp-page="/App/Contracts" asp-route-culture="@culture">@T["ContractsBack"]</a></p>
+<h1 class="h3">@contract.Title</h1>
+@if (!string.IsNullOrWhiteSpace(contract.Description))
+{
+    <p>@contract.Description</p>
+}
+<div class="alert alert-info small" data-own-document>@T["ContractOwnDocument"]</div>
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success" data-contract-message>@message</div>
+}
+@if (contract.ArchivedUtc is { } archived)
+{
+    <div class="alert alert-secondary" data-contract-archived>@T["ContractArchivedOn", OntarioClock.FromUtc(archived).ToLongText()]</div>
+}
+
+<section class="border rounded p-3 mb-3 bg-light" data-contract-file>
+    <p class="small mb-1">@T["ContractFileFacts", contract.PageCount, contract.FileName]</p>
+    <p class="small mb-1">@T["ContractUploadedBy", OntarioClock.FromUtc(contract.CreatedUtc).ToLongText(), contract.CreatedBy ?? "—"]</p>
+    <p class="small mb-2 contract-file">@T["ContractFingerprint"]@Cultures.Colon(culture)<code data-original-hash>@Complice.Core.Proof.ProofText.Hex(contract.FileHash)</code></p>
+    <a class="btn btn-outline-secondary btn-sm" href="/@culture/app/contract/@contract.ContractId?handler=File" target="_blank" rel="noopener" data-download-original><icon name="file-earmark-pdf" />@T["ContractDownloadPdf"]</a>
+</section>
+
+<h2 class="h5">@T["ContractSignedCount", Model.Copies.Count(c => c.Row.Status == CopyStatus.Signed), Model.Copies.Count]</h2>
+@if (Model.CanManage && contract.ArchivedUtc is null && Model.ToEmail > 0)
+{
+    <form method="post" asp-page-handler="Send" asp-route-culture="@culture" asp-route-id="@contract.ContractId" class="mb-3" data-send-links>
+        <button type="submit" class="btn btn-primary">@T["ContractSendLinks"]</button>
+        <span class="small text-muted ms-2">@T["ContractSendLinksHint", Model.ToEmail]</span>
+    </form>
+}
+
+<div class="list-group mb-4" data-contract-copies>
+    @foreach (var view in Model.Copies)
+    {
+        var row = view.Row;
+        <div class="list-group-item py-3" id="copy-@row.ContractSignerId" data-copy="@row.ContractSignerId" data-copy-status="@row.Status">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+                <a class="fw-semibold" asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@row.EmployeeId">@row.FullName</a>
+                <span class="badge @(row.Status switch { CopyStatus.Signed => "text-bg-success", CopyStatus.WaitingForEmployer => "text-bg-warning", _ => "text-bg-light border" })" data-turn>
+                    @(row.Status switch
+                    {
+                        CopyStatus.Signed => T["ContractTurn_Signed"],
+                        CopyStatus.WaitingForEmployer => T["ContractTurn_WaitingForEmployer"],
+                        _ => T["ContractTurn_WaitingForPerson", row.FullName],
+                    })
+                </span>
+            </div>
+            <ul class="small list-unstyled mt-2 mb-2">
+                <li>
+                    @T["ContractPartyPerson"]@Cultures.Colon(culture)
+                    @if (row.EmployeeSignedUtc is { } personSigned)
+                    {
+                        @T["ContractSignedBy", row.EmployeeTypedName ?? "", When(personSigned), T["ContractCertMethod_" + (row.EmployeeMethod ?? MarkMethod.Typed)]]
+                        @if (view.PersonMark is { } personMark)
+                        {
+                            <img class="contract-mark contract-mark-small ms-1 border" src="@personMark" alt="@T["ContractSignatureAlt", row.EmployeeTypedName ?? row.FullName]" data-person-mark />
+                        }
+                    }
+                    else
+                    {
+                        @T["ContractPagesInitialled", row.EmployeeInitialled, row.PageCount]
+                        @if (row.LastLinkUtc is { } lastLink)
+                        {
+                            <span class="text-muted"> · @T[row.LastLinkChannel == "shown" ? "ContractLinkShownOn" : "ContractLinkEmailedOn", OntarioClock.FromUtc(lastLink).ToLongText()]</span>
+                        }
+                        @if (row.Email is null)
+                        {
+                            <span class="text-muted"> · @T["ContractNoEmail"]</span>
+                        }
+                    }
+                </li>
+                <li>
+                    @T["ContractPartyEmployer"]@Cultures.Colon(culture)
+                    @if (row.EmployerSignedUtc is { } employerSigned)
+                    {
+                        @T["ContractSignedBy", row.EmployerTypedName ?? "", When(employerSigned), T["ContractCertMethod_" + (row.EmployerMethod ?? MarkMethod.Typed)]]
+                        @if (view.EmployerMark is { } employerMark)
+                        {
+                            <img class="contract-mark contract-mark-small ms-1 border" src="@employerMark" alt="@T["ContractSignatureAlt", row.EmployerTypedName ?? ""]" data-employer-mark />
+                        }
+                    }
+                    else
+                    {
+                        @T["ContractNotYet"]
+                    }
+                </li>
+                @if (row.CompletedUtc is not null && row.SignedFileHash is { } signedHash)
+                {
+                    <li class="contract-file">@T["ContractSignedCopyFingerprint"]@Cultures.Colon(culture)<code data-signed-hash>@Complice.Core.Proof.ProofText.Hex(signedHash)</code></li>
+                }
+            </ul>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                @if (row.Status == CopyStatus.WaitingForEmployer && Model.CanManage && contract.ArchivedUtc is null)
+                {
+                    <a class="btn btn-sm btn-primary" asp-page="/App/ContractSign" asp-route-culture="@culture" asp-route-id="@row.ContractSignerId" data-countersign>@T["ContractCountersignButton"]</a>
+                }
+                @if (row.EmployeeSignedUtc is not null)
+                {
+                    <a class="btn btn-sm btn-outline-success" href="/@culture/app/contract/@contract.ContractId?handler=Copy&amp;signer=@row.ContractSignerId" target="_blank" rel="noopener" data-download-copy><icon name="file-earmark-pdf" />@T[row.Status == CopyStatus.Signed ? "ContractDownloadSigned" : "ContractDownloadSoFar"]</a>
+                }
+                @if (row.EmployeeSignedUtc is null && !row.EmployeeArchived && Model.CanManage && contract.ArchivedUtc is null)
+                {
+                    <form method="post" asp-page-handler="Link" asp-route-culture="@culture" asp-route-id="@contract.ContractId" asp-fragment="signing-link">
+                        <input type="hidden" name="Signer" value="@row.ContractSignerId" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary" data-show-link>@T["ContractShowLink"]</button>
+                    </form>
+                }
+            </div>
+            @if (Model.ShownLink is { } shown && shown.EmployeeId == row.EmployeeId)
+            {
+                <partial name="_ShownSigningLink" model="shown" />
+            }
+        </div>
+    }
+</div>
+
+@if (Model.CanManage && contract.ArchivedUtc is null)
+{
+    <form method="post" asp-page-handler="Archive" asp-route-culture="@culture" asp-route-id="@contract.ContractId" class="border-top pt-3" data-archive>
+        <p class="small text-muted mb-2">@T["ContractArchiveHint"]</p>
+        <button type="submit" class="btn btn-sm btn-outline-danger">@T["ContractArchiveButton"]</button>
+    </form>
+}

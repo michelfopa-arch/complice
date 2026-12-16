@@ -79,6 +79,9 @@ else
     </section>
 }
 
+@* Roadmap #102: the contracts this person signs, with their status and the signed copies. *@
+@await Component.InvokeAsync("PersonContracts", new { employeeId = Model.Id })
+
 @* QA-003: no "new employee" section for someone who was already on staff when added (first day well before). *@
 @if (Model.Current is { IsArchived: false } && !Model.ExistingStaff)
 {

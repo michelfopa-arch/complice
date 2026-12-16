@@ -1,0 +1,28 @@
+@model IReadOnlyList<Complice.Core.Contracts.ContractCopyRow>
+@using Complice.Core.Contracts
+@{
+    var culture = Cultures.Current(Context);
+}
+<section class="mt-2 mb-4 border rounded p-3" id="contracts" data-person-contracts>
+    <h2 class="h5">@T["ContractsTitle"]</h2>
+    <ul class="list-unstyled mb-0">
+        @foreach (var copy in Model)
+        {
+            <li class="py-2 border-bottom" data-person-contract="@copy.ContractSignerId">
+                <a asp-page="/App/Contract" asp-route-culture="@culture" asp-route-id="@copy.ContractId">@copy.Title</a>
+                <span class="small d-block">
+                    @(copy.Status switch
+                    {
+                        CopyStatus.Signed => T["ContractTurn_Signed"],
+                        CopyStatus.WaitingForEmployer => T["ContractTurn_WaitingForEmployer"],
+                        _ => T["ContractTurn_WaitingForPerson", copy.FullName],
+                    })
+                    @if (copy.EmployeeSignedUtc is not null)
+                    {
+                        <text> · </text><a href="/@culture/app/contract/@copy.ContractId?handler=Copy&amp;signer=@copy.ContractSignerId" target="_blank" rel="noopener" data-person-contract-copy>@T[copy.Status == CopyStatus.Signed ? "ContractDownloadSigned" : "ContractDownloadSoFar"]</a>
+                    }
+                </span>
+            </li>
+        }
+    </ul>
+</section>

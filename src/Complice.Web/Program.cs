@@ -53,6 +53,8 @@ builder.Services.AddSingleton<Complice.Web.Reminders.TrialEmailService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.PolicyUpdateEmailService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.SubcontractorReminderService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.StaffReminderService>();
+builder.Services.AddSingleton<Complice.Web.Signing.ContractCompletion>();
+builder.Services.AddSingleton<Complice.Web.Signing.ContractSigningFlow>();
 builder.Services.AddHostedService<ReminderWorker>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection(Complice.Web.Legal.LegalOptions.SectionName).Get<Complice.Web.Legal.LegalOptions>() ?? new());
