@@ -103,7 +103,7 @@
     </div>
 
     <form method="post" action="@Model.SignAction" asp-antiforgery="true" class="border rounded p-3 mt-3" id="sign" data-sign-form
-          data-scroll-on-load="@(Model.ErrorOn is "signature" or "confirm" or "name" ? "" : null)">
+          scroll-on-load="@(Model.ErrorOn is "signature" or "confirm" or "name")">
         <input type="hidden" name="ShownHash" value="@Model.DocumentHash" />
         <input type="hidden" name="SignatureDataUrl" value="" />
         <input type="hidden" name="SignatureStrokes" value="" />
@@ -125,7 +125,7 @@
             <button type="button" class="btn btn-link btn-sm px-0" data-clear>@T["ContractClear"]</button>
         </div>
         <p class="small text-muted" data-when="typed" hidden>@T["ContractTypedNote"]</p>
-        <p class="text-danger small" role="alert" data-signature-error data-focus-on-load="@(Model.ErrorOn == "signature" ? "" : null)">@(Model.ErrorOn == "signature" ? Model.Error : null)</p>
+        <p class="text-danger small" role="alert" data-signature-error focus-on-load="@(Model.ErrorOn == "signature")">@(Model.ErrorOn == "signature" ? Model.Error : null)</p>
         <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="Confirmed" id="contract-confirm" value="true" />
             <label class="form-check-label" for="contract-confirm">@T["ContractConfirmLabel"]</label>
