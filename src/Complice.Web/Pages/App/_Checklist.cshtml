@@ -35,7 +35,8 @@
                         @switch (step.Code)
                         {
                             case "adopt":
-                                <a class="@css" asp-page="/App/Policies" asp-route-culture="@culture">@T["ChecklistGo_adopt"]</a>
+                                @* Quality loop round 2 (UI): straight to the "Start here" policy's form, not the list first. *@
+                                <a class="@css" asp-page="/App/Policies" asp-route-culture="@culture" asp-route-start="true">@T["ChecklistGo_adopt"]</a>
                                 break;
                             case "employees":
                                 <a class="@css" asp-page="/App/Employees" asp-route-culture="@culture">@T["ChecklistGo_employees"]</a>

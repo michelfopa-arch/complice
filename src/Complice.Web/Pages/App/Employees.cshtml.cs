@@ -24,6 +24,11 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     public string? Message { get; private set; }
     /// <summary>The person just added (QT-04): the list says so, with a link to their page, and the form is ready for the next one.</summary>
     public (int Id, string Name, bool IsNewHire, bool HasEmail)? JustAdded { get; private set; }
+    /// <summary>Quality loop round 2 (UI): the person just added has an email address and policies to sign, so the
+    /// message's "Send for signature" emails them their link at once (no second page to confirm on).</summary>
+    public bool JustAddedCanSend { get; private set; }
+    /// <summary>When this page was shown, for the send's double-click guard (as on "Signatures by person").</summary>
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
     public string Culture => Cultures.Current(HttpContext);
 
     private const string AddedIdKey = "EmployeeAddedId";
@@ -42,7 +47,11 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
             JustAdded = (addedId, addedName, TempData[AddedNewHireKey] is true, TempData[AddedEmailKey] is true);
         Message = TempData[EmployeeImportModel.MessageKey] as string;
         if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true)
-            SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
+        {
+            var people = await employees.PeopleToSignAsync(tenantId, cancellationToken);
+            SendAll = SendAllSummary.Of(people);
+            JustAddedCanSend = JustAdded is { HasEmail: true } added && people.Any(p => p.EmployeeId == added.Id && p.Email is not null);
+        }
         return Page();
     }
 

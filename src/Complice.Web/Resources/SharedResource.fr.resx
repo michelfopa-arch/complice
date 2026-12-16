@@ -394,7 +394,7 @@
     <value>Personnel</value>
   </data>
   <data name="EmployeesIntro" xml:space="preserve">
-    <value>Ajoutez les personnes qui travaillent pour vous. Elles signent par lien, code QR ou sur papier, sans compte.</value>
+    <value>Ajoutez les personnes qui travaillent pour vous. Chacune reçoit par courriel son lien pour signer, sans compte. Pas de courriel? Un code QR ou le papier fonctionne aussi.</value>
   </data>
   <data name="AddEmployeeTitle" xml:space="preserve">
     <value>Ajouter un membre du personnel</value>
@@ -406,10 +406,10 @@
     <value>Nom complet</value>
   </data>
   <data name="EmployeeEmailLabel" xml:space="preserve">
-    <value>Courriel (facultatif)</value>
+    <value>Courriel</value>
   </data>
   <data name="EmployeeEmailHint" xml:space="preserve">
-    <value>Nécessaire pour envoyer les liens de signature.</value>
+    <value>Son lien de signature est envoyé à cette adresse. Pas de courriel? Laissez vide : la personne pourra signer avec un code QR ou sur papier.</value>
   </data>
   <data name="JobTitleLabel" xml:space="preserve">
     <value>Poste (facultatif)</value>
@@ -488,9 +488,6 @@
   </data>
   <data name="AddEmployeesLink" xml:space="preserve">
     <value>Ajouter du personnel</value>
-  </data>
-  <data name="SignaturesNoEmailNote" xml:space="preserve">
-    <value>Les membres du personnel sans adresse courriel ne peuvent pas recevoir de lien par courriel : sous leur nom, « Autres façons de signer » permet de leur texter leur lien, d'afficher un code QR ou de consigner une signature sur papier.</value>
   </data>
   <data name="SignaturesKpi" xml:space="preserve">
     <value>Signatures du personnel</value>
@@ -5766,7 +5763,7 @@
     <value>Envoyez-le seulement à cette personne : quiconque a le lien peut signer en son nom. Il peut être rouvert jusqu'à ce que tout soit signé, au plus tard le {0}. Complice ne le conserve pas : s'il est perdu, créez-en un nouveau (celui-ci continue de fonctionner).</value>
   </data>
   <data name="OtherWaysToSign" xml:space="preserve">
-    <value>Autres façons de signer : texto, code QR, papier</value>
+    <value>Pas de courriel? Signer par texto, code QR ou papier</value>
   </data>
   <data name="SigningLinkHint" xml:space="preserve">
     <value>Obtenez le lien de signature de cette personne pour l'envoyer par texto, ou affichez-le en code QR.</value>
@@ -5799,7 +5796,7 @@
     <value>Entrez une date entre le {0} (adoption de cette version) et aujourd'hui.</value>
   </data>
   <data name="SignOffSheetAll" xml:space="preserve">
-    <value>Imprimer une feuille de signature pour les personnes qui n'ont pas signé</value>
+    <value>Pas de courriel? Imprimez une feuille de signature pour toutes les personnes qui n'ont pas signé</value>
   </data>
   <data name="BinderPaperSigned" xml:space="preserve">
     <value>Sur papier, {0} · consignée par {1} le {2}</value>
@@ -5835,7 +5832,7 @@
     <value>Imprimez aussi la politique, pour que chaque personne la lise avant de signer. Consignez ensuite chaque signature à partir de la page de la politique, sous le nom de la personne.</value>
   </data>
   <data name="NewHireNoEmailWays" xml:space="preserve">
-    <value>Pas d'adresse courriel : montrez-lui un lien ou un code QR pour toutes ses politiques, ou imprimez les politiques avec une seule feuille de signature.</value>
+    <value>Pas de courriel? Montrez-lui un lien ou un code QR pour toutes ses politiques, ou imprimez les politiques avec une seule feuille de signature.</value>
   </data>
   <data name="NewHireNoEmailRights" xml:space="preserve">
     <value>Le lien présente d'abord l'affiche sur les normes d'emploi (PDF). Sur papier, l'ensemble imprimé commence par le lien et le code QR de l'affiche; remettez aussi l'affiche.</value>
@@ -6711,7 +6708,7 @@
     <value>Sans adresse courriel ({0})</value>
   </data>
   <data name="SignaturesNoEmailHint" xml:space="preserve">
-    <value>Montrez-leur un lien ou un code QR pour toutes leurs politiques, ou imprimez les politiques avec une seule feuille de signature, puis enregistrez la feuille signée en une seule fois.</value>
+    <value>Ouvrez un nom pour ajouter l'adresse courriel et envoyer le lien par courriel. Pas de courriel? Montrez un lien ou un code QR pour toutes les politiques, ou imprimez une feuille de signature, puis enregistrez-la en une seule fois.</value>
   </data>
   <data name="PersonPendingCount" xml:space="preserve">
     <value>{0} {0:plural:politique|politiques} à signer</value>
@@ -6738,7 +6735,7 @@
     <value>Chaque signature s&apos;affichera ici et au tableau de bord.</value>
   </data>
   <data name="SendAllNoEmail" xml:space="preserve">
-    <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : donnez-leur un code QR ou une feuille de signature.</value>
+    <value>{0} {0:plural:personne n'a|personnes n'ont} pas d'adresse courriel : ajoutez-la à la fiche, ou utilisez un code QR ou une feuille de signature.</value>
   </data>
   <data name="SendAllButton" xml:space="preserve">
     <value>Envoyer toutes les politiques non signées à votre personnel ({0} {0:plural:personne|personnes})</value>
@@ -7768,5 +7765,11 @@
   </data>
   <data name="SubStaffLink" xml:space="preserve">
     <value>Entreprises sous-traitantes et leurs documents</value>
+  </data>
+  <data name="QuickAddMore" xml:space="preserve">
+    <value>Plus de personnes, une nouvelle embauche ou une liste? Ouvrez la page du personnel</value>
+  </data>
+  <data name="NoEmailAddEmail" xml:space="preserve">
+    <value>Ajoutez son adresse courriel : son lien arrivera alors par courriel.</value>
   </data>
 </root>

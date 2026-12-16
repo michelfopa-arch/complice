@@ -3,6 +3,8 @@
    texts or shows as a QR code, or on paper from one printed sheet, recorded once on "Signatures by person".
    Each policy's page still offers its own link and sheet. *@
 <div data-no-email-ways>
+    @* Quality loop round 2 (UI): with an email address the link arrives by email; the rest is the "No email?" path. *@
+    <p class="small mb-2"><a href="#details" data-add-email>@T["NoEmailAddEmail"]</a></p>
     <p class="small mb-2">@T["NewHireNoEmailWays"]</p>
     @if (Model.NewHire is not null)
     {

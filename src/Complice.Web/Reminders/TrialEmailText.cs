@@ -30,7 +30,9 @@ public static class TrialEmailText
             var endsOn = OntarioClock.FromUtc(trialEndsUtc).ToLongText();
             var links = new Dictionary<string, string>
             {
-                ["adopt"] = $"{app}/policies", ["employees"] = $"{app}/employees", ["sign"] = $"{app}/policies",
+                // Quality loop round 2 (UI): each link lands where the step is done: the first policy's form, the
+                // employees list, and "Signatures by person" with its one send button (it opened the policies list).
+                ["adopt"] = $"{app}/policies?start=true", ["employees"] = $"{app}/employees", ["sign"] = $"{app}/signatures",
             };
             var steps = (checklist?.Steps ?? []).Where(s => s.Code != "answer").ToList();
             var brand = EmailBrand.Color(jurisdictionCode);

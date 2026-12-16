@@ -21,10 +21,24 @@ public class PoliciesModel(PolicyData policies, BillingData billing, Complice.Co
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
+    /// <summary>Quality loop round 2 (UI): "?start=true", from the checklist and the trial welcome email. Before any
+    /// policy is adopted, it opens the "Start here" policy's form directly instead of this list.</summary>
+    [BindProperty(SupportsGet = true)] public bool Start { get; set; }
+
+    /// <summary>Simplify review 2026-12-16 (change 6): required policies first; before any is adopted, the first one
+    /// that can be adopted is "Start here". Null once one is adopted.</summary>
+    public static string? StartHere(IEnumerable<PolicySummary> policies)
+    {
+        var list = policies.ToList();
+        return list.Any(p => p.AdoptedPolicyId is not null) ? null
+            : list.OrderBy(p => p.IsRequired ? 0 : 1).FirstOrDefault(p => p.CanAdopt)?.TemplateCode;
+    }
+
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
         Policies = await policies.ListAsync(tenantId, cancellationToken);
+        if (Start && StartHere(Policies) is { } code) return RedirectToPage("/App/Policy", new { culture = Culture, code });
         OwnPolicies = await policies.ListOwnAsync(tenantId, cancellationToken);
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         if (HasPaidFeatures) SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));

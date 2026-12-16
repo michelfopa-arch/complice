@@ -593,7 +593,7 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await page.fill(`${form} #StartedOn`, daysAgo(1));   // change 2: the first day alone makes a new hire
   await submit(page, `${form} button[type=submit]`);
   const leaId = await addedId(page, hire.name);
-  check(await page.locator(`[data-added="${leaId}"] [data-added-send][href*="/app/signatures#person-${leaId}"]`).count() === 1, 'after adding a new hire, the next step is not "Send for signature"');
+  check(await page.locator(`[data-added="${leaId}"] [data-added-send]`).count() === 1, 'after adding a new hire, the next step is not "Send for signature"');
   await page.goto(`/fr/app/employee/${leaId}`, { waitUntil: 'load' });
   const text = await page.locator('main').innerText();
   check(text.includes('Information en santé et en sécurité') && !text.includes("normes d'emploi"), 'the Québec new-hire steps are not the Québec ones');
@@ -1105,9 +1105,13 @@ step('Adopt the harassment policy', async () => {
   // QT-13: no "#form-errors" left in the address. QT-05: the next step is the main button, above the text; Print is secondary.
   check(!page.url().includes('form-errors'), `the address after adopting is ${page.url()}`);
   check(await page.locator('[data-template-notice]').count() === 1, 'the adopted policy page does not say it is a model with no guarantee');
-  const next = page.locator('[data-just-adopted] a[data-next-step]');
-  check(await next.count() === 1 && (await next.getAttribute('href')).includes('/app/employees') && (await next.getAttribute('class')).includes('bg-brand'),
-    'after adopting with no staff, the next step is not "Add employees" as the main button');
+  // Quality loop round 2 (UI): with no staff, the first person is added right here (name, email, language), and the
+  // staff page stays one link away.
+  const next = page.locator('[data-just-adopted] form[data-quick-add][action*="/app/employees"] button[data-next-step]');
+  check(await next.count() === 1 && (await next.getAttribute('class')).includes('bg-brand'),
+    'after adopting with no staff, the next step is not "add your first person" as the main button');
+  check(await page.locator('[data-just-adopted] [data-quick-add] #FullName').count() === 1 && await page.locator('[data-just-adopted] [data-quick-add] #Email').count() === 1
+    && await page.locator('[data-just-adopted] [data-add-more][href*="/app/employees"]').count() === 1, 'the adopted page does not offer the short add form and the staff page');
   check(!(await page.locator('[data-print]').getAttribute('class')).includes('bg-brand'), 'Print is still the main button');
   // QA-005: "adopted on ... by" names the person typed in the form, not the login email.
   const adoptedLine = squash(await page.locator('[data-adopted-by]').innerText());
@@ -1287,7 +1291,7 @@ step('Add employees', async () => {
       check(await page.locator(`[data-added="${person.id}"] [data-added-send]`).count() === 1 && await page.locator('[data-send-all]').count() === 0,
         `after adding the new hire ${person.name}, the main button is not "Send for signature"`);
     else
-      check(await page.locator(`[data-added="${person.id}"] [data-added-send]`).count() === 0, `${person.name}, already working here, is offered the new-hire send`);
+      check(!(await page.locator(`[data-added="${person.id}"]`).innerText()).includes('new hire'), `${person.name}, already working here, is called a new hire`);
   }
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
@@ -2312,8 +2316,9 @@ step('New-hire checklist on a phone, and the owner sees it finished', async () =
   await submit(add, `${form} button[type=submit]`);
   lea.id = await addedId(add, lea.name);
   const before = Date.now();
-  await submit(add, `[data-added="${lea.id}"] [data-added-send]`);   // the signatures page, then send to Léa only
-  await sendForSignature(owner.context, 'en', lea.id);
+  // Quality loop round 2 (UI): "Send for signature" in the message sends to Léa only, at once.
+  await submit(add, `[data-added="${lea.id}"] button[data-added-send]`);
+  check(/\/app\/signatures/.test(add.url()) && (await expectAlert(add)).includes('Sent to 1 person'), `sending from the message went to ${add.url()}`);
   const link = linkIn(await mailTo(lea.email, before, /\/fr\/sign\//), '/fr/sign/');
 
   const line = async () => squash(await (await open(owner.context, '/en/app')).locator(`#new-hires [data-new-hire="${lea.id}"]`).innerText());
@@ -2608,6 +2613,46 @@ step('Close the business', async () => {
   const wrong = await open(visitor, link.replace(/closed-download\/[^/?#]+/, 'closed-download/not-a-real-token'));
   check(await wrong.locator('#closed-download').count() === 0, 'a made-up link offers a download');
 }, ['Sign up and set up the business']);
+
+// Quality loop round 2 (UI): a new owner's shortest path to a first signature, on the Québec site in French. The
+// checklist opens the "Start here" policy's form; the adopted policy adds the first person; the message's "Envoyer
+// pour signature" sends their link at once. Email first (Director decision 2026-12-16): the email box is not marked
+// optional and paper is the small "Pas de courriel?" path, still there.
+const shortOwner = { email: `e2e-check-short-${suffix}@example.com` };
+const shortHire = { name: 'Jordan Roy', email: `e2e-check-short-emp-${suffix}@example.com` };
+step('Quality loop round 2: checklist, policy, first person and send in four screens', async () => {
+  shortOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  const page = await signIn(shortOwner, 'fr');
+  await setUpBusiness(page, `E2E check short ${suffix}`, 'fr');
+  check(await page.locator('#checklist a.checklist-go[href*="/app/policies?start=true"]').count() === 1, 'the checklist does not open the first policy directly');
+  await submit(page, '#checklist a.checklist-go[href*="start=true"]');
+  check(/\/fr\/app\/policy\/[a-z_]+$/.test(new URL(page.url()).pathname), `the checklist's first step went to ${page.url()}`);
+  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+    if (await box.isVisible() && !(await box.inputValue())) await box.fill('Valeur de test');
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+  check(page.url().includes('/app/policydocument/'), `adopting went to ${page.url()}`);
+  const adoptedPath = new URL(page.url()).pathname;
+  const quick = '[data-just-adopted] form[data-quick-add]';
+  check(squash(await page.locator(`${quick} label[for=Email]`).innerText()) === 'Courriel', 'the email box is not simply "Courriel"');
+  check((await page.locator(`${quick} #EmailHelp`).innerText()).includes('Pas de courriel?'), 'the email box does not offer the "Pas de courriel?" path');
+  check(await page.inputValue(`${quick} #Language`) === 'fr', 'the short add form does not start in French on the French page');
+  await page.fill(`${quick} #FullName`, shortHire.name);
+  await page.fill(`${quick} #Email`, shortHire.email);
+  await submit(page, `${quick} button[type=submit]`);
+  const id = await addedId(page, shortHire.name);
+  check(await page.locator('[data-send-all]').count() === 0, 'the message and "send all" both offer to send');
+  const before = Date.now();
+  await submit(page, `[data-added="${id}"] button[data-added-send]`);
+  check(/\/fr\/app\/signatures$/.test(new URL(page.url()).pathname), `"Envoyer pour signature" went to ${page.url()}`);
+  check((await expectAlert(page)).includes('Envoyé à 1 personne'), 'the send is not confirmed');
+  linkIn(await mailTo(shortHire.email, before, /\/fr\/sign\//), '/fr/sign/');
+  // Once a policy is adopted, the same link shows the list. Paper stays: a "Pas de courriel?" path under the name.
+  const list = await open(shortOwner.context, '/fr/app/policies?start=true');
+  check(new URL(list.url()).pathname === '/fr/app/policies', `after a first policy, ?start=true went to ${list.url()}`);
+  const adopted = await open(shortOwner.context, adoptedPath);
+  check((await adopted.locator(`#employee-${id} details summary`).innerText()).startsWith('Pas de courriel?'), 'the paper path is not "Pas de courriel?"');
+  check(await adopted.locator(`#employee-${id} [data-paper-form]`).count() === 1, 'the paper signature form is gone');
+});
 
 // --- Run ---
 

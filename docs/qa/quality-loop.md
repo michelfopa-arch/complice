@@ -11,6 +11,7 @@ Measured each round (new owner, phone, first policy signed without help): minute
 | 0 (Sally's review) | 2026-12-16 | 8-9 / 10 (skimming) | 13 | 14 | 10 / 14 | 9 | 17 | baseline before her changes |
 | 1 (UI reviewer) | 2026-12-16 | 10.1 / 11.5 before, 9.9 / 11.4 after (every instruction word read) | 13 | 12 | 9 / 11 | 2 (layout) | 5 + lawyer link | same path; shorter screens, see below |
 | 1 (bug hunter) | 2026-12-16 | - | - | - | - | 5 (3 major, 2 minor; one of the major is the unit test deadlock) | 0 | report: qa-report-loop-round1-2026-12-16.md; 3 full unit runs clean, every browser path passed; the UI reviewer's line is separate |
+| 2 (UI reviewer) | 2026-12-16 | 10.7 / 12.3 before, 9.4 / 10.8 after (policy text left out, see below) | 13 → 10 | 12 → 9 | 9 / 11 | 0 | 5 (email first, welcome email link, 3 path cuts) | the path itself is shorter; same measure in all four province-language pairs |
 
 ### Round 1, UI reviewer (2026-12-16)
 
@@ -43,3 +44,36 @@ and under "When to see a lawyer" on the help page. Ontario: the Law Society of O
 Signed-in desktop menu with icons: no. At 1280 px in French the icons push the row to two lines (Segoe UI and the
 wider DejaVu Sans alike); text only stays on one row; the icons stay in the phone menu and the drop-down lists.
 Kept: every required notice (no guarantee, not a law firm, information not advice, official sources).
+
+### Round 2, UI reviewer (2026-12-16)
+
+Same measure (`tools/browser/ui-measure.mjs`, `Complice_Dev5`, 390 px phone), now also counting the words of the policy
+text itself so the estimate leaves them out (the policy is read once, whatever the path). Estimate: instruction words at
+200 a minute, 7 s a field, 2 s a click or choice, 45 s for the email code. Before → after: ON EN 10.7 → 9.4 min, ON FR
+12.0 → 10.5, QC FR 12.3 → 10.8, QC EN 11.4 → 10.2. Owner: 13 → 10 screens and 12 → 9 clicks in all four pairs; fields
+9 (ON) / 11 (QC) and choices 8 / 7 unchanged; phone screens ON EN 25.8 → 21.8, QC FR 37.0 → 32.5. Employee unchanged:
+2 screens, 1 tap. The new path: home → trial → email → code → terms → questions → dashboard → first policy form →
+adopted (add the first person here) → added (Send for signature) → sent. (Round 1's minutes were counted a little
+differently; compare within a round.)
+
+Changes made:
+1. Email first (Director decision 2026-12-16). The email box says "Email" / « Courriel » (not "optional") with "Their
+   signing link is sent here. No email? Leave it blank: they can sign with a QR code or on paper." The staff page intro
+   says the link comes by email, then "No email? A QR code or paper works too." Paper is a small secondary path:
+   "No email? Sign by text message, QR code or paper" under each name, "No email? Print one sign-off sheet for everyone
+   who has not signed" as a grey link; the long note about it is gone. Someone without an address: their page and
+   "Signatures by person" first offer to add one (the name opens their page). The paper path works as before. Nothing
+   asks for a personal address.
+2. Trial welcome and day-7 emails (both languages): "Send a policy to sign" opens "Signatures by person" (it opened the
+   policies list); "Adopt your first policy" opens that policy's form.
+3. The checklist's "Choose a policy" opens the "Start here" policy's form directly (`/app/policies?start=true`; once a
+   policy is adopted the same address is the list). One screen and one click less.
+4. After adopting with no staff, the first person is added right on the policy page (name, email, language), with a
+   link to the staff page for more people, a new hire or a list. Two screens and two clicks less.
+5. Right after adding someone with an email address and something to sign, "Send for signature" sends to them at once
+   (the same send as "Signatures by person", one person, with its double-click guard), instead of opening that page
+   to send from. One screen and one click less. Also for a new hire (their pack).
+Looked at, left as is: the employee's signing email (short, both languages) and the QC policy form's six
+required blanks (legal content, not the reviewer's call).
+Tests: `QualityRound2Tests` (6); browser path "Quality loop round 2: checklist, policy, first person and send in four
+screens" (Québec, French) and the existing paths updated (adopted page, new hire send, Léa's pack).
