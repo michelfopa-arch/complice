@@ -34,7 +34,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     /// message's "Send for signature" emails them their link at once (no second page to confirm on).</summary>
     public bool JustAddedCanSend { get; private set; }
     /// <summary>When this page was shown, for the send's double-click guard (as on "Signatures by person").</summary>
-    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
 
     private const string AddedIdKey = "EmployeeAddedId";
@@ -121,7 +121,9 @@ public static class EmployeeForm
 
         var result = await employees.SaveAsync(tenantId, employeeId, name, normalized,
             jobTitle?.Trim() is { Length: > 0 } title ? title[..Math.Min(title.Length, 100)] : null,
-            language is "en" or "fr" ? language : "en", startedOn, cancellationToken, addedAsNewHire);
+            language is "en" or "fr" ? language : "en", startedOn, cancellationToken, addedAsNewHire,
+            // LR3-02: a double click on "Add" adds the person once, and the second click is answered as the first.
+            doubleClickSeconds: employeeId is null ? SignaturesModel.DoubleClickSeconds : null);
         switch (result.Status)
         {
             case SaveEmployeeStatus.Saved:

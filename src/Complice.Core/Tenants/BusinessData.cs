@@ -29,6 +29,10 @@ public sealed record BusinessProfile(
     string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default,
     string? LogoFileKey = null, string? LogoContentType = null, DateTime CreatedUtc = default, bool StaffRemindersEnabled = true)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private BusinessProfile() : this(0, "", "", "", "", "en") { }
+
     public IReadOnlyDictionary<string, string> Answers { get; init; } = new Dictionary<string, string>();
 
     public string JurisdictionName(string culture) => culture == "fr" ? JurisdictionNameFr : JurisdictionNameEn;

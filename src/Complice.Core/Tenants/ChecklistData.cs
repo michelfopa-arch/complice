@@ -9,6 +9,10 @@ public sealed record ChecklistStep(string Code, bool Done);
 /// <summary>What a new business has done so far (tenant.Checklist_Get), for the first-run checklist (roadmap #16).</summary>
 public sealed record Checklist(DateTime? ChecklistHiddenUtc, int PoliciesAdopted, string? FirstTemplateCode, int Employees, int SignatureRequests)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private Checklist() : this(null, 0, null, 0, 0) { }
+
     /// <summary>In order: answer the questions (done once the business exists), adopt a policy, add employees, send for signature.</summary>
     public IReadOnlyList<ChecklistStep> Steps =>
     [

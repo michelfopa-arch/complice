@@ -8,7 +8,12 @@ namespace Complice.Core.Reminders;
 
 /// <summary>An automatic reminder that is due (roadmap #87, slice G): the link Complice emailed at the owner's request,
 /// and whether this is the first reminder of it (3 days) or the second (7 days).</summary>
-public sealed record DueStaffReminder(int TenantId, int EmployeeId, int SigningTokenId, int ReminderNumber);
+public sealed record DueStaffReminder(int TenantId, int EmployeeId, int SigningTokenId, int ReminderNumber)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private DueStaffReminder() : this(0, 0, 0, 0) { }
+}
 
 /// <summary>One reminder email to queue, with the new link's secret (only its hash reaches the database).</summary>
 public sealed record StaffReminder(int OfTokenId, int Number, string Token, string Subject, string HtmlBody, string TextBody);

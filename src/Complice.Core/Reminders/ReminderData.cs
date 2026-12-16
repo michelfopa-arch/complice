@@ -7,13 +7,23 @@ namespace Complice.Core.Reminders;
 
 /// <summary>Someone who signs in for a business and gets its reminders.</summary>
 /// <param name="EmailPrefsToken">The secret of this person's "stop these emails" link.</param>
-public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture, bool WeeklyReminders, string EmailPrefsToken, string Role = "owner");
+public sealed record ReminderRecipient(string Email, string? DisplayName, string PreferredCulture, bool WeeklyReminders, string EmailPrefsToken, string Role = "owner")
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private ReminderRecipient() : this("", null, "en", false, "") { }
+}
 
 /// <param name="UnsubscribeUrl">One-click unsubscribe address, sent as the List-Unsubscribe header (RFC 8058).</param>
 public sealed record ReminderEmail(string To, string Subject, string HtmlBody, string TextBody, string? UnsubscribeUrl = null);
 
 /// <param name="Recorded">False when another run already handled this business.</param>
-public sealed record ReminderRecordResult(bool Recorded, int Queued);
+public sealed record ReminderRecordResult(bool Recorded, int Queued)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private ReminderRecordResult() : this(false, 0) { }
+}
 
 /// <summary>Calls the reminder procedures (ops.Reminder_*, auth.TenantUser_List).</summary>
 public sealed class ReminderData(SqlConnectionFactory connections)

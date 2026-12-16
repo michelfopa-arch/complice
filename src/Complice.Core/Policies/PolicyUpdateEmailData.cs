@@ -7,7 +7,12 @@ using Dapper;
 namespace Complice.Core.Policies;
 
 /// <summary>The business a policy update notice is for.</summary>
-public sealed record PolicyUpdateBusiness(string JurisdictionCode, string LegalName, string PreferredCulture, bool RemindersEnabled);
+public sealed record PolicyUpdateBusiness(string JurisdictionCode, string LegalName, string PreferredCulture, bool RemindersEnabled)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private PolicyUpdateBusiness() : this("", "", "en", false) { }
+}
 
 /// <summary>
 /// One adopted policy on an earlier version of its template, and the new version that replaces it. Signed: active

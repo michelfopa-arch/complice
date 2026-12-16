@@ -193,7 +193,12 @@ public sealed record SavedMark(string Method, string? FileKey, string? Text, byt
 public sealed record CopyEmail(string Party, string Subject, string HtmlBody, string TextBody, bool Attach);
 
 /// <summary>An automatic reminder about a contract to sign that is due.</summary>
-public sealed record DueContractReminder(int TenantId, int ContractSignerId, int EmployeeId, int ContractTokenId, int ReminderNumber);
+public sealed record DueContractReminder(int TenantId, int ContractSignerId, int EmployeeId, int ContractTokenId, int ReminderNumber)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private DueContractReminder() : this(0, 0, 0, 0, 0) { }
+}
 
 public enum ContractResult { Ok, NotFound, SignersInvalid, PageInvalid, NotYourTurn, PagesNotInitialled, FileChanged, AlreadySigned, NameRequired, PlanRequired }
 

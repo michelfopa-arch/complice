@@ -1,6 +1,9 @@
 -- Adopts the current version of a template with the business's answers (@ValuesJson: {"field_code":"value"}).
 -- A field to translate is answered per language ("field_code:en", "field_code:fr"): one language is enough.
--- Always inserts (AD-7). Writes 'policy.adopted' or 'policy.updated' in the journal (roadmap #93). When the template's obligation applies to the business, also records it as done
+-- Inserts (AD-7), except for a double click: when the latest adoption of this template is the same version with the
+-- same answers and date by the same person, recorded since the form was shown (@FormOpenedUtc; without it, in the last
+-- 60 seconds), its id is returned and nothing is added (quality loop round 3, LR3-01: a double click on Adopt made two
+-- identical adoptions, two journal entries and two usage counts). Writes 'policy.adopted' or 'policy.updated' in the journal (roadmap #93). When the template's obligation applies to the business, also records it as done
 -- on @AdoptedOn. Returns the new AdoptedPolicyId.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50040 FIELDS_MISSING, 50041 TEMPLATE_VERSION_NOT_CURRENT,
 -- 50060 PLAN_REQUIRED (the free plan keeps one policy: it can update that one, not adopt a second. A policy
@@ -74,6 +77,28 @@ BEGIN
          WHERE ap.[TenantId] = @TenantId AND v.[TemplateId] = @TemplateId) THEN 'policy.updated' ELSE 'policy.adopted' END;
 
     BEGIN TRANSACTION;
+
+    -- LR3-01: two clicks of the same form run one after the other, so the second one sees the first one's row.
+    DECLARE @LockName NVARCHAR(255) = CONCAT(N'tenant.Policy_Adopt:', @TenantId, N':', @TemplateId);
+    EXEC sp_getapplock @Resource = @LockName, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000;
+
+    DECLARE @Same INT;
+    SELECT TOP (1) @Same = CASE WHEN ap.[TemplateVersionId] = @TemplateVersionId AND ap.[ValuesJson] = @ValuesJson
+                                     AND ap.[AdoptedOn] = @AdoptedOn AND ap.[AdoptedByUserId] = @ActorUserId
+                                     AND (ap.[ContentHashEn] = @ContentHashEn OR (ap.[ContentHashEn] IS NULL AND @ContentHashEn IS NULL))
+                                     AND (ap.[ContentHashFr] = @ContentHashFr OR (ap.[ContentHashFr] IS NULL AND @ContentHashFr IS NULL))
+                                     AND ap.[AdoptedUtc] >= COALESCE(DATEADD(SECOND, -1, @FormOpenedUtc), DATEADD(SECOND, -60, SYSUTCDATETIME()))
+                                THEN ap.[AdoptedPolicyId] END
+    FROM [tenant].[AdoptedPolicy] ap
+    JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
+    WHERE ap.[TenantId] = @TenantId AND v.[TemplateId] = @TemplateId
+    ORDER BY ap.[AdoptedPolicyId] DESC;
+    IF @Same IS NOT NULL
+    BEGIN
+        COMMIT TRANSACTION;
+        SELECT @Same AS [AdoptedPolicyId];
+        RETURN;
+    END;
 
     INSERT INTO [tenant].[AdoptedPolicy] ([TenantId], [TemplateVersionId], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr], [FormOpenedUtc], [AdoptedVia])
     VALUES (@TenantId, @TemplateVersionId, @ValuesJson, @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr, @FormOpenedUtc, @AdoptedVia);

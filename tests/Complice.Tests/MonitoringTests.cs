@@ -85,10 +85,11 @@ public class MonitoringTests
         }, tx, commandType: CommandType.StoredProcedure)).TenantId;
         await connection.ExecuteAsync("EXEC sp_set_session_context N'TenantId', @TenantId", new { TenantId = tenantId }, tx);
 
-        foreach (var _ in new[] { 1, 2 })
+        // The second adoption changes an answer: the same answers again at once are a double click, not an update (LR3-01).
+        foreach (var answers in new[] { values, values.Replace("\"x\"", "\"y\"") })
             await ProcAsync(connection, tx, "tenant.Policy_Adopt", new
             {
-                TenantId = tenantId, ActorUserId = userId, template.TemplateVersionId, ValuesJson = values,
+                TenantId = tenantId, ActorUserId = userId, template.TemplateVersionId, ValuesJson = answers,
                 AdoptedOn = await connection.ExecuteScalarAsync<DateTime>("SELECT CAST(rules.fn_Today() AS DATETIME2)", transaction: tx),
             });
 

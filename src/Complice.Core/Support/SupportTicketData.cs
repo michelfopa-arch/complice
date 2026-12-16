@@ -62,9 +62,19 @@ public sealed record NewSupportTicket
 /// <summary>The operators' notice of an urgent ticket; "{number}" becomes the ticket number.</summary>
 public sealed record UrgentNotice(IReadOnlyList<string> To, string Subject, string TextBody, string HtmlBody);
 
-public sealed record SupportTicketCreated(int SupportTicketId, bool Created);
+public sealed record SupportTicketCreated(int SupportTicketId, bool Created)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private SupportTicketCreated() : this(0, false) { }
+}
 
-public sealed record SenderAccount(int UserId, int? TenantId, string PreferredCulture);
+public sealed record SenderAccount(int UserId, int? TenantId, string PreferredCulture)
+{
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private SenderAccount() : this(0, null, "en") { }
+}
 
 /// <summary>A contact message or pilot application without a ticket yet.</summary>
 public sealed record SupportFormEntry

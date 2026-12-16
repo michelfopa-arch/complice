@@ -64,8 +64,8 @@ public class SignaturesModel(
     /// <summary>The person whose sheet form had an error, so it opens again with what was entered.</summary>
     public int? SheetFormFor { get; private set; }
     public DateOnly Today => OntarioClock.Today;
-    /// <summary>Now, in whole seconds (the database keeps link times in whole seconds).</summary>
-    public long NowTicks { get; } = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+    /// <summary>When this page was shown, to the tick (LR3-05: the send guard rounds it the way the database rounds link times).</summary>
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
 
     public bool IsRecent(PersonToSign person) => person.LastEmailedUtc is { } sent && sent > DateTime.UtcNow.AddHours(-RecentHours);
@@ -84,7 +84,16 @@ public class SignaturesModel(
     public async Task<IActionResult> OnPostSendAsync(CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
-        if (await EmailAsync(Send.ToHashSet(), SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
+        var chosen = Send.ToHashSet();
+        if (await EmailAsync(chosen, SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
+        // LR3-05: the second request of a double click sends nothing (the guard), and it is the answer the browser shows:
+        // it said "Sent to 0 people". The people chosen who were emailed since the page was shown count as sent.
+        if (queued == 0 && chosen.Count > 0)
+        {
+            var since = ShownUtc(ShownTicks);
+            queued = (await employees.PeopleToSignAsync(UserClaims.TenantId(User)!.Value, cancellationToken))
+                .Count(p => chosen.Contains(p.EmployeeId) && p.LastRequestedUtc is { } requested && DateTime.SpecifyKind(requested, DateTimeKind.Utc) > since);
+        }
 
         TempData[MessageKey] = SentMessage(t, queued, WithoutEmail.Count());
         return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
@@ -111,6 +120,24 @@ public class SignaturesModel(
         return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
     }
 
+    /// <summary>
+    /// The time from which a link emailed means "already sent from this page": people emailed a link stored after it are
+    /// skipped. Links store their time rounded to the nearest second (DATETIME2(0)).
+    /// LR3-05: the page gave the second it was shown cut to the second (S) and the guard started at S + 1 second, so a
+    /// link emailed in the first moments after the page appeared could be stored as S or S + 1 and not be seen: a double
+    /// click soon after the page appeared (a quick owner, the instant "Send for signature" after adding someone) emailed
+    /// the person twice, the first link ended by the second. Now the page gives the exact time it was shown, rounded here
+    /// the way the database rounds (R): every link emailed after the page was shown is stored at R or later and is seen,
+    /// and only a link emailed less than a second before the page was shown is seen too.
+    /// </summary>
+    private static DateTime ShownUtc(long? shownTicks)
+    {
+        var shownUtc = shownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks - TimeSpan.TicksPerSecond
+            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
+        var rounded = (shownUtc.Ticks + TimeSpan.TicksPerSecond / 2) / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond;
+        return new DateTime(rounded, DateTimeKind.Utc).AddSeconds(-1);   // stored after this = stored at R or later
+    }
+
     /// <summary>Emails the chosen people one link each; null on the free plan. People emailed since the page was shown
     /// are skipped, so a double click or a second tab sends nothing twice.</summary>
     private Task<int?> EmailAsync(IReadOnlySet<int> chosen, SigningEmailKind kind, CancellationToken cancellationToken) =>
@@ -126,11 +153,7 @@ public class SignaturesModel(
     {
         if (chosen.Count == 0) return 0;
         var tenantId = UserClaims.TenantId(http.User)!.Value;
-        var shownUtc = shownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks
-            ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);
-        // Links store their time in whole seconds, rounded to the nearest one (DATETIME2(0)), so a link emailed just
-        // before the page was shown can read up to half a second later than it. Compare from the next whole second.
-        shownUtc = new DateTime(shownUtc.Ticks - shownUtc.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc).AddSeconds(1);
+        var shownUtc = ShownUtc(shownTicks);
         var profile = (await business.GetAsync(tenantId, cancellationToken))!;
         var requests = await signingRequests.BuildAsync(tenantId, profile.JurisdictionCode, profile.LegalName, (c, k) => SiteLinks.Signing(http, profile.JurisdictionCode, c, k),
             cancellationToken: cancellationToken, onlyPeople: chosen, kind: kind);

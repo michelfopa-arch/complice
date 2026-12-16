@@ -50,6 +50,10 @@ public sealed record TemplateField(
     bool IsRequired, int MaxLength, string? DefaultValue, bool IsTranslatable = false,
     string? KeyPersonRole = null, string? KeyPersonPart = null)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private TemplateField() : this("", 0, "", "", null, null, false, 0, null) { }
+
     public string Label(string culture) => culture == "fr" ? LabelFr : LabelEn;
     public string? Hint(string culture) => culture == "fr" ? HintFr : HintEn;
 }

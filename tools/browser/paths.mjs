@@ -80,6 +80,39 @@ async function submit(page, button) {
   return response;
 }
 
+// Quality loop round 3 (LR3-01, LR3-02, LR3-05): a double click sends the form twice. When the first request is done
+// before the second arrives, the browser shows the second one's answer: the button is clicked, then the same form (same
+// values, same "page shown" time) is sent again from the page it led to, as a second click or a second tab would.
+async function doubleSubmit(page, button) {
+  const copy = await page.locator(button).first().evaluate(b => {
+    const form = b.form;
+    const fields = [...new FormData(form, b)].filter(([, v]) => typeof v === 'string');
+    return { action: b.hasAttribute('formaction') ? b.formAction : form.action, fields };
+  });
+  await submit(page, button);
+  const [response] = await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.evaluate(({ action, fields }) => {
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.action = action;
+    for (const [name, value] of fields) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.append(input);
+    }
+    document.body.append(form);
+    form.submit();
+  }, copy)]);
+  check(response && response.status() < 400, `${button} sent twice answered ${response?.status()} on ${page.url()}`);
+}
+
+function mailsTo(to, after) {
+  return fs.readdirSync(mailFolder).filter(f => f.endsWith('.eml')).map(f => path.join(mailFolder, f))
+    .filter(f => fs.statSync(f).mtimeMs >= after - 1000)
+    .filter(f => new RegExp(`^To: ${to.replace(/[.+]/g, '\\$&')}\\s*$`, 'mi').test(fs.readFileSync(f, 'utf8'))).length;
+}
+
 // Layout checks run with a wide font on every machine: DejaVu Sans (the Linux fallback, as on the GitHub run) or
 // Verdana (same widths, on Windows), about 10% wider than Segoe UI. The site's stylesheet gets the font at the end.
 const wideFont = '*, *::before, *::after { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
@@ -2724,7 +2757,8 @@ step('Quality loop round 2: checklist, policy, first person and send in four scr
   check(/\/fr\/app\/policy\/[a-z_]+$/.test(new URL(page.url()).pathname), `the checklist's first step went to ${page.url()}`);
   for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
     if (await box.isVisible() && !(await box.inputValue())) await box.fill('Valeur de test');
-  await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+  // Quality loop round 3: the owner double-clicks every button of the path (LR3-01, LR3-02, LR3-05).
+  await doubleSubmit(page, '#policy-form button[formaction*="handler=Adopt"]');
   check(page.url().includes('/app/policydocument/'), `adopting went to ${page.url()}`);
   const adoptedPath = new URL(page.url()).pathname;
   const quick = '[data-just-adopted] form[data-quick-add]';
@@ -2736,16 +2770,19 @@ step('Quality loop round 2: checklist, policy, first person and send in four scr
   // Quality round 3: "Ajouter et envoyer pour signature" adds and sends at once (before: the staff page, then "Envoyer").
   check(squash(await page.locator(`${quick} button[data-add-send]`).innerText()) === 'Ajouter et envoyer pour signature', 'the first person\'s button does not say it sends');
   const before = Date.now();
-  await submit(page, `${quick} button[type=submit]`);
+  await doubleSubmit(page, `${quick} button[type=submit]`);
   check(/\/fr\/app\/signatures$/.test(new URL(page.url()).pathname), `"Ajouter et envoyer pour signature" went to ${page.url()}`);
   check((await expectAlert(page)).includes('Envoyé à 1 personne'), 'the send is not confirmed');
   linkIn(await mailTo(shortHire.email, before, /\/fr\/sign\//), '/fr/sign/');
+  await sleep(3000);
+  check(mailsTo(shortHire.email, before) === 1, `${shortHire.name} got ${mailsTo(shortHire.email, before)} signing emails for one double click`);
   // Once a policy is adopted, the same link shows the list. Paper stays: a "Pas de courriel?" path under the name.
   const list = await open(shortOwner.context, '/fr/app/policies?start=true');
   check(new URL(list.url()).pathname === '/fr/app/policies', `after a first policy, ?start=true went to ${list.url()}`);
   const adopted = await open(shortOwner.context, adoptedPath);
   const id = (await adopted.locator('[id^="employee-"]', { hasText: shortHire.name }).first().getAttribute('id')).replace('employee-', '');
   check((await adopted.locator(`#employee-${id} details summary`).innerText()).startsWith('Pas de courriel?'), 'the paper path is not "Pas de courriel?"');
+  check(await adopted.locator(`[id^="employee-"]:has-text("${shortHire.name}")`).count() === 1, `${shortHire.name} is on the policy page more than once`);
   check(await adopted.locator(`#employee-${id} [data-paper-form]`).count() === 1, 'the paper signature form is gone');
 });
 

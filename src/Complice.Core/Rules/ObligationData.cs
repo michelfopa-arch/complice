@@ -8,6 +8,10 @@ namespace Complice.Core.Rules;
 
 public sealed record ObligationSource(int ObligationId, int SortOrder, string TitleEn, string TitleFr, string UrlEn, string? UrlFr)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private ObligationSource() : this(0, 0, "", "", "", null) { }
+
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 
     /// <summary>The French page when there is one, else the English page.</summary>
@@ -55,6 +59,10 @@ public sealed record ObligationConditionText(
     int ObligationId, string QuestionCode, int QuestionOrder, string QuestionEn, string QuestionFr,
     string OptionCode, int OptionOrder, string OptionEn, string OptionFr)
 {
+    /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
+    /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>
+    private ObligationConditionText() : this(0, "", 0, "", "", "", 0, "", "") { }
+
     public string Question(string culture) => culture == "fr" ? QuestionFr : QuestionEn;
     public string Option(string culture) => culture == "fr" ? OptionFr : OptionEn;
 }
