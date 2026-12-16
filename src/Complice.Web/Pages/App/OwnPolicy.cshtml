@@ -13,10 +13,37 @@
 {
     <p class="text-muted small">@T["LastAdoptedOn", adopted.AdoptedOn.ToLongText()]</p>
 }
-<p class="text-muted">@T["OwnPolicyIntro"]</p>
+<p class="text-muted">@T[Model.IsPdf ? "OwnPdfEditIntro" : "OwnPolicyIntro"]</p>
 
-<form method="post" id="own-policy-form">
+<form method="post" id="own-policy-form" enctype="multipart/form-data">
     <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+    @if (Model.IsPdf && Model.Latest!.Pdf is { } pdf)
+    {
+        @* Roadmap #109: the policy is the PDF; its title and language can change, and a new file makes a new version. *@
+        <div class="row g-3" data-own-pdf-edit>
+            <div class="col-lg-6">
+                <label asp-for="PdfTitle" class="form-label small fw-semibold">@T["OwnPolicyTitleLabel"]</label>
+                <input asp-for="PdfTitle" class="form-control" maxlength="@Complice.Core.Policies.OwnPolicies.MaxTitleLength" />
+                <span asp-validation-for="PdfTitle" class="text-danger small"></span>
+            </div>
+            <div class="col-lg-3">
+                <partial name="_OwnPdfLanguage" model="@(("PdfLanguage", "PdfLanguage", Model.PdfLanguage ?? "en"))" />
+                <span asp-validation-for="PdfLanguage" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <p class="small mb-1">
+                    <icon name="file-earmark-pdf" />@T["OwnPdfCurrentFile", pdf.FileName, pdf.PageCount]
+                    <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@Complice.Core.Policies.OwnPolicies.Code(Model.Id!.Value)" asp-page-handler="PolicyFile" target="_blank" rel="noopener">@T["OwnPdfOpen"]</a>
+                </p>
+                <label asp-for="NewPdf" class="form-label small fw-semibold">@T["OwnPdfReplaceLabel"] <span class="text-muted">@T["Optional"]</span></label>
+                <input asp-for="NewPdf" type="file" class="form-control" accept="@Complice.Core.Contracts.ContractPdf.Accept" data-max-bytes="@Complice.Core.Contracts.ContractPdf.MaxBytes" data-too-large="@T[Complice.Core.Contracts.ContractPdf.MessageKey(Complice.Core.Contracts.ContractPdfStatus.TooLarge)]" />
+                <div class="form-text">@T["OwnPdfReplaceHint"]</div>
+                <span asp-validation-for="NewPdf" class="text-danger small d-block"></span>
+            </div>
+        </div>
+    }
+    else
+    {
     <p class="small text-muted mb-3">@(Model.IsQuebec ? T["OwnPolicyFrenchRequired"] : T["OwnPolicyOneLanguage"]) @T["OwnPolicyFormatHint"]</p>
     <div class="row g-4">
         @foreach (var language in Model.Languages)
@@ -38,6 +65,7 @@
             </fieldset>
         }
     </div>
+    }
 
     <div class="row g-3 mt-1">
         <div class="col-lg-6">
@@ -60,6 +88,9 @@
             <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>
             <input asp-for="AdoptedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" />
             <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
+        </div>
+        <div class="col-lg-3">
+            <partial name="_OwnPolicyReview" model="@(Model.ReviewMonths ?? Complice.Core.Policies.OwnPolicies.DefaultReviewMonths)" />
         </div>
     </div>
 

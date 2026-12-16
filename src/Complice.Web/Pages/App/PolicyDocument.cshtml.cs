@@ -29,7 +29,7 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 /// owner can show one person's link to copy or scan, or record a signature made on paper.</summary>
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
-    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.SignatureProofData proof,
+    SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.SignatureProofData proof, OwnPolicyFiles ownFiles,
     IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
@@ -234,6 +234,14 @@ public class PolicyDocumentModel(
         return await ProofFiles.DownloadAsync(this, proof, files, t, tenantId, ack, paper, Complice.Core.Proof.ProofMode.Certificate, asText: true, null, cancellationToken);
     }
 
+
+    /// <summary>Roadmap item 109: the PDF of an own policy in force, to the business's own users only, after its fingerprint is checked.</summary>
+    public async Task<IActionResult> OnGetPolicyFileAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (await policies.GetLatestAdoptionAsync(tenantId, Code, cancellationToken) is not { Pdf: { } pdf }) return NotFound();
+        return await PolicyFiles.InlineAsync(this, ownFiles, pdf, cancellationToken);
+    }
     private RedirectToPageResult PlanRequired()
     {
         TempData[BillingModel.MessageKey] = t["PlanRequiredSignatures"].Value;

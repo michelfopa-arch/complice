@@ -256,7 +256,16 @@
                 {
                     <img src="@logo" alt="@T["LogoAlt", link.LegalName]" class="business-logo mb-3" />
                 }
-                <partial name="_PolicyDocument" model="Model.Document" view-data="@(new ViewDataDictionary(ViewData) { ["SignatureSigners"] = Model.Signers })" />
+                @if (Model.Version?.Pdf is { } pdf)
+                {
+                    @* Roadmap #109: the policy is the business's PDF, shown page by page; the signature records its fingerprint. *@
+                    <h1 class="h4">@current.Title(culture)</h1>
+                    <partial name="_PdfView" model="@((Model.PolicyFileUrl(current.AdoptedPolicyId), pdf.PageCount, pdf.FileName))" />
+                }
+                else
+                {
+                    <partial name="_PolicyDocument" model="Model.Document" view-data="@(new ViewDataDictionary(ViewData) { ["SignatureSigners"] = Model.Signers })" />
+                }
             </div>
 
             <form method="post" class="border rounded p-3">

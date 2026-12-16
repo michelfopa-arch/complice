@@ -139,6 +139,15 @@
                         <div class="small mt-1">
                             <span class="badge text-bg-success">@T["OwnPolicyAdoptedOn", own.AdoptedOn.ToLongText()]</span>
                             <span class="badge text-bg-light border ms-1">@T["OwnPolicyBadge"]</span>
+                            @if (own.IsPdf)
+                            {
+                                <span class="badge text-bg-light border ms-1" data-own-pdf><icon name="file-earmark-pdf" />PDF</span>
+                            }
+                            @if (own.NextReviewOn is { } review)
+                            {
+                                @* Roadmap #108: the review the owner chose, never a legal requirement. *@
+                                <span class="badge @(own.IsReviewDue(OntarioClock.Today) ? "text-bg-warning" : "text-bg-light border") ms-1" data-own-review>@T[own.IsReviewDue(OntarioClock.Today) ? "OwnReviewDueOn" : "OwnReviewOn", review.ToLongText()]</span>
+                            }
                         </div>
                     </div>
                     <div class="d-flex flex-column align-items-end gap-1">
@@ -151,7 +160,11 @@
     }
     @if (Model.HasPaidFeatures)
     {
-        <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" class="btn btn-sm text-white bg-brand"><icon name="plus-lg" />@T["OwnPolicyAdd"]</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-page="/App/OwnPolicy" asp-route-culture="@culture" class="btn btn-sm text-white bg-brand"><icon name="plus-lg" />@T["OwnPolicyAdd"]</a>
+            @* Roadmap #109: many PDFs at once, adopted together after one review. *@
+            <a asp-page="/App/OwnPolicyPdfs" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-add-pdfs><icon name="file-earmark-pdf" />@T["OwnPdfsAdd"]</a>
+        </div>
     }
     else
     {

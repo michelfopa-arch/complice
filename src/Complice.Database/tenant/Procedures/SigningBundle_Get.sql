@@ -12,7 +12,8 @@
 -- policies): every policy this employee still has to sign (IsPending), the ones signed through this link
 -- (SignedThroughLink), and for a one-policy link made before #87 that link's policy, even if it was replaced since
 -- (IsInForce 0). SignedUtc: the signature of that policy that counts for the employee, if any (an earlier signature
--- of the same wording counts). For an own policy (roadmap #40) TemplateCode is "own-{OwnPolicyId}" and the text comes with it.
+-- of the same wording counts). For an own policy (roadmap #40) TemplateCode is "own-{OwnPolicyId}" and the text comes with it,
+-- or for a PDF (roadmap #109) its file: FileKey, FileName, PageCount and FileHash (the fingerprint the signature records).
 CREATE PROCEDURE [tenant].[SigningBundle_Get]
     @TenantId       INT,
     @EmployeeId     INT,
@@ -56,7 +57,7 @@ BEGIN
            a.[TemplateVersionId], a.[ValuesJson], a.[AdoptedOn], a.[OwnPolicyId],
            COALESCE(t.[TitleEn], a.[TitleEn], a.[TitleFr]) AS [TitleEn],
            COALESCE(t.[TitleFr], a.[TitleFr], a.[TitleEn]) AS [TitleFr],
-           a.[BodyEn], a.[BodyFr],
+           a.[BodyEn], a.[BodyFr], a.[FileKey], a.[FileName], a.[PageCount], a.[FileHash],
            CAST(CASE WHEN p.[AdoptedPolicyId] IS NULL THEN 0 ELSE 1 END AS BIT) AS [IsPending],
            CAST(CASE WHEN EXISTS (SELECT 1 FROM [tenant].[fn_PoliciesInForce](@TenantId) f
                                   WHERE f.[AdoptedPolicyId] = a.[AdoptedPolicyId]) THEN 1 ELSE 0 END AS BIT) AS [IsInForce],

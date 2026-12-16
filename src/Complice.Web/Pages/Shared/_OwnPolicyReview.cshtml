@@ -1,0 +1,10 @@
+@model int
+@* Roadmap #108: when the owner wants to review their own policy. Their own choice, never a legal requirement. *@
+<label for="ReviewMonths" class="form-label small fw-semibold">@T["OwnReviewLabel"]</label>
+<select id="ReviewMonths" name="ReviewMonths" class="form-select" data-review-months>
+    @foreach (var months in Complice.Core.Policies.OwnPolicies.ReviewChoices)
+    {
+        <option value="@months" selected="@(months == Model)">@T["OwnReview_" + months]</option>
+    }
+</select>
+<div class="form-text">@T["OwnReviewHint"]</div>

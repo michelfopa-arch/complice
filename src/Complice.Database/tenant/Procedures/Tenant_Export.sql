@@ -12,7 +12,7 @@ BEGIN
     SELECT [UserId], [Email], [DisplayName], [Role], [PreferredCulture], [CreatedUtc], [LastSignInUtc]
     FROM [auth].[AppUser] WHERE [TenantId] = @TenantId ORDER BY [UserId];
     SELECT * FROM [tenant].[Employee] WHERE [TenantId] = @TenantId ORDER BY [EmployeeId];
-    SELECT * FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId ORDER BY [AdoptedPolicyId];
+    SELECT *, LOWER(CONVERT(CHAR(64), [FileHash], 2)) AS [FileHashHex] FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId ORDER BY [AdoptedPolicyId];
     -- Each signature with how its link reached the person (roadmap #87): the channel and the full address it went to.
     SELECT k.*, t.[Channel] AS [LinkChannel], t.[SentTo] AS [LinkSentTo], t.[CreatedUtc] AS [LinkCreatedUtc]
     FROM [tenant].[Acknowledgment] k

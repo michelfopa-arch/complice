@@ -60,6 +60,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Proof.SignatureProofData>();
         services.AddSingleton<Contracts.ContractData>();
         services.AddSingleton<Contracts.ContractFiles>();
+        services.AddSingleton<Policies.OwnPolicyFiles>();
         services.AddSingleton<ReminderData>();
         services.AddSingleton<StaffReminderData>();
         services.AddSingleton<BillingData>();

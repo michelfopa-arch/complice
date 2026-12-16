@@ -35,6 +35,10 @@ public static class ReminderEmailText
                 (t["ReminderOverdueItem", o.Title(language), o.NextReviewOn?.ToLongText() ?? ""].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderUpcoming", digest.Upcoming.Select(o =>
                 (t["ReminderUpcomingItem", o.Title(language), o.NextReviewOn!.Value.ToLongText()].Value, $"{app}/obligation/{o.ObligationCode}")));
+            // Roadmap item 108: the reviews the owner chose for their own policies (their choice, not a legal requirement).
+            Add("ReminderOwnReviews", digest.OwnReviews.Select(p =>
+                (t[p.IsReviewDue(OntarioClock.Today) ? "ReminderOwnReviewDueItem" : "ReminderOwnReviewItem", p.Title(language), p.NextReviewOn!.Value.ToLongText()].Value,
+                    $"{app}/ownpolicy/{p.OwnPolicyId}")));
             Add("ReminderChanged", digest.Changed.Select(o =>
                 (t["ReminderChangedItem", o.Title(language)].Value, $"{app}/obligation/{o.ObligationCode}")));
             Add("ReminderNewVersions", digest.Outdated.Select(p =>

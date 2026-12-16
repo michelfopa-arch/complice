@@ -1,0 +1,117 @@
+@page
+@model Complice.Web.Pages.App.OwnPolicyPdfsModel
+@{
+    ViewData["Title"] = T["OwnPdfsTitle"];
+    var culture = Model.Culture;
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture" asp-fragment="own">← @T["PoliciesTitle"]</a></p>
+
+<h1 class="h3 mb-1">@T["OwnPdfsTitle"]</h1>
+<p class="text-muted">@T["OwnPdfsIntro"]</p>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success" data-own-pdfs-message>@message</div>
+}
+@if (Model.Refused.Count > 0)
+{
+    <div class="alert alert-warning" data-own-pdfs-refused>
+        <div class="fw-semibold mb-1">@T["OwnPdfRefusedTitle"]</div>
+        <ul class="mb-0 small">
+            @foreach (var line in Model.Refused)
+            {
+                <li>@line</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (Model.Room > 0)
+{
+    <form method="post" asp-page-handler="Upload" enctype="multipart/form-data" class="border rounded p-3 bg-white mb-4" data-own-pdfs-upload>
+        <label asp-for="Files" class="form-label fw-semibold">@T["OwnPdfFilesLabel"]</label>
+        <input asp-for="Files" type="file" class="form-control" multiple accept="@Complice.Core.Contracts.ContractPdf.Accept" data-max-bytes="@Complice.Core.Contracts.ContractPdf.MaxBytes" data-too-large="@T[Complice.Core.Contracts.ContractPdf.MessageKey(Complice.Core.Contracts.ContractPdfStatus.TooLarge)]" />
+        <div class="form-text">@T["OwnPdfFilesHint", Model.Room, Complice.Core.Contracts.ContractPdf.MaxBytes / 1024 / 1024, Complice.Core.Contracts.ContractPdf.MaxPages]</div>
+        <span asp-validation-for="Files" class="text-danger small d-block"></span>
+        <button type="submit" class="btn btn-outline-primary mt-2"><icon name="upload" />@T["OwnPdfUploadButton"]</button>
+    </form>
+}
+
+@if (Model.Waiting.Count > 0)
+{
+    <h2 class="h5">@T["OwnPdfReviewTitle", Model.Waiting.Count]</h2>
+    <p class="small text-muted">@T["OwnPdfReviewIntro"]</p>
+    <form method="post" asp-page-handler="Adopt" data-own-pdfs-review>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+        <div class="list-group mb-3">
+            @for (var i = 0; i < Model.Waiting.Count; i++)
+            {
+                var draft = Model.Waiting[i];
+                var shown = Model.Shown(draft);
+                var error = ViewData.ModelState[$"Drafts[{draft.OwnPolicyDraftId}]"]?.Errors.FirstOrDefault()?.ErrorMessage;
+                <div class="list-group-item py-3" data-draft="@draft.OwnPolicyDraftId">
+                    <input type="hidden" name="Drafts[@i].Id" value="@draft.OwnPolicyDraftId" />
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-6">
+                            <label for="draft-@draft.OwnPolicyDraftId-title" class="form-label small fw-semibold">@T["OwnPolicyTitleLabel"]</label>
+                            <input id="draft-@draft.OwnPolicyDraftId-title" name="Drafts[@i].Title" class="form-control" value="@shown.Title"
+                                   maxlength="@Complice.Core.Policies.OwnPolicies.MaxTitleLength" data-draft-title />
+                        </div>
+                        <div class="col-md-3">
+                            <partial name="_OwnPdfLanguage" model="@(($"Drafts[{i}].Language", $"draft-{draft.OwnPolicyDraftId}-language", shown.Language ?? "en"))" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="draft-@draft.OwnPolicyDraftId-obligation" class="form-label small fw-semibold">@T["OwnPdfReplacesLabel"]</label>
+                            <select id="draft-@draft.OwnPolicyDraftId-obligation" name="Drafts[@i].ObligationCode" class="form-select">
+                                <option value="">@T["OwnPolicyObligationNone"]</option>
+                                @foreach (var template in Model.Templates)
+                                {
+                                    <option value="@template.ObligationCode" selected="@(template.ObligationCode == shown.ObligationCode)">@template.Title</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 small">
+                        <span class="text-muted">
+                            <icon name="file-earmark-pdf" /><a asp-page-handler="File" asp-route-culture="@culture" asp-route-draft="@draft.OwnPolicyDraftId" target="_blank" rel="noopener">@draft.FileName</a>
+                            · @T["OwnPdfPages", draft.PageCount]
+                        </span>
+                        <button type="submit" class="btn btn-sm btn-link text-danger p-0" formaction="@Url.Page("/App/OwnPolicyPdfs", "Remove", new { culture, draft = draft.OwnPolicyDraftId })" formnovalidate data-draft-remove>@T["OwnPdfRemoveDraft"]</button>
+                    </div>
+                    @if (error is not null)
+                    {
+                        <div class="text-danger small mt-1" data-draft-error>@error</div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="AdoptedOn" class="form-label small fw-semibold">@T["AdoptedOnLabel"]</label>
+                <input asp-for="AdoptedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <partial name="_OwnPolicyReview" model="@(Model.ReviewMonths ?? Complice.Core.Policies.OwnPolicies.DefaultReviewMonths)" />
+            </div>
+        </div>
+        <div class="form-check mt-3">
+            <input asp-for="Attest" class="form-check-input" />
+            <label asp-for="Attest" class="form-check-label small">@T["OwnPolicyAttest"]</label>
+            <div class="form-text">@T["OwnPdfAttestHint"]</div>
+        </div>
+        <span asp-validation-for="Attest" class="text-danger small d-block"></span>
+        @if (Model.IsQuebec)
+        {
+            <p class="small text-muted mt-2">@T["OwnPdfQuebecFrench"]</p>
+        }
+        <button type="submit" class="btn btn-lg text-white bg-brand mt-3" data-adopt-all>@T["OwnPdfAdoptAll", Model.Waiting.Count]</button>
+        <p class="small text-muted mt-2 mb-0">@T["OwnPdfAdoptNote"]</p>
+    </form>
+}
+else if (Model.Room > 0)
+{
+    <p class="small text-muted">@T["OwnPdfNoDrafts"]</p>
+}

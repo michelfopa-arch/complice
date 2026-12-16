@@ -153,7 +153,7 @@ public partial class SignModel(
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
             Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
             current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken,
-            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId, nameEntry: nameEntry);
+            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId, nameEntry: nameEntry, documentHash: Version.Pdf?.FileHash);
         switch (result)
         {
             case SignStatus.QuizNotPassed:
@@ -190,12 +190,29 @@ public partial class SignModel(
         return ProofFiles.Pdf(this, t, signed, Complice.Core.Proof.ProofMode.Receipt, ReceiptSteps(signed));
     }
 
-    /// <summary>The exact text of one policy signed through this link, as a .txt file whose SHA-256 is the fingerprint.</summary>
-    public async Task<IActionResult> OnGetReceiptTextAsync(int policy, CancellationToken cancellationToken)
+    /// <summary>The exact text of one policy signed through this link, as a .txt file whose SHA-256 is the fingerprint
+    /// (for a PDF policy, roadmap item 109, the PDF itself).</summary>
+    public async Task<IActionResult> OnGetReceiptTextAsync(int policy, [FromServices] OwnPolicyFiles ownFiles, CancellationToken cancellationToken)
     {
         var signed = (await proof.ForLinkAsync(Token, cancellationToken))?.FirstOrDefault(s => s.Record.AdoptedPolicyId == policy);
-        return signed is null ? NotFound() : ProofFiles.Text(this, signed);
+        return signed is null ? NotFound() : await ProofFiles.SignedFileAsync(this, ownFiles, signed, cancellationToken);
     }
+
+    /// <summary>
+    /// Roadmap item 109: the PDF of an own policy that is a file, for the viewer on this page. Only a policy this link deals
+    /// with, while the link is within its date and the business is open; 404 otherwise, as for an unknown link.
+    /// </summary>
+    public async Task<IActionResult> OnGetPolicyFileAsync([FromServices] OwnPolicyFiles ownFiles, CancellationToken cancellationToken)
+    {
+        Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
+        if (Link is not { BusinessClosed: false, IsPastExpiry: false } link
+            || link.Policies.FirstOrDefault(p => p.AdoptedPolicyId == PolicyId) is not { Pdf: { } pdf })
+            return NotFound();
+        return await PolicyFiles.InlineAsync(this, ownFiles, pdf, cancellationToken);
+    }
+
+    /// <summary>The address of the PDF of the policy shown (roadmap item 109): through this link, never the owner's pages.</summary>
+    public string PolicyFileUrl(int adoptedPolicyId) => $"/{Culture}/sign/{Uri.EscapeDataString(Token)}?handler=PolicyFile&p={adoptedPolicyId}";
 
     /// <summary>
     /// NH-04: the Ontario employment standards poster, opened from the signing page. Records the first open for the
@@ -279,7 +296,7 @@ public partial class SignModel(
         if (Current is null) return;
 
         Version = Current.OwnPolicyId is { } ownPolicyId
-            ? OwnPolicies.AsVersion(ownPolicyId, null, Current.TitleEn, Current.TitleFr, Current.BodyEn, Current.BodyFr, Current.AdoptedOn)
+            ? OwnPolicies.AsVersion(ownPolicyId, null, Current.TitleEn, Current.TitleFr, Current.BodyEn, Current.BodyFr, Current.AdoptedOn, Current.Pdf)
             : await policies.GetVersionAsync(Link.JurisdictionCode, Current.TemplateCode, Current.TemplateVersionId, cancellationToken);
         if (Version is null)
         {
@@ -287,7 +304,8 @@ public partial class SignModel(
             return;
         }
         Document = PolicyText.Render(Version, Current.Values, Link.LegalName, Current.AdoptedOn, Culture);
-        DocumentHash = Convert.ToHexString(EmployeeData.HashDocument(TemplateRenderer.ToPlainText(Document)));
+        // Roadmap item 109: a PDF policy is signed as its file: the hash is the SHA-256 of the file recorded at upload.
+        DocumentHash = Convert.ToHexString(Version.Pdf?.FileHash ?? EmployeeData.HashDocument(TemplateRenderer.ToPlainText(Document)));
         // LR2-04: who signed, for the policy's "Signature : ____ Date : ____" lines (display only, after the hash).
         if (SignatureLines.AnyIn(Document)
             && await employees.SignaturesForPolicyAsync(Link.TenantId, Current.TemplateCode, cancellationToken) is { } signed

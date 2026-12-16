@@ -1,0 +1,12 @@
+@model (string Url, int PageCount, string FileName)
+@* Roadmap #109: a policy that is a PDF, drawn page by page with PDF.js (served from this site, js/pdf-view.js) at
+   the width of the screen. The link opens the file itself, with or without script. *@
+<div class="pdf-view" data-pdf-view data-file-url="@Model.Url" data-page-count="@Model.PageCount"
+     data-msg-page="@T["ContractPageOf", "{0}", "{1}"]">
+    <p class="small mb-2">
+        <icon name="file-earmark-pdf" /><a href="@Model.Url" target="_blank" rel="noopener" data-pdf-open>@T["OwnPdfOpenNamed", Model.FileName, Model.PageCount]</a>
+    </p>
+    <div data-pdf-pages></div>
+    <p class="small text-muted" hidden data-render-failed>@T["OwnPdfRenderFailed"]</p>
+</div>
+<script type="module" src="~/js/pdf-view.js" asp-append-version="true"></script>

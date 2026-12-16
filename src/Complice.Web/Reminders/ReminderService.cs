@@ -84,7 +84,12 @@ public sealed class ReminderService(
         var posterSnapshot = await posters.ForTenantAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken);
         var hires = await newHires.OpenAsync(tenantId, jurisdictionCode, list.Any(o => o.ObligationCode == "new_hire_info"), cancellationToken);
         return ReminderDigest.Build(list, unsigned, OntarioClock.Today, outdated, courses.Courses, posterSnapshot.Missing, hires)
-            with { Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken) };
+            with
+            {
+                Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken),
+                // Roadmap item 108: the reviews the owner chose for their own policies.
+                OwnReviews = ReminderDigest.OwnReviewsOf(await policies.ListOwnAsync(tenantId, cancellationToken), OntarioClock.Today),
+            };
     }
 
     /// <summary>Logs the check with no email, so the business is looked at again tomorrow, not every hour.</summary>

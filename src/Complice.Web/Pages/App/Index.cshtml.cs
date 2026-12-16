@@ -41,6 +41,8 @@ public class IndexModel(
     public IReadOnlyList<NewHireLine> NewHires { get; private set; } = [];
     /// <summary>Adopted policies whose template has a newer version, usually after a law change.</summary>
     public IReadOnlyList<PolicySummary> OutdatedPolicies { get; private set; } = [];
+    /// <summary>Roadmap item 108: own policies whose review, as the owner chose it, is due or comes within 30 days.</summary>
+    public IReadOnlyList<OwnPolicySummary> OwnReviews { get; private set; } = [];
     /// <summary>How many policies are adopted (B4: the signatures tile says "no employees yet" rather than "no policy").</summary>
     public int AdoptedPolicies { get; private set; }
     /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
@@ -94,6 +96,7 @@ public class IndexModel(
             var adopted = await policies.ListAsync(tenantId, cancellationToken);
             AdoptedPolicies = adopted.Count;
             OutdatedPolicies = adopted.Where(p => p.IsOutdated).ToList();
+            OwnReviews = ReminderDigest.OwnReviewsOf(await policies.ListOwnAsync(tenantId, cancellationToken), OntarioClock.Today);
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             NewHires = await newHires.LinesAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"),

@@ -30,7 +30,7 @@ public static class ProofFiles
         if (await proof.GetAsync(tenantId, acknowledgmentId, paperSignatureId, cancellationToken) is not { } signature
             || (employeeId is { } id && signature.Record.EmployeeId != id))
             return page.NotFound();
-        if (asText) return Text(page, signature);
+        if (asText) return await SignedFileAsync(page, new Core.Policies.OwnPolicyFiles(files), signature, cancellationToken);
         if (signature.Record is { PaperFileKey: { } key, PaperFileHash: null })   // no hash kept at upload: the file as stored today
             signature = signature with { ScanSha256Today = await ScanHashAsync(files, key, cancellationToken) };
         return Pdf(page, t, [signature], mode);
@@ -55,6 +55,20 @@ public static class ProofFiles
             ? Inline(page, ProofText.FileBytes(signature.Text), "text/plain; charset=utf-8", ProofText.FileName(signature.Fingerprint))
             : page.NotFound();
 
+
+    /// <summary>
+    /// What was signed, as a file whose SHA-256 is the fingerprint: the exact text (.txt), or for an electronic signature
+    /// of a PDF policy (roadmap item 109) the PDF itself, read from storage and checked against the fingerprint. 404 when it
+    /// does not match.
+    /// </summary>
+    public static async Task<IActionResult> SignedFileAsync(PageModel page, Core.Policies.OwnPolicyFiles files, ProofSignature signature,
+        CancellationToken cancellationToken)
+    {
+        if (!signature.SignedPdf) return Text(page, signature);
+        if (!signature.TextMatches || signature.Record.Pdf is not { } pdf || await files.ReadAsync(pdf, cancellationToken) is not { } bytes)
+            return page.NotFound();
+        return Inline(page, bytes, "application/pdf", pdf.FileName);
+    }
     private static FileContentResult Inline(PageModel page, byte[] bytes, string contentType, string fileName)
     {
         // Personal data: kept out of shared caches and the browser's history cache.

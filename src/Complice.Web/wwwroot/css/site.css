@@ -1050,6 +1050,9 @@ main li + li {
 .contract-page.is-initialled { border-color: var(--brand); }
 .contract-page-canvas { min-height: 6rem; background: #fff; }
 .contract-page-canvas canvas { display: block; width: 100%; height: auto; }
+/* Roadmap #109: an own policy that is a PDF (js/pdf-view.js). */
+.pdf-view-page { margin-bottom: .75rem; border: 1px solid #ced4da; border-radius: .375rem; background: #fff; overflow: hidden; min-height: 6rem; }
+.pdf-view-page canvas { display: block; width: 100%; height: auto; }
 .contract-page-foot { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .5rem .75rem; border-top: 1px solid #ced4da; background: #f8f9fa; }
 .contract-pad { display: block; width: 100%; height: 11rem; border: 1px dashed #6c757d; border-radius: .375rem; background: #fff; touch-action: none; cursor: crosshair; }
 .contract-pad-initials { max-width: 18rem; height: 7rem; }

@@ -71,6 +71,9 @@ public sealed record TemplateVersion
     public IReadOnlyList<TemplateField> Fields { get; init; } = [];
     /// <summary>The text of a policy the business wrote itself (roadmap #40), not a Complice template: no version, no blanks.</summary>
     public bool IsOwn { get; init; }
+    /// <summary>Roadmap #109: an own policy that is a PDF the business uploaded. The body is then a short text naming the
+    /// file (for the binder and the export); employees read and sign the file itself.</summary>
+    public PolicyPdf? Pdf { get; init; }
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string Body(string culture) => culture == "fr" ? BodyFr : BodyEn;
@@ -106,6 +109,17 @@ public sealed record AdoptedPolicy
     public string? TitleFr { get; init; }
     public string? BodyEn { get; init; }
     public string? BodyFr { get; init; }
+    /// <summary>Roadmap #108: the review the owner chose for their own policy (12, 24, or 0 for no reminder).</summary>
+    public int? ReviewMonths { get; init; }
+    /// <summary>Roadmap #109: the PDF of an own policy that is a file.</summary>
+    public string? FileKey { get; init; }
+    public string? FileName { get; init; }
+    public int? FileSize { get; init; }
+    public int? PageCount { get; init; }
+    public byte[]? FileHash { get; init; }
+
+    /// <summary>The PDF, when this own policy is a file (roadmap #109).</summary>
+    public PolicyPdf? Pdf => PolicyPdf.Of(FileKey, FileName, PageCount, FileHash);
 
     public Dictionary<string, string?> Values =>
         JsonSerializer.Deserialize<Dictionary<string, string?>>(ValuesJson) ?? [];

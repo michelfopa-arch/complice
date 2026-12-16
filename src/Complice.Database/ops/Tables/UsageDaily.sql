@@ -6,7 +6,8 @@
 --   account.created       ''
 --   policy.adopted        template code: the business's first adoption of that template
 --   policy.updated        template code: a new adoption of a template the business already had
---                         ('own' for a policy the business wrote: adopted when created, updated when saved again)
+--                         ('own' for a policy the business wrote: adopted when created, updated when saved again;
+--                         'own-pdf' for one adopted from an uploaded PDF, roadmap #109)
 --   ack.signed            template code, or 'own' for a policy the business wrote (roadmap #40)
 --   ack.paper             same detail: a signature on paper recorded by the owner (QA-002)
 --   sign.link_done        a per-person signing link with nothing left to sign (roadmap #87): how many were signed

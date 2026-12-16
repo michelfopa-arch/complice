@@ -87,6 +87,12 @@ public sealed record SigningPolicy
     public string TitleFr { get; init; } = "";
     public string? BodyEn { get; init; }
     public string? BodyFr { get; init; }
+    /// <summary>Roadmap #109: the PDF of an own policy that is a file; the signature records FileHash.</summary>
+    public string? FileKey { get; init; }
+    public string? FileName { get; init; }
+    public int? PageCount { get; init; }
+    public byte[]? FileHash { get; init; }
+    public Policies.PolicyPdf? Pdf => Policies.PolicyPdf.Of(FileKey, FileName, PageCount, FileHash);
     /// <summary>The employee still has to sign it.</summary>
     public bool IsPending { get; init; }
     /// <summary>False when the business has adopted the policy again since (only for a one-policy link).</summary>
@@ -473,7 +479,7 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
         IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
-        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null)
+        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null, byte[]? documentHash = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -484,7 +490,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 TokenHash = LoginCodes.HashLinkToken(token),
                 TypedName = typedName,
                 Culture = culture,
-                DocumentHash = HashDocument(documentText),
+                // Roadmap #109: a PDF policy is signed as its file: the hash given is the file's SHA-256.
+                DocumentHash = documentHash ?? HashDocument(documentText),
                 IpAddress = ipAddress,
                 UserAgent = userAgent,
                 QuizAnswers = quizAnswers is null ? null : JsonSerializer.Serialize(quizAnswers),
