@@ -178,7 +178,7 @@ public class SimplifyTests
         Assert.Contains("var setup = Model.Checklist is { IsVisible: true };", page);
         Assert.Contains("@if (!setup || Model.OpenComplaints.Count > 0)", page);
         Assert.Contains("(!setup || Model.IncidentsToHandle > 0)", page);
-        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(page, @"@if \(!setup\)").Count);   // binder, reminders
+        Assert.Equal(3, System.Text.RegularExpressions.Regex.Matches(page, @"@if \(!setup\)").Count);   // tiles (quality round 1), binder, reminders
         Assert.Contains("data-obligations-to-do", page);
         Assert.Contains("<partial name=\"_ObligationWhy\" model=\"obligation\" />", page);   // the sources, one tap away
         Assert.Contains("Information, not legal advice.", English["ObligationsIntro"]);

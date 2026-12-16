@@ -1,0 +1,17 @@
+@* Quality round 1 (owner idea, Director decision 2026-12-16): next to "check with a lawyer", where to find one: the
+   referral services of the site's own law society, contacted directly by the customer. Complice takes no fee and
+   recommends no one. Québec only: the Barreau du Québec pages were read on 2026-12-16 (docs/legal-review.md). The Law
+   Society of Ontario's page refused automated reading that day, so the Ontario site shows no link here (its "Where to
+   get a person" page keeps the referral service checked on 2026-12-13). Québec content never on the Ontario domain. *@
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var href = RequestJurisdiction.Get(ViewContext.HttpContext) == "QC"
+        ? culture == "fr"
+            ? "https://www.barreau.qc.ca/fr/grand-public/acces-justice/services-reference/"
+            : "https://www.barreau.qc.ca/en/general-public/access-justice/referral-services/"
+        : null;
+}
+@if (href is not null)
+{
+    <a class="footer-link" href="@href" target="_blank" rel="noopener" data-lawyer-link>@T["LawyerLink"]</a>
+}

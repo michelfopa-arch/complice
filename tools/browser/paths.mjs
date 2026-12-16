@@ -402,6 +402,18 @@ step('Where to get a person, per province', async () => {
   const quebec = await (await open(quebecOwner.context, '/fr/help/where-to-get-a-person')).locator('main').innerText();
   check(quebec.includes('CNESST') && quebec.includes('Info Justice'), 'the Québec page does not list the CNESST and Info Justice');
   check(!/1\s800\s531-5551/.test(quebec), 'the Québec page shows Ontario services');
+  // Quality round 1: "Need a lawyer?" leads to the site's own law society referral services, never the other province's.
+  // Québec: the Barreau du Québec (read 2026-12-16); Ontario: no footer link (the LSO page refused automated reading).
+  const quebecPage = quebecOwner.context.pages()[0];
+  check(await quebecPage.locator('[data-lawyer-referral] a[href^="https://www.barreau.qc.ca/fr/"]').count() === 1, 'the Québec page does not link the Barreau du Québec referral services');
+  const quebecHome = await open(quebecOwner.context, '/fr');
+  const lawyer = quebecHome.locator('footer [data-lawyer-link]');
+  check(await lawyer.count() === 1 && squash(await lawyer.innerText()) === 'Besoin d\'une avocate ou d\'un avocat?', 'the Québec footer has no "Besoin d\'une avocate ou d\'un avocat?" link');
+  check((await lawyer.getAttribute('href')).startsWith('https://www.barreau.qc.ca/fr/'), 'the Québec footer lawyer link does not go to the Barreau du Québec');
+  check(await quebecHome.locator('#home-not-law-firm [data-lawyer-link]').count() === 1, 'the Québec home page has no lawyer link next to "check with a lawyer"');
+  check(await quebecHome.locator('a[href*="lso.ca"]').count() === 0, 'the Québec site links the Law Society of Ontario');
+  const ontarioHome = await open(visitor, '/en');
+  check(await ontarioHome.locator('[data-lawyer-link], a[href*="barreau.qc.ca"]').count() === 0, 'the Ontario site links the Barreau du Québec');
 });
 
 step('Suggest a question', async () => {
@@ -1004,6 +1016,15 @@ step('Sign up and set up the business', async () => {
   await setUpBusiness(page, business, 'en');
   check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
+  // Quality round 1: during set-up, no tiles and no poster warning under the checklist (they repeat its steps).
+  check(await page.locator('#checklist').count() === 1 && await page.locator('[data-dashboard-tiles], main a.btn[href*="/app/posters"]').count() === 0,
+    'the set-up dashboard still shows the tiles or the poster warning');
+  // The list has no summary paragraph: titles, status, dates, and why each is listed with its source.
+  await page.locator('[data-obligations-all] summary').click();
+  check(await page.locator('[data-obligations-all] .list-group-item [data-why] a[href^="https://"]').count() >= 5, 'the folded obligation list lost its official sources');
+  // Policies: no "Not adopted" badge on the cards (the button says "Fill in and adopt").
+  const policies = await open(owner.context, '/en/app/policies');
+  check(await policies.locator('main .list-group-item .badge.text-bg-secondary').count() === 0, 'the policies list still shows "Not adopted" badges');
 });
 
 // QA-010, QA-012, QA-009: on a phone the first-step buttons sit under their text on one line, and Escape closes the
@@ -1353,6 +1374,9 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     lastPage = sign;
     await sign.goto(link, { waitUntil: 'load' });
     check(await sign.getAttribute('html', 'lang') === 'fr-CA', 'the signing page is not in French');
+    // Quality round 1: the person reads a finished document: the filled-in blanks are not tinted.
+    check(await sign.locator('[data-signed-document] .policy-field').first().evaluate(e => getComputedStyle(e).backgroundColor) === 'rgba(0, 0, 0, 0)',
+      'the filled-in blanks are tinted on the signing page');
     for (let n = 1; n <= 3; n++) {
       check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
       check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
@@ -1539,7 +1563,11 @@ step('Send all unsigned policies to everyone from Signatures by person', async (
   await list.check(`#send-${sam.id}`);
   const before = Date.now();
   await submit(list, '#send-form button[type=submit]');
-  check((await expectAlert(list)).startsWith('Sent to 2 people'), 'the page does not say 2 people were sent the policies');
+  const sentMessage = await expectAlert(list);
+  check(sentMessage.startsWith('Sent to 2 people'), 'the page does not say 2 people were sent the policies');
+  // Quality round 1: what happens next, and the way back is the dashboard (this page was opened from the policies list).
+  check(sentMessage.includes('Each signature will show here and on the dashboard'), `the message after sending reads "${sentMessage}"`);
+  check(await list.locator('main a[data-back-dashboard]').count() === 1, 'the signatures page does not lead back to the dashboard');
   for (const person of [kim, sam]) {
     const mail = await mailTo(person.email, before, /\/en\/sign\//);
     // Change 3: Sam is a new hire, so "Send for signature" sends him the new-hire pack (the poster, then his policies).

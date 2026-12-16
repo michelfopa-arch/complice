@@ -318,9 +318,6 @@
   <data name="PolicyNotRequired" xml:space="preserve">
     <value>Not required by your answers</value>
   </data>
-  <data name="PolicyNotAdopted" xml:space="preserve">
-    <value>Not adopted</value>
-  </data>
   <data name="PolicyAdoptedOn" xml:space="preserve">
     <value>Adopted on {0} (version {1})</value>
   </data>
@@ -6734,6 +6731,9 @@
   <data name="SendAllSent" xml:space="preserve">
     <value>Sent to {0} {0:plural:person|people}.</value>
   </data>
+  <data name="SendAllNext" xml:space="preserve">
+    <value>Each signature will show here and on the dashboard.</value>
+  </data>
   <data name="SendAllNoEmail" xml:space="preserve">
     <value>{0} {0:plural:person has|people have} no email address: give them a QR code or a sheet.</value>
   </data>
@@ -6856,6 +6856,9 @@
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>
+  </data>
+  <data name="LawyerLink" xml:space="preserve">
+    <value>Need a lawyer?</value>
   </data>
   <data name="HomeOffer" xml:space="preserve">
     <value>From {0}. No contract: cancel online any time. Try it free for {1} days, no credit card.</value>

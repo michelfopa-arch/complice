@@ -32,7 +32,7 @@
                 @* Simplify review 2026-12-16 (change 9): asked here once, optional, instead of during set-up (roadmap #57). *@
                 <form method="post" asp-page-handler="HeardFrom" asp-route-culture="@culture" asp-route-code="@Model.Code" class="d-flex flex-wrap gap-2 align-items-center small mt-3" id="heard-from">
                     <label for="heard-from-choice">@T["HeardFromQuestion"] <span class="text-muted">@T["Optional"]</span></label>
-                    <select class="form-select form-select-sm w-auto" id="heard-from-choice" name="heardFrom">
+                    <select class="form-select form-select-sm w-auto mw-100" id="heard-from-choice" name="heardFrom">
                         <option value=""></option>
                         @foreach (var code in Complice.Core.Tenants.HeardFrom.Codes)
                         {
