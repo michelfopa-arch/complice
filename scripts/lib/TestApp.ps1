@@ -58,6 +58,7 @@ function Start-TestApp([int]$Port, [string[]]$Operators = @()) {
     $env:Jurisdictions__BaseUrls__QC = "https://quebec.dev.localhost:$Port"
     $env:RateLimits__RequestsPerMinute = '10000'   # every path and page check comes from this one address
     $env:RateLimits__SignInPerMinute = '1000'      # the paths sign in many test people from this one address
+    $env:RateLimits__ToolsPerMinute = '1000'      # the paths open every free tool page in both languages
     # No "Continue with Google / Microsoft", even when this laptop's user secrets configure them: a blank client id
     # (a space, since Windows drops an empty variable) turns a provider off. The browser paths never reach a real provider.
     $env:Authentication__Google__ClientId = ' '
@@ -92,6 +93,7 @@ function Stop-TestApp($App) {
     Remove-Item env:Jurisdictions__BaseUrls__QC -ErrorAction SilentlyContinue
     Remove-Item env:RateLimits__RequestsPerMinute -ErrorAction SilentlyContinue
     Remove-Item env:RateLimits__SignInPerMinute -ErrorAction SilentlyContinue
+    Remove-Item env:RateLimits__ToolsPerMinute -ErrorAction SilentlyContinue
     Get-ChildItem env:Operator__Emails__* -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item "env:$($_.Name)" }
 }
 

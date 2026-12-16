@@ -855,6 +855,11 @@ main li + li {
 }
 
 /* Policy documents (templates and adopted policies). */
+.policy-document,
+[data-template-notice] {
+    /* Long official addresses (model links, sources) wrap on a 360 px phone instead of widening the page. */
+    overflow-wrap: anywhere;
+}
 .policy-document {
   max-width: 46rem;
   line-height: 1.65;

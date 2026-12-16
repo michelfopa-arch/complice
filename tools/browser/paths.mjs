@@ -897,7 +897,7 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   check(/Incidents à évaluer ou à signaler\s: 1/.test(dashboard), 'the Québec dashboard does not count the incident to notify');
 
   const template = await (await open(quebecOwner.context, '/fr/app/policy/privacy_policy')).locator('main').innerText();
-  check(template.includes('Politique de protection des renseignements personnels'), 'the Québec privacy policy template does not open');
+  check(template.includes('Politique de gouvernance en matière de protection des renseignements personnels'), 'the Québec privacy policy template does not open');
   const guide = await (await open(quebecOwner.context, '/fr/guides/loi-25-renseignements-personnels-quebec')).locator('main').innerText();
   check(guide.includes('registre des incidents'), 'the Law 25 guide does not mention the incident register');
 }, ['Québec site: French first, Québec rules and sign-up']);

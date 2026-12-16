@@ -154,10 +154,12 @@ builder.Services.AddRateLimiter(options =>
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) })
         : RateLimitPartition.GetNoLimiter("read"));
-    // Free public tools: generous for people, a brake for scrapers.
+    // Free public tools and the calendar feed: generous for people, a brake for scrapers. RateLimits:ToolsPerMinute changes
+    // it; the local test app raises it, since its browser paths open every tool page in both languages from one address.
+    var toolsPerMinute = builder.Configuration.GetValue("RateLimits:ToolsPerMinute", 30);
     options.AddPolicy("tools", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1) }));
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = toolsPerMinute, Window = TimeSpan.FromMinutes(1) }));
 });
 
 var app = builder.Build();
