@@ -42,7 +42,8 @@
                 </div>
             }
         </section>
-        <p class="small mt-3 mb-1">@T["PrOnce", T["PriceOnePolicy"], T["PriceAllPolicies"], Purchases.UpdateMonths]</p>
+        <p class="small text-muted mt-3 mb-1" id="not-law-firm">@T["NotLawFirm"]</p>
+        <p class="small mt-2 mb-1">@T["PrOnce", T["PriceOnePolicy"], T["PriceAllPolicies"], Purchases.UpdateMonths]</p>
         <p class="small mb-3">@T["PrFree"] <a asp-page="/Partners/Accountants" asp-route-culture="@culture">@T["PrAccountants", T["PriceAccountant"]]</a></p>
         <p>
             <a class="btn text-white bg-brand d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start" asp-route-trial="true">@T["PrStart", PlanInfo.TrialDays]</a>

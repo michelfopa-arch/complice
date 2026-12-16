@@ -25,7 +25,7 @@
     <value>English</value>
   </data>
   <data name="Disclaimer" xml:space="preserve">
-    <value>Information et outils, et non des conseils juridiques. Aucune garantie de conformité.</value>
+    <value>Information et outils, et non des conseils juridiques. Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>
   </data>
   <data name="SignInTitle" xml:space="preserve">
     <value>Connexion à Complice</value>
@@ -5394,7 +5394,7 @@
     <value>Complice coûte {0} pour une entreprise de moins de 25 personnes employées, sans contrat : annulez en tout temps. Une comparaison honnête avec les modèles gratuits du gouvernement, les sites de modèles, les logiciels RH et les services-conseils.</value>
   </data>
   <data name="PrIntro" xml:space="preserve">
-    <value>Un prix par mois ou par année, selon la taille de votre entreprise. Aucun contrat et aucuns frais d&apos;ouverture.</value>
+    <value>Comme un prolongement de votre gestion RH, pour un prix par mois ou par année selon la taille de votre entreprise. Aucun contrat et aucuns frais d&apos;ouverture.</value>
   </data>
   <data name="PrPlansLabel" xml:space="preserve">
     <value>Forfaits</value>
@@ -5817,16 +5817,16 @@
     <value>Le lien et l'ensemble imprimé commencent par la page de la CNESST sur les droits au travail (information à lire).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
-    <value>Complice Ontario : règles du travail pour petites entreprises</value>
+    <value>Complice Ontario : vos obligations RH, même sans service RH</value>
   </data>
   <data name="HomeTitle__QC" xml:space="preserve">
-    <value>Complice Québec : règles du travail pour petites entreprises</value>
+    <value>Complice Québec : vos obligations RH, même sans service RH</value>
   </data>
   <data name="HomeDescription" xml:space="preserve">
-    <value>Les règles du travail de l&apos;Ontario qui peuvent s&apos;appliquer à votre entreprise, vos politiques et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
+    <value>Pour les petites entreprises sans service RH : les règles du travail de l&apos;Ontario qui peuvent s&apos;appliquer, vos politiques et la preuve signée. De l&apos;information et des outils, pas des conseils juridiques.</value>
   </data>
   <data name="HomeDescription__QC" xml:space="preserve">
-    <value>Les règles du travail du Québec qui peuvent s&apos;appliquer à votre entreprise, vos politiques et la preuve signée. Quiz, calculateurs et guides gratuits.</value>
+    <value>Pour les petites entreprises sans service RH : les règles du travail du Québec qui peuvent s&apos;appliquer, vos politiques et la preuve signée. De l&apos;information et des outils, pas des conseils juridiques.</value>
   </data>
   <data name="AdminSupportTitle" xml:space="preserve">
     <value>Assistance</value>
@@ -6825,7 +6825,7 @@
     <value>Ou une politique à la fois :</value>
   </data>
   <data name="HomeHeadline" xml:space="preserve">
-    <value>Les politiques de votre entreprise, signées par votre personnel, avec la preuve</value>
+    <value>Gardez le fil de vos obligations RH, même sans service RH</value>
   </data>
   <data name="HomeGetPolicies" xml:space="preserve">
     <value>Politiques sur le harcèlement au travail, sur la violence au travail, et de santé et de sécurité : remplies à partir de vos réponses</value>
@@ -6838,6 +6838,15 @@
   </data>
   <data name="HomeGetBinder" xml:space="preserve">
     <value>La preuve de chaque signature, réunie dans un seul cahier PDF</value>
+  </data>
+  <data name="HomeLead" xml:space="preserve">
+    <value>Pour les petites entreprises sans service RH : vos documents RH, les signatures de votre équipe et la preuve, au même endroit, pour voir ce qui est fait et ce qui reste à faire.</value>
+  </data>
+  <data name="HomeGetRecords" xml:space="preserve">
+    <value>Formations du personnel, affiches et documents des sous-traitants, avec leurs dates et des rappels</value>
+  </data>
+  <data name="NotLawFirm" xml:space="preserve">
+    <value>Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>
   </data>
   <data name="HomeOffer" xml:space="preserve">
     <value>À partir de {0}. Aucun contrat : annulez en ligne en tout temps. Essai gratuit de {1} jours, sans carte de crédit.</value>

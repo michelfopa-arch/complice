@@ -202,10 +202,10 @@ step('Sign-in page without sign-in providers', async () => {
 // in both languages, each with its own province's policies; the "Try free" link opens a page that says "trial".
 step('Home page message and the free trial page', async () => {
   const sites = [
-    [visitor, 'Ontario', 'en', ['signed by your employees', 'workplace violence', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec']],
-    [visitor, 'Ontario', 'fr', ['signées par votre personnel', 'violence au travail', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec']],
-    [quebecOwner.context, 'Québec', 'fr', ['signées par votre personnel', 'Loi 25', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'violence au travail']],
-    [quebecOwner.context, 'Québec', 'en', ['signed by your employees', 'Law 25', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'workplace violence']],
+    [visitor, 'Ontario', 'en', ['without an HR department', 'not a law firm', 'workplace violence', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec']],
+    [visitor, 'Ontario', 'fr', ['sans service RH', "cabinet d'avocats", 'violence au travail', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec']],
+    [quebecOwner.context, 'Québec', 'fr', ['sans service RH', "cabinet d'avocats", 'Loi 25', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'violence au travail']],
+    [quebecOwner.context, 'Québec', 'en', ['without an HR department', 'not a law firm', 'Law 25', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'workplace violence']],
   ];
   for (const [context, site, language, expected, absent] of sites) {
     const home = await open(context, `/${language}`);
@@ -213,7 +213,7 @@ step('Home page message and the free trial page', async () => {
     for (const text of expected) check(hero.includes(text), `the ${site} home page (${language}) does not say "${text}"`);
     for (const text of absent) check(!hero.includes(text), `the ${site} home page (${language}) says "${text}"`);
     check(!/\b(compliant|conforme|minutes?)\b/i.test(hero), `the ${site} home page (${language}) promises compliance or a setup time`);
-    check(await home.locator('#home-gets li').count() === 3, `the ${site} home page (${language}) does not list 3 things you get`);
+    check(await home.locator('#home-gets li').count() === 4, `the ${site} home page (${language}) does not list 4 things you get`);
 
     const href = await home.locator('.hero a.btn-link[href*="/account/signin"]').getAttribute('href');
     check(href === `/${language}/account/signin?trial=true`, `the ${site} home page's trial link (${language}) goes to ${href}`);
@@ -841,6 +841,9 @@ step('Partner pages, pricing and Québec law updates', async () => {
       const text = await pricing.locator('main').innerText();
       check(text.includes(noContract) && text.includes(cancel), `the ${site} pricing page (${language}) does not say "${noContract}"`);
       check(/29/.test(text) && /59/.test(text), `the ${site} pricing page (${language}) does not give the $29 and $59 plans`);
+      const notLawFirm = (await pricing.locator('#not-law-firm').innerText()).replace(/ /g, ' ');
+      check(notLawFirm.includes(language === 'en' ? 'not a law firm' : "pas un cabinet d'avocats") && notLawFirm.includes(language === 'en' ? 'No guarantee of compliance' : 'Aucune garantie de conformité'),
+        `the ${site} pricing page (${language}) does not say Complice is not a law firm next to the plans`);
       check(!text.includes(other), `the ${site} pricing page (${language}) names ${other}`);
       check(!/Peninsula|BrightHR|Citation|PolicyPro|Employment Hero|Humi|Folks|Nethris|DocuSign|CFIB|FCEI/i.test(text), `the ${site} pricing page (${language}) names a product`);
       check(await pricing.locator('#compare table thead th').count() === 5, `the ${site} pricing table (${language}) does not have 5 kinds of tools`);

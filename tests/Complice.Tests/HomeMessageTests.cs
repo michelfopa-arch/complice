@@ -29,7 +29,7 @@ public partial class HomeMessageTests
     private static string Shown(Dictionary<string, string> texts, string key, string jurisdiction) =>
         jurisdiction == "QC" && texts.TryGetValue(key + "__QC", out var quebec) ? quebec : texts[key];
 
-    private static readonly string[] HomeKeys = ["HomeHeadline", "HomeGetPolicies", "HomeGetSign", "HomeGetBinder", "HomeOffer"];
+    private static readonly string[] HomeKeys = ["HomeHeadline", "HomeLead", "HomeGetPolicies", "HomeGetSign", "HomeGetBinder", "HomeGetRecords", "HomeOffer"];
     private static readonly string[] PortalKeys =
         ["PrPortalTitle", "PrPortalText", "PrPortalSourceCcohs", "PrPortalSourceWsib", "PrPortalAngleQuestion", "PrPortalAngle", "PrPortalOwnPolicyLink"];
 
