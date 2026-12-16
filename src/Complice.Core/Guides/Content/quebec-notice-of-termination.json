@@ -4,7 +4,7 @@
   "slugFr": "avis-de-cessation-d-emploi-quebec",
   "group": "situations",
   "order": 3,
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "next": { "page": "/Tools/QuebecTerminationNotice" },
   "obligations": [],
   "tools": ["/Tools/QuebecTerminationNotice"],
@@ -27,7 +27,7 @@
       "Pay what else is owed: wages, vacation indemnity earned and not taken, and any other amount due."
     ],
     "notes": [
-      "Québec labour standards have no severance pay like Ontario's. With 2 years or more of continuous service, an employee can complain to the CNESST about a dismissal made without good and sufficient cause.",
+      "Apart from the notice or the indemnity in lieu of notice, Québec labour standards provide no separate severance pay. With 2 years or more of continuous service, an employee can complain to the CNESST about a dismissal made without good and sufficient cause.",
       "Dismissing 10 or more employees of one establishment within 2 months is a collective dismissal, with its own notice; the two indemnities do not add up."
     ],
     "nextText": "The free calculator gives the weeks of notice and the indemnity in dollars.",
@@ -48,7 +48,7 @@
       "Versez aussi ce qui reste dû : salaire, indemnité de vacances acquise et non prise, et tout autre montant."
     ],
     "notes": [
-      "Les normes du travail du Québec ne prévoient pas d'indemnité de licenciement comme en Ontario. Avec 2 ans ou plus de service continu, la personne peut porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.",
+      "En dehors de l'avis ou de l'indemnité qui le remplace, les normes du travail du Québec ne prévoient pas d'indemnité de licenciement distincte. Avec 2 ans ou plus de service continu, la personne peut porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.",
       "Le licenciement de 10 personnes ou plus d'un même établissement en 2 mois est un licenciement collectif, avec son propre avis; les deux indemnités ne s'additionnent pas."
     ],
     "nextText": "Le calculateur gratuit donne les semaines d'avis et l'indemnité en dollars.",

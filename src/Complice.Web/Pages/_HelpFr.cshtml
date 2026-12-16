@@ -1,7 +1,7 @@
-@{ const string c = "fr"; }
+@{ const string c = "fr"; var qc = RequestJurisdiction.Get(Context) == "QC"; }   @* Chaque province nomme ses propres règles et sources (CLAUDE.md). *@
 <h2 class="h5 mt-4">Pour commencer</h2>
 <details><summary>Que fait Complice?</summary>
-<p>Complice indique quelles règles du travail de l'Ontario peuvent s'appliquer à votre entreprise, fournit des modèles de politiques à remplir et à adopter, recueille la signature de votre personnel et la conserve dans un cahier de preuves. Complice donne de l'information générale, pas des conseils juridiques : voir l'<a asp-page="/Legal/Disclaimer" asp-route-culture="@c">avis de non-responsabilité</a>.</p></details>
+<p>Complice indique quelles règles du travail @(qc ? "du Québec" : "de l'Ontario") peuvent s'appliquer à votre entreprise, fournit des modèles de politiques à remplir et à adopter, recueille la signature de votre personnel et la conserve dans un cahier de preuves. Complice donne de l'information générale, pas des conseils juridiques : voir l'<a asp-page="/Legal/Disclaimer" asp-route-culture="@c">avis de non-responsabilité</a>.</p></details>
 <details><summary>Par où commencer?</summary>
 <p>Répondez aux questions sur votre entreprise, puis suivez votre tableau de bord : choisissez et adoptez les politiques qui conviennent à votre entreprise, ajoutez votre personnel et envoyez-lui les politiques à signer. Le <a asp-page="/Tools/WhichRules" asp-route-culture="@c">questionnaire gratuit</a> montre les règles qui peuvent s'appliquer avant même de vous inscrire.</p></details>
 
@@ -37,4 +37,11 @@
 
 <h2 class="h5 mt-4">Questions sur la loi</h2>
 <details><summary>Pouvez-vous me dire ce que je dois faire dans ma situation?</summary>
-<p>Non : Complice ne peut pas donner de conseils juridiques. Nos <a asp-page="/Guides/Index" asp-route-culture="@c">guides</a> et nos <a asp-page="/Tools/Index" asp-route-culture="@c">outils gratuits</a> expliquent les règles générales, avec leurs sources officielles. Le texte de la <a href="https://www.ontario.ca/fr/lois/loi/00e41" target="_blank" rel="noopener">Loi de 2000 sur les normes d'emploi</a> fait foi, et une personne juriste ou spécialisée en ressources humaines peut examiner votre situation. S'il manque une question dans nos guides, <a asp-page="/SuggestQuestion" asp-route-culture="@c">suggérez-la</a>.</p></details>
+<p>Non : Complice ne peut pas donner de conseils juridiques. Nos <a asp-page="/Guides/Index" asp-route-culture="@c">guides</a> et nos <a asp-page="/Tools/Index" asp-route-culture="@c">outils gratuits</a> expliquent les règles générales, avec leurs sources officielles. @if (qc)
+{
+<text>Les pages <a href="https://www.cnesst.gouv.qc.ca/fr/conditions-travail" target="_blank" rel="noopener">Conditions de travail</a> de la CNESST répondent à la plupart des questions sur les normes du travail,</text>
+}
+else
+{
+<text>Le texte de la <a href="https://www.ontario.ca/fr/lois/loi/00e41" target="_blank" rel="noopener">Loi de 2000 sur les normes d'emploi</a> fait foi,</text>
+} et une personne juriste ou spécialisée en ressources humaines peut examiner votre situation. S'il manque une question dans nos guides, <a asp-page="/SuggestQuestion" asp-route-culture="@c">suggérez-la</a>.</p></details>
