@@ -37,3 +37,16 @@ CREATE TABLE [tenant].[ContractSignature]
     CONSTRAINT [CK_ContractSignature_NameEntry] CHECK ([NameEntry] IN ('typed', 'kept')),
     CONSTRAINT [CK_ContractSignature_Culture] CHECK ([Culture] IN ('en', 'fr'))
 );
+GO
+
+-- Foreign key lookups (deleting a person, a user, a link or a business) seek instead of scanning the table.
+CREATE NONCLUSTERED INDEX [IX_ContractSignature_Tenant] ON [tenant].[ContractSignature] ([TenantId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractSignature_Employee] ON [tenant].[ContractSignature] ([EmployeeId]) WHERE [EmployeeId] IS NOT NULL;
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractSignature_User] ON [tenant].[ContractSignature] ([UserId]) WHERE [UserId] IS NOT NULL;
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractSignature_Token] ON [tenant].[ContractSignature] ([ContractTokenId]) WHERE [ContractTokenId] IS NOT NULL;

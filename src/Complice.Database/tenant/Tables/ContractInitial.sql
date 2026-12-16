@@ -30,3 +30,16 @@ CREATE TABLE [tenant].[ContractInitial]
                                                OR ([Method] = 'typed' AND [InitialsText] IS NOT NULL)),
     CONSTRAINT [CK_ContractInitial_Page] CHECK ([PageNumber] BETWEEN 1 AND 50)
 );
+GO
+
+-- Foreign key lookups (deleting a person, a user, a link or a business) seek instead of scanning the table.
+CREATE NONCLUSTERED INDEX [IX_ContractInitial_Tenant] ON [tenant].[ContractInitial] ([TenantId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractInitial_Employee] ON [tenant].[ContractInitial] ([EmployeeId]) WHERE [EmployeeId] IS NOT NULL;
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractInitial_User] ON [tenant].[ContractInitial] ([UserId]) WHERE [UserId] IS NOT NULL;
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractInitial_Token] ON [tenant].[ContractInitial] ([ContractTokenId]) WHERE [ContractTokenId] IS NOT NULL;

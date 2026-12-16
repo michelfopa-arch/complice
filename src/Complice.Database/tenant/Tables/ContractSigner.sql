@@ -25,3 +25,13 @@ CREATE TABLE [tenant].[ContractSigner]
 GO
 
 CREATE NONCLUSTERED INDEX [IX_ContractSigner_Employee] ON [tenant].[ContractSigner] ([TenantId], [EmployeeId]);
+GO
+
+-- Foreign key lookups (deleting a person, a user or a contract) seek instead of scanning the table.
+CREATE NONCLUSTERED INDEX [IX_ContractSigner_EmployeeId] ON [tenant].[ContractSigner] ([EmployeeId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractSigner_AddedBy] ON [tenant].[ContractSigner] ([AddedByUserId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractSigner_Tenant] ON [tenant].[ContractSigner] ([TenantId], [ContractId]);

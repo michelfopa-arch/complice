@@ -29,3 +29,10 @@ CREATE TABLE [tenant].[Contract]
 GO
 
 CREATE NONCLUSTERED INDEX [IX_Contract_Tenant] ON [tenant].[Contract] ([TenantId], [ContractId]);
+GO
+
+-- Foreign key lookups (deleting a user or a business) seek instead of scanning the table.
+CREATE NONCLUSTERED INDEX [IX_Contract_CreatedBy] ON [tenant].[Contract] ([CreatedByUserId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_Contract_ArchivedBy] ON [tenant].[Contract] ([ArchivedByUserId]) WHERE [ArchivedByUserId] IS NOT NULL;

@@ -34,3 +34,10 @@ CREATE NONCLUSTERED INDEX [IX_ContractToken_Signer] ON [auth].[ContractToken] ([
 GO
 
 CREATE NONCLUSTERED INDEX [IX_ContractToken_ReminderOf] ON [auth].[ContractToken] ([ReminderOfTokenId]) WHERE [ReminderOfTokenId] IS NOT NULL;
+GO
+
+-- Foreign key lookups (deleting a person or a user) seek instead of scanning the table.
+CREATE NONCLUSTERED INDEX [IX_ContractToken_Employee] ON [auth].[ContractToken] ([EmployeeId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ContractToken_CreatedBy] ON [auth].[ContractToken] ([CreatedByUserId]) WHERE [CreatedByUserId] IS NOT NULL;
