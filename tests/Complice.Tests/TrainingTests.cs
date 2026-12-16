@@ -243,6 +243,122 @@ public class TrainingDataTests : IAsyncLifetime
         Assert.True(snapshot.NeedsAttention);
     }
 
+    private Task<AddTrainingSessionResult> AddManyAsync(int[] employeeIds, string code, DateOnly completed, DateOnly? expires = null,
+        TrainingFile? file = null, int? tenantId = null) =>
+        _training.AddManyAsync(tenantId ?? _tenantId, _userId, new NewTrainingSession(employeeIds, code, completed, expires, " St John ", file));
+
+    [Fact]
+    public async Task One_save_records_everyone_who_attended_with_the_course_validity_and_one_journal_entry_each()
+    {
+        var ann = await EmployeeAsync("Ann");
+        var ben = await EmployeeAsync("Ben");
+        var cleo = await EmployeeAsync("Cleo");
+        await EmployeeAsync("Dan");   // not ticked
+        var completed = Today.AddDays(-10);
+        var file = new TrainingFile($"tenants/{Guid.NewGuid():N}/training/class.pdf", "class list.pdf", "application/pdf");
+
+        var added = await AddManyAsync([ann, ben, cleo, ben], "first_aid", completed, file: file);
+
+        Assert.Equal(AddTrainingStatus.Added, added.Status);
+        Assert.Equal(3, added.TrainingRecordIds.Count);   // Ben ticked twice counts once
+        var records = (await _training.RecordsAsync(_tenantId)).OrderBy(r => r.FullName).ToList();
+        Assert.Equal(["Ann", "Ben", "Cleo"], records.Select(r => r.FullName));
+        Assert.All(records, r =>
+        {
+            Assert.Equal(completed, DateOnly.FromDateTime(r.CompletedOn));
+            Assert.Equal(completed.AddMonths(36), DateOnly.FromDateTime(r.ExpiresOn!.Value));
+            Assert.Equal(("St John", "class list.pdf"), (r.Provider, r.FileName));
+        });
+
+        var proof = new Complice.Core.Proof.ProofData(Connections);
+        var entries = (await proof.LoadAsync(_tenantId)).Entries.Where(e => e.Action == "training.recorded").ToList();
+        Assert.Equal(added.TrainingRecordIds, entries.Select(e => e.SubjectId!.Value));
+        Assert.Equal([ann, ben, cleo], entries.Select(e => e.EmployeeId!.Value).Order());
+        Assert.All(entries, e => Assert.Equal(("owner", "training_record", $"first_aid {completed:yyyy-MM-dd}"), (e.ActorKind, e.SubjectKind, e.Detail)));
+
+        Assert.True(await _training.RemoveAsync(_tenantId, _userId, added.TrainingRecordIds[0]));
+        var removed = Assert.Single((await proof.LoadAsync(_tenantId)).Entries, e => e.Action == "training.removed");
+        Assert.Equal(added.TrainingRecordIds[0], removed.SubjectId);
+        Assert.True((await proof.VerifyAsync(_tenantId)).Intact);
+    }
+
+    [Fact]
+    public async Task A_typed_expiry_wins_and_a_course_without_validity_has_none()
+    {
+        var ann = await EmployeeAsync("Ann");
+        var ben = await EmployeeAsync("Ben");
+        Assert.Equal(AddTrainingStatus.Added, (await AddManyAsync([ann, ben], "first_aid", Today, Today.AddYears(2))).Status);
+        Assert.Equal(AddTrainingStatus.Added, (await AddManyAsync([ann, ben], "awareness_worker", Today)).Status);
+
+        var records = await _training.RecordsAsync(_tenantId);
+        Assert.All(records.Where(r => r.TrainingCode == "first_aid"), r => Assert.Equal(Today.AddYears(2), DateOnly.FromDateTime(r.ExpiresOn!.Value)));
+        Assert.All(records.Where(r => r.TrainingCode == "awareness_worker"), r => Assert.Null(r.ExpiresOn));
+        Assert.Equal(4, records.Count);
+    }
+
+    [Fact]
+    public async Task One_person_who_cannot_be_recorded_stops_the_whole_save()
+    {
+        var ann = await EmployeeAsync("Ann");
+        var ben = await EmployeeAsync("Ben");
+        await _employees.SetArchivedAsync(_tenantId, ben, true);
+
+        Assert.Equal(AddTrainingStatus.Invalid, (await AddManyAsync([ann, ben], "first_aid", Today)).Status);
+        Assert.Equal(AddTrainingStatus.Invalid, (await AddManyAsync([], "first_aid", Today)).Status);
+        Assert.Equal(AddTrainingStatus.Invalid, (await AddManyAsync([ann], "juggling", Today)).Status);
+        Assert.Equal(AddTrainingStatus.InvalidDate, (await AddManyAsync([ann], "first_aid", Today.AddDays(1))).Status);
+        Assert.Equal(AddTrainingStatus.InvalidExpiry, (await AddManyAsync([ann], "first_aid", Today, Today)).Status);
+
+        Assert.Empty(await _training.RecordsAsync(_tenantId));
+        Assert.DoesNotContain((await new Complice.Core.Proof.ProofData(Connections).LoadAsync(_tenantId)).Entries, e => e.Action == "training.recorded");
+    }
+
+    [Fact]
+    public async Task A_business_cannot_record_training_for_another_business_staff()
+    {
+        var ann = await EmployeeAsync("Ann");
+        await using (var connection = await Connections.OpenAsync())
+        {
+            var otherUser = await connection.QuerySingleAsync<int>(
+                "INSERT INTO auth.AppUser (Email) OUTPUT inserted.UserId VALUES (@Email)", new { Email = $"other-{_suffix}@test.complice.local" });
+            var otherTenant = (await new BusinessData(Connections).CreateAsync(otherUser, "ON", "Other Test", "en", new Dictionary<string, string>
+            {
+                ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "retail",
+                ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
+            })).User!.TenantId!.Value;
+            try
+            {
+                var bea = (await _employees.SaveAsync(otherTenant, null, "Bea", null, null, "en")).EmployeeId!.Value;
+
+                // Ann's business names Bea; Bea's business names Ann: both refused, nothing written on either side.
+                Assert.Equal(AddTrainingStatus.Invalid, (await AddManyAsync([ann, bea], "first_aid", Today)).Status);
+                Assert.Equal(AddTrainingStatus.Invalid, (await _training.AddManyAsync(otherTenant, otherUser,
+                    new NewTrainingSession([bea, ann], "first_aid", Today, null, null, null))).Status);
+                Assert.Empty(await _training.RecordsAsync(_tenantId));
+                Assert.Empty(await _training.RecordsAsync(otherTenant));
+
+                Assert.Equal(AddTrainingStatus.Added, (await _training.AddManyAsync(otherTenant, otherUser,
+                    new NewTrainingSession([bea], "first_aid", Today, null, null, null))).Status);
+                Assert.Empty(await _training.RecordsAsync(_tenantId));
+                Assert.Single(await _training.RecordsAsync(otherTenant));
+            }
+            finally
+            {
+                await connection.ExecuteAsync("""
+                    UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
+                    EXEC sp_set_session_context N'TenantId', @TenantId;
+                    DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                    DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
+                    DELETE FROM tenant.TrainingRecord WHERE TenantId = @TenantId;
+                    DELETE FROM tenant.Employee WHERE TenantId = @TenantId;
+                    DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
+                    DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
+                    DELETE FROM auth.AppUser WHERE UserId = @UserId;
+                    """, new { UserId = otherUser, TenantId = otherTenant });
+            }
+        }
+    }
+
     [Fact]
     public async Task After_the_trial_recording_training_needs_a_paid_plan()
     {
@@ -252,5 +368,6 @@ public class TrainingDataTests : IAsyncLifetime
                 new { TenantId = _tenantId });
 
         Assert.Equal(AddTrainingStatus.PlanRequired, (await AddAsync(ann, "first_aid", Today)).Status);
+        Assert.Equal(AddTrainingStatus.PlanRequired, (await AddManyAsync([ann], "first_aid", Today)).Status);
     }
 }

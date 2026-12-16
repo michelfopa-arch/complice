@@ -1902,8 +1902,8 @@
   <data name="PlanRequiredTraining" xml:space="preserve">
     <value>Recording training is part of the paid plan.</value>
   </data>
-  <data name="TrainingEmployeeRequired" xml:space="preserve">
-    <value>Choose an active employee.</value>
+  <data name="TrainingPeopleRequired" xml:space="preserve">
+    <value>Tick at least one person who attended.</value>
   </data>
   <data name="TrainingCourseRequired" xml:space="preserve">
     <value>Choose a training.</value>
@@ -1917,8 +1917,29 @@
   <data name="CertificateWrongType" xml:space="preserve">
     <value>Upload a PDF, PNG or JPEG file.</value>
   </data>
-  <data name="TrainingSaved" xml:space="preserve">
-    <value>The training was recorded.</value>
+  <data name="TrainingSavedFor" xml:space="preserve">
+    <value>The training was recorded for {0}.</value>
+  </data>
+  <data name="TrainingSavedMany" xml:space="preserve">
+    <value>The training was recorded for {0} people.</value>
+  </data>
+  <data name="TrainingPeopleLabel" xml:space="preserve">
+    <value>Who attended</value>
+  </data>
+  <data name="TrainingSelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="TrainingDetailsToggle" xml:space="preserve">
+    <value>Add details (optional)</value>
+  </data>
+  <data name="TrainingExpiresAuto" xml:space="preserve">
+    <value>Expires on {0} (usual validity).</value>
+  </data>
+  <data name="TrainingNoStaff" xml:space="preserve">
+    <value>Add your employees first, then record their training here.</value>
+  </data>
+  <data name="TrainingRecordThis" xml:space="preserve">
+    <value>Record this training</value>
   </data>
   <data name="TrainingRemoved" xml:space="preserve">
     <value>The record was removed.</value>
@@ -6237,10 +6258,10 @@
     <value>Click [[NavTraining]] in the menu. Each training that applies to your business has its own box, with each person's status.</value>
   </data>
   <data name="UgTrainingStep2" xml:space="preserve">
-    <value>Under [[TrainingAddTitle]], choose the [[TrainingEmployeeLabel]] and the [[TrainingCourseLabel]], and enter the [[CompletedOnLabel]].</value>
+    <value>Under [[TrainingAddTitle]], choose the training, then tick everyone who attended. [[TrainingSelectAll]] ticks the whole team. The [[CompletedOnLabel]] is today: change it if the training was on another day.</value>
   </data>
   <data name="UgTrainingStep3" xml:space="preserve">
-    <value>Leave [[TrainingExpiresLabel]] empty to use the usual validity. Add the certificate if you have it (PDF, PNG or JPEG).</value>
+    <value>The expiry date fills itself from the usual validity. Under [[TrainingDetailsToggle]], you can add the provider, another expiry date or the certificate (PDF, PNG or JPEG).</value>
   </data>
   <data name="UgTrainingStep4" xml:space="preserve">
     <value>Click [[TrainingAddButton]].</value>
@@ -6253,6 +6274,9 @@
   </data>
   <data name="UgTrainingNote3" xml:space="preserve">
     <value>The dashboard and the weekly email warn you when a training is missing or about to expire.</value>
+  </data>
+  <data name="UgTrainingNote4" xml:space="preserve">
+    <value>On an employee's page, [[EmployeeRecordTraining]] opens the form with that person already ticked.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
     <value>Next, print your proof binder.</value>

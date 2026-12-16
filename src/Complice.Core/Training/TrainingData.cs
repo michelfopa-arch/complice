@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text.Json;
 using Complice.Core.Data;
 using Dapper;
 using Microsoft.Data.SqlClient;
@@ -48,6 +49,15 @@ public sealed record TrainingFile(string FileKey, string FileName, string Conten
 /// <param name="Certificate">The uploaded certificate, already saved in the file store.</param>
 public sealed record NewTrainingRecord(
     int EmployeeId, string TrainingCode, DateOnly CompletedOn, DateOnly? ExpiresOn, string? Provider, TrainingFile? Certificate);
+
+/// <summary>One training several people attended together (roadmap #95): one record each, same day, same details.</summary>
+/// <param name="ExpiresOn">Null: the course's validity applies, if it has one.</param>
+/// <param name="Certificate">The uploaded certificate (a class list, for example), already saved in the file store; shared by every record.</param>
+public sealed record NewTrainingSession(
+    IReadOnlyCollection<int> EmployeeIds, string TrainingCode, DateOnly CompletedOn, DateOnly? ExpiresOn, string? Provider, TrainingFile? Certificate);
+
+/// <summary>The outcome of recording a session: the new record ids when <see cref="AddTrainingStatus.Added"/>.</summary>
+public sealed record AddTrainingSessionResult(AddTrainingStatus Status, IReadOnlyList<int> TrainingRecordIds);
 
 public enum AddTrainingStatus { Added, InvalidDate, Invalid, InvalidExpiry, PlanRequired }
 
@@ -99,15 +109,46 @@ public sealed class TrainingData(SqlConnectionFactory connections)
         }
         catch (SqlException ex) when (ex.Number is InvalidDateError or InvalidError or InvalidExpiryError || Billing.BillingData.IsPlanRequired(ex))
         {
-            return new AddTrainingResult(ex.Number switch
-            {
-                InvalidDateError => AddTrainingStatus.InvalidDate,
-                InvalidError => AddTrainingStatus.Invalid,
-                InvalidExpiryError => AddTrainingStatus.InvalidExpiry,
-                _ => AddTrainingStatus.PlanRequired,
-            });
+            return new AddTrainingResult(Status(ex));
         }
     }
+
+    /// <summary>
+    /// Records everyone who attended in one call (tenant.TrainingRecord_AddMany): all or nothing, one journal entry each.
+    /// </summary>
+    public async Task<AddTrainingSessionResult> AddManyAsync(int tenantId, int actorUserId, NewTrainingSession session, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        try
+        {
+            var ids = (await connection.QueryAsync<int>(new CommandDefinition("tenant.TrainingRecord_AddMany", new
+            {
+                TenantId = tenantId,
+                ActorUserId = actorUserId,
+                EmployeeIdsJson = JsonSerializer.Serialize(session.EmployeeIds.Distinct()),
+                session.TrainingCode,
+                CompletedOn = session.CompletedOn.ToDateTime(TimeOnly.MinValue),
+                ExpiresOn = session.ExpiresOn?.ToDateTime(TimeOnly.MinValue),
+                session.Provider,
+                session.Certificate?.FileKey,
+                session.Certificate?.FileName,
+                session.Certificate?.ContentType,
+            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
+            return new AddTrainingSessionResult(AddTrainingStatus.Added, ids);
+        }
+        catch (SqlException ex) when (ex.Number is InvalidDateError or InvalidError or InvalidExpiryError || Billing.BillingData.IsPlanRequired(ex))
+        {
+            return new AddTrainingSessionResult(Status(ex), []);
+        }
+    }
+
+    private static AddTrainingStatus Status(SqlException ex) => ex.Number switch
+    {
+        InvalidDateError => AddTrainingStatus.InvalidDate,
+        InvalidError => AddTrainingStatus.Invalid,
+        InvalidExpiryError => AddTrainingStatus.InvalidExpiry,
+        _ => AddTrainingStatus.PlanRequired,
+    };
 
     /// <summary>Marks a record entered by mistake as removed. False when there was nothing to remove.</summary>
     public async Task<bool> RemoveAsync(int tenantId, int actorUserId, int trainingRecordId, CancellationToken cancellationToken = default)
