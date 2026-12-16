@@ -18,7 +18,7 @@ Il comprend les paroles, les actes ou les gestes à caractère sexuel. Il peut a
 ## Notre règle
 {{business_name}} ne tolère aucune forme de harcèlement au travail, qu'il vienne :
 - d'une personne gestionnaire envers une personne qu'elle dirige;
-- d'une personne collègue;
+- d'une ou d'un collègue;
 - d'une personne envers celle qui la supervise;
 - de la clientèle, d'un fournisseur, d'une personne en visite ou de toute autre personne liée à l'entreprise.
 Une personne qui ne respecte pas cette politique s'expose à des mesures disciplinaires, choisies selon la gravité et les conséquences des gestes et selon son dossier.
@@ -45,7 +45,7 @@ Cette politique s'applique aussi lors des fêtes, des repas d'équipe, des forma
 - consommez l'alcool avec modération et ne poussez personne à boire ni à participer;
 - si vous êtes témoin d'un comportement inapproprié, intervenez si vous pouvez le faire sans danger, et signalez-le.
 ## Faire une plainte ou un signalement
-- Toute personne qui croit vivre du harcèlement lié à son travail peut faire une plainte. Toute personne qui en est témoin, ou qui voit une situation qui risque d'en devenir, peut faire un signalement.
+- Toute personne qui croit vivre du harcèlement lié à son travail peut faire une plainte. Toute personne qui en est témoin, ou qui constate une situation qui risque de le devenir, peut faire un signalement.
 - La plainte ou le signalement se fait à une personne désignée, verbalement ou par écrit. Donnez le plus de détails possible : dates, lieux, paroles ou gestes, témoins. Vous pouvez aussi remettre des documents, comme des messages, des photos ou des notes.
 - Si vous êtes membre d'un syndicat, vous pouvez aussi en informer votre syndicat.
 - La personne désignée confirme la réception, vous explique les prochaines étapes et vous informe de la conclusion.

@@ -149,7 +149,7 @@ public class NewHirePackTests
         Assert.Equal("(page en anglais)", fr["PageInEnglish"]);
         Assert.Contains("PageInEnglish", Web("Pages", "_SignPackRights.cshtml"));
         Assert.Equal("Étape {0} sur {1}", fr["PackStepOf"]);
-        Assert.Equal("{0} sur {1} faits", fr["PackProgress"]);
+        Assert.Equal("{0} sur {1} {0:plural:faite|faites}", fr["PackProgress"]);
     }
 
     private static int PageCount(byte[] pdf) => Regex.Matches(Encoding.Latin1.GetString(pdf), @"/Type\s*/Page(?![s\w])").Count;

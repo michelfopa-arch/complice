@@ -669,7 +669,7 @@ Aucune personne ne subira de sanction, de mesure disciplinaire ni de menace pour
 ## Aide supplémentaire
 Une personne qui a besoin d''aide supplémentaire peut aussi s''adresser :
 - à son syndicat, s''il y en a un;
-- au comité mixte sur la santé et la sécurité ou au délégué à la santé et à la sécurité, s''il y en a un;
+- au comité mixte sur la santé et la sécurité ou à la déléguée ou au délégué à la santé et à la sécurité, s''il y en a un;
 - au Centre d''assistance juridique en matière de droits de la personne;
 - à notre programme d''aide au personnel, si nous en avons un.
 ## Révision
@@ -781,7 +781,7 @@ Les personnes qui supervisent sont responsables de la santé et de la sécurité
 ## Membres du personnel
 Chaque membre du personnel protège sa propre santé et sa sécurité en travaillant conformément à la loi et aux méthodes et procédures de travail sécuritaires que nous établissons. Les membres du personnel utilisent l''équipement et les dispositifs de protection requis et signalent immédiatement les dangers, les blessures et les incidents à la personne qui les supervise. Chaque membre du personnel reçoit l''information, la formation et la supervision compétente nécessaires à ses tâches.
 ## Travailler ensemble
-Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l''entremise du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s''il y en a un, et de refuser un travail en ayant des raisons de croire qu''il est dangereux.
+Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l''entremise de la déléguée ou du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s''il y en a un, et de refuser un travail en ayant des raisons de croire qu''il est dangereux.
 La santé et la sécurité font partie de chaque activité de {{business_name}}.
 ## Révision
 Cette politique est affichée au travail et sera révisée au moins une fois par année. Un programme l''applique.
@@ -927,7 +927,7 @@ Il comprend les paroles, les actes ou les gestes à caractère sexuel. Il peut a
 ## Notre règle
 {{business_name}} ne tolère aucune forme de harcèlement au travail, qu''il vienne :
 - d''une personne gestionnaire envers une personne qu''elle dirige;
-- d''une personne collègue;
+- d''une ou d''un collègue;
 - d''une personne envers celle qui la supervise;
 - de la clientèle, d''un fournisseur, d''une personne en visite ou de toute autre personne liée à l''entreprise.
 Une personne qui ne respecte pas cette politique s''expose à des mesures disciplinaires, choisies selon la gravité et les conséquences des gestes et selon son dossier.
@@ -954,7 +954,7 @@ Cette politique s''applique aussi lors des fêtes, des repas d''équipe, des for
 - consommez l''alcool avec modération et ne poussez personne à boire ni à participer;
 - si vous êtes témoin d''un comportement inapproprié, intervenez si vous pouvez le faire sans danger, et signalez-le.
 ## Faire une plainte ou un signalement
-- Toute personne qui croit vivre du harcèlement lié à son travail peut faire une plainte. Toute personne qui en est témoin, ou qui voit une situation qui risque d''en devenir, peut faire un signalement.
+- Toute personne qui croit vivre du harcèlement lié à son travail peut faire une plainte. Toute personne qui en est témoin, ou qui constate une situation qui risque de le devenir, peut faire un signalement.
 - La plainte ou le signalement se fait à une personne désignée, verbalement ou par écrit. Donnez le plus de détails possible : dates, lieux, paroles ou gestes, témoins. Vous pouvez aussi remettre des documents, comme des messages, des photos ou des notes.
 - Si vous êtes membre d''un syndicat, vous pouvez aussi en informer votre syndicat.
 - La personne désignée confirme la réception, vous explique les prochaines étapes et vous informe de la conclusion.
@@ -1239,7 +1239,7 @@ Elle n''est pas la politique de confidentialité prévue à l''article 8.2 de la
 {{officer_name}}, {{officer_title}}, est la personne responsable de la protection des renseignements personnels de {{business_name}}. Vous pouvez la joindre à : {{officer_contact}}. Elle veille au respect de cette politique, répond aux demandes et aux plaintes, tient le registre des incidents de confidentialité et évalue les facteurs relatifs à la vie privée des nouveaux projets qui touchent des renseignements personnels.
 ## Rôles et responsabilités du personnel
 - Les personnes qui recueillent des renseignements personnels ne demandent que ceux qui sont nécessaires et disent pourquoi ils sont recueillis.
-- Les personnes qui utilisent ou communiquent des renseignements le font seulement pour les fins prévues et seulement si leur travail l''exige.
+- Les personnes qui utilisent ou communiquent des renseignements le font seulement aux fins prévues et seulement si leur travail l''exige.
 - Les personnes qui conservent des dossiers les gardent en lieu sûr et respectent les délais de conservation de cette politique.
 - La personne responsable approuve cette politique, répond aux questions du personnel et autorise la destruction ou l''anonymisation des renseignements à la fin de leur délai.
 - Chaque membre du personnel signale sans délai à la personne responsable tout incident de confidentialité et toute plainte reçue.
@@ -1279,7 +1279,7 @@ SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[Labe
 FROM (VALUES
     (N'officer_name', 10, N'Person in charge of personal information (name)', N'Personne responsable de la protection des renseignements personnels (nom)', N'By default the person with the highest authority, for example the owner. They may delegate the role, in writing, to someone else.', N'Par défaut la personne ayant la plus haute autorité, par exemple la personne propriétaire. Elle peut déléguer cette fonction par écrit à une autre personne.', 1, 100, NULL, 0),
     (N'officer_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
-    (N'officer_contact', 30, N'How to reach them', N'Comment la joindre', N'An email address or a phone number. It will be published with the policy.', N'Une adresse courriel ou un numéro de téléphone. Il sera publié avec la politique.', 1, 200, NULL, 0),
+    (N'officer_contact', 30, N'How to reach them', N'Comment la joindre', N'An email address or a phone number. It will be published with the policy.', N'Une adresse courriel ou un numéro de téléphone. Ce renseignement sera publié avec la politique.', 1, 200, NULL, 0),
     (N'information_collected', 40, N'Personal information you collect', N'Renseignements personnels que vous recueillez', N'One kind a line, for example: - Staff: name, address, social insurance number, banking details for pay. - Customers: name, phone number, order history.', N'Un type par ligne, par exemple : - Personnel : nom, adresse, numéro d''assurance sociale, coordonnées bancaires pour la paie. - Clientèle : nom, téléphone, historique des commandes.', 1, 1500, NULL, 1),
     (N'purposes', 50, N'Why you collect it', N'Pourquoi vous les recueillez', N'One purpose a line, for example: - Paying staff and making government remittances. - Delivering orders and answering customers.', N'Une fin par ligne, par exemple : - Payer le personnel et faire les remises gouvernementales. - Livrer les commandes et répondre à la clientèle.', 1, 1500, NULL, 1),
     (N'outside_quebec', 60, N'Information kept or shared outside Québec', N'Renseignements conservés ou communiqués hors du Québec', N'The services that keep information outside Québec, for example payroll, accounting or cloud storage. If none, write: We do not communicate personal information outside Québec.', N'Les services qui conservent des renseignements hors du Québec, par exemple la paie, la comptabilité ou le stockage infonuagique. Sinon, écrivez : Nous ne communiquons aucun renseignement personnel à l''extérieur du Québec.', 1, 1000, NULL, 1),
@@ -1339,7 +1339,7 @@ La violence au travail s''entend :
 Aucun comportement violent n''est acceptable, de qui que ce soit : membres du personnel, personnes qui supervisent, gestionnaires, clientèle, personnes en visite, livreuses et livreurs ou toute autre personne présente au lieu de travail. Chaque personne doit respecter cette politique et collaborer à la prévention de la violence au travail.
 ## Notre programme sur la violence au travail
 Un programme sur la violence au travail applique cette politique. Il comprend des mesures et des méthodes pour protéger le personnel, un moyen d''obtenir de l''aide immédiate et une façon de signaler les incidents et de faire part de ses inquiétudes.
-Nous évaluons les risques de violence au travail qui peuvent découler de la nature du lieu de travail, du genre de travail et des conditions de travail, et nous les réévaluons aussi souvent que nécessaire. Nous communiquons les résultats au comité mixte sur la santé et la sécurité ou au délégué à la santé et à la sécurité, ou au personnel s''il n''y a ni l''un ni l''autre.
+Nous évaluons les risques de violence au travail qui peuvent découler de la nature du lieu de travail, du genre de travail et des conditions de travail, et nous les réévaluons aussi souvent que nécessaire. Nous communiquons les résultats au comité mixte sur la santé et la sécurité ou à la déléguée ou au délégué à la santé et à la sécurité, ou au personnel s''il n''y a ni l''un ni l''autre.
 À titre d''employeur, {{business_name}} veille à ce que cette politique et le programme soient appliqués et tenus à jour, et à ce que chaque membre du personnel et chaque personne qui supervise reçoive de l''information et des directives à leur sujet.
 ## Personnes qui supervisent
 Les personnes qui supervisent respectent cette politique et le programme. Elles veillent à ce que le personnel applique les mesures et les méthodes prévues et dispose de l''information nécessaire pour se protéger.
