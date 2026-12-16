@@ -422,3 +422,12 @@ checker before anything is built.
   revenue and the official-model approach make us defensible for Québec pilots and early paid customers (owner
   decision "no lawyer for now" stands). A lawyer becomes worth it before the paid Ontario launch (Law Society Act or
   Access to Innovation) and when revenue allows (our own texts, the "reviewed by" badge).
+- Why a lawyer is a gate before the paid Ontario launch but not in Québec: Ontario's Law Society Act defines legal
+  services to include selecting and completing documents that affect someone's legal interests on their behalf
+  (s. 1(6)), the legal checker's one serious risk, and the LSO enforces it (Access to Innovation exists because of
+  it); the risk is operating without authorization, which threatens the whole Ontario offering. In Québec the acts
+  reserved for lawyers centre on legal opinions and court documents, and notaries' on certain deeds (from memory),
+  further from "may apply" policy templates with sources; there the main risk is a wrong template, reduced by our
+  protections. To do: the legal checker reads Québec's reserved-acts rules (lawyers and notaries) to confirm this
+  instead of relying on memory. Commercially Québec stays first (little software competition, French advantage,
+  pilots); Ontario after, which leaves time to settle the legal question.
