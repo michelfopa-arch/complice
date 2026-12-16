@@ -28,6 +28,8 @@ language. A change to these terms gets a new version date; a pilot already start
   first signature). We do not use your employees' information for anything else.
 
 **At the end of the 4 weeks**
+- **Thank-you certificate.** After our end-of-pilot call, you receive a pilot certificate: **3 more months free**,
+  every paid feature included, starting when the 4 weeks end. No card, no commitment; it cannot be exchanged for money.
 - **No automatic charge.** We never ask for a card during the pilot, so nothing can be charged.
 - You choose: subscribe to a plan at the price shown on the billing page, or do nothing and your account moves to the
   free plan (nothing is deleted), or leave.
@@ -70,6 +72,9 @@ To agree, reply "I agree" to the email that sent you these terms.
   politique adoptée, première signature). Nous n'utilisons pas les renseignements sur votre personnel à d'autres fins.
 
 **À la fin des 4 semaines**
+- **Certificat de remerciement.** Après notre appel de fin de projet pilote, vous recevez un certificat de projet
+  pilote : **3 mois de plus gratuits**, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines.
+  Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.
 - **Aucun prélèvement automatique.** Nous ne demandons jamais de carte pendant le programme pilote : rien ne peut
   être facturé.
 - Vous choisissez : vous abonner à un forfait au prix affiché sur la page de facturation, ou ne rien faire et votre
