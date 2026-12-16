@@ -61,10 +61,16 @@ public class QaLoopRound2Tests
         var view = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "App", "Employees.cshtml"));
         Assert.Contains("EmployeeAddedNothingSent", view);
         Assert.Contains("data-added-adopt", view);
+        // The dashboard counts the people with an address who were sent nothing yet.
+        var dashboard = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "App", "Index.cshtml"));
+        Assert.Contains("T[\"DashNothingSentYet\", Model.NothingSentYet]", dashboard);
+        var model = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "App", "Index.cshtml.cs"));
+        Assert.Contains("p.Email is not null && p.LastEmailedUtc is null && p.LastShownUtc is null && p.LastRequestedUtc is null", model);
         foreach (var resx in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
         {
             var text = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Resources", resx));
             Assert.Contains("name=\"EmployeeAddedNothingSent\"", text);
+            Assert.Contains("name=\"DashNothingSentYet\"", text);
             var newHire = Regex.Match(text, @"name=""EmployeeAddedNewHire""[^>]*>\s*<value>([^<]*)<").Groups[1].Value;
             Assert.Matches(resx.Contains(".fr.") ? "Aucun courriel" : "Nothing is emailed", newHire);
         }

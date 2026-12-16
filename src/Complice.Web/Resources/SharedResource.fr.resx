@@ -2406,6 +2406,9 @@
   <data name="EmployeeAddedNothingSent" xml:space="preserve">
     <value>Aucun courriel n'est encore envoyé : {0} en recevra un seulement quand vous enverrez des politiques à signer.</value>
   </data>
+  <data name="DashNothingSentYet" xml:space="preserve">
+    <value>Rien n'a encore été envoyé à {0} {0:plural:personne|personnes} : envoyez pour signature.</value>
+  </data>
   <data name="SignatureLineSigned" xml:space="preserve">
     <value>Signature : signée électroniquement le {0}</value>
   </data>

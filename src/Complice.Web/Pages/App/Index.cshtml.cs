@@ -28,6 +28,8 @@ public class IndexModel(
     public SignatureSummary Signatures { get; private set; } = new(0, 0);
     /// <summary>How many people still have a policy to sign (QT-10).</summary>
     public int PeopleToSign { get; private set; }
+    /// <summary>LR2-03: people to sign, with an email address, to whom nothing was sent yet.</summary>
+    public int NothingSentYet { get; private set; }
     public PlanInfo? Plan { get; private set; }
     /// <summary>The first-run checklist (roadmap #16); shown while <see cref="Checklist.IsVisible"/>.</summary>
     public Checklist? Checklist { get; private set; }
@@ -82,7 +84,13 @@ public class IndexModel(
         {
             Obligations = await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken);
             Signatures = await employees.SummaryAsync(tenantId, cancellationToken);
-            if (Signatures.Expected > Signatures.Signed) PeopleToSign = (await employees.PeopleToSignAsync(tenantId, cancellationToken)).Count;
+            if (Signatures.Expected > Signatures.Signed)
+            {
+                var people = await employees.PeopleToSignAsync(tenantId, cancellationToken);
+                PeopleToSign = people.Count;
+                // LR2-03: people with an address who were never sent anything (adding a person emails nothing).
+                NothingSentYet = people.Count(p => p.Email is not null && p.LastEmailedUtc is null && p.LastShownUtc is null && p.LastRequestedUtc is null);
+            }
             var adopted = await policies.ListAsync(tenantId, cancellationToken);
             AdoptedPolicies = adopted.Count;
             OutdatedPolicies = adopted.Where(p => p.IsOutdated).ToList();
