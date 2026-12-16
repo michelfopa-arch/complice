@@ -5,6 +5,47 @@
     var business = Model.Business!;
     var culture = Model.Culture;
     var toDo = Model.Obligations.Count - Model.DoneCount;
+    // Simplify review 2026-12-16 (change 4): while the first-run checklist shows, the dashboard is the checklist: no
+    // binder, complaint kit, Law 25 or weekly reminder cards (unless something needs attention), and the obligations
+    // folded to the titles still to do, the full list with the reasons and sources one tap away.
+    var setup = Model.Checklist is { IsVisible: true };
+
+    async Task ObligationList()
+    {
+        <div class="list-group mb-4">
+            @foreach (var obligation in Model.Obligations)
+            {
+                @* Roadmap #94: the item stays one click target (stretched link); its "why" line links to the official source. *@
+                <div class="list-group-item list-group-item-action py-3 position-relative">
+                    <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                        <partial name="_ObligationStatus" model="obligation.Status" />
+                        <span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
+                        <a class="fw-semibold stretched-link text-reset text-decoration-none" asp-page="/App/Obligation" asp-route-culture="@culture"
+                           asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a>
+                    </div>
+                    <div class="small text-muted">
+                        @if (obligation.CompletedOn is { } done)
+                        {
+                            @T["DoneOn", done.ToLongText()]
+                            @if (obligation.NextReviewOn is { } review)
+                            {
+                                @(" · ")@T["NextReviewOn", review.ToLongText()]
+                            }
+                        }
+                        else
+                        {
+                            @if (obligation.DueOn is { } due)
+                            {
+                                <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" · ")
+                            }
+                            @obligation.Summary(culture)
+                        }
+                    </div>
+                    <partial name="_ObligationWhy" model="obligation" />
+                </div>
+            }
+        </div>
+    }
 }
 
 @if (Model.JustSaved)
@@ -128,18 +169,20 @@ else
                 {
                     var hire = line.Status;
                     var nextTask = hire.Open.MinBy(task => task.DueOn);
+                    var posterOpened = hire.Open.Any(task => task.StepCode == Complice.Core.Employees.NewHireSteps.EsaPoster) ? line.Employee.EsaPosterOpenedOn : null;
                     <li data-new-hire="@line.Employee.EmployeeId">
                         <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@line.Employee.EmployeeId" asp-fragment="new-hire">@line.Employee.FullName</a>
                         · @T[today > line.FirstDay ? "DashNewHireStarted" : "DashNewHireStarts", line.FirstDay.ToLongText()]
                         · <span class="@(line.IsLate(today) ? "text-danger fw-semibold" : line.Pack.IsComplete ? "text-success fw-semibold" : "")" data-pack-progress>@T["PackProgress", line.Pack.Done, line.Pack.Total]</span>
-                        @if (line.Employee.PackSentOn is null && line.Employee.Email is not null && !line.Pack.IsComplete)
-                        {
-                            <span>· @T["DashNewHirePackNotSent"]</span>
-                        }
-                        @if (nextTask is not null)
+                        @if (nextTask is not null && !(nextTask.StepCode == Complice.Core.Employees.NewHireSteps.EsaPoster && posterOpened is not null))
                         {
                             <span>· @T["NewHireStep_" + nextTask.StepCode]
                             · <span class="@(nextTask.IsOverdue(today) ? "text-danger fw-semibold" : "")">@T[nextTask.IsOverdue(today) ? "NewHireOverdue" : "NewHireDueOn", nextTask.DueOn.ToLongText()]</span></span>
+                        }
+                        @if (posterOpened is { } opened)
+                        {
+                            @* B6 (simplify 2026-12-16): the person opened the poster from their link; the owner records how it was given (NH-04). *@
+                            <span data-poster-to-record>· @T["DashNewHirePosterOpened", DateOnly.FromDateTime(opened).ToLongText()]</span>
                         }
                     </li>
                 }
@@ -190,7 +233,7 @@ else
                     <div class="fs-3 fw-bold">@Model.Signatures.Signed / @Model.Signatures.Expected</div>
                     @* QT-10: what the numbers count. QT-03: one tap to who has not signed. *@
                     <div class="small text-muted" data-signatures-progress>@T["SignaturesProgress", Model.Signatures.Signed, Model.Signatures.Expected, Model.PeopleToSign]</div>
-                    <a asp-page="/App/Unsigned" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
+                    <a asp-page="/App/Signatures" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
                 }
                 else if (Model.AdoptedPolicies > 0)
                 {
@@ -207,25 +250,31 @@ else
         </div>
     </div>
 
-    <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
-        <icon name="folder2-open" class="card-icon" />
-        <div class="flex-grow-1">
-            <div class="fw-semibold">@T["BinderDownload"]</div>
-            <div class="small text-muted">@T["BinderHint"]</div>
+    @if (!setup)
+    {
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+            <icon name="folder2-open" class="card-icon" />
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["BinderDownload"]</div>
+                <div class="small text-muted">@T["BinderHint"]</div>
+            </div>
+            <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white bg-brand"><icon name="folder2-open" />@T["BinderOpen"]</a>
         </div>
-        <a asp-page="/App/Binder" asp-route-culture="@culture" target="_blank" class="btn btn-sm text-white bg-brand"><icon name="folder2-open" />@T["BinderOpen"]</a>
-    </div>
+    }
 
-    <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
-        <icon name="chat-left-text" class="card-icon" />
-        <div class="flex-grow-1">
-            <div class="fw-semibold">@T["DashComplaintsTitle"]</div>
-            <div class="small @(Model.OpenComplaints.Any(c => c.IsLate(OntarioClock.Today)) ? "text-danger fw-semibold" : "text-muted")">@(Model.OpenComplaints.Count > 0 ? T["DashComplaintsOpen", Model.OpenComplaints.Count] : T["DashComplaintsHint"])</div>
+    @if (!setup || Model.OpenComplaints.Count > 0)
+    {
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
+            <icon name="chat-left-text" class="card-icon" />
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["DashComplaintsTitle"]</div>
+                <div class="small @(Model.OpenComplaints.Any(c => c.IsLate(OntarioClock.Today)) ? "text-danger fw-semibold" : "text-muted")">@(Model.OpenComplaints.Count > 0 ? T["DashComplaintsOpen", Model.OpenComplaints.Count] : T["DashComplaintsHint"])</div>
+            </div>
+            <a asp-page="/App/Complaints" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashComplaintsButton"]</a>
         </div>
-        <a asp-page="/App/Complaints" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashComplaintsButton"]</a>
-    </div>
+    }
 
-    @if (business.JurisdictionCode == "QC")
+    @if (business.JurisdictionCode == "QC" && (!setup || Model.IncidentsToHandle > 0))
     {
         <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
             <icon name="exclamation-triangle" class="card-icon" />
@@ -237,58 +286,44 @@ else
         </div>
     }
 
-    <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white">
-        <icon name="bell" class="card-icon" />
-        <div class="flex-grow-1">
-            <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>
-            <div class="small text-muted">@T["RemindersHint"]</div>
-        </div>
-        <form method="post" asp-page-handler="Reminders" asp-route-culture="@culture">
-            <input type="hidden" name="enabled" value="@(business.RemindersEnabled ? "false" : "true")" />
-            <button type="submit" class="btn btn-sm btn-outline-secondary">@(business.RemindersEnabled ? T["RemindersTurnOff"] : T["RemindersTurnOn"])</button>
-        </form>
-        @if (Model.CanTestReminders)
-        {
-            <form method="post" asp-page-handler="TestReminder" asp-route-culture="@culture">
-                <button type="submit" class="btn btn-sm btn-outline-warning" title="@T["ReminderTestHint"]">@T["ReminderTestButton"]</button>
+    @if (!setup)
+    {
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white" data-reminders-card>
+            <icon name="bell" class="card-icon" />
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["RemindersTitle"] · @(business.RemindersEnabled ? T["RemindersOn"] : T["RemindersOff"])</div>
+                <div class="small text-muted">@T["RemindersHint"]</div>
+            </div>
+            <form method="post" asp-page-handler="Reminders" asp-route-culture="@culture">
+                <input type="hidden" name="enabled" value="@(business.RemindersEnabled ? "false" : "true")" />
+                <button type="submit" class="btn btn-sm btn-outline-secondary">@(business.RemindersEnabled ? T["RemindersTurnOff"] : T["RemindersTurnOn"])</button>
             </form>
-        }
-    </div>
+            @if (Model.CanTestReminders)
+            {
+                <form method="post" asp-page-handler="TestReminder" asp-route-culture="@culture">
+                    <button type="submit" class="btn btn-sm btn-outline-warning" title="@T["ReminderTestHint"]">@T["ReminderTestButton"]</button>
+                </form>
+            }
+        </div>
+    }
 
     <h2 class="h5">@T["ObligationsTitle", Model.Obligations.Count]</h2>
     <p class="text-muted small">@T["ObligationsIntro"]</p>
-
-    <div class="list-group mb-4">
-        @foreach (var obligation in Model.Obligations)
-        {
-            @* Roadmap #94: the item stays one click target (stretched link); its "why" line links to the official source. *@
-            <div class="list-group-item list-group-item-action py-3 position-relative">
-                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
-                    <partial name="_ObligationStatus" model="obligation.Status" />
-                    <span class="badge text-bg-light border">@T["Category_" + obligation.Category]</span>
-                    <a class="fw-semibold stretched-link text-reset text-decoration-none" asp-page="/App/Obligation" asp-route-culture="@culture"
-                       asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a>
-                </div>
-                <div class="small text-muted">
-                    @if (obligation.CompletedOn is { } done)
-                    {
-                        @T["DoneOn", done.ToLongText()]
-                        @if (obligation.NextReviewOn is { } review)
-                        {
-                            @(" · ")@T["NextReviewOn", review.ToLongText()]
-                        }
-                    }
-                    else
-                    {
-                        @if (obligation.DueOn is { } due)
-                        {
-                            <span class="fw-semibold text-danger-emphasis">@T["DueBy", due.ToLongText()]</span>@(" · ")
-                        }
-                        @obligation.Summary(culture)
-                    }
-                </div>
-                <partial name="_ObligationWhy" model="obligation" />
-            </div>
-        }
-    </div>
+    @if (setup)
+    {
+        <ul class="list-unstyled mb-2" data-obligations-to-do>
+            @foreach (var obligation in Model.Obligations.Where(o => !o.IsDone))
+            {
+                <li class="py-1"><a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@obligation.ObligationCode">@obligation.Title(culture)</a></li>
+            }
+        </ul>
+        <details class="mb-4" data-obligations-all>
+            <summary class="small">@T["DashObligationsWhy"]</summary>
+            <div class="mt-2">@{ await ObligationList(); }</div>
+        </details>
+    }
+    else
+    {
+        await ObligationList();
+    }
 }

@@ -48,6 +48,10 @@ public class SignaturesModel(
     /// <summary>The policies ticked as initialled on the sheet.</summary>
     [BindProperty] public List<int> Initialled { get; set; } = [];
 
+    /// <summary>Simplify review 2026-12-16 (change 8): "?from=dashboard", the checklist's link: the back link goes there.</summary>
+    [BindProperty(SupportsGet = true)] public string? From { get; set; }
+    public bool FromDashboard => From == "dashboard";
+
     public IReadOnlyList<PersonToSign> People { get; private set; } = [];
     /// <summary>The policies on each person's sheet, with their version and fingerprints.</summary>
     public IReadOnlyDictionary<int, SheetPolicy> SheetPolicies { get; private set; } = new Dictionary<int, SheetPolicy>();
@@ -86,7 +90,7 @@ public class SignaturesModel(
         var message = t["SendAllSent", queued].Value;
         if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
         TempData[MessageKey] = message;
-        return RedirectToPage(new { culture = Culture });
+        return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
     }
 
     /// <summary>"Remind" on one person (slice G): emails them a new link for everything they have to sign, worded as a

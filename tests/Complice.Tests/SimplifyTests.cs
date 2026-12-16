@@ -119,4 +119,215 @@ public class SimplifyTests
         Assert.Contains("linked with each document", English["SubToolsNote"]);
         Assert.Contains("exige : consultez", French["SubToolsNote"]);
     }
+
+    /// <summary>Change 2 (and B8): no "This person is" radios; the first day tells who is a new hire, with one hint.</summary>
+    [Fact]
+    public void Change2_the_first_day_alone_tells_who_is_a_new_hire()
+    {
+        var fields = Web("Pages", "App", "_EmployeeFields.cshtml");
+        Assert.DoesNotContain("name=\"Hire\"", fields);
+        Assert.DoesNotContain("data-hire-hint", fields);
+        Assert.DoesNotContain("data-hire-choice", Web("wwwroot", "js", "page.js"));
+        Assert.DoesNotContain("HireKindLegend", English.Keys);
+        Assert.DoesNotContain("StartedOnExistingHint", French.Keys);
+        Assert.Equal("Tells us who is a new hire. An approximate date is fine.", English["StartedOnHint"]);
+        Assert.Equal("Indique qui est une nouvelle embauche. Une date approximative suffit.", French["StartedOnHint"]);
+        var model = Web("Pages", "App", "Employees.cshtml.cs");
+        Assert.DoesNotContain("HireKindRequired", model);
+        Assert.DoesNotContain("addedAsNewHire: isNewHire", model);   // null: NewHireData.IsNewHire applies the same 30-day rule
+    }
+
+    /// <summary>Change 3 and B6: one send for everyone, "Send for signature"; for a new hire it is the pack email and it
+    /// records the pack as sent, so the owner's side no longer says "pack not sent" after it. The second send path is gone.</summary>
+    [Fact]
+    public void Change3_the_new_hire_pack_is_sent_by_send_for_signature()
+    {
+        Assert.False(File.Exists(Path.Combine(Root(), "src", "Complice.Database", "tenant", "Procedures", "NewHirePack_Send.sql")));
+        var person = Web("Pages", "App", "Employee.cshtml");
+        Assert.DoesNotContain("SendPack", person);
+        Assert.DoesNotContain("SendPack", Web("Pages", "App", "Employee.cshtml.cs"));
+        Assert.Contains("data-send-for-signature", person);
+        var added = Web("Pages", "App", "Employees.cshtml");
+        Assert.DoesNotContain("handler=SendPack", added);
+        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@culture\" asp-fragment=\"person-@hire.Id\"", added);
+        var requests = Web("Signing", "SigningRequests.cs");
+        Assert.Contains("NewHirePackEmail.Build(", requests);
+        Assert.Contains("kind == SigningEmailKind.Request", requests);
+        var send = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Database", "tenant", "Procedures", "SigningBundle_Send.sql"));
+        Assert.Contains("WHERE r.[IsPack] = 1", send);
+        Assert.DoesNotContain("DashNewHirePackNotSent", Web("Pages", "App", "Index.cshtml"));
+        Assert.DoesNotContain("NewHirePackSendTo", English.Keys);
+        Assert.Equal("{0} fait partie du personnel comme nouvelle embauche. Prochaine étape : envoyer pour signature.", French["EmployeeAddedNewHire"]);
+    }
+
+    /// <summary>B6: once the person opened the poster from their link (their list says done), the owner's side says so and
+    /// asks how it was given, instead of a due date.</summary>
+    [Fact]
+    public void B6_an_opened_poster_reads_as_to_record_on_the_owner_side()
+    {
+        Assert.Contains("T[\"DashNewHirePosterOpened\"", Web("Pages", "App", "Index.cshtml"));
+        Assert.Contains("T[\"NewHirePosterOpenedToRecord\"", Web("Pages", "App", "Employee.cshtml"));
+    }
+
+    /// <summary>Change 4: while the checklist shows, the dashboard drops the binder, complaint kit, Law 25 and reminder cards
+    /// (unless something needs attention) and folds the obligations to the titles to do; the notice and sources stay.</summary>
+    [Fact]
+    public void Change4_the_dashboard_is_the_checklist_during_setup()
+    {
+        var page = Web("Pages", "App", "Index.cshtml");
+        Assert.Contains("var setup = Model.Checklist is { IsVisible: true };", page);
+        Assert.Contains("@if (!setup || Model.OpenComplaints.Count > 0)", page);
+        Assert.Contains("(!setup || Model.IncidentsToHandle > 0)", page);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(page, @"@if \(!setup\)").Count);   // binder, reminders
+        Assert.Contains("data-obligations-to-do", page);
+        Assert.Contains("<partial name=\"_ObligationWhy\" model=\"obligation\" />", page);   // the sources, one tap away
+        Assert.Contains("Information, not legal advice.", English["ObligationsIntro"]);
+    }
+
+    /// <summary>Change 5: on a phone the whole policy folds under "See the whole policy"; the template notice and the
+    /// disclaimer stay outside the fold. Change 7: one short line above the form.</summary>
+    [Fact]
+    public void Change5_and_7_the_policy_form_fits_a_phone()
+    {
+        var page = Web("Pages", "App", "Policy.cshtml");
+        var fold = page.IndexOf("data-fold-on-phone", StringComparison.Ordinal);
+        Assert.True(page.IndexOf("_TemplateNotice", StringComparison.Ordinal) < fold);
+        Assert.True(page.IndexOf("T[\"PolicyDisclaimer\"]", StringComparison.Ordinal) > page.IndexOf("</details>", StringComparison.Ordinal));
+        Assert.Contains("details[data-fold-on-phone=\"true\"]", Web("wwwroot", "js", "page.js"));
+        Assert.Equal("Fill in the blanks and adopt.", English["PolicyFormIntro"]);
+        Assert.Equal("French and English: one is enough.", English["TranslateHintOnce"]);
+        Assert.Equal("Remplissez les espaces et adoptez.", French["PolicyFormIntro"]);
+        Assert.Equal("Français et anglais : une langue suffit.", French["TranslateHintOnce"]);
+    }
+
+    /// <summary>Change 6: required policies first, "Start here" on the first before any is adopted, and the key people
+    /// line only once a policy is adopted.</summary>
+    [Fact]
+    public void Change6_the_policies_list_says_where_to_start()
+    {
+        var page = Web("Pages", "App", "Policies.cshtml");
+        Assert.Contains("Model.Policies.OrderBy(p => p.IsRequired ? 0 : 1)", page);
+        Assert.Contains("@foreach (var policy in ordered)", page);
+        Assert.True(page.IndexOf("@if (anyAdopted)", StringComparison.Ordinal) < page.IndexOf("id=\"key-people-link\"", StringComparison.Ordinal));
+        Assert.Equal("Commencez ici", French["PolicyStartHere"]);
+    }
+
+    /// <summary>Change 8: no "Remind" before a link was emailed, the 24-hour rule said once (under the button), and the
+    /// back link goes to the dashboard when the checklist led here.</summary>
+    [Fact]
+    public void Change8_the_signatures_page_has_no_small_doubts()
+    {
+        var page = Web("Pages", "App", "Signatures.cshtml");
+        Assert.True(page.IndexOf("@if (person.LastEmailedUtc is not null)", StringComparison.Ordinal) < System.Text.RegularExpressions.Regex.Match(page, @"data-remind\s").Index);
+        Assert.DoesNotContain("SignaturesByEmailHint", page);
+        Assert.DoesNotContain("24", English["SignaturesByPersonIntro"]);
+        Assert.Contains("24 hours", English["SendAllConfirmHint"]);
+        Assert.Contains("data-back-dashboard", page);
+        Assert.Contains("asp-route-from=\"dashboard\"", Web("Pages", "App", "_Checklist.cshtml"));
+    }
+
+    /// <summary>Change 9: "How did you hear about Complice?" leaves the set-up for the first adopted policy (optional,
+    /// once); every "Why we ask" is folded behind "Why?".</summary>
+    [Fact]
+    public void Change9_the_setup_questions_are_shorter()
+    {
+        var setup = Web("Pages", "App", "Business.cshtml");
+        Assert.DoesNotContain("HeardFrom", setup);
+        Assert.Contains("<summary class=\"text-brand\">@T[\"WhyWeAskLink\"]</summary>", setup);
+        Assert.DoesNotContain("HeardFrom", Web("Pages", "App", "Business.cshtml.cs"));
+        var adopted = Web("Pages", "App", "PolicyDocument.cshtml");
+        Assert.True(adopted.IndexOf("@if (Model.AskHeardFrom)", StringComparison.Ordinal) < adopted.IndexOf("id=\"heard-from\"", StringComparison.Ordinal));
+        var procedure = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Database", "tenant", "Procedures", "Tenant_HeardFrom.sql"));
+        Assert.Contains("[HeardFrom] IS NULL", procedure);   // once: an answer is never replaced
+        Assert.Equal("Pourquoi?", French["WhyWeAskLink"]);
+    }
+
+    /// <summary>Change 10: one button opens the poster (or the CNESST page) and continues; no "Done, next step" to refuse.</summary>
+    [Fact]
+    public void Change10_one_button_opens_the_rights_and_continues()
+    {
+        var step = Web("Pages", "_SignPackRights.cshtml");
+        Assert.DoesNotContain("data-pack-next", step);
+        Assert.Contains("data-rights-continue=", step);
+        Assert.Contains("a[data-rights-continue]", Web("wwwroot", "js", "page.js"));
+        Assert.DoesNotContain("PackRightsDoneNext", English.Keys);
+        Assert.Equal("Ouvrir l'affiche, puis continuer", French["PackRightsOpenContinue"]);
+    }
+
+    /// <summary>B7: the French count reads without an agreement to get wrong ("0 sur 3 notée comme affichée").</summary>
+    [Fact]
+    public void B7_the_french_poster_count_has_no_agreement()
+    {
+        Assert.Equal("Affichage noté\u00a0: {0} sur {1}", French["PostersProgress"]);
+        Assert.DoesNotContain("plural", French["PostersProgress"]);
+    }
+
+    /// <summary>Change 12: each poster card records itself; no second form with a poster list at the bottom.</summary>
+    [Fact]
+    public void Change12_each_poster_card_has_its_own_record_form()
+    {
+        var page = Web("Pages", "App", "Posters.cshtml");
+        Assert.DoesNotContain("id=\"record-poster\"", page);
+        Assert.DoesNotContain("<select", page);
+        Assert.Contains("data-record-poster=\"@code\"", page);
+        Assert.Contains("<input type=\"hidden\" name=\"Code\" value=\"@code\" />", page);
+        Assert.DoesNotContain("PosterRecordTitle", English.Keys);
+    }
+
+    /// <summary>Change 11: the dashboard tile and the menu go to the one Signatures page; "Who has not signed" is its print view.</summary>
+    [Fact]
+    public void Change11_one_signatures_page_with_a_print_view()
+    {
+        Assert.DoesNotContain("asp-page=\"/App/Unsigned\"", Web("Pages", "App", "Index.cshtml"));
+        Assert.DoesNotContain("asp-page=\"/App/Unsigned\"", Web("Pages", "Shared", "_Layout.cshtml"));
+        Assert.Contains("data-print-unsigned", Web("Pages", "App", "Signatures.cshtml"));
+        Assert.Equal("Qui n'a pas signé\u00a0: imprimer pour une inspection", French["UnsignedPrintLink"]);
+    }
+
+    /// <summary>Change 13: a course's validity is said once, in the list of courses, not again under each course.</summary>
+    [Fact]
+    public void Change13_training_validity_is_said_once()
+    {
+        var page = Web("Pages", "App", "Training.cshtml");
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(page, "T\\[\"TrainingValidFor\""));
+    }
+
+    /// <summary>Change 14: one terms box above both purchase choices; the buy buttons submit the subscribe form.</summary>
+    [Fact]
+    public void Change14_one_terms_box_for_both_purchases()
+    {
+        var page = Web("Pages", "App", "Billing.cshtml");
+        Assert.Contains("id=\"purchase\"", page);
+        Assert.Contains("form=\"@buyForm\" formaction=\"@buyAction\"", page);
+        Assert.Contains("@if (!oneTermsBox)", page);
+        Assert.Contains("TermsMissingFor is not null", Web("Pages", "App", "Billing.cshtml.cs"));
+    }
+
+    /// <summary>Change 15: the poster block on a new hire's page is the status, the due date, one line with the source
+    /// and "Record as given".</summary>
+    [Fact]
+    public void Change15_the_poster_block_is_short()
+    {
+        Assert.DoesNotContain("NewHirePosterPath", Web("Pages", "App", "Employee.cshtml"));
+        Assert.DoesNotContain("NewHirePosterPathEmail", English.Keys);
+        Assert.DoesNotContain("Ontario's guide", English["NewHireStepHint_esa_poster"]);
+        Assert.Contains("s. 2(5) and (7)", English["NewHireStepHint_esa_poster"]);
+        Assert.Equal("Record as given:", English["NewHirePosterRecordHow"]);
+    }
+
+    /// <summary>Change 16 and 17, and the shorter wording table.</summary>
+    [Fact]
+    public void Changes16_17_and_the_shorter_wording()
+    {
+        Assert.DoesNotContain("LegalInfoOnly", English.Keys);
+        Assert.DoesNotContain("from the menu", English["AccountSessionsHelp"]);
+        Assert.StartsWith("Essai gratuit\u00a0: {0}", French["BillingTrial"]);
+        Assert.Equal("Once a week at most: what is due and who has not signed.", English["RemindersHint"]);
+        Assert.Equal("Fill in, review and adopt. Adopting marks the obligation done.", English["PoliciesIntro"]);
+        Assert.Equal("Policy adopted. Post it where workers can see it.", English["PolicyAdoptedMessage"] + " " + English["PostReminder"]);
+        Assert.Equal("{0} questions rapides. Vous pouvez réessayer.", French["SignQuizIntro"]);
+        Assert.Contains("T[\"SignQuizIntro\", Model.Questions.Count]", Web("Pages", "Sign.cshtml"));
+        var questions = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Database", "Seed", "ReferenceData.sql"));
+        Assert.Contains("Count full-time, part-time and seasonal staff. Near a threshold, check the rule''s source.", questions);
+    }
 }

@@ -101,6 +101,16 @@ async function expectAlert(page, kind = 'success') {
   return (await alert.innerText()).trim();
 }
 
+// Simplify review 2026-12-16 (change 3): "Send for signature" is the one send (for a new hire, their pack). Sends to one
+// person only: their box checked, every other box unchecked. Returns the success message.
+async function sendForSignature(context, language, employeeId) {
+  const page = await open(context, `/${language}/app/signatures`);
+  for (const box of await page.locator('input[name=Send]').all()) await box.setChecked(false);
+  await page.check(`#send-${employeeId}`);
+  await submit(page, '#send-form button[type=submit]');
+  return expectAlert(page);
+}
+
 // QT-04: adding a person returns to the staff list, which names them and links to their page. Returns their id.
 async function addedId(page, name) {
   check(/\/app\/employees$/.test(new URL(page.url()).pathname), `adding ${name} went to ${page.url()}`);
@@ -424,9 +434,9 @@ step('Pilot programme: banner, page and application', async () => {
   check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
 });
 
-// Fills the business set-up questions and submits; lands on the dashboard. `heardFrom` answers the optional
-// "How did you hear about Complice?" (roadmap #57), left unanswered when not given.
-async function setUpBusiness(page, legalName, language = 'en', heardFrom = null) {
+// Fills the business set-up questions and submits; lands on the dashboard. "How did you hear about Complice?" is
+// asked after the first policy instead (simplify review 2026-12-16, change 9).
+async function setUpBusiness(page, legalName, language = 'en') {
   await page.fill('input[name=LegalName]', legalName);
   const picks = { all_in_province: 'yes', headcount: 'n25_49', sector: 'food', unionized: 'no', ai_hiring: 'yes', vehicles_equipment: 'no', payroll_2m: 'no', subcontractors: 'no' };
   const questions = [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))];
@@ -436,10 +446,8 @@ async function setUpBusiness(page, legalName, language = 'en', heardFrom = null)
     const preferred = page.locator(`input[name="${name}"][value="${picks[code]}"]`);
     await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
   }
-  if (heardFrom) {
-    check(await page.locator('#heard-from input[name=HeardFrom]').count() >= 5, 'the set-up does not ask how the business heard about Complice');
-    await page.check(`#heard-from input[value="${heardFrom}"]`);
-  }
+  check(await page.locator('#heard-from').count() === 0, 'the set-up still asks how the business heard about Complice');
+  check(await page.locator('details[data-why] p').first().isHidden(), 'the reasons under the set-up questions are not folded behind "Why?"');
   await submit(page, 'main form button[type=submit]');
   check(new URL(page.url()).pathname === `/${language}/app`, `set-up went to ${page.url()}`);
 }
@@ -463,6 +471,11 @@ step('Québec site: French first, Québec rules and sign-up', async () => {
   const dashboard = await page.locator('main').innerText();
   check(dashboard.includes(quebecBusiness), 'the Québec dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/francization"]').count() > 0, 'the Québec dashboard (25-49 employees) does not list francization');
+  // Simplify review 2026-12-16 (change 4): during set-up the dashboard lists the titles to do, with the reasons and
+  // sources folded one tap below; no binder, complaint kit, Law 25 or reminder card yet.
+  check(await page.locator('[data-obligations-to-do] a[href*="/app/obligation/francization"]').count() === 1, 'the set-up dashboard does not list francization among the titles to do');
+  check(await page.locator('main a[href*="/app/binder"], main [data-reminders-card]').count() === 0, 'the set-up dashboard still shows the binder or the reminder card');
+  await page.locator('[data-obligations-all] summary').click();
   // Roadmap #94: each item says why it is listed (the answer that triggered it) and links to its official source.
   const why = page.locator('main [data-why]');
   check(await why.count() >= 5, 'the Québec dashboard items do not say why they are listed');
@@ -542,18 +555,16 @@ step('Québec: posters, first aid training and a new hire', async () => {
   await page.fill(`${form} #FullName`, hire.name);
   await page.fill(`${form} #Email`, hire.email);
   await page.selectOption(`${form} #Language`, 'fr');
-  await page.check(`${form} #hire-new`);   // roadmap #87: a new hire, not someone already working here
-  await page.fill(`${form} #StartedOn`, daysAgo(1));
+  await page.fill(`${form} #StartedOn`, daysAgo(1));   // change 2: the first day alone makes a new hire
   await submit(page, `${form} button[type=submit]`);
   const leaId = await addedId(page, hire.name);
-  check(await page.isChecked(`${form} #hire-new`), 'after adding a new hire, the next person is not "a new hire" by default');   // QT-01
+  check(await page.locator(`[data-added="${leaId}"] [data-added-send][href*="/app/signatures#person-${leaId}"]`).count() === 1, 'after adding a new hire, the next step is not "Send for signature"');
   await page.goto(`/fr/app/employee/${leaId}`, { waitUntil: 'load' });
   const text = await page.locator('main').innerText();
   check(text.includes('Information en santé et en sécurité') && !text.includes("normes d'emploi"), 'the Québec new-hire steps are not the Québec ones');
 
   const before = Date.now();
-  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
-  await expectAlert(page, 'info');
+  await sendForSignature(quebecOwner.context, 'fr', leaId);
   const mail = await mailTo(hire.email, before, /cnesst\.gouv\.qc\.ca\/fr\/droits-obligations-travailleuses-travailleurs/);
   check(!mail.includes('ontario.ca'), 'the Québec pack links to Ontario');
   check(!mail.includes('#0f6e6a') && mail.includes('#a4461f'), 'the Québec pack email does not use the Québec colour');
@@ -967,7 +978,7 @@ step('Québec: harassment complaint kit', async () => {
 step('Sign up and set up the business', async () => {
   const page = await signIn(owner);
   check(page.url().includes('/app/business'), `a new user landed on ${page.url()}, not the business set-up`);
-  await setUpBusiness(page, business, 'en', 'search');
+  await setUpBusiness(page, business, 'en');
   check((await page.locator('main').innerText()).includes(business), 'the dashboard does not show the business name');
   check(await page.locator('main a[href*="/app/obligation/"]').count() >= 5, 'the dashboard lists fewer than 5 obligations');
 });
@@ -1030,7 +1041,7 @@ step('Adopt the harassment policy', async () => {
   const notice = page.locator('[data-template-notice]');
   check(await notice.count() === 1 && (await notice.innerText()).includes('no guarantee of compliance') && await notice.locator('a[href^="http"]').count() > 0,
     'the template page does not say "no guarantee of compliance" next to its official sources');
-  check(squash(await page.locator('footer').innerText()).includes('No guarantee of compliance.'), 'the footer does not say "No guarantee of compliance."');
+  check(squash(await page.locator('footer').innerText()).includes('No guarantee of compliance'), 'the footer does not say "No guarantee of compliance"');
   const boxes = '#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea';
   // QA-006: a job title with one box per language is required in one of them: the browser asks before sending.
   for (const box of await page.locator(boxes).all())
@@ -1038,7 +1049,7 @@ step('Adopt the harassment policy', async () => {
   const oneOf = page.locator('.one-of input').first();
   check(await oneOf.count() === 1 && await oneOf.evaluate(b => b.required && !b.checkValidity()), 'an empty job title (both languages) is not marked required');
   // QT-12: the hint about the EN and FR boxes is said once above the form, not under each box.
-  check(await page.locator('[data-translate-hint]').count() === 1 && (await page.locator('[data-translate-hint]').innerText()).includes('one language is enough'), 'the form does not say once that one language is enough');
+  check(await page.locator('[data-translate-hint]').count() === 1 && (await page.locator('[data-translate-hint]').innerText()).includes('one is enough'), 'the form does not say once that one language is enough');
   check(!(await page.locator('#policy-form').innerText()).includes('Required in at least one language'), 'the hint is still repeated under each box');
   await page.click('#policy-form button[formaction*="handler=Adopt"]');
   check(page.url().includes('/app/policy/harassment_policy'), `the form was sent without a job title: ${page.url()}`);
@@ -1059,6 +1070,11 @@ step('Adopt the harassment policy', async () => {
   check(adoptedLine.endsWith('by Test value') && !adoptedLine.includes('@'), `the adopted-by line reads "${adoptedLine}"`);
   const pdfLink = page.locator('a[href*="handler=Pdf"], a[href*=".pdf"], a[href*="/download"]').first();
   if (await pdfLink.count()) await fetchAs(owner.context, await pdfLink.getAttribute('href'), 'application/pdf');
+  // Change 9: "How did you hear about Complice?" is asked here once, after the first policy, not during set-up.
+  check(await page.locator('#heard-from select[name=heardFrom] option').count() >= 6, 'the first adopted policy does not ask how the business heard about Complice');
+  await page.selectOption('#heard-from select[name=heardFrom]', 'search');
+  await submit(page, '#heard-from button[type=submit]');
+  check((await page.locator('main').innerText()).includes('Thank you for telling us.'), 'the answer is not thanked');
 }, ['Sign up and set up the business']);
 
 // Roadmap #72: each adopted policy shows the template version it is on, with its date; the home page says what
@@ -1173,34 +1189,24 @@ step('Business logo on the policy', async () => {
 
 step('Add employees', async () => {
   // QA2-001: the first day is asked for, never filled in with today (which made everyone a late new hire).
-  // Roadmap #87: first "already working here / new hire". NH-10: neither is chosen in advance, and a first day still
-  // to come picks "a new hire"; someone already working here may leave the date out, a new hire needs it.
+  // Simplify review 2026-12-16 (change 2): no "already working here / new hire" question; the first day decides, and
+  // stays optional.
   const empty = await open(owner.context, '/en/app/employees');
   const addForm = 'form[action*="handler=Add"]';
   check(await empty.inputValue(`${addForm} #StartedOn`) === '', 'the first day is filled in before the owner types it');
-  check(!(await empty.isChecked(`${addForm} #hire-existing`)) && !(await empty.isChecked(`${addForm} #hire-new`)),
-    'the add form chooses "already working here" or "a new hire" before the owner does (NH-10)');
-  await empty.fill(`${addForm} #StartedOn`, daysAhead(5));
-  await empty.locator(`${addForm} #StartedOn`).dispatchEvent('change');
-  check(await empty.isChecked(`${addForm} #hire-new`), 'a first day still to come does not choose "a new hire" (NH-10)');
-  await empty.fill(`${addForm} #StartedOn`, '');
-  await empty.check(`${addForm} #hire-existing`);
-  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 0, 'the date is required for someone already working here');
-  await empty.check(`${addForm} #hire-new`);
-  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 1, 'the first day is not required when adding a new hire');
-  await empty.fill(`${addForm} #FullName`, 'No Date Given');
-  // QT-01: no browser bubble only: the form is sent, and the error is written next to the date, which gets the focus.
+  check(await empty.locator(`${addForm} input[name=Hire]`).count() === 0, 'the add form still asks "already working here / a new hire"');
+  check(await empty.locator(`${addForm} #StartedOn[required]`).count() === 0, 'the first day is required');
+  // QT-01: no browser bubble only: the form is sent, and the error is written next to the name, which gets the focus.
+  await empty.fill(`${addForm} #Email`, `e2e-check-noname-${suffix}@example.com`);
   await submit(empty, `${addForm} button[type=submit]`);
-  check(await empty.locator('[data-added]').count() === 0 && await empty.locator(`${addForm} [data-field-error="StartedOn"]`).isVisible()
-    && (await empty.locator(`${addForm} [data-field-error="StartedOn"]`).innerText()).includes('first day of work'),
-    `adding a new hire without a first day was not refused next to the date: ${empty.url()}`);
-  check(await empty.evaluate(() => document.activeElement?.id === 'StartedOn' && document.activeElement.getAttribute('aria-invalid') === 'true'),
-    'the missing first day does not get the focus');
-  // Dana already works here and gives an approximate date 10 days ago; Sam is a new hire who started 3 days ago.
-  for (const [person, language, started, hire] of [[dana, 'fr', daysAgo(10), 'existing'], [sam, 'en', daysAgo(3), 'new']]) {
+  check(await empty.locator('[data-added]').count() === 0 && await empty.locator(`${addForm} #FullName-error`).isVisible(),
+    `adding someone without a name was not refused next to the name: ${empty.url()}`);
+  check(await empty.evaluate(() => document.activeElement?.id === 'FullName' && document.activeElement.getAttribute('aria-invalid') === 'true'),
+    'the missing name does not get the focus');
+  // Dana already works here and gives an approximate date two months ago; Sam is a new hire who started 3 days ago.
+  for (const [person, language, started, isNew] of [[dana, 'fr', daysAgo(60), false], [sam, 'en', daysAgo(3), true]]) {
     const page = await open(owner.context, '/en/app/employees');
     const form = 'form[action*="handler=Add"]';
-    await page.check(`${form} #hire-${hire}`);
     await page.fill(`${form} #FullName`, person.name);
     await page.fill(`${form} #Email`, person.email);
     await page.fill(`${form} #JobTitle`, 'Cook');
@@ -1208,18 +1214,16 @@ step('Add employees', async () => {
     await page.fill(`${form} #StartedOn`, started);
     await submit(page, `${form} button[type=submit]`);
     person.id = await addedId(page, person.name);
-    if (hire === 'new')
-      check(await page.locator(`[data-added="${person.id}"] [data-added-send-pack]`).count() === 1 && await page.locator('[data-send-all]').count() === 0,
-        `after adding the new hire ${person.name}, the main button does not send the new-hire pack`);
-    // QT-01: the next person keeps the choice just made: "already working here" after Dana, "a new hire" after Sam.
-    check(await page.isChecked(`${form} #hire-${hire}`), `after adding ${person.name}, the form is not on "${hire}"`);
+    if (isNew)
+      check(await page.locator(`[data-added="${person.id}"] [data-added-send]`).count() === 1 && await page.locator('[data-send-all]').count() === 0,
+        `after adding the new hire ${person.name}, the main button is not "Send for signature"`);
+    else
+      check(await page.locator(`[data-added="${person.id}"] [data-added-send]`).count() === 0, `${person.name}, already working here, is offered the new-hire send`);
   }
-  const again = await open(owner.context, '/en/app/employees');
-  check(!(await again.isChecked(`${addForm} #hire-existing`)) && !(await again.isChecked(`${addForm} #hire-new`)), 'a new visit to the staff page has a choice made in advance');
   const list = await open(owner.context, '/en/app/employees');
   const text = await list.locator('main').innerText();
   check(text.includes(dana.name) && text.includes(sam.name), 'the employee list does not show both employees');
-  // Roadmap #87: Dana was already working here, so not a new hire even with a recent date. Sam is a new hire.
+  // Dana started two months before being added, so not a new hire. Sam is a new hire.
   const danaPage = await open(owner.context, `/en/app/employee/${dana.id}`);
   check((await danaPage.locator('#new-hire').count()) === 0, 'an employee already working here is shown as a new hire');
   const samPage = await open(owner.context, `/en/app/employee/${sam.id}`);
@@ -1399,7 +1403,10 @@ step('Ask for signatures; the employee signs three policies from one link on a p
   // QT-03: one tap from the dashboard, and in the menu, to a read-only "Who has not signed": Sam with his 3 policies, not Dana.
   const dashboard = await open(owner.context, '/en/app');
   check(squash(await dashboard.locator('[data-signatures-progress]').innerText()).includes('person still to sign'), 'the dashboard does not say how many people still have to sign');
-  await Promise.all([dashboard.waitForURL(/\/app\/unsigned/), dashboard.locator('[data-see-unsigned]').click()]);
+  // Simplification 11: the dashboard goes to the one Signatures page; "Who has not signed" is its print view.
+  await Promise.all([dashboard.waitForURL(/\/app\/signatures/), dashboard.locator('[data-see-unsigned]').click()]);
+  await dashboard.waitForLoadState('load');
+  await Promise.all([dashboard.waitForURL(/\/app\/unsigned/), dashboard.locator('[data-print-unsigned]').click()]);
   await dashboard.waitForLoadState('load');
   check(await dashboard.locator(`[data-person="${sam.id}"]`).count() === 1 && await dashboard.locator(`[data-person="${dana.id}"]`).count() === 0,
     'Who has not signed does not list only Sam');
@@ -1407,15 +1414,17 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     "Sam's 3 policies are not shown open");
   check(await dashboard.locator('main input, main button[type=submit]').count() === 0, 'Who has not signed has sending controls');
   check(await dashboard.locator('a[data-send-link][href*="/app/signatures"]').count() === 1, 'Who has not signed does not lead to the sending page');
-  check(await dashboard.locator('[data-nav-signatures][href*="/app/unsigned"]').count() === 1, 'the menu has no Signatures entry');
+  check(await dashboard.locator('[data-nav-signatures][href*="/app/signatures"]').count() === 1, 'the menu has no Signatures entry');
 }, ['Adopt the harassment policy', 'Add employees']);
 
 step('Send the new-hire information', async () => {
   const before = Date.now();
   const page = await open(owner.context, `/en/app/employee/${sam.id}`);
-  check(squash(await page.locator('[data-send-pack]').innerText()).includes(sam.name), 'the pack button does not name the new hire');
-  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
-  await expectAlert(page, 'info');
+  // Change 3: his page leads to the one send, "Send for signature", with his row on the signatures page.
+  check(await page.locator(`[data-send-for-signature][href*="/app/signatures#person-${sam.id}"]`).count() === 1, "Sam's page does not lead to Send for signature");
+  check(await page.locator('form[action*="handler=SendPack"]').count() === 0, "Sam's page still has a second send");
+  await sendForSignature(owner.context, 'en', sam.id);
+  await open(owner.context, `/en/app/employee/${sam.id}`);
   const mail = await mailTo(sam.email, before, /\/en\/sign\//);
   const firstLink = linkIn(mail, '/en/sign/');
   check(/mlitsd-employment-standards-poster-en/.test(mail.replace(/=\r?\n/g, '')), 'the pack email does not link the poster PDF itself');
@@ -1437,12 +1446,17 @@ step('Send the new-hire information', async () => {
   await open(owner.context, `/en/app/employee/${sam.id}`);   // open() reuses the tab: back to Sam's page
   check(await page.locator('[data-poster-opened]').count() === 1, `the first open of the poster through ${posterHref} is not shown`);
 
-  // NH-02: a second pack within a day asks first; the old link then names the business and the newer email.
-  await submit(page, 'form[action*="handler=SendPack"] button[type=submit]');
-  check(await page.locator('[data-confirm-resend]').isVisible(), 'sending the pack again within a day does not ask first');
+  // B6: the owner's side says the poster was opened and asks how it was given, not "pack not sent".
+  check(await page.locator('[data-step="esa_poster"] [data-poster-to-record]').count() === 1, 'the opened poster still reads as due on the owner side');
+  const dashLine = squash(await (await open(owner.context, '/en/app')).locator(`#new-hires [data-new-hire="${sam.id}"]`).innerText());
+  check(!dashLine.includes('pack not sent') && dashLine.includes('poster opened on'), `the dashboard line for Sam reads "${dashLine}"`);
+
+  // NH-02: Sam was emailed minutes ago, so he starts unchecked on the signatures page; sent anyway, the old link then
+  // names the business and the newer email.
+  const signatures = await open(owner.context, '/en/app/signatures');
+  check(!(await signatures.isChecked(`#send-${sam.id}`)), 'Sam, emailed minutes ago, starts checked');
   const again = Date.now();
-  await submit(page, '[data-resend-yes]');
-  await expectAlert(page, 'info');
+  await sendForSignature(owner.context, 'en', sam.id);
   await mailTo(sam.email, again, /\/en\/sign\//);
   const old = await open(owner.context, firstLink);
   const replaced = old.locator('[data-link-replaced]');
@@ -1460,7 +1474,6 @@ const kim = { name: 'Kim Nadeau', email: `e2e-check-kim-${suffix}@example.com` }
 step('Send all unsigned policies to everyone from Signatures by person', async () => {
   const add = await open(owner.context, '/en/app/employees');
   const form = 'form[action*="handler=Add"]';
-  await add.check(`${form} #hire-existing`);
   await add.fill(`${form} #FullName`, kim.name);
   await add.fill(`${form} #Email`, kim.email);
   await submit(add, `${form} button[type=submit]`);
@@ -1532,7 +1545,6 @@ step('Staff without email: copy link, QR code, paper signature', async () => {
     const form = 'form[action*="handler=Add"]';
     await page.fill(`${form} #FullName`, person.name);
     await page.selectOption(`${form} #Language`, person.language);
-    await page.check(`${form} #hire-existing`);
     await page.fill(`${form} #StartedOn`, '2024-05-01');
     await submit(page, `${form} button[type=submit]`);
     person.id = await addedId(page, person.name);
@@ -1612,7 +1624,6 @@ step('Staff without email, per person: one QR code, one sheet, recorded once', a
   const noah = { name: 'Noah Côté', language: 'fr' };
   const add = await open(owner.context, '/en/app/employees');
   const form = 'form[action*="handler=Add"]';
-  await add.check(`${form} #hire-existing`);
   await add.fill(`${form} #FullName`, noah.name);
   await add.selectOption(`${form} #Language`, noah.language);
   await submit(add, `${form} button[type=submit]`);
@@ -2066,9 +2077,10 @@ step('Québec: subcontractor attestations', async () => {
 
 step('Record a poster with a photo', async () => {
   const page = await open(owner.context, '/en/app/posters');
-  const form = '#record-poster';
-  const code = await page.$$eval(`${form} select[name=Code] option`, options => options.map(o => o.value).find(v => v));
-  await page.selectOption(`${form} select[name=Code]`, code);
+  check(await page.locator('select[name=Code]').count() === 0, 'the posters page still has a second record form with a poster list');
+  const card = page.locator('details[data-record-poster]').first();
+  await card.locator('summary').click();
+  const form = `details[data-record-poster="${await card.getAttribute('data-record-poster')}"] form`;
   await page.fill(`${form} input[name=PostedOn]`, today);
   await page.fill(`${form} input[name=Location]`, 'Kitchen, by the staff door');
   await page.setInputFiles(`${form} input[name=Photo]`, { name: 'poster.png', mimeType: 'image/png', buffer: png });
@@ -2207,13 +2219,12 @@ step('New-hire checklist on a phone, and the owner sees it finished', async () =
   await add.fill(`${form} #FullName`, lea.name);
   await add.fill(`${form} #Email`, lea.email);
   await add.selectOption(`${form} #Language`, 'fr');
-  await add.fill(`${form} #StartedOn`, daysAhead(5));
-  await add.locator(`${form} #StartedOn`).dispatchEvent('change');   // NH-10: a first day to come picks "a new hire"
-  check(await add.isChecked(`${form} #hire-new`), 'a first day in 5 days does not choose "a new hire"');
+  await add.fill(`${form} #StartedOn`, daysAhead(5));   // change 2: a first day to come makes a new hire
   await submit(add, `${form} button[type=submit]`);
   lea.id = await addedId(add, lea.name);
   const before = Date.now();
-  await submit(add, `[data-added="${lea.id}"] [data-added-send-pack]`);
+  await submit(add, `[data-added="${lea.id}"] [data-added-send]`);   // the signatures page, then send to Léa only
+  await sendForSignature(owner.context, 'en', lea.id);
   const link = linkIn(await mailTo(lea.email, before, /\/fr\/sign\//), '/fr/sign/');
 
   const line = async () => squash(await (await open(owner.context, '/en/app')).locator(`#new-hires [data-new-hire="${lea.id}"]`).innerText());
@@ -2226,6 +2237,9 @@ step('New-hire checklist on a phone, and the owner sees it finished', async () =
     check(box && box.height >= 44 && box.width >= 44, `${selector} is ${box?.width}x${box?.height}, under 44 px`);
   };
   const signPolicy = async (page, n) => {
+    // B1 (simplify 2026-12-16): the policy step opens at the top of the policy, not scrolled to the quiz.
+    check(await page.evaluate(() => window.scrollY) < 50 && await page.locator('[data-scroll-on-load]').count() === 0,
+      `policy step ${n} opens scrolled to ${await page.evaluate(() => window.scrollY)} px with ${await page.locator('[data-scroll-on-load]').count()} scroll markers`);
     check(squash(await page.locator('[data-progress] [data-position]').first().innerText()) === `Étape ${n} sur 4`, `policy step ${n}: no "Étape ${n} sur 4"`);
     for (const question of await page.locator('form [id^="q-"]:has(input[type=radio])').all()) {
       const prompt = squash((await question.locator('.fw-semibold').innerText()).replace(/^\d+\.\s*/, ''));
@@ -2256,16 +2270,21 @@ step('New-hire checklist on a phone, and the owner sees it finished', async () =
     await home.goto(link + '?p=1', { waitUntil: 'load' });
     check(new URL(home.url()).searchParams.get('step') === 'rights', 'a policy opens before the rights step is done');
 
-    // Her rights: the French poster first, "(page en anglais)" for the English source page.
+    // Her rights: the French poster first, "(page en anglais)" for the English source page. Simplify review 2026-12-16
+    // (change 10): one button opens the poster in a new tab and moves this tab on; the English poster is a plain link.
     const rights = home.locator('[data-rights-link]');
-    check(await rights.count() === 2 && squash(await rights.first().innerText()).includes('version française'), 'the rights step does not offer the French poster first');
+    const button = home.locator('a[data-rights-continue]');
+    check(await rights.count() === 2 && await button.count() === 1 && (await button.getAttribute('href')).includes('doc=fr')
+      && squash(await button.innerText()) === "Ouvrir l'affiche, puis continuer", 'the rights step does not open the French poster first, in one button');
     check((await home.locator('[data-rights-why]').innerText()).includes('(page en anglais)'), 'the link to the English source page does not say so');
-    await submit(home, '[data-pack-next]');
-    check(await home.locator('[data-rights-not-opened]').count() === 1, '"Terminé, étape suivante" goes on before the poster was opened');
-    await shot(home, 'nh-a-02-rights-not-opened-phone-fr');
-    const poster = await phone.request.get(new URL(await rights.first().getAttribute('href'), base).href, { maxRedirects: 0 });
+    await tapTarget(home, 'a[data-rights-continue]');
+    await shot(home, 'nh-a-02-rights-phone-fr');
+    const poster = await phone.request.get(new URL(await button.getAttribute('href'), base).href, { maxRedirects: 0 });
     check(poster.status() === 302 && (poster.headers()['location'] ?? '').includes('-fr-'), 'the French poster does not open');
-    await submit(home, '[data-pack-next]');
+    await phone.route(/ontario\.ca/, route => route.abort());   // the new tab goes to ontario.ca: not needed here
+    const [posterTab] = await Promise.all([phone.waitForEvent('page'), home.waitForNavigation({ waitUntil: 'load' }), button.click()]);
+    await posterTab.close();
+    check(new URL(home.url()).searchParams.get('p') !== null, `the poster button does not move on to the first policy: ${home.url()}`);
     await shot(home, 'nh-a-03-policy-step-2-phone-fr');
     await signPolicy(home, 2);
   } finally { await phone.close(); }
@@ -2361,7 +2380,10 @@ step('Billing page: subscribe or buy a policy once, up to Stripe Checkout', asyn
   const buyOne = '#once button[name=code]';
   check(await page.locator(buyOne).count() >= 5, 'the billing page does not offer each policy once');
   check((await page.locator('#once').innerText()).includes('$99'), 'the billing page does not offer every policy for $99');
-  await page.check('#terms-once');
+  // Simplification 14: one terms box above both choices; the buy buttons submit the subscribe form to Buy.
+  check(await page.locator('#terms-once').count() === 0, 'the billing page asks to accept the terms twice');
+  check(await page.locator(`${buyOne}[form=purchase]`).count() >= 5, 'the buy buttons do not use the one terms box');
+  await page.check('#terms-subscribe');
   const toBuy = await stripeRedirect(page, buyOne, 'Buy');
   check(toBuy?.startsWith('https://checkout.stripe.com/'), `the buy button led to ${toBuy}, not Stripe Checkout`);
 }, ['Sign up and set up the business']);

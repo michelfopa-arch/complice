@@ -135,7 +135,7 @@ for (const [province, base] of Object.entries(sites)) {
     const form = 'form[action*="handler=Add"]';
     for (const person of [{ name: 'Alex Tremblay', email: 'alex.tremblay@example.com' }, { name: 'Sam Gagnon', email: 'sam.gagnon@example.com' }]) {
       await page.goto(L('/app/employees'));
-      await page.check(`${form} #hire-existing`);
+
       await page.fill(`${form} #FullName`, person.name);
       await page.fill(`${form} #Email`, person.email);
       await page.selectOption(`${form} #Language`, language);

@@ -18,7 +18,7 @@ public sealed record NewHire
     /// <summary>The owner's answer when adding the person by hand (roadmap #87): false "already working here". Null: not asked.</summary>
     public bool? AddedAsNewHire { get; init; }
     public DateTime? PackSentOn { get; init; }
-    /// <summary>When the latest pack was emailed (UTC): sending again within 24 hours asks first (NH-02).</summary>
+    /// <summary>When the latest pack was emailed (UTC).</summary>
     public DateTime? PackSentUtc { get; init; }
     /// <summary>Ontario (NH-04): the day a pack email linked to the poster PDF; never "given" by itself.</summary>
     public DateTime? EsaPosterLinkOn { get; init; }
@@ -116,8 +116,6 @@ public sealed record NewHireStatus(NewHire Employee, IReadOnlyList<NewHireTask> 
     public IEnumerable<NewHireTask> Open => Tasks.Where(t => !t.IsDone);
     public bool IsComplete => Tasks.All(t => t.IsDone);
 }
-
-public enum SendPackStatus { Sent, Invalid, PlanRequired }
 
 /// <summary>The new-hire steps and pack (AD-7, AD-9). The deadlines are rules only, in <see cref="Tasks"/>.</summary>
 public sealed class NewHireData(SqlConnectionFactory connections)
@@ -242,30 +240,6 @@ public sealed class NewHireData(SqlConnectionFactory connections)
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         await connection.ExecuteAsync(new CommandDefinition("tenant.NewHirePoster_Opened", new { TenantId = tenantId, EmployeeId = employeeId },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-    }
-
-    /// <summary>Queues the pack email (one sensitive message) and creates its per-person signing link (roadmap #87),
-    /// made only when something is pending. <paramref name="token"/> is the link's secret: only its hash is stored.
-    /// Returns how many policies the employee has to sign.</summary>
-    public async Task<(SendPackStatus Status, int Pending)> SendPackAsync(
-        int tenantId, int actorUserId, int employeeId, string subject, string html, string text, string token,
-        CancellationToken cancellationToken = default)
-    {
-        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
-        try
-        {
-            var created = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.NewHirePack_Send", new
-            {
-                TenantId = tenantId, ActorUserId = actorUserId, EmployeeId = employeeId,
-                Subject = subject, HtmlBody = html, TextBody = text, TokenHash = LoginCodes.HashLinkToken(token),
-                ValidDays = EmployeeData.LinkValidDays,
-            }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-            return (SendPackStatus.Sent, created);
-        }
-        catch (SqlException ex) when (ex.Number == InvalidError || Billing.BillingData.IsPlanRequired(ex))
-        {
-            return (ex.Number == InvalidError ? SendPackStatus.Invalid : SendPackStatus.PlanRequired, 0);
-        }
     }
 
     private static DateOnly? ToDate(DateTime? value) => value is { } date ? DateOnly.FromDateTime(date) : null;

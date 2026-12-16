@@ -175,25 +175,15 @@ document.querySelectorAll("[data-position]").forEach(input => {
     update();
 });
 
-// Roadmap #87: adding someone asks "already working here / new hire". A new hire needs the first day; for someone
-// already working here the date is optional (approximate), and the hint under it says so.
-document.querySelectorAll("[data-hire-choice]").forEach(choice => {
-    const form = choice.closest("form");
-    const date = form?.querySelector("#StartedOn");
-    const update = () => {
-        const isNew = form.querySelector("input[name=Hire]:checked")?.value === "new";
-        if (date) date.required = isNew;
-        form.querySelectorAll("[data-hire-hint]").forEach(hint => { hint.hidden = (hint.dataset.hireHint === "new") !== isNew; });
-    };
-    choice.querySelectorAll("input[name=Hire]").forEach(radio => radio.addEventListener("change", update));
-    // NH-10: no choice is made in advance; a first day still to come means a new hire.
-    date?.addEventListener("change", () => {
-        const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
-        const isNew = form.querySelector("#hire-new");
-        if (date.value && date.value > today && isNew && !isNew.checked) { isNew.checked = true; update(); }
-    });
-    update();
-});
+// Simplify review 2026-12-16 (change 5): on a phone, the policy under its form folds under "See the whole policy".
+if (window.matchMedia("(max-width: 991.98px)").matches)
+    document.querySelectorAll('details[data-fold-on-phone="true"]').forEach(details => { details.open = false; });
+
+// Simplify review 2026-12-16 (change 10): "Open the poster, then continue" opens it in a new tab (which records the
+// open) and, a moment later, moves this tab to the next step.
+document.querySelectorAll("a[data-rights-continue]").forEach(link => link.addEventListener("click", () => {
+    setTimeout(() => location.assign(link.dataset.rightsContinue), 1000);
+}));
 
 // NH-01: a form that comes back with something to fix (a wrong quiz answer) opens at that part, below the header,
 // whatever the address says, and its message gets the focus for screen readers. No anchor in the form's address: a

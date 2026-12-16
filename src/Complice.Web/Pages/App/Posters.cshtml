@@ -62,7 +62,6 @@ else
                     {
                         <a asp-page-handler="Photo" asp-route-culture="@culture" asp-route-id="@row.Latest.PosterRecordId">@T["PosterPhotoLink"]</a>
                     }
-                    <a asp-page="/App/Posters" asp-route-culture="@culture" asp-route-code="@poster.PosterCode" asp-fragment="record-poster">@(row.IsPosted ? T["PosterRecordAgain"] : T["PosterRecordLink"])</a>
                     @if (row.IsPosted)
                     {
                         <form method="post" asp-page-handler="TakenDown" class="d-inline">
@@ -71,43 +70,35 @@ else
                         </form>
                     }
                 </div>
+                @{ var code = poster.PosterCode; var openForm = Model.Code == code; }
+                <details class="mt-2" data-record-poster="@code" open="@openForm">
+                    <summary class="small text-brand">@(row.IsPosted ? T["PosterRecordAgain"] : T["PosterRecordLink"])</summary>
+                    <form method="post" asp-page-handler="Posted" asp-route-culture="@culture" enctype="multipart/form-data" class="border rounded p-3 mt-2">
+                        <input type="hidden" name="Code" value="@code" />
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label for="posted-on-@code" class="form-label small">@T["PosterPostedOnLabel"]</label>
+                                <input id="posted-on-@code" name="PostedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" value="@(openForm ? Model.PostedOn?.ToString("yyyy-MM-dd") : null)" required />
+                                @if (openForm) { <span asp-validation-for="PostedOn" class="text-danger small"></span> }
+                            </div>
+                            <div class="col-md-6">
+                                <label for="location-@code" class="form-label small">@T["PosterLocationLabel"]</label>
+                                <input id="location-@code" name="Location" class="form-control" maxlength="200" value="@(openForm ? Model.Location : null)" />
+                                <div class="form-text">@T["PosterLocationHint"]</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="photo-@code" class="form-label small">@T["PosterPhotoLabel"]</label>
+                                <input id="photo-@code" name="Photo" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
+                                <div class="form-text">@T["CertificateHint"]</div>
+                                @if (openForm) { <span asp-validation-for="Photo" class="text-danger small"></span> }
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-sm text-white mt-3 bg-brand">@T["PosterRecordButton"]</button>
+                    </form>
+                </details>
             </div>
         }
     </div>
-
-    <form method="post" asp-page-handler="Posted" enctype="multipart/form-data" class="border rounded p-3 mb-4" id="record-poster">
-        <h2 class="h6">@T["PosterRecordTitle"]</h2>
-        <div class="row g-2">
-            <div class="col-md-6">
-                <label asp-for="Code" class="form-label small">@T["PosterLabel"]</label>
-                <select asp-for="Code" class="form-select" required>
-                    <option value="">@T["TrainingChoose"]</option>
-                    @foreach (var row in Model.Snapshot.Rows)
-                    {
-                        <option value="@row.Poster.PosterCode">@row.Poster.Title(culture)</option>
-                    }
-                </select>
-                <span asp-validation-for="Code" class="text-danger small"></span>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="PostedOn" class="form-label small">@T["PosterPostedOnLabel"]</label>
-                <input asp-for="PostedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required />
-                <span asp-validation-for="PostedOn" class="text-danger small"></span>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="Location" class="form-label small">@T["PosterLocationLabel"]</label>
-                <input asp-for="Location" class="form-control" maxlength="200" />
-                <div class="form-text">@T["PosterLocationHint"]</div>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="Photo" class="form-label small">@T["PosterPhotoLabel"]</label>
-                <input asp-for="Photo" type="file" class="form-control" accept="@Complice.Core.Storage.ProofFile.Accept" />
-                <div class="form-text">@T["CertificateHint"]</div>
-                <span asp-validation-for="Photo" class="text-danger small"></span>
-            </div>
-        </div>
-        <button type="submit" class="btn text-white mt-3 bg-brand">@T["PosterRecordButton"]</button>
-    </form>
 
     @if (Model.History.Count > 0)
     {

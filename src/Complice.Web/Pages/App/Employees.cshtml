@@ -13,15 +13,14 @@
 }
 @if (Model.JustAdded is { IsNewHire: true } hire)
 {
-    @* NH-06: right after adding a new hire, the main action is their pack, not "send all unsigned policies". *@
+    @* NH-06, simplify review 2026-12-16 (change 3): right after adding a new hire, the main action is "Send for
+       signature", the one send (for a new hire, their link opens on their rights, then the policies). *@
     <div class="alert alert-success" role="status" data-added="@hire.Id">
         <p class="mb-2">@T[hire.HasEmail ? "EmployeeAddedNewHire" : "EmployeeAddedNewHireNoEmail", hire.Name]</p>
         <div class="d-flex flex-wrap gap-2 align-items-center">
             @if (hire.HasEmail)
             {
-                <form method="post" action="/@culture/app/employee/@hire.Id?handler=SendPack" asp-antiforgery="true">
-                    <button type="submit" class="btn text-white bg-brand" data-added-send-pack><icon name="send" />@T["NewHirePackSendTo", hire.Name]</button>
-                </form>
+                <a asp-page="/App/Signatures" asp-route-culture="@culture" asp-fragment="person-@hire.Id" class="btn text-white bg-brand" data-added-send><icon name="send" />@T["ChecklistGo_sign"]</a>
                 <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@hire.Id" asp-fragment="new-hire" class="alert-link">@T["EmployeeAddedOpen"]</a>
             }
             else
@@ -51,7 +50,7 @@ else if (Model.JustAdded is { } added)
 <form method="post" asp-page-handler="Add" class="border rounded p-3 mb-4" novalidate id="add-employee">
     <h2 class="h6">@T["AddEmployeeTitle"]</h2>
     <div class="row g-2 align-items-start">
-        <partial name="_EmployeeFields" model="Model" view-data="@(new ViewDataDictionary(ViewData) { ["RequireStartedOn"] = true })" />
+        <partial name="_EmployeeFields" model="Model" />
     </div>
     <button type="submit" class="btn text-white mt-3 bg-brand"><icon name="plus-lg" />@T["AddButton"]</button>
 </form>

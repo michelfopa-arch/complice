@@ -156,8 +156,11 @@ public class NewHireDataTests : IAsyncLifetime
         (await _employees.SaveAsync(_tenantId, null, name, withEmail ? Email(name.ToLowerInvariant()) : null, null, "en",
             started ?? Today.AddDays(-3))).EmployeeId!.Value;
 
-    private Task<(SendPackStatus Status, int Pending)> SendAsync(int employeeId, string token) =>
-        _newHires.SendPackAsync(_tenantId, _userId, employeeId, "Welcome", "<p>Welcome</p>", "Welcome", token);
+    /// <summary>Simplify review 2026-12-16 (change 3): a pack is the new hire's "Send for signature" email (IsPack). Returns
+    /// the emails queued.</summary>
+    private Task<int> SendAsync(int employeeId, string token, int? tenantId = null) =>
+        _employees.RequestSignaturesAsync(tenantId ?? _tenantId, _userId, null,
+            [new SignatureRequest(employeeId, token, "Welcome", "<p>Welcome</p>", "Welcome", IsPack: true)]);
 
     [Fact]
     public async Task The_start_date_is_saved_and_only_employees_with_one_are_new_hires()
@@ -180,7 +183,7 @@ public class NewHireDataTests : IAsyncLifetime
     {
         var ann = await HireAsync("Ann");
         var first = LoginCodes.GenerateLinkToken();
-        Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, first));
+        Assert.Equal(1, await SendAsync(ann, first));
 
         await using (var connection = await Connections.OpenAsync())
         {
@@ -205,16 +208,16 @@ public class NewHireDataTests : IAsyncLifetime
 
         // Sending again replaces the unused link.
         var second = LoginCodes.GenerateLinkToken();
-        Assert.Equal((SendPackStatus.Sent, 1), await SendAsync(ann, second));
+        Assert.Equal(1, await SendAsync(ann, second));
         var replaced = (await _employees.GetSigningBundleAsync(first))!;
         Assert.Equal(("expired", true), (replaced.LinkStatus, replaced.NewerLinkEmailed));   // NH-02: the old page says a newer email came
         Assert.False((await _employees.GetSigningBundleAsync(second))!.NewerLinkEmailed);
 
-        // Once signed, the policy is no longer in the pack, and no link is made.
+        // Once signed, nothing is pending: no email and no link.
         var page = (await _employees.GetSigningBundleAsync(second))!;
         Assert.Equal(SignStatus.Signed, await _employees.SignAsync(page.TenantId, second, "Ann", "en", "text", null, null, Passed, _adoptedPolicyId));
         var third = LoginCodes.GenerateLinkToken();
-        Assert.Equal((SendPackStatus.Sent, 0), await SendAsync(ann, third));
+        Assert.Equal(0, await SendAsync(ann, third));
         Assert.Null(await _employees.GetSigningBundleAsync(third));
     }
 
@@ -222,16 +225,16 @@ public class NewHireDataTests : IAsyncLifetime
     public async Task No_pack_without_an_email_or_for_an_archived_employee_or_another_business()
     {
         var ben = await HireAsync("Ben", withEmail: false);
-        Assert.Equal(SendPackStatus.Invalid, (await SendAsync(ben, LoginCodes.GenerateLinkToken())).Status);
+        Assert.Equal(0, await SendAsync(ben, LoginCodes.GenerateLinkToken()));
 
         var cleo = await HireAsync("Cleo");
         await _employees.SetArchivedAsync(_tenantId, cleo, true);
-        Assert.Equal(SendPackStatus.Invalid, (await SendAsync(cleo, LoginCodes.GenerateLinkToken())).Status);
+        Assert.Equal(0, await SendAsync(cleo, LoginCodes.GenerateLinkToken()));
         Assert.Empty(await _newHires.ListAsync(_tenantId, cleo));
 
         var dana = await HireAsync("Dana");
-        var other = await _newHires.SendPackAsync(_tenantId + 1_000_000, _userId, dana, "x", "x", "x", LoginCodes.GenerateLinkToken());
-        Assert.Equal(SendPackStatus.Invalid, other.Status);
+        Assert.Equal(0, await SendAsync(dana, LoginCodes.GenerateLinkToken(), _tenantId + 1_000_000));
+        Assert.Null(Assert.Single(await _newHires.ListAsync(_tenantId, dana)).PackSentOn);
     }
 
     [Fact]
@@ -256,7 +259,7 @@ public class NewHireDataTests : IAsyncLifetime
         await using (var connection = await Connections.OpenForTenantAsync(_tenantId))
             await connection.ExecuteAsync("UPDATE tenant.Tenant SET JurisdictionCode = 'QC' WHERE TenantId = @TenantId", new { TenantId = _tenantId });
         var ann = await HireAsync("Ann");
-        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+        Assert.Equal(1, await SendAsync(ann, LoginCodes.GenerateLinkToken()));
 
         var hire = Assert.Single(await _newHires.ListAsync(_tenantId, ann));
         Assert.Equal(Today, DateOnly.FromDateTime(hire.PackSentOn!.Value));
@@ -295,7 +298,7 @@ public class NewHireDataTests : IAsyncLifetime
             await connection.ExecuteAsync("UPDATE tenant.Tenant SET CreatedUtc = DATEADD(DAY, -15, SYSUTCDATETIME()) WHERE TenantId = @TenantId",
                 new { TenantId = _tenantId });
 
-        Assert.Equal(SendPackStatus.PlanRequired, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+        await Assert.ThrowsAsync<Complice.Core.Billing.PlanRequiredException>(() => SendAsync(ann, LoginCodes.GenerateLinkToken()));
     }
 
     [Fact]   // NH-04: the poster is "given" only when the owner says how; opening it through our link is recorded once.
@@ -303,7 +306,7 @@ public class NewHireDataTests : IAsyncLifetime
     {
         var ann = await HireAsync("Ann");
         var token = LoginCodes.GenerateLinkToken();
-        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, token)).Status);
+        Assert.Equal(1, await SendAsync(ann, token));
         Assert.Contains(NewHireSteps.EsaPoster, Assert.Single(await _newHires.OpenAsync(_tenantId, "ON", jobInfoApplies: false)).Open.Select(t => t.StepCode));
 
         var link = (await _employees.GetSigningBundleAsync(token))!;   // as the signing page does
@@ -329,7 +332,7 @@ public class NewHireDataTests : IAsyncLifetime
     public async Task The_pack_email_names_the_business_as_its_sender()
     {
         var ann = await HireAsync("Ann");
-        Assert.Equal(SendPackStatus.Sent, (await SendAsync(ann, LoginCodes.GenerateLinkToken())).Status);
+        Assert.Equal(1, await SendAsync(ann, LoginCodes.GenerateLinkToken()));
         await using var connection = await Connections.OpenAsync();
         Assert.Equal("New Hire Test", await connection.QuerySingleAsync<string>(
             "SELECT FromName FROM ops.EmailOutbox WHERE ToAddress = @To", new { To = Email("ann") }));

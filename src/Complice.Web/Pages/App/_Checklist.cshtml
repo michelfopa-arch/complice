@@ -42,7 +42,7 @@
                                 break;
                             case "sign":
                                 @* Roadmap #87: one page to send every unsigned policy to everyone. *@
-                                <a class="@css" asp-page="/App/Signatures" asp-route-culture="@culture">@T["ChecklistGo_sign"]</a>
+                                <a class="@css" asp-page="/App/Signatures" asp-route-culture="@culture" asp-route-from="dashboard">@T["ChecklistGo_sign"]</a>
                                 break;
                         }
                     }

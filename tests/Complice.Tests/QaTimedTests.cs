@@ -29,13 +29,13 @@ public class QaTimedTests
     private static readonly Dictionary<string, string> English = Texts("SharedResource.resx");
     private static readonly Dictionary<string, string> French = Texts("SharedResource.fr.resx");
 
-    /// <summary>QT-01, then NH-10 (roadmap 103): no choice made in advance unless the owner just made one; errors in words by the field.</summary>
+    /// <summary>QT-01, then the simplify review 2026-12-16 (change 2): no "already working here / new hire" question; errors in words by the field.</summary>
     [Fact]
-    public void Adding_staff_defaults_to_already_working_here_and_says_what_is_missing()
+    public void Adding_staff_asks_no_hire_question_and_says_what_is_missing()
     {
         var model = Web("Pages", "App", "Employees.cshtml.cs");
-        Assert.Contains("Hire = TempData[LastHireKey] as string is (\"new\" or \"existing\") and var last ? last : null;", model);
-        Assert.DoesNotContain("Employees.Count == 0 ? \"existing\" : \"new\"", model);
+        Assert.DoesNotContain("Hire = TempData", model);
+        Assert.DoesNotContain("data-hire-choice", Web("Pages", "App", "_EmployeeFields.cshtml"));
         Assert.Contains("novalidate", Web("Pages", "App", "Employees.cshtml"));
         var fields = Web("Pages", "App", "_EmployeeFields.cshtml");
         Assert.Contains("data-field-error=\"StartedOn\"", fields);
@@ -80,9 +80,11 @@ public class QaTimedTests
         Assert.DoesNotContain("checkbox", view);
         Assert.Contains("asp-page=\"/App/Signatures\"", view);   // sending stays on its own page, as a secondary button
         Assert.Contains("employees.PeopleToSignAsync", Web("Pages", "App", "Unsigned.cshtml.cs"));
-        Assert.Contains("asp-page=\"/App/Unsigned\"", Web("Pages", "App", "Index.cshtml"));
+        // Simplification 11: the dashboard and the menu go to the one Signatures page, which links to this print view.
+        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@culture\" class=\"small\" data-see-unsigned", Web("Pages", "App", "Index.cshtml"));
+        Assert.Contains("asp-page=\"/App/Unsigned\"", Web("Pages", "App", "Signatures.cshtml"));
         var layout = Web("Pages", "Shared", "_Layout.cshtml");
-        Assert.Contains("asp-page=\"/App/Unsigned\"", layout);
+        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@language\" data-nav-signatures", layout);
         Assert.Contains("asp-page=\"/App/Binder\"", layout);
         Assert.Equal("link emailed on {0}", English["PersonEmailedRecently"]);
         Assert.Contains("24 hours", English["SendAllConfirmHint"]);
@@ -114,8 +116,7 @@ public class QaTimedTests
     [Fact]
     public void The_smaller_fixes_are_in_place()
     {
-        Assert.DoesNotContain("buy", English["LegalInfoOnly"]);
-        Assert.DoesNotContain("achet", French["LegalInfoOnly"]);
+        Assert.DoesNotContain("LegalInfoOnly", Web("Pages", "App", "Policies.cshtml"));   // simplification 16
         Assert.Contains("TranslateHintAbove", Web("Pages", "App", "_PolicyField.cshtml"));
         Assert.Contains("data-translate-hint", Web("Pages", "App", "Policy.cshtml"));
         var obligation = Web("Pages", "App", "Obligation.cshtml");

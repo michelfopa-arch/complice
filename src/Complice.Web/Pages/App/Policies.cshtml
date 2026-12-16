@@ -3,25 +3,30 @@
 @{
     ViewData["Title"] = T["PoliciesTitle"];
     var culture = Model.Culture;
+    // Simplify review 2026-12-16 (change 6): required policies first; before any is adopted, the first gets "Start here".
+    var anyAdopted = Model.Policies.Any(p => p.AdoptedPolicyId is not null);
+    var ordered = Model.Policies.OrderBy(p => p.IsRequired ? 0 : 1).ToList();
+    var startHere = anyAdopted ? null : ordered.FirstOrDefault(p => p.CanAdopt)?.TemplateCode;
 }
 
 <h1 class="h3">@T["PoliciesTitle"]</h1>
 <p class="text-muted">@T["PoliciesIntro"]</p>
-@* QT-11: "read our terms before you buy" only when there is something to buy here; otherwise the disclaimer alone. *@
+@* QT-11: "read our terms before you buy" only when there is something to buy here. Simplification 16: no extra
+   "information, not legal advice" line otherwise; the footer and each template's notice box already say it. *@
 @if (Model.Policies.Any(p => !p.CanAdopt))
 {
     <partial name="_LegalPending" />
-}
-else
-{
-    <div class="alert alert-info small">@T["LegalInfoOnly"] <a asp-page="/Legal/Terms" asp-route-culture="@Model.Culture">@T["LegalTermsTitle"]</a></div>
 }
 @if (Model.Message is { } message)
 {
     <div class="alert alert-success">@message</div>
 }
-@* Roadmap #87: the people named in the policies, asked once. *@
-<p class="small" id="key-people-link"><icon name="people" /><a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["KeyPeopleLink"]</a> · @T["KeyPeopleLinkHint"]</p>
+@* Roadmap #87: the people named in the policies, asked once. Change 6: once a policy is adopted (the first policy's
+   form asks for them, and key people are filled from it). *@
+@if (anyAdopted)
+{
+    <p class="small" id="key-people-link"><icon name="people" /><a asp-page="/App/KeyPeople" asp-route-culture="@culture">@T["KeyPeopleLink"]</a> · @T["KeyPeopleLinkHint"]</p>
+}
 @* Roadmap #87: every unsigned policy to everyone, in one click. *@
 <partial name="_SendAll" model="Model.SendAll" />
 
@@ -35,12 +40,17 @@ else
 }
 
 <div class="list-group">
-    @foreach (var policy in Model.Policies)
+    @foreach (var policy in ordered)
     {
-        <div class="list-group-item py-3">
+        <div class="list-group-item py-3 @(policy.TemplateCode == startHere ? "border-success border-2" : "")">
             <div class="d-flex flex-wrap justify-content-between gap-2">
                 <div>
-                    <div class="fw-semibold">@policy.Title(culture)</div>
+                    <div class="fw-semibold">@policy.Title(culture)
+                        @if (policy.TemplateCode == startHere)
+                        {
+                            <span class="badge text-bg-success ms-1" data-start-here>@T["PolicyStartHere"]</span>
+                        }
+                    </div>
                     <div class="small @(policy.IsRequired ? "text-danger-emphasis" : "text-muted")">
                         @(policy.IsRequired ? T["PolicyRequired"] : T["PolicyNotRequired"])
                     </div>

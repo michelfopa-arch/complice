@@ -128,8 +128,9 @@ public class BillingModel(
     public const string Subscribe = "subscribe";
     public const string Once = "once";
 
-    /// <summary>The terms checkbox shown in the form <paramref name="form"/>.</summary>
-    public PurchaseTermsBox TermsBox(string form) => new($"terms-{form}", TermsMissingFor == form);
+    /// <summary>The terms checkbox shown in the form <paramref name="form"/>. One box is on the page at a time (the
+    /// subscribe form's box covers the policies bought once too), so it shows the error whichever button was used.</summary>
+    public PurchaseTermsBox TermsBox(string form) => new($"terms-{form}", TermsMissingFor is not null);
 
     /// <summary>The box was not ticked: no Checkout, the page again with the error (works without JavaScript).</summary>
     private PageResult TermsMissing(string form)

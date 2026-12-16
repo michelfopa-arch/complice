@@ -121,10 +121,7 @@ else
                     @if (course.ExpiringSoon > 0) { <span class="badge text-bg-warning me-1">@T["TrainingExpiringCount", course.ExpiringSoon]</span> }
                 </div>
             </div>
-            <p class="small text-muted mb-2">
-                @course.Course.Hint(culture)
-                @(course.Course.ValidMonths is { } months ? T["TrainingValidFor", months] : T["TrainingNoExpiry"])
-            </p>
+            <p class="small text-muted mb-2">@course.Course.Hint(culture)</p>
             @if (course.Rows.Count == 0)
             {
                 <p class="small mb-2">@T["TrainingNobodyYet"]</p>

@@ -177,6 +177,19 @@ public sealed class BusinessData(SqlConnectionFactory connections)
     }
 
     /// <summary>Turns the weekly reminder email on or off. False when the business is not found.</summary>
+    /// <summary>
+    /// The optional "How did you hear about Complice?" (roadmap #57), asked once after the first policy (simplify review
+    /// 2026-12-16, change 9). With <paramref name="heardFrom"/> (a <see cref="HeardFrom.Codes"/> code), records it when
+    /// nothing is recorded yet. True while the question is still open (owned business, no answer).
+    /// </summary>
+    public async Task<bool> HeardFromAsync(int tenantId, string? heardFrom = null, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        return await connection.QuerySingleAsync<bool>(new CommandDefinition(
+            "tenant.Tenant_HeardFrom", new { TenantId = tenantId, HeardFrom = Tenants.HeardFrom.Clean(heardFrom) },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
     public async Task<bool> SetRemindersAsync(int tenantId, bool enabled, CancellationToken cancellationToken = default)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
