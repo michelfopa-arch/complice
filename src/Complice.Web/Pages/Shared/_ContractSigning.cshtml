@@ -102,7 +102,7 @@
         }
     </div>
 
-    <form method="post" action="@Model.SignAction" class="border rounded p-3 mt-3" id="sign" data-sign-form
+    <form method="post" action="@Model.SignAction" asp-antiforgery="true" class="border rounded p-3 mt-3" id="sign" data-sign-form
           data-scroll-on-load="@(Model.ErrorOn is "signature" or "confirm" or "name" ? "" : null)">
         <input type="hidden" name="ShownHash" value="@Model.DocumentHash" />
         <input type="hidden" name="SignatureDataUrl" value="" />
