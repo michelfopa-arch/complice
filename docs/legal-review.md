@@ -11,6 +11,48 @@ the King's Printer for a licence (a person must send these). The other five have
 "our text". Québec English templates should be labelled an unofficial translation, French being the reference text.
 Québec guides and templates cite no Ontario source (one comparison sentence to remove).
 
+**Templates rewritten after the inventory (developer, 2026-12-16, roadmap #99): to compare.** New versions dated
+2026-12-16, in src/Complice.Database/LawChanges/2026-12-16-template-*; published versions unchanged (pinned by hash in
+tests/Complice.Tests/GovernmentModelTests.cs). Models and laws were downloaded and read that day (ontario.ca pages, the
+CNESST .docx, P-39.1 on LégisQuébec, current to 2026-10-15); nothing below is from memory unless said.
+
+- **(b) follow the model's structure, our own words, model named and linked at the top** (EN "Based on the structure of
+  the official model: ..."; FR « Texte fondé sur la structure du modèle officiel : ... »). Compare each with its model,
+  point by point, and check no sentence is close enough to count as copying:
+  - QC harassment_policy 2026.3 vs CNESST DC1000-304-2: added staff duties, consultation of staff, exit meetings,
+    mediation with consent, outside investigator, designated persons' role, training and release time, note that the
+    policy does not prevent a CNESST complaint, Annexe 1 (criteria, Charter s. 10 grounds, examples, what is not
+    harassment, LSST s. 49 and 51) and Annexe 2 (commitment with signature lines). Check: Charter s. 10 grounds list
+    (paraphrased from the model's quote, s. 10 itself not read); LSST s. 49 and 51 wording (from the model, the Act not
+    read); the Annexe 2 sentence is our rewording of the model's commitment.
+  - ON harassment_policy 2026.3 vs Code of practice Schedule C: added "every manager, supervisor and worker ... held
+    responsible", disclosure "to protect workers", and the further-help list (union, JHSC or representative, Human Rights
+    Legal Support Centre, employee assistance program). Definitions kept from 2026.2 (OHSA s. 1).
+  - ON violence_policy 2026.3 vs guide section 5: reordered as the sample (commitment and employer responsibility, who
+    it applies to, program, information and instruction, supervisors, workers, reporting with no negative consequence,
+    fair and timely investigation respecting privacy, pointer to the harassment policy); our definition, risk
+    assessment and domestic violence paragraphs kept. The FR guide is older (2025-03-24) than the EN (2026-08-17).
+  - ON ohs_policy 2026.3 vs OHSA guide Appendix A: added the signer's personal commitment ("As {title} of {business}, I
+    personally commit ...") and supervisor accountability; worker rights and yearly review kept.
+- **(c) no model: "Our text, written from the official sources listed; no government model exists as of December 16,
+  2026." with the sources** (FR « Notre texte, rédigé à partir des sources officielles indiquées; ... »): ON
+  disconnect_policy and monitoring_policy (ESA s. 21.1.2 / 41.1.1 and the ESA guide pages), QC prevention_action_plan
+  (LSST and CNESST "Contenu du plan d'action"), QC prevention_program (LSST and the CNESST program page; switch to (b)
+  when the CNESST form is published). Texts otherwise unchanged.
+- **QC privacy_policy 2026.2: now the s. 3.2 governance policy.** Title "Personal information governance policy" /
+  « Politique de gouvernance en matière de protection des renseignements personnels » (also the template title in
+  Seed/TemplatesQuebec.sql); says it is not the s. 8.2 confidentiality policy for collection by technological means and
+  links the CAI guide; adds staff roles and responsibilities through the life cycle and approval by the person in
+  charge (both in s. 3.2 para. 1, read); "published on our website" replaced by s. 3.2 para. 2 (detailed information on
+  the website or, without one, by another appropriate means) and s. 3.1 para. 3 (title and contact of the person in
+  charge). Check the staff roles list is proportionate and not more than s. 3.2 asks. Not done: the Québec Law 25 guide
+  (quebec-law-25-personal-information.json) still says "Adopt a personal information protection policy ... Publish it";
+  the guide writer should align it with s. 3.2 / 8.2.
+- **Québec English**: every QC template's English text starts with "Unofficial English translation for information. The
+  French version is the one given to staff and is the reference text."; French has no such line.
+- **Licence still open**: (b) avoids reproducing the models; the CNESST and King's Printer licence requests in the
+  inventory are still for the owner tasks page.
+
 ## For the reviewing professional
 
 Complice is a bilingual web app for small employers in Québec and Ontario. Our position: it gives information and

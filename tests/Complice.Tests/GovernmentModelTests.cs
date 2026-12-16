@@ -1,0 +1,180 @@
+using System.Security.Cryptography;
+using System.Text;
+using Complice.Core.Data;
+using Dapper;
+
+namespace Complice.Tests;
+
+/// <summary>
+/// Roadmap #99, government models first (docs/legal/government-models-2026-12-16.md). The newest version of every
+/// policy template says where its text comes from: the official model whose structure it follows, or "our text" with
+/// its sources when no model exists. Québec English is marked as an unofficial translation, French being the
+/// reference. Published versions never change: their bodies are pinned by hash.
+/// </summary>
+public class GovernmentModelTests
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private const string ModelEn = "Based on the structure of the official model: ";
+    private const string ModelFr = "Texte fondé sur la structure du modèle officiel : ";
+    private const string OurTextEn = "Our text, written from the official sources listed; no government model exists as of ";
+    private const string OurTextFr = "Notre texte, rédigé à partir des sources officielles indiquées; aucun modèle gouvernemental n'existe en date du ";
+    private const string UnofficialEn = "Unofficial English translation for information. The French version is the one given to staff and is the reference text.";
+
+    /// <summary>Templates with an official model (option b) and the link each must give, English then French.</summary>
+    private static readonly Dictionary<string, (string En, string Fr)> Models = new()
+    {
+        ["QC/harassment_policy"] = (
+            "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement",
+            "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement"),
+        ["ON/harassment_policy"] = (
+            "https://www.ontario.ca/page/code-practice-address-workplace-harassment",
+            "https://www.ontario.ca/fr/page/code-de-pratique-sur-le-harcelement-au-travail"),
+        ["ON/violence_policy"] = (
+            "https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment",
+            "https://www.ontario.ca/fr/page/comprendre-la-loi-traitant-de-violence-et-de-harcelement-au-travail"),
+        ["ON/ohs_policy"] = (
+            "https://www.ontario.ca/document/guide-occupational-health-and-safety-act/appendices",
+            "https://www.ontario.ca/fr/document/guide-de-la-loi-sur-la-sante-et-la-securite-au-travail/annexes"),
+    };
+
+    /// <summary>Templates without a model (option c).</summary>
+    private static readonly string[] OurText =
+        ["QC/prevention_action_plan", "QC/prevention_program", "QC/privacy_policy", "ON/disconnect_policy", "ON/monitoring_policy"];
+
+    /// <summary>
+    /// SHA-256 of BodyEn + "|" + BodyFr (UTF-16, carriage returns removed) of every version published before
+    /// 2026-12-16. A published version never changes: a wrong one is corrected by a newer version.
+    /// </summary>
+    private static readonly Dictionary<string, string> PublishedBodies = new()
+    {
+        ["ON/disconnect_policy/2026.1"] = "49C0F6CEF49669DB9DBF5DD11AD8D203C69591DACD9FD60A56A7119C0288635D",
+        ["ON/disconnect_policy/2026.2"] = "5958C6180B7BDB7410DA1BAAD2621AE6C43B644E70581AFA3DBA77CCB40539A4",
+        ["ON/harassment_policy/2026.1"] = "46A3124FFC73A5737F1077A4C9AC27A3FE6E78CAFB93CA1A4BA09A1860E36FF4",
+        ["ON/harassment_policy/2026.2"] = "6FFEDA9DDF623E724C904809A5CADD60677D6218F7F1D4344C04B190F250F341",
+        ["ON/monitoring_policy/2026.1"] = "28889268CFCF7F2CCCFF2BCA97589442E118CCBA6DD840183E3829C2815D7A9F",
+        ["ON/monitoring_policy/2026.2"] = "D41EBC548FF832300ABCB6F128C5331B9461F79D679C1A2619EB4ACC8E7C2557",
+        ["ON/ohs_policy/2026.1"] = "B7FD94C2FCBD44F099F1A50AA8597B4FC88D325B724315E49FF7B1428F6959BA",
+        ["ON/ohs_policy/2026.2"] = "B47AD388A6B2F46F580A90C3C0CD6D8F24A5B264A9563023E685EA63DC20194E",
+        ["ON/violence_policy/2026.1"] = "1D9D34A6555755EE9647FFB121F8ACFFE3B9163995B453DEE5AA813D9E20150A",
+        ["ON/violence_policy/2026.2"] = "12E71EAD07EAA61BF618CCFBB437C7660CC9EF12C1CB7A87EFAD4029B57A3F91",
+        ["QC/harassment_policy/2026.1"] = "138259CFC54F15790E8AD3ABB916547044134DA3604F67795B0CC3AC1B536A52",
+        ["QC/harassment_policy/2026.2"] = "A69774BF688904AD6189E73B025B04798EE7B7177C599164D4B842FCE7C7AE9A",
+        ["QC/prevention_action_plan/2026.1"] = "A4D6A7FD20D888DD7B499A3426D596A8F4C9D8C3E2F4F8F784384D7B64E64D72",
+        ["QC/prevention_action_plan/2026.2"] = "93A230E910CE24625D3FCC60657FCA78D76BC0CC2120169432DC1C466E42987E",
+        ["QC/prevention_program/2026.1"] = "E6E01A1494B623FD738231973E1C3567B6E2AEE5279A73C04FF174BE624C54EC",
+        ["QC/prevention_program/2026.2"] = "5DC9368E9F50039F166A21F371CBE90EEB2AFBD3921A6CDCADB72A48333D8E0D",
+        ["QC/privacy_policy/2026.1"] = "3C1551FEF6510E7831BE6111F0D6548D9F58F98C7312891324590CCB9500F5AF",
+    };
+
+    private sealed record Version(string Key, string Label, DateTime PublishedOn, string BodyEn, string BodyFr);
+
+    /// <summary>Seeded versions only: rows added by other tests have labels starting with t, or a 2999 date.</summary>
+    private static async Task<List<Version>> SeededVersionsAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        return (await connection.QueryAsync<Version>("""
+            SELECT CONCAT(t.JurisdictionCode, '/', t.TemplateCode) AS [Key], v.VersionLabel AS Label, v.PublishedOn,
+                   v.BodyEn, v.BodyFr
+            FROM rules.TemplateVersion v
+            JOIN rules.Template t ON t.TemplateId = v.TemplateId
+            WHERE v.VersionLabel NOT LIKE 't%' AND v.PublishedOn < '2900-01-01'
+            """)).AsList();
+    }
+
+    private static async Task<List<Version>> NewestAsync() =>
+        (await SeededVersionsAsync()).GroupBy(v => v.Key)
+            .Select(g => g.OrderByDescending(v => v.PublishedOn).ThenByDescending(v => v.Label, StringComparer.Ordinal).First())
+            .ToList();
+
+    /// <summary>The first lines of a body: its title heading and the paragraph right under it.</summary>
+    private static string Top(string body) => string.Join("\n", body.Replace("\r", "").Split('\n').Take(2));
+
+    [Fact]
+    public async Task Every_template_is_classified_as_following_a_model_or_as_our_text()
+    {
+        var keys = (await NewestAsync()).Select(v => v.Key).Order().ToList();
+        Assert.Equal(Models.Keys.Concat(OurText).Order().ToList(), keys);
+    }
+
+    [Fact]
+    public async Task Templates_with_an_official_model_name_and_link_it_at_the_top()
+    {
+        var newest = (await NewestAsync()).ToDictionary(v => v.Key);
+        foreach (var (key, (urlEn, urlFr)) in Models)
+        {
+            var v = newest[key];
+            Assert.True(Top(v.BodyEn).Contains(ModelEn) && Top(v.BodyEn).Contains(urlEn), $"{key} {v.Label} English: no model line with {urlEn}");
+            Assert.True(Top(v.BodyFr).Contains(ModelFr) && Top(v.BodyFr).Contains(urlFr), $"{key} {v.Label} French: no model line with {urlFr}");
+            Assert.DoesNotContain(OurTextEn, v.BodyEn);
+        }
+    }
+
+    [Fact]
+    public async Task Templates_without_a_model_say_they_are_our_text_with_official_sources()
+    {
+        var newest = (await NewestAsync()).ToDictionary(v => v.Key);
+        foreach (var key in OurText)
+        {
+            var v = newest[key];
+            Assert.True(Top(v.BodyEn).Contains(OurTextEn) && Top(v.BodyEn).Contains("https://"),
+                $"{key} {v.Label} English: no our-text line with an official source");
+            Assert.True(Top(v.BodyFr).Contains(OurTextFr) && Top(v.BodyFr).Contains("https://"),
+                $"{key} {v.Label} French: no our-text line with an official source");
+            Assert.DoesNotContain(ModelEn, v.BodyEn);
+        }
+    }
+
+    [Fact]
+    public async Task Quebec_English_is_an_unofficial_translation_and_French_needs_no_such_line()
+    {
+        foreach (var v in (await NewestAsync()).Where(v => v.Key.StartsWith("QC/", StringComparison.Ordinal)))
+        {
+            Assert.True(Top(v.BodyEn).Contains(UnofficialEn), $"{v.Key} {v.Label}: the English text is not marked as an unofficial translation");
+            Assert.DoesNotContain("Traduction", v.BodyFr);
+        }
+        foreach (var v in (await NewestAsync()).Where(v => v.Key.StartsWith("ON/", StringComparison.Ordinal)))
+            Assert.DoesNotContain(UnofficialEn, v.BodyEn);
+    }
+
+    [Fact]
+    public async Task French_model_and_source_lines_use_non_breaking_spaces()
+    {
+        foreach (var v in await NewestAsync())
+        {
+            var top = Top(v.BodyFr);
+            Assert.DoesNotContain(" :", top);
+            Assert.DoesNotContain("« ", v.BodyFr);
+            Assert.DoesNotContain(" »", v.BodyFr);
+        }
+    }
+
+    [Fact]
+    public async Task Quebec_privacy_policy_is_the_governance_policy_not_the_website_confidentiality_policy()
+    {
+        var v = (await NewestAsync()).Single(v => v.Key == "QC/privacy_policy");
+        Assert.StartsWith("## Personal Information Governance Policy", v.BodyEn);
+        Assert.StartsWith("## Politique de gouvernance en matière de protection des renseignements personnels", v.BodyFr);
+        Assert.Contains("section 3.2", v.BodyEn);
+        Assert.Contains("section 8.2", v.BodyEn);
+        Assert.Contains("article 3.2", v.BodyFr);
+        Assert.Contains("article 8.2", v.BodyFr);
+        Assert.DoesNotContain("This policy is published on our website", v.BodyEn);
+        Assert.DoesNotContain("Cette politique est publiée sur notre site Web", v.BodyFr);
+    }
+
+    [Fact]
+    public async Task Published_versions_never_change()
+    {
+        var published = (await SeededVersionsAsync()).Where(v => v.PublishedOn < new DateTime(2026, 12, 16))
+            .ToDictionary(v => $"{v.Key}/{v.Label}", v => Hash(v.BodyEn, v.BodyFr));
+        Assert.Equal(PublishedBodies.Keys.Order().ToList(), published.Keys.Order().ToList());
+        foreach (var (key, hash) in PublishedBodies)
+            Assert.True(published[key] == hash, $"{key}: a published text changed. Add a new version instead.");
+    }
+
+    private static string Hash(string en, string fr) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.Unicode.GetBytes(en.Replace("\r", "") + "|" + fr.Replace("\r", ""))));
+}

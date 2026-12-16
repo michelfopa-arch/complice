@@ -1,0 +1,35 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Roadmap #99, government models first (inventory docs/legal/government-models-2026-12-16.md, option b). Follows the structure of the sample health and safety policy in Appendix A of A Guide to the Occupational Health and Safety Act (updated 2026-08-17, EN and FR read 2026-12-16): commitment, employer ultimately responsible with the signer's personal commitment, supervisor accountability, worker duties with information, training and competent supervision. Kept our worker rights paragraph and yearly review (OHSA 25(2)(j)). Our own wording, not the sample text. No new blank.",
+  "template": "ohs_policy",
+  "versionLabel": "2026.3",
+  "publishedOn": "2026-12-16",
+  "changeSummaryEn": "Rewritten to follow the structure of the government's official model, in our own words, with a link to the model. Please read it again before you adopt it. Added: the signer's personal commitment to meet the employer's duties, and supervisor accountability.",
+  "changeSummaryFr": "Récrite pour suivre la structure du modèle officiel du gouvernement de l'Ontario, dans nos propres mots, avec un lien vers le modèle. Ajouts : l'engagement personnel de la personne qui signe à remplir les obligations de l'employeur, et la responsabilité des personnes qui supervisent. Relisez-la avant de l'adopter.",
+  "fields": [
+    {
+      "code": "signed_by_name",
+      "sortOrder": 10,
+      "labelEn": "Signed by (name)",
+      "labelFr": "Signé par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}
