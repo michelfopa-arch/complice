@@ -2403,8 +2403,11 @@
   <data name="EmployeeAdded" xml:space="preserve">
     <value>{0} added to your staff.</value>
   </data>
+  <data name="EmployeeAddedNothingSent" xml:space="preserve">
+    <value>Nothing is emailed yet: {0} gets an email only when you send policies to sign.</value>
+  </data>
   <data name="EmployeeAddedNewHire" xml:space="preserve">
-    <value>{0} added as a new hire. Next: send for signature.</value>
+    <value>{0} added as a new hire. Nothing is emailed yet: send for signature to email their link.</value>
   </data>
   <data name="EmployeeAddedNewHireNoEmail" xml:space="preserve">
     <value>{0} added as a new hire, without an email address. Their page shows what to give them and by when, with a link, a QR code or a printed set to sign.</value>

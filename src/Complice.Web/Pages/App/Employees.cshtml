@@ -34,6 +34,15 @@ else if (Model.JustAdded is { } added)
 {
     <div class="alert alert-success" role="status" data-added="@added.Id">
         @T["EmployeeAdded", added.Name]
+        @* Quality loop round 2 (LR2-03): adding a person emails nothing; owners waited for an email that was never sent. *@
+        @if (added.HasEmail)
+        {
+            <span data-added-nothing-sent>@T["EmployeeAddedNothingSent", added.Name]</span>
+            @if (Model.SendAll.WithEmail == 0)
+            {
+                <a asp-page="/App/Policies" asp-route-culture="@culture" class="alert-link" data-added-adopt>@T["ChecklistGo_adopt"]</a>
+            }
+        }
         <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@added.Id" class="alert-link">@T["EmployeeAddedOpen"]</a>
     </div>
 }

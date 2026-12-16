@@ -71,4 +71,21 @@ public class QaLoopRound2Tests
         foreach (var body in Directory.GetFiles(folder, "body.*.md"))
             Assert.DoesNotContain("___", File.ReadAllText(body));
     }
+
+    /// <summary>LR2-03: adding a person emails nothing (only "Send for signature" does); the message after adding says
+    /// so, in both languages, and points to the policies when there is nothing to send yet.</summary>
+    [Fact]
+    public void LR2_03_the_message_after_adding_a_person_says_nothing_was_emailed()
+    {
+        var view = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "App", "Employees.cshtml"));
+        Assert.Contains("EmployeeAddedNothingSent", view);
+        Assert.Contains("data-added-adopt", view);
+        foreach (var resx in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
+        {
+            var text = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Resources", resx));
+            Assert.Contains("name=\"EmployeeAddedNothingSent\"", text);
+            var newHire = Regex.Match(text, @"name=""EmployeeAddedNewHire""[^>]*>\s*<value>([^<]*)<").Groups[1].Value;
+            Assert.Matches(resx.Contains(".fr.") ? "Aucun courriel" : "Nothing is emailed", newHire);
+        }
+    }
 }
