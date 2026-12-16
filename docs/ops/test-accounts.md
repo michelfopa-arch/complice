@@ -10,13 +10,14 @@ address that reaches a real inbox (a made-up address cannot receive the code), a
 
 ## The addresses
 
-All of them arrive in the support@complicequebec.ca inbox (Microsoft 365 plus addressing: everything after the "+" is
+All of them arrive in the one support inbox (support@complicequebec.ca, with support@compliceontario.ca as its second
+address) (Microsoft 365 plus addressing: everything after the "+" is
 ignored by the mailbox, but Complice treats each one as a different email).
 
 | Use | Address | Site |
 |---|---|---|
 | Québec test business (owner) | support+test-qc@complicequebec.ca | complicequebec.ca |
-| Ontario test business (owner) | support+test-on@complicequebec.ca | compliceontario.ca |
+| Ontario test business (owner) | support+test-on@compliceontario.ca | compliceontario.ca |
 | Test employees | support+emp1@complicequebec.ca, support+emp2@complicequebec.ca, ... | signing links by email |
 | Test subcontractors | support+sub1@complicequebec.ca, ... | document links by email |
 
@@ -35,6 +36,10 @@ official test businesses: same inbox, same setup, one per province.
 
 If a sign-in code does not arrive within about 2 minutes, plus addressing may be turned off for the mailbox: tell the
 Director, who gives the steps to turn it on in the Microsoft 365 admin center.
+
+The Ontario address works once support@compliceontario.ca is an alias of the support mailbox (owner task "Give the
+support mailbox its Ontario address"). The owner's own Microsoft 365 account is for managing the organization only,
+never for support or tests.
 
 ## Rules
 
