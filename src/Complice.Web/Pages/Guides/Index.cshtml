@@ -10,7 +10,7 @@
     <div class="col-lg-9">
         <h1 class="h3 mb-2">@T["GuidesTitle"]</h1>
         <p class="lead fs-6">@T["GuidesIntro"]</p>
-        <partial name="_GuideVideo" model="Model.Video" />
+        <partial name="_GuideVideo" model="@(Model.Video is { } video ? new[] { video } : null)" />
         @foreach (var group in Model.Groups)
         {
             <section class="mt-4">

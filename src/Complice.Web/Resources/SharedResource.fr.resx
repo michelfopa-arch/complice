@@ -126,6 +126,9 @@
   <data name="BusinessSaved" xml:space="preserve">
     <value>Le profil de votre entreprise est enregistré.</value>
   </data>
+  <data name="BusinessRenamedPolicies" xml:space="preserve">
+    <value>Vos politiques adoptées gardent le nom d'entreprise avec lequel elles ont été adoptées et signées; rien n'y a été changé. Pour afficher le nouveau nom dans une politique, ouvrez-la et adoptez-la de nouveau : cela crée une nouvelle version, que le personnel devra signer de nouveau.</value>
+  </data>
   <data name="EditBusinessLink" xml:space="preserve">
     <value>Modifier le profil de l'entreprise</value>
   </data>
@@ -558,6 +561,9 @@
   <data name="SignReceiptText" xml:space="preserve">
     <value>le texte exact (.txt)</value>
   </data>
+  <data name="SignReceiptPdf" xml:space="preserve">
+    <value>le fichier signé (PDF)</value>
+  </data>
   <data name="SignReceiptHint" xml:space="preserve">
     <value>Il indique ce que vous avez signé et quand, avec le texte exact. Conservez-le ou transférez-le à une adresse courriel personnelle.</value>
   </data>
@@ -625,7 +631,7 @@
     <value>Droits au travail (page de la CNESST)</value>
   </data>
   <data name="PackStepDoneOn" xml:space="preserve">
-    <value>Faite le {0}</value>
+    <value>Étape faite le {0}</value>
   </data>
   <data name="PackStepRightsNotYet" xml:space="preserve">
     <value>pas encore ouverte</value>
@@ -730,7 +736,7 @@
     <value>Vos étapes d'accueil</value>
   </data>
   <data name="PackReceiptRightsOpened" xml:space="preserve">
-    <value>Faite le {0}</value>
+    <value>Étape faite le {0}</value>
   </data>
   <data name="PackReceiptNotDone" xml:space="preserve">
     <value>Pas encore faite</value>
@@ -890,6 +896,9 @@
   </data>
   <data name="ProofTextLink" xml:space="preserve">
     <value>Texte signé (.txt)</value>
+  </data>
+  <data name="ProofFileLink" xml:space="preserve">
+    <value>Fichier signé (PDF)</value>
   </data>
   <data name="ProofReceiptLink" xml:space="preserve">
     <value>Reçu pour la personne</value>
@@ -1519,7 +1528,7 @@
     <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature du personnel, rappels avant chaque révision et un cahier de preuves prêt en un clic.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
-    <value>Vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
+    <value>Commencez l'essai avec ce bouton et vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
   </data>
   <data name="QuizCtaLead" xml:space="preserve">
     <value>Répondez à quelques questions, gratuitement et sans compte, pour voir les règles qui peuvent s&apos;appliquer à votre entreprise. Essayez ensuite Complice gratuitement pendant 14 jours pour en assurer le suivi.</value>
@@ -2002,13 +2011,13 @@
     <value>Aucune formation ne s&apos;applique à votre entreprise selon vos réponses. Si cela change, mettez à jour le profil de l&apos;entreprise.</value>
   </data>
   <data name="TrainingExpiredCount" xml:space="preserve">
-    <value>Expirées : {0}</value>
+    <value>{0} {0:plural:expirée|expirées}</value>
   </data>
   <data name="TrainingMissingCount" xml:space="preserve">
-    <value>Manquantes : {0}</value>
+    <value>{0} {0:plural:manquante|manquantes}</value>
   </data>
   <data name="TrainingExpiringCount" xml:space="preserve">
-    <value>Expirent bientôt : {0}</value>
+    <value>{0} {0:plural:expire|expirent} bientôt</value>
   </data>
   <data name="TrainingValidFor" xml:space="preserve">
     <value>Valide pendant {0} mois.</value>
@@ -2148,6 +2157,21 @@
   <data name="CalEnded" xml:space="preserve">
     <value>expiré le {0}</value>
   </data>
+  <data name="CalDocEnded" xml:space="preserve">
+    <value>date de fin : {0}</value>
+  </data>
+  <data name="CalKind_SubcontractorDocExpires" xml:space="preserve">
+    <value>Fin d'un document de sous-traitance</value>
+  </data>
+  <data name="CalKind_SubcontractorDocExpired" xml:space="preserve">
+    <value>Document de sous-traitance échu</value>
+  </data>
+  <data name="CalEvent_SubcontractorDocExpires" xml:space="preserve">
+    <value>Fin d'un document de sous-traitance : {0}</value>
+  </data>
+  <data name="CalEvent_SubcontractorDocExpired" xml:space="preserve">
+    <value>Document de sous-traitance échu : {0}</value>
+  </data>
   <data name="BinderTraining" xml:space="preserve">
     <value>Formations</value>
   </data>
@@ -2236,7 +2260,7 @@
     <value>Noter de nouveau</value>
   </data>
   <data name="PosterTakeDownButton" xml:space="preserve">
-    <value>Retirée</value>
+    <value>Noter comme retirée</value>
   </data>
   <data name="PosterLabel" xml:space="preserve">
     <value>Affiche</value>
@@ -2276,6 +2300,15 @@
   </data>
   <data name="ReminderPosters" xml:space="preserve">
     <value>Affiches</value>
+  </data>
+  <data name="ReminderSubcontractors" xml:space="preserve">
+    <value>Documents de sous-traitance</value>
+  </data>
+  <data name="ReminderSubDocItem" xml:space="preserve">
+    <value>{0} : {1}, expire le {2}</value>
+  </data>
+  <data name="ReminderSubDocExpiredItem" xml:space="preserve">
+    <value>{0} : {1}, a expiré le {2}</value>
   </data>
   <data name="ReminderPostersItem" xml:space="preserve">
     <value>Affiches pas encore notées comme affichées : {0}</value>
@@ -2387,6 +2420,12 @@
   </data>
   <data name="NewHirePackHintSend" xml:space="preserve">
     <value>« Envoyer pour signature » lui envoie un seul lien : d'abord ses droits, puis chaque politique à signer ({0}).</value>
+  </data>
+  <data name="PersonSendSent" xml:space="preserve">
+    <value>Envoyé à {0} : un seul lien pour tout ce qu'il lui reste à signer. Chaque signature s'affichera ici.</value>
+  </data>
+  <data name="PersonSendNothing" xml:space="preserve">
+    <value>Rien n'a été envoyé à {0} : il ne lui reste rien à signer.</value>
   </data>
   <data name="EmployeePoliciesTitle" xml:space="preserve">
     <value>Politiques et signatures</value>
@@ -3907,6 +3946,9 @@
   </data>
   <data name="ClientSetupIntro" xml:space="preserve">
     <value>Quelques questions sur l'entreprise de votre client. Les réponses déterminent les obligations qu'elle voit. Vous pourrez ensuite la remettre à la personne propriétaire.</value>
+  </data>
+  <data name="ClientQuestionsNote" xml:space="preserve">
+    <value>Répondez pour l'entreprise cliente : ci-dessous, « vous » et « votre entreprise » désignent l'entreprise cliente, son personnel et ses activités.</value>
   </data>
   <data name="BusinessAccountantHint" xml:space="preserve">
     <value>Comptable au service de plusieurs entreprises?</value>
@@ -7677,7 +7719,7 @@
     <value>Document antérieur</value>
   </data>
   <data name="SubObtainedShown" xml:space="preserve">
-    <value>Obtenu le {0}</value>
+    <value>Date d'obtention : {0}</value>
   </data>
   <data name="SubExpiresShown" xml:space="preserve">
     <value>expire le {0}</value>
@@ -7935,7 +7977,7 @@
     <value>Au Québec, une politique remise au personnel est en français : choisissez français, ou anglais et français.</value>
   </data>
   <data name="OwnPdfCurrentFile" xml:space="preserve">
-    <value>Fichier actuel : {0} ({1} pages).</value>
+    <value>Fichier actuel : {0} ({1} {1:plural:page|pages}).</value>
   </data>
   <data name="OwnPdfOpen" xml:space="preserve">
     <value>Ouvrir le PDF</value>
@@ -7959,7 +8001,7 @@
     <value>Anglais et français</value>
   </data>
   <data name="OwnPdfOpenNamed" xml:space="preserve">
-    <value>Ouvrir {0} ({1} pages)</value>
+    <value>Ouvrir {0} ({1} {1:plural:page|pages})</value>
   </data>
   <data name="OwnPdfRenderFailed" xml:space="preserve">
     <value>Les pages ne peuvent pas s'afficher ici. Ouvrez le PDF avec le lien ci-dessus.</value>
@@ -8043,6 +8085,6 @@
     <value>Enregistrez le fichier PDF {0}, puis exécutez certutil -hashfile avec son nom et SHA256 (Windows) ou shasum -a 256 avec son nom (Mac, Linux). Le résultat est identique à l'empreinte ci-dessus lorsque le fichier est celui qui a été signé.</value>
   </data>
   <data name="ProofAnnexNotePdf" xml:space="preserve">
-    <value>Le document signé est le fichier PDF {0} ({1} pages), conservé par l'entreprise tel qu'il a été téléversé. Son empreinte SHA-256 est celle qui a été enregistrée avec la signature; le fichier n'est pas réimprimé ici.</value>
+    <value>Le document signé est le fichier PDF {0} ({1} {1:plural:page|pages}), conservé par l'entreprise tel qu'il a été téléversé. Son empreinte SHA-256 est celle qui a été enregistrée avec la signature; le fichier n'est pas réimprimé ici.</value>
   </data>
 </root>

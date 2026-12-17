@@ -34,6 +34,8 @@ public sealed record PolicySummary
     public bool CanAdopt { get; init; } = true;
     /// <summary>A policy the business wrote itself (roadmap #40): TemplateCode is "own-{id}", there is no version.</summary>
     public bool IsOwn { get; init; }
+    /// <summary>An own policy that is a PDF (roadmap #109): what was signed is the file, not a text (QA pre-pilot m-09).</summary>
+    public bool IsPdf { get; init; }
     /// <summary>Key people were saved after this policy was adopted and one of them differs from it (roadmap #87).</summary>
     public bool NamesChanged { get; init; }
 
@@ -190,8 +192,15 @@ public static class PolicyValues
     /// Who adopted the policy, as the "adopted on ... by ..." line shows it (QA-005): the name typed in the policy's
     /// "Adopted by (name)" box, else the account that adopted it (a policy the business wrote itself has no such box).
     /// </summary>
+    /// <remarks>QA pre-pilot m-09: a policy the business wrote itself names the signer saved in key people when it was
+    /// adopted (<see cref="AdoptedByNameField"/>), not the login email.</remarks>
     public static string AdoptedByName(AdoptedPolicy adopted, string culture) =>
-        Answer(adopted.Values, SignedByNameField, culture) ?? adopted.AdoptedBy;
+        Answer(adopted.Values, SignedByNameField, culture)
+        ?? (adopted.Values.GetValueOrDefault(AdoptedByNameField)?.Trim() is { Length: > 0 } name ? name : null)
+        ?? adopted.AdoptedBy;
+
+    /// <summary>Kept by tenant.OwnPolicy_Save: the key people's signer when an own policy was adopted (QA pre-pilot m-09).</summary>
+    public const string AdoptedByNameField = "adopted_by_name";
 
     /// <summary>True when the field has an answer in at least one language.</summary>
     public static bool HasAnswer(IReadOnlyDictionary<string, string?> values, string fieldCode) =>

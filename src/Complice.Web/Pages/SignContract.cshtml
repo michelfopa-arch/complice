@@ -34,7 +34,7 @@
                     {
                         <p class="fw-semibold mb-1">@T["ContractSignedThanks", head.FullName]</p>
                     }
-                    <p class="mb-1">@T["ContractSignedOn", head.Title, OntarioClock.FromUtc(signed.SignedUtc).ToLongText(), OntarioClock.FromUtc(signed.SignedUtc).ToString("HH:mm")]</p>
+                    <p class="mb-1">@T["ContractSignedOn", head.Title, OntarioClock.FromUtc(signed.SignedUtc).ToLongText(), OntarioClock.FromUtc(signed.SignedUtc).ToTimeText()]</p>
                     <p class="mb-0" data-contract-status>@(copy.Status == CopyStatus.Signed ? T["ContractSignedByAll"] : T["ContractWaitingForEmployerNote", head.LegalName])</p>
                 </div>
                 <a class="btn btn-outline-success" href="@Model.PageUrl("Copy")" target="_blank" rel="noopener" data-download-copy><icon name="file-earmark-pdf" />@T[copy.Status == CopyStatus.Signed ? "ContractDownloadSigned" : "ContractDownloadSoFar"]</a>

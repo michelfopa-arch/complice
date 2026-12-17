@@ -78,7 +78,7 @@ else
                         <div class="row g-2">
                             <div class="col-md-6">
                                 <label for="posted-on-@code" class="form-label small">@T["PosterPostedOnLabel"]</label>
-                                <input id="posted-on-@code" name="PostedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" value="@(openForm ? Model.PostedOn?.ToString("yyyy-MM-dd") : null)" required />
+                                <input id="posted-on-@code" name="PostedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" value="@(openForm ? Model.PostedOn?.ToString("yyyy-MM-dd") : Model.Today.ToString("yyyy-MM-dd"))" required data-posted-on />
                                 @if (openForm) { <span asp-validation-for="PostedOn" class="text-danger small"></span> }
                             </div>
                             <div class="col-md-6">

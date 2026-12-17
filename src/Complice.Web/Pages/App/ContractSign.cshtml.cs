@@ -41,7 +41,7 @@ public class ContractSignModel(ContractData contracts, ContractSigningFlow flow,
         var (error, utc) = await flow.InitialAsync(UserClaims.TenantId(User)!.Value, Copy!, Party.Employer, null, UserClaims.UserId(User), page,
             new MarkInput(method, dataUrl, strokes, text), null, cancellationToken);
         return error is null
-            ? new JsonResult(new { ok = true, page, at = OntarioClock.FromUtc(utc!.Value).ToString("HH:mm") })
+            ? new JsonResult(new { ok = true, page, at = OntarioClock.FromUtc(utc!.Value).ToTimeText() })
             : new JsonResult(new { ok = false, error }) { StatusCode = 400 };
     }
 

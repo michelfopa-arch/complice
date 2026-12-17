@@ -11,6 +11,8 @@
 -- Quality round 5: the business's name at adoption is kept in ValuesJson ({"business_name":...}), as tenant.Policy_Adopt
 -- does for a template, so a {{business_name}} in the owner's text shows the name it was adopted and signed with: a
 -- later rename never changes a signed text or breaks its proof.
+-- QA pre-pilot m-09: the signer saved in key people at adoption is kept too ({"adopted_by_name":...}), so "adopted on
+-- ... by ..." names the person, as the templates' "Adopted by (name)" box does, not the login email.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50107 OWN_POLICY_TEXT_MISSING, 50108 OWN_POLICY_NOT_FOUND (unknown or removed),
 -- 50109 OBLIGATION_INVALID, 50060 PLAN_REQUIRED (a paid plan or the trial), 50168 REVIEW_INVALID.
 CREATE PROCEDURE [tenant].[OwnPolicy_Save]
@@ -48,8 +50,11 @@ BEGIN
 
     DECLARE @JurisdictionCode CHAR(2), @ValuesJson NVARCHAR(MAX);
     SELECT @JurisdictionCode = [JurisdictionCode],
-           @ValuesJson = (SELECT [LegalName] AS [business_name] FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
-    FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0;
+           @ValuesJson = (SELECT t.[LegalName] AS [business_name],
+                                 (SELECT kp.[FullName] FROM [tenant].[KeyPerson] kp
+                                  WHERE kp.[TenantId] = t.[TenantId] AND kp.[RoleCode] = 'signer') AS [adopted_by_name]
+                          FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+    FROM [tenant].[Tenant] t WHERE t.[TenantId] = @TenantId AND t.[IsArchived] = 0;
     IF @JurisdictionCode IS NULL
         THROW 50024, N'TENANT_NOT_FOUND', 1;
 

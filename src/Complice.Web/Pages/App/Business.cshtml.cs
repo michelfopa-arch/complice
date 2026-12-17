@@ -13,9 +13,13 @@ namespace Complice.Web.Pages.App;
 /// Business setup after the first sign-in, and later the place to change the answers (AD-16).
 /// A user without a business creates one here; a user with one edits it.
 /// </summary>
-public class BusinessModel(BusinessData business, AuthData auth, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+public class BusinessModel(BusinessData business, AuthData auth, IFileStore files, Complice.Core.Policies.PolicyData policies,
+    IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string SavedKey = "BusinessSaved";
+    /// <summary>QA pre-pilot m-08: the business was renamed while policies were in force. Said once with the "saved"
+    /// message, and once on the policies page: adopted policies keep the name they were signed with.</summary>
+    public const string RenamedKey = "BusinessRenamedWithPolicies";
     /// <summary>Quality round 3: the business was just created; the first policy's form says so and links to the dashboard.</summary>
     public const string JustSetUpKey = "BusinessJustSetUp";
     public const string LogoMessageKey = "BusinessLogoMessage";
@@ -79,9 +83,8 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
     {
         var tenantId = Client ? null : UserClaims.TenantId(User);
         IsNew = tenantId is null;
-        var jurisdiction = tenantId is { } id
-            ? (await business.GetAsync(id, cancellationToken))?.JurisdictionCode
-            : RequestJurisdiction.Get(HttpContext);
+        var before = tenantId is { } id ? await business.GetAsync(id, cancellationToken) : null;
+        var jurisdiction = tenantId is not null ? before?.JurisdictionCode : RequestJurisdiction.Get(HttpContext);
         if (jurisdiction is null) return NotFound();
 
         Questions = await business.ListQuestionsAsync(jurisdiction, cancellationToken);
@@ -115,6 +118,10 @@ public class BusinessModel(BusinessData business, AuthData auth, IFileStore file
                 return Page();
             }
             TempData[SavedKey] = true;
+            // QA pre-pilot m-08: nothing changes in the adopted policies (their text was signed); the owner is told how
+            // to update one if they want the new name.
+            if (!string.Equals(before?.LegalName, name, StringComparison.Ordinal) && (await policies.InForceAsync(existing, cancellationToken)).Count > 0)
+                TempData[RenamedKey] = true;
             if (Url.IsLocalUrl(ReturnUrl) && !ReturnUrl.Contains("/app/business", StringComparison.OrdinalIgnoreCase)) return LocalRedirect(ReturnUrl);
             return RedirectToDashboard();
         }

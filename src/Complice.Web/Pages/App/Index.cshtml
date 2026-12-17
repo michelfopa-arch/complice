@@ -49,6 +49,11 @@
 @if (Model.JustSaved)
 {
     <div class="alert alert-success">@T["BusinessSaved"]</div>
+    @if (TempData.Peek(Complice.Web.Pages.App.BusinessModel.RenamedKey) is true)
+    {
+        @* QA pre-pilot m-08: said with the "saved" message; the policies page says it once more, then it is gone. *@
+        <div class="alert alert-info small" role="note" data-renamed-note>@T["BusinessRenamedPolicies"] <a asp-page="/App/Policies" asp-route-culture="@Model.Culture">@T["PoliciesTitle"]</a></div>
+    }
 }
 @if (Model.ReminderMessage is { } reminderMessage)
 {
@@ -191,7 +196,8 @@ else
                     <li data-new-hire="@line.Employee.EmployeeId">
                         <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@line.Employee.EmployeeId" asp-fragment="new-hire">@line.Employee.FullName</a>
                         · @T[today > line.FirstDay ? "DashNewHireStarted" : "DashNewHireStarts", line.FirstDay.ToLongText()]
-                        · <span class="@(line.IsLate(today) ? "text-danger fw-semibold" : line.Pack.IsComplete ? "text-success fw-semibold" : "")" data-pack-progress>@T["PackProgress", line.Pack.Done, line.Pack.Total]</span>
+                        @* QA pre-pilot PP-14: named as on the person's page ("New-hire pack 0 of 3 done"); the owner's own steps follow apart. *@
+                        · <span class="@(line.IsLate(today) ? "text-danger fw-semibold" : line.Pack.IsComplete ? "text-success fw-semibold" : "")" data-pack-progress>@T["NewHirePackTitle"]@Cultures.Colon(culture)@T["PackProgress", line.Pack.Done, line.Pack.Total]</span>
                         @if (nextTask is not null && !(nextTask.StepCode == Complice.Core.Employees.NewHireSteps.EsaPoster && posterOpened is not null))
                         {
                             <span>· @T["NewHireStep_" + nextTask.StepCode]

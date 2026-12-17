@@ -6,6 +6,12 @@ namespace Complice.Core.Guides;
 /// </summary>
 public sealed record GuideVideo(string Key, string Jurisdiction, string YouTubeIdEn, string YouTubeIdFr, string TitleEn, string TitleFr)
 {
+    /// <summary>The guides (English slugs) this video goes with. Empty: the province's overview video, shown on the
+    /// guides list and on every guide that has no video of its own.</summary>
+    public IReadOnlyList<string> Guides { get; init; } = [];
+
+    public bool IsOverview => Guides.Count == 0;
+
     public string YouTubeId(string culture) => culture == "fr" ? YouTubeIdFr : YouTubeIdEn;
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
@@ -25,14 +31,48 @@ public static class Videos
 {
     public const string EmbedOrigin = "https://www.youtube-nocookie.com";
 
-    /// <summary>Video 01: what a Québec employer must have in place (published 2026-12-14).</summary>
+    /// <summary>Video 01: what a Québec employer must have in place (published 2026-12-14). The Québec overview.</summary>
     public static readonly GuideVideo QuebecEmployerObligations = new(
         "quebec-employer-obligations", "QC", YouTubeIdEn: "pVp08VS7SMw", YouTubeIdFr: "OA6iy1bn8rs",
         TitleEn: "Québec employer? What you must have in place (and when)",
-        TitleFr: "Employeur au Québec : ce que vous devez avoir en place");
+        TitleFr: "Employeur au Québec : ce que vous devez avoir en place");
 
-    public static readonly IReadOnlyList<GuideVideo> All = [QuebecEmployerObligations];
+    /// <summary>Video 02: adopt the Québec harassment policy (published 2026-12-17), on the harassment policy guide.</summary>
+    public static readonly GuideVideo QuebecHarassmentPolicy = new(
+        "harassment-policy-5-minutes", "QC", YouTubeIdEn: "5vqbOF5VMBU", YouTubeIdFr: "9S_S3SkYZH0",
+        TitleEn: "Adopt your Québec harassment policy in 5 minutes",
+        TitleFr: "Votre politique contre le harcèlement au Québec, en 5 minutes")
+    {
+        Guides = [QuebecHarassmentPolicyGuide],
+    };
+
+    /// <summary>Video 03: the team's signatures (published 2026-12-17). No Québec guide is about getting policies
+    /// signed, so it goes on the harassment policy guide, below video 02 (the step after adopting).</summary>
+    public static readonly GuideVideo QuebecTeamSignatures = new(
+        "team-signatures", "QC", YouTubeIdEn: "mShUhvZQXIU", YouTubeIdFr: "1BpKmQstEPU",
+        TitleEn: "Who signed? The proof that keeps up with your team",
+        TitleFr: "Qui a signé? La preuve qui avance avec votre équipe")
+    {
+        Guides = [QuebecHarassmentPolicyGuide],
+    };
+
+    /// <summary>The Québec harassment policy guide (its English slug).</summary>
+    public const string QuebecHarassmentPolicyGuide = "quebec-harassment-policy";
+
+    /// <summary>Every published video, in the order they show on a page.</summary>
+    public static readonly IReadOnlyList<GuideVideo> All = [QuebecEmployerObligations, QuebecHarassmentPolicy, QuebecTeamSignatures];
 
     /// <summary>The overview video of a province's guides, or null when that province has none yet (Ontario).</summary>
-    public static GuideVideo? ForGuides(string jurisdiction) => All.FirstOrDefault(v => v.Jurisdiction == jurisdiction);
+    public static GuideVideo? ForGuides(string jurisdiction) => All.FirstOrDefault(v => v.Jurisdiction == jurisdiction && v.IsOverview);
+
+    /// <summary>
+    /// The videos of one guide: its own videos (a video of another province never shows), else the province's overview
+    /// video, else none.
+    /// </summary>
+    public static IReadOnlyList<GuideVideo> ForGuide(string jurisdiction, string slug)
+    {
+        var own = All.Where(v => v.Jurisdiction == jurisdiction && v.Guides.Contains(slug)).ToList();
+        if (own.Count > 0) return own;
+        return ForGuides(jurisdiction) is { } overview ? [overview] : [];
+    }
 }

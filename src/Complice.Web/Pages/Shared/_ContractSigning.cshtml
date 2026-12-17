@@ -94,7 +94,7 @@
                 </div>
                 <div class="contract-page-foot" data-page-foot>
                     <span class="small">@T["ContractPageOf", number, head.PageCount]</span>
-                    <span class="small text-success" data-initialled-note hidden="@(mark is null)"><icon name="check2-circle" />@T["ContractPageInitialled"] <span data-initialled-time>@(mark is null ? "" : OntarioClock.FromUtc(mark.InitialledUtc).ToString("HH:mm"))</span></span>
+                    <span class="small text-success" data-initialled-note hidden="@(mark is null)"><icon name="check2-circle" />@T["ContractPageInitialled"] <span data-initialled-time>@(mark is null ? "" : OntarioClock.FromUtc(mark.InitialledUtc).ToTimeText())</span></span>
                     <button type="button" class="btn btn-outline-primary btn-sm" data-initial-page="@number" disabled hidden="@(mark is not null)">@T["ContractInitialThisPage"]</button>
                     <span class="text-danger small w-100" role="alert" data-page-error></span>
                 </div>

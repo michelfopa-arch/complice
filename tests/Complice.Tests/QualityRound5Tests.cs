@@ -123,7 +123,8 @@ public class QualityRound5Tests : IAsyncLifetime
         var adopted = (await _policies.GetLatestAdoptionAsync(tenantId, OwnPolicies.Code(saved.OwnPolicyId!.Value)))!;
         Assert.Equal("Round Five Old Name inc.", adopted.Values[TemplateRenderer.BusinessNameField]);
         var sql = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Database", "tenant", "Procedures", "OwnPolicy_Save.sql"));
-        Assert.Contains("[LegalName] AS [business_name] FOR JSON PATH, WITHOUT_ARRAY_WRAPPER", sql);
+        Assert.Contains("t.[LegalName] AS [business_name],", sql);
+        Assert.Contains("FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)", sql);
     }
 
     /// <summary>Leftover 2: the same subcontractor or document sent twice from the same form (a double click) is added

@@ -122,5 +122,19 @@ public static class SubcontractorReminderText
     public static string DocName(IStringLocalizer t, string code, string? label) =>
         code == SubcontractorDocuments.Other && !string.IsNullOrWhiteSpace(label) ? label : t[$"SubDoc_{code}"].Value;
 
+    /// <summary>The document's name in <paramref name="language"/>, whatever the current culture (the calendar has both).</summary>
+    public static string DocName(IStringLocalizer t, SubcontractorExpiry expiry, string language)
+    {
+        var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
+        try { return DocName(t, expiry.DocTypeCode, expiry.Label); }
+        finally { (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, uiCulture); }
+    }
+
+    /// <summary>QA pre-pilot m-06: the calendar (page and feed) with the subcontractors' document expiry dates.</summary>
+    public static Complice.Core.Calendar.ComplianceCalendar WithSubcontractors(
+        this Complice.Core.Calendar.ComplianceCalendar calendar, IStringLocalizer t, SubcontractorSnapshot snapshot, DateOnly today) =>
+        calendar.WithSubcontractors(today, snapshot.Expiries(today), (e, language) => DocName(t, e, language));
+
     private static string Encode(string value) => WebUtility.HtmlEncode(value);
 }

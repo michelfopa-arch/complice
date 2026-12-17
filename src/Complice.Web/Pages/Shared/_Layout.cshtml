@@ -171,9 +171,10 @@
         }
     </header>
     <div class="container">
-        @if (businessName is not null)
+        @if (businessName is not null && currentPage != "/App/Index")
         {
-            @* Below 1200 px (folded menu) the name is a muted line under the header, cut with an ellipsis on a phone. *@
+            @* Below 1200 px (folded menu) the name is a muted line under the header, cut with an ellipsis on a phone.
+               QA pre-pilot PP-02: not on the dashboard, whose title is the business's name. *@
             <p class="navbar-business d-xl-none d-print-none text-muted small text-truncate" title="@businessName" data-header-business>@businessName</p>
         }
         @if (signedIn && Complice.Web.Auth.UserClaims.ClientName(User) is { } clientName)
@@ -188,6 +189,10 @@
             @* Quality round 3: the business profile saved, back on the page the owner came from. *@
             TempData.Remove(Complice.Web.Pages.App.BusinessModel.SavedKey);
             <div class="alert alert-success d-print-none" role="status" data-business-saved>@T["BusinessSaved"]</div>
+            @if (TempData.Peek(Complice.Web.Pages.App.BusinessModel.RenamedKey) is true)
+            {
+                <div class="alert alert-info small d-print-none" role="note" data-renamed-note>@T["BusinessRenamedPolicies"] <a href="/@language/app/policies">@T["PoliciesTitle"]</a></div>
+            }
         }
         <main id="main" tabindex="-1" class="pb-5">
             @RenderBody()

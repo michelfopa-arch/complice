@@ -204,7 +204,7 @@
                         @* Roadmap #93: the signature certificate, with the exact text signed as an annex and as a file. *@
                         <div class="d-flex flex-wrap justify-content-end gap-2 small mt-1" data-proof-links>
                             <a asp-page-handler="Certificate" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" target="_blank" data-certificate><icon name="file-earmark-text" />@T["ProofCertificateLink"]</a>
-                            <a asp-page-handler="SignedText" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" data-signed-text>@T["ProofTextLink"]</a>
+                            <a asp-page-handler="SignedText" asp-route-culture="@culture" asp-route-code="@Model.Code" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" data-signed-text>@T[version.Pdf is null ? "ProofTextLink" : "ProofFileLink"]</a>
                         </div>
                     }
                     @if (signature.IsOnPaper)

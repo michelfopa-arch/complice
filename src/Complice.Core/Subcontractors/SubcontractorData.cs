@@ -191,7 +191,29 @@ public sealed record SubcontractorSnapshot(IReadOnlyList<SubcontractorStatus> Ro
 
     /// <summary>The dashboard line shows only for an expired document or one ending within 30 days, never for a missing one.</summary>
     public bool NeedsAttention => Expired + ExpiringSoon > 0;
+
+    /// <summary>
+    /// QA pre-pilot m-06: the expiry date of each subcontractor's latest document of each kind (the one the page and the
+    /// dashboard go by), for the calendar and the weekly reminder. Documents without an expiry date are not listed.
+    /// </summary>
+    public IReadOnlyList<SubcontractorExpiry> Expiries(DateOnly today) => Rows
+        .SelectMany(r => r.Kinds
+            .Where(k => k.Latest?.ExpiresOn is not null)
+            .Select(k => new SubcontractorExpiry(r.Subcontractor.ContractorId, r.Subcontractor.Name, k.Kind.Code, k.Label,
+                DateOnly.FromDateTime(k.Latest!.ExpiresOn!.Value), k.State == SubcontractorDocState.Expired, k.Latest.ContractorDocumentId)))
+        .OrderBy(e => e.ExpiresOn).ThenBy(e => e.ContractorName, StringComparer.CurrentCultureIgnoreCase)
+        .ToList();
+
+    /// <summary>The documents the dashboard counts (expired, or ending within <see cref="SubcontractorDocuments.SoonDays"/>
+    /// days), for the weekly reminder, soonest first.</summary>
+    public IReadOnlyList<SubcontractorExpiry> NeedingAttention(DateOnly today) =>
+        Expiries(today).Where(e => e.Expired || e.ExpiresOn <= today.AddDays(SubcontractorDocuments.SoonDays)).ToList();
 }
+
+/// <summary>A subcontractor document's expiry date (QA pre-pilot m-06). <paramref name="Label"/>: the owner's name for
+/// an "other" document. <paramref name="Expired"/>: the date has come (the document is no longer valid).</summary>
+public sealed record SubcontractorExpiry(
+    int ContractorId, string ContractorName, string DocTypeCode, string? Label, DateOnly ExpiresOn, bool Expired, int ContractorDocumentId);
 
 /// <summary>Where a document's file is kept (a key in the file store) and how to send it back.</summary>
 public sealed record SubcontractorFile(string FileKey, string FileName, string ContentType);

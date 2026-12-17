@@ -170,8 +170,12 @@ public class BinderModel(
             await Complice.Core.Storage.LogoFile.BytesAsync(files, profile.LogoFileKey, cancellationToken), subcontractorSections, contractSections));
 
         // Opens in the browser's PDF viewer; saving keeps a dated file name.
-        Response.Headers.ContentDisposition = $"inline; filename=\"binder-{today:yyyy-MM-dd}.pdf\"";
+        Response.Headers.ContentDisposition = $"inline; filename=\"{BinderFileName(culture, today)}\"";
         Response.Headers.CacheControl = "no-store";
         return File(pdf, "application/pdf");
     }
+
+    /// <summary>QA pre-pilot PP-09: the file name in the binder's language, as the certificates are ("certificat-…").</summary>
+    public static string BinderFileName(string culture, DateOnly today) =>
+        $"{(culture == "fr" ? "cahier-de-preuves" : "binder")}-{today:yyyy-MM-dd}.pdf";
 }

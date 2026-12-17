@@ -34,6 +34,11 @@
                     <span asp-validation-for="LegalName" class="text-danger small"></span>
                 </div>
 
+                @if (Model.Client)
+                {
+                    @* QA pre-pilot PP-12: the questions are written to the owner ("your business"); an accountant answers for the client. *@
+                    <p class="small fw-semibold" data-client-questions-note>@T["ClientQuestionsNote"]</p>
+                }
                 @foreach (var question in Model.Questions)
                 {
                     var picked = Model.Answers.GetValueOrDefault(question.QuestionCode);
