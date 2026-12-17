@@ -2262,6 +2262,35 @@ step('Subcontractor documents with an expiry date', async () => {
   } finally { await phone.close(); }
 }, ['Sign up and set up the business']);
 
+// Quality round 5 (docs/qa/quality-loop.md): a double click on the subcontractor page adds the subcontractor and its
+// document once; a form sent to a handler that does not exist answers 404 (the error page), never a crash.
+step('Quality round 5: subcontractor double click, and a form sent to no handler', async () => {
+  const page = await open(owner.context, '/en/app/subcontractors');
+  const name = `Cy Double ${suffix}`;
+  await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
+  await page.fill('form[action*="handler=Add"] input[name=Name]', name);
+  check(await page.locator('form[action*="handler=Add"] input[name=ShownTicks]').count() === 1, 'the add form does not say when it was shown');
+  await doubleSubmit(page, 'form[action*="handler=Add"] button[type=submit]');
+  check((await expectAlert(page)).includes(name), 'the second click is not answered as the first');
+  check(await page.locator(`[data-subcontractor="${name}"]`).count() === 1, `a double click added ${await page.locator(`[data-subcontractor="${name}"]`).count()} subcontractors`);
+  const cy = `[data-subcontractor="${name}"]`;
+  await page.fill(`${cy} [data-doc] form[action*="handler=Document"] input[name=ObtainedOn]`, daysAgo(3));
+  await doubleSubmit(page, `${cy} [data-doc] form[action*="handler=Document"] button[type=submit]`);
+  const saved = await expectAlert(page);
+  check(saved.includes('WSIB clearance certificate') && !saved.includes('earlier one'), `the second click of the clearance reads "${saved}"`);
+  const kept = await page.locator(`${cy} [data-doc] form[action*="handler=RemoveDocument"]`).count();
+  check(kept === 1, `a double click recorded the clearance ${kept} times`);
+
+  // A handler that does not exist, on a page with handlers and on the dashboard: 404 and the error page.
+  const token = await page.locator('form[action*="handler=Add"] input[name=__RequestVerificationToken]').inputValue();
+  for (const url of ['/en/app/subcontractors?handler=Nothing', '/en/app?handler=Nothing', '/fr/app/employees?handler=Nothing', '/fr/app/policydocument/x']) {
+    const response = await owner.context.request.post(url, { form: { __RequestVerificationToken: token }, maxRedirects: 0 });
+    check(response.status() === 404, `a form sent to ${url} answered ${response.status()}`);
+    const body = await response.text();
+    check(/Page not found|Page introuvable/.test(body), `a form sent to ${url} does not show the "not found" page`);
+  }
+}, ['Subcontractor documents with an expiry date']);
+
 step('Québec: subcontractor attestations', async () => {
   const page = await open(quebecOwner.context, '/fr/app/subcontractors');
   await page.locator('#add-subcontractor').evaluate(d => { d.open = true; });
@@ -2989,6 +3018,104 @@ for (const [where, language, siteBase] of [['on', 'en', base], ['qc', 'fr', queb
     check(!text.includes(names[3]), 'the binder lists the removed draft');
   });
 }
+
+// Quality round 5: an own policy whose text names the business ({{business_name}}) keeps, once signed, the name it was
+// signed with: after the business is renamed, its page and the signature certificate still show the text signed.
+const r5Owner = { email: `e2e-check-r5-${suffix}@example.com` };
+const r5Hire = { name: 'Rae Fortin', email: `e2e-check-r5-emp-${suffix}@example.com` };
+step('Quality round 5: an own policy naming the business keeps its signed text after a rename', async () => {
+  r5Owner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  const before = `E2E check r5 ${suffix} Old Name`;
+  const after = `E2E check r5 ${suffix} New Name`;
+  await setUpBusiness(await signIn(r5Owner, 'en'), before);
+  const own = await open(r5Owner.context, '/en/app/ownpolicy');
+  await own.fill('#TitleEn', 'Shoes');
+  await own.fill('#BodyEn', '## Shoes\n{{business_name}} asks everyone to wear closed shoes.');
+  await submit(own, '#own-policy-form button[type=submit]');
+  const code = own.url().match(/\/app\/policydocument\/(own-\d+)/)?.[1];
+  check(code, `saving the own policy went to ${own.url()}`);
+  check((await own.locator('main').innerText()).includes(`${before} asks everyone`), 'the own policy does not show the business name');
+
+  const staff = await open(r5Owner.context, '/en/app/employees');
+  await staff.fill('form[action*="handler=Add"] #FullName', r5Hire.name);
+  await staff.fill('form[action*="handler=Add"] #Email', r5Hire.email);
+  await submit(staff, 'form[action*="handler=Add"] button[type=submit]');
+  r5Hire.id = await addedId(staff, r5Hire.name);
+  const sent = Date.now();
+  await sendForSignature(r5Owner.context, 'en', r5Hire.id);
+  const link = linkIn(await mailTo(r5Hire.email, sent, /\/en\/sign\//), '/en/sign/');
+  const signer = await employeeBrowser.newPage();
+  try {
+    lastPage = signer;
+    await signer.goto(link, { waitUntil: 'load' });
+    check((await signer.locator('main').innerText()).includes(`${before} asks everyone`), 'the signing page does not show the business name');
+    await signer.check('input[type=checkbox][name=Confirmed]');
+    await signer.fill('input[name=TypedName]', r5Hire.name);
+    await submit(signer, 'main form button[type=submit]');
+    check(await signer.locator('[data-just-signed], [data-all-signed]').count() >= 1, 'the signature is not confirmed');
+  } finally { await signer.close(); }
+
+  const certificate = async () => {
+    const page = await open(r5Owner.context, `/en/app/policydocument/${code}`);
+    const facts = await pdfFacts(page, await page.locator(`#employee-${r5Hire.id} [data-certificate]`).getAttribute('href'));
+    check(facts.status === 200, `the certificate answered ${facts.status}`);
+    return { page, text: squash(facts.texts.join(' ')) };
+  };
+  const signed = await certificate();
+  check(signed.text.includes(`${before} asks everyone`) && !signed.text.includes('does not give the fingerprint'), 'the certificate does not print the text signed');
+
+  const profile = await open(r5Owner.context, '/en/app/business');
+  await profile.fill('input[name=LegalName]', after);
+  await submit(profile, 'main form button[type=submit]');
+  const renamed = await certificate();
+  check(renamed.text.includes(`${before} asks everyone`), 'after the rename, the certificate does not print the text signed');
+  check(!renamed.text.includes('does not give the fingerprint'), 'after the rename, the certificate says the text no longer matches');
+  check(!renamed.text.includes(`${after} asks everyone`), 'after the rename, the certificate prints a text that was not signed');
+  check((await renamed.page.locator('main').innerText()).includes(`${before} asks everyone`), 'after the rename, the adopted policy shows another text');
+});
+
+// Quality round 5: an accountant's French menu (with Clients) stays one row on a 1280 px laptop, with the wide font,
+// with no client open, on a client, and for a firm that set up its own business first (its name on the Account button).
+const r5Firm = { email: `e2e-check-r5-cpa-${suffix}@example.com` };
+step('Quality round 5: the accountant\'s French menu is one row at 1280 px', async () => {
+  const rows = async (page, where) => {
+    await checkWideFont(page);
+    check(await page.locator('#site-menu > .navbar-nav > .nav-item > a[href$="/app/clients"]').first().isVisible(), `the Clients link is not in the menu ${where}`);
+    const tops = await page.$$eval('#site-menu > .navbar-nav > .nav-item', items => [...new Set(items.filter(i => i.offsetParent !== null).map(i => Math.round(i.getBoundingClientRect().top)))]);
+    check(tops.length === 1, `the accountant's French menu is on ${tops.length} rows at 1280 px ${where}`);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(wide <= 1280, `the page is ${wide} px wide at 1280 px ${where}`);
+  };
+  const page = await accountant.context.newPage();
+  lastPage = page;
+  await useWideFont(page);
+  try {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/fr/app/clients');
+    await rows(page, 'with no client open');
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('form[action*="handler=Open"]:has(input[name=tenantId]) button[type=submit]').first().click()]);
+    await page.goto('/fr/app/training');
+    check(await page.locator('#client-bar').count() === 1, 'the client did not open');
+    await rows(page, 'on a client');
+    await page.goto('/fr/app/clients');
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('form[action*="handler=Open"]:not(:has(input[name=tenantId])) button[type=submit]').first().click()]);
+  } finally { await page.close(); }
+
+  r5Firm.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  await setUpBusiness(await signIn(r5Firm, 'fr'), `E2E check r5 ${suffix} Cabinet comptable Lévesque-Bélanger`, 'fr');
+  const clients = await open(r5Firm.context, '/fr/app/clients');
+  await clients.fill('input[name=PracticeName]', `E2E check r5 ${suffix} CPA`);
+  await submit(clients, 'form[action*="handler=Save"] button[type=submit]');
+  const firm = await r5Firm.context.newPage();
+  lastPage = firm;
+  await useWideFont(firm);
+  try {
+    await firm.setViewportSize({ width: 1280, height: 900 });
+    await firm.goto('/fr/app/training');
+    check(await firm.locator('#account-menu [data-header-business]').count() === 1, 'the firm\'s own business is not named on the Account button');
+    await rows(firm, 'with the firm\'s own business name');
+  } finally { await firm.close(); }
+}, ['Accountant: set up a client and hand it to its owner']);
 
 // --- Run ---
 

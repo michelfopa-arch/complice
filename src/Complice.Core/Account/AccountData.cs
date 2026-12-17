@@ -68,7 +68,7 @@ public sealed class AccountData(SqlConnectionFactory connections)
         "obligation-records", "training", "posters", "new-hire-steps", "subscription", "policy-purchases", "complaint-cases",
         "privacy-incidents", "own-policies", "purchase-acceptances", "paper-signatures", "key-people", "activity-log",
         "contracts", "contract-copies", "contract-initials", "contract-signatures",
-        "subcontractors", "subcontractor-documents",
+        "subcontractors", "subcontractor-documents", "own-policy-drafts",
     ];
 
     private const int OwnerRequiredError = 50080;

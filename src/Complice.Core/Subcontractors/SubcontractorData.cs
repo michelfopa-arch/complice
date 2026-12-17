@@ -204,7 +204,9 @@ public sealed record NewSubcontractorDocument(
 
 public enum SubcontractorResultStatus { Saved, NameRequired, NotFound, InvalidKind, InvalidDate, InvalidExpiry, PlanRequired }
 
-public sealed record SubcontractorResult(SubcontractorResultStatus Status, int? Id = null, bool Replaced = false);
+/// <param name="Duplicate">Quality round 5: the same form sent twice (a double click); nothing was added and
+/// <see cref="Id"/> is the first one's. A file saved for the second click is not used.</param>
+public sealed record SubcontractorResult(SubcontractorResultStatus Status, int? Id = null, bool Replaced = false, bool Duplicate = false);
 
 /// <summary>A document due for the owner's reminder, 14 days before it expires, or for the final notice the day it expires.</summary>
 public sealed record SubcontractorReminderItem
@@ -257,14 +259,17 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
         return new SubcontractorSnapshot(SubcontractorDocuments.Status(jurisdictionCode, subcontractors, documents, today));
     }
 
+    /// <param name="shownUtc">Quality round 5: when the form was shown; the same subcontractor added since then is the same
+    /// form sent twice and is not added again. Null: no guard.</param>
     public async Task<SubcontractorResult> AddAsync(
-        int tenantId, int actorUserId, string name, string? contactEmail, string? accountNumber, CancellationToken cancellationToken = default)
+        int tenantId, int actorUserId, string name, string? contactEmail, string? accountNumber, CancellationToken cancellationToken = default,
+        DateTime? shownUtc = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         return await RunAsync(async () =>
         {
             var id = await connection.QuerySingleAsync<int>(new CommandDefinition("tenant.Contractor_Add",
-                new { TenantId = tenantId, ActorUserId = actorUserId, Name = name, ContactEmail = contactEmail, AccountNumber = accountNumber },
+                new { TenantId = tenantId, ActorUserId = actorUserId, Name = name, ContactEmail = contactEmail, AccountNumber = accountNumber, ShownUtc = shownUtc },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new SubcontractorResult(SubcontractorResultStatus.Saved, id);
         });
@@ -279,13 +284,15 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken)) == 1;
     }
 
+    /// <param name="shownUtc">Quality round 5: when the form was shown; the same document recorded since then is the same
+    /// form sent twice: nothing is added and the result says <see cref="SubcontractorResult.Duplicate"/>. Null: no guard.</param>
     public async Task<SubcontractorResult> AddDocumentAsync(
-        int tenantId, int actorUserId, NewSubcontractorDocument document, CancellationToken cancellationToken = default)
+        int tenantId, int actorUserId, NewSubcontractorDocument document, CancellationToken cancellationToken = default, DateTime? shownUtc = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         return await RunAsync(async () =>
         {
-            var row = await connection.QuerySingleAsync<(int Id, bool Replaced)>(new CommandDefinition("tenant.ContractorDocument_Add", new
+            var row = await connection.QuerySingleAsync<(int Id, bool Replaced, bool Duplicate)>(new CommandDefinition("tenant.ContractorDocument_Add", new
             {
                 TenantId = tenantId,
                 ActorUserId = actorUserId,
@@ -297,8 +304,9 @@ public sealed class SubcontractorData(SqlConnectionFactory connections)
                 document.File?.FileName,
                 document.File?.ContentType,
                 Label = SubcontractorDocuments.CleanLabel(document.DocTypeCode, document.Label),
+                ShownUtc = shownUtc,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-            return new SubcontractorResult(SubcontractorResultStatus.Saved, row.Id, row.Replaced);
+            return new SubcontractorResult(SubcontractorResultStatus.Saved, row.Id, row.Replaced, row.Duplicate);
         });
     }
 

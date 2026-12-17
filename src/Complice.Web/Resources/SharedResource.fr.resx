@@ -757,7 +757,7 @@
     <value>au moyen d'un lien affiché par {0} (code QR ou texto)</value>
   </data>
   <data name="BinderLinkShownNoName" xml:space="preserve">
-    <value>au moyen d'un lien affiché dans Complice (code QR ou texto)</value>
+    <value>au moyen d'un lien affiché à l'écran (code QR ou texto)</value>
   </data>
   <data name="BinderLinkContinued" xml:space="preserve">
     <value>au moyen d'un lien ouvert après la signature d'une autre politique</value>
@@ -796,7 +796,7 @@
     <value>Version</value>
   </data>
   <data name="ProofVersionTemplate" xml:space="preserve">
-    <value>Modèle Complice « {0} », version {1}</value>
+    <value>Modèle « {0} », version {1}</value>
   </data>
   <data name="ProofVersionOwn" xml:space="preserve">
     <value>Politique propre à l'entreprise</value>
@@ -877,7 +877,7 @@
     <value>Le texte, ligne par ligne, dont l'empreinte SHA-256 est celle qui a été enregistrée avec la signature. Pour le vérifier, utilisez le fichier {0} : un texte copié de ce PDF peut avoir des espaces ou des sauts de ligne différents.</value>
   </data>
   <data name="ProofAnnexNotePaper" xml:space="preserve">
-    <value>Le texte de cette version dans la langue consignée, reconstitué par Complice à partir de la politique adoptée. La feuille signée sur papier est l'original. Les feuilles de signature de Complice portent les premiers caractères de la même empreinte. Le fichier {0} contient ce texte.</value>
+    <value>Le texte de cette version dans la langue consignée, reconstitué par Complice à partir de la politique adoptée. La feuille signée sur papier est l'original. La feuille de signature porte les premiers caractères de la même empreinte. Le fichier {0} contient ce texte.</value>
   </data>
   <data name="ProofAnnexMismatch" xml:space="preserve">
     <value>Le texte reconstitué aujourd'hui ne donne pas l'empreinte enregistrée avec la signature. Il n'est donc pas imprimé ici. L'empreinte ci-dessus reste celle qui a été enregistrée. Écrivez au service d'assistance de Complice.</value>

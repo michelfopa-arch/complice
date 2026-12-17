@@ -60,4 +60,8 @@ BEGIN
     -- Contractors and their documents, removed ones included (roadmap #101): the users' ids are in team.csv.
     SELECT * FROM [tenant].[Contractor] WHERE [TenantId] = @TenantId ORDER BY [ContractorId];
     SELECT * FROM [tenant].[ContractorDocument] WHERE [TenantId] = @TenantId ORDER BY [ContractorDocumentId];
+    -- Quality round 5: own policies still waiting as drafts (roadmap #109), their PDF in the ZIP (FileKey) and its
+    -- fingerprint as lowercase hex.
+    SELECT *, LOWER(CONVERT(CHAR(64), [FileHash], 2)) AS [FileHashHex]
+    FROM [tenant].[OwnPolicyDraft] WHERE [TenantId] = @TenantId ORDER BY [OwnPolicyDraftId];
 END;

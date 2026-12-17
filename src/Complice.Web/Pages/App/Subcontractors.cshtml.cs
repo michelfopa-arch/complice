@@ -42,6 +42,10 @@ public class SubcontractorsModel(
     [BindProperty] public string? Label { get; set; }
     /// <summary>The form the document was sent from, to open it again with the error.</summary>
     [BindProperty] public string? FormSource { get; set; }
+    /// <summary>Quality round 5: when the form was shown (UTC ticks), so a double click adds the subcontractor or the
+    /// document once (see <see cref="SignaturesModel.ShownUtc"/>).</summary>
+    [BindProperty] public long? ShownTicks { get; set; }
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
 
     public string JurisdictionCode { get; private set; } = "ON";
     public SubcontractorSnapshot Snapshot { get; private set; } = new([]);
@@ -84,7 +88,8 @@ public class SubcontractorsModel(
             ModelState.AddModelError(nameof(ContactEmail), t["SubEmailInvalid"]);
         if (!ModelState.IsValid) return Page();
 
-        var result = await subcontractors.AddAsync(tenantId, UserClaims.UserId(User), name!, email, Trim(AccountNumber, 40), cancellationToken);
+        var result = await subcontractors.AddAsync(tenantId, UserClaims.UserId(User), name!, email, Trim(AccountNumber, 40), cancellationToken,
+            SignaturesModel.ShownUtc(ShownTicks));
         switch (result.Status)
         {
             case SubcontractorResultStatus.Saved:
@@ -139,7 +144,10 @@ public class SubcontractorsModel(
         }
 
         var result = await subcontractors.AddDocumentAsync(tenantId, UserClaims.UserId(User),
-            new NewSubcontractorDocument(id, kind.Code, ObtainedOn.Value, ExpiresOn, file, label), cancellationToken);
+            new NewSubcontractorDocument(id, kind.Code, ObtainedOn.Value, ExpiresOn, file, label), cancellationToken,
+            SignaturesModel.ShownUtc(ShownTicks));
+        // Quality round 5: the second click of a double click adds nothing; its copy of the file is not kept.
+        if (result.Duplicate && file is not null) await files.DeleteAsync(file.FileKey, cancellationToken);
         switch (result.Status)
         {
             case SubcontractorResultStatus.Saved:
