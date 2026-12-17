@@ -125,6 +125,24 @@ and the free keyword tools then give real numbers.
 Sources for the facts these pages build on are those of src/Complice.Database/Seed/ObligationsQuebec.sql (CNESST,
 LégisQuébec, OQLF); each new page re-reads its official source and records the date checked.
 
+### 4.1b Director decision 2026-12-16: one guide a week, from what people type
+
+Most of the second wave below already exists (harassment policy, prevention program, posters, holidays, Law 25, pay
+equity). The Québec site is open to search since #86, and the market scan (docs/research/market-scan-quebec-2026-12-16.md,
+section 4) shows people type **« exemple », « modèle », « obligatoire »** and new laws (loi 27, loi 42), not software names.
+
+- **Cadence:** the content writer publishes one Québec guide a week (FR and EN), starting the week the pause ends.
+  Each goes through the legal checker and the Québec French editor before it ships. Ontario waits for its own demand.
+- **Next four, in order:** (1) « Attestation de Revenu Québec : qui doit la demander » (official page already copied,
+  leads to subcontractor documents); (2) « Prouver que le personnel a lu et signé vos politiques » (the #111 message,
+  leads to the trial); (3) « Formation sur le harcèlement : est-elle obligatoire? » (answer from the official text
+  only); (4) « Risques psychosociaux : ce que la loi 27 demande à l'employeur », once the legal checker settles the
+  20-person threshold.
+- **One pass on existing pages first (S):** the harassment and prevention guides get titles and first lines that answer
+  « exemple / modèle / obligatoire » as typed, and a link to the matching template.
+- **Measure:** Search Console on the Québec domain now, not at R2 (owner task: sign in with Google and add the domain;
+  Claude adds the DNS record by script). After 8 weeks, keep writing on the themes that get impressions and stop the rest.
+
 ### 4.2 Search: the second wave (B10), more pages for what owners type
 
 [ESTIMATE for demand; Québec sources only; each new legal fact checked on its source or put on the lawyer list.]
