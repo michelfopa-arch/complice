@@ -133,6 +133,7 @@ quotes these articles, says "establishment" (not "business": the count is per é
 in point 4, and does not tell a reader which regime applies to them. Wording to avoid: « obligatoire pour toutes les
 PME », « évaluer » or « analyser » the risks for under 20 (the text says « identification »), « l'employeur nomme
 l'agent de liaison ».
+
 **Content writer, Québec guides (2026-12-16, acquisition plan 4.1b): to check before they ship.** Québec site only.
 - **New guide « Attestation de Revenu Québec : qui doit la demander » / "Revenu Québec attestation: who needs it"**
   (src/Complice.Core/Guides/Content/quebec-revenu-quebec-attestation.json). Sources, each with what came from it:
