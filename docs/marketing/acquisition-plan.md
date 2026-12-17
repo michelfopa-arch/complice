@@ -140,8 +140,8 @@ section 4) shows people type **« exemple », « modèle », « obligatoire »**
   20-person threshold.
 - **One pass on existing pages first (S):** the harassment and prevention guides get titles and first lines that answer
   « exemple / modèle / obligatoire » as typed, and a link to the matching template.
-- **Measure:** Search Console on the Québec domain now, not at R2 (owner task: sign in with Google and add the domain;
-  Claude adds the DNS record by script). After 8 weeks, keep writing on the themes that get impressions and stop the rest.
+- **Measure:** Search Console on the Québec domain (registered 2026-12-14 with the sitemap; Bing too): Claude reads it
+  through the owner when needed. After 8 weeks, keep writing on the themes that get impressions and stop the rest.
 
 ### 4.2 Search: the second wave (B10), more pages for what owners type
 
