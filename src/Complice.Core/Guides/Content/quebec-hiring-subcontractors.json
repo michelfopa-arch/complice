@@ -4,7 +4,7 @@
   "slugFr": "sous-traitance-attestation-conformite-cnesst",
   "group": "hiring",
   "order": 17,
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
@@ -32,7 +32,7 @@
       "For construction or renovation work, check in the RBQ's licence holder register that the contractor holds a valid licence for the work."
     ],
     "notes": [
-      "Construction contractors have one more duty: once construction contracts with the same subcontractor reach $25,000 before taxes, they must get the subcontractor's attestation de Revenu Québec and verify it. Revenu Québec's page explains who it applies to.",
+      "Construction contractors have one more duty: once construction contracts with the same subcontractor reach $25,000 before taxes, they must get the subcontractor's attestation de Revenu Québec and verify it. Revenu Québec's page explains who it applies to, and our guide on the Revenu Québec attestation says how to get it and check it.",
       "The CNESST's leaflet is general information: it says it has no legal value and does not replace the Act."
     ],
     "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
@@ -54,7 +54,7 @@
       "Pour des travaux de construction ou de rénovation, vérifiez dans le Registre des détenteurs de licence de la RBQ que l'entreprise détient une licence valide pour ces travaux."
     ],
     "notes": [
-      "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique.",
+      "Les entreprises de construction ont une obligation de plus : dès que les contrats de construction avec la même entreprise sous-traitante atteignent 25 000 $ avant taxes, elles doivent obtenir l'attestation de Revenu Québec de celle-ci et la vérifier. La page de Revenu Québec précise à qui cela s'applique, et notre guide sur l'attestation de Revenu Québec explique comment l'obtenir et la vérifier.",
       "Le feuillet de la CNESST est un document d'information : il précise qu'il n'a aucune valeur juridique et ne remplace pas la loi."
     ],
     "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",

@@ -19,6 +19,7 @@ public class GenderNeutralFrenchTests
         "délégué à la santé et à la sécurité",
         "représentant en santé et en sécurité",
         "relation avocat-client",
+        "recrutement de travailleurs étrangers temporaires",                   // the agencies the CNESST licenses, as Revenu Québec names them
         "Sensibilisation des travailleurs à la santé et à la sécurité en 4 étapes",   // Ontario's free course, by its name
     ];
 

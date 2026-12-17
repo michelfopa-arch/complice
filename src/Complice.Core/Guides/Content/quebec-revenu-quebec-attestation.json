@@ -1,0 +1,61 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-revenu-quebec-attestation",
+  "slugFr": "attestation-revenu-quebec",
+  "group": "hiring",
+  "order": 27,
+  "updated": "2026-12-16",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "quizAnswer": { "question": "subcontractors", "option": "yes" },
+  "sources": [
+    { "en": "Revenu Québec: Attestation de Revenu Québec (in French)", "fr": "Revenu Québec : Attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/" },
+    { "en": "Québec.ca: Attestation de Revenu Québec, government contract management (in French)", "fr": "Québec.ca : Attestation de Revenu Québec (gestion contractuelle)", "url": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec", "urlFr": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec" }
+  ],
+  "en": {
+    "title": "Revenu Québec attestation: who needs it",
+    "description": "The attestation de Revenu Québec shows a business is up to date with its Québec tax filings. When it is required, how to get it and how a client checks it.",
+    "answer": "The attestation de Revenu Québec confirms that, on the date of the request, the business has filed the returns required by Québec tax laws and has no overdue account (or respects a payment agreement, or the collection of its debts has been legally suspended). Revenu Québec's page (in French, our translation) says it is \"required for certain contracts in certain sectors of activity, such as the construction sector and that of the maintenance of public buildings\", and for most public contracts.",
+    "who": [
+      "Businesses that sign certain contracts in certain sectors, such as construction and the maintenance of public buildings. Revenu Québec's site says which contracts.",
+      "Businesses that sign most public contracts, or that ask the Autorité des marchés publics (AMP) for an authorization to sign public contracts or subcontracts. For public bodies, Québec.ca says it is required for supply, service and construction contracts of $25,000 or more.",
+      "Personnel placement agencies and recruitment agencies for temporary foreign workers: they must hold a valid attestation when they apply for the CNESST permit, and at all times for the permit to stay in force."
+    ],
+    "steps": [
+      "Check on Revenu Québec's page whether your sector or one of your contracts is covered (see the sources).",
+      "Request the attestation in Mon dossier pour les entreprises (Revenu Québec's online services for businesses). If you meet the conditions, it is filed there right away and you can print it or download it as a PDF.",
+      "If your business cannot register for Mon dossier pour les entreprises, Revenu Québec says you can still request the attestation.",
+      "When you hire a business that needs one, ask it for its attestation and check it with the link inside it: Revenu Québec includes that link to make checking easier.",
+      "Keep a copy of the attestation with the contract, with the date you received it."
+    ],
+    "notes": [
+      "The attestation reflects the business's situation on the date of the request. Revenu Québec's page does not give a validity period: look at the attestation itself and at Revenu Québec.",
+      "It is not the CNESST attestation de conformité, which is about workplace insurance premiums: our guide on hiring a subcontractor in Québec explains that one."
+    ],
+    "nextText": "Answer a few questions to see the Québec rules that may apply to your business. Complice then keeps your subcontractors' documents, such as the attestation de Revenu Québec, and emails you a reminder 14 days before the expiry date you enter.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Attestation de Revenu Québec : qui doit l'obtenir?",
+    "description": "L'attestation de Revenu Québec confirme qu'une entreprise est en règle avec le fisc. Quand elle est exigée, comment l'obtenir et comment la vérifier.",
+    "answer": "L'attestation de Revenu Québec confirme qu'à la date de la demande, l'entreprise a produit les déclarations exigées par les lois fiscales québécoises et n'a pas de compte en souffrance (ou respecte une entente de paiement, ou le recouvrement de ses dettes a été légalement suspendu). Selon Revenu Québec, elle est « requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics », et pour la plupart des contrats publics.",
+    "who": [
+      "Les entreprises qui concluent certains contrats dans certains secteurs, comme la construction et l'entretien d'édifices publics. Le site de Revenu Québec précise les contrats visés.",
+      "Les entreprises qui concluent la plupart des contrats publics, ou qui demandent à l'Autorité des marchés publics (AMP) une autorisation de conclure des contrats ou des sous-contrats publics. Pour les organismes publics, Québec.ca indique qu'elle est exigée pour les contrats d'approvisionnement, de services et de travaux de construction de 25 000 $ ou plus.",
+      "Les agences de placement de personnel et les agences de recrutement de travailleurs étrangers temporaires : elles doivent détenir une attestation valide au moment de demander le permis de la CNESST, et en tout temps pour que ce permis demeure en vigueur."
+    ],
+    "steps": [
+      "Vérifiez sur la page de Revenu Québec si votre secteur ou un de vos contrats est visé (voir les sources).",
+      "Demandez l'attestation dans Mon dossier pour les entreprises. Si vous remplissez les conditions, elle y est déposée immédiatement et vous pouvez l'imprimer ou la télécharger en format PDF.",
+      "Si votre entreprise ne peut pas s'inscrire à Mon dossier pour les entreprises, Revenu Québec indique que vous pouvez quand même demander l'attestation.",
+      "Quand vous retenez les services d'une entreprise qui doit en avoir une, demandez-lui son attestation et vérifiez-la avec l'hyperlien qu'elle contient : Revenu Québec l'y inclut pour faciliter sa vérification.",
+      "Conservez une copie de l'attestation avec le contrat, en notant la date à laquelle vous l'avez reçue."
+    ],
+    "notes": [
+      "L'attestation reflète la situation de l'entreprise à la date de la demande. La page de Revenu Québec ne donne pas de durée de validité : consultez l'attestation elle-même et Revenu Québec.",
+      "Elle est distincte de l'attestation de conformité de la CNESST, qui porte sur les cotisations d'assurance; notre guide sur la sous-traitance au Québec explique celle-ci."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui peuvent s'appliquer à votre entreprise. Complice conserve ensuite les documents de vos entreprises sous-traitantes, comme l'attestation de Revenu Québec, et vous envoie un rappel par courriel 14 jours avant la date d'expiration que vous inscrivez.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

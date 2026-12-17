@@ -133,6 +133,49 @@ quotes these articles, says "establishment" (not "business": the count is per é
 in point 4, and does not tell a reader which regime applies to them. Wording to avoid: « obligatoire pour toutes les
 PME », « évaluer » or « analyser » the risks for under 20 (the text says « identification »), « l'employeur nomme
 l'agent de liaison ».
+**Content writer, Québec guides (2026-12-16, acquisition plan 4.1b): to check before they ship.** Québec site only.
+- **New guide « Attestation de Revenu Québec : qui doit la demander » / "Revenu Québec attestation: who needs it"**
+  (src/Complice.Core/Guides/Content/quebec-revenu-quebec-attestation.json). Sources, each with what came from it:
+  - Revenu Québec, « Attestation de Revenu Québec », https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/ :
+    **HTTP 403 to automated reading again on 2026-12-16; checked only against the owner's browser copy of the same
+    day** (docs/private/revenu-quebec/, not in git). From it: (1) what it confirms, at the date of the request (returns
+    filed under Québec tax laws; no overdue account, or a payment agreement respected, or collection legally
+    suspended, all three in the guide); (2) quoted:
+    « requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui
+    de l'entretien d'édifices publics »; (3) most public contracts, and an AMP authorization to sign public contracts or
+    subcontracts; (4) personnel placement agencies and temporary foreign worker recruitment agencies: valid attestation
+    when applying for the CNESST permit and at all times for it to stay in force; (5) requested in Mon dossier pour les
+    entreprises, filed there immediately when the conditions are met, printable or PDF; (6) a business that cannot
+    register for Mon dossier can still request it; (7) « Un hyperlien est inclus dans l'attestation [...] afin de
+    faciliter sa vérification » (the guide's "how a client checks it").
+  - Québec.ca, « Attestation de Revenu Québec » (gestion contractuelle),
+    https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec :
+    **read 2026-12-16**. From it: required by public bodies for supply, service and construction contracts of
+    25 000 $ or more; required to ask the AMP for an authorization to contract.
+  - **Not stated, on purpose:** no validity period (neither page gives one; the guide says so and sends the reader to
+    the attestation and Revenu Québec); no $25,000 private construction threshold (the construction-contracts page is
+    not read; the existing subcontractor guide's note still states it, see item 4 of the pass below); no English
+    Revenu Québec page (both languages link the French page, marked "in French").
+  - **Our words, to check they read as information:** EN quote is our translation, said so; step 5 "Keep a copy with the
+    contract" is a record-keeping suggestion, not a legal duty; the description says "en règle sur le plan fiscal" /
+    "up to date with its Québec tax filings" as a summary of the two conditions; the note that it is not the CNESST
+    attestation de conformité (premiums) repeats the existing subcontractor guide. The guide now also answers a "yes" to
+    the subcontractors quiz question, next to the subcontractor guide.
+  - **Product statement:** Complice emails a reminder 14 days before the expiry date the owner enters
+    (SubcontractorDocuments.ReminderDays); no expiry is prefilled for this document.
+- **Harassment policy guide (title and first lines, 2026-12-16):** "Oui, elle est obligatoire" (same fact as before);
+  new: "la CNESST offre un modèle de politique à adapter", from the CNESST page « Politique de prévention et de prise
+  en charge du harcèlement psychologique » (**read 2026-12-16**: « vous pouvez utiliser le Modèle de politique de
+  prévention et de prise en charge du harcèlement psychologique »), linked as a new source:
+  https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement .
+  The next step now says "See the template" (the rule page lists Complice's template).
+- **Prevention guide (title and first lines, 2026-12-16):** "Depuis le 1er octobre 2025, l'un des deux est
+  obligatoire" restates the guide's existing "who" line; thresholds re-read on the CNESST mechanisms page 2026-12-16
+  (« 19 travailleurs ou moins » / « 20 travailleurs ou plus »; that page adds the program also applies to members of a
+  prevention mutual, not in the guide). **No CNESST model** for the action plan or the program was found on that page
+  or by search: the guide says the steps give "an example of content" and Complice includes a template; it does not say
+  the CNESST offers one. Next step now leads to the action plan rule page (its template).
+- **Subcontractor guide:** one sentence added to the Revenu Québec note, pointing to the new guide; no new fact.
 
 **Quality loop round 3, UI reviewer (2026-12-16): wording to check; no new legal fact, nothing from memory.**
 - The pilot page now repeats the thank-you certificate of docs/marketing/pilot-terms.md (#107) in its words: "Thank-you
