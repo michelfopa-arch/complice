@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 29 for Ontario and 26 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 29 for Ontario and 27 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_29_Ontario_guides_and_the_26_Quebec_guides()
+    public void Loads_the_29_Ontario_guides_and_the_27_Quebec_guides()
     {
-        Assert.Equal(55, Library.All.Count);
+        Assert.Equal(56, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 29), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 26), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 27), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(110, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(112, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -106,7 +106,7 @@ public partial class GuideTests
     public void A_yes_to_subcontractors_in_the_quiz_points_to_the_province_guide()
     {
         var yes = new Dictionary<string, string> { ["subcontractors"] = "yes", ["headcount"] = "n6_9" };
-        Assert.Equal(["quebec-hiring-subcontractors"], Library.ForAnswers("QC", yes).Select(g => g.Slug));
+        Assert.Equal(["quebec-hiring-subcontractors", "quebec-revenu-quebec-attestation"], Library.ForAnswers("QC", yes).Select(g => g.Slug));
         Assert.Equal(["wsib-clearance-certificate"], Library.ForAnswers("ON", yes).Select(g => g.Slug));
         Assert.Empty(Library.ForAnswers("QC", new Dictionary<string, string> { ["subcontractors"] = "no" }));
         Assert.Empty(Library.ForAnswers("ON", new Dictionary<string, string>()));
@@ -290,12 +290,84 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_Revenu_Quebec_attestation_guide_is_on_the_Quebec_site_only_and_linked_with_the_subcontractor_guide()
+    {
+        // Weekly guide 2026-12-16 (acquisition plan 4.1b): only what Revenu Québec's page and Québec.ca say, quoted.
+        var guide = Library.Find("attestation-revenu-quebec", "QC")!;
+        Assert.Equal("quebec-revenu-quebec-attestation", guide.Slug);
+        Assert.Equal(guide, Library.Find("quebec-revenu-quebec-attestation", "QC"));
+        Assert.Null(Library.Find("attestation-revenu-quebec", "ON"));
+        Assert.Null(Library.Find("quebec-revenu-quebec-attestation", "ON"));
+        Assert.DoesNotContain(guide, Library.For("ON"));
+
+        Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.revenuquebec\.ca/fr/|^https://www\.quebec\.ca/", s.Url));
+        Assert.Contains(guide.Sources, s => s.Url == "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/");
+        Assert.Contains("« requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics »", guide.Fr.Answer);
+        Assert.Contains("Mon dossier pour les entreprises", string.Concat(guide.Fr.Steps));
+        Assert.Contains(guide.Fr.Steps, s => s.Contains("hyperlien"));
+        Assert.Contains(guide.Fr.Who, s => s.Contains("Autorité des marchés publics"));
+        Assert.Contains(guide.Fr.Who, s => s.Contains("agences de placement de personnel"));
+        Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer + string.Concat(guide.Fr.Who) + string.Concat(guide.En.Who));
+        Assert.DoesNotContain("WSIB", guide.Fr.Answer + guide.En.Answer);
+
+        // The next step is the quiz (a yes to subcontractors points here), then the subcontractor documents and their expiry reminder.
+        Assert.Equal(PublicTools.Quiz, guide.Next.Page);
+        Assert.Equal(new GuideQuizAnswer("subcontractors", "yes"), guide.QuizAnswer);
+        Assert.Contains("14 jours avant la date d'expiration", guide.Fr.NextText);
+        Assert.Contains("14 days before the expiry date", guide.En.NextText);
+
+        // Linked both ways: same group as the subcontractor guide, so each lists the other under "Related".
+        var subcontractors = Library.Find("quebec-hiring-subcontractors", "QC")!;
+        Assert.Contains(guide, RelatedLinks.ForGuide(Library, "QC", [], subcontractors).Guides);
+        Assert.Contains(subcontractors, RelatedLinks.ForGuide(Library, "QC", [], guide).Guides);
+        Assert.Contains(subcontractors.Fr.Notes!, n => n.Contains("attestation de Revenu Québec"));
+
+        // French typography and search snippet length.
+        var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+        Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+        Assert.All(fr, line => Assert.DoesNotContain("« ", line));
+        Assert.All(fr, line => Assert.DoesNotContain(" »", line));
+        Assert.All(fr, line => Assert.DoesNotContain(" ?", line));
+        Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+    }
+
+    [Fact]
+    public void The_harassment_and_prevention_guides_answer_example_template_and_mandatory_and_lead_to_the_template()
+    {
+        // Director decision 2026-12-16 (acquisition plan 4.1b): titles and first lines as people type them.
+        var harassment = Library.Find("politique-harcelement-quebec", "QC")!;
+        Assert.Contains("harcèlement psychologique", harassment.Fr.Title);
+        Assert.Contains("obligatoire", harassment.Fr.Title);
+        Assert.Contains("modèle", harassment.Fr.Title);
+        Assert.Contains("exemple", harassment.Fr.Title, StringComparison.OrdinalIgnoreCase);
+        Assert.StartsWith("Oui, elle est obligatoire", harassment.Fr.Answer);
+        Assert.Contains("modèle de politique", harassment.Fr.Answer);
+        Assert.Contains(harassment.Sources, s => s.Url.Contains("modele-politique-en-matiere-harcelement"));
+        Assert.Equal(("/Obligations/Detail", "harassment-policy"), (harassment.Next.Page, harassment.Next.Slug));
+        Assert.Equal("Voir le modèle", harassment.Fr.NextButton);
+
+        var prevention = Library.Find("programme-de-prevention-ou-plan-d-action", "QC")!;
+        Assert.Contains("plan d'action SST", prevention.Fr.Title);
+        Assert.Contains("Exemple et modèle", prevention.Fr.Title);
+        Assert.Contains("obligatoire", prevention.Fr.Answer);
+        Assert.Equal(("/Obligations/Detail", "prevention-action-plan"), (prevention.Next.Page, prevention.Next.Slug));
+        Assert.Contains("modèle de programme de prévention", prevention.Fr.NextText);
+
+        foreach (var guide in new[] { harassment, prevention })
+        {
+            Assert.Contains("template", guide.En.Title, StringComparison.OrdinalIgnoreCase);
+            Assert.All(new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer }, line => Assert.DoesNotContain(" :", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(55, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(56, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
