@@ -323,7 +323,7 @@
            (under each name, and one printed sheet for everyone below). *@
         @if (Model.Signatures.Any(s => s.SignedUtc is null) && Model.CanCollect)
         {
-            <p class="small text-muted mt-2" data-sheet-all><a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code" class="link-secondary">@T["SignOffSheetAll"]</a></p>
+            <p class="small text-muted mt-2" data-sheet-all><a asp-page="/App/SignOffSheet" asp-route-culture="@culture" asp-route-code="@Model.Code" class="text-reset">@T["SignOffSheetAll"]</a></p>
         }
         @if (Model.Questions.Count > 0)
         {
