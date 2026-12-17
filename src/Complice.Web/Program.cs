@@ -94,7 +94,12 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/Account/AcceptTerms");
 })
 // Director decision 2026-12-16: the terms of use are accepted before any app page (Legal/TermsGate).
-.AddMvcOptions(options => options.Filters.AddService<Complice.Web.Legal.TermsGate>());
+// Quality round 5: a form sent to a handler that does not exist answers 404, never a crash (MissingHandler).
+.AddMvcOptions(options =>
+{
+    options.Filters.Add(new Complice.Web.MissingHandler());
+    options.Filters.AddService<Complice.Web.Legal.TermsGate>();
+});
 
 // Sign-in with an email code, then a 30-day cookie (AD-11). "Continue with Google / Microsoft" only for the providers
 // whose client id and secret are configured (docs/design/sign-in-providers.md); they end in the same cookie.

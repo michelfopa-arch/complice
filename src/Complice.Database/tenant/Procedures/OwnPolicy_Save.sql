@@ -8,6 +8,9 @@
 -- A policy that is a PDF (roadmap #109, its latest adoption has a FileKey) stays a PDF: its new adoption keeps the
 -- file, or the new one given (@NewFile*), with the titles given (a title counts alone, no body); the bodies are ignored. Its content hashes are the
 -- file's SHA-256, so employees who signed the same file keep their signature.
+-- Quality round 5: the business's name at adoption is kept in ValuesJson ({"business_name":...}), as tenant.Policy_Adopt
+-- does for a template, so a {{business_name}} in the owner's text shows the name it was adopted and signed with: a
+-- later rename never changes a signed text or breaks its proof.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50107 OWN_POLICY_TEXT_MISSING, 50108 OWN_POLICY_NOT_FOUND (unknown or removed),
 -- 50109 OBLIGATION_INVALID, 50060 PLAN_REQUIRED (a paid plan or the trial), 50168 REVIEW_INVALID.
 CREATE PROCEDURE [tenant].[OwnPolicy_Save]
@@ -43,8 +46,10 @@ BEGIN
            @BodyEn = NULLIF(LTRIM(RTRIM(@BodyEn)), N''), @BodyFr = NULLIF(LTRIM(RTRIM(@BodyFr)), N''),
            @ObligationCode = NULLIF(LTRIM(RTRIM(@ObligationCode)), '');
 
-    DECLARE @JurisdictionCode CHAR(2) =
-        (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0);
+    DECLARE @JurisdictionCode CHAR(2), @ValuesJson NVARCHAR(MAX);
+    SELECT @JurisdictionCode = [JurisdictionCode],
+           @ValuesJson = (SELECT [LegalName] AS [business_name] FOR JSON PATH, WITHOUT_ARRAY_WRAPPER)
+    FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsArchived] = 0;
     IF @JurisdictionCode IS NULL
         THROW 50024, N'TENANT_NOT_FOUND', 1;
 
@@ -104,7 +109,7 @@ BEGIN
     INSERT INTO [tenant].[AdoptedPolicy]
         ([TenantId], [TemplateVersionId], [OwnPolicyId], [TitleEn], [TitleFr], [BodyEn], [BodyFr], [ValuesJson], [AdoptedOn], [AdoptedByUserId], [ContentHashEn], [ContentHashFr],
          [FileKey], [FileName], [FileSize], [PageCount], [FileHash])
-    VALUES (@TenantId, NULL, @OwnPolicyId, @TitleEn, @TitleFr, @BodyEn, @BodyFr, N'{}', @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr,
+    VALUES (@TenantId, NULL, @OwnPolicyId, @TitleEn, @TitleFr, @BodyEn, @BodyFr, ISNULL(@ValuesJson, N'{}'), @AdoptedOn, @ActorUserId, @ContentHashEn, @ContentHashFr,
             @FileKey, @FileName, @FileSize, @PageCount, @FileHash);
 
     IF @ObligationId IS NOT NULL

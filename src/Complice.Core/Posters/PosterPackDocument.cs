@@ -93,7 +93,7 @@ public static class PosterPackDocument
             {
                 Title = $"{content.Labels.Title} · {content.BusinessName}",
                 Author = content.BusinessName,
-                Creator = "Complice",
+                Creator = content.BusinessName,   // quality round 5: a business document never names Complice, its metadata included
             })
             .GeneratePdf();
 

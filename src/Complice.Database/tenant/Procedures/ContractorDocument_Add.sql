@@ -6,6 +6,10 @@
 -- document replaces only an earlier one of the same name. rq_attestation is Québec only (roadmap #104).
 -- Errors: 50141 CONTRACTOR_NOT_FOUND, 50142 DOCUMENT_INVALID (a kind of another province, or 'other' with no name), 50143 OBTAINED_DATE_INVALID,
 -- 50144 EXPIRY_INVALID, 50060 PLAN_REQUIRED.
+-- @ShownUtc (quality round 5): when the form was shown. The same document (same subcontractor, kind, name, dates and
+-- file name) recorded since then is the same form sent twice (a double click): its id is returned with Duplicate = 1
+-- and nothing is added (the app deletes the second copy of the file). The two clicks run one after the other (an
+-- application lock), so the second sees the first's row. NULL: no guard.
 CREATE PROCEDURE [tenant].[ContractorDocument_Add]
     @TenantId        INT,
     @ActorUserId     INT,
@@ -16,7 +20,8 @@ CREATE PROCEDURE [tenant].[ContractorDocument_Add]
     @FileKey         NVARCHAR(400) = NULL,
     @FileName        NVARCHAR(200) = NULL,
     @ContentType     VARCHAR(100)  = NULL,
-    @Label           NVARCHAR(100) = NULL
+    @Label           NVARCHAR(100) = NULL,
+    @ShownUtc        DATETIME2(0)  = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -41,6 +46,33 @@ BEGIN
 
     BEGIN TRANSACTION;
 
+    IF @ShownUtc IS NOT NULL
+    BEGIN
+        DECLARE @LockName NVARCHAR(255) = CONCAT(N'tenant.ContractorDocument_Add:', @TenantId);
+        EXEC sp_getapplock @Resource = @LockName, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000;
+        DECLARE @Same INT = (SELECT TOP (1) [ContractorDocumentId] FROM [tenant].[ContractorDocument]
+                             WHERE [TenantId] = @TenantId AND [ContractorId] = @ContractorId AND [DocTypeCode] = @DocTypeCode
+                               AND ([Label] = @Label OR ([Label] IS NULL AND @Label IS NULL))
+                               AND [ObtainedOn] = @ObtainedOn
+                               AND ([ExpiresOn] = @ExpiresOn OR ([ExpiresOn] IS NULL AND @ExpiresOn IS NULL))
+                               AND (([FileKey] IS NULL AND @FileKey IS NULL) OR [FileName] = @FileName)
+                               AND [RemovedUtc] IS NULL AND [RecordedUtc] >= @ShownUtc
+                             ORDER BY [ContractorDocumentId] DESC);
+        IF @Same IS NOT NULL
+        BEGIN
+            -- Answered as the first click was: "replaced" when an earlier one of the same kind is on file.
+            DECLARE @SameReplaced BIT = CASE WHEN EXISTS (
+                SELECT 1 FROM [tenant].[ContractorDocument]
+                WHERE [TenantId] = @TenantId AND [ContractorId] = @ContractorId AND [DocTypeCode] = @DocTypeCode
+                  AND ([Label] = @Label OR ([Label] IS NULL AND @Label IS NULL)) AND [RemovedUtc] IS NULL
+                  AND [ContractorDocumentId] < @Same)
+                THEN 1 ELSE 0 END;
+            COMMIT TRANSACTION;
+            SELECT @Same AS [ContractorDocumentId], @SameReplaced AS [Replaced], CAST(1 AS BIT) AS [Duplicate];
+            RETURN;
+        END;
+    END;
+
     DECLARE @Replaced BIT = CASE WHEN EXISTS (
         SELECT 1 FROM [tenant].[ContractorDocument] WITH (UPDLOCK, HOLDLOCK)
         WHERE [TenantId] = @TenantId AND [ContractorId] = @ContractorId AND [DocTypeCode] = @DocTypeCode
@@ -64,5 +96,5 @@ BEGIN
 
     COMMIT TRANSACTION;
 
-    SELECT @Id AS [ContractorDocumentId], @Replaced AS [Replaced];
+    SELECT @Id AS [ContractorDocumentId], @Replaced AS [Replaced], CAST(0 AS BIT) AS [Duplicate];
 END;

@@ -68,7 +68,8 @@
         }
         else
         {
-        <nav class="navbar @(signedIn ? "navbar-expand-xl" : "navbar-expand-md") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
+        @* Quality round 5: an accountant's menu has one more link (Clients); see .has-clients in site.css. *@
+        <nav class="navbar @(signedIn ? "navbar-expand-xl" : "navbar-expand-md")@(signedIn && Complice.Web.Auth.UserClaims.HasPractice(User) ? " has-clients" : "") navbar-light bg-white border-bottom mb-4" aria-label="@T["NavLabel"]">
             <div class="container">
                 <a class="navbar-brand fw-bold text-brand" asp-page="/Index" asp-route-culture="@language">Complice</a>
                 @if (signedIn)

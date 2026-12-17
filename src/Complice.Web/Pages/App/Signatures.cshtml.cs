@@ -121,7 +121,7 @@ public class SignaturesModel(
     /// the way the database rounds (R): every link emailed after the page was shown is stored at R or later and is seen,
     /// and only a link emailed less than a second before the page was shown is seen too.
     /// </summary>
-    private static DateTime ShownUtc(long? shownTicks)
+    public static DateTime ShownUtc(long? shownTicks)
     {
         var shownUtc = shownTicks is { } ticks && ticks > 0 && ticks <= DateTime.MaxValue.Ticks - TimeSpan.TicksPerSecond
             ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.UtcNow.AddSeconds(-DoubleClickSeconds);

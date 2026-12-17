@@ -357,6 +357,11 @@ header .navbar {
 @media (min-width: 1400px) {
   header .navbar-expand-xl > .container { max-width: 1560px; }
 }
+/* Quality round 5: an accountant's menu has Clients too, which did not fit on a 1280 laptop in French beside the
+   business name: from 1200 px their header uses the screen's width (about 115 px more at 1280). */
+@media (min-width: 1200px) {
+  header .navbar-expand-xl.has-clients > .container { max-width: 1560px; }
+}
 
 /* Owner report, quality round 3: the business name in the signed-in header. A muted line under the header while the menu is
    folded (cut with an ellipsis on a phone); from 1200 px it is the

@@ -757,7 +757,7 @@
     <value>through a link shown by {0} (QR code or text message)</value>
   </data>
   <data name="BinderLinkShownNoName" xml:space="preserve">
-    <value>through a link shown in Complice (QR code or text message)</value>
+    <value>through a link shown on screen (QR code or text message)</value>
   </data>
   <data name="BinderLinkContinued" xml:space="preserve">
     <value>through a link opened after signing another policy</value>
@@ -796,7 +796,7 @@
     <value>Version</value>
   </data>
   <data name="ProofVersionTemplate" xml:space="preserve">
-    <value>Complice template “{0}”, version {1}</value>
+    <value>Template “{0}”, version {1}</value>
   </data>
   <data name="ProofVersionOwn" xml:space="preserve">
     <value>The business's own policy</value>
@@ -877,7 +877,7 @@
     <value>The text whose SHA-256 is the fingerprint recorded with the signature, line by line. To check it, use the file {0}: a copy taken from this PDF may change spaces or line breaks.</value>
   </data>
   <data name="ProofAnnexNotePaper" xml:space="preserve">
-    <value>The text of this version in the language recorded, rebuilt by Complice from the adoption. The signed paper sheet is the original. A Complice sign-off sheet prints the first characters of the same fingerprint. The file {0} holds this text.</value>
+    <value>The text of this version in the language recorded, rebuilt by Complice from the adoption. The signed paper sheet is the original. The sign-off sheet prints the first characters of the same fingerprint. The file {0} holds this text.</value>
   </data>
   <data name="ProofAnnexMismatch" xml:space="preserve">
     <value>The text rebuilt today does not give the fingerprint recorded with the signature, so it is not printed here. The fingerprint above is still the one recorded. Write to Complice support.</value>
