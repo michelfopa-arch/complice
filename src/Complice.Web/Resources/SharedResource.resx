@@ -384,6 +384,21 @@
   <data name="TemplateNotice" xml:space="preserve">
     <value>Model to review and adapt to your business. Information, not legal advice; no guarantee of compliance.</value>
   </data>
+  <data name="TemplateProvenanceModel" xml:space="preserve">
+    <value>This template follows the structure of the official model</value>
+  </data>
+  <data name="TemplateProvenanceModelUse" xml:space="preserve">
+    <value>You can also use that model directly.</value>
+  </data>
+  <data name="TemplateProvenanceNoModel" xml:space="preserve">
+    <value>No government model existed when this template was written ({0}): it is written from the official sources below.</value>
+  </data>
+  <data name="BinderProvenanceModel" xml:space="preserve">
+    <value>Follows the structure of the official model: {0}.</value>
+  </data>
+  <data name="BinderProvenanceSources" xml:space="preserve">
+    <value>Written from the official sources: {0}.</value>
+  </data>
   <data name="UseTemplate" xml:space="preserve">
     <value>Use the template: {0}</value>
   </data>
@@ -2536,7 +2551,7 @@
     <value>Hello {0},</value>
   </data>
   <data name="PackEmailIntro" xml:space="preserve">
-    <value>Welcome to {0}. Here is what the law asks us to give you when you start.</value>
+    <value>Welcome to {0}. Here is information for your first days and our policies to read and sign.</value>
   </data>
   <data name="PackEmailFirstDay" xml:space="preserve">
     <value>Your first day: {0}.</value>
@@ -2662,7 +2677,7 @@
     <value>Join {0} on Complice</value>
   </data>
   <data name="InviteEmailIntro" xml:space="preserve">
-    <value>{0} invites you to help {1} keep up with Ontario workplace rules on Complice.</value>
+    <value>{0} invites you to keep track of {1}&apos;s HR obligations on Complice.</value>
   </data>
   <data name="InviteEmailButton" xml:space="preserve">
     <value>Join the business</value>
@@ -3987,7 +4002,7 @@
     <value>Invite the accountant</value>
   </data>
   <data name="InviteEmailIntroOwner" xml:space="preserve">
-    <value>{0}, your accountant, set up {1} on Complice to help it keep up with Ontario workplace rules. It is ready for you to take over.</value>
+    <value>{0}, your accountant, set up {1} on Complice, to keep track of your HR obligations. It is ready for you to take over.</value>
   </data>
   <data name="InviteEmailIntroAccountant" xml:space="preserve">
     <value>{0} invites you, as their accountant, to work on {1} on Complice.</value>
@@ -4251,10 +4266,10 @@
     <value>Complice covers businesses whose employees all work in Québec. With employees in another province, the rules of that province also apply to them, and Complice can't list them yet.</value>
   </data>
   <data name="InviteEmailIntro__QC" xml:space="preserve">
-    <value>{0} invites you to help {1} keep up with Québec workplace rules on Complice.</value>
+    <value>{0} invites you to keep track of {1}&apos;s HR obligations on Complice.</value>
   </data>
   <data name="InviteEmailIntroOwner__QC" xml:space="preserve">
-    <value>{0}, your accountant, set up {1} on Complice to help it keep up with Québec workplace rules. It is ready for you to take over.</value>
+    <value>{0}, your accountant, set up {1} on Complice, to keep track of your HR obligations. It is ready for you to take over.</value>
   </data>
   <data name="LegalTermsDescription__QC" xml:space="preserve">
     <value>The terms of use of Complice for Québec employers: plans, trial, payment, your data, limits of the service.</value>
@@ -5211,10 +5226,10 @@
     <value>For accountants and advisors</value>
   </data>
   <data name="AccDescription" xml:space="preserve">
-    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your clients follow Ontario&apos;s workplace rules.</value>
+    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your client businesses keep track of their HR obligations.</value>
   </data>
   <data name="AccDescription__QC" xml:space="preserve">
-    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your clients follow Québec&apos;s workplace rules.</value>
+    <value>The Complice accountant plan: {0} for up to 25 client businesses, which pay nothing. Help your client businesses keep track of their HR obligations.</value>
   </data>
   <data name="AccIntro" xml:space="preserve">
     <value>Your clients ask you about their duties as employers: the policies they need, the posters, what changes when they reach 25 employees. Complice gives them one place to see the rules that may apply, adopt their policies, have them signed and keep the proof, and gives you one sign-in to follow every client.</value>
@@ -7086,7 +7101,7 @@
     <value>{0} of {1} signed by all parties</value>
   </data>
   <data name="ContractListFacts" xml:space="preserve">
-    <value>{0} pages · uploaded on {1}</value>
+    <value>{0} {0:plural:page|pages} · uploaded on {1}</value>
   </data>
   <data name="ContractWaitingYouCount" xml:space="preserve">
     <value>{0} waiting for your countersignature</value>
@@ -7185,7 +7200,7 @@
     <value>Uploaded on {0} by {1}</value>
   </data>
   <data name="ContractFileFacts" xml:space="preserve">
-    <value>{0} pages · {1}</value>
+    <value>{0} {0:plural:page|pages} · {1}</value>
   </data>
   <data name="ContractFingerprint" xml:space="preserve">
     <value>Fingerprint of the original (SHA-256)</value>
@@ -7221,7 +7236,7 @@
     <value>Signature of {0}</value>
   </data>
   <data name="ContractPagesInitialled" xml:space="preserve">
-    <value>initials on {0} of {1} pages</value>
+    <value>initials on {0} of {1} {1:plural:page|pages}</value>
   </data>
   <data name="ContractLinkShownOn" xml:space="preserve">
     <value>link shown on {0}</value>
@@ -7461,10 +7476,10 @@
     <value>Reminder: {0} is waiting for your signature on “{1}”</value>
   </data>
   <data name="ContractEmailIntro" xml:space="preserve">
-    <value>{0} asks you to read and sign “{1}” ({2} pages). You put your initials on each page, then sign, from your phone or a computer.</value>
+    <value>{0} asks you to read and sign “{1}” ({2} {2:plural:page|pages}). You put your initials on each page, then sign, from your phone or a computer.</value>
   </data>
   <data name="ContractEmailReminderIntro" xml:space="preserve">
-    <value>{0} is still waiting for your signature on “{1}” ({2} pages). Here is a new link.</value>
+    <value>{0} is still waiting for your signature on “{1}” ({2} {2:plural:page|pages}). Here is a new link.</value>
   </data>
   <data name="ContractEmailButton" xml:space="preserve">
     <value>Read and sign</value>
@@ -7509,7 +7524,7 @@
     <value>Pages of the original</value>
   </data>
   <data name="ContractCertPagesValue" xml:space="preserve">
-    <value>{0} pages, followed by this certificate</value>
+    <value>{0} {0:plural:page|pages}, followed by this certificate</value>
   </data>
   <data name="ContractCertOriginal" xml:space="preserve">
     <value>Fingerprint of the original (SHA-256)</value>
@@ -7545,7 +7560,7 @@
     <value>Initials</value>
   </data>
   <data name="ContractCertInitialsValue" xml:space="preserve">
-    <value>{0} of {1} pages ({2})</value>
+    <value>{0} of {1} {1:plural:page|pages} ({2})</value>
   </data>
   <data name="ContractCertInitialTimes" xml:space="preserve">
     <value>Initials put on (Eastern time)</value>

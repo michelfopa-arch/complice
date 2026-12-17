@@ -172,10 +172,10 @@ public class LegalTextsTests
         Assert.Contains("T[\"TemplateNotice\"]", notice);
         Assert.Contains("T[\"PublicSourcesTitle\"]", notice);
         Assert.Contains(".Sources", notice);
-        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"template.ObligationCode\" />", Page("App", "Policy.cshtml"));
-        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"to.ObligationCode\" />", Page("App", "PolicyUpdate.cshtml"));
+        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"template\" />", Page("App", "Policy.cshtml"));
+        Assert.Contains("<partial name=\"_TemplateNotice\" model=\"to\" />", Page("App", "PolicyUpdate.cshtml"));
         var document = Page("App", "PolicyDocument.cshtml");
-        Assert.Matches(@"@if \(!version\.IsOwn\)\s*\{\s*<partial name=""_TemplateNotice"" model=""version\.ObligationCode"" />", document);
+        Assert.Matches(@"@if \(!version\.IsOwn\)\s*\{\s*<partial name=""_TemplateNotice"" model=""version"" />", document);
         // Not in the text employees read and sign.
         Assert.DoesNotContain("_TemplateNotice", Page("Sign.cshtml"));
     }

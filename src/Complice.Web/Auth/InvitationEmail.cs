@@ -9,6 +9,11 @@ namespace Complice.Web.Auth;
 /// <summary>The email inviting a manager, owner or accountant to a business, in the language the owner chose for them.</summary>
 public static class InvitationEmail
 {
+    /// <summary>Legal review 2026-12-17 (m-10): who hands a business over, as the owner's email names them: "Practice
+    /// (email)", or the email alone when no practice name is known.</summary>
+    public static string OwnerInviter(string? practiceName, string email) =>
+        string.IsNullOrWhiteSpace(practiceName) ? email : $"{practiceName.Trim()} ({email})";
+
     public static EmailMessage Build(
         IStringLocalizer<SharedResource> t, string language, string to, string businessName, string inviter, string link,
         string jurisdictionCode, string kind = Complice.Core.Auth.InvitationKinds.Manager)

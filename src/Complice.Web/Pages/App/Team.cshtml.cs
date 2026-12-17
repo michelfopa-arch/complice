@@ -11,7 +11,7 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages.App;
 
 /// <summary>Who signs in for the business. The owner invites managers by email and can remove them.</summary>
-public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+public class TeamModel(TeamData team, BusinessData business, PracticeData practices, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "TeamMessage";
 
@@ -59,7 +59,12 @@ public class TeamModel(TeamData team, BusinessData business, OutboxSignal outbox
         var token = LoginCodes.GenerateLinkToken();
         var link = Url.Page("/Account/Invite", pageHandler: null, values: new { culture = language, token }, protocol: Request.Scheme)!;
         var kind = InvitationKinds.IsKnown(Kind) ? Kind : InvitationKinds.Manager;
-        var message = InvitationEmail.Build(t, language, email, profile.LegalName, User.FindFirstValue(ClaimTypes.Email) ?? "", link, profile.JurisdictionCode, kind);
+        // Legal review 2026-12-17 (m-10): an accountant handing a business over is named by their practice, with
+        // their sign-in email in parentheses (the email alone when no practice name is known).
+        var inviter = User.FindFirstValue(ClaimTypes.Email) ?? "";
+        if (kind == InvitationKinds.Owner)
+            inviter = InvitationEmail.OwnerInviter((await practices.GetAsync(UserClaims.UserId(User), cancellationToken))?.Name, inviter);
+        var message = InvitationEmail.Build(t, language, email, profile.LegalName, inviter, link, profile.JurisdictionCode, kind);
         var status = await team.InviteAsync(tenantId, UserClaims.UserId(User), email, language, token, message, cancellationToken, kind);
         switch (status)
         {

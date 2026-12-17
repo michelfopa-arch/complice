@@ -1,14 +1,17 @@
 using System.Security.Cryptography;
 using System.Text;
 using Complice.Core.Data;
+using Complice.Core.LawChanges;
+using Complice.Core.Policies;
 using Dapper;
 
 namespace Complice.Tests;
 
 /// <summary>
-/// Roadmap #99, government models first (docs/legal/government-models-2026-12-16.md). The newest version of every
-/// policy template says where its text comes from: the official model whose structure it follows, or "our text" with
-/// its sources when no model exists. Québec English is marked as an unofficial translation, French being the
+/// Roadmap #99, government models first (docs/legal/government-models-2026-12-16.md). Every policy template is
+/// classified: the official model whose structure it follows, or the official sources it is written from when no model
+/// exists. Since 2026.4 (legal review 2026-12-17, m-03) that is said to the owner (TemplateProvenance: screen and
+/// binder), not inside the policy text. Québec English is marked as an unofficial translation, French being the
 /// reference. Published versions never change: their bodies are pinned by hash.
 /// </summary>
 public class GovernmentModelTests
@@ -46,7 +49,7 @@ public class GovernmentModelTests
 
     /// <summary>
     /// SHA-256 of BodyEn + "|" + BodyFr (UTF-16, carriage returns removed) of every version published before
-    /// 2026-12-16. A published version never changes: a wrong one is corrected by a newer version.
+    /// 2026-12-17. A published version never changes: a wrong one is corrected by a newer version.
     /// </summary>
     private static readonly Dictionary<string, string> PublishedBodies = new()
     {
@@ -67,6 +70,16 @@ public class GovernmentModelTests
         ["QC/prevention_program/2026.1"] = "E6E01A1494B623FD738231973E1C3567B6E2AEE5279A73C04FF174BE624C54EC",
         ["QC/prevention_program/2026.2"] = "5DC9368E9F50039F166A21F371CBE90EEB2AFBD3921A6CDCADB72A48333D8E0D",
         ["QC/privacy_policy/2026.1"] = "3C1551FEF6510E7831BE6111F0D6548D9F58F98C7312891324590CCB9500F5AF",
+        // Published 2026-12-16 (government models first, roadmap #99), pinned when 2026.4 was added.
+        ["ON/disconnect_policy/2026.3"] = "E2902CDDD3CC1B1F4846146A8352B041A9FB8AB17B2B5DEC251EAFA8D6DDFEE3",
+        ["ON/harassment_policy/2026.3"] = "CC57B257EA351FCB172A03A45E64F3556F408E25AD454EF6C1EB368625AB2BFF",
+        ["ON/monitoring_policy/2026.3"] = "2DD44BD3AF589F77087FCE90DB54F06EEF00489C0C7E34CDABA6350426BAF08F",
+        ["ON/ohs_policy/2026.3"] = "80474B6C339620589AFAC3C08A6B950525A4EB5D5154602C921050C8B8282E6A",
+        ["ON/violence_policy/2026.3"] = "AA0B29C08C128314464040CE1EDB07E1854153D00CB44C7DFD468F1FCA041DEC",
+        ["QC/harassment_policy/2026.3"] = "1E777171F4C7149FBCC69FFC4F9BD9CF4D487ADF899D96E68B099EED621DDF8C",
+        ["QC/prevention_action_plan/2026.3"] = "5AE11987BCDBA96F554150DCE203EC82F86082723BA15F68AE95B753686FA6E4",
+        ["QC/prevention_program/2026.3"] = "403061283429773A57914CA355AF9BD7DBCFCA8D2E6877763492FBF035C717BB",
+        ["QC/privacy_policy/2026.2"] = "3F5F6C512F0A86DCE79D6FF0172AF93A84A5B220B4939895CD90D6153C3AEBDD",
     };
 
     private sealed record Version(string Key, string Label, DateTime PublishedOn, string BodyEn, string BodyFr);
@@ -97,33 +110,43 @@ public class GovernmentModelTests
     {
         var keys = (await NewestAsync()).Select(v => v.Key).Order().ToList();
         Assert.Equal(Models.Keys.Concat(OurText).Order().ToList(), keys);
+        Assert.Equal(keys, TemplateProvenance.Templates.Keys.Order().ToList());
     }
 
+    /// <summary>Legal review 2026-12-17 (m-03): the provenance moved out of the policy text to the owner's screen and
+    /// the binder. The model or sources the text gave are the ones the provenance gives.</summary>
     [Fact]
-    public async Task Templates_with_an_official_model_name_and_link_it_at_the_top()
+    public void Templates_with_an_official_model_give_it_to_the_owner_and_the_others_their_official_sources()
     {
-        var newest = (await NewestAsync()).ToDictionary(v => v.Key);
         foreach (var (key, (urlEn, urlFr)) in Models)
         {
-            var v = newest[key];
-            Assert.True(Top(v.BodyEn).Contains(ModelEn) && Top(v.BodyEn).Contains(urlEn), $"{key} {v.Label} English: no model line with {urlEn}");
-            Assert.True(Top(v.BodyFr).Contains(ModelFr) && Top(v.BodyFr).Contains(urlFr), $"{key} {v.Label} French: no model line with {urlFr}");
-            Assert.DoesNotContain(OurTextEn, v.BodyEn);
+            var model = TemplateProvenance.Templates[key].Model;
+            Assert.True(model is not null, $"{key}: no official model");
+            Assert.Equal(urlEn, model!.UrlEn);
+            Assert.Equal(urlFr, model.UrlFr);
+        }
+        foreach (var key in OurText)
+        {
+            var provenance = TemplateProvenance.Templates[key];
+            Assert.Null(provenance.Model);
+            Assert.NotEmpty(provenance.Sources);
+            Assert.All(provenance.Sources, s => Assert.True(s.UrlEn.StartsWith("https://") && s.UrlFr.StartsWith("https://"), key));
         }
     }
 
+    /// <summary>Legal review 2026-12-17 (m-03): nothing on where the text comes from stays inside the policy text of
+    /// the newest versions, in either language, and the rendered text (as signed and posted) has none either.</summary>
     [Fact]
-    public async Task Templates_without_a_model_say_they_are_our_text_with_official_sources()
+    public async Task The_newest_policy_texts_have_no_source_note()
     {
-        var newest = (await NewestAsync()).ToDictionary(v => v.Key);
-        foreach (var key in OurText)
+        foreach (var v in await NewestAsync())
         {
-            var v = newest[key];
-            Assert.True(Top(v.BodyEn).Contains(OurTextEn) && Top(v.BodyEn).Contains("https://"),
-                $"{key} {v.Label} English: no our-text line with an official source");
-            Assert.True(Top(v.BodyFr).Contains(OurTextFr) && Top(v.BodyFr).Contains("https://"),
-                $"{key} {v.Label} French: no our-text line with an official source");
-            Assert.DoesNotContain(ModelEn, v.BodyEn);
+            foreach (var body in new[] { v.BodyEn, v.BodyFr })
+            {
+                var rendered = TemplateRenderer.ToPlainText(TemplateRenderer.Render(body, new Dictionary<string, string?>(), f => "x"));
+                foreach (var note in new[] { ModelEn, ModelFr, OurTextEn, OurTextFr, "Our text, written", "Notre texte, rédigé", "Texte fondé sur la structure", "Based on the structure" })
+                    Assert.False(rendered.Contains(note, StringComparison.Ordinal), $"{v.Key} {v.Label}: \"{note}\" is still in the text");
+            }
         }
     }
 
@@ -133,6 +156,7 @@ public class GovernmentModelTests
         foreach (var v in (await NewestAsync()).Where(v => v.Key.StartsWith("QC/", StringComparison.Ordinal)))
         {
             Assert.True(Top(v.BodyEn).Contains(UnofficialEn), $"{v.Key} {v.Label}: the English text is not marked as an unofficial translation");
+            Assert.Equal(UnofficialEn, LawChange.UnofficialEnglishLine);
             Assert.DoesNotContain("Traduction", v.BodyFr);
         }
         foreach (var v in (await NewestAsync()).Where(v => v.Key.StartsWith("ON/", StringComparison.Ordinal)))
@@ -168,7 +192,7 @@ public class GovernmentModelTests
     [Fact]
     public async Task Published_versions_never_change()
     {
-        var published = (await SeededVersionsAsync()).Where(v => v.PublishedOn < new DateTime(2026, 12, 16))
+        var published = (await SeededVersionsAsync()).Where(v => v.PublishedOn < new DateTime(2026, 12, 17))
             .ToDictionary(v => $"{v.Key}/{v.Label}", v => Hash(v.BodyEn, v.BodyFr));
         Assert.Equal(PublishedBodies.Keys.Order().ToList(), published.Keys.Order().ToList());
         foreach (var (key, hash) in PublishedBodies)

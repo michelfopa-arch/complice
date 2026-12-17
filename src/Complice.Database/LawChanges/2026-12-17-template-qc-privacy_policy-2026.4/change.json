@@ -1,0 +1,110 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Legal review 2026-12-17 (QA wording items, m-03): the note on where the text comes from (official model, or our text from official sources) moved out of the policy text, to the owner's screen and the binder notes; no attribution is required inside the policy (reuse terms read 2026-12-16). The English text keeps the line saying it is an unofficial translation and that the French text is the reference. Added at the end a reference to the section of the Act the template already cites in its sources. Started from version 2026.2.",
+  "template": "privacy_policy",
+  "versionLabel": "2026.4",
+  "publishedOn": "2026-12-17",
+  "changeSummaryEn": "The note on where the text comes from is no longer in the policy: it is shown on your screen and in your binder. The rules in the policy are the same.",
+  "changeSummaryFr": "La note sur la provenance du texte n'est plus dans la politique : elle s'affiche à votre écran et dans votre registre. Les règles de la politique sont les mêmes.",
+  "fields": [
+    {
+      "code": "officer_name",
+      "sortOrder": 10,
+      "labelEn": "Person in charge of personal information (name)",
+      "labelFr": "Personne responsable de la protection des renseignements personnels (nom)",
+      "hintEn": "By default the person with the highest authority, for example the owner. They may delegate the role, in writing, to someone else.",
+      "hintFr": "Par défaut la personne ayant la plus haute autorité, par exemple la personne propriétaire. Elle peut déléguer cette fonction par écrit à une autre personne.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "officer_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "officer_contact",
+      "sortOrder": 30,
+      "labelEn": "How to reach them",
+      "labelFr": "Comment la joindre",
+      "hintEn": "An email address or a phone number. It will be published with the policy.",
+      "hintFr": "Une adresse courriel ou un numéro de téléphone. Ce renseignement sera publié avec la politique.",
+      "required": true,
+      "maxLength": 200,
+      "translatable": false
+    },
+    {
+      "code": "information_collected",
+      "sortOrder": 40,
+      "labelEn": "Personal information you collect",
+      "labelFr": "Renseignements personnels que vous recueillez",
+      "hintEn": "One kind a line, for example: - Staff: name, address, social insurance number, banking details for pay. - Customers: name, phone number, order history.",
+      "hintFr": "Un type par ligne, par exemple : - Personnel : nom, adresse, numéro d'assurance sociale, coordonnées bancaires pour la paie. - Clientèle : nom, téléphone, historique des commandes.",
+      "required": true,
+      "maxLength": 1500,
+      "translatable": true
+    },
+    {
+      "code": "purposes",
+      "sortOrder": 50,
+      "labelEn": "Why you collect it",
+      "labelFr": "Pourquoi vous les recueillez",
+      "hintEn": "One purpose a line, for example: - Paying staff and making government remittances. - Delivering orders and answering customers.",
+      "hintFr": "Une fin par ligne, par exemple : - Payer le personnel et faire les remises gouvernementales. - Livrer les commandes et répondre à la clientèle.",
+      "required": true,
+      "maxLength": 1500,
+      "translatable": true
+    },
+    {
+      "code": "outside_quebec",
+      "sortOrder": 60,
+      "labelEn": "Information kept or shared outside Québec",
+      "labelFr": "Renseignements conservés ou communiqués hors du Québec",
+      "hintEn": "The services that keep information outside Québec, for example payroll, accounting or cloud storage. If none, write: We do not communicate personal information outside Québec.",
+      "hintFr": "Les services qui conservent des renseignements hors du Québec, par exemple la paie, la comptabilité ou le stockage infonuagique. Sinon, écrivez : Nous ne communiquons aucun renseignement personnel à l'extérieur du Québec.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "retention",
+      "sortOrder": 70,
+      "labelEn": "How long you keep it",
+      "labelFr": "Combien de temps vous les conservez",
+      "hintEn": "One kind a line, for example: - Payroll records: 6 years after the year they relate to. - Unsuccessful job applications: 1 year.",
+      "hintFr": "Un type par ligne, par exemple : - Dossiers de paie : 6 ans après l'année visée. - Candidatures non retenues : 1 an.",
+      "required": true,
+      "maxLength": 1000,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 80,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adoptée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 90,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

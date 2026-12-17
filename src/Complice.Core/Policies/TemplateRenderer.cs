@@ -15,7 +15,8 @@ public sealed record DocumentBlock(BlockKind Kind, IReadOnlyList<TextSegment> Se
 
 /// <summary>
 /// Turns a template body into blocks the web page and the PDF can draw (format in rules.TemplateVersion):
-/// "## " heading, "- " list item, other lines paragraphs, {{field_code}} blanks.
+/// "## " heading, "- " list item, other lines paragraphs, {{field_code}} blanks, "?? " a line kept only when one of
+/// its blanks is filled.
 /// Values are kept as plain text: whoever draws the blocks encodes them, so a value can never inject markup.
 /// </summary>
 public static partial class TemplateRenderer
@@ -25,6 +26,8 @@ public static partial class TemplateRenderer
     /// <summary>The date the business first adopted the template, kept in the answers as yyyy-MM-dd.
     /// Some laws ask a policy to show when it was prepared as well as when it last changed.</summary>
     public const string PreparedOnField = "prepared_on";
+    /// <summary>Starts a template line shown only when one of its blanks has an answer (an optional person).</summary>
+    public const string OptionalLinePrefix = "?? ";
 
     [GeneratedRegex(@"\{\{([a-z0-9_]+)\}\}")]
     private static partial Regex Placeholder();
@@ -41,6 +44,15 @@ public static partial class TemplateRenderer
         {
             var line = raw.TrimEnd('\r').Trim();
             if (line.Length == 0) continue;
+
+            // A line for an optional blank (QA pre-pilot 2026-12-17, the second designated person of a one-person
+            // business): "?? " keeps it only when one of its blanks has an answer, so the text never names nobody.
+            // A line with no blank (a business's own text) is left as written.
+            if (line.StartsWith(OptionalLinePrefix, StringComparison.Ordinal) && Placeholder().Matches(line) is { Count: > 0 } blanks)
+            {
+                if (!blanks.Any(m => values.GetValueOrDefault(m.Groups[1].Value)?.Trim() is { Length: > 0 })) continue;
+                line = line[OptionalLinePrefix.Length..].Trim();
+            }
 
             // A blank alone on its line gives one block a line of its answer (a list of risks, of measures): "- " starts
             // a list item, anything else is a paragraph. An answer never makes a heading. QA pre-pilot m-01: an answer of

@@ -645,6 +645,27 @@ step('Québec: adopt the harassment policy and the prevention program', async ()
   }
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Pre-pilot fixes C (legal review 2026-12-17, m-03): where the text comes from is said to the owner, above the form,
+// not inside the policy; the Québec second designated person is optional and an empty one leaves no sentence behind.
+step('Pre-pilot fixes C: source on the owner\'s screen, second person optional (Québec, French)', async () => {
+  const page = await open(quebecOwner.context, '/fr/app/policy/harassment_policy');
+  const provenance = page.locator('[data-template-notice] [data-template-provenance="model"]');
+  check(await provenance.count() === 1 && (await provenance.innerText()).includes('Ce modèle suit la structure du modèle officiel')
+    && await provenance.locator('a[href*="modele-politique-en-matiere-harcelement"]').count() === 1,
+    'the Québec harassment form does not name and link the official model to the owner');
+  check((await provenance.innerText()).includes('Vous pouvez aussi utiliser ce modèle directement.'), 'the owner is not told the model can be used directly');
+  for (const id of ['#field-alternate_name', '#field-alternate_title-fr', '#field-alternate_title-en']) {
+    const box = page.locator(id);
+    if (await box.count()) await box.evaluate(b => { b.value = ''; });   // the other language's box may be folded
+  }
+  check(!(await page.locator('#field-alternate_name').evaluate(b => b.required)), 'the second designated person is still required');
+  await submit(page, '#policy-form button[formaction*="handler=Preview"]');
+  const preview = await page.locator('.policy-preview').innerText();
+  check(!preview.includes('Texte fondé sur la structure') && !preview.includes('Notre texte, rédigé'), 'the policy text still has the source note');
+  check(!preview.includes("n'est pas disponible") && !preview.includes('[Deuxième personne'), 'the policy text names an empty second person');
+  check(preview.includes('Les plaintes et les signalements sont reçus et pris en charge par'), 'the designated person sentence is missing');
+}, ['Québec: adopt the harassment policy and the prevention program']);
+
 // Roadmap #30: Québec posters and training, and a Québec new hire: no Ontario poster, the CNESST rights page instead.
 step('Québec: posters, first aid training and a new hire', async () => {
   const posters = await (await open(quebecOwner.context, '/fr/app/posters')).locator('main').innerText();
@@ -1173,11 +1194,25 @@ step('Phone and desktop layout of the signed-in pages', async () => {
 }, ['Sign up and set up the business']);
 
 step('Adopt the harassment policy', async () => {
+  // Pre-pilot fixes C (m-03): a template with no government model says so to the owner, with its official sources.
+  const monitoring = await open(owner.context, '/en/app/policy/monitoring_policy');
+  const written = monitoring.locator('[data-template-notice] [data-template-provenance="sources"]');
+  check(await written.count() === 1 && /^No government model existed when this template was written \(December \d+, 2026\): it is written from the official sources below\./.test(squash(await written.innerText()))
+    && await written.locator('a[href="https://www.ontario.ca/laws/statute/00e41"]').count() === 1,
+    'a template with no government model does not say so with its official sources');
+  check((await monitoring.locator('.policy-preview').innerText()).includes('Reference: Employment Standards Act, 2000, s. 41.1.1.'), 'the monitoring policy does not end with its reference');
   const page = await open(owner.context, '/en/app/policy/harassment_policy');
   // Owner decision 2026-12-15 (no lawyer): the template says it is a model, not legal advice, with no guarantee, next to its official sources.
   const notice = page.locator('[data-template-notice]');
   check(await notice.count() === 1 && (await notice.innerText()).includes('no guarantee of compliance') && await notice.locator('a[href^="http"]').count() > 0,
     'the template page does not say "no guarantee of compliance" next to its official sources');
+  // Pre-pilot fixes C (m-03): the official model is named to the owner here, not inside the policy text.
+  check(await notice.locator('[data-template-provenance="model"] a[href="https://www.ontario.ca/page/code-practice-address-workplace-harassment"]').count() === 1,
+    'the template page does not link the official model it follows');
+  check(!(await page.locator('.policy-preview').innerText()).includes('Based on the structure of the official model'), 'the policy text still has the source note');
+  // QA pre-pilot PP-11: both job titles follow the same rule (required in one language at least).
+  check(await page.locator('.one-of #field-report_to_title-en').count() === 1 && await page.locator('.one-of #field-alternate_title-en').count() === 1,
+    'the two job titles of the harassment form do not follow the same rule');
   check(squash(await page.locator('footer').innerText()).includes('No guarantee of compliance'), 'the footer does not say "No guarantee of compliance"');
   const boxes = '#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea';
   // QA-006: a job title with one box per language is required in one of them: the browser asks before sending.
