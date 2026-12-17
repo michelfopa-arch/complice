@@ -5862,16 +5862,16 @@
     <value>The link and the printed set start with the CNESST page on workers' rights (information to read).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
-    <value>Complice Ontario: your HR obligations, without an HR department</value>
+    <value>Complice Ontario: keep track of your HR obligations, even without an HR department</value>
   </data>
   <data name="HomeTitle__QC" xml:space="preserve">
-    <value>Complice Québec: your HR obligations, without an HR department</value>
+    <value>Complice Québec: keep track of your HR obligations, even without an HR department</value>
   </data>
   <data name="HomeDescription" xml:space="preserve">
-    <value>For small businesses without an HR department: find which Ontario workplace rules may apply, adopt your policies and keep signed proof. Information and tools, not legal advice.</value>
+    <value>Keep track of your HR obligations, even without an HR department: Ontario workplace rules that may apply, your policies, signatures. Not legal advice.</value>
   </data>
   <data name="HomeDescription__QC" xml:space="preserve">
-    <value>For small businesses without an HR department: find which Québec workplace rules may apply, adopt your policies and keep signed proof. Information and tools, not legal advice.</value>
+    <value>Keep track of your HR obligations, even without an HR department: Québec workplace rules that may apply, your policies, signatures. Not legal advice.</value>
   </data>
   <data name="AdminSupportTitle" xml:space="preserve">
     <value>Support</value>
@@ -6855,25 +6855,43 @@
     <value>Or one policy at a time:</value>
   </data>
   <data name="HomeHeadline" xml:space="preserve">
-    <value>Keep up with your HR obligations, even without an HR department</value>
-  </data>
-  <data name="HomeGetPolicies" xml:space="preserve">
-    <value>Workplace harassment, workplace violence, and health and safety policies: filled in from your answers</value>
-  </data>
-  <data name="HomeGetPolicies__QC" xml:space="preserve">
-    <value>Harassment policy, action plan or prevention program, Law 25 privacy policy: filled in from your answers</value>
+    <value>The proof that keeps up with your team</value>
   </data>
   <data name="HomeGetSign" xml:space="preserve">
-    <value>Your employees sign on their phone from a link: no account, no password</value>
+    <value>Your team signs on their phone from a link, no account. When a text changes, only the people it affects sign again.</value>
   </data>
-  <data name="HomeGetBinder" xml:space="preserve">
-    <value>The proof of every signature, gathered in one PDF binder</value>
+  <data name="HomeGetPack" xml:space="preserve">
+    <value>Every new hire gets their welcome pack: the information to hand over and the policies to sign, with the due date.</value>
+  </data>
+  <data name="HomeGetDates" xml:space="preserve">
+    <value>Training certificates to renew and subcontractor documents with an expiry date are reminded before they expire, and it all goes into one PDF proof binder.</value>
+  </data>
+  <data name="PrSlogan" xml:space="preserve">
+    <value>The templates are the start. The proof is every month.</value>
+  </data>
+  <data name="PrWhyTitle" xml:space="preserve">
+    <value>Why a monthly price?</value>
+  </data>
+  <data name="PrWhyOnceLead" xml:space="preserve">
+    <value>A document bought once</value>
+  </data>
+  <data name="PrWhyOnce" xml:space="preserve">
+    <value>gives you the text. The rest is up to you: making it known to each person and keeping a record, starting over with every hire, doing it again when a text changes, watching renewal dates.</value>
+  </data>
+  <data name="PrWhyMonthlyLead" xml:space="preserve">
+    <value>Complice, every month,</value>
+  </data>
+  <data name="PrWhyMonthly" xml:space="preserve">
+    <value>does that work with you: signatures by link, each new hire&apos;s pack, a new signature from only the people affected when a template changes, reminders before a training certificate expires, and the proof binder ready to print.</value>
+  </data>
+  <data name="PrWhyCovers" xml:space="preserve">
+    <value>Your team changes, texts change, certificates expire: that is what the monthly price covers. If you only need the text, one policy for {0} may suit you better.</value>
+  </data>
+  <data name="PrWhyCovers__QC" xml:space="preserve">
+    <value>Your team changes, texts change, certificates expire: that is what the monthly price covers. If you only need the text, one policy for {0} or the free CNESST templates may suit you better.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>For small businesses with no HR department: your HR documents, your team&apos;s signatures and the proof, in one place, so you see what is done and what is left.</value>
-  </data>
-  <data name="HomeGetRecords" xml:space="preserve">
-    <value>Staff training, posters and subcontractor documents, with their dates and reminders</value>
+    <value>For small businesses without an HR department: your policies filled in from your answers, then the follow-up, month after month. Keep track of your HR obligations.</value>
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>

@@ -29,7 +29,7 @@ public partial class HomeMessageTests
     private static string Shown(Dictionary<string, string> texts, string key, string jurisdiction) =>
         jurisdiction == "QC" && texts.TryGetValue(key + "__QC", out var quebec) ? quebec : texts[key];
 
-    private static readonly string[] HomeKeys = ["HomeHeadline", "HomeLead", "HomeGetPolicies", "HomeGetSign", "HomeGetBinder", "HomeGetRecords", "HomeOffer"];
+    private static readonly string[] HomeKeys = ["HomeHeadline", "HomeLead", "HomeGetSign", "HomeGetPack", "HomeGetDates", "HomeOffer"];
     private static readonly string[] PortalKeys =
         ["PrPortalTitle", "PrPortalText", "PrPortalSourceCcohs", "PrPortalSourceWsib", "PrPortalAngleQuestion", "PrPortalAngle", "PrPortalOwnPolicyLink"];
 
@@ -80,8 +80,8 @@ public partial class HomeMessageTests
                 }
             }
         }
-        Assert.Contains("25", Shown(texts, "HomeGetPolicies", "QC"));   // Law 25 / Loi 25 on the Québec site
-        Assert.Contains(file.Contains(".fr.") ? "violence au travail" : "workplace violence", Shown(texts, "HomeGetPolicies", "ON"));
+        // Roadmap #111: the three benefits are the same in both provinces (legal checks 2026-12-17, benefit 3).
+        foreach (var key in new[] { "HomeHeadline", "HomeLead", "HomeGetSign", "HomeGetPack", "HomeGetDates" }) Assert.False(texts.ContainsKey(key + "__QC"), key);
     }
 
     [Fact]
@@ -172,5 +172,77 @@ public partial class HomeMessageTests
         // The Québec site keeps its own wording of the government column, without the Ontario portal.
         Assert.DoesNotContain("CCOHS", texts["CmpSignaturesGov__QC"]);
         Assert.DoesNotContain("CCHST", texts["CmpSignaturesGov__QC"]);
+    }
+    // Roadmap #111 (legal checks 2026-12-17, point 6): "proof" is never "proof of compliance", "legal proof" or "valid proof".
+    [GeneratedRegex(@"(preuves? de conformité|preuves? (légale|valide)s?|proofs? of compliance|(legal|valid) proofs?|proofs? (is|are) (legal|valid))", RegexOptions.IgnoreCase)]
+    private static partial Regex ProofClaim();
+
+    [Fact]
+    public void No_text_calls_our_proof_proof_of_compliance_or_legal_proof()
+    {
+        foreach (var file in new[] { "SharedResource.resx", "SharedResource.fr.resx" })
+            foreach (var (key, text) in Texts(file))
+                Assert.False(ProofClaim().IsMatch(text.Replace('\u00a0', ' ')), $"{file} {key}: {text}");
+        var pages = Directory.GetFiles(Path.Combine(Root(), "src", "Complice.Web", "Pages"), "*.cshtml", SearchOption.AllDirectories);
+        foreach (var page in pages) Assert.False(ProofClaim().IsMatch(File.ReadAllText(page)), $"{Path.GetFileName(page)} calls the proof legal or of compliance");
+    }
+
+    [Theory]
+    [InlineData("SharedResource.resx", "The proof that keeps up with your team", "Keep track of your HR obligations", "then the follow-up, month after month", "subcontractor documents with an expiry date are reminded before they expire")]
+    [InlineData("SharedResource.fr.resx", "La preuve qui avance avec votre équipe", "Gardez le fil de vos obligations RH", "puis le suivi, mois après mois", "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer")]
+    public void The_home_page_says_the_proof_that_keeps_up_with_the_team(string file, string headline, string keepTrack, string followUp, string dates)
+    {
+        var texts = Texts(file);
+        Assert.Equal(headline, texts["HomeHeadline"]);
+        Assert.Contains(followUp, texts["HomeLead"]);
+        Assert.Contains(keepTrack, texts["HomeLead"]);
+        Assert.Contains(dates, texts["HomeGetDates"]);
+        foreach (var jurisdiction in new[] { "ON", "QC" })
+        {
+            Assert.Contains(keepTrack.Replace("Keep", "keep").Replace("Gardez", "gardez"), Shown(texts, "HomeTitle", jurisdiction).Replace('\u00a0', ' '));
+            Assert.StartsWith(keepTrack, Shown(texts, "HomeDescription", jurisdiction));
+        }
+        // Never "everything that comes after" (a claim of completeness) nor "keep up with" (read as meeting the obligations).
+        foreach (var (key, text) in texts.Where(t => t.Key.StartsWith("Home")))
+        {
+            Assert.DoesNotContain("everything that comes after", text);
+            Assert.DoesNotContain("tout ce qui suit", text);
+            Assert.DoesNotContain("Keep up with your HR", text);
+        }
+        // The not-a-law-firm notice stays in the hero, under the call to action.
+        var page = WebFile("Pages", "Index.cshtml");
+        Assert.True(page.IndexOf("id=\"home-not-law-firm\"") > page.IndexOf("T[\"HomeHeadline\"]"));
+        Assert.True(page.IndexOf("id=\"home-not-law-firm\"") < page.IndexOf("</div>"));
+    }
+
+    [Theory]
+    [InlineData("SharedResource.resx", "The templates are the start. The proof is every month.", "The rest is up to you: making it known to each person and keeping a record", "the free CNESST templates")]
+    [InlineData("SharedResource.fr.resx", "Les modèles, c'est le début. La preuve, c'est tous les mois.", "La suite vous revient : le faire connaître à chaque personne et en garder la trace", "les modèles gratuits de la CNESST")]
+    public void The_pricing_page_says_why_a_monthly_price_with_each_province_its_own_last_sentence(string file, string slogan, string rest, string cnesst)
+    {
+        var texts = Texts(file);
+        string Plain(string key, string jurisdiction) => Shown(texts, key, jurisdiction).Replace('\u00a0', ' ');
+        Assert.Equal(slogan, texts["PrSlogan"]);
+        Assert.Contains(rest, Plain("PrWhyOnce", "ON"));
+        // The signature is our tool, not a duty the text puts on the employer (legal checks 2026-12-17, point 1).
+        Assert.DoesNotMatch(new Regex("getting each person to sign|faire signer chaque personne|refaire signer"), texts["PrWhyOnce"]);
+        Assert.Contains("{0}", texts["PrWhyCovers"]);
+        Assert.Contains(cnesst, Plain("PrWhyCovers", "QC"));
+        Assert.DoesNotContain("CNESST", Plain("PrWhyCovers", "ON"));
+        Assert.DoesNotMatch(new Regex("government|gouvernement|template|modèle", RegexOptions.IgnoreCase), Plain("PrWhyCovers", "ON"));
+        foreach (var key in new[] { "PrSlogan", "PrWhyTitle", "PrWhyOnceLead", "PrWhyOnce", "PrWhyMonthlyLead", "PrWhyMonthly", "PrWhyCovers" })
+            foreach (var jurisdiction in new[] { "ON", "QC" })
+            {
+                var text = Plain(key, jurisdiction);
+                Assert.DoesNotMatch(Forbidden(), text);
+                Assert.DoesNotContain(jurisdiction == "QC" ? "Ontario" : "Québec", text);
+            }
+        // No claim about what others do (point 11): the comparison is with a document bought once.
+        foreach (var (key, text) in texts)
+            Assert.DoesNotMatch(new Regex("Others give you the templates|d'autres vous les donnent", RegexOptions.IgnoreCase), text);
+
+        var page = WebFile("Pages", "Pricing.cshtml");
+        Assert.Contains("T[\"PrWhyCovers\", T[\"PriceOnePolicy\"]]", page);
+        Assert.True(page.IndexOf("id=\"why-monthly\"") > page.IndexOf("id=\"not-law-firm\""));   // under the plans and the notice
     }
 }

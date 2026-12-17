@@ -266,12 +266,14 @@ step('Sign-in page without sign-in providers', async () => {
 
 // Roadmap #91: the home page says what the owner gets, the starting price and the no-card trial, on both sites and
 // in both languages, each with its own province's policies; the "Try free" link opens a page that says "trial".
+const EN_HERO = 'The proof that keeps up with your team';
+const FR_HERO = 'La preuve qui avance avec votre équipe';
 step('Home page message and the free trial page', async () => {
   const sites = [
-    [visitor, 'Ontario', 'en', ['without an HR department', 'not a law firm', 'workplace violence', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec']],
-    [visitor, 'Ontario', 'fr', ['sans service RH', "cabinet d'avocats", 'violence au travail', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec']],
-    [quebecOwner.context, 'Québec', 'fr', ['sans service RH', "cabinet d'avocats", 'Loi 25', 'cahier PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'violence au travail']],
-    [quebecOwner.context, 'Québec', 'en', ['without an HR department', 'not a law firm', 'Law 25', 'PDF binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'workplace violence']],
+    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not a law firm', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
+    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", "cabinet d'avocats", 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
+    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", "cabinet d'avocats", 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
+    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not a law firm', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
   ];
   for (const [context, site, language, expected, absent] of sites) {
     const home = await open(context, `/${language}`);
@@ -279,7 +281,15 @@ step('Home page message and the free trial page', async () => {
     for (const text of expected) check(hero.includes(text), `the ${site} home page (${language}) does not say "${text}"`);
     for (const text of absent) check(!hero.includes(text), `the ${site} home page (${language}) says "${text}"`);
     check(!/\b(compliant|conforme|minutes?)\b/i.test(hero), `the ${site} home page (${language}) promises compliance or a setup time`);
-    check(await home.locator('#home-gets li').count() === 4, `the ${site} home page (${language}) does not list 4 things you get`);
+    check(await home.locator('#home-gets li').count() === 3, `the ${site} home page (${language}) does not list 3 things you get`);
+    // Roadmap #111: the hero title is the new message, and the not-a-law-firm notice is in the same hero.
+    check(squash(await home.locator('.hero h1').innerText()) === (language === 'en' ? EN_HERO : FR_HERO), `the ${site} home page (${language}) is not headed with the new message`);
+    check(await home.locator('.hero #home-not-law-firm').isVisible(), `the ${site} home page (${language}) does not show the not-a-law-firm notice in the hero`);
+    check(!/(preuves? de conformité|preuves? (légale|valide)|proofs? of compliance|(legal|valid) proof)/i.test(hero), `the ${site} home page (${language}) calls the proof legal or of compliance`);
+    const homeTitle = squash(await home.title());
+    check(homeTitle.includes(language === 'en' ? 'keep track of your HR obligations' : 'gardez le fil de vos obligations RH'), `the ${site} home page (${language}) title is "${homeTitle}"`);
+    const description = squash(await home.locator('meta[name=description]').getAttribute('content'));
+    check(description.startsWith(language === 'en' ? 'Keep track of your HR obligations' : 'Gardez le fil de vos obligations RH') && description.includes(site), `the ${site} home page (${language}) description is "${description}"`);
 
     const href = await home.locator('.hero a.btn-link[href*="/account/signin"]').getAttribute('href');
     check(href === `/${language}/account/signin?trial=true`, `the ${site} home page's trial link (${language}) goes to ${href}`);
@@ -951,6 +961,14 @@ step('Partner pages, pricing and Québec law updates', async () => {
       check(notLawFirm.includes(language === 'en' ? 'not a law firm' : "pas un cabinet d'avocats") && notLawFirm.includes(language === 'en' ? 'No guarantee of compliance' : 'Aucune garantie de conformité'),
         `the ${site} pricing page (${language}) does not say Complice is not a law firm next to the plans`);
       check(!text.includes(other), `the ${site} pricing page (${language}) names ${other}`);
+      // Roadmap #111: slogan 3 and "Why a monthly price?", whose last sentence names the CNESST templates on the Québec site only.
+      const slogan = squash(await pricing.locator('#pr-slogan').innerText());
+      check(slogan === (language === 'en' ? 'The templates are the start. The proof is every month.' : "Les modèles, c'est le début. La preuve, c'est tous les mois."), `the ${site} pricing page (${language}) slogan is "${slogan}"`);
+      const why = squash(await pricing.locator('#why-monthly').innerText());
+      check(why.includes(language === 'en' ? 'Why a monthly price?' : 'Pourquoi un prix par mois?') && why.includes(language === 'en' ? 'making it known to each person and keeping a record' : 'le faire connaître à chaque personne et en garder la trace') && /(\$\d+|\d+ \$)/.test(why),
+        `the ${site} pricing page (${language}) does not say why a monthly price`);
+      check(why.includes('CNESST') === (site === 'Québec'), `the ${site} pricing page (${language}) ${site === 'Québec' ? "does not name" : "names"} the CNESST templates`);
+      check(!/(proofs? of compliance|preuves? de conformité|getting each person to sign|faire signer chaque personne|others give you|d'autres vous les donnent)/i.test(text), `the ${site} pricing page (${language}) uses wording the legal checker removed`);
       check(!/Peninsula|BrightHR|Citation|PolicyPro|Employment Hero|Humi|Folks|Nethris|DocuSign|CFIB|FCEI/i.test(text), `the ${site} pricing page (${language}) names a product`);
       check(await pricing.locator('#compare table thead th').count() === 5, `the ${site} pricing table (${language}) does not have 5 kinds of tools`);
       check(await pricing.locator('#compare table tbody tr').count() >= 6, `the ${site} pricing table (${language}) has fewer than 6 rows`);

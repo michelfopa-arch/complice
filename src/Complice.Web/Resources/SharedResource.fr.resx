@@ -5862,16 +5862,16 @@
     <value>Le lien et l'ensemble imprimé commencent par la page de la CNESST sur les droits au travail (information à lire).</value>
   </data>
   <data name="HomeTitle" xml:space="preserve">
-    <value>Complice Ontario : vos obligations RH, même sans service RH</value>
+    <value>Complice Ontario : gardez le fil de vos obligations RH, même sans service RH</value>
   </data>
   <data name="HomeTitle__QC" xml:space="preserve">
-    <value>Complice Québec : vos obligations RH, même sans service RH</value>
+    <value>Complice Québec : gardez le fil de vos obligations RH, même sans service RH</value>
   </data>
   <data name="HomeDescription" xml:space="preserve">
-    <value>Pour les petites entreprises sans service RH : les règles du travail de l&apos;Ontario qui peuvent s&apos;appliquer, vos politiques et la preuve signée. De l&apos;information et des outils, pas des conseils juridiques.</value>
+    <value>Gardez le fil de vos obligations RH, même sans service RH : règles de l&apos;Ontario qui peuvent s&apos;appliquer, politiques, signatures. Aucun conseil juridique.</value>
   </data>
   <data name="HomeDescription__QC" xml:space="preserve">
-    <value>Pour les petites entreprises sans service RH : les règles du travail du Québec qui peuvent s&apos;appliquer, vos politiques et la preuve signée. De l&apos;information et des outils, pas des conseils juridiques.</value>
+    <value>Gardez le fil de vos obligations RH, même sans service RH : règles du Québec qui peuvent s&apos;appliquer, politiques, signatures. Aucun conseil juridique.</value>
   </data>
   <data name="AdminSupportTitle" xml:space="preserve">
     <value>Assistance</value>
@@ -6855,25 +6855,43 @@
     <value>Ou une politique à la fois :</value>
   </data>
   <data name="HomeHeadline" xml:space="preserve">
-    <value>Gardez le fil de vos obligations RH, même sans service RH</value>
-  </data>
-  <data name="HomeGetPolicies" xml:space="preserve">
-    <value>Politiques sur le harcèlement au travail, sur la violence au travail, et de santé et de sécurité : remplies à partir de vos réponses</value>
-  </data>
-  <data name="HomeGetPolicies__QC" xml:space="preserve">
-    <value>Politique contre le harcèlement, plan d&apos;action ou programme de prévention, politique de la Loi 25 : remplis à partir de vos réponses</value>
+    <value>La preuve qui avance avec votre équipe</value>
   </data>
   <data name="HomeGetSign" xml:space="preserve">
-    <value>Votre personnel signe sur son téléphone à partir d&apos;un lien : sans compte ni mot de passe</value>
+    <value>Votre personnel signe sur son téléphone, à partir d&apos;un lien et sans compte. Quand un texte change, seules les personnes touchées signent de nouveau.</value>
   </data>
-  <data name="HomeGetBinder" xml:space="preserve">
-    <value>La preuve de chaque signature, réunie dans un seul cahier PDF</value>
+  <data name="HomeGetPack" xml:space="preserve">
+    <value>Chaque nouvelle personne reçoit sa trousse d&apos;accueil : l&apos;information à remettre et les politiques à signer, avec son échéance.</value>
+  </data>
+  <data name="HomeGetDates" xml:space="preserve">
+    <value>Les certificats de formation à renouveler et les documents de vos sous-traitants qui ont une date d&apos;expiration vous sont rappelés avant d&apos;expirer, et tout se retrouve dans un seul cahier de preuves PDF.</value>
+  </data>
+  <data name="PrSlogan" xml:space="preserve">
+    <value>Les modèles, c&apos;est le début. La preuve, c&apos;est tous les mois.</value>
+  </data>
+  <data name="PrWhyTitle" xml:space="preserve">
+    <value>Pourquoi un prix par mois?</value>
+  </data>
+  <data name="PrWhyOnceLead" xml:space="preserve">
+    <value>Un document acheté une fois</value>
+  </data>
+  <data name="PrWhyOnce" xml:space="preserve">
+    <value>vous donne le texte. La suite vous revient : le faire connaître à chaque personne et en garder la trace, recommencer à chaque embauche, le faire connaître de nouveau quand il change, surveiller les dates de renouvellement.</value>
+  </data>
+  <data name="PrWhyMonthlyLead" xml:space="preserve">
+    <value>Complice, chaque mois,</value>
+  </data>
+  <data name="PrWhyMonthly" xml:space="preserve">
+    <value>fait ce travail avec vous : les signatures par lien, la trousse de chaque nouvelle personne, une nouvelle signature des seules personnes touchées quand un modèle change, les rappels avant l&apos;expiration d&apos;un certificat de formation, et le cahier de preuves prêt à imprimer.</value>
+  </data>
+  <data name="PrWhyCovers" xml:space="preserve">
+    <value>Votre équipe change, les textes changent, les certificats expirent : c&apos;est ce que le prix mensuel couvre. Si vous avez seulement besoin du texte, l&apos;achat d&apos;une politique à {0} vous convient peut-être mieux.</value>
+  </data>
+  <data name="PrWhyCovers__QC" xml:space="preserve">
+    <value>Votre équipe change, les textes changent, les certificats expirent : c&apos;est ce que le prix mensuel couvre. Si vous avez seulement besoin du texte, l&apos;achat d&apos;une politique à {0} ou les modèles gratuits de la CNESST vous conviennent peut-être mieux.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>Pour les petites entreprises sans service RH : vos documents RH, les signatures de votre équipe et la preuve, au même endroit, pour voir ce qui est fait et ce qui reste à faire.</value>
-  </data>
-  <data name="HomeGetRecords" xml:space="preserve">
-    <value>Formations du personnel, affiches et documents des sous-traitants, avec leurs dates et des rappels</value>
+    <value>Pour les petites entreprises sans service RH : vos politiques remplies à partir de vos réponses, puis le suivi, mois après mois. Gardez le fil de vos obligations RH.</value>
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>
