@@ -1617,6 +1617,9 @@ step('Send all unsigned policies to everyone from Signatures by person', async (
 
   for (const from of ['/en/app/policies', '/en/app/employees', '/en/app/policydocument/harassment_policy'])
     check(await (await open(owner.context, from)).locator('[data-send-all] a[href*="/app/signatures"]').count() === 1, `${from} has no "Send all unsigned policies" button`);
+  // The double-click guard skips links stored (whole seconds) up to about a second before the page was shown; on a fast
+  // machine Sam's new-hire email can fall in that second. An owner who checks Sam again does so seconds later at least.
+  await new Promise(resolve => setTimeout(resolve, 2000));
   const list = await open(owner.context, '/en/app/policies');
   await Promise.all([list.waitForURL(/\/app\/signatures/), list.locator('[data-send-all] a').click()]);
   await list.waitForLoadState('load');
