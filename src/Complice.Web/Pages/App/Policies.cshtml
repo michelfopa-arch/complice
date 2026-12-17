@@ -62,26 +62,26 @@
                     <div class="small mt-1">
                         @if (policy.AdoptedOn is { } adoptedOn)
                         {
-                            <span class="badge text-bg-success">@T["PolicyAdoptedOn", adoptedOn.ToLongText(), policy.AdoptedVersionLabel!]</span>
+                            <span class="badge text-wrap text-start text-bg-success">@T["PolicyAdoptedOn", adoptedOn.ToLongText(), policy.AdoptedVersionLabel!]</span>
                             @if (policy.IsOutdated)
                             {
-                                <span class="badge text-bg-warning ms-1">@T["PolicyOutdated", policy.CurrentVersionLabel]</span>
+                                <span class="badge text-wrap text-start text-bg-warning ms-1">@T["PolicyOutdated", policy.CurrentVersionLabel]</span>
                             }
                             else if (policy.NextPublishedOn is { } nextOn)
                             {
-                                <span class="badge text-bg-light border ms-1">@T["PolicyComing", policy.NextVersionLabel!, nextOn.ToLongText()]</span>
+                                <span class="badge text-wrap text-start text-bg-light border ms-1">@T["PolicyComing", policy.NextVersionLabel!, nextOn.ToLongText()]</span>
                             }
                             @if (policy.NamesChanged)
                             {
                                 @* Roadmap #87: key people saved after this adoption say something else. Nothing is re-adopted by itself. *@
                                 <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode"
-                                   class="badge text-bg-info ms-1 text-decoration-none" data-names-changed="@policy.TemplateCode">@T["PolicyNamesChanged"]</a>
+                                   class="badge text-wrap text-start text-bg-info ms-1 text-decoration-none" data-names-changed="@policy.TemplateCode">@T["PolicyNamesChanged"]</a>
                             }
                         }
                         @* Quality round 1 (UI): no "Not adopted" badge on each card; its button already says "Fill in and adopt". *@
                         @if (policy.BoughtUpdatesUntil is { } boughtUntil)
                         {
-                            <span class="badge text-bg-light border ms-1">@T["PolicyBought", OntarioClock.FromUtc(boughtUntil).ToLongText()]</span>
+                            <span class="badge text-wrap text-start text-bg-light border ms-1">@T["PolicyBought", OntarioClock.FromUtc(boughtUntil).ToLongText()]</span>
                         }
                     </div>
                     @if (policy.AdoptedOn is not null && policy.AdoptedPublishedOn is { } adoptedPublishedOn)

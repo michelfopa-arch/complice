@@ -34,7 +34,7 @@
       "labelEn": "How to reach them",
       "labelFr": "Comment la joindre",
       "hintEn": "An email address or a phone number. It will be published with the policy.",
-      "hintFr": "Une adresse courriel ou un numéro de téléphone. Ce renseignement sera publié avec la politique.",
+      "hintFr": "Une adresse courriel ou un numéro de téléphone. Il sera publié avec la politique.",
       "required": true,
       "maxLength": 200,
       "translatable": false
