@@ -20,6 +20,8 @@
 <div class="row justify-content-center">
     <div class="col-xl-10">
         <h1 class="h3 mb-2">@T["PrTitle"]</h1>
+        @* Roadmap #111: slogan 3 on the pricing page only, next to the block below and the NotLawFirm notice (legal checks 2026-12-17). *@
+        <p class="lead fw-semibold mb-1" id="pr-slogan">@T["PrSlogan"]</p>
         <p class="lead fs-6">@T["PrIntro"]</p>
 
         <section class="row g-3 mt-1" aria-label="@T["PrPlansLabel"]">
@@ -48,6 +50,15 @@
         <p>
             <a class="btn text-white bg-brand d-print-none" asp-page="/Account/SignIn" asp-route-culture="@culture" asp-route-returnUrl="@start" asp-route-trial="true">@T["PrStart", PlanInfo.TrialDays]</a>
         </p>
+
+        @* Roadmap #111: why a monthly price, compared only with our own one-time purchase and, on the Québec site, the CNESST
+           templates (PrWhyCovers__QC); no competitor, no rival price, the signature never presented as a legal duty. *@
+        <section class="mt-4" id="why-monthly" aria-labelledby="why-monthly-title">
+            <h2 id="why-monthly-title" class="h5">@T["PrWhyTitle"]</h2>
+            <p><strong>@T["PrWhyOnceLead"]</strong> @T["PrWhyOnce"]</p>
+            <p><strong>@T["PrWhyMonthlyLead"]</strong> @T["PrWhyMonthly"]</p>
+            <p class="mb-0">@T["PrWhyCovers", T["PriceOnePolicy"]]</p>
+        </section>
 
         <section class="mt-4 border rounded p-4 bg-white border-brand" id="no-contract" aria-labelledby="no-contract-title">
             <h2 id="no-contract-title" class="h5">@T["PrNoContractTitle"]</h2>

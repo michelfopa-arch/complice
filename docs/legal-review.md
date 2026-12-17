@@ -61,6 +61,18 @@ a claim about competitors.
     give you the templates once" is a claim about what competitors do. Keep it internal; the public lines above say
     "a document bought once" instead.
 
+**Applied (developer, roadmap #111, 2026-12-16): to check on the live pages.** Home and pricing, both sites and
+languages, with every correction above (1, 2 with the Ontario sentence ending after "one policy for {0}", 4, 5, 9; no
+point 11 sentence). Page title « Complice Québec : gardez le fil de vos obligations RH, même sans service RH » (and
+Ontario, and EN "keep track of"); search description "Keep track of your HR obligations, even without an HR department:
+Québec workplace rules that may apply, your policies, signatures. Not legal advice." / « [...] : règles du Québec qui
+peuvent s'appliquer, politiques, signatures. Aucun conseil juridique. » (160-character limit: "Information and tools"
+shortened to "Not legal advice" / « Aucun conseil juridique » there only). Benefit 3 reads "Training certificates to renew
+and subcontractor documents with an expiry date are reminded before they expire, and it all goes into one PDF proof
+binder." The pricing meta description and slogan 3 in ads are unchanged (no ad text in the app). A unit test now fails
+if any text says "preuve de conformité", "preuve légale/valide", "proof of compliance" or "legal/valid proof".
+**Check:** the shortened notice in the search descriptions; NotLawFirm on the same screen as the hero (under the button).
+
 ### B. Loi 27 and businesses under 20 workers: what the official text says
 
 **Verified** (read on 2026-12-16):
