@@ -1,19 +1,39 @@
-@model string
+@model Complice.Core.Policies.TemplateVersion
 @inject Complice.Core.Rules.ObligationData Obligations
 @* Owner decision 2026-12-15 (no lawyer, ever): every template shown to the owner says it is a model to review and
    adapt, information and not legal advice, with no guarantee of compliance, next to the official sources of the rule
-   it answers. The model is the template's obligation code. Not shown to employees (signing pages). *@
+   it answers. Not shown to employees (signing pages).
+   Legal review 2026-12-17 (m-03): where the template's text comes from is said here, to the owner only, not inside the
+   policy: the official model whose structure it follows, or, with no model, the official sources it is written from
+   and the date of the version (the "no model" claim is true at that date). *@
 @{
     var culture = Cultures.Current(Context);
-    IReadOnlyList<Complice.Core.Rules.ObligationSource> sources = string.IsNullOrEmpty(Model)
+    var jurisdiction = RequestJurisdiction.Get(Context);
+    var colon = culture == "fr" ? "\u00A0:" : ":";
+    IReadOnlyList<Complice.Core.Rules.ObligationSource> sources = string.IsNullOrEmpty(Model.ObligationCode)
         ? []
-        : (await Obligations.PublicListAsync(RequestJurisdiction.Get(Context))).FirstOrDefault(o => o.ObligationCode == Model)?.Sources ?? [];
+        : (await Obligations.PublicListAsync(jurisdiction)).FirstOrDefault(o => o.ObligationCode == Model.ObligationCode)?.Sources ?? [];
+    var provenance = Model.IsOwn ? null : Complice.Core.Policies.TemplateProvenance.For(jurisdiction, Model.TemplateCode);
 }
 <div class="alert alert-info small d-print-none" data-template-notice>
     <p class="mb-0 fw-semibold">@T["TemplateNotice"]</p>
+    @if (provenance?.Model is { } officialModel)
+    {
+        <p class="mb-0 mt-1" data-template-provenance="model">@T["TemplateProvenanceModel"]@colon
+            <a href="@officialModel.Url(culture)" target="_blank" rel="noopener">@officialModel.Title(culture)</a>. @T["TemplateProvenanceModelUse"]</p>
+    }
+    else if (provenance is { Sources.Count: > 0 })
+    {
+        <p class="mb-0 mt-1" data-template-provenance="sources">@T["TemplateProvenanceNoModel", Model.PublishedOn.ToLongText(culture)]
+            @for (var i = 0; i < provenance.Sources.Count; i++)
+            {
+                <a href="@provenance.Sources[i].Url(culture)" target="_blank" rel="noopener">@provenance.Sources[i].Title(culture)</a>@(i < provenance.Sources.Count - 1 ? " · " : "")
+            }
+        </p>
+    }
     @if (sources.Count > 0)
     {
-        <p class="mb-0 mt-1" data-template-sources>@T["PublicSourcesTitle"]@(culture == "fr" ? " :" : ":")
+        <p class="mb-0 mt-1" data-template-sources>@T["PublicSourcesTitle"]@colon
             @for (var i = 0; i < sources.Count; i++)
             {
                 <a href="@sources[i].Url(culture)" target="_blank" rel="noopener">@sources[i].Title(culture)</a>@(i < sources.Count - 1 ? " · " : "")

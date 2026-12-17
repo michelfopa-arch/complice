@@ -70,7 +70,7 @@
     </div>
 
     <div class="col-lg-5">
-        <partial name="_TemplateNotice" model="to.ObligationCode" />
+        <partial name="_TemplateNotice" model="to" />
         <form method="post" class="border rounded p-3 bg-light">
             <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
             @if (plan.MissingFields.Count > 0)

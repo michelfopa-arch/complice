@@ -1,0 +1,75 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Legal review 2026-12-17 (QA wording items, m-03): the note on where the text comes from (official model, or our text from official sources) moved out of the policy text, to the owner's screen and the binder notes; no attribution is required inside the policy (reuse terms read 2026-12-16). The English text keeps the line saying it is an unofficial translation and that the French text is the reference. Second designated person: hint reworded from the CNESST aide page (read 2026-12-17), no accountant suggested; the field is optional (the CNESST says « une ou plusieurs personnes »; Director decision 2026-12-17): the sentences naming that person are left out when it is empty. Started from version 2026.3.",
+  "template": "harassment_policy",
+  "versionLabel": "2026.4",
+  "publishedOn": "2026-12-17",
+  "changeSummaryEn": "The note on where the text comes from is no longer in the policy: it is shown on your screen and in your binder. The rules in the policy are the same. The second designated person is now optional.",
+  "changeSummaryFr": "La note sur la provenance du texte n'est plus dans la politique : elle s'affiche à votre écran et dans votre registre. Les règles de la politique sont les mêmes. La deuxième personne désignée est maintenant facultative.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Designated person who receives complaints (name)",
+      "labelFr": "Personne désignée pour recevoir les plaintes (nom)",
+      "hintEn": "Usually the owner or the manager. They must be trained to receive and handle complaints.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire. Elle doit être formée pour recevoir et prendre en charge les plaintes.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "alternate_name",
+      "sortOrder": 30,
+      "labelEn": "Second designated person, if the first is involved (name)",
+      "labelFr": "Deuxième personne désignée, si la première est visée (nom)",
+      "hintEn": "The person who receives complaints and reports if the first is involved. The CNESST recommends designating people whose credibility and independence are established within the business (our translation). The choice is yours.",
+      "hintFr": "La personne qui reçoit les plaintes et les signalements si la première est visée. La CNESST recommande « de désigner des personnes dont la crédibilité et l'indépendance sont établies à l'intérieur de l'entreprise ». Le choix vous revient.",
+      "required": false,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "alternate_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": false,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 50,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adoptée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 60,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

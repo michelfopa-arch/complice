@@ -1,0 +1,55 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Legal review 2026-12-17 (QA wording items, m-03): the note on where the text comes from (official model, or our text from official sources) moved out of the policy text, to the owner's screen and the binder notes; no attribution is required inside the policy (reuse terms read 2026-12-16). Added at the end a reference to the section of the Act the template already cites in its sources. Started from version 2026.3.",
+  "template": "disconnect_policy",
+  "versionLabel": "2026.4",
+  "publishedOn": "2026-12-17",
+  "changeSummaryEn": "The note on where the text comes from is no longer in the policy: it is shown on your screen and in your binder. The rules in the policy are the same.",
+  "changeSummaryFr": "La note sur la provenance du texte n'est plus dans la politique : elle s'affiche à votre écran et dans votre registre. Les règles de la politique sont les mêmes.",
+  "fields": [
+    {
+      "code": "contact_name",
+      "sortOrder": 10,
+      "labelEn": "Who answers questions about the policy (name)",
+      "labelFr": "Personne qui répond aux questions sur la politique (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "contact_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 30,
+      "labelEn": "Approved by (name)",
+      "labelFr": "Approuvée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

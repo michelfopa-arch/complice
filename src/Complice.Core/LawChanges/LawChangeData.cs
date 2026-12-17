@@ -43,8 +43,8 @@ public sealed class LawChangeData(SqlConnectionFactory connections)
         return (rule, conditions, sources);
     }
 
-    /// <summary>Checks against what is already published. A change that is already in the database (built and published
-    /// before) is checked against the versions other than itself.</summary>
+    /// <summary>Checks against what is already published. A template version already in the database (built and
+    /// published before) is not checked again: newer versions published since would otherwise fail it.</summary>
     public async Task<IReadOnlyList<string>> CheckAsync(LawChange change, CancellationToken cancellationToken = default)
     {
         var errors = new List<string>();
@@ -61,7 +61,9 @@ public sealed class LawChangeData(SqlConnectionFactory connections)
                 errors.Add($"there is no template \"{change.Template}\" in {change.Jurisdiction}. A new template is added in Seed/TemplatesOntario.sql.");
                 return errors;
             }
-            var others = versions.Where(v => v.VersionLabel != change.VersionLabel).ToList();
+            // A version already published was checked when it was added: a later version beside it is no error.
+            if (versions.Any(v => v.VersionLabel == change.VersionLabel)) return errors;
+            var others = versions.ToList();
             if (others.Any(v => CompareLabels(v.VersionLabel, change.VersionLabel!) >= 0))
                 errors.Add($"versionLabel {change.VersionLabel} must come after {string.Join(", ", others.Select(v => v.VersionLabel))}.");
             if (change.PublishedOn is { } on && others.Any(v => DateOnly.FromDateTime(v.PublishedOn) > on))

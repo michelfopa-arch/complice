@@ -61,7 +61,7 @@ else
         </form>
     </div>
     <div class="col-lg-8">
-        <partial name="_TemplateNotice" model="template.ObligationCode" />
+        <partial name="_TemplateNotice" model="template" />
         @* Simplify review 2026-12-16 (change 5): on a phone the whole policy folds under "See the whole policy" (page.js),
            so Adopt is seen next to the fields; a preview asked for opens unfolded. *@
         <details class="policy-preview" open data-fold-on-phone="@(Model.PreviewIn is null ? "true" : "false")">

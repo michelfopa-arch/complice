@@ -53,8 +53,10 @@ public sealed record BinderObligationRow(
 /// <param name="Signed">When the employee signed, or the "not signed" text.</param>
 public sealed record BinderSignatureRow(string Employee, bool IsSigned, string Signed);
 
+/// <param name="SourceNote">Legal review 2026-12-17 (m-03): where the template's text comes from (the official model it
+/// follows, or the official sources it is written from), printed under the adoption line, never inside the policy text.</param>
 public sealed record BinderPolicy(
-    string Title, string AdoptedLine, IReadOnlyList<DocumentBlock> Blocks, IReadOnlyList<BinderSignatureRow> Signatures);
+    string Title, string AdoptedLine, IReadOnlyList<DocumentBlock> Blocks, IReadOnlyList<BinderSignatureRow> Signatures, string? SourceNote = null);
 
 /// <param name="IsOk">False when the training is missing or expired, which prints in red.</param>
 public sealed record BinderTrainingRow(string Employee, bool IsOk, string StateText, string? Completed, string? Expires, string? Provider);
@@ -389,7 +391,8 @@ public static class BinderDocument
     private static void Policy(ColumnDescriptor column, BinderPolicy policy, BinderLabels labels)
     {
         column.Item().Text(policy.Title).FontSize(16).Bold();
-        column.Item().PaddingBottom(10).Text(policy.AdoptedLine).FontSize(9).FontColor(Muted);
+        column.Item().PaddingBottom(policy.SourceNote is null ? 10 : 2).Text(policy.AdoptedLine).FontSize(9).FontColor(Muted);
+        if (policy.SourceNote is { } sourceNote) column.Item().PaddingBottom(10).Text(sourceNote).FontSize(8).FontColor(Muted);
 
         foreach (var block in policy.Blocks)
         {

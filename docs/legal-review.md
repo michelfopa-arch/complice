@@ -96,6 +96,30 @@ are pinned by hash (GovernmentModelTests), so template changes go in new version
    - EN "Welcome to {0}. Here is information for your first days and our policies to read and sign."
    - FR « Bienvenue chez {0}. Voici de l'information pour vos premiers jours et nos politiques à lire et à signer. »
 
+**Applied (pre-pilot fixes C, developer, 2026-12-17).** Your wording, unchanged, in:
+- Items 1 and 2: new template versions 2026.4 (published 2026-12-17) of all 9 templates, folders
+  src/Complice.Database/LawChanges/2026-12-17-template-*-2026.4 (QC privacy went from 2026.2 to 2026.4, the same label
+  as the others). Bodies: the "Our text…" / « Notre texte… » and "Based on the structure…" / « Texte fondé… » lines
+  removed; the QC English line "Unofficial English translation…" kept. Earlier versions are unchanged (2026.3 and QC
+  privacy 2026.2 now pinned by hash too). No other word of the policies changed.
+- Reference line added only where the template's own source line already cited the section: ON disconnecting (ESA
+  s. 21.1.2), ON monitoring (ESA s. 41.1.1), QC privacy (P-39.1 art. 3.1 et 3.2). Not added to QC harassment (sources
+  cite LNT 81.19 only, not 81.18 à 81.20, and the LNT was not read), the QC prevention program and action plan (LSST
+  cited with no section) and the three ON OHSA templates (their own source line named a model, not a section). To read.
+- Owner's screen: Pages/Shared/_TemplateNotice.cshtml, a line after `TemplateNotice` from a per-template value
+  (src/Complice.Core/Policies/TemplateProvenance.cs, the titles and links the 2026.3 bodies gave): (b) for the 4 model
+  templates, (c) with the version's date and its sources linked for the 5 others. Not printed, not on signing pages.
+- Binder: under each adopted template's "adopted by" line, « Suit la structure du modèle officiel : … » / « Rédigé à
+  partir des sources officielles : … » (EN likewise), title and address, outside the policy text.
+- Second person hint (QC and ON 2026.4, `alternate_name`): your wording. Director decision: QC `alternate_name` and
+  `alternate_title` optional; when empty, the sentence naming that person and their Annexe 2 signature line are left
+  out (template lines starting with "?? ", TemplateRenderer). ON stays required.
+- Item 3: `InviteEmailIntroOwner`(/`__QC`) with "practice (email)" or the email alone (Team.cshtml.cs, accountant
+  handover only); `InviteEmailIntro`(/`__QC`); `AccDescription`(/`__QC`). Item 4: `PackEmailIntro` EN and FR.
+- To read: the (c) screen line says "No government model existed when this template was written (December 17, 2026)",
+  the 2026.4 date; the model check itself was made 2026-12-16. Recheck when the CNESST publishes its prevention
+  program form.
+
 ## 2026-12-17 pilot certificate (#107)
 
 New conditions added to docs/marketing/pilot-terms.md (EN and FR) the same day, from Clio's certificate text

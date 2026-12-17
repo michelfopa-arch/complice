@@ -28,6 +28,14 @@ public class BinderModel(
     public static string? NoteText(IStringLocalizer t, string? note) =>
         AdoptionNote.TemplateVersion(note) is { } version ? t["TemplateVersionLabel", version].Value : note;
 
+    /// <summary>Legal review 2026-12-17 (m-03): the binder's note on where a template's text comes from, outside the
+    /// policy text; null for a business's own policy.</summary>
+    public static string? SourceNote(IStringLocalizer t, string jurisdiction, TemplateVersion version, string culture) =>
+        version.IsOwn || TemplateProvenance.For(jurisdiction, version.TemplateCode) is not { } provenance ? null
+        : provenance.HasModel ? t["BinderProvenanceModel", provenance.Listed(culture)].Value
+        : provenance.Sources.Count > 0 ? t["BinderProvenanceSources", provenance.Listed(culture)].Value
+        : null;
+
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
         if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
@@ -86,7 +94,8 @@ public class BinderModel(
                 Complice.Core.Policies.SignatureLines.ForPrint(
                     PolicyText.Render(version, adopted.Values, adopted.LegalName, adopted.AdoptedOn, culture),
                     SignatureProof.Signers(signed), signer => SignatureProof.LineText(t, signer, culture)),
-                signatures));
+                signatures,
+                SourceNote(t, profile.JurisdictionCode, version, culture)));
         }
 
         var trainingSections = (await training.ForTenantAsync(tenantId, profile.JurisdictionCode, today, cancellationToken)).Courses

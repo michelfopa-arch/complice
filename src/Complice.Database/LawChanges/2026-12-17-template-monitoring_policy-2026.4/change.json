@@ -1,0 +1,88 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Legal review 2026-12-17 (QA wording items, m-03): the note on where the text comes from (official model, or our text from official sources) moved out of the policy text, to the owner's screen and the binder notes; no attribution is required inside the policy (reuse terms read 2026-12-16). Added at the end a reference to the section of the Act the template already cites in its sources. Started from version 2026.3.",
+  "template": "monitoring_policy",
+  "versionLabel": "2026.4",
+  "publishedOn": "2026-12-17",
+  "changeSummaryEn": "The note on where the text comes from is no longer in the policy: it is shown on your screen and in your binder. The rules in the policy are the same.",
+  "changeSummaryFr": "La note sur la provenance du texte n'est plus dans la politique : elle s'affiche à votre écran et dans votre registre. Les règles de la politique sont les mêmes.",
+  "fields": [
+    {
+      "code": "methods",
+      "sortOrder": 10,
+      "labelEn": "How you monitor employees electronically",
+      "labelFr": "Comment vous surveillez électroniquement le personnel",
+      "hintEn": "For example: security cameras at the entrance and cash; door access cards; GPS in company vehicles; software logging use of company computers and email. If none, write: We do not electronically monitor our employees.",
+      "hintFr": "Par exemple : caméras à l'entrée et à la caisse; cartes d'accès; GPS dans les véhicules; logiciel qui enregistre l'utilisation des ordinateurs et des courriels. Sinon, écrivez : Nous ne surveillons pas électroniquement notre personnel.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "circumstances",
+      "sortOrder": 20,
+      "labelEn": "When you monitor",
+      "labelFr": "Quand vous surveillez",
+      "hintEn": "For example: cameras record at all times; GPS is on during shifts; email is reviewed only to investigate a complaint. If you do not monitor, write: Not applicable.",
+      "hintFr": "Par exemple : les caméras enregistrent en tout temps; le GPS est actif pendant les quarts; les courriels ne sont consultés que pour enquêter sur une plainte. Sinon, écrivez : Sans objet.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "purposes",
+      "sortOrder": 30,
+      "labelEn": "Why you monitor and how you may use the information",
+      "labelFr": "Pourquoi vous surveillez et comment vous pouvez utiliser les renseignements",
+      "hintEn": "For example: safety of staff and customers, preventing theft, investigating incidents or complaints, and discipline if misconduct is found. If you do not monitor, write: Not applicable.",
+      "hintFr": "Par exemple : sécurité du personnel et de la clientèle, prévention du vol, enquêtes sur des incidents ou des plaintes, et mesures disciplinaires en cas d'inconduite. Sinon, écrivez : Sans objet.",
+      "required": true,
+      "maxLength": 800,
+      "translatable": true
+    },
+    {
+      "code": "contact_name",
+      "sortOrder": 40,
+      "labelEn": "Who answers questions about the policy (name)",
+      "labelFr": "Personne qui répond aux questions sur la politique (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "contact_title",
+      "sortOrder": 50,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 60,
+      "labelEn": "Approved by (name)",
+      "labelFr": "Approuvée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 70,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

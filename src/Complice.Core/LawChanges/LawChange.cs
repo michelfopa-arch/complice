@@ -41,6 +41,10 @@ public sealed record LawChange
     public static readonly string[] BuiltInPlaceholders =
         [TemplateRenderer.BusinessNameField, TemplateRenderer.AdoptedOnField, TemplateRenderer.PreparedOnField];
 
+    /// <summary>The line of a Québec English template saying which version governs (legal review 2026-12-17, m-03).</summary>
+    public const string UnofficialEnglishLine =
+        "Unofficial English translation for information. The French version is the one given to staff and is the reference text.";
+
     public static readonly string[] Categories =
         ["policy", "posting", "training", "committee", "safety", "registration", "pay", "accessibility", "hiring", "language", "privacy"];   // as CK_Obligation_Category
 
@@ -129,7 +133,8 @@ public sealed record LawChange
             Need(BodyEn.Length > 0 && BodyFr.Length > 0, "body.en.md and body.fr.md must both have the text.");
             errors.AddRange(CheckFields());
             errors.AddRange(CheckPlaceholders());
-            var (en, fr) = (Shape(BodyEn), Shape(BodyFr));
+            // A Québec English text has one line the French has no reason to have: it is an unofficial translation.
+            var (en, fr) = (Shape(string.Join('\n', BodyEn.Split('\n').Where(l => l.Trim() != UnofficialEnglishLine))), Shape(BodyFr));
             Need(en == fr, $"the English and French texts differ in shape (English: {en}; French: {fr}): a heading or list item is missing in one language.");
         }
         else if (Kind == RuleKind)
