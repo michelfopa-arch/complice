@@ -266,8 +266,15 @@ if ($BingCname) {
 # Apex TXT: keep every value already in the zone (the MS= value of Microsoft 365, Azure email ownership, SPF, Google)
 # and add this run's. A new SPF value replaces the old one, since a domain may publish only one SPF record.
 if ($apexTxt.Count -gt 0) {
-    $existingTxt = @(Invoke-AzQuiet network dns record-set txt show --resource-group $rg --zone-name $Domain --name "@" `
-        --query "txtRecords[].join('', value)" -o json --only-show-errors | ConvertFrom-AzJsonList)
+    # Read the whole record set, not a --query: the Azure CLI renamed "txtRecords" to "TXTRecords" and a query on the
+    # old name returned nothing, so on 2026-12-17 (and once before) the values below replaced every existing one.
+    $apexSet = Invoke-AzQuiet network dns record-set txt show --resource-group $rg --zone-name $Domain --name "@" `
+        -o json --only-show-errors | ConvertFrom-AzJsonList
+    # PowerShell property names ignore case, so this reads "TXTRecords" and the older "txtRecords" alike.
+    $existingTxt = @(@($apexSet.TXTRecords) | Where-Object { $_ } | ForEach-Object { ($_.value -join '') } | Select-Object -Unique)
+    if ($apexSet -and $existingTxt.Count -eq 0) {
+        throw "The apex TXT record set of $Domain exists but its values could not be read: nothing is replaced. Check 'az network dns record-set txt show' output."
+    }
     $newHasSpf = [bool]($apexTxt | Where-Object { $_ -like "v=spf1*" })
     $merged = New-Object System.Collections.Generic.List[string]
     foreach ($value in @($existingTxt) + @($apexTxt)) {
