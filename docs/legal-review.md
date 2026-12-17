@@ -3,6 +3,15 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 pre-pilot fixes A: to read
+
+- A person's title typed only in English now shows as « responsable » inside French policy text (e.g. « À titre de
+  responsable de … »). Check it reads correctly in the harassment and prevention templates.
+- Neutral French wording in proofs and pages: « Date d'adoption », « Signature enregistrée le … », « Adoption
+  enregistrée. Affichez ce document là où le personnel peut le voir. »
+- Renderer change (one period after a name ending with "."; one-line "- " answers as list items): older adoptions are
+  shown with the new rules; before the pilots only test data is affected.
+
 ## 2026-12-17 QA wording items
 
 Legal checker (not a lawyer, no legal opinion), from docs/qa/qa-report-prepilot-2026-12-17.md. Read today: CNESST « Aide
