@@ -4,8 +4,8 @@
   "slugFr": "programme-de-prevention-ou-plan-d-action",
   "group": "policies",
   "order": 5,
-  "updated": "2026-12-13",
-  "next": { "page": "/Tools/WhichRules" },
+  "updated": "2026-12-16",
+  "next": { "page": "/Obligations/Detail", "slug": "prevention-action-plan" },
   "obligations": ["prevention_action_plan", "prevention_program"],
   "sources": [
     { "en": "CNESST: Prevention and participation mechanisms in establishments", "fr": "CNESST : Mécanismes de prévention et de participation en établissement", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/mecanismes-prevention-participation-etablissement" },
@@ -13,9 +13,9 @@
     { "en": "Québec: New prevention regulation from October 1, 2025", "fr": "Québec : un nouveau règlement favorisant la prévention dès le 1er octobre 2025", "url": "https://www.quebec.ca/nouvelles/actualites/details/loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-un-nouveau-reglement-favorisant-la-prevention-des-le-1er-octobre-2025-66137" }
   ],
   "en": {
-    "title": "Prevention program or action plan: which one in Québec?",
-    "description": "Since October 1, 2025, a Québec establishment with 19 workers or fewer needs a health and safety action plan, and one with 20 or more needs a prevention program.",
-    "answer": "It depends on the number of workers in the establishment. With 19 or fewer, have a written action plan, prepared with a health and safety liaison officer. With 20 or more, have a written prevention program, a health and safety committee and a representative chosen by the workers.",
+    "title": "Québec prevention program or health and safety action plan: which one? Example and template",
+    "description": "Health and safety action plan (19 workers or fewer) or prevention program (20 or more): which one Québec requires, what goes in it, and a template.",
+    "answer": "Since October 1, 2025, one of the two is required, depending on the number of workers in the establishment. With 19 or fewer, have a written action plan, prepared with a health and safety liaison officer. With 20 or more, have a written prevention program, a health and safety committee and a representative chosen by the workers. The steps below give an example of what goes in it, and Complice includes a template for each.",
     "who": [
       "Every Québec employer, by establishment, since October 1, 2025.",
       "Both cover psychosocial risks, and your harassment policy is part of them."
@@ -27,13 +27,13 @@
       "Add training, inspections, protective equipment and, for a program, health monitoring and first aid.",
       "Update it every year, or sooner when the work changes."
     ],
-    "nextText": "Answer a few questions to see the Québec rules that may apply to your business.",
-    "nextButton": "See which rules apply"
+    "nextText": "Complice includes a health and safety action plan template, and a prevention program template for establishments of 20 or more, ready to fill in French and English.",
+    "nextButton": "See the action plan template"
   },
   "fr": {
-    "title": "Programme de prévention ou plan d'action : lequel au Québec?",
-    "description": "Depuis le 1er octobre 2025, un établissement québécois de 19 travailleuses et travailleurs ou moins doit avoir un plan d'action en santé et en sécurité, et un de 20 ou plus, un programme de prévention.",
-    "answer": "Cela dépend du nombre de travailleuses et travailleurs de l'établissement. Avec 19 ou moins, ayez un plan d'action écrit, préparé avec une agente ou un agent de liaison en santé et en sécurité. Avec 20 ou plus, ayez un programme de prévention écrit, un comité de santé et de sécurité et une représentante ou un représentant en santé et en sécurité désigné par les travailleuses et travailleurs.",
+    "title": "Programme de prévention ou plan d'action SST au Québec : lequel? Exemple et modèle",
+    "description": "Plan d'action SST (19 travailleuses et travailleurs ou moins) ou programme de prévention (20 ou plus) : lequel est obligatoire, son contenu et un modèle.",
+    "answer": "Depuis le 1er octobre 2025, l'un des deux est obligatoire, selon le nombre de travailleuses et travailleurs de l'établissement. Avec 19 ou moins, ayez un plan d'action écrit, préparé avec une agente ou un agent de liaison en santé et en sécurité. Avec 20 ou plus, ayez un programme de prévention écrit, un comité de santé et de sécurité et une représentante ou un représentant en santé et en sécurité désigné par les travailleuses et travailleurs. Les étapes ci-dessous donnent un exemple de contenu, et Complice inclut un modèle de chacun.",
     "who": [
       "Tout employeur québécois, par établissement, depuis le 1er octobre 2025.",
       "Les deux couvrent les risques psychosociaux, et votre politique contre le harcèlement en fait partie."
@@ -45,7 +45,7 @@
       "Ajoutez la formation, les inspections, les équipements de protection et, pour un programme, la surveillance de la santé et les premiers secours.",
       "Mettez-le à jour chaque année, ou plus tôt quand le travail change."
     ],
-    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui peuvent s'appliquer à votre entreprise.",
-    "nextButton": "Voir les règles qui s'appliquent"
+    "nextText": "Complice inclut un modèle de plan d'action en santé et en sécurité, et un modèle de programme de prévention pour les établissements de 20 ou plus, prêts à remplir en français et en anglais.",
+    "nextButton": "Voir le modèle de plan d'action"
   }
 }
