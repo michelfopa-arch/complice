@@ -26,7 +26,9 @@ public class BilingualAnswerTests
     {
         var values = Answers(("signed_by_title:en", "Owner"), ("signed_by_title:fr", " "));
 
-        Assert.Equal("Owner", PolicyValues.Answer(values, "signed_by_title", "fr"));
+        // QA pre-pilot m-04: a person's title is the exception: the French text says « responsable », not "de Owner".
+        Assert.Equal(PolicyValues.FrenchTitleFallback, PolicyValues.Answer(values, "signed_by_title", "fr"));
+        Assert.Equal("Owner", PolicyValues.Answer(Answers(("workplace:en", "Owner")), "workplace", "fr"));
         Assert.True(PolicyValues.HasAnswer(values, "signed_by_title"));
         Assert.Equal([Title], PolicyValues.Untranslated([Title, Name], values, "fr"));
         Assert.Empty(PolicyValues.Untranslated([Title, Name], values, "en"));

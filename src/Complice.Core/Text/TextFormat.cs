@@ -8,7 +8,7 @@ namespace Complice.Core.Text;
 /// <item>Plurals: "{0} {0:plural:day|days} left" writes "1 day left" and "3 days left". French uses the singular below
 /// 2 ("0 jour", "1,5 semaine"), English only for exactly 1. The count can be a number or a number written as text.</item>
 /// <item>No double period: a value that ends with "." (a business named "Côté &amp; Fils inc.") put where the text has
-/// "{0}." loses its own period, so the sentence ends with one.</item>
+/// "{0}." loses its own period there, so the sentence ends with one; a use of "{0}" not followed by a period keeps it.</item>
 /// </list>
 /// </summary>
 public static class TextFormat
@@ -17,28 +17,19 @@ public static class TextFormat
 
     public static string Format(string format, object?[] arguments, CultureInfo culture, CultureInfo language)
     {
-        var values = (object?[])arguments.Clone();
-        for (var i = 0; i < values.Length; i++)
+        var values = new List<object?>(arguments);
+        for (var i = 0; i < arguments.Length; i++)
         {
-            if (values[i] is string text && text.EndsWith('.')
-                && EveryUseEndsASentence(format, i))
-                values[i] = text[..^1];
+            // QA pre-pilot M-02: each use is looked at on its own. "Contact {0}. Complice sends this email for {0};"
+            // gives "Contact Café Belle-Rive inc. Complice sends this email for Café Belle-Rive inc.;": the use followed
+            // by a period takes the name without its own, the other use keeps it.
+            if (arguments[i] is not string { Length: > 1 } text || !text.EndsWith('.')) continue;
+            var blank = "{" + i.ToString(CultureInfo.InvariantCulture) + "}.";
+            if (!format.Contains(blank, StringComparison.Ordinal)) continue;
+            format = format.Replace(blank, "{" + values.Count.ToString(CultureInfo.InvariantCulture) + "}.", StringComparison.Ordinal);
+            values.Add(text[..^1]);
         }
-        return string.Format(new Formatter(culture, language), format, values);
-    }
-
-    /// <summary>True when "{i}" appears and every time it is followed by a period.</summary>
-    private static bool EveryUseEndsASentence(string format, int index)
-    {
-        var blank = "{" + index.ToString(CultureInfo.InvariantCulture) + "}";
-        var uses = 0;
-        for (var at = format.IndexOf(blank, StringComparison.Ordinal); at >= 0; at = format.IndexOf(blank, at + 1, StringComparison.Ordinal))
-        {
-            uses++;
-            var next = at + blank.Length;
-            if (next >= format.Length || format[next] != '.') return false;
-        }
-        return uses > 0;
+        return string.Format(new Formatter(culture, language), format, values.ToArray());
     }
 
     /// <summary>True when <paramref name="count"/> takes the singular in <paramref name="language"/>.</summary>

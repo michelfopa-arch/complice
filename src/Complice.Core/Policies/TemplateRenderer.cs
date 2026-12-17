@@ -42,10 +42,11 @@ public static partial class TemplateRenderer
             var line = raw.TrimEnd('\r').Trim();
             if (line.Length == 0) continue;
 
-            // A blank alone on its line whose answer has several lines (a list of risks, of measures) gives one block
-            // a line: "- " starts a list item, anything else is a paragraph. An answer never makes a heading.
+            // A blank alone on its line gives one block a line of its answer (a list of risks, of measures): "- " starts
+            // a list item, anything else is a paragraph. An answer never makes a heading. QA pre-pilot m-01: an answer of
+            // one line that starts with "- " is a list item too, as the form's hint and its examples suggest.
             if (SoleBlank().Match(line) is { Success: true } sole
-                && values.GetValueOrDefault(sole.Groups[1].Value)?.Trim() is { } answer && answer.Contains('\n'))
+                && values.GetValueOrDefault(sole.Groups[1].Value)?.Trim() is { Length: > 0 } answer)
             {
                 foreach (var part in answer.Split('\n').Select(p => p.TrimEnd('\r').Trim()).Where(p => p.Length > 0))
                 {
@@ -92,6 +93,11 @@ public static partial class TemplateRenderer
 
             var field = match.Groups[1].Value;
             var value = values.GetValueOrDefault(field)?.Trim();
+            // QA pre-pilot M-02 (QA-011 for the policy texts): an answer that ends with "." (a business named "Maple
+            // Hardware Ltd.", a title "Dir. gén.") put where the text has "{{field}}." loses its own period: one, not two.
+            var end = match.Index + match.Length;
+            if (value is { Length: > 1 } && value.EndsWith('.') && end < text.Length && text[end] == '.')
+                value = value[..^1];
             segments.Add(string.IsNullOrEmpty(value)
                 ? new TextSegment(missing(field), IsField: true, IsMissing: true)
                 : new TextSegment(value, IsField: true));

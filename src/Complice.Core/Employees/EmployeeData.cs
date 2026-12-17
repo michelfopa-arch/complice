@@ -194,6 +194,22 @@ public sealed record PersonToSign(
 
     /// <summary>The policies they have to sign, in the list's order.</summary>
     public IReadOnlyList<PendingPolicyTitle> Policies { get; init; } = [];
+
+    /// <summary>When the newest of the policies they have to sign was adopted (QA pre-pilot M-01).</summary>
+    public DateTime? NewestPolicyUtc { get; init; }
+
+    /// <summary>
+    /// QA pre-pilot M-01: something they have to sign was adopted (or adopted again) after the last link Complice emailed
+    /// them, so that email did not list it: a new email is not the same email twice. False when never emailed.
+    /// </summary>
+    public bool HasNewSinceLastEmail => LastEmailedUtc is { } emailed && NewestPolicyUtc is { } newest && newest > emailed;
+
+    /// <summary>
+    /// "Signatures by person" starts this person unchecked: emailed within the last <paramref name="recentHours"/> hours,
+    /// and nothing to sign was adopted since, so the email would be the same (QA pre-pilot M-01).
+    /// </summary>
+    public bool EmailedRecentlyWithNothingNew(DateTime nowUtc, int recentHours) =>
+        LastEmailedUtc is { } emailed && emailed > nowUtc.AddHours(-recentHours) && !HasNewSinceLastEmail;
 }
 
 /// <summary>A policy one person still has to sign, with its title in each language.</summary>

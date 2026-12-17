@@ -2890,6 +2890,98 @@ step('Quality loop round 3: set-up opens the first policy, add and send in one s
   check(!(await sheet.locator('body').innerText()).includes('Complice'), 'the printed sign-off sheet names Complice');
 });
 
+// Pre-pilot fixes A (QA pre-pilot M-01, M-02, m-01, m-02): a Québec business whose name ends with "inc." adopts the
+// harassment policy and sends it to Alex and Chloé. Later the same day it adopts the action plan: both start checked on
+// "Signatures par personne" (the plan was not in their email) and one click sends both the new email. Right after, both
+// start unchecked, and a send with nobody checked is a neutral note, not a green "Envoyé à 0 personne". The plan says
+// « Adoption enregistrée », a one-line "- " answer prints as a list item, and no text or email has "inc..".
+const m01Owner = { email: `e2e-check-m01-${suffix}@example.com` };
+const m01People = [
+  { name: 'Alex Tremblay', email: `e2e-check-m01-alex-${suffix}@example.com` },
+  { name: 'Chloé Gagnon', email: `e2e-check-m01-chloe-${suffix}@example.com` },
+];
+step('Pre-pilot fixes A: a policy adopted later the same day is sent to everyone (Québec, French)', async () => {
+  m01Owner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  const page = await signIn(m01Owner, 'fr');
+  await setUpBusiness(page, `E2E check Café Belle-Rive ${suffix} inc.`, 'fr');
+  async function adopt(code, multiLine) {
+    const form = await open(m01Owner.context, `/fr/app/policy/${code}`);
+    for (const box of await form.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all()) {
+      if (!(await box.isVisible()) || await box.inputValue()) continue;
+      await box.fill(await box.evaluate(b => b.tagName === 'TEXTAREA') ? multiLine : 'Valeur de test');
+    }
+    await submit(form, '#policy-form button[formaction*="handler=Adopt"]');
+    check(form.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${form.url()}`);
+    return form;
+  }
+
+  // Policy A, emailed to both.
+  const first = await adopt('harassment_policy', '- Plancher glissant\n- Charges lourdes');
+  const quick = '[data-just-adopted] form[data-quick-add]';
+  await first.fill(`${quick} #FullName`, m01People[0].name);
+  await first.fill(`${quick} #Email`, m01People[0].email);
+  let before = Date.now();
+  await submit(first, `${quick} button[type=submit]`);
+  check((await expectAlert(first)).includes('Envoyé à 1 personne'), 'the first send is not confirmed');
+  const staff = await open(m01Owner.context, '/fr/app/employees');
+  await staff.fill('form[action*="handler=Add"] #FullName', m01People[1].name);
+  await staff.fill('form[action*="handler=Add"] #Email', m01People[1].email);
+  await submit(staff, 'form[action*="handler=Add"] button[type=submit]');
+  const ids = {};
+  for (const person of m01People) {
+    const row = (await open(m01Owner.context, '/fr/app/signatures')).locator('[data-person]', { hasText: person.name });
+    ids[person.name] = await row.getAttribute('data-person');
+  }
+  const [alex, chloe] = m01People.map(p => ids[p.name]);
+  await sleep(2000);
+  let signatures = await open(m01Owner.context, '/fr/app/signatures');
+  check(!(await signatures.isChecked(`#send-${alex}`)), 'Alex, emailed this policy minutes ago, starts checked');
+  check(await signatures.isChecked(`#send-${chloe}`), 'Chloé, never emailed, starts unchecked');
+  await submit(signatures, '#send-form button[type=submit]');
+  check((await expectAlert(signatures)).includes('Envoyé à 1 personne'), 'Chloé was not sent the first policy');
+  for (const person of m01People) {
+    const mail = await mailTo(person.email, before, /\/fr\/sign\//);
+    check(!/inc\.\./.test(mail), `the email to ${person.name} has "inc.." after the business name`);
+  }
+
+  // Later the same day: the action plan (masculine), with one-line "- " answers.
+  const plan = await adopt('prevention_action_plan', '- Coupures : gants, priorité haute');
+  const planText = squash(await plan.locator('main').innerText());
+  check(planText.includes('Adoption enregistrée.') && !planText.includes('Politique adoptée'), 'the adopted action plan still reads « Politique adoptée »');
+  const items = (await plan.locator('.policy-document li').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim());
+  check(items.includes('Coupures : gants, priorité haute'), 'a one-line "- " answer is not a list item');
+  check(!(await plan.locator('.policy-document').innerText()).includes('- Coupures'), 'a one-line answer keeps its dash in the plan');
+  check(!(await plan.locator('.policy-document').innerText()).includes('inc..'), 'the plan has "inc.." after the business name');
+
+  await sleep(2000);
+  signatures = await open(m01Owner.context, '/fr/app/signatures');
+  for (const id of [alex, chloe]) {
+    check(await signatures.isChecked(`#send-${id}`), `person ${id}, emailed before the plan was adopted, starts unchecked`);
+    check(await signatures.locator(`#person-${id} [data-last-emailed][data-new-since]`).count() === 1, `person ${id} does not say something new is to sign`);
+  }
+  before = Date.now();
+  await submit(signatures, '#send-form button[type=submit]');
+  const sent = await expectAlert(signatures);
+  check(sent.startsWith('Envoyé à 2 personnes'), `the send of the plan reads "${sent}"`);
+  for (const person of m01People) {
+    const mail = await mailTo(person.email, before, /\/fr\/sign\//);
+    check(!/nous vous rappelons/i.test(mail), `the email to ${person.name} for the new plan is worded as a reminder`);
+  }
+
+  // Both were just emailed with nothing new since: unchecked, and sending nobody is a neutral note.
+  await sleep(2000);
+  signatures = await open(m01Owner.context, '/fr/app/signatures');
+  check(!(await signatures.isChecked(`#send-${alex}`)) && !(await signatures.isChecked(`#send-${chloe}`)), 'people just emailed start checked again');
+  before = Date.now();
+  await submit(signatures, '#send-form button[type=submit]');
+  check(await signatures.locator('.alert-success').count() === 0, 'sending to nobody shows a green success');
+  const note = await expectAlert(signatures, 'info');
+  check(note.startsWith('Aucun courriel n\'a été envoyé.') && note.includes('Alex Tremblay') && note.includes('24 heures'),
+    `the note after sending to nobody reads "${note}"`);
+  await sleep(1500);
+  check(mailsTo(m01People[0].email, before) + mailsTo(m01People[1].email, before) === 0, 'sending with nobody checked emailed someone');
+});
+
 // Owner report (quality round 3, Director decision): on both sites the signed-in header names the business (the
 // Account button's label on a laptop, a muted line cut with an ellipsis on a phone); "Business profile" is the Account
 // menu's first item; the profile page says so, and saving goes back to the page it was opened from.

@@ -29,8 +29,11 @@ public class SignaturesModel(
     Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "SignaturesByPersonMessage";
+    /// <summary>Set when the message says nothing was sent: shown as a neutral note, not a green success (QA pre-pilot M-01).</summary>
+    public const string MessageNeutralKey = "SignaturesByPersonMessageNeutral";
 
-    /// <summary>People emailed within this many hours start unchecked, with the date shown.</summary>
+    /// <summary>People emailed within this many hours start unchecked, with the date shown, unless something to sign was
+    /// adopted since that email (QA pre-pilot M-01): then the new email is not the same one twice.</summary>
     public const int RecentHours = 24;
 
     /// <summary>Without the time the page was shown, people emailed in the last this many seconds are skipped.</summary>
@@ -68,7 +71,10 @@ public class SignaturesModel(
     public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
 
-    public bool IsRecent(PersonToSign person) => person.LastEmailedUtc is { } sent && sent > DateTime.UtcNow.AddHours(-RecentHours);
+    /// <summary>Starts unchecked: emailed in the last <see cref="RecentHours"/> hours with nothing new to sign since.</summary>
+    public bool IsRecent(PersonToSign person) => person.EmailedRecentlyWithNothingNew(DateTime.UtcNow, RecentHours);
+    /// <summary>The message after a send or a reminder is a neutral note (nothing was sent), not a success.</summary>
+    public bool MessageIsNeutral { get; private set; }
 
     public IEnumerable<PersonToSign> WithEmail => People.Where(p => p.Email is not null);
     public IEnumerable<PersonToSign> WithoutEmail => People.Where(p => p.Email is null);
@@ -77,6 +83,7 @@ public class SignaturesModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         Message = TempData[MessageKey] as string;
+        MessageIsNeutral = TempData[MessageNeutralKey] is true;
         return Page();
     }
 
@@ -85,20 +92,21 @@ public class SignaturesModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         var chosen = Send.ToHashSet();
+        // Who was left out and why, from the page as it was before this send (QA pre-pilot M-01).
+        var notChosen = WithEmail.Where(p => !chosen.Contains(p.EmployeeId)).ToList();
+        var recent = notChosen.Where(IsRecent).Select(p => p.FullName).ToList();
+        var chosenNames = WithEmail.Where(p => chosen.Contains(p.EmployeeId)).Select(p => p.FullName).ToList();
         if (await EmailAsync(chosen, SigningEmailKind.Request, cancellationToken) is not { } queued) return PlanRequired();
-        TempData[MessageKey] = SentMessage(t, queued, WithoutEmail.Count());
+        var outcome = SendOutcome.Of(queued, WithoutEmail.Count(), recent, chosenNames);
+        TempData[MessageKey] = string.Join(" ", outcome.Sentences.Select(s => t[s.Key, s.Arguments].Value));
+        if (outcome.NothingSent) TempData[MessageNeutralKey] = true;
         return RedirectToPage(new { culture = Culture, from = FromDashboard ? "dashboard" : null });
     }
 
-    /// <summary>What "Signatures by person" says after a send: how many were emailed, what comes next, who has no address.</summary>
-    public static string SentMessage(IStringLocalizer t, int queued, int noEmail)
-    {
-        var message = t["SendAllSent", queued].Value;
-        // Quality round 1 (UI): after the last set-up step, what happens next.
-        if (queued > 0) message += " " + t["SendAllNext"].Value;
-        if (noEmail > 0) message += " " + t["SendAllNoEmail", noEmail].Value;
-        return message;
-    }
+    /// <summary>What "Signatures by person" says after a send that emailed someone: how many, what comes next (quality
+    /// round 1), who has no address.</summary>
+    public static string SentMessage(IStringLocalizer t, int queued, int noEmail) =>
+        string.Join(" ", SendOutcome.Of(queued, noEmail, [], []).Sentences.Select(s => t[s.Key, s.Arguments].Value));
 
     /// <summary>"Remind" on one person (slice G): emails them a new link for everything they have to sign, worded as a
     /// reminder. It counts as a link the owner emailed, so the automatic reminders start again from it.</summary>
@@ -108,6 +116,7 @@ public class SignaturesModel(
         if (WithEmail.FirstOrDefault(p => p.EmployeeId == EmployeeId) is not { } person) return RedirectToPage(new { culture = Culture });
         if (await EmailAsync(new HashSet<int> { person.EmployeeId }, SigningEmailKind.Reminder, cancellationToken) is not { } queued) return PlanRequired();
         TempData[MessageKey] = queued > 0 ? t["PersonRemindSent", person.FullName].Value : t["PersonRemindSkipped", person.FullName].Value;
+        if (queued == 0) TempData[MessageNeutralKey] = true;
         return RedirectToPage(null, null, new { culture = Culture }, $"person-{person.EmployeeId}");
     }
 

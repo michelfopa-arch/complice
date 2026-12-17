@@ -65,7 +65,11 @@ public class QualityRound1Tests
         var page = Web("Pages", "App", "Signatures.cshtml");
         Assert.Contains("data-back-dashboard", page);
         Assert.DoesNotContain("← @T[\"PoliciesTitle\"]", page);
-        Assert.Contains("if (queued > 0) message += \" \" + t[\"SendAllNext\"].Value;", Web("Pages", "App", "Signatures.cshtml.cs"));
+        // QA pre-pilot M-01: the sentences come from SendOutcome; "what comes next" only once someone was emailed.
+        Assert.Contains("SendOutcome.Of(", Web("Pages", "App", "Signatures.cshtml.cs"));
+        var outcome = Complice.Core.Employees.SendOutcome.Of(1, 0, [], []);
+        Assert.Equal(["SendAllSent", "SendAllNext"], outcome.Sentences.Select(s => s.Key));
+        Assert.DoesNotContain(Complice.Core.Employees.SendOutcome.Of(0, 0, [], []).Sentences, s => s.Key == "SendAllNext");
         Assert.Equal("Each signature will show here and on the dashboard.", English["SendAllNext"]);
         Assert.Equal("Chaque signature s'affichera ici et au tableau de bord.", French["SendAllNext"]);
     }

@@ -99,7 +99,8 @@
 }
 @if (Model.Message is { } message)
 {
-    <div class="alert alert-success" role="status">@message</div>
+    @* QA pre-pilot M-01: nothing sent is a neutral note that says who was skipped and why, never a green success. *@
+    <div class="alert @(Model.MessageIsNeutral ? "alert-info" : "alert-success")" role="status" data-send-outcome="@(Model.MessageIsNeutral ? "none" : "sent")">@message</div>
 }
 
 @if (Model.People.Count == 0)
@@ -135,7 +136,8 @@ else
                         <div class="small text-muted ms-4">
                             @if (person.LastEmailedUtc is { } sent)
                             {
-                                <span data-last-emailed>@T[recent ? "PersonEmailedRecently" : "PersonEmailedOn", OntarioClock.FromUtc(sent).ToLongText()]</span>
+                                @* QA pre-pilot M-01: a policy adopted since that email is new to them, so they start checked. *@
+                                <span data-last-emailed data-new-since="@(person.HasNewSinceLastEmail && !recent ? "true" : null)">@T[recent ? "PersonEmailedRecently" : person.HasNewSinceLastEmail ? "PersonEmailedNewSince" : "PersonEmailedOn", OntarioClock.FromUtc(sent).ToLongText()]</span>
                             }
                             @if (person.Reminders > 0 && person.LastRemindedUtc is { } reminded)
                             {

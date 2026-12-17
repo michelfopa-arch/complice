@@ -55,6 +55,11 @@
     {
         <div class="form-text" id="@Id(shownKey)-hint">@hint</div>
     }
+    @* QA pre-pilot m-04: a title with no French wording shows a neutral French word in the French text: say so. *@
+    @if (PolicyValues.FrenchTitleMissing(field, Model.Values))
+    {
+        <div class="form-text text-warning-emphasis" data-french-title-missing="@field.FieldCode">@T["TitleFrenchMissing"]</div>
+    }
     @if (field.IsTranslatable)
     {
         <details class="mt-1" open="@open" data-other-language="@other">
