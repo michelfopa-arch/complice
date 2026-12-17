@@ -227,18 +227,22 @@ public static class BinderDocument
                     header.Cell().Element(HeaderCell).Text(title).FontSize(8).Bold().FontColor(Muted);
                 }
             });
+            // QA pre-pilot PP-10: a row is never split over a page break (its category went to the next page): each cell
+            // is shown whole, so a row that does not fit moves to the next page.
             foreach (var row in content.Obligations)
             {
-                table.Cell().Element(Cell).Column(cell =>
+                table.Cell().Element(WholeCell).Column(cell =>
                 {
                     cell.Item().Text(row.Title).SemiBold();
                     cell.Item().Text(row.Category).FontSize(8).FontColor(Muted);
                 });
-                table.Cell().Element(Cell).Text(row.StatusText).FontSize(9).SemiBold().FontColor(StatusColour(row.Status));
-                table.Cell().Element(Cell).Text(row.Completed ?? "—").FontSize(9);
-                table.Cell().Element(Cell).Text(row.NextReview ?? "—").FontSize(9);
-                table.Cell().Element(Cell).Text(row.Note ?? "").FontSize(9).FontColor(Muted);
+                table.Cell().Element(WholeCell).Text(row.StatusText).FontSize(9).SemiBold().FontColor(StatusColour(row.Status));
+                table.Cell().Element(WholeCell).Text(row.Completed ?? "—").FontSize(9);
+                table.Cell().Element(WholeCell).Text(row.NextReview ?? "—").FontSize(9);
+                table.Cell().Element(WholeCell).Text(row.Note ?? "").FontSize(9).FontColor(Muted);
             }
+
+            static IContainer WholeCell(IContainer container) => Cell(container).ShowEntire();
         });
     }
 

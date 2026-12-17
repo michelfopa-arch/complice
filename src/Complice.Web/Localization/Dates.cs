@@ -15,4 +15,9 @@ public static class Dates
     public static string ToLongText(this DateOnly date) => date.ToDateTime(TimeOnly.MinValue).ToLongText();
 
     public static string ToLongText(this DateOnly date, string culture) => date.ToDateTime(TimeOnly.MinValue).ToLongText(culture);
+
+    /// <summary>A clock time in the current language: "15:55" in English, "15 h 55" in French (QA pre-pilot PP-07: one
+    /// Québec form on every page, as the proof documents write it).</summary>
+    public static string ToTimeText(this DateTime time) =>
+        CultureInfo.CurrentCulture.TwoLetterISOLanguageName == "fr" ? $"{time.Hour}\u00A0h\u00A0{time:mm}" : time.ToString("HH:mm", CultureInfo.InvariantCulture);
 }

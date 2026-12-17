@@ -21,6 +21,11 @@
 {
     <div class="alert alert-success">@message</div>
 }
+@if (Model.Renamed)
+{
+    @* QA pre-pilot m-08: after a rename, nothing changes in the adopted policies; how to update one, once. *@
+    <div class="alert alert-info small" role="note" data-renamed-note>@T["BusinessRenamedPolicies"]</div>
+}
 @* Roadmap #87: the people named in the policies, asked once. Change 6: once a policy is adopted (the first policy's
    form asks for them, and key people are filled from it). *@
 @if (anyAdopted)

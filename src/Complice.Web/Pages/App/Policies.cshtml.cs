@@ -19,6 +19,8 @@ public class PoliciesModel(PolicyData policies, BillingData billing, Complice.Co
     /// <summary>Who has anything to sign, for "Send all unsigned policies" (roadmap #87).</summary>
     public SendAllSummary SendAll { get; private set; } = new(0, 0);
     public string? Message { get; private set; }
+    /// <summary>QA pre-pilot m-08: the business was just renamed; said here once.</summary>
+    public bool Renamed { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
     /// <summary>Quality loop round 2 (UI): "?start=true", from the checklist and the trial welcome email. Before any
@@ -43,6 +45,7 @@ public class PoliciesModel(PolicyData policies, BillingData billing, Complice.Co
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         if (HasPaidFeatures) SendAll = SendAllSummary.Of(await employees.PeopleToSignAsync(tenantId, cancellationToken));
         Message = TempData[MessageKey] as string;
+        Renamed = TempData[BusinessModel.RenamedKey] is true;
         return Page();
     }
 }

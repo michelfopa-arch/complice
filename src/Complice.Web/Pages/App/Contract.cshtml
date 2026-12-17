@@ -5,7 +5,7 @@
     var contract = Model.Contract!;
     var culture = Model.Culture;
     ViewData["Title"] = contract.Title;
-    string When(DateTime utc) => T["ContractWhen", OntarioClock.FromUtc(utc).ToLongText(), OntarioClock.FromUtc(utc).ToString("HH:mm")].Value;
+    string When(DateTime utc) => T["ContractWhen", OntarioClock.FromUtc(utc).ToLongText(), OntarioClock.FromUtc(utc).ToTimeText()].Value;
 }
 
 <p class="small mb-2"><a asp-page="/App/Contracts" asp-route-culture="@culture">@T["ContractsBack"]</a></p>

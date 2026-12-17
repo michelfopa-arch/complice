@@ -45,7 +45,7 @@ else
                                 @* Roadmap #93: the certificate (everything recorded), the exact text, and the person's own receipt. *@
                                 <div class="d-flex flex-wrap gap-2 mt-1" data-proof-links>
                                     <a asp-page-handler="Certificate" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" target="_blank" data-certificate><icon name="file-earmark-text" />@T["ProofCertificateLink"]</a>
-                                    <a asp-page-handler="SignedText" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" data-signed-text>@T["ProofTextLink"]</a>
+                                    <a asp-page-handler="SignedText" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" data-signed-text>@T[policy.IsPdf ? "ProofFileLink" : "ProofTextLink"]</a>
                                     <a asp-page-handler="Receipt" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" asp-route-ack="@signature.AcknowledgmentId" asp-route-paper="@signature.PaperSignatureId" target="_blank" data-receipt>@T["ProofReceiptLink"]</a>
                                 </div>
                             }
@@ -210,7 +210,15 @@ else
             }
             else if (Model.ToSign.Count > 0)
             {
-                <a asp-page="/App/Signatures" asp-route-culture="@Model.Culture" asp-fragment="person-@Model.Id" class="btn btn-sm text-white bg-brand" data-send-for-signature><icon name="send" />@T["ChecklistGo_sign"]</a>
+                @* QA pre-pilot m-05: the button sends, in one click, as the hint says (it used to open Signatures by person). *@
+                <form method="post" asp-page-handler="Send" asp-route-culture="@Model.Culture" asp-route-id="@Model.Id" class="d-inline" data-send-for-signature-form>
+                    <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
+                    <button type="submit" class="btn btn-sm text-white bg-brand" data-send-for-signature><icon name="send" />@T["ChecklistGo_sign"]</button>
+                </form>
+            }
+            @if (Model.SendMessage is { } sendMessage)
+            {
+                <div class="alert alert-success small mt-2 mb-0" role="status" data-send-result>@sendMessage</div>
             }
         }
     </section>

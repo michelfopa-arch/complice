@@ -195,6 +195,7 @@ public sealed partial class PolicyData
             AdoptedPolicyId = p.AdoptedPolicyId,
             AdoptedOn = p.AdoptedOn,
             IsOwn = true,
+            IsPdf = p.IsPdf,
         });
         return templates.Concat(own).ToList();
     }

@@ -9,7 +9,7 @@
     string SignedAt(DateTime utc)
     {
         var local = OntarioClock.FromUtc(utc);
-        return T["SignSignedAt", local.ToLongText(), local.ToString("HH:mm")].Value;
+        return T["SignSignedAt", local.ToLongText(), local.ToTimeText()].Value;
     }
 
     // Roadmap #93: the employee downloads their own receipt (what they signed, when, the exact text), while the link is valid.
@@ -133,7 +133,7 @@
                             <li>@policy.Title(culture) <span class="small">(@SignedAt(policy.SignedUtc!.Value))</span>
                                 @if (Model.CanDownloadReceipt)
                                 {
-                                    <span class="small">· <a href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@policy.AdoptedPolicyId" data-receipt-text>@T["SignReceiptText"]</a></span>
+                                    <span class="small">· <a href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@policy.AdoptedPolicyId" data-receipt-text>@T[policy.Pdf is null ? "SignReceiptText" : "SignReceiptPdf"]</a></span>
                                 }
                             </li>
                         }

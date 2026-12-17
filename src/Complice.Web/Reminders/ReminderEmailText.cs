@@ -49,6 +49,10 @@ public static class ReminderEmailText
             Add("ReminderNewHires", digest.NewHires.Select(h =>
                 (t[h.DueOn < OntarioClock.Today ? "ReminderNewHireLateItem" : "ReminderNewHireItem",
                     h.FullName, t["NewHireStep_" + h.StepCode].Value, h.DueOn.ToLongText()].Value, $"{app}/employee/{h.EmployeeId}")));
+            // QA pre-pilot m-06: subcontractor documents expired or ending within 30 days, as on the dashboard.
+            Add("ReminderSubcontractors", digest.SubcontractorDocs.Select(d =>
+                (t[d.Expired ? "ReminderSubDocExpiredItem" : "ReminderSubDocItem",
+                    d.ContractorName, SubcontractorReminderText.DocName(t, d.DocTypeCode, d.Label), d.ExpiresOn.ToLongText()].Value, $"{app}/subcontractors")));
             Add("ReminderComplaints", digest.Complaints.Where(c => c.NextDueOn is not null).Select(c =>
                 (t[(c.IsLate(OntarioClock.Today) ? "ReminderComplaintLate_" : "ReminderComplaint_") + c.NextStep, c.Reference, c.NextDueOn!.Value.ToLongText()].Value,
                     $"{app}/complaints")));

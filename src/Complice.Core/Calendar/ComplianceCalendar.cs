@@ -21,12 +21,22 @@ public enum CalendarItemKind
     TrainingExpires,
     /// <summary>An employee's training certificate has ended and was not renewed.</summary>
     TrainingExpired,
+    /// <summary>A subcontractor's document ends on that day (QA pre-pilot m-06).</summary>
+    SubcontractorDocExpires,
+    /// <summary>A subcontractor's latest document has ended and no newer one is on file.</summary>
+    SubcontractorDocExpired,
 }
 
 /// <param name="Key">Makes the event unique when one obligation has several on a day (one per employee for a training).</param>
 public sealed record CalendarItem(DateOnly Date, CalendarItemKind Kind, string ObligationCode, string TitleEn, string TitleFr, string? Key = null)
 {
     public bool IsTraining => Kind is CalendarItemKind.TrainingExpires or CalendarItemKind.TrainingExpired;
+    public bool IsSubcontractor => Kind is CalendarItemKind.SubcontractorDocExpires or CalendarItemKind.SubcontractorDocExpired;
+    /// <summary>An end date (a training certificate or a subcontractor document), not a due date.</summary>
+    public bool IsEnd => IsTraining || IsSubcontractor;
+
+    /// <summary>The app page the item leads to, after "/{culture}/app/".</summary>
+    public string AppPath => IsTraining ? "training" : IsSubcontractor ? "subcontractors" : $"obligation/{ObligationCode}";
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
 
@@ -46,7 +56,8 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
     public IEnumerable<CalendarItem> Overdue => Items.Where(IsPast);
     public IEnumerable<CalendarItem> Upcoming => Items.Where(i => !IsPast(i));
 
-    private static bool IsPast(CalendarItem item) => item.Kind is CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed or CalendarItemKind.TrainingExpired;
+    private static bool IsPast(CalendarItem item) => item.Kind is CalendarItemKind.Overdue or CalendarItemKind.DeadlinePassed
+        or CalendarItemKind.TrainingExpired or CalendarItemKind.SubcontractorDocExpired;
 
     /// <summary>
     /// Builds the calendar from what applies today, the public list (start and next-version dates of every rule),
@@ -114,6 +125,26 @@ public sealed record ComplianceCalendar(IReadOnlyList<CalendarItem> Items, IRead
                 $"{x.Row.Course.TitleEn} — {x.Row.FullName}",
                 $"{x.Row.Course.TitleFr} — {x.Row.FullName}",
                 $"{x.Row.Course.TrainingCode}-{x.Row.EmployeeId}"));
+        return this with { Items = Items.Concat(added).OrderBy(i => i.Date).ThenBy(i => i.Kind).ToList() };
+    }
+
+    /// <summary>
+    /// QA pre-pilot m-06: adds the expiry date of each subcontractor's latest document (as on the subcontractor page):
+    /// those already ended and those ending within <see cref="ReviewMonthsAhead"/> months.
+    /// <paramref name="documentName"/> names the document in a language ("en" or "fr").
+    /// </summary>
+    public ComplianceCalendar WithSubcontractors(DateOnly today, IEnumerable<Complice.Core.Subcontractors.SubcontractorExpiry> expiries,
+        Func<Complice.Core.Subcontractors.SubcontractorExpiry, string, string> documentName)
+    {
+        var horizon = today.AddMonths(ReviewMonthsAhead);
+        var added = expiries
+            .Where(e => e.ExpiresOn <= horizon)
+            .Select(e => new CalendarItem(e.ExpiresOn,
+                e.Expired ? CalendarItemKind.SubcontractorDocExpired : CalendarItemKind.SubcontractorDocExpires,
+                e.DocTypeCode,
+                $"{documentName(e, "en")} — {e.ContractorName}",
+                $"{documentName(e, "fr")} — {e.ContractorName}",
+                $"subcontractor-doc-{e.ContractorDocumentId}"));
         return this with { Items = Items.Concat(added).OrderBy(i => i.Date).ThenBy(i => i.Kind).ToList() };
     }
 

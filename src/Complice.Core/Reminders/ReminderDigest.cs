@@ -64,6 +64,9 @@ public sealed record ReminderDigest(
     /// <summary>How many posters that apply are not recorded as up.</summary>
     public int PostersMissing { get; init; }
 
+    /// <summary>QA pre-pilot m-06: subcontractor documents expired or ending within 30 days (as the dashboard counts them).</summary>
+    public IReadOnlyList<Complice.Core.Subcontractors.SubcontractorExpiry> SubcontractorDocs { get; init; } = [];
+
     /// <summary>New employees with something still to give them, soonest deadline first.</summary>
     public IReadOnlyList<NewHireAlert> NewHires { get; init; } = [];
 
@@ -83,7 +86,7 @@ public sealed record ReminderDigest(
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + UnsignedPeople.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + Complaints.Count + OwnReviews.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + UnsignedPeople.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + SubcontractorDocs.Count + Complaints.Count + OwnReviews.Count + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="people">Who has policies to sign (tenant.PendingSignature_ByPerson), in the order to list them.</param>
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>

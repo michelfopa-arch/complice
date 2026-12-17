@@ -875,6 +875,22 @@ step('Québec guides: the video loads only after a click', async () => {
       check((await frame.getAttribute('src')).startsWith(`https://www.youtube-nocookie.com/embed/${id}?`), `${url}: the player is not video ${id} from youtube-nocookie.com`);
       check(page.url().endsWith(url), `${url}: the click left the page for ${page.url()}`);
     }
+    // QA pre-pilot (videos 02 and 03): the harassment policy guide shows video 02, then video 03, instead of video 01;
+    // a click starts only the video clicked.
+    for (const [url, first, second] of [['/fr/guides/politique-harcelement-quebec', '9S_S3SkYZH0', '1BpKmQstEPU'], ['/en/guides/quebec-harassment-policy', '5vqbOF5VMBU', 'mShUhvZQXIU']]) {
+      youtube.length = 0;
+      const response = await page.goto(url, { waitUntil: 'load' });
+      check(response && response.status() < 400, `${url} answered ${response?.status()} on the Québec site`);
+      const links = page.locator('#guide-video a[data-video]');
+      const hrefs = await links.evaluateAll(all => all.map(a => a.getAttribute('href')));
+      check(hrefs.join(' ') === `https://www.youtube.com/watch?v=${first} https://www.youtube.com/watch?v=${second}`, `${url} shows the videos ${hrefs.join(', ')}`);
+      check(await page.locator('iframe').count() === 0 && youtube.length === 0, `${url} loads something from YouTube before any click`);
+      await links.nth(1).click();
+      const frame = page.locator('#guide-video iframe');
+      await frame.waitFor();
+      check(await frame.count() === 1 && (await frame.getAttribute('src')).startsWith(`https://www.youtube-nocookie.com/embed/${second}?`), `${url}: the click did not start video ${second} alone`);
+      check(await page.locator('#guide-video a[data-video]').count() === 1, `${url}: the first video changed after a click on the second`);
+    }
   } finally {
     await page.close();
   }
@@ -1574,12 +1590,17 @@ step('Ask for signatures; the employee signs three policies from one link on a p
 step('Send the new-hire information', async () => {
   const before = Date.now();
   const page = await open(owner.context, `/en/app/employee/${sam.id}`);
-  // Change 3: his page leads to the one send, "Send for signature", with his row on the signatures page.
-  check(await page.locator(`[data-send-for-signature][href*="/app/signatures#person-${sam.id}"]`).count() === 1, "Sam's page does not lead to Send for signature");
+  // Change 3: his page has the one send, "Send for signature". QA pre-pilot m-05: it sends to him in one click (it used
+  // to open the signatures page), with the double-click guard, and says so on his page.
+  check(await page.locator('button[data-send-for-signature]').count() === 1, "Sam's page has no Send for signature button");
   check(await page.locator('form[action*="handler=SendPack"]').count() === 0, "Sam's page still has a second send");
-  await sendForSignature(owner.context, 'en', sam.id);
-  await open(owner.context, `/en/app/employee/${sam.id}`);
+  await doubleSubmit(page, 'button[data-send-for-signature]');
+  check(new URL(page.url()).pathname === `/en/app/employee/${sam.id}`, `Send for signature on Sam's page went to ${page.url()}`);
+  const sent = squash(await page.locator('[data-send-result]').innerText());
+  check(sent.startsWith(`Sent to ${sam.name}`), `Sam's page says "${sent}" after Send for signature`);
   const mail = await mailTo(sam.email, before, /\/en\/sign\//);
+  await sleep(1500);   // the outbox worker has written every email it was given
+  check(mailsTo(sam.email, before) === 1, `Sam got ${mailsTo(sam.email, before)} emails for one double click on Send for signature`);
   const firstLink = linkIn(mail, '/en/sign/');
   check(/mlitsd-employment-standards-poster-en/.test(mail.replace(/=\r?\n/g, '')), 'the pack email does not link the poster PDF itself');
   // NH-04: sending the email is not giving the poster; the owner records how, with one tap.
@@ -2263,6 +2284,29 @@ step('Subcontractor documents with an expiry date', async () => {
     check(wide <= 390, `the subcontractors page is ${wide} px wide on a phone`);
   } finally { await phone.close(); }
 }, ['Sign up and set up the business']);
+
+// QA pre-pilot m-06: the subcontractors' document expiry dates are in the calendar (page, download and feed) and in
+// the weekly reminder: the named document ending in 10 days and the clearance that ended 10 days ago.
+step('QA pre-pilot: subcontractor expiry dates in the calendar and the weekly reminder', async () => {
+  const page = await open(owner.context, '/en/app/calendar');
+  const coming = page.locator('a[data-cal-item="SubcontractorDocExpires"]', { hasText: `Site safety card — Ann Cleaning ${suffix}` });
+  check(await coming.count() === 1, 'the calendar does not list the named document ending in 10 days');
+  check((await coming.getAttribute('href')) === '/en/app/subcontractors', 'the calendar line does not open the subcontractors page');
+  const ended = page.locator('a[data-cal-item="SubcontractorDocExpired"]', { hasText: `Bo Snow ${suffix}` });
+  check(await ended.count() === 1, 'the calendar does not list the clearance that ended');
+  check((await page.locator('li', { has: ended }).innerText()).includes('end date'), 'the ended clearance is not said with its end date');
+  const download = await page.locator('a[href*="handler=Download"]').getAttribute('href');
+  const ics = (await (await fetchAs(owner.context, download, 'text/calendar')).text()).replace(/\r?\n[ \t]/g, '');
+  check(ics.includes(`Subcontractor document ends: Site safety card — Ann Cleaning ${suffix}`), 'the calendar file has no event for the document ending');
+  check(/URL:[^\r\n]*\/en\/app\/subcontractors/.test(ics), 'the calendar event does not link to the subcontractors page');
+
+  const before = Date.now();
+  const dashboard = await open(owner.context, '/en/app');
+  await submit(dashboard, 'form[action*="handler=TestReminder"] button[type=submit]');
+  const mail = (await mailTo(owner.email, before, /Subcontractor documents/)).replace(/=\r?\n/g, '');
+  check(mail.includes(`Ann Cleaning ${suffix}: Site safety card, expires on`), 'the weekly reminder does not list the document ending soon');
+  check(mail.includes(`Bo Snow ${suffix}: WSIB clearance certificate, expired on`), 'the weekly reminder does not list the expired clearance');
+}, ['Subcontractor documents with an expiry date']);
 
 // Quality round 5 (docs/qa/quality-loop.md): a double click on the subcontractor page adds the subcontractor and its
 // document once; a form sent to a handler that does not exist answers 404 (the error page), never a crash.
@@ -3037,6 +3081,11 @@ for (const [where, language, siteBase] of [['on', 'en', base], ['qc', 'fr', queb
     pdfOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: siteBase });
     const start = await signIn(pdfOwner, language);
     await setUpBusiness(start, `E2E check pdfs ${where} ${suffix}`, language);
+    // QA pre-pilot m-09: the signer named in key people is who adopted the PDF policies, not the login email.
+    const signerName = where === 'qc' ? 'Mélanie Roy' : 'Priya Shah';
+    const keyPeople = await open(pdfOwner.context, `/${language}/app/key-people`);
+    await keyPeople.fill('#name-signer', signerName);
+    await submit(keyPeople, 'main form button[type=submit]');
     const add = await open(pdfOwner.context, `/${language}/app/employees`);
     const form = 'form[action*="handler=Add"]';
     await add.fill(`${form} #FullName`, worker.name);
@@ -3097,11 +3146,25 @@ for (const [where, language, siteBase] of [['on', 'en', base], ['qc', 'fr', queb
       check(shown.status === 200 && (shown.type ?? '').includes('application/pdf'), `the policy file answered ${shown.status} ${shown.type}`);
       check(hashes.slice(0, 3).includes(shown.hash), 'the PDF shown is not one of the files uploaded, byte for byte');
       check(await sign.locator('.pdf-view-page canvas').count() === shown.pages, 'not every page of the PDF is drawn');
+      // QA pre-pilot m-09: "(1 page)", "(2 pages)".
+      const opener = squash(await sign.locator('[data-pdf-open]').innerText());
+      const pagesWord = shown.pages > 1 ? 'pages' : 'page';
+      check(opener.endsWith(`(${shown.pages} ${pagesWord})`), `the PDF link reads "${opener}" for ${shown.pages} page(s)`);
       await sign.check('input[type=checkbox][name=Confirmed]');
       await sign.fill('input[name=TypedName]', worker.name);
       await submit(sign, 'main form button[type=submit]');
       check(await sign.locator('[data-just-signed]').count() === 1, 'the signature of the PDF policy is not confirmed');
     } finally { await phone.close(); }
+
+    // QA pre-pilot m-09: on the owner's side the signed PDF is offered as a PDF (not "exact text (.txt)"), and the
+    // policy was adopted by the signer named in key people.
+    const person = await open(pdfOwner.context, `/${language}/app/employee/${worker.id}`);
+    const fileLink = squash(await person.locator('[data-signed-text]').first().innerText());
+    check(fileLink === (language === 'fr' ? 'Fichier signé (PDF)' : 'File signed (PDF)'), `the signed PDF is offered as "${fileLink}"`);
+    const policyCode = (await person.locator('[data-policy^="own-"]').first().getAttribute('data-policy'));
+    const policyPage = await open(pdfOwner.context, `/${language}/app/policydocument/${policyCode}`);
+    const adoptedBy = squash(await policyPage.locator('[data-adopted-by]').innerText());
+    check(adoptedBy.includes(signerName) && !adoptedBy.includes('@'), `the PDF policy reads "${adoptedBy}"`);
 
     // The binder lists the three policies, and who signed.
     const binder = await pdfFacts(await open(pdfOwner.context, `/${language}/app`), `/${language}/app/binder`);
@@ -3161,6 +3224,14 @@ step('Quality round 5: an own policy naming the business keeps its signed text a
   const profile = await open(r5Owner.context, '/en/app/business');
   await profile.fill('input[name=LegalName]', after);
   await submit(profile, 'main form button[type=submit]');
+  // QA pre-pilot m-08: the save says, once, that the adopted policies keep the name they were signed with and how
+  // to update one; the policies page says it once more, then it is gone. Nothing is changed in the policies.
+  const renamedNote = 'Your adopted policies keep the business name they were adopted and signed with';
+  check((await profile.locator('[data-renamed-note]').innerText()).includes(renamedNote), 'saving the new name does not say the adopted policies keep theirs');
+  const policiesAfter = await open(r5Owner.context, '/en/app/policies');
+  check((await policiesAfter.locator('[data-renamed-note]').innerText()).includes('adopt it again'), 'the policies page does not say how to use the new name');
+  await policiesAfter.reload({ waitUntil: 'load' });
+  check(await policiesAfter.locator('[data-renamed-note]').count() === 0, 'the rename note shows again on the policies page');
   const renamed = await certificate();
   check(renamed.text.includes(`${before} asks everyone`), 'after the rename, the certificate does not print the text signed');
   check(!renamed.text.includes('does not give the fingerprint'), 'after the rename, the certificate says the text no longer matches');

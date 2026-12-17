@@ -126,6 +126,9 @@
   <data name="BusinessSaved" xml:space="preserve">
     <value>Your business profile is saved.</value>
   </data>
+  <data name="BusinessRenamedPolicies" xml:space="preserve">
+    <value>Your adopted policies keep the business name they were adopted and signed with; nothing was changed in them. To show the new name in a policy, open it and adopt it again: that makes a new version, which your staff are asked to sign again.</value>
+  </data>
   <data name="EditBusinessLink" xml:space="preserve">
     <value>Edit business profile</value>
   </data>
@@ -558,6 +561,9 @@
   <data name="SignReceiptText" xml:space="preserve">
     <value>the exact text (.txt)</value>
   </data>
+  <data name="SignReceiptPdf" xml:space="preserve">
+    <value>the signed file (PDF)</value>
+  </data>
   <data name="SignReceiptHint" xml:space="preserve">
     <value>It shows what you signed and when, with the exact text. Save it, or forward it to a personal address.</value>
   </data>
@@ -890,6 +896,9 @@
   </data>
   <data name="ProofTextLink" xml:space="preserve">
     <value>Text signed (.txt)</value>
+  </data>
+  <data name="ProofFileLink" xml:space="preserve">
+    <value>File signed (PDF)</value>
   </data>
   <data name="ProofReceiptLink" xml:space="preserve">
     <value>Receipt for the person</value>
@@ -1519,7 +1528,7 @@
     <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and a proof binder ready in one click.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
-    <value>Your answers come with you: no need to answer again.</value>
+    <value>Start your trial with this button and your answers come with you: no need to answer again.</value>
   </data>
   <data name="QuizCtaLead" xml:space="preserve">
     <value>Answer a few questions, free and without an account, to see the rules that may apply to your business. Then try Complice free for 14 days to keep up with them.</value>
@@ -2148,6 +2157,21 @@
   <data name="CalEnded" xml:space="preserve">
     <value>ended {0}</value>
   </data>
+  <data name="CalDocEnded" xml:space="preserve">
+    <value>end date {0}</value>
+  </data>
+  <data name="CalKind_SubcontractorDocExpires" xml:space="preserve">
+    <value>Subcontractor document ends</value>
+  </data>
+  <data name="CalKind_SubcontractorDocExpired" xml:space="preserve">
+    <value>Subcontractor document ended</value>
+  </data>
+  <data name="CalEvent_SubcontractorDocExpires" xml:space="preserve">
+    <value>Subcontractor document ends: {0}</value>
+  </data>
+  <data name="CalEvent_SubcontractorDocExpired" xml:space="preserve">
+    <value>Subcontractor document ended: {0}</value>
+  </data>
   <data name="BinderTraining" xml:space="preserve">
     <value>Training</value>
   </data>
@@ -2236,7 +2260,7 @@
     <value>Record again</value>
   </data>
   <data name="PosterTakeDownButton" xml:space="preserve">
-    <value>Taken down</value>
+    <value>Record as taken down</value>
   </data>
   <data name="PosterLabel" xml:space="preserve">
     <value>Poster</value>
@@ -2276,6 +2300,15 @@
   </data>
   <data name="ReminderPosters" xml:space="preserve">
     <value>Posters</value>
+  </data>
+  <data name="ReminderSubcontractors" xml:space="preserve">
+    <value>Subcontractor documents</value>
+  </data>
+  <data name="ReminderSubDocItem" xml:space="preserve">
+    <value>{0}: {1}, expires on {2}</value>
+  </data>
+  <data name="ReminderSubDocExpiredItem" xml:space="preserve">
+    <value>{0}: {1}, expired on {2}</value>
   </data>
   <data name="ReminderPostersItem" xml:space="preserve">
     <value>{0} {0:plural:poster|posters} not recorded as posted</value>
@@ -2387,6 +2420,12 @@
   </data>
   <data name="NewHirePackHintSend" xml:space="preserve">
     <value>Send for signature emails them one link: their rights first, then each policy to sign ({0}).</value>
+  </data>
+  <data name="PersonSendSent" xml:space="preserve">
+    <value>Sent to {0}: one link for everything left to sign. Each signature will show here.</value>
+  </data>
+  <data name="PersonSendNothing" xml:space="preserve">
+    <value>Nothing was sent to {0}: nothing is left to sign.</value>
   </data>
   <data name="EmployeePoliciesTitle" xml:space="preserve">
     <value>Policies and signatures</value>
@@ -3907,6 +3946,9 @@
   </data>
   <data name="ClientSetupIntro" xml:space="preserve">
     <value>A few questions about your client's business. The answers decide which obligations it sees. You can hand it to its owner afterwards.</value>
+  </data>
+  <data name="ClientQuestionsNote" xml:space="preserve">
+    <value>Answer for the client business: below, </value>
   </data>
   <data name="BusinessAccountantHint" xml:space="preserve">
     <value>An accountant working for several businesses?</value>
@@ -7935,7 +7977,7 @@
     <value>In Québec, a policy given to staff is in French: choose French, or English and French.</value>
   </data>
   <data name="OwnPdfCurrentFile" xml:space="preserve">
-    <value>Current file: {0} ({1} pages).</value>
+    <value>Current file: {0} ({1} {1:plural:page|pages}).</value>
   </data>
   <data name="OwnPdfOpen" xml:space="preserve">
     <value>Open the PDF</value>
@@ -7959,7 +8001,7 @@
     <value>English and French</value>
   </data>
   <data name="OwnPdfOpenNamed" xml:space="preserve">
-    <value>Open {0} ({1} pages)</value>
+    <value>Open {0} ({1} {1:plural:page|pages})</value>
   </data>
   <data name="OwnPdfRenderFailed" xml:space="preserve">
     <value>The pages cannot be shown here. Open the PDF with the link above.</value>
@@ -8043,7 +8085,7 @@
     <value>Save the PDF file {0}, then run certutil -hashfile with its name and SHA256 (Windows) or shasum -a 256 with its name (Mac, Linux). The result equals the fingerprint above when the file is the one signed.</value>
   </data>
   <data name="ProofAnnexNotePdf" xml:space="preserve">
-    <value>The document signed is the PDF file {0} ({1} pages), kept by the business exactly as it was uploaded. Its SHA-256 is the fingerprint recorded with the signature; the file is not printed again here.</value>
+    <value>The document signed is the PDF file {0} ({1} {1:plural:page|pages}), kept by the business exactly as it was uploaded. Its SHA-256 is the fingerprint recorded with the signature; the file is not printed again here.</value>
   </data>
   <data name="PersonEmailedNewSince" xml:space="preserve">
     <value>link emailed on {0}; something new to sign since then</value>

@@ -21,7 +21,7 @@ public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
     ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    Complice.Core.Complaints.ComplaintData complaints, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Subcontractors.SubcontractorData subcontractors, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -89,6 +89,8 @@ public sealed class ReminderService(
                 Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken),
                 // Roadmap item 108: the reviews the owner chose for their own policies.
                 OwnReviews = ReminderDigest.OwnReviewsOf(await policies.ListOwnAsync(tenantId, cancellationToken), OntarioClock.Today),
+                // QA pre-pilot m-06: the subcontractor documents the dashboard counts (expired or ending within 30 days).
+                SubcontractorDocs = (await subcontractors.SnapshotAsync(tenantId, jurisdictionCode, OntarioClock.Today, cancellationToken)).NeedingAttention(OntarioClock.Today),
             };
     }
 

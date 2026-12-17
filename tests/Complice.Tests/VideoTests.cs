@@ -35,15 +35,38 @@ public partial class VideoTests
     }
 
     [Fact]
+    public void Videos_02_and_03_are_on_the_Quebec_harassment_policy_guide_and_video_01_stays_the_overview()
+    {
+        Assert.Equal(("9S_S3SkYZH0", "5vqbOF5VMBU"), (Videos.QuebecHarassmentPolicy.YouTubeId("fr"), Videos.QuebecHarassmentPolicy.YouTubeId("en")));
+        Assert.Equal(("1BpKmQstEPU", "mShUhvZQXIU"), (Videos.QuebecTeamSignatures.YouTubeId("fr"), Videos.QuebecTeamSignatures.YouTubeId("en")));
+        Assert.Equal("Votre politique contre le harcèlement au Québec, en 5 minutes", Videos.QuebecHarassmentPolicy.Title("fr"));
+        Assert.Equal("Adopt your Québec harassment policy in 5 minutes", Videos.QuebecHarassmentPolicy.Title("en"));
+        Assert.Equal("Qui a signé? La preuve qui avance avec votre équipe", Videos.QuebecTeamSignatures.Title("fr"));
+        Assert.Equal("Who signed? The proof that keeps up with your team", Videos.QuebecTeamSignatures.Title("en"));
+
+        // The guide exists on the Québec site; it shows video 02, then video 03 below it, and not the overview.
+        var guide = new GuideLibrary().Find(Videos.QuebecHarassmentPolicyGuide, "QC");
+        Assert.NotNull(guide);
+        Assert.Equal([Videos.QuebecHarassmentPolicy, Videos.QuebecTeamSignatures], Videos.ForGuide("QC", guide!.Slug));
+        // No Québec guide is about getting policies signed: video 03 goes with video 02 (see Videos.cs).
+        Assert.DoesNotContain(new GuideLibrary().All, g => g.Jurisdiction == "QC" && g.Slug.Contains("sign"));
+        // Every other Québec guide and the guides list keep video 01.
+        Assert.Equal([Videos.QuebecEmployerObligations], Videos.ForGuide("QC", "quebec-statutory-holidays"));
+        Assert.Same(Videos.QuebecEmployerObligations, Videos.ForGuides("QC"));
+    }
+
+    [Fact]
     public void Videos_show_on_the_Quebec_site_only()
     {
         Assert.All(Videos.All, v => Assert.Equal("QC", v.Jurisdiction));
         Assert.Same(Videos.QuebecEmployerObligations, Videos.ForGuides("QC"));
         Assert.Null(Videos.ForGuides("ON"));
 
-        // The guide pages take the video of the guide's own province, never of the request alone.
+        // The guide pages take the videos of the guide's own province, never of the request alone.
         var detail = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Guides", "Detail.cshtml"));
-        Assert.Contains("Videos.ForGuides(guide.Jurisdiction)", detail);
+        Assert.Contains("Videos.ForGuide(guide.Jurisdiction, guide.Slug)", detail);
+        Assert.Empty(Videos.ForGuide("ON", "workplace-harassment-policy"));
+        Assert.Empty(Videos.ForGuide("ON", Videos.QuebecHarassmentPolicyGuide));   // a Québec guide's slug asked as Ontario
         var index = File.ReadAllText(Path.Combine(WebRoot, "Pages", "Guides", "Index.cshtml.cs"));
         Assert.Contains("Videos.ForGuides(RequestJurisdiction.Get(HttpContext))", index);
     }

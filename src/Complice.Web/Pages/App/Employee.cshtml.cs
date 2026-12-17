@@ -22,9 +22,11 @@ namespace Complice.Web.Pages.App;
 public class EmployeeModel(
     EmployeeData employees, BusinessData business, TrainingData training, NewHireData newHires, PolicyData policies,
     ObligationData obligations, SignatureProofData proof, Complice.Core.Storage.IFileStore files,
-    IStringLocalizer<SharedResource> t) : PageModel
+    OutboxSignal outbox, SigningRequests signingRequests, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "EmployeeMessage";
+    /// <summary>The answer to "Send for signature", said next to the button (QA pre-pilot m-05).</summary>
+    public const string SendMessageKey = "EmployeeSendMessage";
 
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
     [BindProperty] public string? FullName { get; set; }
@@ -32,6 +34,9 @@ public class EmployeeModel(
     [BindProperty] public string? JobTitle { get; set; }
     [BindProperty] public string? Language { get; set; } = "en";
     [BindProperty] public DateOnly? StartedOn { get; set; }
+    /// <summary>When the page with "Send for signature" was shown, for the same double-click guard as "Signatures by person".</summary>
+    [BindProperty] public long? ShownTicks { get; set; }
+    public long NowTicks { get; } = DateTime.UtcNow.Ticks;
 
     public Employee? Current { get; private set; }
     public IReadOnlyList<TrainingRecord> Training { get; private set; } = [];
@@ -47,6 +52,7 @@ public class EmployeeModel(
     /// <summary>Every policy in force that applies to the person, with where they stand on it (QT-02).</summary>
     public IReadOnlyList<(PolicySummary Policy, PolicySignature Signature)> Policies { get; private set; } = [];
     public string? Message { get; private set; }
+    public string? SendMessage { get; private set; }
     /// <summary>The link just made for this person (roadmap #87), shown on this answer only: the token is never stored.</summary>
     public ShownSigningLink? ShownLink { get; private set; }
     /// <summary>The business's province: the pack and the new-hire steps follow it, not the address the owner is on.</summary>
@@ -67,6 +73,7 @@ public class EmployeeModel(
         (FullName, Email, JobTitle, Language) = (Current!.FullName, Current.Email, Current.JobTitle, Current.PreferredCulture);
         StartedOn = Current.StartedOn is { } started ? DateOnly.FromDateTime(started) : null;
         Message = TempData[MessageKey] as string;
+        SendMessage = TempData[SendMessageKey] as string;
         return Page();
     }
 
@@ -80,6 +87,29 @@ public class EmployeeModel(
             return Page();
         }
         return RedirectToPage("/App/Employees", new { culture = Culture });
+    }
+
+    /// <summary>
+    /// QA pre-pilot m-05: "Send for signature" on the person's page emails them, in one click, one link for everything they
+    /// have to sign (a new hire's pack: their rights first, then each policy), with the same rules as "Signatures by
+    /// person": the paid plan, and nobody emailed twice by a double click (people emailed since the page was shown are
+    /// skipped). The answer is said on this page.
+    /// </summary>
+    public async Task<IActionResult> OnPostSendAsync(CancellationToken cancellationToken)
+    {
+        if (UserClaims.TenantId(User) is not { } tenantId) return RedirectToPage("/App/Business", new { culture = Culture });
+        if (!await LoadAsync(tenantId, cancellationToken) || Current!.IsArchived) return NotFound();
+        if (Current.Email is null) return RedirectToPage(new { culture = Culture, id = Id });
+
+        var queued = await SignaturesModel.EmailPeopleAsync(HttpContext, employees, business, outbox, signingRequests,
+            new HashSet<int> { Id }, SigningEmailKind.Request, ShownTicks, cancellationToken);
+        if (queued is null)
+        {
+            TempData[BillingModel.MessageKey] = t["PlanRequiredSignatures"].Value;
+            return RedirectToPage("/App/Billing", new { culture = Culture });
+        }
+        TempData[SendMessageKey] = t[queued > 0 ? "PersonSendSent" : "PersonSendNothing", Current.FullName].Value;
+        return RedirectToPage(null, null, new { culture = Culture, id = Id }, "new-hire");
     }
 
     /// <summary>Makes this person's link for every policy they have to sign and shows it with its QR code, on this answer
