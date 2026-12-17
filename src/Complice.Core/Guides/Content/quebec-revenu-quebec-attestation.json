@@ -9,8 +9,8 @@
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
   "sources": [
-    { "en": "Revenu Québec: Attestation de Revenu Québec (in French)", "fr": "Revenu Québec : Attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/" },
-    { "en": "Québec.ca: Attestation de Revenu Québec, government contract management (in French)", "fr": "Québec.ca : Attestation de Revenu Québec (gestion contractuelle)", "url": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec", "urlFr": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec" }
+    { "en": "Revenu Québec: Attestation de Revenu Québec (in French)", "fr": "Revenu Québec : Attestation de Revenu Québec", "url": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/", "urlFr": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/" },
+    { "en": "Québec.ca: Attestation de Revenu Québec, government contract management (in French)", "fr": "Québec.ca : Attestation de Revenu Québec (gestion contractuelle)", "url": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec", "urlFr": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec" }
   ],
   "en": {
     "title": "Revenu Québec attestation: who needs it",
@@ -36,8 +36,8 @@
     "nextButton": "See which rules apply"
   },
   "fr": {
-    "title": "Attestation de Revenu Québec : qui doit la demander?",
-    "description": "L'attestation de Revenu Québec confirme qu'une entreprise est en règle sur le plan fiscal. Quand elle est exigée, comment l'obtenir et comment la vérifier.",
+    "title": "Attestation de Revenu Québec : qui doit l'obtenir?",
+    "description": "L'attestation de Revenu Québec confirme qu'une entreprise est en règle avec le fisc. Quand elle est exigée, comment l'obtenir et comment la vérifier.",
     "answer": "L'attestation de Revenu Québec confirme qu'à la date de la demande, l'entreprise a produit les déclarations exigées par les lois fiscales québécoises et n'a pas de compte en souffrance (ou respecte une entente de paiement, ou le recouvrement de ses dettes a été légalement suspendu). Selon Revenu Québec, elle est « requise pour certains contrats dans certains secteurs d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics », et pour la plupart des contrats publics.",
     "who": [
       "Les entreprises qui concluent certains contrats dans certains secteurs, comme la construction et l'entretien d'édifices publics. Le site de Revenu Québec précise les contrats visés.",
@@ -46,16 +46,16 @@
     ],
     "steps": [
       "Vérifiez sur la page de Revenu Québec si votre secteur ou un de vos contrats est visé (voir les sources).",
-      "Demandez l'attestation dans Mon dossier pour les entreprises. Si vous répondez aux conditions, elle y est déposée immédiatement et vous pouvez l'imprimer ou la télécharger en format PDF.",
+      "Demandez l'attestation dans Mon dossier pour les entreprises. Si vous remplissez les conditions, elle y est déposée immédiatement et vous pouvez l'imprimer ou la télécharger en format PDF.",
       "Si votre entreprise ne peut pas s'inscrire à Mon dossier pour les entreprises, Revenu Québec indique que vous pouvez quand même demander l'attestation.",
       "Quand vous retenez les services d'une entreprise qui doit en avoir une, demandez-lui son attestation et vérifiez-la avec l'hyperlien qu'elle contient : Revenu Québec l'y inclut pour faciliter sa vérification.",
-      "Conservez une copie de l'attestation avec le contrat, avec la date de réception."
+      "Conservez une copie de l'attestation avec le contrat, en notant la date à laquelle vous l'avez reçue."
     ],
     "notes": [
       "L'attestation reflète la situation de l'entreprise à la date de la demande. La page de Revenu Québec ne donne pas de durée de validité : consultez l'attestation elle-même et Revenu Québec.",
-      "Elle ne remplace pas l'attestation de conformité de la CNESST, qui porte sur les cotisations d'assurance; notre guide sur la sous-traitance au Québec explique celle-ci."
+      "Elle est distincte de l'attestation de conformité de la CNESST, qui porte sur les cotisations d'assurance; notre guide sur la sous-traitance au Québec explique celle-ci."
     ],
-    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui peuvent s'appliquer à votre entreprise. Complice conserve ensuite les documents de vos sous-traitants, comme l'attestation de Revenu Québec, et vous envoie un rappel par courriel 14 jours avant la date d'expiration que vous inscrivez.",
+    "nextText": "Répondez à quelques questions pour voir les règles québécoises qui peuvent s'appliquer à votre entreprise. Complice conserve ensuite les documents de vos entreprises sous-traitantes, comme l'attestation de Revenu Québec, et vous envoie un rappel par courriel 14 jours avant la date d'expiration que vous inscrivez.",
     "nextButton": "Voir les règles qui s'appliquent"
   }
 }

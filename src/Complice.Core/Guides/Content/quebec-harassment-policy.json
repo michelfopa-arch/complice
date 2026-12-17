@@ -10,7 +10,7 @@
   "sources": [
     { "en": "Act respecting labour standards, sections 81.18 to 81.20 and 123.7", "fr": "Loi sur les normes du travail, articles 81.18 à 81.20 et 123.7", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
     { "en": "CNESST: Psychological harassment prevention and complaint policy", "fr": "CNESST : Politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement" },
-    { "en": "CNESST: Model psychological harassment prevention and complaint policy (in French)", "fr": "CNESST : Modèle de politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement" }
+    { "en": "CNESST: Model psychological harassment prevention and complaint policy (in French)", "fr": "CNESST : Modèle de politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement" }
   ],
   "en": {
     "title": "Québec psychological harassment policy: mandatory? Example and template",
@@ -33,9 +33,9 @@
     "nextButton": "See the template"
   },
   "fr": {
-    "title": "Politique contre le harcèlement psychologique au Québec : obligatoire? Exemple et modèle",
+    "title": "Harcèlement psychologique : politique obligatoire? Exemple et modèle",
     "description": "Oui : au Québec, tout employeur doit avoir une politique contre le harcèlement psychologique. Son contenu, le modèle de la CNESST et un modèle à signer.",
-    "answer": "Oui, elle est obligatoire : tout employeur québécois, dès la première personne salariée, doit adopter et rendre disponible une politique de prévention et de prise en charge des situations de harcèlement psychologique, avec un volet sur les conduites à caractère sexuel. Comme exemple, la CNESST offre un modèle de politique à adapter. Depuis le 1er octobre 2025, la politique fait partie du programme de prévention ou du plan d'action.",
+    "answer": "Oui, elle est obligatoire : tout employeur québécois, dès la première personne salariée, doit adopter et rendre disponible une politique de prévention et de prise en charge des situations de harcèlement psychologique, avec un volet sur les conduites à caractère sexuel. À titre d'exemple, la CNESST propose un modèle de politique à adapter. Depuis le 1er octobre 2025, la politique fait partie du programme de prévention ou du plan d'action.",
     "who": [
       "Tout employeur visé par la Loi sur les normes du travail, quelle que soit sa taille.",
       "Le harcèlement psychologique comprend le harcèlement sexuel, et celui venant de la clientèle, des fournisseurs ou des collègues."

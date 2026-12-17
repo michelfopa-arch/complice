@@ -336,7 +336,7 @@ public partial class GuideTests
     {
         // Director decision 2026-12-16 (acquisition plan 4.1b): titles and first lines as people type them.
         var harassment = Library.Find("politique-harcelement-quebec", "QC")!;
-        Assert.Contains("harcèlement psychologique", harassment.Fr.Title);
+        Assert.Contains("harcèlement psychologique", harassment.Fr.Title, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("obligatoire", harassment.Fr.Title);
         Assert.Contains("modèle", harassment.Fr.Title);
         Assert.Contains("exemple", harassment.Fr.Title, StringComparison.OrdinalIgnoreCase);
