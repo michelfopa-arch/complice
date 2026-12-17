@@ -60,6 +60,12 @@ same day): to check.** Nothing below comes from a legal source; no official text
   "Valid" / Â« Valide Â»): we record the expiry date, we do not check with the issuer (WSIB, CNESST).
 
 **Identity and trust pages (developer, 2026-12-16, Director decisions of the same day): to check.** The legal pages no
+**Market scan 2026-12-16 (docs/research/market-scan-quebec-2026-12-16.md, section 7): to check before any marketing uses it.**
+- **Loi 27 threshold:** sources disagree on which businesses (under or over 20 workers) must assess psychosocial risks and
+  in which document (action plan or prevention program). Read the law and the CNESST pages before any guide or page says it.
+- **Comparisons:** no page names a competitor or states its price without a dated source; prefer comparing kinds of
+  offer (one-time documents vs proof that stays current) to naming anyone.
+
 **Revenu Québec attestation as a subcontractor document (Director, 2026-12-16): to check before round 3 ships it.**
 - **Source read:** Revenu Québec, « Attestation de Revenu Québec » (Entreprises > Mesures particulières), text copied from the
   page by the owner on 2026-12-16 because the site refuses automated reading (kept in docs/private/revenu-quebec/).
