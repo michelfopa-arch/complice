@@ -3,6 +3,90 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 QA wording items
+
+Legal checker (not a lawyer, no legal opinion), from docs/qa/qa-report-prepilot-2026-12-17.md. Read today: CNESST « Aide
+à la rédaction d'une politique de prévention et de prise en charge du harcèlement psychologique » (live page, no update
+date, © 2021-2026). Re-used: the CNESST policy page (law-watch snapshot of 2026-12-14), the publishers' reuse terms in
+docs/legal/government-models-2026-12-16.md (read 2026-12-16). **Not read:** LNT s. 81.19 on LégisQuébec (HTTP 403 again
+today), the ESA and OHSA on e-Laws. Ranked, highest first. Developers apply the wording; published template versions
+are pinned by hash (GovernmentModelTests), so template changes go in new versions (2026.4), not edits of 2026.3.
+
+1. **Harassment templates, second designated person hint (QC, and the same text in ON): CHANGE.** "such as your
+   accountant" / « par exemple votre comptable » picks a person for the owner. The CNESST says only: « L'employeur doit
+   aussi désigner une ou plusieurs personnes responsables de recevoir et de prendre en charge les signalements ou les
+   plaintes. Nous recommandons de désigner des personnes dont la crédibilité et l'indépendance sont établies à
+   l'intérieur de l'entreprise [...]. Nous suggérons de choisir plus d'une personne si la taille de l'entreprise le
+   permet. » and « L'employeur doit préciser [...] s'il a recours à des ressources internes ou externes pour réaliser les
+   interventions, notamment pour diriger une enquête ou une médiation. » (aide page, read today). The policy page lists
+   « le nom des personnes désignées pour recevoir et prendre en charge les plaintes ou les signalements » among what the
+   policy must contain (snapshot 2026-12-14; LNT 81.19 itself not read). Nothing names an accountant or any outside
+   person; "someone not under the first person's authority" is not in the CNESST text either.
+   Where: field `alternate_name`, `hintEn`/`hintFr`, in a new version of
+   src/Complice.Database/LawChanges/*-template-qc-harassment_policy-* and *-template-harassment_policy-* (ON).
+   - QC FR « La personne qui reçoit les plaintes et les signalements si la première est visée. La CNESST recommande « de
+     désigner des personnes dont la crédibilité et l'indépendance sont établies à l'intérieur de l'entreprise ». Le choix
+     vous revient. »
+   - QC EN "The person who receives complaints and reports if the first is involved. The CNESST recommends designating
+     people whose credibility and independence are established within the business (our translation). The choice is
+     yours."
+   - ON EN "The person to report to if the first is the alleged harasser. The choice is yours." FR « La personne à qui
+     s'adresser si la première est mise en cause. Le choix vous revient. » (No Ontario source read today: no statement.)
+   - Note for the Director (product, not legal): the QC field is `required: true`; the CNESST says « une ou plusieurs
+     personnes ». A one-person business may have no second person. Making it optional matches the source better.
+2. **m-03, source note inside signed and posted policies: ACCEPTABLE to move it out; nothing must stay inside.**
+   - Reuse terms: no licence has been granted and our templates do not reproduce a model's text (option b: structure
+     only, our words; option c: no model). Ontario's "credit is given and Crown copyright is acknowledged" applies only to
+     non-commercial reproduction without changes; the CNESST and CAI terms forbid reproduction without authorization and
+     set no attribution duty for a text that only follows a structure. So no attribution is required inside the policy.
+     If a licence is granted later (option a), its terms will say what must be printed in the document: read them then.
+   - Keep inside the QC English bodies the line "Unofficial English translation for information. The French version
+     is the one given to staff and is the reference text." It tells the reader which version governs; it is not a
+     source note.
+   - Remove from the body (all 2026.3 bodies and QC privacy 2026.2, EN and FR): the "Our text, written from..." /
+     « Notre texte, rédigé à partir... » and "Based on the structure of the official model: ..." / « Texte fondé sur la
+     structure du modèle officiel : ... » paragraphs.
+   - Optional inside the body, at the end, laws only (an employer's policy normally cites the Act it answers; no
+     "our", no date, no model): EN "Reference: Employment Standards Act, 2000, s. 21.1.2." FR « Référence : Loi de 2000
+     sur les normes d'emploi, art. 21.1.2. » (same pattern with each template's statute; QC: LSST / P-39.1 art. 3.1 et
+     3.2; QC harassment: LNT art. 81.18 à 81.20). Statutes may be cited freely.
+   - Put the provenance on the owner's screen, in Pages/Shared/_TemplateNotice.cshtml (owner only, not printed, not on
+     signing pages), as a new line after `TemplateNotice`, from a per-template value (b or c):
+     - (b) EN "This template follows the structure of the official model: {model, linked}. You can also use that model
+       directly." FR « Ce modèle suit la structure du modèle officiel : {modèle, en lien}. Vous pouvez aussi utiliser ce
+       modèle directement. »
+     - (c) EN "No government model existed when this template was written ({date}): it is written from the official
+       sources below." FR « Aucun modèle gouvernemental n'existait à la rédaction de ce modèle ({date}) : il est rédigé à
+       partir des sources officielles ci-dessous. » The date is the template version's date, so the sentence stays
+       true; the "no model" claim must be rechecked when the CNESST publishes its prevention program form.
+   - In the binder, in the notes for each adopted policy (not in the policy text), no "Complice", no "our": EN
+     "Follows the structure of the official model: {model, URL}." / "Written from the official sources: {sources}."
+     FR « Suit la structure du modèle officiel : {modèle, adresse}. » / « Rédigé à partir des sources officielles :
+     {sources}. »
+3. **m-10, accountant handover email: CHANGE.** « pour l'aider à respecter les règles du travail » / "to help it keep
+   up with ... workplace rules" leans on compliance (the 2026-12-16 verdict already found "keep up with" can read as
+   meeting the obligations). Where: SharedResource.resx / .fr.resx, `InviteEmailIntroOwner` and
+   `InviteEmailIntroOwner__QC`. {0} = the practice name followed by the login email in parentheses, or the email alone
+   when no practice name is known (developer: Pages/App/Team.cshtml.cs passes only the email today).
+   - FR (both keys) « {0}, votre comptable, a créé {1} sur Complice, pour garder le fil de vos obligations RH.
+     L'entreprise est prête pour vous. »
+   - EN (both keys) "{0}, your accountant, set up {1} on Complice, to keep track of your HR obligations. It is ready
+     for you to take over."
+   - **Same lean, same fix:** `InviteEmailIntro` / `__QC` (manager invite): FR « {0} vous invite à suivre les
+     obligations RH de {1} sur Complice. » EN "{0} invites you to keep track of {1}'s HR obligations on Complice."
+     `AccDescription` / `__QC` (FR, last sentence): « Aidez vos entreprises clientes à garder le fil de leurs
+     obligations RH. » EN (both keys, last sentence, now "Help your clients follow ... workplace rules."): "Help your
+     client businesses keep track of their HR obligations."
+4. **PP-15, Ontario new-hire email: CHANGE.** "Here is what the law asks us to give you when you start" / « Voici ce
+   que la loi nous demande de vous remettre à votre arrivée » covers the whole email, including policies some
+   businesses give by choice. Of its content, only the poster has a duty read in an official text: ESA s. 2(5), "Every
+   employer shall provide each of his or her employees with a copy of the most recent poster", as quoted by the ESA
+   Policy and Interpretation Manual read 2026-12-15 (the Act on e-Laws not read). Whether and when each policy must be
+   given (ESA, OHSA) was not read and must not be stated. Use the Québec email's wording, which makes no legal
+   statement (the poster paragraph `PackEmailPosterText` already says what the poster is). Where: `PackEmailIntro`.
+   - EN "Welcome to {0}. Here is information for your first days and our policies to read and sign."
+   - FR « Bienvenue chez {0}. Voici de l'information pour vos premiers jours et nos politiques à lire et à signer. »
+
 ## 2026-12-17 pilot certificate (#107)
 
 New conditions added to docs/marketing/pilot-terms.md (EN and FR) the same day, from Clio's certificate text
