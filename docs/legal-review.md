@@ -3,6 +3,15 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 home notice made calmer (Director decision, owner concern it scares customers away)
+
+The home hero now shows HomeNotLawFirm: "Information and tools with their official sources, not legal advice. We do not
+guarantee compliance." / « De l'information et des outils avec leurs sources officielles, et non des conseils juridiques.
+Nous ne garantissons pas la conformité. » The full NotLawFirm notice (not a law firm, no lawyer review, no guarantee,
+check with a lawyer) and the lawyer link stay in the footer of the same page (Disclaimer), on pricing before any
+purchase, on every template and in the terms. To check: that the hero notice still meets the condition set for
+slogan 1 (notice on the same screen) and that "with their official sources" is true of the tools and templates shown.
+
 ## 2026-12-17 legal checks
 
 Legal checker (not a lawyer, no legal opinion). Sources read on 2026-12-16; nothing below comes from memory unless

@@ -453,7 +453,6 @@ step('Where to get a person, per province', async () => {
   const lawyer = quebecHome.locator('footer [data-lawyer-link]');
   check(await lawyer.count() === 1 && squash(await lawyer.innerText()) === 'Besoin d\'une avocate ou d\'un avocat?', 'the Québec footer has no "Besoin d\'une avocate ou d\'un avocat?" link');
   check((await lawyer.getAttribute('href')).startsWith('https://www.barreau.qc.ca/fr/'), 'the Québec footer lawyer link does not go to the Barreau du Québec');
-  check(await quebecHome.locator('#home-not-law-firm [data-lawyer-link]').count() === 1, 'the Québec home page has no lawyer link next to "check with a lawyer"');
   check(await quebecHome.locator('a[href*="lso.ca"]').count() === 0, 'the Québec site links the Law Society of Ontario');
   const ontarioHome = await open(visitor, '/en');
   check(await ontarioHome.locator('[data-lawyer-link], a[href*="barreau.qc.ca"]').count() === 0, 'the Ontario site links the Barreau du Québec');

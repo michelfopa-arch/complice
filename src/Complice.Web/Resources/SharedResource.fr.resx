@@ -6893,6 +6893,9 @@
   <data name="HomeLead" xml:space="preserve">
     <value>Pour les petites entreprises sans service RH : vos politiques remplies à partir de vos réponses, puis le suivi, mois après mois. Gardez le fil de vos obligations RH.</value>
   </data>
+  <data name="HomeNotLawFirm" xml:space="preserve">
+    <value>De l&apos;information et des outils avec leurs sources officielles, et non des conseils juridiques. Nous ne garantissons pas la conformité.</value>
+  </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>
   </data>

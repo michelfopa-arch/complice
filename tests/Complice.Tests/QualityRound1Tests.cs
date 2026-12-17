@@ -99,7 +99,6 @@ public class QualityRound1Tests
         Assert.Contains("https://www.barreau.qc.ca/en/general-public/access-justice/referral-services/", partial);
         Assert.DoesNotContain("lso.ca", partial);
         Assert.Contains("@T[\"Disclaimer\"] <partial name=\"_LawyerLink\" />", Web("Pages", "Shared", "_Layout.cshtml"));
-        Assert.Contains("@T[\"NotLawFirm\"] <partial name=\"_LawyerLink\" />", Web("Pages", "Index.cshtml"));
         Assert.Contains("@T[\"NotLawFirm\"] <partial name=\"_LawyerLink\" />", Web("Pages", "Pricing.cshtml"));
         Assert.Equal("Need a lawyer?", English["LawyerLink"]);
         Assert.Equal("Besoin d'une avocate ou d'un avocat?", French["LawyerLink"]);

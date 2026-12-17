@@ -33,7 +33,10 @@
     <p class="small text-muted mb-0">@T["HomeQuizHint"]</p>
     @* Roadmap #72: a promise about updates, never about compliance. *@
     <p class="text-muted small mx-auto mt-3" data-promise>@T["HomePromise"]</p>
-    <p class="text-muted small mx-auto" id="home-not-law-firm">@T["NotLawFirm"] <partial name="_LawyerLink" /></p>
+    @* Owner concern 2026-12-17 (Director decision): the hero says what we are first, then the two protections (not legal
+       advice, no guarantee) calmly; the full notice and the lawyer link stay in the footer of this same page, on pricing
+       before any purchase, and on every template. *@
+    <p class="text-muted small mx-auto" id="home-not-law-firm">@T["HomeNotLawFirm"]</p>
     <p class="mt-4 mb-1"><a asp-page="/Obligations/Index" asp-route-culture="@culture">@T["HomeRules", Model.JurisdictionName]</a></p>
     <p class="mb-1"><a asp-page="/Pricing" asp-route-culture="@culture">@T["HomePricing"]</a></p>
     @if (Model.JurisdictionCode == "ON")

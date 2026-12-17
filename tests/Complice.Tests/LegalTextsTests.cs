@@ -199,7 +199,7 @@ public class LegalTextsTests
         // small business, said plainly next to what we sell: not a law firm, no lawyer review, no guarantee.
         var text = Value(file, "NotLawFirm");
         foreach (var part in new[] { notFirm, notReviewed, noGuarantee, checkLawyer }) Assert.Contains(part, text);
-        Assert.Contains("@T[\"NotLawFirm\"]", Page("Index.cshtml"));
+        Assert.Contains("@T[\"HomeNotLawFirm\"]", Page("Index.cshtml"));
         var pricing = Page("Pricing.cshtml");
         Assert.True(pricing.IndexOf("T[\"NotLawFirm\"]", StringComparison.Ordinal) < pricing.IndexOf("T[\"PrStart\"", StringComparison.Ordinal),
             "the notice is not next to the plans, before the trial button");

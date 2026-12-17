@@ -6893,6 +6893,9 @@
   <data name="HomeLead" xml:space="preserve">
     <value>For small businesses without an HR department: your policies filled in from your answers, then the follow-up, month after month. Keep track of your HR obligations.</value>
   </data>
+  <data name="HomeNotLawFirm" xml:space="preserve">
+    <value>Information and tools with their official sources, not legal advice. We do not guarantee compliance.</value>
+  </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>
   </data>
