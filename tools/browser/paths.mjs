@@ -270,10 +270,10 @@ const EN_HERO = 'The proof that keeps up with your team';
 const FR_HERO = 'La preuve qui avance avec votre équipe';
 step('Home page message and the free trial page', async () => {
   const sites = [
-    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not a law firm', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
-    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", "cabinet d'avocats", 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
-    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", "cabinet d'avocats", 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
-    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not a law firm', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
+    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
+    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'et non des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
+    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'et non des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
+    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
   ];
   for (const [context, site, language, expected, absent] of sites) {
     const home = await open(context, `/${language}`);
@@ -1608,6 +1608,8 @@ step('Send the new-hire information', async () => {
   // names the business and the newer email.
   const signatures = await open(owner.context, '/en/app/signatures');
   check(!(await signatures.isChecked(`#send-${sam.id}`)), 'Sam, emailed minutes ago, starts checked');
+  // On a fast machine "minutes ago" can be under a second, inside the double-click guard: wait as a person would.
+  await new Promise(resolve => setTimeout(resolve, 2000));
   const again = Date.now();
   await sendForSignature(owner.context, 'en', sam.id);
   await mailTo(sam.email, again, /\/en\/sign\//);
