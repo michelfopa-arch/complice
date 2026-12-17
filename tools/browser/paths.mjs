@@ -1238,7 +1238,8 @@ step('Policies list shows the adopted version', async () => {
   const french = await open(owner.context, '/fr/app/policies');
   check(/^Version \S+, publiée le /.test(squash(await french.locator('[data-policy-version="harassment_policy"]').innerText())), 'the French version line is missing');
   const home = await open(visitor, '/en');
-  check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
+  // Legal check 2026-12-17: the promise no longer repeats "not legal advice"; the hero notice right below says it.
+  check((await home.locator('#home-not-law-firm').innerText()).includes('not legal advice'), 'the home page notice does not say it is not legal advice');
 }, ['Adopt the harassment policy']);
 
 // Roadmap #87 (slice B): key people asked once. Before saving, the page suggests the names typed in the adopted policy;
