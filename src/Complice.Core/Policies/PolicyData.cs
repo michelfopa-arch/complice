@@ -178,10 +178,28 @@ public static class PolicyValues
     public static string? Answer(IReadOnlyDictionary<string, string?> values, string fieldCode, string culture)
     {
         var other = culture == "fr" ? "en" : "fr";
+        // QA pre-pilot m-04: a person's title typed in English only would read « À titre de Owner de … » in the French
+        // text. The French text uses a neutral French word instead; the form says the French title is missing.
+        if (culture == "fr" && IsPersonTitle(fieldCode) && string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(fieldCode, "fr")))
+            && !string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(fieldCode, "en"))))
+            return FrenchTitleFallback;
         return new[] { Key(fieldCode, culture), Key(fieldCode, other), fieldCode }
             .Select(key => values.GetValueOrDefault(key)?.Trim())
             .FirstOrDefault(value => !string.IsNullOrEmpty(value));
     }
+
+    /// <summary>QA pre-pilot m-04: the French text's word for a person's title given in English only. Epicene, and it
+    /// fits every place a title goes (« À titre de responsable de … », « Signé par Priya Shah, responsable »).</summary>
+    public const string FrenchTitleFallback = "responsable";
+
+    /// <summary>A blank for a person's job title (signed_by_title, report_to_title, contact_title…).</summary>
+    public static bool IsPersonTitle(string fieldCode) => fieldCode.EndsWith("_title", StringComparison.Ordinal);
+
+    /// <summary>QA pre-pilot m-04: the title is given in English only, so the French text shows <see cref="FrenchTitleFallback"/>.</summary>
+    public static bool FrenchTitleMissing(TemplateField field, IReadOnlyDictionary<string, string?> values) =>
+        field.IsTranslatable && IsPersonTitle(field.FieldCode)
+        && string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(field.FieldCode, "fr")))
+        && !string.IsNullOrWhiteSpace(values.GetValueOrDefault(Key(field.FieldCode, "en")));
 
     /// <summary>The field where the owner types the name of the person who adopts, approves or signs the policy.</summary>
     public const string SignedByNameField = "signed_by_name";
