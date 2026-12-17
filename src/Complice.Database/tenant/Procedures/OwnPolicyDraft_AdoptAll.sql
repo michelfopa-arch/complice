@@ -34,6 +34,12 @@ BEGIN
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')
         THROW 50060, N'PLAN_REQUIRED', 1;
 
+    -- QA pre-pilot m-09: as tenant.OwnPolicy_Save, the business's name and the signer saved in key people at adoption,
+    -- so "adopted on ... by ..." names the person, not the login email.
+    DECLARE @ValuesJson NVARCHAR(MAX) = (SELECT t.[LegalName] AS [business_name],
+        (SELECT kp.[FullName] FROM [tenant].[KeyPerson] kp WHERE kp.[TenantId] = t.[TenantId] AND kp.[RoleCode] = 'signer') AS [adopted_by_name]
+        FROM [tenant].[Tenant] t WHERE t.[TenantId] = @TenantId FOR JSON PATH, WITHOUT_ARRAY_WRAPPER);
+
     DECLARE @Given TABLE ([Seq] INT IDENTITY(1, 1) PRIMARY KEY, [DraftId] INT, [Title] NVARCHAR(400), [Language] VARCHAR(10), [ObligationCode] VARCHAR(60));
     IF ISJSON(@DraftsJson) = 1
         INSERT INTO @Given ([DraftId], [Title], [Language], [ObligationCode])
@@ -88,7 +94,7 @@ BEGIN
              [ContentHashEn], [ContentHashFr], [FileKey], [FileName], [FileSize], [PageCount], [FileHash])
         SELECT @TenantId, NULL, @OwnPolicyId,
                CASE WHEN @Language IN ('en', 'both') THEN @Title END, CASE WHEN @Language IN ('fr', 'both') THEN @Title END,
-               NULL, NULL, N'{}', @AdoptedOn, @ActorUserId, d.[FileHash], d.[FileHash],
+               NULL, NULL, ISNULL(@ValuesJson, N'{}'), @AdoptedOn, @ActorUserId, d.[FileHash], d.[FileHash],
                d.[FileKey], d.[FileName], d.[FileSize], d.[PageCount], d.[FileHash]
         FROM [tenant].[OwnPolicyDraft] d
         WHERE d.[TenantId] = @TenantId AND d.[OwnPolicyDraftId] = @DraftId;

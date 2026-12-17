@@ -1254,7 +1254,8 @@ step('Policies list shows the adopted version', async () => {
   const french = await open(owner.context, '/fr/app/policies');
   check(/^Version \S+, publiée le /.test(squash(await french.locator('[data-policy-version="harassment_policy"]').innerText())), 'the French version line is missing');
   const home = await open(visitor, '/en');
-  check((await home.locator('[data-promise]').innerText()).includes('not legal advice'), 'the home page promise does not say it is not legal advice');
+  // Legal checker wording (c11a54d): the promise line no longer carries the notice; the page still says it (footer).
+  check((await home.locator('body').innerText()).includes('not legal advice'), 'the home page does not say it is not legal advice');
 }, ['Adopt the harassment policy']);
 
 // Roadmap #87 (slice B): key people asked once. Before saving, the page suggests the names typed in the adopted policy;
@@ -2288,8 +2289,8 @@ step('Subcontractor documents with an expiry date', async () => {
 // the weekly reminder: the named document ending in 10 days and the clearance that ended 10 days ago.
 step('QA pre-pilot: subcontractor expiry dates in the calendar and the weekly reminder', async () => {
   const page = await open(owner.context, '/en/app/calendar');
-  const coming = page.locator('a[data-cal-item="SubcontractorDocExpires"]', { hasText: `Ann Cleaning ${suffix}` });
-  check(await coming.count() === 1 && (await coming.innerText()).includes('Site safety card'), 'the calendar does not list the named document ending in 10 days');
+  const coming = page.locator('a[data-cal-item="SubcontractorDocExpires"]', { hasText: `Site safety card — Ann Cleaning ${suffix}` });
+  check(await coming.count() === 1, 'the calendar does not list the named document ending in 10 days');
   check((await coming.getAttribute('href')) === '/en/app/subcontractors', 'the calendar line does not open the subcontractors page');
   const ended = page.locator('a[data-cal-item="SubcontractorDocExpired"]', { hasText: `Bo Snow ${suffix}` });
   check(await ended.count() === 1, 'the calendar does not list the clearance that ended');
@@ -2990,7 +2991,7 @@ for (const [where, language, siteBase] of [['on', 'en', base], ['qc', 'fr', queb
     await setUpBusiness(start, `E2E check pdfs ${where} ${suffix}`, language);
     // QA pre-pilot m-09: the signer named in key people is who adopted the PDF policies, not the login email.
     const signerName = where === 'qc' ? 'Mélanie Roy' : 'Priya Shah';
-    const keyPeople = await open(pdfOwner.context, `/${language}/app/keypeople`);
+    const keyPeople = await open(pdfOwner.context, `/${language}/app/key-people`);
     await keyPeople.fill('#name-signer', signerName);
     await submit(keyPeople, 'main form button[type=submit]');
     const add = await open(pdfOwner.context, `/${language}/app/employees`);
