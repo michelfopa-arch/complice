@@ -3,6 +3,137 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 legal checks
+
+Legal checker (not a lawyer, no legal opinion). Sources read on 2026-12-16; nothing below comes from memory unless
+marked "not verified".
+
+### A. "Proof" positioning wording (docs/marketing/positioning-proof-2026-12-16.md): verdict per line
+
+Ranked by risk, highest first. No official text is needed for these lines: none makes a legal statement once the
+fixes below are in. Risk looked for: "proof" read as proof of compliance or legal validity, a promise of compliance,
+a claim about competitors.
+
+1. **"Why a monthly price?" block, first paragraph: CHANGE.** « faire signer chaque personne [...] refaire signer quand
+   un texte change » / "getting each person to sign [...] getting a new signature when a text changes" presents the
+   signature as a duty the employer has. The positioning file itself says the law asks that the policy be available
+   and known, and the signature is our tool (section 5). Replace with:
+   FR « **Un document acheté une fois** vous donne le texte. La suite vous revient : le faire connaître à chaque
+   personne et en garder la trace, recommencer à chaque embauche, le faire connaître de nouveau quand il change,
+   surveiller les dates de renouvellement. »
+   EN "**A document bought once** gives you the text. The rest is up to you: making it known to each person and
+   keeping a record, starting over with every hire, doing it again when a text changes, watching renewal dates."
+2. **Same block, last sentence: CHANGE per province.** « les modèles gratuits de la CNESST » is right only on the
+   Québec site; the Ontario French page must not name the CNESST (one domain per province). Ontario FR: « les modèles
+   gratuits du gouvernement de l'Ontario »; EN Ontario: "the free Ontario government templates"; EN Québec: "the free
+   CNESST templates". **Not verified:** that a free Ontario government template exists for the policies we sell
+   (OHSA workplace violence and harassment policy, for example). Until someone reads it on ontario.ca, the Ontario
+   sentence ends at "may suit you better" after "one policy for {0}".
+3. **Slogan 3 in ads: CHANGE; on the pricing page: OK as is.** « Les modèles, c'est le début. La preuve, c'est tous
+   les mois. » is fine next to the block and the NotLawFirm notice. An ad stands alone, and a bare "la preuve" /
+   "the proof" there can be read as proof of compliance. For ads: FR « Les modèles, c'est le début. Le suivi, c'est
+   tous les mois. » EN "The templates are the start. The follow-up is every month."
+4. **Slogan 2 (page title, search description, subtitle): FR OK as is; EN CHANGE.** « Gardez le fil » means keeping
+   track. "Keep up with your HR obligations" can also mean meeting them (as in "keep up with payments"), which reads as
+   a promise. EN: "**Keep track of your HR obligations, even without an HR department**". Same change in the subtitle's
+   last sentence: "Keep track of your HR obligations."
+5. **Hero subtitle, "then everything that comes after": CHANGE.** « puis tout ce qui suit » / "then everything that
+   comes after" claims completeness (every obligation that follows). FR « puis le suivi, mois après mois »; EN "then the
+   follow-up, month after month".
+6. **Slogan 1, hero title: OK as is**, « La preuve qui avance avec votre équipe » / "The proof that keeps up with your
+   team". It names no result and no law; the benefits under it say what the proof is (signatures, packs, dates, a
+   binder). Two conditions: the NotLawFirm notice stays on the same screen (it does, under the button), and "preuve" /
+   "proof" is never followed by "de conformité" / "of compliance", "légale" / "legal" or "valide" / "valid" anywhere
+   (pages, ads, videos, YouTube).
+7. **Benefit 1 (signing by link): OK as is.** It describes the tool; it does not say the law requires a signature.
+8. **Benefit 2 (welcome pack): OK as is.** "with the due date" is the date the business tracks in the app. If a page
+   adds the Québec "health and safety information before the first day" (section 1 of the file), that sentence needs
+   its official source next to it.
+9. **Benefit 3: OK as is, in the corrected form of the Director decisions** (same in both provinces): « les documents
+   de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer » / "subcontractor documents
+   with an expiry date are reminded before they expire". It says "documents" and an expiry the owner typed, not
+   that the document is valid; it matches the "Not expired" status (not "Valid") of 2026-12-16. Do not use the older
+   Québec and Ontario variants of section 3. « un seul cahier de preuves PDF » / "one PDF proof binder": OK.
+10. **Block, second and third paragraphs: OK as is.** « fait ce travail avec vous » / "does that work with you" keeps
+    the employer in charge (better than "for you"). No competitor is named and no rival price given: the comparison
+    is between kinds of tools and our own options.
+11. **Not for public use: the one-sentence positioning** « Les modèles, d'autres vous les donnent une fois » / "Others
+    give you the templates once" is a claim about what competitors do. Keep it internal; the public lines above say
+    "a document bought once" instead.
+
+### B. Loi 27 and businesses under 20 workers: what the official text says
+
+**Verified** (read on 2026-12-16):
+- LSST, chapter S-2.1, LégisQuébec, consolidated text "À jour au 15 octobre 2026":
+  https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1
+- Règlement sur les mécanismes de prévention et de participation en établissement, S-2.1, r. 8.3 (D. 1155-2025),
+  "À jour au 1er août 2026": https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%208.3
+- CNESST, "Plan d'action":
+  https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-plan-action/plan-action
+- CNESST publication "Établissements de 19 travailleurs ou moins" (dated 2026-10-01; description page read, PDF not
+  readable by our tools): https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/etablissements-19-travailleurs-moins
+
+The articles below carry the history note "2021, c. 27" (the Loi modernisant le régime de santé et de sécurité du
+travail), read in the consolidated LSST, not in the annual act.
+
+1. **Prevention program: 20 or more.** LSST art. 58, al. 1: « L'employeur doit élaborer et mettre en application un
+   programme de prévention propre à chaque établissement groupant au moins 20 travailleurs au cours de l'année. »
+   Al. 3: « Si un établissement groupe moins de 20 travailleurs, l'employeur doit élaborer et mettre en application un
+   programme de prévention dans les cas et selon les conditions prévus par règlement. » Al. 4: the Commission « peut
+   exiger [...] un programme de prévention [...] sans égard au nombre de travailleurs ». Al. 5: workers « dont les
+   services sont loués ou prêtés à l'employeur » are counted.
+2. **Action plan: under 20.** Art. 61.1: « Lorsqu'aucun programme de prévention ne doit être élaboré ou mis en
+   application pour un établissement, l'employeur doit élaborer et mettre en application un plan d'action propre à cet
+   établissement. » CNESST: « Les employeurs des établissements groupant 19 travailleuses et travailleurs ou moins
+   doivent élaborer un plan d'action, l'appliquer sans délai et le mettre à jour annuellement. »
+   Regulation r. 8.3, art. 4: one year from becoming subject to the obligation (« un délai d'un an »), with exceptions
+   in al. 2 and 3; art. 5: « L'employeur doit mettre à jour annuellement son programme de prévention ou son plan
+   d'action. » Art. 6: the hierarchy of prevention measures (elimination first, PPE last).
+   **Not reconciled:** CNESST says « sans délai »; r. 8.3 art. 4 gives one year from becoming subject. A guide quotes
+   both with their sources, or only the regulation, and does not pick one.
+3. **Psychosocial risks are in the action plan.** Art. 61.2, al. 2, 1°: the plan must include « l'identification des
+   risques pouvant affecter la santé des travailleurs de l'établissement, dont les risques chimiques, biologiques,
+   physiques, ergonomiques et psychosociaux liés au travail [...] »; al. 3: « les risques psychosociaux comprennent les
+   risques liés à la violence à caractère sexuel »; al. 2, 6°: the plan includes « la politique de prévention et de prise
+   en charge des situations de harcèlement psychologique visée à l'article 81.19 de la Loi sur les normes du travail ».
+   **Difference to state exactly:** the action plan asks for *identification* of risks (61.2, 1°); the prevention
+   program asks for « l'identification et l'analyse » (59, 1°). The plan also needs the measures and priorities to
+   eliminate or control them, with timelines (61.2, 2°), and « la formation et l'information » (61.2, 5°).
+4. **Exceptions where under 20 needs a program instead.** CNESST "Plan d'action" lists three: an employer included in
+   a multi-establishment grouping (art. 58.1), one with a contractual obligation to its mutuelle de prévention, one
+   that had a direct obligation from the CNESST (art. 58, al. 4). Regulation r. 8.3 (read in full) sets **no** "cas"
+   under art. 58, al. 3 or art. 88. **Not verified:** that no other regulation does.
+5. **Committee: 20 or more.** Art. 68, al. 1: « Un comité de santé et de sécurité doit être formé au sein d'un
+   établissement groupant au moins 20 travailleurs au cours de l'année. » Art. 69: one « peut être formé » elsewhere
+   (optional). The Commission may require one regardless of size (art. 68, al. 3).
+6. **Representative vs liaison officer.** Art. 88: under 20, a représentant en santé et en sécurité is designated only
+   « dans les cas et selon les conditions prévus par règlement » (none found in r. 8.3, see 4); art. 88.1: the
+   Commission may require one. Art. 97.1: « Lorsqu'aucun représentant en santé et en sécurité ne doit être désigné pour
+   un établissement, les associations accréditées qui représentent les travailleurs et les travailleurs non représentés
+   par une association accréditée désignent un agent de liaison en santé et en sécurité [...] » (the **workers**
+   designate, not the employer). Art. 97.2: role « de coopérer avec l'employeur afin de faciliter la communication des
+   informations en matière de santé et de sécurité ». Art. 97.3: collaborates on the program or action plan by written
+   recommendations, may recommend on risk identification; « L'employeur est tenu de répondre à une recommandation dans
+   un délai de 30 jours »; if not, a complaint to the Commission. Art. 97.4: protection against reprisals (art. 97
+   applies) and « peut s'absenter de son travail le temps nécessaire ». Art. 97.5: training « dans l'année suivant sa
+   désignation », content and length set by the Commission.
+7. **Counting.** Art. 58 and 68 say « au cours de l'année » and count loaned or leased workers; art. 58 al. 2 and 68
+   al. 2 keep the program and committee until 31 December of the following year when the number falls below 20.
+   Art. 101 (asked about) is on sector associations, not on small establishments.
+
+**Not verified:** the exact in-force date of r. 8.3 and of the end of the interim regime (its transitional articles
+37-39 refer to 30 September 2025 and 1 October 2025); the CNESST PDF guide's content; the English version of these
+articles; whether a CNESST tool or template for the action plan exists (to link in the guide).
+
+**Decision input for the free guide « Risques psychosociaux : ce que la loi 27 demande à l'employeur »:** the
+threshold is confirmed. Under 20 workers: an action plan (61.1) that identifies psychosocial risks, including sexual
+violence (61.2), with measures, timelines and the harassment policy; no mandatory committee (68); a liaison officer
+designated by the workers (97.1) unless a representative is required. The guide can be written if every sentence
+quotes these articles, says "establishment" (not "business": the count is per établissement), notes the exceptions
+in point 4, and does not tell a reader which regime applies to them. Wording to avoid: « obligatoire pour toutes les
+PME », « évaluer » or « analyser » the risks for under 20 (the text says « identification »), « l'employeur nomme
+l'agent de liaison ».
+
 **Quality loop round 3, UI reviewer (2026-12-16): wording to check; no new legal fact, nothing from memory.**
 - The pilot page now repeats the thank-you certificate of docs/marketing/pilot-terms.md (#107) in its words: "Thank-you
   certificate: after our end-of-pilot call, 3 more months free, every paid feature included, starting when the 4 weeks
