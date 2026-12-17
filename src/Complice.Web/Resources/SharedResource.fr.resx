@@ -1528,7 +1528,7 @@
     <value>Essayez Complice gratuitement pendant 14 jours</value>
   </data>
   <data name="HomeQuizHint" xml:space="preserve">
-    <value>Gratuit et sans compte : quelques questions, et vous obtenez la liste des règles avec leurs sources officielles.</value>
+    <value>Gratuit et sans compte : quelques questions, et vous obtenez les règles qui peuvent s&apos;appliquer, avec leurs sources officielles.</value>
   </data>
   <data name="RelatedTitle" xml:space="preserve">
     <value>À voir aussi</value>
@@ -5736,7 +5736,7 @@
     <value>Ne plus recevoir les courriels de rappel</value>
   </data>
   <data name="HomePromise" xml:space="preserve">
-    <value>Chaque semaine, nous consultons les sources officielles. Quand un changement touche un modèle, nous publions une nouvelle version datée et vous écrivons pour dire ce qui a changé et qui est invité à signer de nouveau. De l'information et des outils, pas des conseils juridiques.</value>
+    <value>Chaque semaine, nous consultons les sources officielles. Quand un changement touche un modèle, nous publions une nouvelle version datée et vous écrivons pour dire ce qui a changé et qui est invité à signer de nouveau.</value>
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>Un courriel quand un modèle adopté change : ce qui a changé et qui doit signer de nouveau</value>
@@ -6894,7 +6894,7 @@
     <value>Pour les petites entreprises sans service RH : vos politiques remplies à partir de vos réponses, puis le suivi, mois après mois. Gardez le fil de vos obligations RH.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
-    <value>De l&apos;information et des outils avec leurs sources officielles, et non des conseils juridiques. Nous ne garantissons pas la conformité.</value>
+    <value>De l&apos;information qui cite ses sources officielles, et des outils : pas des conseils juridiques. Nous ne garantissons pas la conformité.</value>
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice n&apos;est pas un cabinet d&apos;avocats et ses modèles ne sont pas révisés par une avocate ou un avocat. Aucune garantie de conformité : pour votre situation, vérifiez auprès d&apos;une avocate ou d&apos;un avocat.</value>

@@ -53,5 +53,9 @@ needed", the site address, and a link to the next video in the order above.
 |---|---|---|---|
 | 01 What a Québec employer must have in place | FR | OA6iy1bn8rs | 2026-12-14 |
 | 01 What a Québec employer must have in place | EN | pVp08VS7SMw | 2026-12-14 |
+| 02 Your Québec harassment policy | FR | 9S_S3SkYZH0 | 2026-12-17 |
+| 02 Your Québec harassment policy | EN | 5vqbOF5VMBU | 2026-12-17 |
+| 03 Who signed? The proof that keeps up with your team | FR | 1BpKmQstEPU | 2026-12-17 |
+| 03 Who signed? The proof that keeps up with your team | EN | mShUhvZQXIU | 2026-12-17 |
 
 In the app, a published video loads from youtube-nocookie.com only after a click (#64), on the Québec site only.

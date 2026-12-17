@@ -1528,7 +1528,7 @@
     <value>Try Complice free for 14 days</value>
   </data>
   <data name="HomeQuizHint" xml:space="preserve">
-    <value>Free and without an account: a few questions, and you get the list of rules with their official sources.</value>
+    <value>Free and without an account: a few questions, and you get the rules that may apply, with their official sources.</value>
   </data>
   <data name="RelatedTitle" xml:space="preserve">
     <value>Related</value>
@@ -5736,7 +5736,7 @@
     <value>Stop reminder emails</value>
   </data>
   <data name="HomePromise" xml:space="preserve">
-    <value>Each week we check the official sources. When a change affects a template, we publish a new version with its date and email you what changed and who is asked to sign again. Information and tools, not legal advice.</value>
+    <value>Each week we check the official sources. When a change affects a template, we publish a new version with its date and email you what changed and who is asked to sign again.</value>
   </data>
   <data name="PlanFeatureUpdates" xml:space="preserve">
     <value>An email when a template you adopted changes: what changed and who must sign again</value>
@@ -6894,7 +6894,7 @@
     <value>For small businesses without an HR department: your policies filled in from your answers, then the follow-up, month after month. Keep track of your HR obligations.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
-    <value>Information and tools with their official sources, not legal advice. We do not guarantee compliance.</value>
+    <value>Information that cites its official sources, and tools: not legal advice. We do not guarantee compliance.</value>
   </data>
   <data name="NotLawFirm" xml:space="preserve">
     <value>Complice is not a law firm and its templates are not reviewed by a lawyer. No guarantee of compliance: for your situation, check with a lawyer.</value>

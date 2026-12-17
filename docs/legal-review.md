@@ -3,6 +3,13 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 pilot certificate (#107)
+
+New conditions added to docs/marketing/pilot-terms.md (EN and FR) the same day, from Clio's certificate text
+(docs/marketing/pilot-certificate.md): the certificate cannot be given to another business, and a pilot that subscribes
+before the end call gets the 3 months credited to its subscription. To read: the certificate's small print against the
+terms, and that nothing in it promises compliance.
+
 ## 2026-12-17 home notice made calmer (Director decision, owner concern it scares customers away)
 
 The home hero now shows HomeNotLawFirm: "Information and tools with their official sources, not legal advice. We do not
@@ -11,6 +18,72 @@ Nous ne garantissons pas la conformité. » The full NotLawFirm notice (not a la
 check with a lawyer) and the lawyer link stay in the footer of the same page (Disclaimer), on pricing before any
 purchase, on every template and in the terms. To check: that the hero notice still meets the condition set for
 slogan 1 (notice on the same screen) and that "with their official sources" is true of the tools and templates shown.
+
+**Legal checker verdicts (2026-12-17; read in the code on main at b90af35). Ranked, highest risk first.**
+
+1. **HomeNotLawFirm, "with their official sources": CHANGE.** Not exactly true. Guides: true (all 56 files under
+   src/Complice.Core/Guides/Content list official URLs in `sources`). Quiz: true (it lists each rule's sources).
+   Templates: our own text; `_TemplateNotice` links the sources of the rule the template answers, only when that rule
+   has sources (not checked here that every rule has one). Signatures, reminders and the PDF binder: tools that make
+   no legal statement and have no source. "Tools with their official sources" can also read as tools that come from,
+   or are approved by, the government. Replace with:
+   EN "Information that cites its official sources, and tools: not legal advice. We do not guarantee compliance."
+   FR « De l'information qui cite ses sources officielles, et des outils : pas des conseils juridiques. Nous ne
+   garantissons pas la conformité. »
+2. **HomeQuizHint: CHANGE.** "you get the list of rules" / « la liste des règles » reads as the complete list of
+   rules that apply; the button already says "may apply". EN "Free and without an account: a few questions, and you
+   get the rules that may apply, with their official sources." FR « Gratuit et sans compte : quelques questions, et
+   vous obtenez les règles qui peuvent s'appliquer, avec leurs sources officielles. »
+3. **Slogan 1 condition (notice on the same screen): MET.** Pages/Index.cshtml line 39 shows HomeNotLawFirm inside
+   the hero, under the buttons, the hint and the promise (the same place as before). The condition was there so
+   "proof" is not read as proof of compliance: "We do not guarantee compliance" / « Nous ne garantissons pas la
+   conformité » answers exactly that. On a phone the hero is longer than one screen: "same screen" means the hero
+   block, not the first view. Rule for later edits: HomeNotLawFirm keeps both sentences and stays inside the hero.
+4. **Where the full notice is, verified in the code:**
+   - Footer of every page using the layout (the home page included, Pages/_ViewStart.cshtml): `@T["Disclaimer"]`
+     plus `_LawyerLink`, Pages/Shared/_Layout.cshtml line 199 (Disclaimer = "Information and tools, not legal advice"
+     + the full NotLawFirm text).
+   - Pricing: `@T["NotLawFirm"]` plus `_LawyerLink`, Pages/Pricing.cshtml line 47. **Correction to the note above:** it
+     sits after the two plan cards, before the "start" button and the one-time purchase line, not before the plans.
+     That is enough (it comes before any button); every purchase also needs the box of Pages/Shared/_PurchaseTerms.cshtml
+     ("not legal advice, does not guarantee that my business complies"), used in App/Billing (subscribe, once),
+     App/Policies and App/Clients.
+   - Templates: Pages/Shared/_TemplateNotice.cshtml (TemplateNotice "Model to review and adapt [...] no guarantee of
+     compliance" + the rule's sources), in App/Policy, App/PolicyDocument, App/PolicyUpdate. It does not carry the
+     "not a law firm / not reviewed by a lawyer / check with a lawyer" sentence or the lawyer link; the footer of the
+     same pages does. OK.
+   - Terms: Pages/Legal/_TermsEn.cshtml lines 9, 15 (not a law firm, not reviewed by a lawyer), 21, 22, 25, 9.1; same in
+     _TermsFr; Pages/Legal/_DisclaimerEn.cshtml lines 5, 8-10.
+5. **HomeJobCheck (Ontario only): LOW, change if cheap.** "check your job posting against Ontario's 2026 rules" can
+   read as a compliance check. EN "New: compare your job posting with Ontario's 2026 rules, free." FR « Nouveau :
+   comparez gratuitement votre offre d'emploi aux règles ontariennes de 2026. »
+6. **HomePromise: OK**, already checked (#72): an update promise, no compliance promise; the terms (9.1) say content may
+   not be up to date. Editorial only: its last sentence now repeats HomeNotLawFirm just below; it can go.
+7. **HomeHeadline, HomeLead, HomeGetSign, HomeGetPack, HomeGetDates, HomeOffer, QuizTitle: OK as is** (same verdicts
+   as section A below; QuizTitle is the reader's question, the button answers "may apply").
+
+**Revenu Québec attestation guide (content writer, 2026-12-16/17): CLOSED, with one small fix.**
+- revenuquebec.ca again refused automated reading on 2026-12-17 (HTTP 403, French and English). Checked against the
+  owner's browser copy of 2026-12-16 (docs/private/revenu-quebec/attestation-page-fr-2026-12-16.txt) and the search
+  engine's index of the same pages.
+- **French address confirmed:** a search engine lists https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/
+  under the title « Attestation de Revenu Québec ». **English page exists:**
+  https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/ (indexed, not read).
+  Link it from the English guide and the English subcontractor page once someone copies its text in a browser, and
+  then replace "our translation" by Revenu Québec's own English wording.
+- **Quotes match** the owner's copy word for word: « requise pour certains contrats dans certains secteurs
+  d'activité, comme le secteur de la construction et celui de l'entretien d'édifices publics »; most public contracts
+  and the AMP authorization; placement and recruitment agencies (valid attestation when applying for the CNESST permit
+  and at all times); Mon dossier, filed immediately, print or PDF; a business that cannot register can still request
+  it; the hyperlink « afin de faciliter sa vérification ».
+- **Fix (small):** the page says « les déclarations **et les rapports** exigés »; the guide says only "returns" /
+  « déclarations ». FR answer: « a produit les déclarations et les rapports exigés en vertu des lois fiscales
+  québécoises »; EN: "has filed the returns and reports required by Québec tax laws".
+- **Note, not a blocker:** Revenu Québec has a separate "Mandatory Verification" page (some clients are legally
+  required to verify an attestation; not read). Step 4 "check it with the link inside it" stays a suggestion; do not
+  say who must verify until that page is read. The note "the page does not give a validity period" is true of this
+  page; other Revenu Québec pages (building service contracts) speak of an attestation "while it remains valid": keep
+  no expiry prefilled.
 
 ## 2026-12-17 legal checks
 

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-province="qc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificat de projet pilote · Pilot certificate · Complice</title>
+<!-- Roadmap #107. Text: docs/marketing/pilot-certificate.md. Replace {{BUSINESS_NAME}}, {{DATE}} (ISO, e.g. 2027-02-01)
+     and {{REFERENCE}} (e.g. P-2027-01). data-province="qc" (terracotta) or "on" (teal) on <html> picks the colour.
+     Print: Letter, portrait, margins None. Page 1 French, page 2 English. No external file, no web font. -->
+<style>
+  :root {
+    --font-sans: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+    --font-display: "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+    --ink: #1d2330;
+    --muted: #565d68;
+    --border: #e3e1db;
+    --border-strong: #cfccc4;
+    --brand: #0f6e6a;
+    --brand-dark: #0b5653;
+    --brand-soft: #e6f2f1;
+    --brand-panel: #f5f8f7;
+  }
+  :root[data-province="qc"] {
+    --brand: #a4461f;
+    --brand-dark: #843513;
+    --brand-soft: #fbeee8;
+    --brand-panel: #fdf6f2;
+  }
+
+  @page { size: letter portrait; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: #d9d7d2;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* One sheet = one Letter page. */
+  .sheet {
+    width: 8.5in;
+    height: 11in;
+    margin: 0.4in auto;
+    padding: 0.5in;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06), 0 12px 32px rgba(16, 24, 40, 0.12);
+    overflow: hidden;
+  }
+
+  /* Double frame: a thick brand line and a thin inner line. Lines, not fills, so it stays clear in black and white. */
+  .frame {
+    height: 100%;
+    border: 3pt solid var(--brand);
+    border-radius: 14pt;
+    padding: 6pt;
+  }
+  .frame-inner {
+    height: 100%;
+    border: 0.75pt solid var(--brand);
+    border-radius: 9pt;
+    padding: 0.4in 0.6in 0.3in;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9pt;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17pt;
+    letter-spacing: -0.01em;
+  }
+  .brand svg { width: 26pt; height: 26pt; flex: none; }
+  .mark-bg { fill: var(--brand); }
+
+  .kicker {
+    margin: 16pt 0 0;
+    font-size: 10pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+  }
+  h1 {
+    margin: 4pt 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 32pt;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .rule {
+    width: 64pt;
+    height: 0;
+    margin: 16pt auto 0;
+    border-top: 2pt solid var(--brand);
+  }
+
+  .to { margin: 20pt 0 0; font-size: 11pt; color: var(--muted); }
+  .business {
+    margin: 4pt 0 0;
+    padding-bottom: 6pt;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24pt;
+    line-height: 1.2;
+    border-bottom: 0.75pt solid var(--border-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .main {
+    margin: 14pt auto 0;
+    max-width: 5.6in;
+    font-size: 14pt;
+    line-height: 1.45;
+  }
+  .main strong { color: var(--brand-dark); }
+
+  .gives {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9pt;
+    margin: 20pt 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gives li {
+    padding: 10pt 8pt;
+    border: 1pt solid var(--brand);
+    border-radius: 8pt;
+    background: var(--brand-panel);
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .gives b {
+    display: block;
+    margin-bottom: 2pt;
+    font-family: var(--font-display);
+    font-size: 15pt;
+    color: var(--brand-dark);
+  }
+
+  .how {
+    margin: 16pt auto 0;
+    max-width: 5.6in;
+    font-size: 10.5pt;
+  }
+  .how b { color: var(--ink); }
+
+  .thanks {
+    margin: 14pt auto 0;
+    max-width: 5.4in;
+    font-size: 11pt;
+    font-style: italic;
+  }
+  .signed {
+    margin: 6pt 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 12pt;
+    font-style: normal;
+  }
+
+  .meta {
+    display: flex;
+    justify-content: center;
+    gap: 28pt;
+    margin: 16pt 0 0;
+    font-size: 10pt;
+  }
+  .meta span { color: var(--muted); }
+  .meta b { font-variant-numeric: tabular-nums; }
+
+  .fine {
+    margin-top: auto;
+    padding-top: 10pt;
+    border-top: 0.75pt solid var(--border-strong);
+    text-align: left;
+    font-size: 7.5pt;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .fine b { color: var(--ink); }
+
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .sheet:last-child { break-after: auto; page-break-after: auto; }
+  }
+  /* Black-and-white printers: the panels' tint drops out, the lines and text stay. */
+  @media print and (monochrome) {
+    .gives li { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== FRANÇAIS ============================== -->
+<section class="sheet" lang="fr-CA">
+  <div class="frame"><div class="frame-inner">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <rect class="mark-bg" x="0" y="0" width="28" height="28" rx="8"/>
+        <path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Complice
+    </div>
+
+    <p class="kicker">Programme pilote Complice</p>
+    <h1>Certificat de projet pilote</h1>
+    <div class="rule"></div>
+
+    <p class="to">Remis à</p>
+    <p class="business">{{BUSINESS_NAME}}</p>
+
+    <p class="main">En remerciement de votre temps et de vos commentaires, votre entreprise reçoit <strong>3&nbsp;mois de plus gratuits</strong> de Complice, toutes les fonctions payantes comprises.</p>
+
+    <ul class="gives">
+      <li><b>3&nbsp;mois</b>(90&nbsp;jours) de plus, dès la fin du programme pilote</li>
+      <li><b>Tout compris</b>Toutes les fonctions payantes</li>
+      <li><b>Aucune carte</b>Aucune carte de crédit, aucun engagement</li>
+    </ul>
+
+    <p class="how"><b>Comment l’utiliser&nbsp;:</b> rien à faire de votre côté. Notre équipe ajoute les 3&nbsp;mois à l’essai de votre compte, depuis sa page d’administration. Aucun code à saisir.</p>
+
+    <p class="thanks">Merci d’avoir fait partie des toutes premières entreprises à essayer Complice. Ce que vous nous avez dit nous aide à le rendre plus simple pour toutes les petites entreprises.</p>
+    <p class="signed">L’équipe Complice</p>
+
+    <p class="meta"><span>Remis le&nbsp;: <b>{{DATE}}</b></span><span>N°&nbsp;de référence&nbsp;: <b>{{REFERENCE}}</b></span></p>
+
+    <p class="fine"><b>Petits caractères.</b> Réservé aux entreprises qui ont participé au programme pilote Complice. Valeur&nbsp;: 3&nbsp;mois (90&nbsp;jours) d’utilisation gratuite de Complice, toutes les fonctions payantes comprises, à compter de la fin des 4&nbsp;semaines du programme pilote. Aucune carte de crédit n’est demandée et rien n’est facturé automatiquement. À la fin des 3&nbsp;mois, votre entreprise choisit de s’abonner ou non; sans abonnement, le compte passe au forfait gratuit et rien n’est supprimé. Ce certificat est lié au compte de votre entreprise; il ne peut pas être échangé contre de l’argent ni cédé à une autre entreprise. Les conditions d’utilisation, l’avis de non-responsabilité et la politique de confidentialité de Complice s’appliquent. Complice donne de l’information et des outils, et non des conseils juridiques; nous ne garantissons pas que votre entreprise est conforme.</p>
+  </div></div>
+</section>
+
+<!-- ============================== ENGLISH ============================== -->
+<section class="sheet" lang="en-CA">
+  <div class="frame"><div class="frame-inner">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <rect class="mark-bg" x="0" y="0" width="28" height="28" rx="8"/>
+        <path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Complice
+    </div>
+
+    <p class="kicker">Complice pilot programme</p>
+    <h1>Pilot certificate</h1>
+    <div class="rule"></div>
+
+    <p class="to">Presented to</p>
+    <p class="business">{{BUSINESS_NAME}}</p>
+
+    <p class="main">To thank you for your time and your feedback, your business receives <strong>3&nbsp;more months of Complice, free</strong>, with every paid feature included.</p>
+
+    <ul class="gives">
+      <li><b>3&nbsp;months</b>(90&nbsp;days) more, from the end of the pilot</li>
+      <li><b>Everything</b>Every paid feature included</li>
+      <li><b>No card</b>No credit card, no commitment</li>
+    </ul>
+
+    <p class="how"><b>How to use it:</b> nothing to do on your side. Our team adds the 3&nbsp;months to your account’s trial from its admin page. No code to enter.</p>
+
+    <p class="thanks">Thank you for being one of the very first businesses to try Complice. What you told us helps us make it simpler for every small business.</p>
+    <p class="signed">The Complice team</p>
+
+    <p class="meta"><span>Issued: <b>{{DATE}}</b></span><span>Reference no.: <b>{{REFERENCE}}</b></span></p>
+
+    <p class="fine"><b>Small print.</b> For businesses that took part in the Complice pilot programme only. Value: 3&nbsp;months (90&nbsp;days) of free use of Complice, every paid feature included, starting when the 4&nbsp;weeks of the pilot end. No credit card is asked for and nothing is charged automatically. At the end of the 3&nbsp;months, your business chooses whether to subscribe; without a subscription, the account moves to the free plan and nothing is deleted. This certificate is tied to your business’s account; it cannot be exchanged for money or transferred to another business. Complice’s terms of use, disclaimer and privacy policy apply. Complice gives information and tools, not legal advice; we do not guarantee that your business is compliant.</p>
+  </div></div>
+</section>
+
+</body>
+</html>
