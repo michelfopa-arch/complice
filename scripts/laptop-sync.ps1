@@ -48,7 +48,7 @@ $log = Join-Path $LogFolder 'laptop-sync.log'
 function Write-Log([string]$text) {
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $text"
     $kept = @(Get-Content $log -Tail 300 -ErrorAction SilentlyContinue)
-    Set-Content -Path $log -Value ($kept + $line) -Encoding utf8
+    try { Set-Content -Path $log -Value ($kept + $line) -Encoding utf8 -ErrorAction Stop } catch { }   # another run may be writing it: the line still shows below
     Write-Host $line
 }
 
