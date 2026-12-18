@@ -3,83 +3,52 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
-## 2026-12-18 guide batch 5 (content writer): four new guides, to check before they ship
+## 2026-12-18 guide batch 5: legal check done (4 guides), closed except one item to watch
 
 Files: src/Complice.Core/Guides/Content/{quebec-proof-staff-signed-policies, ontario-proof-staff-received-policies,
-quebec-maternity-paternity-parental-leave, ontario-pregnancy-and-parental-leave}.json. Every page below was opened on
-**2026-12-18** (ontario.ca, CNESST and Québec.ca pages read in full; WebFetch gets HTTP 403 from ontario.ca today, a
-plain curl does not). Nothing is stated from memory except where marked.
+quebec-maternity-paternity-parental-leave, ontario-pregnancy-and-parental-leave}.json. Read on **2026-12-18** by the
+legal checker: LégisQuébec LNT N-1.1 (answered this time, "à jour au 15 octobre 2026"), ESA and OHSA on e-Laws (EN and
+FR, consolidations from 2026-01-01 and 2025-11-27, through the e-Laws API since the pages need JavaScript), the
+ontario.ca ESA guide (2024-07-08), code of practice (2026-03-25) and "Understand the law" page, the CNESST and
+Québec.ca pages cited. Nothing left from memory.
 
-**1. QC, « Prouver que le personnel a reçu et signé vos politiques au Québec »**
-- "Adopt and make available to staff a harassment policy (LNT s. 81.19)": CNESST interpretation guide, s. 81.19 (EN
-  page: "adopt and make available to their employees a psychological harassment prevention and complaint processing
-  policy"). **LégisQuébec not read (HTTP 403 again).** The s. 81.19 text on that CNESST page ends with "2002, c. 80,
-  a. 47; 2018, c. 21, a. 34". **From memory, unverified:** a 2024 law may have amended s. 81.19 since; the guide states
-  only the part both versions share (adopt and make available).
-- "Easily accessible so staff know it; for example online or posted": CNESST « Politique de prévention et de prise en
-  charge du harcèlement psychologique » (« Il doit la rendre facilement accessible pour qu'elle soit connue du
-  personnel. Par exemple, il peut la diffuser en ligne ou l'afficher ... »).
-- Posting, giving a copy to each worker or the intranet, as examples; welcome training; regular reminders; yearly
-  review; confidentiality of complaint documents kept at least 2 years: CNESST « Aide à la rédaction d'une politique
-  ... ». The yearly review and reminders are in a list introduced by « Ils peuvent, par exemple », so the guide words
-  them as examples.
-- "Inform each worker of the risks, train and supervise": CNESST « Droits et obligations des employeurs » (LSST duties;
-  the page cites no article; the LSST itself was not read).
-- **Our words, to read:** "The CNESST pages we read do not require a signature or an acknowledgment of receipt" (true of
-  the 4 pages above; the LNT and LSST themselves were not read). Step 3 starts with "Suggestion", and a note says the
-  acknowledgment is our suggestion, not a requirement. Check that "it lets you show, if you are ever asked, that the
-  policy was known" does not read as a promise of protection.
+**To watch (open):** Ontario placement of a child leave (ESA s. 47.1, and s. 49(1) 61/62/63 weeks, 2024, c. 41,
+Sched. 1) is still "not in force" on e-Laws; the guide says so with the date. When it is proclaimed, update the ON leave
+guide (16 weeks, parental 62 weeks after it, s. 15(7) records).
 
-**2. ON, "Proving your staff received your policies in Ontario"**
-- OHSA on e-Laws (consolidation from 2025-11-27), read: s. 32.0.1(1) violence and harassment policies, reviewed "as
-  often as is necessary, but at least annually"; 32.0.1(2)-(3) written and posted "at a conspicuous place in the
-  workplace or in a readily accessible electronic format", not required with 5 or fewer workers unless an inspector
-  orders it; 32.0.5(2) information and instruction on the violence policy and program; 32.0.6 written harassment
-  program; 32.0.7(1)(c) program reviewed at least annually; 32.0.8 information and instruction on the harassment policy
-  and program; 25(2)(a), (j), (k) and 25(4) (health and safety policy written, reviewed yearly and posted; (j) does not
-  apply with 5 or fewer).
-- **Section number to note:** ontario.ca "Understand the law on workplace violence and harassment" (updated 2026-08-17)
-  cites s. 32.0.7 for harassment information and instruction; the Act and the code of practice give **32.0.8**. The
-  guide follows the Act.
-- "Documentation of the information and instruction provided to workers should be kept by the employer for at least one
-  year" and "in a manner and language that they would reasonably understand": Code of practice to address workplace
-  harassment (updated 2026-03-25), Part IV. The guide keeps "should" as what the code says.
-- Record of basic awareness training: O. Reg. 297/13, s. 4(1) (read).
-- **Our words, to read:** "The texts we read do not require a signature"; step 3 "Suggestion"; no compliance word.
+**Closed, with what changed:**
+1. LNT s. 81.19 was amended by **2024, c. 4, a. 18**: the CNESST interpretation-guide page (ends at 2018) is out of date.
+   The current text keeps "adopter et rendre disponible" and now lists the policy contents, incl. complaint documents
+   kept at least two years (para. 7). The guide now cites LégisQuébec instead of the old CNESST page, and attributes the
+   2-year rule to s. 81.19.
+2. OHSA: information and instruction on the harassment policy and program is **s. 32.0.8** (Act and code of practice
+   Part IV); 32.0.7 is the investigation and yearly program review. The ontario.ca "Understand the law" page (3.6)
+   misnumbers it. The guide cites 32.0.8: correct, no change.
+3. Wording: "lets you show ... that the policy was known" implied proof of knowledge; now "it leaves a trace you can show
+   if you are ever asked" / « c'est une trace que vous pourrez présenter si on vous la demande »; "a good practice we
+   suggest" is now "a practice we suggest". "No signature is required" (QC descriptions) is now "The texts we read
+   require no signature" / « Aucun texte lu n'exige de signature ». "Section 81.19 and the CNESST pages we read do not
+   require a signature" is now true of what was read (the LSST itself was not read). ON "The texts we read do not require
+   a signature": fine. No promise of protection or compliance left.
+4. Placement of a child leave: correctly stated (passed in 2024, not in force on 2026-12-18). No change.
+5. ESA s. 46(4)(b) says "legally qualified medical practitioner", defined in s. 46.1 (physician, midwife, RN with an
+   extended certificate, a prescribed class); the official French is « médecin dûment qualifié ». « praticien de la
+   santé » is a different ESA term (family medical leave, s. 49.1). EN and FR now use the statutory terms, with the ontario.ca
+   guide's examples (médecin, sage-femme, infirmière praticienne ou infirmier praticien).
+6. LNT s. 81.14: « est présumée avoir démissionné » (not « considérée comme démissionnaire », which is the CNESST page's
+   paraphrase « peut considérer qu'il s'agit d'une démission »). Both languages now quote the Act with the article; the
+   CNESST's "better to try to reach them" is kept and attributed.
+7. Numbers: all checked against the Act and the pages. QC: 18 weeks (81.4), 16th week / 20 weeks after the week of the
+   birth (81.5), 3 weeks' notice and certificate (81.6), 6th week and 8 days (81.8), 5 weeks and 78 weeks (81.2, 81.2.1),
+   65 weeks and 85 weeks (81.10, 81.11), part-time return (81.13), split (81.14.1), insurance (81.15), reinstatement
+   (81.15.1). Fixed: 78 and 85 weeks run from **the week** of the birth or of the placement, and 81.11 allows 104 weeks
+   in cases set by regulation (now mentioned). ON: 13, 17, 61/63, 78 weeks, 2 and 4 weeks' notice, s. 15(7) 3 years,
+   ss. 51-53: all match. Fixed: a birth parent on pregnancy leave **must** start parental leave when it ends unless the
+   child is not yet in their care (s. 48(3)); it said "usually". Québec.ca RQAP pages (ROE, RQAP form, vacation during
+   the maternity benefit period, top-ups without approval) match.
 
-**3. QC, « Congés de maternité, de paternité et parental au Québec : le rôle de l'employeur »**
-- CNESST « Congé de maternité ou à l'occasion de la grossesse ou de l'accouchement » (FR and EN, no date): 18 continuous
-  weeks, any length of service; from the 16th week before the expected date, ends at the latest 20 weeks after the week
-  of the birth; written notice 3 weeks before with a medical certificate or signed report; the 6th-week certificate and
-  8 days; group insurance and pension contributions; reinstatement; abolished position; may be considered a
-  resignation, better to contact the person first.
-- CNESST « Congé de paternité ou congé pour le parent qui n'a pas donné naissance à l'enfant »: 5 continuous weeks, not
-  transferable or shareable, ends at the latest 78 weeks after the birth, written notice at least 3 weeks before,
-  split into weeks with the employer's agreement.
-- CNESST « Congé parental »: up to 65 weeks, ends at the latest 85 weeks after the birth or placement, verbal or written
-  notice 3 weeks before, part-time or intermittent return with the employer's agreement.
-- Québec.ca « Informations à fournir par l'employeur lors d'une demande de congé parental » (updated 2026-12-15; the
-  rqap.gouv.qc.ca address now redirects there): fill in the Service Canada ROE when the person announces the leave; the
-  electronic ROE goes to the RQAP; the RQAP form when the person does not pay into EI.
-- Québec.ca « Rémunération pendant une période de prestations du RQAP » (updated 2026-02-26): paid vacation during the
-  maternity benefit period may cost benefit weeks, better to offer postponing it; top-ups need no RQAP approval or
-  registration.
-- **Not stated:** RQAP benefit amounts and weeks, the LNT reprisal rules, the details of « Pour une maternité sans
-  danger ». **Our words:** "We suggest keeping the notices and the ROE in their file".
-
-**4. ON, "Pregnancy and parental leave in Ontario: what the employer does"**
-- ontario.ca ESA guide "Pregnancy and parental leave" (updated 2024-07-08) and its French page: 13 weeks, 17 weeks,
-  61 or 63 weeks, 78 weeks, 2 weeks' written notice, medical practitioner certificate, no loss of the leave without
-  notice, assume the full leave, 4 weeks' notice to return earlier, no forced early return or fitness note, benefit plans
-  and premiums, seniority and service, probation not counted, reinstatement with raises, reprisals.
-- ESA on e-Laws (consolidation from 2026-01-01), read: s. 15(7) keep leave documents for three years after the leave
-  expired; ss. 48-49 (78 weeks, 61 or 63 weeks). **Placement of a child leave (2024, c. 41) is marked "not in force"** on
-  e-Laws today; the guide says so with the date. To watch.
-- **Not stated:** EI benefit amounts (federal; no canada.ca source on the Ontario site), the ROE.
-
-**For the Québec French editor:** the Québec proof guide's title and « accusé de réception »; Ontario French follows the
-ESA's « congé de maternité » for "pregnancy leave" and « praticien de la santé (médecin, sage-femme ou infirmière
-praticienne ou infirmier praticien) ».
+Tests: the QC source check now allows LégisQuébec; new pins on « présumée avoir démissionné (article 81.14) » and the
+ESA terms.
 
 ## 2026-12-18 quality round 8: removing an own policy: to read
 

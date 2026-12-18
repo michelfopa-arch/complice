@@ -377,6 +377,10 @@ public partial class GuideTests
         Assert.Contains("65 semaines", quebecLeave.Fr.Answer);
         Assert.Contains("RQAP", quebecLeave.Fr.Answer);
         Assert.Contains(quebecLeave.Fr.Steps, s => s.Contains("relevé d'emploi"));
+        // Legal check 2026-12-18: LNT s. 81.14 says « présumée avoir démissionné »; the ESA term is "legally qualified
+        // medical practitioner" (« médecin dûment qualifié », s. 46.1).
+        Assert.Contains(quebecLeave.Fr.Steps, s => s.Contains("présumée avoir démissionné (article 81.14)"));
+        Assert.DoesNotContain("démissionnaire", string.Concat(quebecLeave.Fr.Steps));
 
         var ontarioProof = Library.Find("ontario-proof-staff-received-policies", "ON")!;
         Assert.Contains("32.0.8", ontarioProof.En.Answer);
@@ -388,10 +392,12 @@ public partial class GuideTests
         Assert.Contains("61 weeks", ontarioLeave.En.Answer);
         Assert.Contains("63 weeks", ontarioLeave.En.Answer);
         Assert.Contains(ontarioLeave.En.Steps, s => s.Contains("3 years"));
+        Assert.Contains(ontarioLeave.En.Steps, s => s.Contains("legally qualified medical practitioner"));
+        Assert.Contains(ontarioLeave.Fr.Steps, s => s.Contains("médecin dûment qualifié"));
 
         foreach (var guide in new[] { quebecProof, quebecLeave })
         {
-            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.cnesst\.gouv\.qc\.ca/|^https://www\.quebec\.ca/", s.Url));
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.quebec\.ca/", s.Url));
             Assert.Null(Library.Find(guide.Slug, "ON"));
             Assert.Null(Library.Find(guide.SlugFr, "ON"));
             Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer + string.Concat(guide.Fr.Who) + string.Concat(guide.En.Who));
