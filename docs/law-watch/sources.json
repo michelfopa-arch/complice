@@ -1036,6 +1036,35 @@
       }
     },
     {
+      "id": "on-ontario-your-guide-employment-standards-act-0-payment-wages",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Payment of wages",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/versement-des-salaires",
+      "dependsOn": {
+        "guides": [
+          "ontario-record-of-employment"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-your-guide-employment-standards-act-0-pregnancy-and-parental-leave",
       "province": "ON",
       "kind": "guidance",
@@ -2371,34 +2400,6 @@
       }
     },
     {
-      "id": "qc-cnesst-division-v2-psychological-harassment-section-8118-section-8119",
-      "province": "QC",
-      "kind": "guidance",
-      "title": "CNESST interpretation guide: Act respecting labour standards, section 81.19",
-      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v2-psychological-harassment-section-8118/section-8119",
-      "dependsOn": {
-        "guides": [
-          "quebec-proof-staff-signed-policies"
-        ]
-      },
-      "extract": {
-        "type": "html",
-        "select": [
-          "main",
-          "body"
-        ],
-        "drop": [
-          "nav",
-          "header",
-          "footer",
-          "aside",
-          "form",
-          ".breadcrumb",
-          ".region-header"
-        ]
-      }
-    },
-    {
       "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-82",
       "province": "QC",
       "kind": "guidance",
@@ -3166,7 +3167,8 @@
       "dependsOn": {
         "guides": [
           "quebec-harassment-complaint",
-          "quebec-probation-period"
+          "quebec-probation-period",
+          "quebec-reprisals-prohibited-practices"
         ]
       },
       "extract": {
@@ -3290,6 +3292,35 @@
         ],
         "templates": [
           "QC/prevention_action_plan"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-paye-paye-bulletin-paye",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Pay slip",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/salaire-paye/paye/paye-bulletin-paye",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/pay/pay-slip",
+      "dependsOn": {
+        "guides": [
+          "quebec-pay-slip"
         ]
       },
       "extract": {
@@ -3548,6 +3579,35 @@
         ],
         "obligations": [
           "QC/first_aid"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-section-i-salaire-art-391-511-article-46",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: section 46",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-i-salaire-art-391-511/article-46",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-i-wages-section-391-511/section-46",
+      "dependsOn": {
+        "guides": [
+          "quebec-pay-slip"
         ]
       },
       "extract": {
@@ -3838,7 +3898,8 @@
       "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge",
       "dependsOn": {
         "guides": [
-          "quebec-maternity-paternity-parental-leave"
+          "quebec-maternity-paternity-parental-leave",
+          "quebec-record-of-employment"
         ]
       },
       "extract": {
@@ -4553,6 +4614,33 @@
       }
     },
     {
+      "id": "qc-legisquebec-lc-c-27",
+      "province": "QC",
+      "kind": "law",
+      "title": "Labour Code, section 17 (presumption)",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-27",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-27",
+      "dependsOn": {
+        "guides": [
+          "quebec-reprisals-prohibited-practices"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-legisquebec-lc-ccq-1991",
       "province": "QC",
       "kind": "law",
@@ -4679,11 +4767,16 @@
           "quebec-harassment-complaint",
           "quebec-harassment-policy",
           "quebec-hiring-your-first-employee",
+          "quebec-maternity-paternity-parental-leave",
           "quebec-meal-breaks",
           "quebec-minimum-wage",
           "quebec-notice-of-termination",
           "quebec-overtime-pay",
+          "quebec-pay-slip",
           "quebec-probation-period",
+          "quebec-proof-staff-signed-policies",
+          "quebec-record-of-employment",
+          "quebec-reprisals-prohibited-practices",
           "quebec-required-workplace-posters",
           "quebec-sick-days",
           "quebec-tips-and-tip-sharing",

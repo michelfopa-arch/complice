@@ -3,6 +3,81 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-18 guide batch 6 (content writer): four new guides, to check before they ship
+
+Files: src/Complice.Core/Guides/Content/{quebec-record-of-employment, ontario-record-of-employment, quebec-pay-slip,
+quebec-reprisals-prohibited-practices}.json. Every page below was opened on **2026-12-18**. How each was read:
+LégisQuébec N-1.1 (« à jour au 15 octobre 2026 ») and C-27 (« à jour au 28 octobre 2026 »), FR and EN, the CNESST pages
+and the ontario.ca and Québec.ca pages by plain curl, read in full. **Justice Laws (laws-lois.justice.gc.ca) answers
+HTTP 403 (a "security check" page)**: the Employment Insurance Regulations SOR/96-332 were read in Justice Canada's
+own XML publication (github.com/justicecanada/laws-lois-xml, EN and FR, "current-date" 2026-11-29); please confirm
+ss. 14 and 19 on the Justice Laws page. **canada.ca does not answer curl from this laptop**: Service Canada's ROE guide
+(EN and FR) was read through WebFetch, which returns quoted passages, and only the first 100,000 characters of each
+(chapter 1 is in that part). Nothing is stated from memory.
+
+**1. QC, "Record of employment (ROE) in Québec" / « Relevé d'emploi (RE) au Québec »**
+- ROE for every person in insurable employment with an interruption of earnings: EI Regulations s. 19(2).
+- Interruption of earnings, 7 or more consecutive days without work and earnings after a layoff or separation; earnings
+  reduced by more than 40% (we say "below 60%", as Service Canada does) for illness, injury, quarantine, pregnancy, care
+  of a child or a family member: s. 14(1) and (2). The guide leaves out quarantine and critically ill persons for length.
+- Deadlines: electronic, 5 days after the end of the pay period in which the first day fell, or 15 days after the first
+  day if earlier with 13 or fewer pay periods a year: s. 19(3.1)(a). Paper: within 5 days after the later of the first
+  day and the day the employer becomes aware: s. 19(3)(a)-(b). **To read:** Service Canada's FR summary says "5 jours
+  civils of" either date; we follow the Regulations ("the later of").
+- "Even if the person does not plan to apply for EI", part-time/on-call/casual exception and the 30-day case, false
+  reason is a serious offence (fines or prosecution), amended ROE on request, My Service Canada Account, payroll records
+  6 years, Québec shares ROE data for the RQAP: Service Canada ROE guide, chapter 1 (EN and FR).
+- Parental leave: fill in the ROE when told; electronic ROE goes to the RQAP; RQAP form when the person pays into the RQAP
+  but not EI: Québec.ca « Informations à fournir par l'employeur lors d'une demande de congé parental » (updated
+  2026-12-15).
+- Work certificate on request at the end of the contract, contents limited, no quality of work or conduct: LNT s. 84.
+- **Not stated:** the $2,000 / 6 months penalty a search summary gave (not found on a page we read); ROE block by block;
+  benefit amounts.
+
+**2. ON, "Record of employment (ROE) in Ontario" / « Relevé d'emploi (RE) en Ontario »**
+- Same federal statements and sources as item 1, without the Québec ones.
+- Final pay no later than 7 days after employment ends or the next regular pay day, whichever is later, including
+  vacation pay and termination/severance pay: ontario.ca ESA guide "Payment of wages" (updated 2024-07-08) and its FR
+  page « Versement des salaires ». The ESA section itself (s. 11(5)) was **not** read on e-Laws; the guide cites the
+  ontario.ca page only.
+- Paper copy kept in a secure place for 6 years: Service Canada ROE guide (EN).
+
+**3. QC, "Pay slips in Québec" / « Bulletin de paie au Québec »**
+- The 13 items, "where applicable", government may add or exempt by regulation: LNT s. 46 (EN and FR read).
+- Paid at most every 16 days (a month for managers), cash in a sealed envelope, cheque or bank transfer: ss. 42, 43.
+- Signature limited to the net amount: s. 47. Accepting a pay slip is no waiver: s. 48. Deductions: s. 49.
+- "Where applicable" means only the pertinent information; no format, paper or electronic, but it must be remitted, not
+  only made available; non-compliance can lead to penal proceedings (s. 140): CNESST interpretation guide, s. 46 (EN).
+- "No regulation made under s. 46": **our reading** of the list of regulations in the CNESST interpretation guide (none
+  cites s. 46). The regulations themselves were not opened. To confirm.
+- RL-1 and T4 each year, the online service « Créer un bulletin de paye »: CNESST « Paye et bulletin de paye » (FR, EN).
+  The CNESST writes « paye »; the guide uses the Act's « bulletin de paie » (both accepted by the OQLF, to confirm by
+  the French editor).
+
+**4. QC, "Reprisals in Québec" / « Représailles au Québec »**
+- Prohibited sanctions and grounds: LNT s. 122 (the guide names grounds 1, 2, 2.1, 3, 3.1, 4, 6, 18, 19 and the
+  good-faith disclosures in general). 45 days to the CNESST, complaint to the TAT within the time also admissible:
+  s. 123. 90 days for the retirement ground: ss. 122.1, 123.1. Presumption continues 20 weeks after a maternity,
+  paternity or parental leave: s. 123.2. Referral to the TAT: s. 123.4 para. 1; no reinstatement of a domestic or a
+  person caring for a child, sick, disabled or elderly person in the employer's home: s. 123.4 para. 3. Dismissal
+  without good and sufficient cause, 2 years, 45 days: s. 124.
+- Presumption and burden on the employer: Labour Code s. 17 (read), applied through LNT s. 123.4 para. 2; the CNESST page
+  says the same in plain words.
+- Free mediation, 45 days "from the day of the dismissal or the sanction", Tribunal orders (reinstatement, indemnity,
+  disciplinary record), absences for sickness and parental leaves, the French-language ground (Charter s. 45): CNESST
+  « Plainte pour pratique interdite » (FR and EN). **The Charter of the French language was not read**; the guide says so.
+- **Our words, to read:** "We suggest writing down, at the time, the facts and reasons behind each sanction" (a
+  suggestion, not a duty; check it does not read as a way around the presumption). Step 1 ("check whether the person
+  recently used a right") is our wording of what s. 122 covers.
+
+**For the Québec French editor:** « produire un RE » and « arrêt de rémunération » follow Service Canada; « bulletin de
+paie » vs « bulletin de paye »; « personne domestique » for the Act's « domestique »; « l'assignation pour faire partie
+d'un jury » for « assignée comme candidat juré » (rephrased for the gender-neutral rule).
+
+**Law watch:** canada.ca and laws-lois.justice.gc.ca are not on the watched hosts of tools/law-watch/build-sources.mjs
+(only Québec and Ontario sites), so the two ROE guides' federal sources are not watched yet. The rebuild also dropped
+the old CNESST s. 81.19 interpretation page, which no content cites since the batch 5 legal check.
+
 ## 2026-12-18 guide batch 5: legal check done (4 guides), closed except one item to watch
 
 Files: src/Complice.Core/Guides/Content/{quebec-proof-staff-signed-policies, ontario-proof-staff-received-policies,

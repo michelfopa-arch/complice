@@ -1,0 +1,62 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-record-of-employment",
+  "slugFr": "releve-d-emploi-ontario",
+  "group": "situations",
+  "order": 32,
+  "updated": "2026-12-18",
+  "next": { "page": "/Tools/TerminationPay" },
+  "obligations": [],
+  "tools": ["/Tools/TerminationPay", "/Tools/VacationPay"],
+  "sources": [
+    { "en": "Service Canada: Employers, how to complete the record of employment (ROE) form", "fr": "Service Canada : Employeurs, comment remplir le relevé d'emploi (RE)", "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/roe-guide.html", "urlFr": "https://www.canada.ca/fr/emploi-developpement-social/programmes/assurance-emploi/ae-liste/rapports/re-guide.html" },
+    { "en": "Employment Insurance Regulations, sections 14 and 19", "fr": "Règlement sur l'assurance-emploi, articles 14 et 19", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/", "urlFr": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-96-332/" },
+    { "en": "Ontario: Your guide to the Employment Standards Act, Payment of wages", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Versement des salaires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/versement-des-salaires" }
+  ],
+  "en": {
+    "title": "Record of employment (ROE) in Ontario: when and how to issue it",
+    "description": "In Ontario, an employer issues a federal record of employment (ROE) when a person's earnings stop. The deadlines, the reason and the final pay.",
+    "answer": "The record of employment (ROE) is a federal form. Under section 19 of the Employment Insurance Regulations, every employer completes one for a person in insurable employment who has an interruption of earnings, and Service Canada's guide says to do it even if the person does not plan to apply for Employment Insurance (EI) benefits. An interruption of earnings is, in general, 7 or more consecutive days without work and without earnings from you after a layoff or a separation, or earnings that fall below 60% of normal weekly earnings because of illness, injury, pregnancy or caring for a child or a family member (section 14). An electronic ROE is due at the latest 5 days after the end of the pay period in which the interruption began; a paper ROE, within 5 days. In Ontario, the Employment Standards Act (ESA) separately sets when the final wages are due.",
+    "who": [
+      "Every employer with a person in insurable employment who stops working or whose earnings drop: end of employment, layoff, or a leave such as sickness, pregnancy or parental leave.",
+      "Part-time, on-call or casual workers: Service Canada's guide says you do not have to issue an ROE at each interruption of 7 days or more, but you must in some cases, such as when the person has done no work and earned no insurable earnings for 30 days."
+    ],
+    "steps": [
+      "Find the first day of the interruption of earnings: the first of 7 consecutive days without work and without earnings from you, or the week the earnings fall below 60% of normal weekly earnings for one of the reasons in section 14.",
+      "Issue the ROE on time. Electronic, for example through ROE Web: at the latest 5 days after the end of the pay period in which the interruption began, or 15 days after its first day if that is earlier and you have 13 or fewer pay periods a year. Paper: give the person their copy and send Service Canada's copy within 5 days after the first day of the interruption or the day you learn of it, whichever is later.",
+      "Give the true reason for issuing the ROE. Service Canada's guide says knowingly entering a false or misleading reason is a serious offence that may lead to fines or prosecution, and that you issue an amended ROE when Service Canada asks.",
+      "When employment ends, pay what is still owed. Ontario's ESA guide says outstanding wages, including vacation pay and any payment due because the employment ended, such as termination or severance pay, are due no later than 7 days after the employment ends or the next regular pay day, whichever is later.",
+      "Keep the records. Service Canada's guide says to keep the payroll records behind the ROE for 6 years after the year they relate to, and to keep your paper copy in a secure place for that period."
+    ],
+    "notes": [
+      "With an electronic ROE, you do not need to print a copy: Service Canada says the person can view and print it in My Service Canada Account.",
+      "The ROE does not replace the notice or termination pay the ESA may require: see the guide and the calculator on termination pay in Ontario.",
+      "Service Canada's guide is general information; the Employment Insurance Regulations are the official text. Whether the person gets benefits, and how much, is decided by Service Canada, not by the employer."
+    ],
+    "nextText": "Ending someone's employment? Enter the start and end dates in the free calculator to get the notice weeks and termination pay.",
+    "nextButton": "Calculate termination pay"
+  },
+  "fr": {
+    "title": "Relevé d'emploi (RE) en Ontario : quand et comment le produire",
+    "description": "En Ontario, l'employeur produit un relevé d'emploi (RE) fédéral quand la rémunération d'une personne s'arrête. Les délais, la raison et la dernière paie.",
+    "answer": "Le relevé d'emploi (RE) est un formulaire fédéral. Selon l'article 19 du Règlement sur l'assurance-emploi, tout employeur en établit un pour la personne qui exerce un emploi assurable à son service et qui subit un arrêt de rémunération, et le guide de Service Canada précise qu'il faut le faire même si la personne n'a pas l'intention de demander des prestations d'assurance-emploi. Il y a arrêt de rémunération, en général, après 7 jours consécutifs ou plus sans travail et sans rémunération de votre part à la suite d'un licenciement ou d'une cessation d'emploi, ou quand la rémunération tombe sous 60 % de la rémunération hebdomadaire normale en raison d'une maladie, d'une blessure, d'une grossesse ou des soins à donner à un enfant ou à un membre de la famille (article 14). Le RE électronique doit être produit au plus tard 5 jours après la fin de la période de paie où l'arrêt a commencé; le RE papier, dans les 5 jours. En Ontario, la Loi de 2000 sur les normes d'emploi (LNE) fixe à part la date limite de la dernière paie.",
+    "who": [
+      "Tout employeur dont une personne qui exerce un emploi assurable cesse de travailler ou voit sa rémunération baisser : fin d'emploi, mise à pied, ou congé comme un congé de maladie, de maternité ou parental.",
+      "Les personnes à temps partiel, sur appel ou occasionnelles : selon le guide de Service Canada, vous n'avez pas à produire un RE à chaque arrêt de 7 jours ou plus, mais vous devez le faire dans certains cas, par exemple quand la personne n'a effectué aucun travail et n'a reçu aucune rémunération assurable pendant 30 jours."
+    ],
+    "steps": [
+      "Trouvez le premier jour de l'arrêt de rémunération : le premier de 7 jours consécutifs sans travail et sans rémunération de votre part, ou la semaine où la rémunération tombe sous 60 % de la rémunération hebdomadaire normale pour l'un des motifs de l'article 14.",
+      "Produisez le RE à temps. Électronique, par exemple avec RE Web : au plus tard 5 jours après la fin de la période de paie où l'arrêt a commencé, ou 15 jours après son premier jour si cette date arrive plus tôt et que vous avez 13 périodes de paie ou moins par année. Papier : remettez sa copie à la personne et envoyez celle de Service Canada dans les 5 jours suivant le premier jour de l'arrêt ou le jour où vous l'apprenez, selon la date la plus tardive.",
+      "Indiquez la vraie raison de la production du RE. Selon le guide de Service Canada, inscrire sciemment une raison fausse ou trompeuse est une infraction grave qui peut entraîner une amende ou une poursuite, et vous produisez un RE modifié quand Service Canada vous le demande.",
+      "À la fin de l'emploi, versez ce qui reste dû. Selon le guide de la LNE de l'Ontario, le salaire et l'indemnité de vacances dus, y compris toute indemnité due parce que l'emploi a pris fin, comme l'indemnité de licenciement ou de cessation d'emploi, sont versés au plus tard 7 jours après la fin de l'emploi ou le prochain jour de paie normal, selon la date la plus tardive.",
+      "Conservez les registres. Selon le guide de Service Canada, les registres de paie liés au RE sont conservés pendant les 6 années suivant l'année à laquelle les données se rapportent, et votre copie papier, en lieu sûr pendant la même période."
+    ],
+    "notes": [
+      "Avec un RE électronique, vous n'avez pas à imprimer de copie : selon Service Canada, la personne peut le voir et l'imprimer dans Mon dossier Service Canada.",
+      "Le RE ne remplace pas le préavis ou l'indemnité de licenciement que la LNE peut exiger : voyez le guide et le calculateur sur l'indemnité de licenciement en Ontario.",
+      "Le guide de Service Canada est de l'information générale; le Règlement sur l'assurance-emploi est le texte officiel. Le droit aux prestations et leur montant sont décidés par Service Canada, pas par l'employeur."
+    ],
+    "nextText": "Vous mettez fin à un emploi? Entrez les dates de début et de fin dans le calculateur gratuit pour obtenir les semaines de préavis et l'indemnité.",
+    "nextButton": "Calculer l'indemnité de licenciement"
+  }
+}

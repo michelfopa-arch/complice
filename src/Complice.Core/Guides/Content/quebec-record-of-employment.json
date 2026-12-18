@@ -1,0 +1,63 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-record-of-employment",
+  "slugFr": "releve-d-emploi-quebec",
+  "group": "situations",
+  "order": 30,
+  "updated": "2026-12-18",
+  "next": { "page": "/Tools/QuebecTerminationNotice" },
+  "obligations": [],
+  "tools": ["/Tools/QuebecTerminationNotice", "/Tools/QuebecVacationPay"],
+  "sources": [
+    { "en": "Service Canada: Employers, how to complete the record of employment (ROE) form", "fr": "Service Canada : Employeurs, comment remplir le relevé d'emploi (RE)", "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/roe-guide.html", "urlFr": "https://www.canada.ca/fr/emploi-developpement-social/programmes/assurance-emploi/ae-liste/rapports/re-guide.html" },
+    { "en": "Employment Insurance Regulations, sections 14 and 19", "fr": "Règlement sur l'assurance-emploi, articles 14 et 19", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/", "urlFr": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-96-332/" },
+    { "en": "Québec.ca: Information the employer provides for a parental leave, RQAP (in French)", "fr": "Québec.ca : Informations à fournir par l'employeur lors d'une demande de congé parental (RQAP)", "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge", "urlFr": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge" },
+    { "en": "Act respecting labour standards, section 84 (work certificate)", "fr": "Loi sur les normes du travail, article 84 (certificat de travail)", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+  ],
+  "en": {
+    "title": "Record of employment (ROE) in Québec: when and how to issue it",
+    "description": "In Québec, an employer issues a record of employment (ROE) when a person's earnings stop. The deadlines, the RQAP and the work certificate.",
+    "answer": "The record of employment (ROE) is a federal form. Under section 19 of the Employment Insurance Regulations, every employer completes one for a person in insurable employment who has an interruption of earnings, and Service Canada's guide says to do it even if the person does not plan to apply for Employment Insurance (EI) benefits. An interruption of earnings is, in general, 7 or more consecutive days without work and without earnings from you after a layoff or a separation, or earnings that fall below 60% of normal weekly earnings because of illness, injury, pregnancy or caring for a child or a family member (section 14). An electronic ROE is due at the latest 5 days after the end of the pay period in which the interruption began; a paper ROE, within 5 days. Service Canada shares ROE information with the Government of Québec, which administers the Québec Parental Insurance Plan (RQAP).",
+    "who": [
+      "Every employer with a person in insurable employment who stops working or whose earnings drop: end of employment, layoff, or a leave such as sickness, maternity or parental leave.",
+      "Part-time, on-call or casual workers: Service Canada's guide says you do not have to issue an ROE at each interruption of 7 days or more, but you must in some cases, such as when the person has done no work and earned no insurable earnings for 30 days."
+    ],
+    "steps": [
+      "Find the first day of the interruption of earnings: the first of 7 consecutive days without work and without earnings from you, or the week the earnings fall below 60% of normal weekly earnings for one of the reasons in section 14.",
+      "Issue the ROE on time. Electronic, for example through ROE Web: at the latest 5 days after the end of the pay period in which the interruption began, or 15 days after its first day if that is earlier and you have 13 or fewer pay periods a year. Paper: give the person their copy and send Service Canada's copy within 5 days after the first day of the interruption or the day you learn of it, whichever is later.",
+      "Give the true reason for issuing the ROE. Service Canada's guide says knowingly entering a false or misleading reason is a serious offence that may lead to fines or prosecution, and that you issue an amended ROE when Service Canada asks.",
+      "When a person tells you about a parental leave, Québec.ca says to fill in their ROE: the electronic ROE goes straight to the RQAP. If the person pays into the RQAP but not into Employment Insurance, fill in the RQAP form Relevé de renseignements sur l'emploi instead and give it to them.",
+      "At the end of the contract, if the person asks, give a work certificate (section 84 of the Act respecting labour standards): only the nature and length of the employment, the start and end dates, and your name and address, never the quality of the work or the person's conduct."
+    ],
+    "notes": [
+      "With an electronic ROE, you do not need to print a copy: Service Canada says the person can view and print it in My Service Canada Account. Service Canada's guide also says to keep the payroll records for 6 years after the year they relate to.",
+      "The ROE does not replace what the Act respecting labour standards requires when employment ends, such as written notice or the indemnity in lieu of notice: see the guide and the calculator on notice of termination in Québec.",
+      "Service Canada's guide is general information; the Employment Insurance Regulations are the official text. Whether the person gets benefits, and how much, is decided by Service Canada or the RQAP, not by the employer."
+    ],
+    "nextText": "Ending someone's employment? The free calculator gives the weeks of notice and the indemnity in dollars.",
+    "nextButton": "Calculate the notice"
+  },
+  "fr": {
+    "title": "Relevé d'emploi (RE) au Québec : quand et comment le produire",
+    "description": "Au Québec, l'employeur produit un relevé d'emploi (RE) quand la rémunération d'une personne s'arrête. Les délais, le RQAP et le certificat de travail.",
+    "answer": "Le relevé d'emploi (RE) est un formulaire fédéral. Selon l'article 19 du Règlement sur l'assurance-emploi, tout employeur en établit un pour la personne qui exerce un emploi assurable à son service et qui subit un arrêt de rémunération, et le guide de Service Canada précise qu'il faut le faire même si la personne n'a pas l'intention de demander des prestations d'assurance-emploi. Il y a arrêt de rémunération, en général, après 7 jours consécutifs ou plus sans travail et sans rémunération de votre part à la suite d'un licenciement ou d'une cessation d'emploi, ou quand la rémunération tombe sous 60 % de la rémunération hebdomadaire normale en raison d'une maladie, d'une blessure, d'une grossesse ou des soins à donner à un enfant ou à un membre de la famille (article 14). Le RE électronique doit être produit au plus tard 5 jours après la fin de la période de paie où l'arrêt a commencé; le RE papier, dans les 5 jours. Service Canada communique les renseignements du RE au gouvernement du Québec, qui administre le Régime québécois d'assurance parentale (RQAP).",
+    "who": [
+      "Tout employeur dont une personne qui exerce un emploi assurable cesse de travailler ou voit sa rémunération baisser : fin d'emploi, mise à pied, ou congé comme un congé de maladie, de maternité ou parental.",
+      "Les personnes à temps partiel, sur appel ou occasionnelles : selon le guide de Service Canada, vous n'avez pas à produire un RE à chaque arrêt de 7 jours ou plus, mais vous devez le faire dans certains cas, par exemple quand la personne n'a effectué aucun travail et n'a reçu aucune rémunération assurable pendant 30 jours."
+    ],
+    "steps": [
+      "Trouvez le premier jour de l'arrêt de rémunération : le premier de 7 jours consécutifs sans travail et sans rémunération de votre part, ou la semaine où la rémunération tombe sous 60 % de la rémunération hebdomadaire normale pour l'un des motifs de l'article 14.",
+      "Produisez le RE à temps. Électronique, par exemple avec RE Web : au plus tard 5 jours après la fin de la période de paie où l'arrêt a commencé, ou 15 jours après son premier jour si cette date arrive plus tôt et que vous avez 13 périodes de paie ou moins par année. Papier : remettez sa copie à la personne et envoyez celle de Service Canada dans les 5 jours suivant le premier jour de l'arrêt ou le jour où vous l'apprenez, selon la date la plus tardive.",
+      "Indiquez la vraie raison de la production du RE. Selon le guide de Service Canada, inscrire sciemment une raison fausse ou trompeuse est une infraction grave qui peut entraîner une amende ou une poursuite, et vous produisez un RE modifié quand Service Canada vous le demande.",
+      "Quand une personne vous avise d'un congé parental, Québec.ca indique de remplir son RE : le RE électronique est transmis directement au RQAP. Si la personne cotise au RQAP mais pas à l'assurance-emploi, remplissez plutôt le Relevé de renseignements sur l'emploi du RQAP et remettez-le-lui.",
+      "À la fin du contrat, si la personne le demande, remettez-lui un certificat de travail (article 84 de la Loi sur les normes du travail) : seulement la nature et la durée de l'emploi, les dates de début et de fin, et votre nom et votre adresse, jamais la qualité du travail ni la conduite de la personne."
+    ],
+    "notes": [
+      "Avec un RE électronique, vous n'avez pas à imprimer de copie : selon Service Canada, la personne peut le voir et l'imprimer dans Mon dossier Service Canada. Le guide de Service Canada indique aussi de conserver les registres de paie pendant les 6 années suivant l'année à laquelle les données se rapportent.",
+      "Le RE ne remplace pas ce que la Loi sur les normes du travail exige à la fin d'un emploi, comme l'avis écrit ou l'indemnité qui en tient lieu : voyez le guide et le calculateur sur l'avis de cessation d'emploi au Québec.",
+      "Le guide de Service Canada est de l'information générale; le Règlement sur l'assurance-emploi est le texte officiel. Le droit aux prestations et leur montant sont décidés par Service Canada ou le RQAP, pas par l'employeur."
+    ],
+    "nextText": "Vous mettez fin à un emploi? Le calculateur gratuit donne les semaines d'avis et l'indemnité en dollars.",
+    "nextButton": "Calculer l'avis"
+  }
+}
