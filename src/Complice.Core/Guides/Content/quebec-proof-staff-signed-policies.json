@@ -37,26 +37,26 @@
     "nextButton": "Create a free account"
   },
   "fr": {
-    "title": "Prouver que le personnel a reçu et signé vos politiques au Québec",
-    "description": "Au Québec, la politique contre le harcèlement doit être rendue disponible au personnel. Aucune signature n'est exigée, mais un accusé daté vous aide.",
-    "answer": "Tout employeur québécois doit adopter une politique de prévention et de prise en charge des situations de harcèlement psychologique et la rendre disponible à son personnel (Loi sur les normes du travail, article 81.19). Selon la CNESST, la politique doit être facilement accessible pour être connue du personnel, par exemple diffusée en ligne ou affichée bien à la vue de tout le monde. Les pages de la CNESST que nous avons consultées n'exigent ni signature ni accusé de réception. Garder une trace datée de qui a reçu quelle version est une bonne pratique que nous suggérons : elle permet de montrer, si on vous le demande, que la politique était connue.",
+    "title": "Prouver que votre personnel a reçu et signé vos politiques au Québec",
+    "description": "Au Québec, la politique contre le harcèlement doit être accessible au personnel. Aucune signature n'est exigée, mais un accusé de réception daté est utile.",
+    "answer": "Tout employeur québécois doit adopter une politique de prévention et de prise en charge des situations de harcèlement psychologique et la rendre disponible à son personnel (Loi sur les normes du travail, article 81.19). Selon la CNESST, la politique doit être facilement accessible pour être connue du personnel, par exemple diffusée en ligne ou affichée à la vue de tout le monde. Les pages de la CNESST que nous avons consultées n'exigent ni signature ni accusé de réception. Garder une trace datée de qui a reçu quelle version est une bonne pratique que nous suggérons : elle permet de montrer, si on vous le demande, que la politique était connue.",
     "who": [
       "Tout employeur québécois, dès la première personne salariée : la politique contre le harcèlement vise toutes les entreprises.",
-      "Vos autres politiques et règles écrites (santé et sécurité, absences, usage du téléphone, etc.) : la CNESST rappelle aussi que l'employeur doit informer chaque personne des risques liés à son travail, lui offrir une formation et la superviser."
+      "Vos autres politiques et règles écrites (santé et sécurité, absences, usage du téléphone, etc.) : la CNESST rappelle aussi que l'employeur doit informer chaque travailleuse ou travailleur des risques liés à son travail et lui offrir formation et supervision."
     ],
     "steps": [
-      "Rendez la politique facile à consulter. La CNESST donne comme exemples de l'afficher dans un endroit facilement accessible, de la remettre à chaque personne ou de la diffuser dans l'intranet de l'entreprise.",
-      "Remettez-la à chaque nouvelle embauche dès l'accueil. La CNESST suggère d'intégrer l'information sur le harcèlement dans la formation d'accueil.",
-      "Suggestion : demandez à chaque personne de signer un accusé de réception qui nomme le document et sa version, avec la date. Une signature électronique ou une feuille signée à la main laissent toutes deux une trace; les pages de la CNESST consultées n'imposent pas de forme.",
-      "Quand la politique change, faites signer la nouvelle version : une signature sur l'ancienne ne montre pas que la nouvelle a été lue. À titre d'exemple, la CNESST mentionne de réviser et de mettre à jour la politique chaque année.",
-      "Conservez les accusés signés avec la version signée, et notez chaque séance d'information ou de formation (date, sujet, personnes présentes), pour les retrouver rapidement."
+      "Rendez la politique facile à consulter. La CNESST donne comme exemples de l'afficher dans un endroit facilement accessible, de la remettre à chaque membre du personnel ou de la diffuser dans l'intranet de l'entreprise.",
+      "Remettez-la à chaque personne nouvellement embauchée dès son accueil. La CNESST suggère d'intégrer l'information sur le harcèlement dans la formation d'accueil.",
+      "Suggestion : demandez à chaque personne de signer un accusé de réception qui nomme le document et sa version, avec la date. Une signature électronique ou une feuille signée à la main laissent toutes deux une trace; les pages de la CNESST consultées n'imposent aucune forme particulière.",
+      "Quand la politique change, faites signer la nouvelle version : une signature sur l'ancienne ne montre pas que la nouvelle a été lue. À titre d'exemple, la CNESST mentionne une révision et une mise à jour de la politique chaque année.",
+      "Conservez les accusés de réception signés avec la version correspondante, et notez chaque séance d'information ou de formation (date, sujet, personnes présentes), pour les retrouver rapidement."
     ],
     "notes": [
-      "Signer ne remplace pas l'information : selon la CNESST, la politique prévoit des programmes d'information et de formation sur la prévention du harcèlement, et il est suggéré de rappeler régulièrement au personnel les mesures en place.",
-      "Les documents liés à une plainte sont une autre question : selon la CNESST, la politique précise comment en assurer la confidentialité, avec un délai de conservation d'au moins 2 ans.",
-      "L'accusé de réception est une pratique que nous suggérons, pas une exigence lue dans les pages de la CNESST. Ces pages sont de l'information générale; la loi a préséance."
+      "La signature ne remplace pas l'information : selon la CNESST, la politique prévoit des programmes d'information et de formation sur la prévention du harcèlement, et elle suggère de rappeler régulièrement au personnel les mesures en place.",
+      "Les documents liés à une plainte sont une autre question : selon la CNESST, la politique précise comment en assurer la confidentialité, et prévoit leur conservation pendant au moins 2 ans.",
+      "L'accusé de réception est une pratique que nous suggérons, pas une exigence relevée dans les pages de la CNESST. Ces pages sont de l'information générale; la loi a préséance."
     ],
-    "nextText": "Créez un compte gratuit : Complice envoie vos politiques à signer par lien (courriel ou texto), code QR ou feuille papier, note qui a signé quelle version et quand, et réunit le tout dans un cahier de preuves prêt à imprimer. Les signatures et le cahier font partie des forfaits mensuels, à essayer gratuitement.",
+    "nextText": "Créez un compte gratuit : Complice envoie vos politiques à signer par lien (courriel ou texto), code QR ou feuille papier, consigne qui a signé quelle version et quand, et réunit le tout dans un cahier de preuves prêt à imprimer. Les signatures et le cahier font partie des forfaits mensuels, à essayer gratuitement.",
     "nextButton": "Créer un compte gratuit"
   }
 }
