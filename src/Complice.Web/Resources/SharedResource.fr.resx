@@ -337,10 +337,10 @@
     <value>Commencez ici</value>
   </data>
   <data name="PolicyCoveredByOwn" xml:space="preserve">
-    <value>Couverte par votre propre politique « {0} »</value>
+    <value>Remplacé par votre propre politique « {0} »</value>
   </data>
   <data name="PolicyCoveredByOwnHint" xml:space="preserve">
-    <value>Vous avez indiqué que votre propre politique couvre ce sujet. Nous n'en vérifions pas le contenu.</value>
+    <value>Vous avez indiqué que votre propre politique remplace ce modèle. Nous n'en vérifions pas le contenu.</value>
   </data>
   <data name="PolicyUseOurTemplate" xml:space="preserve">
     <value>Utiliser plutôt notre modèle</value>
@@ -4773,7 +4773,7 @@
     <value>Si oui, comparez-la à ce que la règle demande avant de confirmer.</value>
   </data>
   <data name="OwnPolicyAttest" xml:space="preserve">
-    <value>J'ai vérifié que ma politique couvre tout ce que la règle demande. L'obligation est alors marquée comme faite.</value>
+    <value>J'ai vérifié que ma politique couvre tout ce que la règle demande, et j'indique l'obligation comme faite.</value>
   </data>
   <data name="OwnPolicyAttestRequired" xml:space="preserve">
     <value>Confirmez que votre politique couvre ce que la règle demande, ou choisissez « Non, c'est une autre politique ».</value>
@@ -4785,7 +4785,7 @@
     <value>Retirer cette politique</value>
   </data>
   <data name="OwnPolicyRemoveIntro" xml:space="preserve">
-    <value>Elle sort de vos politiques en vigueur, de votre cahier de preuves et de la trousse d'accueil. Les signatures passées restent dans vos dossiers. Si elle était indiquée pour une obligation, cette obligation redevient à faire, sauf si notre modèle ou une autre de vos politiques la couvre.</value>
+    <value>Elle sort de vos politiques en vigueur, de votre cahier de preuves et de la trousse d'accueil. Les signatures passées restent dans vos dossiers. Si vous aviez indiqué qu'elle remplace l'un de nos modèles, cette obligation redevient à faire, sauf si vous avez adopté notre modèle ou indiqué qu'une autre de vos politiques le remplace.</value>
   </data>
   <data name="OwnPolicyRemoveButton" xml:space="preserve">
     <value>Retirer la politique</value>
@@ -6360,7 +6360,7 @@
     <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon. Vous en avez plusieurs en fichiers PDF? Cliquez sur [[OwnPdfsAdd]], téléversez-en jusqu'à 20, vérifiez le titre et la langue de chacun, puis cliquez sur [[OwnPdfAdoptAll|…]] : votre personnel lit et signe chaque PDF sur son téléphone. Quand vous enregistrez votre propre politique, choisissez son [[OwnReviewLabel]] (tous les 12 mois par défaut) : la révision s'affiche alors au tableau de bord et dans le courriel hebdomadaire. C'est votre propre choix, pas une exigence légale.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
-    <value>Votre propre politique remplace l'un de nos modèles? Choisissez ce modèle sous [[OwnPolicyObligationLabel]]. Le modèle affiche alors [[PolicyCoveredByOwn|…]] au lieu de [[PolicyRequired]], et son obligation est marquée comme faite. Nous ne vérifions pas le contenu de votre politique : comparez-la à ce que la règle demande. Si vous retirez votre politique, le modèle affiche de nouveau [[PolicyRequired]] et son obligation redevient à faire.</value>
+    <value>Votre propre politique remplace l'un de nos modèles? Choisissez ce modèle sous [[OwnPolicyObligationLabel]]. Le modèle affiche alors [[PolicyCoveredByOwn|…]] au lieu de [[PolicyRequired]], et son obligation est marquée comme faite dans vos dossiers, selon ce que vous avez indiqué. Nous ne vérifions pas le contenu de votre politique : comparez-la à ce que la règle demande. Si vous retirez votre politique, le modèle affiche de nouveau [[PolicyRequired]] et son obligation redevient à faire.</value>
   </data>
   <data name="UgPolicyNote6" xml:space="preserve">
     <value>Un modèle est de l'information, et non un avis juridique : adaptez-le à votre milieu de travail.</value>

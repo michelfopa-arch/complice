@@ -185,10 +185,10 @@ public class QualityRound7OwnPolicyTests : IAsyncLifetime
         var en = Texts("SharedResource.resx");
         var fr = Texts("SharedResource.fr.resx");
 
-        Assert.Equal("Covered by your own policy “{0}”", en["PolicyCoveredByOwn"]);
-        Assert.Equal("Couverte par votre propre politique « {0} »", fr["PolicyCoveredByOwn"]);
-        Assert.Equal("You said your own policy covers this. We do not check its content.", en["PolicyCoveredByOwnHint"]);
-        Assert.Equal("Vous avez indiqué que votre propre politique couvre ce sujet. Nous n'en vérifions pas le contenu.", fr["PolicyCoveredByOwnHint"]);
+        Assert.Equal("Replaced by your own policy “{0}”", en["PolicyCoveredByOwn"]);
+        Assert.Equal("Remplacé par votre propre politique « {0} »", fr["PolicyCoveredByOwn"]);
+        Assert.Equal("You said your own policy replaces this template. We do not check its content.", en["PolicyCoveredByOwnHint"]);
+        Assert.Equal("Vous avez indiqué que votre propre politique remplace ce modèle. Nous n'en vérifions pas le contenu.", fr["PolicyCoveredByOwnHint"]);
         Assert.Equal("Use our template instead", en["PolicyUseOurTemplate"]);
         Assert.Equal("Utiliser plutôt notre modèle", fr["PolicyUseOurTemplate"]);
         foreach (var text in new[] { en["PolicyCoveredByOwn"], en["PolicyCoveredByOwnHint"], fr["PolicyCoveredByOwn"], fr["PolicyCoveredByOwnHint"] })

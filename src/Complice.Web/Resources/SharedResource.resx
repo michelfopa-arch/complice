@@ -337,10 +337,10 @@
     <value>Start here</value>
   </data>
   <data name="PolicyCoveredByOwn" xml:space="preserve">
-    <value>Covered by your own policy “{0}”</value>
+    <value>Replaced by your own policy “{0}”</value>
   </data>
   <data name="PolicyCoveredByOwnHint" xml:space="preserve">
-    <value>You said your own policy covers this. We do not check its content.</value>
+    <value>You said your own policy replaces this template. We do not check its content.</value>
   </data>
   <data name="PolicyUseOurTemplate" xml:space="preserve">
     <value>Use our template instead</value>
@@ -4773,7 +4773,7 @@
     <value>If it does, compare it with what the rule asks for before you confirm.</value>
   </data>
   <data name="OwnPolicyAttest" xml:space="preserve">
-    <value>I checked that my policy covers everything the rule asks for. The obligation is then marked done.</value>
+    <value>I checked that my policy covers everything the rule asks for, and I mark the obligation as done.</value>
   </data>
   <data name="OwnPolicyAttestRequired" xml:space="preserve">
     <value>Confirm that your policy covers what the rule asks for, or choose "No, it is another policy".</value>
@@ -4785,7 +4785,7 @@
     <value>Remove this policy</value>
   </data>
   <data name="OwnPolicyRemoveIntro" xml:space="preserve">
-    <value>It leaves your policies in force, your binder and the new-hire pack. Past signatures stay in your records. If it was marked as covering an obligation, that obligation shows as to do again, unless our template or another of your policies covers it.</value>
+    <value>It leaves your policies in force, your binder and the new-hire pack. Past signatures stay in your records. If you said it replaces one of our templates, that obligation shows as to do again, unless you adopted our template or said another of your policies replaces it.</value>
   </data>
   <data name="OwnPolicyRemoveButton" xml:space="preserve">
     <value>Remove the policy</value>
@@ -6360,7 +6360,7 @@
     <value>Already have a policy of your own? Under [[OwnPoliciesTitle]], click [[OwnPolicyAdd]]: your staff sign it the same way. Have several as PDF files? Click [[OwnPdfsAdd]], upload up to 20, check the titles and the language of each, then click [[OwnPdfAdoptAll|…]]: your staff read and sign each PDF on their phone. When you save your own policy, choose its [[OwnReviewLabel]] (every 12 months by default): the review then shows on the dashboard and in the weekly email. It is your own choice, not a legal requirement.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
-    <value>Your own policy replaces one of our templates? Choose that template under [[OwnPolicyObligationLabel]]. The template then shows [[PolicyCoveredByOwn|…]] instead of [[PolicyRequired]], and its obligation is marked as done. We do not check your policy's content: compare it with what the rule asks for. If you remove your policy, the template shows [[PolicyRequired]] again and its obligation is back to do.</value>
+    <value>Your own policy replaces one of our templates? Choose that template under [[OwnPolicyObligationLabel]]. The template then shows [[PolicyCoveredByOwn|…]] instead of [[PolicyRequired]], and its obligation is marked as done in your records, based on what you said. We do not check your policy's content: compare it with what the rule asks for. If you remove your policy, the template shows [[PolicyRequired]] again and its obligation is back to do.</value>
   </data>
   <data name="UgPolicyNote6" xml:space="preserve">
     <value>A template is information, not legal advice: adapt it to your workplace.</value>

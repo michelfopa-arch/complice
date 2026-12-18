@@ -3,28 +3,30 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
-## 2026-12-18 quality round 8: removing an own policy: to read
+## 2026-12-18 own policy replacing a template (quality rounds 7 and 8): read, closed
 
-- Removing an own policy that was marked as meeting an obligation now puts that obligation back to do (unless our
-  template or another own policy still covers it, or the owner marked it done by hand since). The remove box adds: "If
-  it was marked as covering an obligation, that obligation shows as to do again, unless our template or another of your
-  policies covers it." / « Si elle était indiquée pour une obligation, cette obligation redevient à faire, sauf si notre
-  modèle ou une autre de vos politiques la couvre. » The history notes read "Own policy: {title}" / « Politique de
-  l'entreprise : {titre} » and "Own policy removed: {title}" / « Politique de l'entreprise retirée : {titre} ».
-- User guide, "Adopt a policy", new note 5: the covered card, "its obligation is marked as done", "We do not check
-  your policy's content: compare it with what the rule asks for" / « son obligation est marquée comme faite … Nous ne
-  vérifions pas le contenu de votre politique : comparez-la à ce que la règle demande ».
-- No new legal statement and no source used. To read: that "marked as done" does not read as our confirmation.
+Legal checker (not a lawyer, no legal opinion). No legal statement and no source in these texts; read for "does it
+confirm the owner's policy meets the law, or advise?". Changed and applied on branch legal-round8:
 
-## 2026-12-17 quality round 7: a template "covered by your own policy": to read
-
-- When the owner says their own policy meets an obligation (the existing "Which obligation does it meet?" choice of
-  #40/#109), our template's card no longer says "May apply, based on your answers" and instead shows, in grey: "Covered
-  by your own policy “{title}”. You said your own policy covers this. We do not check its content." / « Couverte par
-  votre propre politique « {titre} ». Vous avez indiqué que votre propre politique couvre ce sujet. Nous n'en vérifions
-  pas le contenu. » Its button is "Use our template instead" / « Utiliser plutôt notre modèle ». Also on the one-time
-  purchase list and the obligation page. No new legal statement and no source used: the text only repeats the owner's
-  choice. To read: that "Covered by" does not read as our confirmation that the owner's policy is compliant.
+1. **Card line `PolicyCoveredByOwn`: CHANGED.** "Covered by your own policy “…”" / « Couverte par … » read as our status
+   finding, and on the one-time purchase list (Billing) it shows alone, without the hint. Now "Replaced by your own
+   policy “…”" / « Remplacé par votre propre politique « … » », the owner's own choice (same word as the form's "Does it
+   replace one of our templates?").
+2. **`PolicyCoveredByOwnHint`: CHANGED** to "You said your own policy replaces this template. We do not check its
+   content." / « Vous avez indiqué que votre propre politique remplace ce modèle. Nous n'en vérifions pas le contenu. »
+3. **Attest checkbox `OwnPolicyAttest`: CHANGED.** "The obligation is then marked done" hid who marks it. Now "I checked
+   that my policy covers everything the rule asks for, and I mark the obligation as done." / « J'ai vérifié que ma
+   politique couvre tout ce que la règle demande, et j'indique l'obligation comme faite. » (the owner's statement).
+4. **Remove box `OwnPolicyRemoveIntro`: CHANGED** ("another of your policies covers it" was our judgment): "If you said
+   it replaces one of our templates, that obligation shows as to do again, unless you adopted our template or said
+   another of your policies replaces it." / « Si vous aviez indiqué qu'elle remplace l'un de nos modèles, cette
+   obligation redevient à faire, sauf si vous avez adopté notre modèle ou indiqué qu'une autre de vos politiques le
+   remplace. »
+5. **User guide `UgPolicyNote5`: CHANGED** "its obligation is marked as done" to "... marked as done in your records,
+   based on what you said" / « ... marquée comme faite dans vos dossiers, selon ce que vous avez indiqué ».
+6. **Keep:** `PolicyUseOurTemplate`, `OwnPolicyObligationLabel`, `OwnPolicyObligationHint` ("compare it with what the
+   rule asks for before you confirm" is a step of the tool, not advice on the owner's situation),
+   `OwnPolicyAttestRequired`, `OwnPolicyNote`, `OwnPolicyRemovedNote` (neutral history notes).
 
 ## 2026-12-17 sample documents for a made-up business (#91): to read
 
