@@ -1,0 +1,60 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-pregnancy-and-parental-leave",
+  "slugFr": "conge-de-maternite-et-conge-parental-ontario",
+  "group": "situations",
+  "order": 31,
+  "updated": "2026-12-18",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "Ontario: Your guide to the Employment Standards Act, Pregnancy and parental leave", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Congés de maternité et congés parentaux", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/pregnancy-and-parental-leave", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conges-de-maternite-et-conges-parentaux" },
+    { "en": "Employment Standards Act, 2000, sections 15 and 46 to 53", "fr": "Loi de 2000 sur les normes d'emploi, articles 15 et 46 à 53", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+  ],
+  "en": {
+    "title": "Pregnancy and parental leave in Ontario: what the employer does",
+    "description": "Ontario: up to 17 weeks of pregnancy leave and 61 or 63 weeks of parental leave, unpaid and job-protected. Notices, benefits, reinstatement and records.",
+    "answer": "Under the Employment Standards Act (ESA), a pregnant employee who started at least 13 weeks before the due date can take up to 17 weeks of unpaid pregnancy leave, sometimes longer. A new parent employed for at least 13 weeks can take unpaid parental leave: up to 61 weeks after a pregnancy leave, up to 63 weeks otherwise. You do not pay wages during the leave; federal Employment Insurance may pay benefits. You keep the employee's benefit plans going, length of service and seniority keep counting, and in most cases you give back the same job, or a comparable one if it no longer exists.",
+    "who": [
+      "Employees of an employer covered by the ESA, full-time, part-time, permanent or on a term contract. They do not need to have actively worked the 13 weeks, only to have been employed.",
+      "Parental leave: birth parents, adoptive parents, and a person in a relationship of some permanence with a parent who plans to treat the child as their own. It must start no later than 78 weeks after the birth or the child first coming into their care."
+    ],
+    "steps": [
+      "Expect at least 2 weeks' written notice before the leave starts. For pregnancy leave, you may ask for a certificate from a medical practitioner (a doctor, midwife or nurse practitioner) stating the due date. An employee who does not give notice does not lose the leave.",
+      "If the employee gives no return date, assume the full leave: 17 weeks of pregnancy leave, 61 or 63 weeks of parental leave. To come back earlier, the employee gives at least 4 weeks' written notice. You cannot require an early return, and under the ESA you cannot require medical proof of fitness to return from pregnancy leave.",
+      "During the leave, keep paying your share of the premiums of the pension, life insurance, accidental death, extended health and dental plans you offered before, unless the employee tells you in writing they will stop paying theirs. Length of employment, length of service and seniority keep accruing, but the leave does not count toward a probationary period.",
+      "At the end of the leave, give back the same job, or a comparable one if it no longer exists, at no less than the pay before the leave, including any raise the job got or would have got in the meantime.",
+      "Keep all notices, certificates, correspondence and other documents about the leave for 3 years after the leave ends, as the ESA requires. Never penalize an employee for taking, planning or asking about a pregnancy or parental leave."
+    ],
+    "notes": [
+      "Once started, each leave is taken all at once. Under the ESA, a return to work, even part-time, ends the leave, which is not the case for Employment Insurance benefits.",
+      "A birth parent who takes pregnancy leave usually starts parental leave as soon as it ends. Ontario's guide asks employees to check their Employment Insurance benefits with Service Canada: those federal rules differ from the ESA.",
+      "A new placement of a child leave was passed in 2024; in the ESA we read on e-Laws on December 18, 2026, it was not yet in force. Ontario's guide is general information; the ESA is the official text."
+    ],
+    "nextText": "Answer a few questions to see the other Ontario rules that may apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Congé de maternité et congé parental en Ontario : le rôle de l'employeur",
+    "description": "En Ontario : jusqu'à 17 semaines de congé de maternité et 61 ou 63 semaines de congé parental, non payés et protégés. Avis, avantages, retour et dossiers.",
+    "answer": "Selon la Loi de 2000 sur les normes d'emploi (LNE), une personne enceinte qui a commencé son emploi au moins 13 semaines avant la date prévue de l'accouchement peut prendre jusqu'à 17 semaines de congé de maternité non payé, parfois plus. Un nouveau parent en emploi depuis au moins 13 semaines peut prendre un congé parental non payé : jusqu'à 61 semaines après un congé de maternité, jusqu'à 63 semaines dans les autres cas. Vous ne versez pas de salaire pendant le congé; l'assurance-emploi fédérale peut verser des prestations. Vous maintenez les régimes d'avantages sociaux, la durée de service et l'ancienneté continuent de compter, et dans la plupart des cas vous redonnez le même poste, ou un poste comparable s'il n'existe plus.",
+    "who": [
+      "Les personnes au service d'un employeur visé par la LNE, à temps plein, à temps partiel, permanentes ou à contrat à durée déterminée. Elles n'ont pas à avoir travaillé activement les 13 semaines, seulement à avoir été en emploi.",
+      "Congé parental : les parents biologiques, les parents adoptifs, et la personne qui a une relation d'une certaine permanence avec un parent et compte traiter l'enfant comme le sien. Il doit commencer au plus tard 78 semaines après la naissance ou l'arrivée de l'enfant sous ses soins."
+    ],
+    "steps": [
+      "Attendez-vous à un avis écrit d'au moins 2 semaines avant le début du congé. Pour le congé de maternité, vous pouvez demander un certificat d'un praticien de la santé (médecin, sage-femme ou infirmière praticienne ou infirmier praticien) indiquant la date prévue. Une personne qui ne donne pas d'avis ne perd pas son congé.",
+      "Si la personne ne donne pas de date de retour, présumez qu'elle prend tout le congé : 17 semaines de congé de maternité, 61 ou 63 semaines de congé parental. Pour revenir plus tôt, elle donne un avis écrit d'au moins 4 semaines. Vous ne pouvez pas exiger un retour anticipé et, selon la LNE, vous ne pouvez pas exiger de preuve médicale d'aptitude au retour après un congé de maternité.",
+      "Pendant le congé, continuez de payer votre part des primes des régimes de retraite, d'assurance-vie, d'assurance en cas de décès accidentel, d'assurance-maladie complémentaire et de soins dentaires offerts avant, sauf si la personne vous avise par écrit qu'elle cesse de payer sa part. La durée d'emploi, la durée de service et l'ancienneté continuent de s'accumuler, mais le congé ne compte pas dans une période de probation.",
+      "À la fin du congé, redonnez le même poste, ou un poste comparable s'il n'existe plus, avec au moins le salaire d'avant le congé, y compris toute hausse que le poste a reçue ou aurait reçue entre-temps.",
+      "Conservez tous les avis, certificats, échanges et autres documents liés au congé pendant 3 ans après la fin du congé, comme l'exige la LNE. Ne pénalisez jamais une personne parce qu'elle prend, prévoit de prendre ou pose des questions sur un congé de maternité ou parental."
+    ],
+    "notes": [
+      "Une fois commencé, chaque congé se prend d'un seul bloc. Selon la LNE, un retour au travail, même à temps partiel, met fin au congé, ce qui n'est pas le cas pour les prestations d'assurance-emploi.",
+      "Le parent biologique qui prend un congé de maternité commence habituellement son congé parental dès la fin de celui-ci. Le guide de l'Ontario invite le personnel à vérifier ses prestations d'assurance-emploi auprès de Service Canada : ces règles fédérales diffèrent de la LNE.",
+      "Un nouveau congé pour placement d'un enfant a été adopté en 2024; dans la LNE consultée sur Lois-en-ligne le 18 décembre 2026, il n'était pas encore en vigueur. Le guide de l'Ontario est de l'information générale; la LNE est le texte officiel."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles ontariennes qui peuvent s'appliquer à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}

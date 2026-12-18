@@ -66,15 +66,28 @@ parental leaves (ranks 3 to 5) on purpose [ESTIMATE]: with the food handler guid
 can use in one video and that the restaurant pilots will meet first; the ROE guide needs canada.ca, which the Québec
 guide tests do not allow yet, and the leaves of ranks 4 and 5 are long enough to deserve a batch of their own.
 
+**Batch 5 (2026-12-18), done.** Four guides, one pair per province on two themes: the pregnancy and parental leaves
+(ranks 2 and 3 of the list below, now done) and a new topic the Director asked for, proving that staff received and
+signed the policies (the natural question after adopting a policy, and the tie-in to Complice signatures and the proof
+binder; video 03 "Who signed?" now also shows on the Québec one). The proof guides state only what the official texts
+require (make the harassment policy available in Québec; post, review and instruct in Ontario) and word the signed
+acknowledgment as our suggestion, never as a legal duty. All official pages opened 2026-12-18 (list and gaps in
+docs/legal-review.md, entry of the same day).
+
+| Done | Topic | Province | Guide (EN / FR slug) |
+|---|---|---|---|
+| 13 | Proving staff received and signed the policies | QC | `quebec-proof-staff-signed-policies` / `preuve-personnel-politiques-signees-quebec` (batch 5) |
+| 14 | Proving staff received the policies | ON | `ontario-proof-staff-received-policies` / `preuve-personnel-politiques-recues-ontario` (batch 5) |
+| 15 | Maternity, paternity and parental leave and the RQAP | QC | `quebec-maternity-paternity-parental-leave` / `conges-maternite-paternite-parental-quebec` (batch 5, was rank 3) |
+| 16 | Pregnancy and parental leave: what the employer does | ON | `ontario-pregnancy-and-parental-leave` / `conge-de-maternite-et-conge-parental-ontario` (batch 5, was rank 2) |
+
 Still to write:
 
 | Rank | Topic | Province | Sample queries | Evidence and fit |
 |---|---|---|---|---|
-| 1 | Record of employment (ROE) when someone leaves | both (federal, one guide per province) | « relevé d'emploi délai employeur », "ROE deadline employer" | [ESTIMATE] high demand; canada.ca source; fits the termination calculators. Each province's guide must link only its own provincial rules. |
-| 2 | Pregnancy and parental leave: what the employer does | ON | "pregnancy leave Ontario employer", "parental leave job protection" | [ESTIMATE] high demand; ontario.ca guide chapter. |
-| 3 | Maternity, paternity and parental leave and the RQAP | QC | « congé de maternité employeur Québec », « RQAP employeur » | [ESTIMATE] high demand; CNESST and RQAP pages. |
-| 4 | Statement of wages and pay slips: what must be on them | QC | « bulletin de paie obligatoire Québec » | [ESTIMATE] CNESST; fits the new-hire pack. |
-| 5 | Reprisals: what an employer must not do after a complaint | QC | « pratique interdite CNESST », « représailles employeur » | [VERIFIED in part] the 45-day prohibited-practice complaint was read for #70 and again for batch 2. Fits the harassment kit. Partly covered by the Québec probation guide (2026-12-14). |
+| 1 | Record of employment (ROE) when someone leaves | both (federal, one guide per province) | « relevé d'emploi délai employeur », "ROE deadline employer" | [ESTIMATE] high demand; canada.ca source; fits the termination calculators. Each province's guide must link only its own provincial rules. The Québec leave guide (batch 5) already says the ROE is filled in when someone announces a parental leave (Québec.ca). |
+| 2 | Statement of wages and pay slips: what must be on them | QC | « bulletin de paie obligatoire Québec » | [ESTIMATE] CNESST; fits the new-hire pack. |
+| 3 | Reprisals: what an employer must not do after a complaint | QC | « pratique interdite CNESST », « représailles employeur » | [VERIFIED in part] the 45-day prohibited-practice complaint was read for #70 and again for batch 2. Fits the harassment kit. Partly covered by the Québec probation guide (2026-12-14). |
 
 ## 4. Searches run this time
 
@@ -88,3 +101,8 @@ restricted to cnesst.gouv.qc.ca and quebec.ca to find the official pages.
 Batch 3: « formation hygiène salubrité alimentaires gestionnaire manipulateur 10 % »; "Ontario food handler certification
 O. Reg. 493/17"; « inspection des aliments MAPAQ Ville de Montréal »; « pourboires convention de partage CNESST »;
 « obligations familiales 10 jours proche aidant »; plus the ontario.ca and CNESST pages linked from those results.
+
+Batch 5 (2026-12-18): searches restricted to cnesst.gouv.qc.ca and quebec.ca (« aide à la rédaction politique
+harcèlement diffusion », « obligations de l'employeur informer former superviser », « congé de maternité paternité
+parental », « RQAP employeur relevé d'emploi ») and the CNESST interpretation guide s. 81.19; the ontario.ca pages were
+taken from the existing guides' sources and the e-Laws texts (OHSA, ESA, O. Reg. 297/13).

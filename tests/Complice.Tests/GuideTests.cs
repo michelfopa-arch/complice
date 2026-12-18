@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 29 for Ontario and 27 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 31 for Ontario and 29 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_29_Ontario_guides_and_the_27_Quebec_guides()
+    public void Loads_the_31_Ontario_guides_and_the_29_Quebec_guides()
     {
-        Assert.Equal(56, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 29), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 27), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(60, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 31), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 29), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(112, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(120, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public partial class GuideTests
         var harassment = Library.ForObligation("ON", "harassment_policy").Select(g => g.Slug).ToList();
         Assert.Contains("workplace-harassment-policy", harassment);
         Assert.Contains("harassment-complaint-next-steps", harassment);
-        Assert.Equal(["quebec-hiring-your-first-employee", "quebec-harassment-policy", "quebec-required-workplace-posters", "quebec-harassment-complaint"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
+        Assert.Equal(["quebec-hiring-your-first-employee", "quebec-harassment-policy", "quebec-required-workplace-posters", "quebec-proof-staff-signed-policies", "quebec-harassment-complaint"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
 
         // Each province's site finds only its own guides.
         Assert.NotNull(Library.Find("jours-feries-quebec", "QC"));
@@ -362,12 +362,81 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_proof_and_parental_leave_guides_give_each_province_its_own_numbers_and_sources()
+    {
+        // Weekly guides batch 5 (2026-12-18): proof that staff received the policies (a suggestion, never a legal duty)
+        // and the leaves around a birth, from the employer's side; each province on its own site.
+        var quebecProof = Library.Find("preuve-personnel-politiques-signees-quebec", "QC")!;
+        Assert.Contains("81.19", quebecProof.Fr.Answer);
+        Assert.Contains("rendre disponible", quebecProof.Fr.Answer);
+        Assert.Contains("n'exigent ni signature ni accusé de réception", quebecProof.Fr.Answer);
+        Assert.StartsWith("Suggestion", quebecProof.Fr.Steps[2]);
+        var quebecLeave = Library.Find("conges-maternite-paternite-parental-quebec", "QC")!;
+        Assert.Contains("18 semaines", quebecLeave.Fr.Answer);
+        Assert.Contains("5 semaines", quebecLeave.Fr.Answer);
+        Assert.Contains("65 semaines", quebecLeave.Fr.Answer);
+        Assert.Contains("RQAP", quebecLeave.Fr.Answer);
+        Assert.Contains(quebecLeave.Fr.Steps, s => s.Contains("relevé d'emploi"));
+
+        var ontarioProof = Library.Find("ontario-proof-staff-received-policies", "ON")!;
+        Assert.Contains("32.0.8", ontarioProof.En.Answer);
+        Assert.Contains("at least one year", ontarioProof.En.Answer);
+        Assert.Contains("do not require a signature", ontarioProof.En.Answer);
+        Assert.StartsWith("Suggestion", ontarioProof.En.Steps[2]);
+        var ontarioLeave = Library.Find("ontario-pregnancy-and-parental-leave", "ON")!;
+        Assert.Contains("17 weeks", ontarioLeave.En.Answer);
+        Assert.Contains("61 weeks", ontarioLeave.En.Answer);
+        Assert.Contains("63 weeks", ontarioLeave.En.Answer);
+        Assert.Contains(ontarioLeave.En.Steps, s => s.Contains("3 years"));
+
+        foreach (var guide in new[] { quebecProof, quebecLeave })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.cnesst\.gouv\.qc\.ca/|^https://www\.quebec\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+            Assert.Null(Library.Find(guide.SlugFr, "ON"));
+            Assert.DoesNotContain("Ontario", guide.Fr.Answer + guide.En.Answer + string.Concat(guide.Fr.Who) + string.Concat(guide.En.Who));
+            Assert.DoesNotContain("WSIB", guide.Fr.Answer + guide.En.Answer);
+        }
+        foreach (var guide in new[] { ontarioProof, ontarioLeave })
+        {
+            Assert.All(guide.Sources, s => Assert.StartsWith("https://www.ontario.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "QC"));
+            Assert.Null(Library.Find(guide.SlugFr, "QC"));
+            Assert.DoesNotContain("CNESST", guide.Fr.Answer + guide.En.Answer);
+            Assert.DoesNotContain("RQAP", guide.Fr.Answer + guide.En.Answer);
+        }
+
+        // The proof guides lead to an account (signatures and the proof binder), never promise compliance, and sit in
+        // the policies group so each is listed under "Related" on the province's policy guides.
+        foreach (var guide in new[] { quebecProof, ontarioProof })
+        {
+            Assert.Equal("/Account/SignIn", guide.Next.Page);
+            Assert.Equal("policies", guide.Group);
+            Assert.Contains("proof binder", guide.En.NextText);
+            Assert.Contains("cahier de preuves", guide.Fr.NextText);
+            Assert.DoesNotContain("complian", string.Concat(guide.En.Steps) + guide.En.NextText, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("conformité", string.Concat(guide.Fr.Steps) + guide.Fr.NextText, StringComparison.OrdinalIgnoreCase);
+        }
+        Assert.Contains(quebecProof, RelatedLinks.ForGuide(Library, "QC", [], Library.Find("quebec-harassment-policy")!).Guides);
+        Assert.Contains(ontarioProof, RelatedLinks.ForGuide(Library, "ON", [], Library.Find("workplace-harassment-policy")!).Guides);
+
+        // French typography and search snippet length.
+        foreach (var guide in new[] { quebecProof, quebecLeave, ontarioProof, ontarioLeave })
+        {
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" ?", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(56, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(60, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

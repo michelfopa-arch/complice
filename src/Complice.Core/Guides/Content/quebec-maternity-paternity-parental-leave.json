@@ -1,0 +1,65 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-maternity-paternity-parental-leave",
+  "slugFr": "conges-maternite-paternite-parental-quebec",
+  "group": "situations",
+  "order": 29,
+  "updated": "2026-12-18",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Maternity leave or leave in connection with pregnancy or childbirth", "fr": "CNESST : Congé de maternité ou à l'occasion de la grossesse ou de l'accouchement", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/maternity-leave", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-maternite" },
+    { "en": "CNESST: Paternity leave or leave for the parent who did not give birth to the child", "fr": "CNESST : Congé de paternité ou congé pour le parent qui n'a pas donné naissance à l'enfant", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/paternity-leave", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-paternite" },
+    { "en": "CNESST: Parental leave", "fr": "CNESST : Congé parental", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/parental-leave", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-parental" },
+    { "en": "Québec.ca: Information the employer provides for a parental leave, RQAP (in French)", "fr": "Québec.ca : Informations à fournir par l'employeur lors d'une demande de congé parental (RQAP)", "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge", "urlFr": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge" },
+    { "en": "Québec.ca: Pay during an RQAP benefit period (in French)", "fr": "Québec.ca : Rémunération pendant une période de prestations du RQAP", "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/remuneration", "urlFr": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/remuneration" }
+  ],
+  "en": {
+    "title": "Maternity, paternity and parental leave in Québec: the employer's side",
+    "description": "In Québec: up to 18 weeks of maternity leave, 5 weeks of paternity leave and up to 65 weeks of parental leave, unpaid. The employer's role and the RQAP.",
+    "answer": "The Act respecting labour standards provides unpaid leave: up to 18 continuous weeks of maternity leave for the person who is pregnant or gave birth, 5 continuous weeks of paternity leave for the parent who did not give birth, and up to 65 weeks of parental leave for each parent, added to the first two. Maternity and paternity leave do not depend on length of service. During the leave, the employment relationship is protected. You do not pay a salary: the Québec Parental Insurance Plan (RQAP) may pay benefits, and you fill in the record of employment used to establish them.",
+    "who": [
+      "The person who is pregnant or gave birth: maternity leave. It can start from the 16th week before the expected date of birth and end at the latest 20 weeks after the week of the birth.",
+      "The father or the parent who did not give birth, including for an adoption or a surrogacy project: 5 weeks of paternity leave, which cannot be transferred or shared, ending at the latest 78 weeks after the birth.",
+      "Parents named on the birth certificate and people who adopt: parental leave, which ends at the latest 85 weeks after the birth or the week the child is entrusted to them."
+    ],
+    "steps": [
+      "Receive the notice. For maternity leave, the CNESST says written notice 3 weeks before the leave, with a medical certificate or a written report signed by the professional following the pregnancy. For paternity leave, written notice at least 3 weeks before. For parental leave, verbal or written notice at least 3 weeks before. Shorter delays apply in some cases, such as an earlier birth or a health reason.",
+      "When the person tells you about the leave, fill in their Service Canada record of employment and submit it; the electronic version goes straight to the RQAP. If they pay into the RQAP but not into Employment Insurance, fill in the RQAP form Relevé de renseignements sur l'emploi instead and give it to them.",
+      "During the leave, keep group insurance and pension plans going: if the person keeps paying their contributions, you pay yours too. The length of vacation they are entitled to keeps accumulating; Québec.ca notes that paid vacation during the maternity benefit period may cost benefit weeks, and that it is better to offer to postpone it.",
+      "On return, reinstate the person in their usual position, with the salary and benefits they would have had if they had stayed at work. If the position was abolished, they keep the rights and privileges they would have had.",
+      "Before the planned return date, contact the person to confirm it: the CNESST says a person who does not come back on that date may be considered to have resigned, but that it is better to try to reach them first. We suggest keeping the notices and the record of employment in their file."
+    ],
+    "notes": [
+      "If a pregnant employee is still at work in the 6th week before the expected date of birth, the CNESST says you may require in writing a medical certificate of fitness to work; without it within 8 days, you may require the leave to start by written notice.",
+      "With your agreement, parental and paternity leave can be split into weeks, and the person can return part-time or intermittently during parental leave; parental leave still lasts at most 65 weeks.",
+      "Top-ups paid in addition to RQAP benefits come from a contract or a collective agreement, not from these pages; Québec.ca says no RQAP approval or registration is needed. The CNESST pages are general information; the Act prevails."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Congés de maternité, de paternité et parental au Québec : le rôle de l'employeur",
+    "description": "Au Québec : jusqu'à 18 semaines de maternité, 5 de paternité et 65 semaines de congé parental, sans salaire. Le rôle de l'employeur et le RQAP.",
+    "answer": "La Loi sur les normes du travail prévoit des congés sans salaire : jusqu'à 18 semaines continues de congé de maternité pour la personne enceinte ou qui a accouché, 5 semaines continues de congé de paternité pour le parent qui n'a pas donné naissance, et jusqu'à 65 semaines de congé parental pour chaque parent, qui s'ajoute aux deux premiers. Les congés de maternité et de paternité ne dépendent pas de la durée du service continu. Pendant le congé, le lien d'emploi est protégé. Vous ne versez pas de salaire : le Régime québécois d'assurance parentale (RQAP) peut verser des prestations, et vous remplissez le relevé d'emploi qui sert à les établir.",
+    "who": [
+      "La personne enceinte ou qui a accouché : congé de maternité. Il peut commencer à partir de la 16e semaine avant la date prévue de l'accouchement et se terminer au plus tard 20 semaines après la semaine de l'accouchement.",
+      "Le père ou le parent qui n'a pas donné naissance, y compris lors d'une adoption ou d'une grossesse pour autrui : 5 semaines de congé de paternité, qui ne peut pas être transféré ni partagé, et qui se termine au plus tard 78 semaines après la naissance.",
+      "Les parents inscrits à l'acte de naissance et les personnes qui adoptent : congé parental, qui se termine au plus tard 85 semaines après la naissance ou la semaine où l'enfant leur est confié."
+    ],
+    "steps": [
+      "Recevez l'avis. Pour le congé de maternité, la CNESST indique un avis écrit 3 semaines avant le départ, avec un certificat médical ou un rapport écrit et signé par le professionnel qui fait le suivi de grossesse. Pour le congé de paternité, un avis écrit au moins 3 semaines avant. Pour le congé parental, un avis verbal ou écrit au moins 3 semaines avant. Le délai peut être plus court dans certains cas, comme une naissance plus tôt que prévu ou une raison de santé.",
+      "Quand la personne vous avise de son congé, remplissez son relevé d'emploi de Service Canada et transmettez-le; la version électronique est envoyée directement au RQAP. Si elle cotise au RQAP mais pas à l'assurance-emploi, remplissez plutôt le Relevé de renseignements sur l'emploi du RQAP et remettez-le-lui.",
+      "Pendant le congé, maintenez les assurances collectives et le régime de retraite : si la personne continue de verser ses cotisations, vous versez aussi les vôtres. La durée des vacances continue de s'accumuler; Québec.ca précise que des vacances payées pendant la période de prestations de maternité peuvent faire perdre des semaines de prestations, et qu'il est préférable d'offrir de les reporter.",
+      "Au retour, réintégrez la personne dans son poste habituel, avec le salaire et les avantages auxquels elle aurait eu droit si elle était restée au travail. Si le poste a été aboli, elle garde les droits et privilèges qu'elle aurait eus.",
+      "Avant la date de retour prévue, joignez la personne pour la confirmer : selon la CNESST, une personne qui ne revient pas à cette date peut être considérée comme démissionnaire, mais il est préférable de tenter de la joindre avant. Nous suggérons de garder les avis et le relevé d'emploi à son dossier."
+    ],
+    "notes": [
+      "Si la personne enceinte travaille encore à la 6e semaine avant la date prévue de l'accouchement, la CNESST indique que vous pouvez exiger par écrit un certificat médical attestant sa capacité à travailler; sans ce certificat dans les 8 jours, vous pouvez l'obliger à commencer son congé par un avis écrit.",
+      "Avec votre accord, les congés parental et de paternité peuvent être fractionnés en semaines, et la personne peut revenir à temps partiel ou de façon intermittente pendant son congé parental; celui-ci dure toujours au plus 65 semaines.",
+      "Les indemnités complémentaires aux prestations du RQAP viennent d'un contrat ou d'une convention collective, pas de ces pages; Québec.ca précise qu'aucune approbation ni inscription auprès du RQAP n'est requise. Les pages de la CNESST sont de l'information générale; la loi a préséance."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
