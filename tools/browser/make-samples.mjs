@@ -15,6 +15,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [port, mailFolder, outFolder] = process.argv.slice(2);
+// Every request says it comes from 203.0.113.25 (reserved for documentation, RFC 5737), so the certificates show an
+// address instead of the local "::1" (make-samples.ps1 makes the app read X-Forwarded-For, as on Azure).
+const sampleAddress = { 'X-Forwarded-For': '203.0.113.25' };
 if (!port || !mailFolder || !outFolder) { console.error('node make-samples.mjs <port> <mailFolder> <outFolder>'); process.exit(2); }
 fs.mkdirSync(outFolder, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -115,7 +118,7 @@ for (const sample of samples) {
   const { language: lang, base } = sample;
   const fr = lang === 'fr';
   const L = p => `${base}/${lang}${p}`;
-  const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 }, locale: fr ? 'fr-CA' : 'en-CA' });
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 }, locale: fr ? 'fr-CA' : 'en-CA', extraHTTPHeaders: sampleAddress });
   const page = await context.newPage();
   console.log(`--- ${sample.business}`);
 
@@ -227,7 +230,7 @@ for (const sample of samples) {
   const link = mail.replace(/=\r?\n/g, '').match(new RegExp(`https?://[^\\s"<>']*/${signer.lang}/sign/[^\\s"<>']*`))[0].replace(/&amp;/g, '&');
 
   // The person signs every policy from the link, on a phone.
-  const phone = await browser.newContext({ ...devices['Pixel 7'], ignoreHTTPSErrors: true, locale: fr ? 'fr-CA' : 'en-CA' });
+  const phone = await browser.newContext({ ...devices['Pixel 7'], ignoreHTTPSErrors: true, locale: fr ? 'fr-CA' : 'en-CA', extraHTTPHeaders: sampleAddress });
   const sign = await phone.newPage();
   await go(sign, link);
   for (let n = 0; n < 10 && await sign.locator('input[name=TypedName]').count(); n++) {

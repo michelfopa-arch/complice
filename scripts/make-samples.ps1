@@ -47,6 +47,9 @@ if (Test-Path $Out) { Remove-Item $Out -Recurse -Force }
 
 $auth = if ($env:COMPLICE_SQL_USER) { "User ID=$($env:COMPLICE_SQL_USER);Password=$($env:COMPLICE_SQL_PASSWORD)" } else { 'Trusted_Connection=True' }
 $env:ConnectionStrings__Complice = "Server=$Server;Database=$Database;$auth;TrustServerCertificate=True"
+# Signatures record the signer's network address; locally it would be "::1". The sample app reads X-Forwarded-For (as on
+# Azure) and make-samples.mjs sends 203.0.113.25, an address reserved for documentation (RFC 5737), never a real one.
+$env:ASPNETCORE_FORWARDEDHEADERS_ENABLED = 'true'
 $app = $null
 $exit = 1
 try {
@@ -60,7 +63,7 @@ try {
 }
 finally {
     Stop-TestApp $app
-    Remove-Item env:ConnectionStrings__Complice, env:Email__FileFolder, env:Storage__LocalRoot -ErrorAction SilentlyContinue
+    Remove-Item env:ConnectionStrings__Complice, env:Email__FileFolder, env:Storage__LocalRoot, env:ASPNETCORE_FORWARDEDHEADERS_ENABLED -ErrorAction SilentlyContinue
 }
 if ($exit -ne 0) { throw 'The samples could not be made: see above.' }
 
