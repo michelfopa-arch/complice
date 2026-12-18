@@ -3352,7 +3352,7 @@ step('Quality round 5: the accountant\'s French menu is one row at 1280 px', asy
 }, ['Accountant: set up a client and hand it to its owner']);
 
 // Quality round 7 (docs/qa/quality-loop.md): the owner types their own harassment policy and says it meets the
-// harassment obligation. Our template's card then says "Covered by your own policy" (grey, linking to it), never
+// harassment obligation. Our template's card then says "Replaced by your own policy" (grey, linking to it), never
 // "Start here", and offers our template only as "Use our template instead"; in French too. Removing the own policy
 // brings back "may apply" and "Fill in and adopt".
 const r7Owner = { email: `e2e-check-r7-${suffix}@example.com` };
@@ -3374,7 +3374,7 @@ step('Quality round 7: an own harassment policy covers our template on the polic
   const covered = card(policies, 'en');
   check(await covered.count() === 1, 'the harassment template has no card');
   const line = covered.locator('[data-covered-by-own="harassment_policy"]');
-  check(squash(await line.innerText()).startsWith('Covered by your own policy “Respect at work”'), `the covered line says: ${await line.innerText()}`);
+  check(squash(await line.innerText()).startsWith('Replaced by your own policy “Respect at work”'), `the covered line says: ${await line.innerText()}`);
   check(await line.locator(`a[href="/en/app/policydocument/${code}"]`).count() === 1, 'the covered line does not link to the own policy');
   check(await covered.locator('[data-start-here]').count() === 0, 'a covered template is "Start here"');
   check(!(await covered.innerText()).includes('May apply'), 'a covered template still says it may apply (required)');
@@ -3383,7 +3383,7 @@ step('Quality round 7: an own harassment policy covers our template on the polic
 
   const french = await open(r7Owner.context, '/fr/app/policies');
   const frLine = squash(await card(french, 'fr').locator('[data-covered-by-own="harassment_policy"]').innerText());
-  check(frLine.startsWith('Couverte par votre propre politique « Respect at work »'), `the French covered line says: ${frLine}`);
+  check(frLine.startsWith('Remplacé par votre propre politique « Respect at work »'), `the French covered line says: ${frLine}`);
   check(squash(await card(french, 'fr').locator('[data-use-template-instead]').innerText()) === 'Utiliser plutôt notre modèle', 'the French button is not "Utiliser plutôt notre modèle"');
 
   const remove = await open(r7Owner.context, `/en/app/ownpolicy/${code.slice(4)}`);
