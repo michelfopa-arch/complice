@@ -3403,6 +3403,45 @@ step('Quality round 7: an own harassment policy covers our template on the polic
   check(frObligation.includes('Politique de l\'entreprise retirée : Respect at work'), 'the French obligation history does not translate the removal note');
 });
 
+// Timed test 2026-12-18 (QT18-01, QT18-02): an owner adds three people one after the other, then clicks "Send for
+// signature" in the message: all three are named, counted and emailed (it used to email the last one only). The next
+// page leads back to adding staff; someone added after that is sent alone, the others being emailed minutes ago.
+const r9Owner = { email: `e2e-check-r9-${suffix}@example.com` };
+step('Quality round 9: Send for signature after adding several people emails all of them', async () => {
+  r9Owner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  await setUpBusiness(await signIn(r9Owner, 'en'), `E2E check r9 ${suffix} Shop`);
+  const own = await open(r9Owner.context, '/en/app/ownpolicy');
+  await own.fill('#TitleEn', 'Opening the shop');
+  await own.fill('#BodyEn', '## Opening the shop\nTwo people open the shop together.');
+  await submit(own, '#own-policy-form button[type=submit]');
+  const form = 'form[action*="handler=Add"]';
+  const people = ['Ana', 'Ben', 'Chloe', 'Dev'].map(name => ({ name: `${name} Roundnine`, email: `e2e-check-r9-${name.toLowerCase()}-${suffix}@example.com` }));
+  const addPerson = async person => {
+    const page = await open(r9Owner.context, '/en/app/employees');
+    await page.fill(`${form} #FullName`, person.name);
+    await page.fill(`${form} #Email`, person.email);
+    await submit(page, `${form} button[type=submit]`);
+    person.id = await addedId(page, person.name);
+    return page;
+  };
+  let page = await addPerson(people[0]);
+  check(squash(await page.locator('[data-added-send]').innerText()) === 'Send for signature' && await page.locator('[data-added-send-who]').count() === 0, 'with one person waiting, the button is not just "Send for signature"');
+  await addPerson(people[1]);
+  page = await addPerson(people[2]);
+  check(squash(await page.locator('[data-added-send]').innerText()) === 'Send for signature (3 people)', `the button reads "${await page.locator('[data-added-send]').innerText()}"`);
+  const who = await page.locator('[data-added-send-who]').innerText();
+  check(people.slice(0, 3).every(p => who.includes(p.name)), `the message does not name the three people: ${who}`);
+  const before = Date.now();
+  await submit(page, 'button[data-added-send]');
+  check((await expectAlert(page)).includes('Sent to 3 people'), 'the next page does not say 3 people were emailed');
+  for (const person of people.slice(0, 3)) await mailTo(person.email, before, /\/en\/sign\//);
+  check(await page.locator('[data-add-more-staff][href*="/app/employees"]').count() === 1, 'after sending, nothing leads to adding more staff');
+  page = await addPerson(people[3]);
+  check(squash(await page.locator('[data-added-send]').innerText()) === 'Send for signature', 'people emailed minutes ago are counted again');
+  await submit(page, 'button[data-added-send]');
+  check((await expectAlert(page)).includes('Sent to 1 person'), 'the person added last was not sent alone');
+});
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with

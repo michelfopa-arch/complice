@@ -100,7 +100,9 @@
 @if (Model.Message is { } message)
 {
     @* QA pre-pilot M-01: nothing sent is a neutral note that says who was skipped and why, never a green success. *@
-    <div class="alert @(Model.MessageIsNeutral ? "alert-info" : "alert-success")" role="status" data-send-outcome="@(Model.MessageIsNeutral ? "none" : "sent")">@message</div>
+    <div class="alert @(Model.MessageIsNeutral ? "alert-info" : "alert-success")" role="status" data-send-outcome="@(Model.MessageIsNeutral ? "none" : "sent")">@message
+        @* QT18-02: after the first person is sent their link, the way to the rest of the staff. *@
+        <a asp-page="/App/Employees" asp-route-culture="@culture" class="alert-link" data-add-more-staff>@T["AddEmployeesLink"]</a></div>
 }
 
 @if (Model.People.Count == 0)

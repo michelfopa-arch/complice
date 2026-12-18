@@ -2469,6 +2469,15 @@
   <data name="EmployeeAdded" xml:space="preserve">
     <value>{0} fait maintenant partie de votre personnel.</value>
   </data>
+  <data name="SendToWaitingButton" xml:space="preserve">
+    <value>Envoyer pour signature ({0} personnes)</value>
+  </data>
+  <data name="SendToWaitingWho" xml:space="preserve">
+    <value>Recevront un courriel : {0}.</value>
+  </data>
+  <data name="SendToWaitingChoose" xml:space="preserve">
+    <value>Choisir les personnes</value>
+  </data>
   <data name="EmployeeAddedNothingSent" xml:space="preserve">
     <value>Aucun courriel n'est encore envoyé : {0} en recevra un seulement quand vous enverrez des politiques à signer.</value>
   </data>
@@ -6237,7 +6246,7 @@
     <value>Le [[StartedOnLabel]] indique qui est une nouvelle embauche : un jour à venir, ou dans les 30 derniers jours. Complice suit alors ce qu'il faut lui remettre, et pour quand. Pour une personne qui travaille déjà ici, une date approximative suffit, ou laissez la case vide.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>Cliquez sur [[AddButton]]. La personne est ajoutée à la liste ci-dessous; rien n'est encore envoyé. Une fois une politique adoptée, le message offre [[ChecklistGo_sign]] : un clic lui envoie son lien de signature par courriel. [[EmployeeAddedOpen]] ouvre sa fiche, où [[EmployeePoliciesTitle]] montre chaque politique, avec la date, l'heure et la façon dont elle l'a signée.</value>
+    <value>Cliquez sur [[AddButton]]. La personne est ajoutée à la liste ci-dessous; rien n'est encore envoyé. Une fois une politique adoptée, le message offre [[ChecklistGo_sign]] : un clic lui envoie son lien de signature par courriel, ainsi qu'aux autres personnes qui attendent encore le leur, nommées sous le bouton. [[EmployeeAddedOpen]] ouvre sa fiche, où [[EmployeePoliciesTitle]] montre chaque politique, avec la date, l'heure et la façon dont elle l'a signée.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
     <value>Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>

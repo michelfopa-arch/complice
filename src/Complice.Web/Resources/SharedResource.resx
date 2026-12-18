@@ -2469,6 +2469,15 @@
   <data name="EmployeeAdded" xml:space="preserve">
     <value>{0} added to your staff.</value>
   </data>
+  <data name="SendToWaitingButton" xml:space="preserve">
+    <value>Send for signature ({0} people)</value>
+  </data>
+  <data name="SendToWaitingWho" xml:space="preserve">
+    <value>Will be emailed: {0}.</value>
+  </data>
+  <data name="SendToWaitingChoose" xml:space="preserve">
+    <value>Choose who</value>
+  </data>
   <data name="EmployeeAddedNothingSent" xml:space="preserve">
     <value>Nothing is emailed yet: {0} gets an email only when you send policies to sign.</value>
   </data>
@@ -6237,7 +6246,7 @@
     <value>The [[StartedOnLabel]] tells who is a new hire: a day to come, or within the last 30 days. Complice then tracks what to give them, and by when. For someone already working here, an approximate date is fine, or leave it blank.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>Click [[AddButton]]. The person is added to the list below; nothing is emailed yet. Once a policy is adopted, the message offers [[ChecklistGo_sign]]: one click emails them their signing link. [[EmployeeAddedOpen]] opens their page, where [[EmployeePoliciesTitle]] shows each policy and when and how they signed it.</value>
+    <value>Click [[AddButton]]. The person is added to the list below; nothing is emailed yet. Once a policy is adopted, the message offers [[ChecklistGo_sign]]: one click emails them their signing link, and also everyone else still waiting for theirs, named under the button. [[EmployeeAddedOpen]] opens their page, where [[EmployeePoliciesTitle]] shows each policy and when and how they signed it.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
     <value>On the staff page, click [[ImportLink]]. Choose your file and click [[ImportPreviewButton]].</value>

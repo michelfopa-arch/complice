@@ -33,6 +33,10 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
     /// <summary>Quality loop round 2 (UI): the person just added has an email address and policies to sign, so the
     /// message's "Send for signature" emails them their link at once (no second page to confirm on).</summary>
     public bool JustAddedCanSend { get; private set; }
+    /// <summary>Timed test 2026-12-18 (QT18-01): who the message's "Send for signature" emails: the person just added and
+    /// everyone else with an address who is still waiting (not emailed in the last 24 hours, unless something new is to
+    /// sign). It used to email the last person added only, and the others got nothing without a word.</summary>
+    public IReadOnlyList<Complice.Core.Employees.PersonToSign> SendFromMessage { get; private set; } = [];
     /// <summary>When this page was shown, for the send's double-click guard (as on "Signatures by person").</summary>
     public long NowTicks { get; } = DateTime.UtcNow.Ticks;
     public string Culture => Cultures.Current(HttpContext);
@@ -57,6 +61,7 @@ public class EmployeesModel(EmployeeData employees, Complice.Core.Billing.Billin
             var people = await employees.PeopleToSignAsync(tenantId, cancellationToken);
             SendAll = SendAllSummary.Of(people);
             JustAddedCanSend = JustAdded is { HasEmail: true } added && people.Any(p => p.EmployeeId == added.Id && p.Email is not null);
+            if (JustAddedCanSend) SendFromMessage = PersonToSign.StillWaiting(people, JustAdded!.Value.Id, DateTime.UtcNow, SignaturesModel.RecentHours);
         }
         return Page();
     }

@@ -210,6 +210,12 @@ public sealed record PersonToSign(
     /// </summary>
     public bool EmailedRecentlyWithNothingNew(DateTime nowUtc, int recentHours) =>
         LastEmailedUtc is { } emailed && emailed > nowUtc.AddHours(-recentHours) && !HasNewSinceLastEmail;
+
+    /// <summary>Who "Send for signature" emails right after someone is added (timed test 2026-12-18, QT18-01): the person
+    /// added first, then everyone else with an address still waiting for an email.</summary>
+    public static IReadOnlyList<PersonToSign> StillWaiting(IReadOnlyList<PersonToSign> people, int addedId, DateTime nowUtc, int recentHours) =>
+        people.Where(p => p.Email is not null && (p.EmployeeId == addedId || !p.EmailedRecentlyWithNothingNew(nowUtc, recentHours)))
+            .OrderByDescending(p => p.EmployeeId == addedId).ToList();
 }
 
 /// <summary>A policy one person still has to sign, with its title in each language.</summary>

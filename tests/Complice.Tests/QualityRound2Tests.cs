@@ -111,7 +111,7 @@ public class QualityRound2Tests
         var page = Web("Pages", "App", "Employees.cshtml");
         var form = page[page.IndexOf("@if (Model.JustAddedCanSend)", StringComparison.Ordinal)..page.IndexOf("</form>", StringComparison.Ordinal)];
         Assert.Contains("asp-page=\"/App/Signatures\" asp-page-handler=\"Send\"", form);
-        Assert.Contains("name=\"Send\" value=\"@added.Id\"", form);
+        Assert.Contains("name=\"Send\" value=\"@person.EmployeeId\"", form);   // QT18-01: the person added and everyone still waiting
         Assert.Contains("name=\"ShownTicks\" value=\"@Model.NowTicks\"", form);
         Assert.Contains("data-added-send", form);
         Assert.Contains("@if (Model.JustAdded is not { IsNewHire: true } && !Model.JustAddedCanSend)", page);

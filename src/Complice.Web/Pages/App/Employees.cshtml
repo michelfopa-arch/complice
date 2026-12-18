@@ -15,7 +15,8 @@
 {
     @* NH-06, simplify review 2026-12-16 (change 3): right after adding someone, the main action is "Send for
        signature", the one send (for a new hire, their link opens on their rights, then the policies). Quality loop
-       round 2 (UI): it sends to this person at once, from here, for a new hire and for someone already on staff. *@
+       round 2 (UI): it sends at once, from here, for a new hire and for someone already on staff; since QT18-01 to
+       everyone still waiting, named under the button. *@
     var fragment = added.IsNewHire ? "new-hire" : null;
     <div class="alert alert-success" role="status" data-added="@added.Id">
         <p class="mb-2">@(added.IsNewHire ? T[added.HasEmail ? "EmployeeAddedNewHire" : "EmployeeAddedNewHireNoEmail", added.Name] : T["EmployeeAdded", added.Name])
@@ -32,9 +33,12 @@
             @if (Model.JustAddedCanSend)
             {
                 <form method="post" asp-page="/App/Signatures" asp-page-handler="Send" asp-route-culture="@culture" class="d-inline">
-                    <input type="hidden" name="Send" value="@added.Id" />
+                    @foreach (var person in Model.SendFromMessage)
+                    {
+                        <input type="hidden" name="Send" value="@person.EmployeeId" />
+                    }
                     <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
-                    <button type="submit" class="btn text-white bg-brand" data-added-send><icon name="send" />@T["ChecklistGo_sign"]</button>
+                    <button type="submit" class="btn text-white bg-brand" data-added-send><icon name="send" />@(Model.SendFromMessage.Count > 1 ? T["SendToWaitingButton", Model.SendFromMessage.Count] : T["ChecklistGo_sign"])</button>
                 </form>
                 <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@added.Id" asp-fragment="@fragment" class="alert-link">@T["EmployeeAddedOpen"]</a>
             }
@@ -52,6 +56,12 @@
                 <a asp-page="/App/Employee" asp-route-culture="@culture" asp-route-id="@added.Id" class="alert-link">@T["EmployeeAddedOpen"]</a>
             }
         </div>
+        @if (Model.SendFromMessage.Count > 1)
+        {
+            @* QT18-01: the button emails everyone still waiting, so it says who, and where to choose. *@
+            <p class="small mt-2 mb-0" data-added-send-who>@T["SendToWaitingWho", string.Join(", ", Model.SendFromMessage.Select(p => p.FullName))]
+                <a asp-page="/App/Signatures" asp-route-culture="@culture" class="alert-link">@T["SendToWaitingChoose"]</a></p>
+        }
     </div>
 }
 @* Roadmap #87: every unsigned policy to everyone, in one click. Not on the message after adding someone who can be
