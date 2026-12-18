@@ -107,6 +107,19 @@ if ($Transfer) {
     Write-Host "History, memory and docs\private are in place: in VS Code, Claude Code's past conversations list shows them." -ForegroundColor Green
 }
 
+Write-Step "7. History, memory and docs\private shared through OneDrive"
+# Both laptops read and write OneDrive\Sync\Complice (scripts\onedrive-sync.ps1). The folders can only move while VS Code
+# is closed, so a hidden helper waits for that (and for OneDrive to bring the folder from the other laptop) and switches.
+$history = Join-Path $env:USERPROFILE ".claude\projects\c--git-Complice"
+if ((Get-Item $history -Force -ErrorAction SilentlyContinue).LinkType -eq 'Junction') {
+    Write-Host "Already shared through OneDrive." -ForegroundColor Green
+}
+else {
+    Start-Process powershell -WindowStyle Hidden -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+        (Join-Path $Root "scripts\onedrive-sync.ps1"), '-WaitForVSCode')
+    Write-Host "The switch to OneDrive happens by itself the next time VS Code is closed (log: ~\Complice-backups\onedrive-sync.log)." -ForegroundColor Green
+}
+
 Write-Host "`nDone. What only you can do (each once on this laptop):" -ForegroundColor Green
 Write-Host "  - VS Code: install the Claude Code extension and sign in; open C:\git\Complice; type: laptop"
 Write-Host "  - GitHub: gh auth login   (needed to push and read CI)"

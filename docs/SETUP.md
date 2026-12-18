@@ -124,12 +124,30 @@ dotnet run --project src/Complice.Web        # start the app on https://localhos
 - **Province:** `https://localhost:7180/?jurisdiction=QC` shows the app as Québec would see it (development only).
 - **Seeing tenant rows in SSMS:** Row-Level Security hides them until you run `EXEC sp_set_session_context N'TenantId', 1;` in the same query window.
 
-## 7. Daily routine between the two computers
+## 7. Two laptops: how we work
 
-- **Before starting:** `git pull`
-- **When stopping:** commit and push (or ask Claude: "commit and push")
+Since 2026-12-18 both laptops share Claude's history and memory and `docs\private` through OneDrive, so either laptop
+picks up exactly where the other stopped.
 
-Claude Code's conversation history and memory stay on each computer: they are not in the repository. Anything to keep (decisions, analyses, plans) belongs in the project files, such as `_bmad-output/` for BMAD documents, so it travels with `git pull`.
+- **Where:** `OneDrive\Sync\Complice` holds `claude-history` (this project's Claude Code conversations and memory) and
+  `docs-private`. On each laptop, `%USERPROFILE%\.claude\projects\c--git-Complice` and `C:\git\Complice\docs\private`
+  are links to them (made by `scripts\onedrive-sync.ps1`). The folder is private: never share it. Code, docs and the
+  roadmap still travel through git.
+- **Switching laptops:**
+  1. On the laptop you leave: ask Claude to finish (it merges, pushes and says when you can close), then close VS Code.
+  2. Wait for OneDrive's green check on that laptop (synced).
+  3. On the other laptop: open VS Code on `C:\git\Complice`. Claude starts every session with `git pull`.
+- **Never have VS Code open on both laptops at the same time:** both would write the same history and OneDrive would
+  keep two copies ("conflict").
+- **Setting up a laptop:** type **laptop** in Claude Code. `scripts\setup-laptop.ps1` starts a hidden helper that waits
+  for VS Code to close (and for OneDrive to bring the other laptop's folder), then switches that laptop to OneDrive by
+  itself. Nothing to do but close VS Code once. The old local folders are kept under `%USERPROFILE%\Complice-backups`;
+  the log is `%USERPROFILE%\Complice-backups\onedrive-sync.log`.
+- **Agents, the release check and the local databases** run on one laptop at a time; each laptop has its own SQL
+  Server databases (`db-publish.ps1` rebuilds them from git).
+- **Before stopping:** Claude commits and pushes; nothing is kept only in a worktree.
+
+`scripts\make-transfer.ps1` stays for a laptop that has no OneDrive (it packs the same folders into a zip).
 
 ## Where things are
 
