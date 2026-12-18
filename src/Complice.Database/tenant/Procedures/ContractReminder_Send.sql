@@ -17,7 +17,7 @@ BEGIN
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();
     DECLARE @JurisdictionCode CHAR(2);
     SELECT @JurisdictionCode = [JurisdictionCode] FROM [tenant].[Tenant]
-    WHERE [TenantId] = @TenantId AND [IsArchived] = 0 AND [StaffRemindersEnabled] = 1;
+    WHERE [TenantId] = @TenantId AND [IsArchived] = 0 AND [StaffRemindersEnabled] = 1 AND [IsTest] = 0;   -- none from a test business (roadmap #116)
 
     IF @JurisdictionCode IS NULL
        OR EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, @Now) WHERE [Access] = 'free')

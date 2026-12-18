@@ -15,6 +15,7 @@ public sealed class NewsletterSignup(
     public async Task RequestAsync(HttpContext context, string email, string consentText, CancellationToken cancellationToken)
     {
         if (!options.IsReady) return;
+        if (Complice.Core.Admin.TestBusinesses.IsOwnerEmail(email)) return;
         var culture = Cultures.Current(context);
         var jurisdiction = RequestJurisdiction.Get(context);
         var siteUrl = jurisdictions.BaseUrls.TryGetValue(jurisdiction, out var baseUrl)

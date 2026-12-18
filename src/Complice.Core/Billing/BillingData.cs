@@ -119,6 +119,8 @@ public sealed record PlanInfo
     public string? StripeCustomerId { get; init; }
     /// <summary>"month" or "year" (roadmap #26); null before Stripe has said.</summary>
     public string? BillingInterval { get; init; }
+    /// <summary>The operator's test business (roadmap #116): always in its trial, never billed.</summary>
+    public bool IsTest { get; init; }
 
     /// <summary>Paid features: unlimited policies, signatures, the binder, reminders.</summary>
     public bool HasPaidFeatures => Access != Billing.Access.Free;

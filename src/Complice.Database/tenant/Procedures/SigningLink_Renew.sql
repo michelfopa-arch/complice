@@ -67,9 +67,11 @@ BEGIN
         INSERT INTO [auth].[SigningToken] ([TokenHash], [TenantId], [EmployeeId], [AdoptedPolicyId], [ExpiresUtc], [CreatedByUserId], [Channel], [SentTo])
         VALUES (@NewTokenHash, @TenantId, @EmployeeId, NULL, DATEADD(DAY, @ValidDays, @Now), @CreatedByUserId, 'renew', @Email);
 
+        -- A test business (roadmap #116) emails nobody on its staff: the owner opens the links from the app.
         -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
         INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
-        VALUES (@Email, @Subject, @Html, @Text, 1, @JurisdictionCode, (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId));
+        SELECT @Email, @Subject, @Html, @Text, 1, @JurisdictionCode, [LegalName]
+        FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId AND [IsTest] = 0;
 
         EXEC [ops].[Usage_Count] @EventCode = 'link.renewed', @JurisdictionCode = @JurisdictionCode, @Detail = 'email';
         EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'link.renewed', @ActorEmployeeId = @EmployeeId,

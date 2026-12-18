@@ -2798,6 +2798,96 @@ step('Admin: extend a trial', async () => {
   check(/\b4[0-2] day/.test(billing), 'the billing page does not show the longer trial');
 }, ['Admin page for an operator']);
 
+// Roadmap #116: on each province's own site the operator creates or resets that province's test business; its owner
+// signs in with the emailed code and finds it filled, nobody on its staff is emailed, and their links open from the
+// app. The two addresses are fixed, so the run leaves both test businesses as the last reset made them.
+step('Admin: the test business of each province', async () => {
+  const outsiders = [member.context, visitor];
+  for (const site of [
+    { base, language: 'en', email: 'support+test-on@compliceontario.ca', name: 'Test Hardware Ltd.', staff: ['Morgan Madeup', 'Avery Invented'], signed: 'Riley Example', paper: 'Casey Placeholder', other: 'complicequebec.ca' },
+    { base: quebecBase, language: 'fr', email: 'support+test-qc@complicequebec.ca', name: 'Boulangerie Essai inc.', staff: ['Alex Inventé', 'Charlie Imaginaire'], signed: 'Camille Fictif', paper: 'Sacha Modèle', other: 'compliceontario.ca' },
+  ]) {
+    const started = Date.now();
+    const operator = { email: owner.email, termsAccepted: true, context: await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base }) };
+    const tester = { email: site.email, context: await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base }) };
+    const employee = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base });
+    try {
+      // Signs in as an operator on this site; the first page after it can be the "other province" page.
+      await open(operator.context, `/${site.language}/account/signin`);
+      await signIn(operator, site.language);
+      const admin = `/${site.language}/admin`;
+      const page = await open(operator.context, admin);
+      check((await page.locator('#test-business').innerText()).includes(site.email), `${site.base}: the admin page does not name the test address`);
+      check(!(await page.locator('#test-business').innerText()).includes(site.other), `${site.base}: the admin page names the other province's test address`);
+
+      const build = async () => {
+        if (await page.locator('#test-confirm').count()) {
+          // Without the box nothing is deleted, whatever the browser checks.
+          const shown = await page.inputValue('#test-business input[name=shown]');
+          await page.locator('#test-confirm').evaluate(box => box.removeAttribute('required'));
+          await submit(page, '#test-business button[type=submit]');
+          check(await page.inputValue('#test-business input[name=shown]') === shown, 'the test business was reset without the confirmation');
+          await page.check('#test-confirm');
+        }
+        await submit(page, '#test-business button[type=submit]');
+        const message = await page.locator('.alert-info').first().innerText();
+        check(/is ready|est prête/.test(message), `${site.base}: the test business was not made ready: ${message}`);
+        check((await page.locator('[data-test-current]').innerText()).includes(site.name), 'the admin page does not show the test business');
+        return { id: await page.inputValue('#test-business input[name=shown]'), state: squash(await page.locator('[data-test-current]').innerText()).replace(/^.*, /, '') };
+      };
+      const first = await build();
+      const second = await build();
+      check(second.id !== first.id && second.state === first.state, `the reset gave ${JSON.stringify(second)} after ${JSON.stringify(first)}`);
+      await page.goto(`${admin}?search=${encodeURIComponent(site.name)}`, { waitUntil: 'load' });
+      check(!(await page.locator('#businesses tbody').innerText()).includes(site.name), 'the test business is in the list of businesses');
+
+      // Nobody but an operator, and never without the antiforgery token.
+      for (const context of outsiders) {
+        const answer = await context.request.post(`${base}/en/admin?handler=TestBusiness`, { form: { shown: second.id, confirm: 'true' }, maxRedirects: 0 });
+        check([302, 400, 404].includes(answer.status()), `someone who is not an operator got ${answer.status()} from the test business form`);
+      }
+      const noToken = await page.evaluate(async ({ url, id }) => (await fetch(url, { method: 'POST', body: new URLSearchParams({ shown: id, confirm: 'true' }) })).status,
+        { url: `${admin}?handler=TestBusiness`, id: second.id });
+      check(noToken === 400, `the test business form answered ${noToken} without its token`);
+      await page.goto(admin, { waitUntil: 'load' });
+      check(await page.inputValue('#test-business input[name=shown]') === second.id, 'a refused request reset the test business');
+
+      // The test owner, with the ordinary emailed code.
+      const app = await signIn(tester, site.language);
+      await app.goto(`/${site.language}/app`, { waitUntil: 'load' });
+      check((await app.locator('main').innerText()).includes(site.name), 'the test owner does not land in the test business');
+      check(await app.locator('[data-test-business]').count() === 1, 'the dashboard does not say it is a test business');
+      await app.goto(`/${site.language}/app/signatures`, { waitUntil: 'load' });
+      const waiting = await app.locator('main').innerText();
+      check(site.staff.every(name => waiting.includes(name)), 'the people who still have to sign are not listed');
+      check(!waiting.includes(site.signed) && !waiting.includes(site.paper), 'someone who signed is listed as still to sign');
+      const contents = [['subcontractors', /2\d{3}/], ['training', new RegExp(site.signed)], ['posters', /2\d{3}/], ['employees', new RegExp(site.paper)]];
+      for (const [name, pattern] of contents) {
+        await app.goto(`/${site.language}/app/${name}`, { waitUntil: 'load' });
+        check(pattern.test(await app.locator('main').innerText()), `the test business has nothing on /app/${name}`);
+      }
+      await app.goto(`/${site.language}/app/billing`, { waitUntil: 'load' });
+      check(await app.locator('#terms-subscribe, button[name=code]').count() === 0, 'a test business can start a payment');
+
+      // The employee side: the owner sends to everyone, then opens a link from the page.
+      await app.goto(`/${site.language}/app/signatures`, { waitUntil: 'load' });
+      await submit(app, '[data-show-link]');
+      const link = await app.inputValue('#signing-link-url');
+      check(link.startsWith(site.base), `the signing link is on ${link}`);
+      const sign = await open(employee, link);
+      check((await sign.locator('main').innerText()).includes(site.name), 'the signing link does not open the employee side');
+      await sleep(1500);
+      const toStaff = fs.readdirSync(mailFolder).filter(f => f.endsWith('.eml')).map(f => path.join(mailFolder, f))
+        .filter(f => fs.statSync(f).mtimeMs >= started && /^To: .*@example\.ca\s*$/mi.test(fs.readFileSync(f, 'utf8')));
+      check(toStaff.length === 0, `${toStaff.length} emails went to invented people`);
+    } finally {
+      await operator.context.close();
+      await tester.context.close();
+      await employee.close();
+    }
+  }
+}, ['Sign up and set up the business']);
+
 // Roadmap #58: the operator sees the pilot application, newest first; the signed-in app shows no pilot banner.
 step('Admin: pilot applications', async () => {
   const page = await open(owner.context, '/en/admin');

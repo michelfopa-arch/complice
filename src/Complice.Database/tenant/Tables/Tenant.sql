@@ -22,6 +22,10 @@ CREATE TABLE [tenant].[Tenant]
     -- Automatic reminders to staff 3 and 7 days after a signing link was emailed (roadmap #87, slice G). On unless the
     -- owner turns it off on the business page; tenant.StaffReminder_Send checks it.
     [StaffRemindersEnabled] BIT         NOT NULL CONSTRAINT [DF_Tenant_StaffRemindersEnabled] DEFAULT (1),
+    -- Roadmap #116: one of the operator's two ready-made test businesses (one per province). Set only when the business
+    -- is created (ops.Admin_ResetTestBusiness, through Tenant_Create), never on an existing one. A test business emails
+    -- nobody but its own owner, gets no reminders, is never billed, stays on its trial and is left out of every count.
+    [IsTest]           BIT              NOT NULL CONSTRAINT [DF_Tenant_IsTest] DEFAULT (0),
     CONSTRAINT [PK_Tenant] PRIMARY KEY CLUSTERED ([TenantId]),
     CONSTRAINT [CK_Tenant_HeardFrom] CHECK ([HeardFrom] IS NULL OR [HeardFrom] IN
         ('search', 'ai_assistant', 'accountant', 'word_of_mouth', 'social', 'association', 'other')),
@@ -31,3 +35,7 @@ CREATE TABLE [tenant].[Tenant]
     CONSTRAINT [CK_Tenant_Logo] CHECK (([LogoFileKey] IS NULL AND [LogoContentType] IS NULL)
                                     OR ([LogoFileKey] IS NOT NULL AND [LogoContentType] IN ('image/png', 'image/jpeg')))
 );
+GO
+
+-- Roadmap #116: at most one open test business per province.
+CREATE UNIQUE NONCLUSTERED INDEX [UX_Tenant_Test] ON [tenant].[Tenant] ([JurisdictionCode]) WHERE [IsTest] = 1 AND [IsArchived] = 0;

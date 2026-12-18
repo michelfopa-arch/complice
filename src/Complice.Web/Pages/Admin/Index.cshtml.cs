@@ -18,7 +18,7 @@ namespace Complice.Web.Pages.Admin;
 /// </summary>
 public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, Complice.Core.Support.SupportTicketData support,
     Complice.Core.Support.SupportOptions supportOptions, Complice.Core.Support.AiOptions aiOptions, MonitoringData monitoring, OperatorOptions operators,
-    Complice.Core.Auth.SignInProviders providers, OutboxSignal outbox, IStringLocalizer<SharedResource> t) : PageModel
+    Complice.Core.Auth.SignInProviders providers, OutboxSignal outbox, TestBusinessData tests, Complice.Web.Admin.TestBusinessBuilder testBuilder, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string MessageKey = "AdminMessage";
 
@@ -42,6 +42,9 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
     public IReadOnlyList<AppErrorRow> Errors { get; private set; } = [];
     public IReadOnlyList<AdminActivity> Activity { get; private set; } = [];
     public AdminFunnel Funnel { get; private set; } = new([], []);
+    /// <summary>This site's province's test business (roadmap item 116); null when the province has none to offer.</summary>
+    public TestBusiness? Test { get; private set; }
+    public string? TestOwner => TestBusinesses.OwnerEmail(RequestJurisdiction.Get(HttpContext));
     public string? Message { get; private set; }
     public string Culture => Cultures.Current(HttpContext);
 
@@ -71,6 +74,8 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
         FailedEmails = await admin.FailedEmailsAsync(cancellationToken: cancellationToken);
         Activity = await admin.ActivityAsync(cancellationToken: cancellationToken);
         Funnel = await admin.FunnelAsync(cancellationToken: cancellationToken);
+        var jurisdiction = RequestJurisdiction.Get(HttpContext);
+        if (Complice.Web.Admin.TestBusinessBuilder.IsOffered(jurisdiction)) Test = await tests.GetAsync(jurisdiction, cancellationToken);
         Usage = await monitoring.UsageAsync(cancellationToken);
         // A reference code from the error page (roadmap #43) in the search box shows only that error.
         Errors = await monitoring.ErrorsAsync(cancellationToken: cancellationToken, reference: Complice.Core.Monitoring.ErrorReference.Normalize(Search));
@@ -117,6 +122,26 @@ public class IndexModel(AdminData admin, Complice.Core.Support.PilotData pilot, 
 
     public async Task<IActionResult> OnPostResolveErrorAsync(int id, CancellationToken cancellationToken) =>
         Back(await monitoring.ResolveErrorAsync(id, cancellationToken) ? "AdminSaved" : "AdminNothingChanged", "errors");
+
+    /// <summary>
+    /// Creates this site's province's test business, or deletes it and makes it again (roadmap item 116). Never another
+    /// province's, never an ordinary business: the caller only says which one the page showed.
+    /// </summary>
+    /// <param name="shown">The test business on the page when the form was sent; none when there was none.</param>
+    /// <param name="confirm">The box "delete everything in it", needed to reset.</param>
+    public async Task<IActionResult> OnPostTestBusinessAsync(int? shown, bool confirm, CancellationToken cancellationToken)
+    {
+        if (shown is not null && !confirm) return Back("AdminTestConfirmNeeded", "test-business");
+        var result = await testBuilder.BuildAsync(RequestJurisdiction.Get(HttpContext), shown, cancellationToken);
+        return Back(result.Status switch
+        {
+            ResetTestStatus.Ready when result.Filled => "AdminTestReady",
+            ResetTestStatus.Ready => "AdminTestNotFilled",
+            ResetTestStatus.Changed => "AdminTestChanged",
+            ResetTestStatus.OwnerHasBusiness => "AdminTestOwnerElsewhere",
+            _ => "AdminNothingChanged",
+        }, "test-business");
+    }
 
     private IActionResult Back(string key, string fragment)
     {

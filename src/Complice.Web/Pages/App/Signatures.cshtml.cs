@@ -59,6 +59,8 @@ public class SignaturesModel(
     /// <summary>The policies on each person's sheet, with their version and fingerprints.</summary>
     public IReadOnlyDictionary<int, SheetPolicy> SheetPolicies { get; private set; } = new Dictionary<int, SheetPolicy>();
     public bool HasPaidFeatures { get; private set; }
+    /// <summary>Roadmap item 116: the sends below email nobody; the note at the top says so.</summary>
+    public bool IsTestBusiness { get; private set; }
     /// <summary>The business sends automatic reminders to staff (slice G).</summary>
     public bool StaffRemindersOn { get; private set; }
     public string? Message { get; private set; }
@@ -269,6 +271,7 @@ public class SignaturesModel(
         var profile = await business.GetAsync(tenantId, cancellationToken);
         if (profile is null) return NotFound();
         People = await employees.PeopleToSignAsync(tenantId, cancellationToken);
+        IsTestBusiness = profile.IsTest;
         StaffRemindersOn = profile.StaffRemindersEnabled;
         HasPaidFeatures = (await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures == true;
         if (People.Count > 0)

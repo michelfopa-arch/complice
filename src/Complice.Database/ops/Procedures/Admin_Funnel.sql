@@ -1,5 +1,5 @@
 -- Where customers come from and how many go on (roadmap #57), for the admin page. Counts the businesses that signed
--- up themselves (not the clients an accountant set up) in the last @Months calendar months (UTC) of CreatedUtc.
+-- up themselves (not the clients an accountant set up, not the test businesses of roadmap #116) in the last @Months calendar months (UTC) of CreatedUtc.
 --   Activated: adopted a first policy (a template or their own) before their trial ended.
 --   Paid:      took a subscription at some point (a Stripe subscription id that got past "incomplete"), even if it
 --              has since been cancelled.
@@ -26,7 +26,7 @@ BEGIN
                             AND s.[Status] IS NOT NULL AND s.[Status] NOT IN ('incomplete', 'incomplete_expired')) THEN 1 ELSE 0 END
     FROM [tenant].[Tenant] t
     CROSS APPLY [billing].[fn_Access](t.[TenantId], @Now) a
-    WHERE t.[CreatedUtc] >= @From
+    WHERE t.[CreatedUtc] >= @From AND t.[IsTest] = 0
       AND NOT EXISTS (SELECT 1 FROM [auth].[PracticeClient] pc WHERE pc.[TenantId] = t.[TenantId] AND pc.[AddedHow] = 'created');
 
     SELECT [Month], COUNT(*) AS [SignUps], SUM(CAST([Activated] AS INT)) AS [Activated], SUM(CAST([Paid] AS INT)) AS [Paid]

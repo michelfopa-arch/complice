@@ -1,5 +1,6 @@
 -- What the policy update notice of one business says (roadmap #72), on a connection for that tenant.
--- Result 1: the business (no row when it is archived): JurisdictionCode, LegalName, PreferredCulture, RemindersEnabled.
+-- Result 1: the business (no row when it is archived): JurisdictionCode, LegalName, PreferredCulture, RemindersEnabled
+--           (0 for a test business, roadmap #116: nothing is emailed).
 -- Result 2: TemplateVersionId of every version to announce that the business was not checked against yet.
 -- Result 3: among those, its policies in force that are on an earlier version of the template: one row per policy,
 --           with what changed, how many active employees signed the version in force (Signed) and how many will be
@@ -16,7 +17,8 @@ BEGIN
     SET NOCOUNT ON;
     SET @Today = COALESCE(@Today, [rules].[fn_Today]());
 
-    SELECT [JurisdictionCode], [LegalName], [PreferredCulture], [RemindersEnabled]
+    SELECT [JurisdictionCode], [LegalName], [PreferredCulture],
+           CASE WHEN [IsTest] = 1 THEN CAST(0 AS BIT) ELSE [RemindersEnabled] END AS [RemindersEnabled]
     FROM [tenant].[Tenant]
     WHERE [TenantId] = @TenantId AND [IsArchived] = 0;
 
