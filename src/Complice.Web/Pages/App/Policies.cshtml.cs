@@ -28,13 +28,12 @@ public class PoliciesModel(PolicyData policies, BillingData billing, Complice.Co
     [BindProperty(SupportsGet = true)] public bool Start { get; set; }
 
     /// <summary>Simplify review 2026-12-16 (change 6): required policies first; before any is adopted, the first one
-    /// that can be adopted is "Start here". Null once one is adopted.</summary>
-    public static string? StartHere(IEnumerable<PolicySummary> policies)
-    {
-        var list = policies.ToList();
-        return list.Any(p => p.AdoptedPolicyId is not null) ? null
-            : list.OrderBy(p => p.IsRequired ? 0 : 1).FirstOrDefault(p => p.CanAdopt)?.TemplateCode;
-    }
+    /// that can be adopted is "Start here". Null once one is adopted. Round 7: never a template the owner said their own
+    /// policy covers.</summary>
+    public static string? StartHere(IEnumerable<PolicySummary> policies) => PolicyList.StartHere(policies);
+
+    /// <summary>The cards' order (<see cref="PolicyList.Ordered"/>).</summary>
+    public static IReadOnlyList<PolicySummary> Ordered(IEnumerable<PolicySummary> policies) => PolicyList.Ordered(policies);
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {

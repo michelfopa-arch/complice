@@ -336,6 +336,15 @@
   <data name="PolicyStartHere" xml:space="preserve">
     <value>Commencez ici</value>
   </data>
+  <data name="PolicyCoveredByOwn" xml:space="preserve">
+    <value>Couverte par votre propre politique « {0} »</value>
+  </data>
+  <data name="PolicyCoveredByOwnHint" xml:space="preserve">
+    <value>Vous avez indiqué que votre propre politique couvre ce sujet. Nous n'en vérifions pas le contenu.</value>
+  </data>
+  <data name="PolicyUseOurTemplate" xml:space="preserve">
+    <value>Utiliser plutôt notre modèle</value>
+  </data>
   <data name="PolicyUpdate" xml:space="preserve">
     <value>Modifier ou adopter de nouveau</value>
   </data>
@@ -7195,6 +7204,9 @@
   </data>
   <data name="ContractUploadedBy" xml:space="preserve">
     <value>Téléversé le {0} par {1}</value>
+  </data>
+  <data name="ContractUploadedOn" xml:space="preserve">
+    <value>Téléversé le {0}</value>
   </data>
   <data name="ContractFileFacts" xml:space="preserve">
     <value>{0} {0:plural:page|pages} · {1}</value>

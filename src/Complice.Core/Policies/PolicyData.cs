@@ -38,6 +38,16 @@ public sealed record PolicySummary
     public bool IsPdf { get; init; }
     /// <summary>Key people were saved after this policy was adopted and one of them differs from it (roadmap #87).</summary>
     public bool NamesChanged { get; init; }
+    /// <summary>Round 7: the owner said their own policy in force meets this template's obligation (OwnPolicy.ObligationCode).
+    /// Only their own choice, repeated: never a sign that the own policy is compliant or complete.</summary>
+    public int? CoveredByOwnPolicyId { get; init; }
+    public string? CoveredByTitleEn { get; init; }
+    public string? CoveredByTitleFr { get; init; }
+
+    public bool IsCovered => CoveredByOwnPolicyId is not null;
+    /// <summary>Required, not adopted and not covered by an own policy: the business still has this one to do.</summary>
+    public bool IsRequiredToAdopt => IsRequired && AdoptedPolicyId is null && !IsCovered;
+    public string? CoveredByTitle(string culture) => IsCovered ? OwnPolicies.InLanguage(CoveredByTitleEn, CoveredByTitleFr, culture) : null;
 
     public string Title(string culture) => culture == "fr" ? TitleFr : TitleEn;
     public string? CurrentChangeSummary(string culture) => culture == "fr" ? CurrentChangeSummaryFr : CurrentChangeSummaryEn;
@@ -286,6 +296,25 @@ public static class PolicyValues
         Languages.Select(c => ":" + c).FirstOrDefault(suffix => key.EndsWith(suffix, StringComparison.Ordinal)) is { } s
             ? key[..^s.Length]
             : null;
+}
+
+/// <summary>The order of the templates on the policies page and its "Start here" (simplify review 2026-12-16, change 6;
+/// round 7: a template the owner's own policy covers is not one to adopt).</summary>
+public static class PolicyList
+{
+    /// <summary>Required policies first, then the required ones the owner's own policy covers, then the others; the
+    /// templates' own order inside each group.</summary>
+    public static IReadOnlyList<PolicySummary> Ordered(IEnumerable<PolicySummary> policies) =>
+        policies.OrderBy(p => !p.IsRequired ? 2 : p.IsCovered && p.AdoptedPolicyId is null ? 1 : 0).ToList();
+
+    /// <summary>Before any template is adopted, the first one that can be adopted and that no own policy covers;
+    /// null once one is adopted.</summary>
+    public static string? StartHere(IEnumerable<PolicySummary> policies)
+    {
+        var list = policies.ToList();
+        return list.Any(p => p.AdoptedPolicyId is not null) ? null
+            : Ordered(list).FirstOrDefault(p => p.CanAdopt && !p.IsCovered)?.TemplateCode;
+    }
 }
 
 public sealed record AdoptResult(AdoptStatus Status, int? AdoptedPolicyId = null);

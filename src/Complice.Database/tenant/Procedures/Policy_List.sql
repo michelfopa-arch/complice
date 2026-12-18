@@ -7,6 +7,9 @@
 -- version now passes the plan check of tenant.Policy_Adopt (always on a paid plan or the trial).
 -- NamesChanged (roadmap #87): key people were saved after the policy in force was adopted, and one of them is not
 -- what the policy says (a name, a position in a language, the privacy officer's contact). Nothing is re-adopted.
+-- CoveredByOwnPolicyId, CoveredByTitleEn/Fr (round 7): the owner said one of their own policies in force (not removed)
+-- meets this template's obligation (tenant.OwnPolicy.ObligationCode); the oldest such one. Only the owner's own
+-- choice: an own policy without an obligation never covers anything, and nothing is checked in its text.
 CREATE PROCEDURE [tenant].[Policy_List]
     @TenantId INT
 AS
@@ -54,7 +57,8 @@ BEGIN
                   AND want.[Value] <> COALESCE(
                         NULLIF(JSON_VALUE(latest.[ValuesJson], N'$."' + f.[FieldCode] + N':' + want.[Language] + N'"'), N''),
                         JSON_VALUE(latest.[ValuesJson], N'$."' + f.[FieldCode] + N'"'), N''))
-               THEN 1 ELSE 0 END AS BIT) AS [NamesChanged]
+               THEN 1 ELSE 0 END AS BIT) AS [NamesChanged],
+           covered.[OwnPolicyId] AS [CoveredByOwnPolicyId], covered.[TitleEn] AS [CoveredByTitleEn], covered.[TitleFr] AS [CoveredByTitleFr]
     FROM [rules].[Template] t
     JOIN [rules].[fn_CurrentTemplateVersion](@Today) cv ON cv.[TemplateId] = t.[TemplateId]
     JOIN [rules].[TemplateVersion] current_version ON current_version.[TemplateVersionId] = cv.[TemplateVersionId]
@@ -73,6 +77,15 @@ BEGIN
         WHERE n.[TemplateId] = t.[TemplateId] AND n.[PublishedOn] > @Today
         ORDER BY n.[PublishedOn], n.[TemplateVersionId]
     ) next_version
+    OUTER APPLY
+    (
+        SELECT TOP (1) o.[OwnPolicyId], a.[TitleEn], a.[TitleFr]
+        FROM [tenant].[fn_PoliciesInForce](@TenantId) f
+        JOIN [tenant].[OwnPolicy] o ON o.[TenantId] = @TenantId AND o.[OwnPolicyId] = f.[OwnPolicyId]
+        JOIN [tenant].[AdoptedPolicy] a ON a.[TenantId] = @TenantId AND a.[AdoptedPolicyId] = f.[AdoptedPolicyId]
+        WHERE o.[ObligationCode] = t.[ObligationCode] AND o.[RemovedUtc] IS NULL
+        ORDER BY o.[OwnPolicyId]
+    ) covered
     CROSS APPLY [billing].[fn_PolicyBought](@TenantId, t.[TemplateId]) bought
     LEFT JOIN [rules].[TemplateVersion] adopted_version ON adopted_version.[TemplateVersionId] = latest.[TemplateVersionId]
     WHERE t.[JurisdictionCode] = @JurisdictionCode

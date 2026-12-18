@@ -44,6 +44,9 @@ public sealed record ContractDetail
     public DateTime CreatedUtc { get; init; }
     public DateTime? ArchivedUtc { get; init; }
     public string? CreatedBy { get; init; }
+    /// <summary>Round 7: the name of the user who uploaded it, or null when no name is known (the page then leaves out
+    /// "by ..."; it showed a dash). Never the sign-in email (QT-14).</summary>
+    public string? UploadedByName => string.IsNullOrWhiteSpace(CreatedBy) ? null : CreatedBy.Trim();
 }
 
 /// <summary>Where one person's copy stands: waiting for them, waiting for the employer, or signed by every party.</summary>

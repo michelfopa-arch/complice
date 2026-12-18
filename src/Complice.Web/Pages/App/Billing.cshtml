@@ -142,7 +142,12 @@
                         <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <span>
                                 @policy.Title(culture)
-                                @if (policy.IsRequired)
+                                @if (policy.IsCovered)
+                                {
+                                    @* Round 7: the owner said their own policy covers it; we only repeat their choice. *@
+                                    <span class="small text-muted d-block" data-covered-by-own="@policy.TemplateCode">@T["PolicyCoveredByOwn", policy.CoveredByTitle(culture)!]</span>
+                                }
+                                else if (policy.IsRequired)
                                 {
                                     <span class="small text-danger-emphasis d-block">@T["PolicyRequired"]</span>
                                 }

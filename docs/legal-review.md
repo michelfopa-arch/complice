@@ -3,6 +3,16 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 quality round 7: a template "covered by your own policy": to read
+
+- When the owner says their own policy meets an obligation (the existing "Which obligation does it meet?" choice of
+  #40/#109), our template's card no longer says "May apply, based on your answers" and instead shows, in grey: "Covered
+  by your own policy “{title}”. You said your own policy covers this. We do not check its content." / « Couverte par
+  votre propre politique « {titre} ». Vous avez indiqué que votre propre politique couvre ce sujet. Nous n'en vérifions
+  pas le contenu. » Its button is "Use our template instead" / « Utiliser plutôt notre modèle ». Also on the one-time
+  purchase list and the obligation page. No new legal statement and no source used: the text only repeats the owner's
+  choice. To read: that "Covered by" does not read as our confirmation that the owner's policy is compliant.
+
 ## 2026-12-17 sample documents for a made-up business (#91): to read
 
 - New public PDFs, linked from the home and pilot pages of each province's own site only: Québec (in French) the

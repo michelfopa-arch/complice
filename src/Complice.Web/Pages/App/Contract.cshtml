@@ -26,7 +26,10 @@
 
 <section class="border rounded p-3 mb-3 bg-light" data-contract-file>
     <p class="small mb-1">@T["ContractFileFacts", contract.PageCount, contract.FileName]</p>
-    <p class="small mb-1">@T["ContractUploadedBy", OntarioClock.FromUtc(contract.CreatedUtc).ToLongText(), contract.CreatedBy ?? "—"]</p>
+    @* Round 7: "by ..." only when the uploader's name is known (it showed a dash). *@
+    <p class="small mb-1" data-contract-uploaded>@(contract.UploadedByName is { } uploader
+        ? T["ContractUploadedBy", OntarioClock.FromUtc(contract.CreatedUtc).ToLongText(), uploader]
+        : T["ContractUploadedOn", OntarioClock.FromUtc(contract.CreatedUtc).ToLongText()])</p>
     <p class="small mb-2 contract-file">@T["ContractFingerprint"]@Cultures.Colon(culture)<code data-original-hash>@Complice.Core.Proof.ProofText.Hex(contract.FileHash)</code></p>
     <a class="btn btn-outline-secondary btn-sm" href="/@culture/app/contract/@contract.ContractId?handler=File" target="_blank" rel="noopener" data-download-original><icon name="file-earmark-pdf" />@T["ContractDownloadPdf"]</a>
 </section>
