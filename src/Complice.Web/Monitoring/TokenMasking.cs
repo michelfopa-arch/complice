@@ -15,7 +15,7 @@ public static class TokenMasking
 {
     public static IServiceCollection AddTokenMaskingTelemetry(this IServiceCollection services)
     {
-        services.ConfigureOpenTelemetryTracerProvider(tracing => tracing.AddProcessor(new ActivityMasker()));
+        services.ConfigureOpenTelemetryTracerProvider(tracing => tracing.AddProcessor(new ActivityMasker()).AddProcessor(new PollSkipper()));
         services.ConfigureOpenTelemetryLoggerProvider(logging => logging.AddProcessor(new LogMasker()));
         return services;
     }
@@ -23,6 +23,15 @@ public static class TokenMasking
     private sealed class ActivityMasker : BaseProcessor<Activity>
     {
         public override void OnEnd(Activity data) => TokenPaths.Mask(data);
+    }
+
+    /// <summary>Open pages ask <see cref="DeployStatus.Path"/> every 40 seconds (roadmap item 115): not worth storing one by one.</summary>
+    private sealed class PollSkipper : BaseProcessor<Activity>
+    {
+        public override void OnEnd(Activity data)
+        {
+            if (data.GetTagItem("url.path") as string == DeployStatus.Path) data.ActivityTraceFlags &= ~ActivityTraceFlags.Recorded;
+        }
     }
 
     private sealed class LogMasker : BaseProcessor<LogRecord>

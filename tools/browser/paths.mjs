@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 const [base, mailFolder, suffix, outFile] = process.argv.slice(2);
 const owner = { email: `e2e-check-${suffix}@example.com` };
@@ -235,6 +236,31 @@ async function fetchAs(context, url, type) {
   check(response.ok(), `${url} answered ${response.status()}`);
   check(!type || (response.headers()['content-type'] ?? '').includes(type), `${url} is ${response.headers()['content-type']}, not ${type}`);
   return response;
+}
+
+// Roadmap #115: the update notice, raised and ended in the database as a deploy does (scripts/e2e-check.ps1 names it).
+function deploySql(sql) {
+  const user = process.env.COMPLICE_SQL_USER;
+  execFileSync('sqlcmd', ['-S', process.env.COMPLICE_CHECK_SERVER, '-d', process.env.COMPLICE_CHECK_DATABASE,
+    ...(user ? ['-U', user, '-C'] : ['-E']), '-b', '-Q', sql],
+  { env: { ...process.env, ...(user ? { SQLCMDPASSWORD: process.env.COMPLICE_SQL_PASSWORD } : {}) }, stdio: 'pipe' });
+}
+
+// Clicks a form's button while the site does not answer (the state check fails, as during a restart): the page stays,
+// the message shows and no form is sent. The site answers again afterwards.
+async function whileRestarting(page, button) {
+  const posts = [];
+  const count = request => { if (request.method() === 'POST') posts.push(request.url()); };
+  const url = page.url();
+  const restarting = route => route.fulfill({ status: 503, contentType: 'text/html', body: 'Service Unavailable' });
+  await page.route('**/deploy-status', restarting);
+  page.on('request', count);
+  await page.locator(button).first().click();
+  await page.locator('[data-deploy-not-sent]').waitFor({ state: 'visible' });
+  page.off('request', count);
+  await page.unroute('**/deploy-status', restarting);
+  check(posts.length === 0, `a form was sent while the site was restarting: ${posts}`);
+  check(page.url() === url, `the page changed while the site was restarting: ${page.url()}`);
 }
 
 // --- The paths, in order; a path that needs an earlier one is skipped when that one failed ---
@@ -2028,6 +2054,15 @@ async function initialAndSign(page, { typed = false, name, confirmLabel }) {
     check((await page.locator('[data-signature-error]').innerText()).trim().length > 0, `a dot was accepted as a signature on ${page.url()}`);
     check(await page.locator('[data-initialled-note]:not([hidden])').count() === count, 'the initials were lost after a refused signature');
     await drawOn(page, 'canvas[data-pad=signature]', signatureStroke);
+    // Roadmap #115: the site restarts just as the person signs: nothing is sent, the drawing and the name stay.
+    await page.check('#contract-confirm');
+    await page.fill('#contract-name', name);
+    const drawing = () => page.locator('canvas[data-pad=signature]').evaluate(c => c.toDataURL());
+    const before = await drawing();
+    await whileRestarting(page, '[data-sign-submit]');
+    check(await drawing() === before, 'the drawn signature changed while the site was restarting');
+    check(await page.inputValue('#contract-name') === name, 'the typed name was lost while the site was restarting');
+    await page.click('[data-deploy-close]');
   }
   check(squash(await page.locator('label[for=contract-confirm]').innerText()) === confirmLabel, `the confirmation reads "${await page.locator('label[for=contract-confirm]').innerText()}"`);
   await page.check('#contract-confirm');
@@ -3440,6 +3475,109 @@ step('Quality round 9: Send for signature after adding several people emails all
   check(squash(await page.locator('[data-added-send]').innerText()) === 'Send for signature', 'people emailed minutes ago are counted again');
   await submit(page, 'button[data-added-send]');
   check((await expectAlert(page)).includes('Sent to 1 person'), 'the person added last was not sent alone');
+});
+
+// Roadmap #115: during a deploy every page says so, in both languages, pages already open learn it, and a form sent while
+// the site restarts stays on the page with what was typed. Last, since the notice is on for the whole site.
+const deployOwner = { email: `e2e-check-deploy-${suffix}@example.com` };
+const deployHire = { name: 'Ida Gagnon', email: `e2e-check-deploy-emp-${suffix}@example.com` };
+step('Update in progress: the banner in both languages, and a signature kept during the restart', async () => {
+  const texts = {
+    en: 'Update in progress: the site will be unavailable for about a minute.',
+    fr: 'Mise à jour en cours\u00a0: le site sera indisponible environ une minute.',
+  };
+  deployOwner.context = await newContext();
+  await setUpBusiness(await signIn(deployOwner, 'en'), `E2E check deploy ${suffix}`);
+  const own = await open(deployOwner.context, '/en/app/ownpolicy');
+  await own.fill('#TitleEn', 'Keys');
+  await own.fill('#BodyEn', '## Keys\nKeys go back in the box.');
+  await submit(own, '#own-policy-form button[type=submit]');
+  const staff = await open(deployOwner.context, '/en/app/employees');
+  await staff.fill('form[action*="handler=Add"] #FullName', deployHire.name);
+  await staff.fill('form[action*="handler=Add"] #Email', deployHire.email);
+  await submit(staff, 'form[action*="handler=Add"] button[type=submit]');
+  const asked = Date.now();
+  await sendForSignature(deployOwner.context, 'en', await addedId(staff, deployHire.name));
+  const link = linkIn(await mailTo(deployHire.email, asked, /\/en\/sign\//), '/en/sign/');
+
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 360, height: 740 } });
+  const noScript = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, javaScriptEnabled: false });
+  const state = async () => (await (await phone.request.get('/deploy-status')).json()).active;
+  const until = async wanted => {   // the app reads the database at most every 15 seconds
+    for (let i = 0; i < 25 && await state() !== wanted; i++) await sleep(1000);
+    check(await state() === wanted, `the site does not say that the update is ${wanted ? 'in progress' : 'over'}`);
+  };
+  try {
+    // A page opened before the deploy; its clock is moved forward instead of waiting for the next check.
+    const early = await phone.newPage();
+    lastPage = early;
+    await early.clock.install();
+    await early.goto('/fr');
+    check(await early.locator('[data-deploy-text]').isHidden(), 'the banner shows with no update in progress');
+
+    deploySql('EXEC ops.DeployNotice_Start');
+    await until(true);
+    await early.clock.fastForward(50000);
+    await early.locator('[data-deploy-text]').waitFor({ state: 'visible', timeout: 5000 });
+    check(await early.locator('#deploy-banner[role=status]').count() === 1, 'the banner is not announced to screen readers');
+
+    // Public, signing and signed-in pages, from the server, on a phone, never kept by the browser.
+    const page = await phone.newPage();
+    lastPage = page;
+    for (const language of ['en', 'fr']) {
+      for (const url of [`/${language}`, link.replace('/en/sign/', `/${language}/sign/`), `/${language}/account/signin`]) {
+        const response = await page.goto(url, { waitUntil: 'load' });
+        check((await response.text()).replaceAll('&#xA0;', '\u00a0').includes(texts[language]), `the server does not send the ${language} banner on ${url}`);
+        check((response.headers()['cache-control'] ?? '').includes('no-store'), `the browser may keep ${url} with its banner`);
+        check((await page.locator('[data-deploy-text]').innerText()) === texts[language], `the banner is wrong on ${url}`);
+        check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${url} scrolls sideways with the banner`);
+      }
+      await shot(page, `deploy-banner-${language}`);
+      const app = await open(deployOwner.context, `/${language}/app`);
+      check((await app.locator('[data-deploy-text]').innerText()) === texts[language], `no ${language} banner in the app`);
+    }
+
+    // The employee signs during the restart: kept on the page, then sent once, even with a double click.
+    await page.goto(link, { waitUntil: 'load' });
+    await page.check('input[type=checkbox][name=Confirmed]');
+    await page.fill('input[name=TypedName]', deployHire.name);
+    await whileRestarting(page, 'main form button[type=submit]');
+    await shot(page, 'deploy-form-kept');
+    check(await page.inputValue('input[name=TypedName]') === deployHire.name && await page.isChecked('input[name=Confirmed]'), 'what was typed on the signing page is lost');
+    check(!(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]))).includes(deployHire.name), 'the name typed is kept in the browser');
+    await page.locator('[data-deploy-back]').waitFor({ state: 'visible', timeout: 15000 });   // it says when the site is back
+    let posts = 0;
+    page.on('request', request => { if (request.method() === 'POST') posts++; });
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.evaluate(() => {
+      const retry = document.querySelector('[data-deploy-retry]');
+      retry.click();
+      retry.click();
+    })]);
+    check(posts === 1, `the signature was sent ${posts} times`);
+    check(await page.locator('[data-just-signed], [data-all-signed]').count() >= 1, 'the signature is not confirmed after trying again');
+
+    // Without script: the banner, and a form that works as always.
+    const plain = await noScript.newPage();
+    lastPage = plain;
+    await plain.goto('/fr/account/signin');
+    check((await plain.locator('[data-deploy-text]').innerText()) === texts.fr, 'no banner without script');
+    await plain.fill('input[name=Email]', deployHire.email);
+    await submit(plain, 'main form button[type=submit]');
+    check(plain.url().includes('/account/verify'), `without script, the form went to ${plain.url()}`);
+
+    // Over: the open page and new pages drop the banner.
+    deploySql('EXEC ops.DeployNotice_Clear');
+    await until(false);
+    lastPage = early;
+    await early.clock.fastForward(50000);
+    await early.locator('[data-deploy-text]').waitFor({ state: 'hidden', timeout: 5000 });
+    await page.goto('/en', { waitUntil: 'load' });
+    check(await page.locator('[data-deploy-text]').isHidden(), 'the banner still shows after the update');
+  } finally {
+    deploySql('EXEC ops.DeployNotice_Clear');
+    await phone.close();
+    await noScript.close();
+  }
 });
 
 // --- Run ---

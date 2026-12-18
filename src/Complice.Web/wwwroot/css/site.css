@@ -924,6 +924,30 @@ main li + li {
 .check-box { display: inline-block; width: 1em; height: 1em; border: 1px solid #333; margin-right: .4em; vertical-align: -0.1em; }
 .complaint-form h2 { font-size: 1.05rem; margin-top: 1.25rem; }
 
+/* "Update in progress" during a deploy (roadmap #115): a line at the top of the sticky header, so it stays in view, and
+   a message at the bottom when a form was kept on the page because the site is restarting. */
+.deploy-banner {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  font-weight: 600;
+}
+.deploy-banner p { border-bottom: 1px solid var(--warning-line); }
+.deploy-wait {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1080;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  border: 1px solid var(--warning-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
 /* Pilot programme banner (roadmap #58): one quiet line above the menu on public pages, closed for good with its
    button. Ink on the soft tint >= 13:1; the brand link on it 5.3:1 (both provinces). page.js removes [hidden]. */
 .pilot-banner {

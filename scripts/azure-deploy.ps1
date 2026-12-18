@@ -11,6 +11,8 @@
      firewall for the publish only, then removed. The time just before the publish is printed: it is the point to
      restore to with scripts/azure-restore-drill.ps1 -PointInTime if the new schema goes wrong.
   4. Gives the web app's managed identity access to the database (role AppExecutor: run procedures only).
+     Then every page announces the update (roadmap #115), at least a minute before the restart; the new app ends the
+     announcement once healthy. -Rollback does not announce: it goes back at once and never opens the SQL firewall.
   5. Publishes the web app (Release), keeps a copy of the package in %LOCALAPPDATA%\Complice\deploys (last 10),
      deploys it and waits for /health to answer Healthy.
 
@@ -130,6 +132,7 @@ WHERE u.name = N'$($n.WebApp)' AND r.name <> N'AppExecutor';
 "@
     $extra = Invoke-SqlWithToken $sqlHost $n.Database $token $grant
     if ($extra.Rows.Count -gt 0) { Write-Warning "The web app's database user is also in: $(($extra.Rows | ForEach-Object RoleName) -join ', '). Remove it: it should only be in AppExecutor." }
+    $notice = Start-DeployNotice $sqlHost $n.Database $token
 }
 finally {
     Close-SqlFirewallForMe $n.SqlServer $rg $rule
@@ -157,6 +160,7 @@ try {
 finally { $archive.Dispose() }
 Get-ChildItem $deploys -Filter *.zip | Sort-Object Name -Descending | Select-Object -Skip 10 | Remove-Item -Force
 
+Wait-DeployNotice $notice
 Publish-Zip $zip
 Wait-Healthy $url
 

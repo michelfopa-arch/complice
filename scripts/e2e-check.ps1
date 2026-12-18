@@ -37,6 +37,10 @@ Install-BrowserTools
 if (-not $SkipBuild) { Build-TestApp $root }
 Remove-TestData $Server $Database $business 'e2e-check-'   # what a crashed run left
 
+# The path of the update banner (roadmap #115) raises and ends the notice with sqlcmd, as a deploy does.
+$env:COMPLICE_CHECK_SERVER = $Server
+$env:COMPLICE_CHECK_DATABASE = $Database
+
 $app = $null
 $preview = $null
 $exit = 1
@@ -66,6 +70,7 @@ try {
     finally { Pop-Location }
 }
 finally {
+    Remove-Item env:COMPLICE_CHECK_SERVER, env:COMPLICE_CHECK_DATABASE -ErrorAction SilentlyContinue
     Stop-TestApp $preview
     Stop-TestApp $app
     Remove-TestData $Server $Database $business 'e2e-check-'

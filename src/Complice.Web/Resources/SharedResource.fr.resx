@@ -5504,6 +5504,21 @@
   <data name="PilotBannerLink" xml:space="preserve">
     <value>Proposer votre entreprise</value>
   </data>
+  <data name="DeployBannerText" xml:space="preserve">
+    <value>Mise à jour en cours : le site sera indisponible environ une minute.</value>
+  </data>
+  <data name="DeployFormNotSent" xml:space="preserve">
+    <value>Le site ne répond pas en ce moment; rien n&apos;a été envoyé. Ce que vous avez saisi est toujours là : restez sur cette page et réessayez dans environ une minute.</value>
+  </data>
+  <data name="DeployFormSiteBack" xml:space="preserve">
+    <value>Le site est de retour. Ce que vous avez saisi est toujours là : vous pouvez l&apos;envoyer maintenant.</value>
+  </data>
+  <data name="DeployFormRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="DeployFormClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
   <data name="PilotBannerClose" xml:space="preserve">
     <value>Fermer le message du programme pilote</value>
   </data>

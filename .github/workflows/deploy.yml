@@ -15,6 +15,9 @@
 # Steps (as scripts/azure-deploy.ps1 does from a laptop): build the DACPAC and the web app package; sign in; let this
 # runner through the SQL firewall for the publish only (the rule is always removed); publish the database without
 # test data, never dropping data, users, role members or permissions; deploy the package; wait for /health = Healthy.
+# Between the publish and the new package, every page announces the update for about a minute (roadmap #115): the notice
+# is raised while the SQL firewall is open for the publish, and the newly started app ends it once healthy (also after a
+# rollback), so the firewall is never opened a second time. It expires after 15 minutes and never fails a deploy.
 # If the new package does not come up, the package of the last successful deploy is deployed again (it is kept as
 # this workflow's artifact "webapp-package", 90 days). The database is not rolled back: the schema only grows, and
 # the restore point printed by the database step is the time to restore to (scripts/azure-restore-drill.ps1).
@@ -197,6 +200,21 @@ jobs:
           Write-Host "Restore point before this publish (UTC): $restorePoint"
           "### Database published`n`nRestore point before this publish (UTC): $restorePoint" | Add-Content -Path $env:GITHUB_STEP_SUMMARY
 
+      # After the publish, which creates the procedure the first time, and before the firewall closes again.
+      - name: Announce the update on every page
+        id: notice
+        if: steps.newest.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          . ./scripts/azure/AzureNames.ps1
+          . ./scripts/azure/AzureSql.ps1
+          $token = Get-SqlAccessToken
+          Write-Host "::add-mask::$token"
+          $raised = Start-DeployNotice '${{ steps.names.outputs.sqlserver }}.database.windows.net' '${{ steps.names.outputs.database }}' $token
+          if ($raised) { "raised=$($raised.ToUnixTimeSeconds())" | Add-Content -Path $env:GITHUB_OUTPUT }
+
       # A fresh sign-in, so the rule is removed even when the first one's tokens have run out.
       - name: Sign in to Azure again (firewall clean-up)
         if: always() && steps.firewall.outputs.rule != ''
@@ -213,6 +231,15 @@ jobs:
           az sql server firewall-rule delete --server '${{ steps.names.outputs.sqlserver }}' --resource-group '${{ steps.names.outputs.rg }}' --name '${{ steps.firewall.outputs.rule }}' --only-show-errors
           $left = az sql server firewall-rule list --server '${{ steps.names.outputs.sqlserver }}' --resource-group '${{ steps.names.outputs.rg }}' --query "[?name=='${{ steps.firewall.outputs.rule }}'] | length(@)" -o tsv
           if ($left -ne '0') { throw "The firewall rule ${{ steps.firewall.outputs.rule }} is still there: remove it in the Azure portal (SQL server > Networking)." }
+
+      - name: Leave people a minute to finish what they are doing
+        if: steps.newest.outputs.skip != 'true' && steps.notice.outputs.raised != ''
+        continue-on-error: true
+        run: |
+          # The firewall clean-up since the announcement counts in the minute.
+          left=$(( 60 - ( $(date +%s) - ${{ steps.notice.outputs.raised }} ) ))
+          if [ "$left" -gt 60 ]; then left=60; fi
+          if [ "$left" -gt 0 ]; then echo "Waiting $left s."; sleep "$left"; fi
 
       - name: Deploy the web app
         id: deploy
