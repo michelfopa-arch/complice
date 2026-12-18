@@ -24,9 +24,29 @@ param(
     [switch]$FirstLaptop,        # this laptop creates the OneDrive folder (the other one has not switched yet)
     [switch]$WaitForVSCode,      # run hidden: wait until VS Code is closed (and, unless -FirstLaptop, until OneDrive
                                  # has brought the other laptop's folder), then switch; see Start-OneDriveSwitch below
+    [switch]$Schedule,           # register a Windows task that tries every 5 minutes until the switch is done
+    [switch]$FromTask,           # set by that task: quiet when VS Code is open, and the task removes itself when done
     [switch]$SkipProcessCheck    # tests only
 )
 $ErrorActionPreference = 'Stop'
+$taskName = 'Complice OneDrive switch'
+
+if ($Schedule) {
+    # A process started from a Claude Code session may end with VS Code; a scheduled task does not.
+    $arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -FromTask" + $(if ($FirstLaptop) { ' -FirstLaptop' } else { '' })
+    $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $arguments
+    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 14)
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Force | Out-Null
+    Write-Host "Scheduled '$taskName': the switch happens within 5 minutes after VS Code is closed." -ForegroundColor Green
+    exit 0
+}
+if ($FromTask) {
+    New-Item -ItemType Directory -Force -Path $BackupRoot | Out-Null
+    $busyNow = -not $SkipProcessCheck -and [bool](Get-Process -Name 'Code', 'claude' -ErrorAction SilentlyContinue)
+    if ($busyNow -or (-not $FirstLaptop -and -not (Test-Path (Join-Path $Root 'claude-history')))) { exit 0 }   # try again in 5 minutes
+    Start-Transcript -Path (Join-Path $BackupRoot 'onedrive-sync.log') -Append | Out-Null
+}
 
 function Test-Busy { -not $SkipProcessCheck -and [bool](Get-Process -Name 'Code', 'claude' -ErrorAction SilentlyContinue) }
 
@@ -105,4 +125,5 @@ Details: docs\SETUP.md, section "Two laptops".
 }
 if (Test-Path $backup) { Write-Host "Backup of the old local folders: $backup" }
 Write-Host "`nDone. Open VS Code again; this laptop now uses OneDrive\Sync\Complice." -ForegroundColor Green
-if ($WaitForVSCode) { Stop-Transcript | Out-Null }
+if ($FromTask) { Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue }
+if ($WaitForVSCode -or $FromTask) { Stop-Transcript | Out-Null }

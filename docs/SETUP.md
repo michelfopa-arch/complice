@@ -139,9 +139,9 @@ picks up exactly where the other stopped.
   3. On the other laptop: open VS Code on `C:\git\Complice`. Claude starts every session with `git pull`.
 - **Never have VS Code open on both laptops at the same time:** both would write the same history and OneDrive would
   keep two copies ("conflict").
-- **Setting up a laptop:** type **laptop** in Claude Code. `scripts\setup-laptop.ps1` starts a hidden helper that waits
+- **Setting up a laptop:** type **laptop** in Claude Code. `scripts\setup-laptop.ps1` registers a Windows task ("Complice OneDrive switch", every 5 minutes) that waits
   for VS Code to close (and for OneDrive to bring the other laptop's folder), then switches that laptop to OneDrive by
-  itself. Nothing to do but close VS Code once. The old local folders are kept under `%USERPROFILE%\Complice-backups`;
+  itself and removes the task. Nothing to do but close VS Code once. The old local folders are kept under `%USERPROFILE%\Complice-backups`;
   the log is `%USERPROFILE%\Complice-backups\onedrive-sync.log`.
 - **Agents, the release check and the local databases** run on one laptop at a time; each laptop has its own SQL
   Server databases (`db-publish.ps1` rebuilds them from git).

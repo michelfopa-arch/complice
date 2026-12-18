@@ -109,14 +109,13 @@ if ($Transfer) {
 
 Write-Step "7. History, memory and docs\private shared through OneDrive"
 # Both laptops read and write OneDrive\Sync\Complice (scripts\onedrive-sync.ps1). The folders can only move while VS Code
-# is closed, so a hidden helper waits for that (and for OneDrive to bring the folder from the other laptop) and switches.
+# is closed, so a scheduled task waits for that (and for OneDrive to bring the folder from the other laptop) and switches.
 $history = Join-Path $env:USERPROFILE ".claude\projects\c--git-Complice"
 if ((Get-Item $history -Force -ErrorAction SilentlyContinue).LinkType -eq 'Junction') {
     Write-Host "Already shared through OneDrive." -ForegroundColor Green
 }
 else {
-    Start-Process powershell -WindowStyle Hidden -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-        (Join-Path $Root "scripts\onedrive-sync.ps1"), '-WaitForVSCode')
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root "scripts\onedrive-sync.ps1") -Schedule
     Write-Host "The switch to OneDrive happens by itself the next time VS Code is closed (log: ~\Complice-backups\onedrive-sync.log)." -ForegroundColor Green
 }
 
