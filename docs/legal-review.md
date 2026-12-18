@@ -3,6 +3,21 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-18 quality round 10: to read (one new public PDF, no new legal statement)
+
+- New public PDF on the Ontario home and pilot pages (QT18-07), first in the samples list as in Québec: the workplace
+  harassment policy as adopted by the fictional "Sample Hardware Ltd." (src/Complice.Web/wwwroot/samples/on/
+  harassment-policy-sample.pdf), printed by the browser from the app (scripts/make-samples.ps1). Its words are the
+  Ontario template 2026.4 as it is today; nothing was written for it, and "Complice" does not appear in it (a test reads
+  the PDF). The Ontario certificate and binder samples were made again in the same run, so the three files show the same
+  business and dates. Same point to read as the #91 entry below: that it does not read as a model approved for a real
+  business. Link text unchanged (`Sample_policy`, "The harassment policy as adopted (PDF)").
+- New interface texts, none of them a legal statement: `SamePersonAsAbove` ("Same person as above" / « Même personne
+  que ci-dessus », copies the complaints person into "Adopted by"; the owner still decides who adopts),
+  `SignaturesRecentUnchecked` (the 24-hour rule of our own sending, moved above the list). `SendAllConfirmHint` lost its
+  24-hour sentence; `PersonEmailedRecently` (FR) is now « lien envoyé par courriel le {0} ». User guide step
+  `UgDashboardStep3` now says "See who has not signed" opens "Who has not signed".
+
 ## 2026-12-18 guide batch 5: legal check done (4 guides), closed except one item to watch
 
 Files: src/Complice.Core/Guides/Content/{quebec-proof-staff-signed-policies, ontario-proof-staff-received-policies,

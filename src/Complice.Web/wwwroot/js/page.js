@@ -85,6 +85,36 @@ document.querySelectorAll(".one-of").forEach(group => {
     update();
 });
 
+// QT18-04: "Same person as above" copies the complaints person's name and job title into "Adopted by" without a
+// round trip (data-same-as-above: "fromId>toId" pairs). Without JavaScript the button posts a preview that copies them.
+document.querySelectorAll("[data-same-as-above]").forEach(button => {
+    button.addEventListener("click", event => {
+        event.preventDefault();
+        button.dataset.sameAsAbove.split(" ").forEach(pair => {
+            const [from, to] = pair.split(">").map(id => document.getElementById(id));
+            if (!from || !to) return;
+            to.value = from.value;
+            to.dispatchEvent(new Event("input", { bubbles: true }));
+            const details = to.closest("details");
+            if (details && to.value.trim()) details.open = true;
+        });
+    });
+});
+
+// QT18-06: "Send to the people ticked" is the page's main button only while a box is ticked.
+document.querySelectorAll("[data-send-ticked]").forEach(button => {
+    const form = button.closest("form");
+    const boxes = [...document.querySelectorAll(`input[type=checkbox][form="${form?.id}"]`)];
+    const update = () => {
+        const any = boxes.some(b => b.checked);
+        button.classList.toggle("bg-brand", any);
+        button.classList.toggle("text-white", any);
+        button.classList.toggle("btn-outline-secondary", !any);
+        button.dataset.sendTicked = any ? "primary" : "secondary";
+    };
+    boxes.forEach(b => b.addEventListener("change", update));
+});
+
 // QA-012: Escape closes the open phone menu and puts the focus back on its "Menu" button.
 document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;

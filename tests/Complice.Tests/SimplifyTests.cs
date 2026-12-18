@@ -213,7 +213,7 @@ public class SimplifyTests
         Assert.Equal("Commencez ici", French["PolicyStartHere"]);
     }
 
-    /// <summary>Change 8: no "Remind" before a link was emailed, the 24-hour rule said once (under the button), and the
+    /// <summary>Change 8: no "Remind" before a link was emailed, the 24-hour rule said once (above the list since QT18-05), and the
     /// back link goes to the dashboard when the checklist led here.</summary>
     [Fact]
     public void Change8_the_signatures_page_has_no_small_doubts()
@@ -222,7 +222,7 @@ public class SimplifyTests
         Assert.True(page.IndexOf("@if (person.LastEmailedUtc is not null)", StringComparison.Ordinal) < System.Text.RegularExpressions.Regex.Match(page, @"data-remind\s").Index);
         Assert.DoesNotContain("SignaturesByEmailHint", page);
         Assert.DoesNotContain("24", English["SignaturesByPersonIntro"]);
-        Assert.Contains("24 hours", English["SendAllConfirmHint"]);
+        Assert.Contains("24 hours", English["SignaturesRecentUnchecked"]);   // QT18-05: above the list, no longer under the button
         Assert.Contains("data-back-dashboard", page);
         Assert.Contains("asp-route-from=\"dashboard\"", Web("Pages", "App", "_Checklist.cshtml"));
     }

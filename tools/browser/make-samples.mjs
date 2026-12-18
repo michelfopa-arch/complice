@@ -8,7 +8,7 @@
 // Hardware Ltd." in Ontario, in English), adds a small team with invented names and example.ca addresses, adopts the
 // policies, sends them for signature, has one person sign from the email link on a phone, records one signature on
 // paper, leaves one person still to sign, records a training and a poster, then downloads what the app produces:
-// the proof binder, the signature certificates and (Québec) the adopted harassment policy, printed by the browser as
+// the proof binder, the signature certificates and the adopted harassment policy (QT18-07: both provinces), printed by the browser as
 // the page's Print button does. Nothing here is a real business, person, address or telephone number.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
@@ -65,7 +65,7 @@ const samples = [
     ],
     answers: { alternate_name: 'Jordan Sample', alternate_title: 'Owner' },
     location: 'Staff room, by the time clock',
-    files: { binder: 'on/proof-binder-sample.pdf', certificate: 'on/signature-certificate-sample.pdf' },
+    files: { binder: 'on/proof-binder-sample.pdf', certificate: 'on/signature-certificate-sample.pdf', policy: 'on/harassment-policy-sample.pdf' },
   },
 ];
 
@@ -280,13 +280,15 @@ for (const sample of samples) {
   await submit(page, `${posterForm} button[type=submit]`);
   console.log('  poster recorded');
 
-  // What the app produces: the certificate of the signature from the link, the binder, and (Québec) the policy.
+  // What the app produces: the certificate of the signature from the link, the binder, and the adopted policy.
   await go(page, L('/app/policydocument/harassment_policy'));
   const certificate = await page.locator(`#employee-${signer.employeeId} [data-certificate]`).first().getAttribute('href');
   await save(page, new URL(certificate, base).href, sample.files.certificate);
   await save(page, L('/app/binder'), sample.files.binder);
   if (sample.files.policy) {
     await page.emulateMedia({ media: 'print' });
+    // The PDF's title is the page's: without the site name, so the document never names the product (QT18-07).
+    await page.evaluate(() => { document.title = document.title.replace(/\s*·\s*Complice.*$/, ''); });
     const file = path.join(outFolder, sample.files.policy);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     await page.pdf({ path: file, format: 'Letter', printBackground: true, margin: { top: '0.6in', bottom: '0.6in', left: '0.6in', right: '0.6in' } });

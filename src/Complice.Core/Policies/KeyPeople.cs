@@ -138,6 +138,45 @@ public sealed class KeyPeopleData(SqlConnectionFactory connections)
     }
 }
 
+/// <summary>
+/// QT18-04: "Same person as above" on a policy form. In a small business the person who receives complaints is often
+/// the one who adopts the policy: one tap copies the name and job title typed for the complaints person (above) into
+/// the "Adopted by" blanks. Only for a form where the complaints person's name comes before the signer's name.
+/// </summary>
+public static class SamePersonAsAbove
+{
+    /// <summary>The form keys to copy, from the complaints person to the signer. Empty when the form has no such pair.</summary>
+    public static IReadOnlyList<(string From, string To)> KeyPairs(IReadOnlyList<TemplateField> fields)
+    {
+        int Index(TemplateField field) => fields.ToList().IndexOf(field);
+        var pairs = new List<(string, string)>();
+        var hasName = false;
+        foreach (var to in fields.Where(f => f.KeyPersonRole == KeyPersonRoles.Signer))
+        {
+            var from = fields.FirstOrDefault(f => f.KeyPersonRole == KeyPersonRoles.Complaints && f.KeyPersonPart == to.KeyPersonPart);
+            if (from is null || Index(from) > Index(to)) continue;
+            hasName |= to.KeyPersonPart == KeyPersonParts.Name;
+            if (to.IsTranslatable)
+                pairs.AddRange(PolicyValues.Languages.Select(language =>
+                    (from.IsTranslatable ? PolicyValues.Key(from.FieldCode, language) : from.FieldCode, PolicyValues.Key(to.FieldCode, language))));
+            else pairs.Add((from.IsTranslatable ? PolicyValues.Key(from.FieldCode, "en") : from.FieldCode, to.FieldCode));
+        }
+        return hasName ? pairs : [];
+    }
+
+    /// <summary>The blank that shows the "Same person as above" button: the signer's name. Null when the form has none.</summary>
+    public static string? ButtonField(IReadOnlyList<TemplateField> fields) =>
+        KeyPairs(fields).Count == 0 ? null
+            : fields.First(f => f.KeyPersonRole == KeyPersonRoles.Signer && f.KeyPersonPart == KeyPersonParts.Name).FieldCode;
+
+    /// <summary>Copies the complaints person's answers into the signer's blanks (the button without JavaScript).</summary>
+    public static void Copy(IReadOnlyList<TemplateField> fields, IDictionary<string, string?> values)
+    {
+        foreach (var (from, to) in KeyPairs(fields))
+            values[to] = values.TryGetValue(from, out var value) ? value : null;
+    }
+}
+
 /// <summary>The answers a policy form opens with, and which ones came from key people (roadmap #87).</summary>
 /// <param name="FromKeyPeople">Field codes filled from key people (saved or suggested).</param>
 /// <param name="FromList">Field codes of a position picked from the list: both languages are filled.</param>
