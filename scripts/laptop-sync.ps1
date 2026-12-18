@@ -73,10 +73,23 @@ if (-not $Cloud) {
 
 # Newer wins, both ways. /XO skips older files; /FFT compares times within 2 seconds (the Google Drive disk is FAT32),
 # so a file just copied is not copied back; nothing is deleted (no /MIR, no /PURGE).
-function Copy-Newer([string]$from, [string]$to) {
+# A conversation Claude Code is writing right now is open for writing: robocopy cannot read it (error 32), and it
+# changes every few seconds (one is over 150 MB), so copying it every 5 minutes would only re-upload it. Such files
+# are skipped while open and copied by the first run after they close (when VS Code closes, before a switch).
+function Get-InUse([string]$folder) {
+    if (-not (Test-Path $folder)) { return @() }
+    $since = (Get-Date).AddHours(-12)
+    foreach ($file in Get-ChildItem $folder -Recurse -File -Filter *.jsonl -ErrorAction SilentlyContinue | Where-Object LastWriteTime -gt $since) {
+        try { $stream = [IO.File]::Open($file.FullName, 'Open', 'Read', 'None'); $stream.Close() }
+        catch { $file.Name }
+    }
+}
+
+function Copy-Newer([string]$from, [string]$to, [string[]]$skip) {
     if (-not (Test-Path $from)) { return 0 }
     New-Item -ItemType Directory -Force -Path $to | Out-Null
-    $out = robocopy $from $to /E /XO /FFT /XJ /R:1 /W:2 /NDL /NJH /NJS /NP /XF desktop.ini
+    $exclude = @('desktop.ini') + @($skip)
+    $out = robocopy $from $to /E /XO /FFT /XJ /R:1 /W:2 /NDL /NJH /NJS /NP /XF @exclude
     if ($LASTEXITCODE -ge 8) { Write-Log "Some files could not be copied from $from (robocopy $LASTEXITCODE); tried again next time." }
     return @($out | Where-Object { $_ -match '\S' }).Count
 }
@@ -86,10 +99,12 @@ $pairs = @(
     @{ Local = (Join-Path $Repo 'docs\private'); Shared = (Join-Path $Cloud 'docs-private') }
 )
 $received = 0; $sent = 0
+$inUse = @(Get-InUse $History | Select-Object -Unique)
 foreach ($pair in $pairs) {
-    $received += Copy-Newer $pair.Shared $pair.Local
-    $sent += Copy-Newer $pair.Local $pair.Shared
+    $received += Copy-Newer $pair.Shared $pair.Local $inUse
+    $sent += Copy-Newer $pair.Local $pair.Shared $inUse
 }
+if ($inUse.Count) { Write-Log "Skipped $($inUse.Count) conversation file(s) open in Claude Code; copied once closed." }
 Set-Content -Path (Join-Path $Cloud "last-sync-$env:COMPUTERNAME.txt") -Encoding utf8 -Value "$env:COMPUTERNAME synced at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz')"
 
 $readme = Join-Path $Cloud 'START-HERE.txt'
