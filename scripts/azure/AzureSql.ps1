@@ -29,6 +29,26 @@ function Get-SqlAccessToken {
     return Invoke-AzChecked account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
 }
 
+# Raises the "update in progress" notice on every page (roadmap #115, ops.DeployNotice_Start), so people get about a
+# minute's warning before the restart. Call it while the SQL firewall is open, after the schema publish (the first
+# deploy creates the procedure). The newly started app ends the notice itself; it also expires after 15 minutes.
+# Never fails a deploy: returns the time it was raised, or nothing with a warning.
+function Start-DeployNotice([string]$ServerHost, [string]$Database, [string]$Token) {
+    try {
+        Invoke-SqlWithToken $ServerHost $Database $Token 'EXEC ops.DeployNotice_Start' | Out-Null
+        Write-Host 'The pages now say that an update is in progress.'
+        return [DateTimeOffset]::UtcNow
+    }
+    catch { Write-Warning "The pages do not announce this update: $($_.Exception.Message)" }
+}
+
+# Waits until the notice has been up for a minute: builds and clean-up done since then count.
+function Wait-DeployNotice($RaisedAt) {
+    if (-not $RaisedAt) { return }
+    $left = [math]::Ceiling(60 - ([DateTimeOffset]::UtcNow - $RaisedAt).TotalSeconds)
+    if ($left -gt 0) { Write-Host "Waiting $left s so people can finish what they are doing..."; Start-Sleep -Seconds ([math]::Min($left, 60)) }
+}
+
 # Runs SQL with the token and returns the rows of the first result set (empty for statements without one).
 function Invoke-SqlWithToken([string]$ServerHost, [string]$Database, [string]$Token, [string]$Sql) {
     $connection = New-Object System.Data.SqlClient.SqlConnection("Server=tcp:$ServerHost,1433;Database=$Database;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60")

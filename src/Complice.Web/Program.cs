@@ -65,6 +65,8 @@ builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddSingleton<Complice.Web.Signing.SigningRequests>();
 builder.Services.AddHostedService<NewsletterWorker>();
 builder.Services.AddHostedService<RetentionWorker>();
+// The "update in progress" banner during a deploy, ended by the newly started app (roadmap item 115).
+builder.Services.AddHostedService<DeployNoticeWorker>();
 // The support agent (roadmap #80): off unless Support:Mailbox is set.
 builder.Services.AddHostedService<SupportWorker>();
 
@@ -283,6 +285,8 @@ app.Use(async (context, next) =>
 });
 
 app.UseRateLimiter();
+// Open pages ask whether an update is in progress (roadmap item 115): before sign-in, which it neither needs nor extends.
+app.Use(DeployStatus.HandleAsync);
 app.UseAuthentication();
 // A business's pages open only on its own province's site (AD-5); the other site shows where to continue.
 app.Use(Complice.Web.ProvinceSite.GuardAsync);

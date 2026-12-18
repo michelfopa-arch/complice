@@ -78,6 +78,11 @@ rollback from the laptop.
   `webapp-package`, kept 90 days) is deployed again and the run fails. The database is not rolled back; the run's
   summary shows the restore point. Deploys never overlap (concurrency group `deploy-production`) and run in the
   GitHub environment `production`, where an approval rule can be added.
+- **The update banner** (roadmap #115): after the database publish, while the SQL firewall is still open, the deploy runs
+  `ops.DeployNotice_Start`; every page then says the site will be unavailable for about a minute, and the deploy waits
+  until a minute has passed. The newly started app ends the notice about 25 seconds after its start, once healthy (also
+  after a rollback); otherwise it expires after 15 minutes. A failure here is a warning in the run, never a failed
+  deploy. To end it by hand: `EXEC ops.DeployNotice_Clear`.
 - **Its rights** (`complice-github-deploy`): Website Contributor on the web app, the custom role
   "Complice SQL firewall (deploy)" on the SQL server, and `db_owner` in the database (a DACPAC publish changes the
   schema). It does not grant the web app's database access: that stays with provision and `azure-deploy.ps1`, and

@@ -79,6 +79,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<Complice.Core.Monitoring.MonitoringData>();
         services.AddSingleton(_ => new Complice.Core.Monitoring.UsageCounter());
         services.AddSingleton<Complice.Core.Monitoring.ErrorQueue>();
+        services.AddSingleton<Complice.Core.Deploys.DeployNotice>();
 
         var jurisdictions = configuration.GetSection(JurisdictionOptions.SectionName).Get<JurisdictionOptions>() ?? new();
         services.AddSingleton(jurisdictions);
