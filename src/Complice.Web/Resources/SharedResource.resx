@@ -6138,10 +6138,10 @@
     <value>[[HeardFromQuestion]] is asked once, after your first policy, and is optional.</value>
   </data>
   <data name="UgSetupStep5" xml:space="preserve">
-    <value>Click [[BusinessCreateButton]]. Your dashboard opens, with the obligations that match your answers.</value>
+    <value>Click [[BusinessCreateButton]]. The first policy to fill in and adopt opens; your list of obligations is on the dashboard.</value>
   </data>
   <data name="UgSetupNote1" xml:space="preserve">
-    <value>Something changed, such as more staff? On the dashboard, click [[EditBusinessLink]], change the answer and click [[BusinessSaveButton]]. Your list of obligations is updated right away.</value>
+    <value>Something changed, such as more staff? Click [[NavAccountMenu]], then [[NavBusinessProfile]] (on the dashboard, [[EditBusinessLink]] opens it too), change the answer and click [[BusinessSaveButton]]. Your list of obligations is updated right away.</value>
   </data>
   <data name="UgSetupNote2" xml:space="preserve">
     <value>On the same page, under [[LogoTitle]], you can add your logo: it is printed on your policies and sign-off sheets.</value>
@@ -6150,7 +6150,7 @@
     <value>If some of your staff work in another province, the first question tells you: for now, Complice covers businesses whose staff all work in one province.</value>
   </data>
   <data name="UgSetupNext" xml:space="preserve">
-    <value>Your dashboard shows what to do first.</value>
+    <value>The first policy then opens. The dashboard shows the other steps.</value>
   </data>
   <data name="UgSetupShot1" xml:space="preserve">
     <value>The set-up questions, each with why it is asked.</value>
@@ -6168,13 +6168,13 @@
     <value>Click [[NavDashboard]] in the menu at any time to come back to it.</value>
   </data>
   <data name="UgDashboardStep2" xml:space="preserve">
-    <value>Start with the list [[ChecklistTitle]]. Each step has its button, such as [[ChecklistGo_adopt]] or [[ChecklistGo_employees]]. Once the four steps are done, you can click [[ChecklistHide]].</value>
+    <value>Start with the list [[ChecklistTitle]]. Each step has its button: [[ChecklistGo_adopt]] opens the first policy to adopt, [[ChecklistGo_employees]] the staff page. The list goes away once the four steps are done; [[ChecklistHide]] hides it sooner.</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Read the three boxes: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[UnsignedTitle]]: each person and the policies they still have to sign, ready to show an inspector. It is also in the menu, under [[NavSignatures]].</value>
+    <value>Once the list is done or hidden, three boxes show: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[SignaturesByPersonTitle]], where [[UnsignedPrintLink]] lists each person and the policies they still have to sign, ready to show an inspector.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Below them is the list of obligations for your business. Each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
+    <value>Below is the list of obligations for your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Click an obligation to see what it asks, its official sources and what to do in Complice.</value>
@@ -6216,21 +6216,18 @@
     <value>Click [[NavEmployees]] in the menu.</value>
   </data>
   <data name="UgStaffStep2" xml:space="preserve">
-    <value>Under [[AddEmployeeTitle]], give the [[StartedOnLabel]]: a day to come, or within the last 30 days, makes the person a new hire. For someone already working here, an approximate date is fine.</value>
+    <value>Under [[AddEmployeeTitle]], type the [[FullNameLabel]] and the address under [[EmployeeEmailLabel]]: the signing link is sent there. The job title is optional. Choose the [[LanguageLabel]] the person reads and signs in.</value>
   </data>
   <data name="UgStaffStep3" xml:space="preserve">
-    <value>Type the [[FullNameLabel]] and the email address: it is needed to send signing links by email. Choose the [[LanguageLabel]] the person reads and signs in.</value>
+    <value>The [[StartedOnLabel]] tells who is a new hire: a day to come, or within the last 30 days. Complice then tracks what to give them, and by when. For someone already working here, an approximate date is fine, or leave it blank.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>For a new hire, enter the [[StartedOnLabel]]: Complice then tracks what to give them, and by when. For someone already working here, the date is optional and an approximate one is fine; they are not counted as a new hire.</value>
+    <value>Click [[AddButton]]. The person is added to the list below; nothing is emailed yet. Once a policy is adopted, the message offers [[ChecklistGo_sign]]: one click emails them their signing link. [[EmployeeAddedOpen]] opens their page, where [[EmployeePoliciesTitle]] shows each policy and when and how they signed it.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Click [[AddButton]]. The person is added to the list below and the form is ready for the next one; [[EmployeeAddedOpen]] opens their page. On a person's page, [[EmployeePoliciesTitle]] shows each policy and when and how they signed it.</value>
-  </data>
-  <data name="UgStaffStep6" xml:space="preserve">
     <value>On the staff page, click [[ImportLink]]. Choose your file and click [[ImportPreviewButton]].</value>
   </data>
-  <data name="UgStaffStep7" xml:space="preserve">
+  <data name="UgStaffStep6" xml:space="preserve">
     <value>Check who will be added, and who is skipped and why. Nothing is saved until you click [[ImportConfirm|2]].</value>
   </data>
   <data name="UgStaffNote1" xml:space="preserve">
@@ -6240,10 +6237,10 @@
     <value>No email address? Add the person anyway: they can sign from a link you text them, a QR code or on paper, as the page “Staff without email” of this guide shows.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
-    <value>Right after you add a new hire with an email address, the main button is [[ChecklistGo_sign]]: one email with a link to the employment standards poster (PDF) and a link to sign each policy. Sending it does not count as giving the poster: on their page, record how you gave it (printed, by email or by link) with one click.</value>
+    <value>Right after you add a new hire with an email address, the main button is [[ChecklistGo_sign]]: one email with a link to the employment standards poster (PDF) and a link to sign each policy. The same button is on their page, under [[NewHireTitle]]. Sending it does not count as giving the poster: on their page, record how you gave it (printed, by email or by link) with one click.</value>
   </data>
   <data name="UgStaffNote3__QC" xml:space="preserve">
-    <value>Right after you add a new hire with an email address, the main button is [[ChecklistGo_sign]]: one email with a link to the CNESST page on rights at work and a link to sign each policy.</value>
+    <value>Right after you add a new hire with an email address, the main button is [[ChecklistGo_sign]]: one email with a link to the CNESST page on rights at work and a link to sign each policy. The same button is on their page, under [[NewHireTitle]].</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
     <value>Once your policies are adopted, the button [[SendAllButton|3]] at the top of the staff page sends each person one email with one link for all the policies they have to sign.</value>
@@ -6255,7 +6252,7 @@
     <value>Next, name your key people once: every policy form is filled in from them.</value>
   </data>
   <data name="UgStaffShot1" xml:space="preserve">
-    <value>The form to add one person: already working here or a new hire.</value>
+    <value>The form to add one person: the first day of work tells who is a new hire.</value>
   </data>
   <data name="UgStaffShot2" xml:space="preserve">
     <value>The import check: who will be added and who is skipped.</value>
@@ -6315,7 +6312,7 @@
     <value>Adopting a policy fills a template with your answers and records its obligation as done.</value>
   </data>
   <data name="UgPolicyStep1" xml:space="preserve">
-    <value>Click [[NavDocumentsMenu]], then [[NavPolicies]] (on a phone, it is in the menu). Policies marked [[PolicyRequired]] come first.</value>
+    <value>Right after set-up, the first policy to fill in opens by itself. Later, click [[NavDocumentsMenu]], then [[NavPolicies]] (on a phone, it is in the menu). Policies marked [[PolicyRequired]] come first.</value>
   </data>
   <data name="UgPolicyStep2" xml:space="preserve">
     <value>Click [[PolicyFillIn]] next to a policy.</value>
@@ -6333,10 +6330,10 @@
     <value>Check the [[AdoptedOnLabel]], then click [[AdoptButton]].</value>
   </data>
   <data name="UgPolicyStep7" xml:space="preserve">
-    <value>The adopted policy opens. At the top, [[SendAllButton|3]] sends it to your staff to sign; the next pages of this guide show how. Click [[PrintButton]] to post it at work.</value>
+    <value>The adopted policy opens. No staff yet? Add the first person right there and click [[AddAndSendButton]]: the next page of this guide shows how. Otherwise, [[SendAllButton|3]] at the top sends it to your staff to sign. Click [[PrintButton]] to post it at work.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
-    <value>Version: each template has a version number, such as 2026.2. Your list of policies shows the version you adopted and when.</value>
+    <value>Version: each template has a version number, such as 2026.4. Your list of policies shows the version you adopted and when.</value>
   </data>
   <data name="UgPolicyNote2" xml:space="preserve">
     <value>Updated: a template's line [[PolicyWhatChanged|…]] says in a few words what its latest version changed.</value>
@@ -6369,22 +6366,22 @@
     <value>Each person gets one email with one personal link for all the policies they have to sign, and you keep the proof.</value>
   </data>
   <data name="UgSignaturesStep1" xml:space="preserve">
-    <value>Click [[SendAllButton|3]]. It is at the top of the list of policies, of each adopted policy and of the staff page. The page [[SignaturesByPersonTitle]] opens.</value>
+    <value>Your first policy is adopted and you have no staff yet? On the adopted policy, type the first person's [[FullNameLabel]] and the address under [[EmployeeEmailLabel]], choose the [[LanguageLabel]] and click [[AddAndSendButton]]: they are added and emailed their signing link in one step, and [[SignaturesByPersonTitle]] opens. Without an email address, the button says [[AddButton]] and nothing is sent.</value>
   </data>
   <data name="UgSignaturesStep2" xml:space="preserve">
-    <value>Under [[SignaturesByEmailTitle|3]], each line shows how many policies the person has to sign; [[PersonPoliciesSummary]] lists them.</value>
+    <value>For everyone else, click [[SendAllButton|3]]: it is at the top of the list of policies, of each adopted policy and of the staff page. [[NavSignatures]] in the menu opens the same page, [[SignaturesByPersonTitle]].</value>
   </data>
   <data name="UgSignaturesStep3" xml:space="preserve">
-    <value>Everyone is checked, except people emailed in the last 24 hours, so nobody gets the same email twice. Uncheck anyone you want to leave out, then click [[SendAllConfirm]].</value>
+    <value>Under [[SignaturesByEmailTitle|3]], each line shows how many policies the person has to sign; [[PersonPoliciesSummary]] lists them.</value>
   </data>
   <data name="UgSignaturesStep4" xml:space="preserve">
-    <value>Each person opens the link, reads each policy in their language, answers a few short questions if there are any, and clicks [[SignAndContinue]], then [[SignButton]] on the last one. They do not need an account.</value>
+    <value>Everyone is checked, except people emailed in the last 24 hours, so nobody gets the same email twice. Uncheck anyone you want to leave out, then click [[SendAllConfirm]].</value>
   </data>
   <data name="UgSignaturesStep5" xml:space="preserve">
-    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed and when they were last reminded. On each policy's page, each name shows [[SignatureReceived]] with the date, the time and how they signed, or [[NotSigned]].</value>
+    <value>Each person opens the link, reads each policy in their language, answers a few short questions if there are any, and clicks [[SignAndContinue]], then [[SignButton]] on the last one. They do not need an account.</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Someone has not signed yet? Complice reminds them by email 3 days and 7 days after your request, on weekdays, until everything is signed; you can turn this off on the business page under [[StaffRemindersTitle]]. To remind someone now, click [[PersonRemindButton]] beside their name: they get a new link, and the link emailed before stops working. A link works for 30 days; from an expired link, the person can ask for a new one. The weekly email also lists who still has policies to sign.</value>
+    <value>Someone has not signed yet? Complice reminds them by email 3 days and 7 days after your request, on weekdays, until everything is signed; you can turn this off under [[StaffRemindersTitle]], in [[NavAccountMenu]], [[NavBusinessProfile]]. To remind someone now, click [[PersonRemindButton]] beside their name: they get a new link, and the link emailed before stops working. A link works for 30 days; from an expired link, the person can ask for a new one. The weekly email also lists who still has policies to sign.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
     <value>Only one policy to send? On its page, under [[SignaturesTitle]], [[RequestSignaturesButton|4]] emails a link for that policy alone.</value>
@@ -6399,7 +6396,7 @@
     <value>Some people have no email address? The next page shows the other ways to sign.</value>
   </data>
   <data name="UgSignaturesShot1" xml:space="preserve">
-    <value>Signatures by person: one line per person, checked to get one email for all their policies.</value>
+    <value>On the policy just adopted: the first person added and sent their link in one step.</value>
   </data>
   <data name="UgNoEmailTitle" xml:space="preserve">
     <value>Staff without email: link, QR code or paper</value>
@@ -6411,7 +6408,7 @@
     <value>People without an email address sign all their policies from one link you text them or a QR code, or on paper with one sheet.</value>
   </data>
   <data name="UgNoEmailStep1" xml:space="preserve">
-    <value>Open [[SignaturesByPersonTitle]]: click [[SendAllButton|3]] at the top of the list of policies or of the staff page. People without email are under [[SignaturesNoEmailTitle|1]].</value>
+    <value>Click [[NavSignatures]] in the menu: [[SignaturesByPersonTitle]] opens. People without email are under [[SignaturesNoEmailTitle|1]].</value>
   </data>
   <data name="UgNoEmailStep2" xml:space="preserve">
     <value>By link: click [[PersonLinkButton|3]]. Click [[CopyButton]] and paste the link in a text message or WhatsApp, or let the person scan the QR code with their phone. They sign each policy in turn, as with an email link.</value>
@@ -6453,13 +6450,13 @@
     <value>At most once a week, an email tells you what is due, what is late and who has not signed.</value>
   </data>
   <data name="UgRemindersStep1" xml:space="preserve">
-    <value>The reminder is on from the start. On the dashboard, the box [[RemindersTitle]] shows [[RemindersOn]] or [[RemindersOff]].</value>
+    <value>The reminder is on from the start. On the dashboard, once the set-up list is done or hidden, the box [[RemindersTitle]] shows [[RemindersOn]] or [[RemindersOff]].</value>
   </data>
   <data name="UgRemindersStep2" xml:space="preserve">
     <value>There, the owner can click [[RemindersTurnOff]] or [[RemindersTurnOn]], for the whole business.</value>
   </data>
   <data name="UgRemindersStep3" xml:space="preserve">
-    <value>Each person can also turn their own reminder off or on: click [[NavAccount]], then see [[AccountRemindersLabel]] under [[AccountEmailsTitle]].</value>
+    <value>Each person can also turn their own reminder off or on: click [[NavAccountMenu]], then [[NavAccount]], and see [[AccountRemindersLabel]] under [[AccountEmailsTitle]].</value>
   </data>
   <data name="UgRemindersStep4" xml:space="preserve">
     <value>Click [[NavCalendar]] in the menu to see your review dates and the new rules coming. You can subscribe to it from your own calendar app.</value>
@@ -6516,7 +6513,7 @@
     <value>On an employee's page, [[EmployeeRecordTraining]] opens the form with that person already ticked.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
-    <value>Next, print your proof binder.</value>
+    <value>Next, record your posters.</value>
   </data>
   <data name="UgTrainingShot1" xml:space="preserve">
     <value>One training, with each person's status.</value>
@@ -6531,7 +6528,7 @@
     <value>The binder puts your proof in one PDF, to show during an inspection; the export gives you a copy of all your data.</value>
   </data>
   <data name="UgBinderStep1" xml:space="preserve">
-    <value>On the dashboard, under [[BinderDownload]], click [[BinderOpen]]. The PDF opens in a new tab.</value>
+    <value>Click [[NavDocumentsMenu]], then [[NavBinder]] (on a phone, it is in the menu), or on the dashboard, under [[BinderDownload]], click [[BinderOpen]]. The PDF opens.</value>
   </data>
   <data name="UgBinderStep2" xml:space="preserve">
     <value>Print it or save it. It shows where each obligation stands, the policies in force and who signed them, your training and your posters.</value>
@@ -6540,7 +6537,7 @@
     <value>Print a fresh copy after each change.</value>
   </data>
   <data name="UgBinderStep4" xml:space="preserve">
-    <value>To download everything, click [[NavAccount]], then under [[AccountExportTitle]], click [[AccountExportButton]]. You get a ZIP file with your records as spreadsheets (CSV), the text of your policies in English and French, and the files you uploaded.</value>
+    <value>To download everything, click [[NavAccountMenu]], then [[NavAccount]]; under [[AccountExportTitle]], click [[AccountExportButton]]. You get a ZIP file with your records as spreadsheets (CSV), the text of your policies in English and French, and the files you uploaded.</value>
   </data>
   <data name="UgBinderNote1" xml:space="preserve">
     <value>The binder is part of the paid plans and of the free trial.</value>
@@ -6570,10 +6567,10 @@
     <value>Click [[NavAccountMenu]], then [[NavBilling]] (the owner only; on a phone, it is in the menu). The page shows the days left in your trial and the plan for your business.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
-    <value>Under [[BillingIntervalLegend]], choose to pay monthly or yearly.</value>
+    <value>Tick the box to confirm that Complice gives information and tools, not legal advice, that it does not guarantee your business complies with the law, and that you accept the terms of use.</value>
   </data>
   <data name="UgBillingStep3" xml:space="preserve">
-    <value>Tick the box to confirm that Complice gives information and tools, not legal advice, and that you accept the terms of use. Then click [[BillingSubscribe|Essentials]].</value>
+    <value>Under [[BillingIntervalLegend]], choose to pay monthly or yearly, then click [[BillingSubscribe|Essentials]].</value>
   </data>
   <data name="UgBillingStep4" xml:space="preserve">
     <value>Pay on Stripe's secure page. You come back to Complice when it is done.</value>
@@ -6609,10 +6606,10 @@
     <value>Closing ends access right away; your business's records and files are deleted 30 days after closing.</value>
   </data>
   <data name="UgCloseStep1" xml:space="preserve">
-    <value>Download your data first: click [[NavAccount]], then [[AccountExportButton]] under [[AccountExportTitle]]. Closing cannot be undone.</value>
+    <value>Click [[NavAccountMenu]], then [[NavAccount]]. Under [[AccountCloseTitle]], download your proof first: [[AccountCloseBinderButton]] and [[AccountCloseZipButton]]. Closing cannot be undone.</value>
   </data>
   <data name="UgCloseStep2" xml:space="preserve">
-    <value>Under [[AccountCloseTitle]], type the business name exactly as shown, to confirm.</value>
+    <value>Then type the business name exactly as shown, to confirm.</value>
   </data>
   <data name="UgCloseStep3" xml:space="preserve">
     <value>Click [[AccountCloseButton]].</value>
@@ -6624,7 +6621,7 @@
     <value>If you have a subscription, it is cancelled at once. The month already started is not refunded.</value>
   </data>
   <data name="UgCloseNote3" xml:space="preserve">
-    <value>All records and files are deleted 30 days after closing. Until then, you can write to us for a copy.</value>
+    <value>All records and files are deleted 30 days after closing. Until then, the link in the closing email downloads a copy.</value>
   </data>
   <data name="UgCloseNote4" xml:space="preserve">
     <value>A manager invited by the owner sees [[AccountDeleteButton]] instead: they lose access, and the business keeps its records.</value>
@@ -7830,13 +7827,13 @@
     <value>The subcontractors page keeps, for each business you hire, the official documents of your province and when they expire.</value>
   </data>
   <data name="UgSubcontractorsStep1" xml:space="preserve">
-    <value>Click [[NavEmployees]] in the menu, then [[SubStaffLink]]. On a phone, [[NavSubcontractors]] is also in the menu.</value>
+    <value>Click [[NavDocumentsMenu]], then [[NavSubcontractors]] (on a phone, it is in the menu). The staff page links to it too: [[SubStaffLink]].</value>
   </data>
   <data name="UgSubcontractorsStep2" xml:space="preserve">
-    <value>Under [[SubAddTitle]], enter the [[SubNameLabel]] and click [[SubAddButton]].</value>
+    <value>Under [[SubAddTitle]], enter the [[SubNameLabel]] and click [[SubAddButton]]. Once one is added, the form is folded: open [[SubAddTitle]] for the next one.</value>
   </data>
   <data name="UgSubcontractorsStep3" xml:space="preserve">
-    <value>Under a document, click [[SubDocAddLink]], enter the [[SubObtainedLabel]] and the [[SubExpiresLabel]], add the file if you have it, and click [[SubDocSaveButton]].</value>
+    <value>Right after you add a subcontractor, its document form is open (later, click [[SubDocAddLink]] under the document). Enter the [[SubObtainedLabel]], and the [[SubExpiresLabel]] if the document has one, add the file if you have it, and click [[SubDocSaveButton]].</value>
   </data>
   <data name="UgSubcontractorsStep4" xml:space="preserve">
     <value>Each document has a link to the WSIB's page where you get or check it.</value>
@@ -8119,5 +8116,47 @@
   </data>
   <data name="TitleFrenchMissing" xml:space="preserve">
     <value>No French title yet: the French text says "responsable" (the person in charge) instead.</value>
+  </data>
+  <data name="UgSignaturesStep6" xml:space="preserve">
+    <value>Back on [[SignaturesByPersonTitle]], only the people who still have policies to sign are listed, with the date their link was emailed and when they were last reminded. On each policy's page, each name shows [[SignatureReceived]] with the date, the time and how they signed, or [[NotSigned]].</value>
+  </data>
+  <data name="UgSignaturesShot2" xml:space="preserve">
+    <value>Signatures by person: one line per person, checked to get one email for all their policies.</value>
+  </data>
+  <data name="UgPostersTitle" xml:space="preserve">
+    <value>Record your posters</value>
+  </data>
+  <data name="UgPostersDescription" xml:space="preserve">
+    <value>Download the poster pack, put up each poster that may apply to your business, and record when and where, with a photo if you like.</value>
+  </data>
+  <data name="UgPostersPurpose" xml:space="preserve">
+    <value>The posters page lists the posters and documents that may have to be posted in your workplace, and keeps when and where each one went up.</value>
+  </data>
+  <data name="UgPostersStep1" xml:space="preserve">
+    <value>Click [[NavPosters]] in the menu. Each poster or document that may apply to your business has its line, with [[PosterWhereToGet]] when there is an official version.</value>
+  </data>
+  <data name="UgPostersStep2" xml:space="preserve">
+    <value>Click [[PosterPackDownload]]: one printable page per poster, with the link and QR code to the official version. Print each one, or the policy you adopted, and put it up where workers can see it.</value>
+  </data>
+  <data name="UgPostersStep3" xml:space="preserve">
+    <value>Under a poster, click [[PosterRecordLink]]. Check the date under [[PosterPostedOnLabel]], say where it is under [[PosterLocationLabel]], add a photo if you like, and click [[PosterRecordButton]].</value>
+  </data>
+  <data name="UgPostersStep4" xml:space="preserve">
+    <value>The line then shows [[PosterPostedOn|…]]. A poster was taken down? Click [[PosterTakeDownButton]]; once it is up again, click [[PosterRecordAgain]].</value>
+  </data>
+  <data name="UgPostersNote1" xml:space="preserve">
+    <value>The pack does not contain the government posters themselves: always download the current official version from its link.</value>
+  </data>
+  <data name="UgPostersNote2" xml:space="preserve">
+    <value>Until every poster is recorded, the dashboard shows [[DashPostersTitle]], with a button to this page.</value>
+  </data>
+  <data name="UgPostersNote3" xml:space="preserve">
+    <value>Your proof binder shows each poster, when it went up and where.</value>
+  </data>
+  <data name="UgPostersNext" xml:space="preserve">
+    <value>Next, print your proof binder.</value>
+  </data>
+  <data name="UgPostersShot1" xml:space="preserve">
+    <value>The posters: one recorded as posted, the next one open to record.</value>
   </data>
 </root>

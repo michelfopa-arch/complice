@@ -127,6 +127,9 @@ for (const [province, base] of Object.entries(sites)) {
     await submit(page, 'main form button[type=submit]');
     await page.fill('input[name=Code]', (await page.locator('.code-spaced').innerText()).replace(/\D/g, ''));
     await submit(page, 'main form button[type=submit]');
+    // Director decision 2026-12-16: the terms of use are accepted once, before the app.
+    await page.check('#accept-terms');
+    await submit(page, 'main [data-accept-terms-button]');
     await page.fill('input[name=LegalName]', 'Boulangerie Exemple');
     for (const name of [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))])
       await page.locator(`input[name="${name}"]`).first().check();
