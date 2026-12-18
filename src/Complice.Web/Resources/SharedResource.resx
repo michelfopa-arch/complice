@@ -354,6 +354,12 @@
   <data name="TemplateVersionLabel" xml:space="preserve">
     <value>Template version {0}</value>
   </data>
+  <data name="OwnPolicyNote" xml:space="preserve">
+    <value>Own policy: {0}</value>
+  </data>
+  <data name="OwnPolicyRemovedNote" xml:space="preserve">
+    <value>Own policy removed: {0}</value>
+  </data>
   <data name="PolicyFormIntro" xml:space="preserve">
     <value>Fill in the blanks and adopt.</value>
   </data>
@@ -4779,7 +4785,7 @@
     <value>Remove this policy</value>
   </data>
   <data name="OwnPolicyRemoveIntro" xml:space="preserve">
-    <value>It leaves your policies in force, your binder and the new-hire pack. Past signatures stay in your records.</value>
+    <value>It leaves your policies in force, your binder and the new-hire pack. Past signatures stay in your records. If it was marked as covering an obligation, that obligation shows as to do again, unless our template or another of your policies covers it.</value>
   </data>
   <data name="OwnPolicyRemoveButton" xml:space="preserve">
     <value>Remove the policy</value>
@@ -6354,6 +6360,9 @@
     <value>Already have a policy of your own? Under [[OwnPoliciesTitle]], click [[OwnPolicyAdd]]: your staff sign it the same way. Have several as PDF files? Click [[OwnPdfsAdd]], upload up to 20, check the titles and the language of each, then click [[OwnPdfAdoptAll|…]]: your staff read and sign each PDF on their phone. When you save your own policy, choose its [[OwnReviewLabel]] (every 12 months by default): the review then shows on the dashboard and in the weekly email. It is your own choice, not a legal requirement.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
+    <value>Your own policy replaces one of our templates? Choose that template under [[OwnPolicyObligationLabel]]. The template then shows [[PolicyCoveredByOwn|…]] instead of [[PolicyRequired]], and its obligation is marked as done. We do not check your policy's content: compare it with what the rule asks for. If you remove your policy, the template shows [[PolicyRequired]] again and its obligation is back to do.</value>
+  </data>
+  <data name="UgPolicyNote6" xml:space="preserve">
     <value>A template is information, not legal advice: adapt it to your workplace.</value>
   </data>
   <data name="UgPolicyNext" xml:space="preserve">

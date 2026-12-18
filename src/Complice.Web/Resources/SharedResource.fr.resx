@@ -354,6 +354,12 @@
   <data name="TemplateVersionLabel" xml:space="preserve">
     <value>Version {0} du modèle</value>
   </data>
+  <data name="OwnPolicyNote" xml:space="preserve">
+    <value>Politique de l'entreprise : {0}</value>
+  </data>
+  <data name="OwnPolicyRemovedNote" xml:space="preserve">
+    <value>Politique de l'entreprise retirée : {0}</value>
+  </data>
   <data name="PolicyFormIntro" xml:space="preserve">
     <value>Remplissez les espaces et adoptez.</value>
   </data>
@@ -4779,7 +4785,7 @@
     <value>Retirer cette politique</value>
   </data>
   <data name="OwnPolicyRemoveIntro" xml:space="preserve">
-    <value>Elle sort de vos politiques en vigueur, de votre cahier de preuves et de la trousse d'accueil. Les signatures passées restent dans vos dossiers.</value>
+    <value>Elle sort de vos politiques en vigueur, de votre cahier de preuves et de la trousse d'accueil. Les signatures passées restent dans vos dossiers. Si elle était indiquée pour une obligation, cette obligation redevient à faire, sauf si notre modèle ou une autre de vos politiques la couvre.</value>
   </data>
   <data name="OwnPolicyRemoveButton" xml:space="preserve">
     <value>Retirer la politique</value>
@@ -6354,6 +6360,9 @@
     <value>Vous avez déjà votre propre politique? Sous [[OwnPoliciesTitle]], cliquez sur [[OwnPolicyAdd]] : votre personnel la signe de la même façon. Vous en avez plusieurs en fichiers PDF? Cliquez sur [[OwnPdfsAdd]], téléversez-en jusqu'à 20, vérifiez le titre et la langue de chacun, puis cliquez sur [[OwnPdfAdoptAll|…]] : votre personnel lit et signe chaque PDF sur son téléphone. Quand vous enregistrez votre propre politique, choisissez son [[OwnReviewLabel]] (tous les 12 mois par défaut) : la révision s'affiche alors au tableau de bord et dans le courriel hebdomadaire. C'est votre propre choix, pas une exigence légale.</value>
   </data>
   <data name="UgPolicyNote5" xml:space="preserve">
+    <value>Votre propre politique remplace l'un de nos modèles? Choisissez ce modèle sous [[OwnPolicyObligationLabel]]. Le modèle affiche alors [[PolicyCoveredByOwn|…]] au lieu de [[PolicyRequired]], et son obligation est marquée comme faite. Nous ne vérifions pas le contenu de votre politique : comparez-la à ce que la règle demande. Si vous retirez votre politique, le modèle affiche de nouveau [[PolicyRequired]] et son obligation redevient à faire.</value>
+  </data>
+  <data name="UgPolicyNote6" xml:space="preserve">
     <value>Un modèle est de l'information, et non un avis juridique : adaptez-le à votre milieu de travail.</value>
   </data>
   <data name="UgPolicyNext" xml:space="preserve">

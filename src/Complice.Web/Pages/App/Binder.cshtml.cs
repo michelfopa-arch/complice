@@ -23,10 +23,14 @@ public class BinderModel(
 {
     public string Culture => Cultures.Current(HttpContext);
 
-    /// <summary>A done obligation's note as printed or shown: an adoption's "Complice template v2026.3" reads "Template
-    /// version 2026.3" in the page's language (<see cref="AdoptionNote"/>); the owner's own notes are unchanged.</summary>
+    /// <summary>An obligation's note as printed or shown: an adoption's "Complice template v2026.3" reads "Template
+    /// version 2026.3" in the page's language, and an own policy's notes are in the page's language too
+    /// (<see cref="AdoptionNote"/>); the owner's own notes are unchanged.</summary>
     public static string? NoteText(IStringLocalizer t, string? note) =>
-        AdoptionNote.TemplateVersion(note) is { } version ? t["TemplateVersionLabel", version].Value : note;
+        AdoptionNote.TemplateVersion(note) is { } version ? t["TemplateVersionLabel", version].Value
+        : AdoptionNote.OwnPolicyTitle(note) is { } title ? t["OwnPolicyNote", title].Value
+        : AdoptionNote.RemovedOwnPolicyTitle(note) is { } removed ? t["OwnPolicyRemovedNote", removed].Value
+        : note;
 
     /// <summary>Legal review 2026-12-17 (m-03): the binder's note on where a template's text comes from, outside the
     /// policy text; null for a business's own policy.</summary>

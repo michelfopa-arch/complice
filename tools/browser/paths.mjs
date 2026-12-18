@@ -3393,6 +3393,14 @@ step('Quality round 7: an own harassment policy covers our template on the polic
   const again = card(after, 'en');
   check(await again.locator('[data-covered-by-own]').count() === 0, 'the removed own policy still covers the template');
   check((await again.innerText()).includes('May apply') && (await again.innerText()).includes('Fill in and adopt'), 'after removing the own policy, the template is not required again');
+
+  // Quality round 8: the obligation it covered is back to do, and its history says why, in the page's language.
+  const obligation = await open(r7Owner.context, '/en/app/obligation/harassment_policy');
+  const history = squash(await obligation.locator('main').innerText());
+  check(history.includes('Own policy removed: Respect at work'), 'the obligation history does not say the own policy was removed');
+  check(history.includes('Own policy: Respect at work'), 'the obligation history does not show the own policy it was done with');
+  const frObligation = squash(await (await open(r7Owner.context, '/fr/app/obligation/harassment_policy')).locator('main').innerText());
+  check(frObligation.includes('Politique de l\'entreprise retirée : Respect at work'), 'the French obligation history does not translate the removal note');
 });
 
 // --- Run ---

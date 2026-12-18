@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-18 quality round 8: removing an own policy: to read
+
+- Removing an own policy that was marked as meeting an obligation now puts that obligation back to do (unless our
+  template or another own policy still covers it, or the owner marked it done by hand since). The remove box adds: "If
+  it was marked as covering an obligation, that obligation shows as to do again, unless our template or another of your
+  policies covers it." / « Si elle était indiquée pour une obligation, cette obligation redevient à faire, sauf si notre
+  modèle ou une autre de vos politiques la couvre. » The history notes read "Own policy: {title}" / « Politique de
+  l'entreprise : {titre} » and "Own policy removed: {title}" / « Politique de l'entreprise retirée : {titre} ».
+- User guide, "Adopt a policy", new note 5: the covered card, "its obligation is marked as done", "We do not check
+  your policy's content: compare it with what the rule asks for" / « son obligation est marquée comme faite … Nous ne
+  vérifions pas le contenu de votre politique : comparez-la à ce que la règle demande ».
+- No new legal statement and no source used. To read: that "marked as done" does not read as our confirmation.
+
 ## 2026-12-17 quality round 7: a template "covered by your own policy": to read
 
 - When the owner says their own policy meets an obligation (the existing "Which obligation does it meet?" choice of
