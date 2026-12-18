@@ -9,7 +9,7 @@ The steps below are all done by one script, `scripts/setup-laptop.ps1` (safe to 
 1. **On the old laptop**, right before moving, in PowerShell from `C:\git\Complice`:
    `powershell -ExecutionPolicy Bypass -File scripts\make-transfer.ps1`
    It writes `complice-transfer.zip` on the Desktop: this project's Claude Code conversations and memory, and
-   `docs\private`. Copy it to the new laptop's Downloads folder (USB key, OneDrive or a shared folder). Keep it private.
+   `docs\private`. Copy it to the new laptop's Downloads folder (USB key or a shared folder). Keep it private.
    **Shared folder on the home network:** the old laptop shares `C:\Complice-transfer` read-only for its own Windows
    account. On the new laptop, in File Explorer, type `\\<old laptop name>\Complice-transfer`, sign in with the old
    laptop's Windows user name and password (for a Microsoft account, its email and password, not the PIN), and copy the
@@ -126,28 +126,30 @@ dotnet run --project src/Complice.Web        # start the app on https://localhos
 
 ## 7. Two laptops: how we work
 
-Since 2026-12-18 both laptops share Claude's history and memory and `docs\private` through OneDrive, so either laptop
-picks up exactly where the other stopped.
+Since 2026-12-18 both laptops share Claude's history and memory and `docs\private` through Google Drive, so either
+laptop picks up where the other stopped. Code, docs and the roadmap still travel through git.
 
-- **Where:** `OneDrive\Sync\Complice` holds `claude-history` (this project's Claude Code conversations and memory) and
-  `docs-private`. On each laptop, `%USERPROFILE%\.claude\projects\c--git-Complice` and `C:\git\Complice\docs\private`
-  are links to them (made by `scripts\onedrive-sync.ps1`). The folder is private: never share it. Code, docs and the
-  roadmap still travel through git.
+- **How:** the folders stay where they are on each laptop. A Windows task, "Complice laptop sync", runs
+  `scripts\laptop-sync.ps1` every 5 minutes and copies whichever side is newer, file by file, to and from
+  `G:\My Drive\Complice` (`claude-history` and `docs-private`; the drive letter may differ). It deletes nothing, and it
+  works with VS Code open. If Google Drive is not running, it waits for the next run. The folder is private: never
+  share it.
 - **Switching laptops:**
-  1. On the laptop you leave: ask Claude to finish (it merges, pushes and says when you can close), then close VS Code.
-  2. Wait for OneDrive's green check on that laptop (synced).
-  3. On the other laptop: open VS Code on `C:\git\Complice`. Claude starts every session with `git pull`.
-- **Never have VS Code open on both laptops at the same time:** both would write the same history and OneDrive would
-  keep two copies ("conflict").
-- **Setting up a laptop:** type **laptop** in Claude Code. `scripts\setup-laptop.ps1` registers a Windows task ("Complice OneDrive switch", every 5 minutes) that waits
-  for VS Code to close (and for OneDrive to bring the other laptop's folder), then switches that laptop to OneDrive by
-  itself and removes the task. Nothing to do but close VS Code once. The old local folders are kept under `%USERPROFILE%\Complice-backups`;
-  the log is `%USERPROFILE%\Complice-backups\onedrive-sync.log`.
+  1. On the laptop you leave: ask Claude to finish (it merges, pushes, syncs and says when you can close), then close
+     VS Code. Leave the laptop on until the Google Drive icon near the clock says everything is up to date.
+  2. On the other laptop: check that Google Drive is up to date, wait 5 minutes, then open VS Code on
+     `C:\git\Complice`. Claude starts every session with `git pull`.
+- **Use one laptop at a time.** If the same file changes on both, the newer one wins; Google Drive keeps the older
+  version for 30 days.
+- **Setting up a laptop:** install Google Drive for desktop and sign in with the same Google account, then type
+  **laptop** in Claude Code. `scripts\setup-laptop.ps1` installs the task and does the first sync.
+- **Checking it:** `last-sync-<laptop>.txt` in the Drive folder says when each laptop last synced; the log is
+  `%USERPROFILE%\Complice-backups\laptop-sync.log`. To sync now: `powershell -ExecutionPolicy Bypass -File scripts\laptop-sync.ps1`.
 - **Agents, the release check and the local databases** run on one laptop at a time; each laptop has its own SQL
   Server databases (`db-publish.ps1` rebuilds them from git).
 - **Before stopping:** Claude commits and pushes; nothing is kept only in a worktree.
 
-`scripts\make-transfer.ps1` stays for a laptop that has no OneDrive (it packs the same folders into a zip).
+`scripts\make-transfer.ps1` stays for a laptop without Google Drive (it packs the same folders into a zip).
 
 ## Where things are
 

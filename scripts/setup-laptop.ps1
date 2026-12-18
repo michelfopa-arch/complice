@@ -107,20 +107,14 @@ if ($Transfer) {
     Write-Host "History, memory and docs\private are in place: in VS Code, Claude Code's past conversations list shows them." -ForegroundColor Green
 }
 
-Write-Step "7. History, memory and docs\private shared through OneDrive"
-# Both laptops read and write OneDrive\Sync\Complice (scripts\onedrive-sync.ps1). The folders can only move while VS Code
-# is closed, so a scheduled task waits for that (and for OneDrive to bring the folder from the other laptop) and switches.
-$history = Join-Path $env:USERPROFILE ".claude\projects\c--git-Complice"
-if ((Get-Item $history -Force -ErrorAction SilentlyContinue).LinkType -eq 'Junction') {
-    Write-Host "Already shared through OneDrive." -ForegroundColor Green
-}
-else {
-    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root "scripts\onedrive-sync.ps1") -Schedule
-    Write-Host "The switch to OneDrive happens by itself the next time VS Code is closed (log: ~\Complice-backups\onedrive-sync.log)." -ForegroundColor Green
-}
+Write-Step "7. History, memory and docs\private shared through Google Drive"
+# A Windows task copies whichever side is newer every 5 minutes (scripts\laptop-sync.ps1; docs\SETUP.md section 7).
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root "scripts\laptop-sync.ps1") -Install
+if ($LASTEXITCODE -ne 0) { Write-Host "The laptop sync did not install: run scripts\laptop-sync.ps1 -Install and read its message." -ForegroundColor Yellow }
 
 Write-Host "`nDone. What only you can do (each once on this laptop):" -ForegroundColor Green
 Write-Host "  - VS Code: install the Claude Code extension and sign in; open C:\git\Complice; type: laptop"
+Write-Host "  - Google Drive for desktop: install it and sign in (shares the history and memory between the laptops)"
 Write-Host "  - GitHub: gh auth login   (needed to push and read CI)"
 Write-Host "  - Azure:  az login        (only for the Azure scripts)"
 Write-Host "  - Desktop: double-click Complice > Build and run to start the app on https://localhost:7180"

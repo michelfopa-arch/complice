@@ -101,11 +101,12 @@ a commit that passed the release check is deployed. The site stays private (noin
 - Never print secrets or Stripe keys; they go through user-secrets or hidden prompts.
 - When the owner types **laptop**, a computer is being set up: run `scripts/setup-laptop.ps1` (it skips what is done),
   fix what it reports, check that this project's memory and history are present, then say what only the owner must do
-  (sign-ins). The script then switches the laptop to the OneDrive folder by itself when VS Code closes (docs/SETUP.md).
+  (sign-ins). The script also installs the Google Drive sync between the laptops (docs/SETUP.md section 7).
 - Two laptops are in use (since 2026-12-16). Start every session with `git pull` and push finished work, so the other
   laptop starts from it. Agents and the release check run from one laptop at a time. Since 2026-12-18 memory, history
-  and docs/private are shared through `OneDrive\Sync\Complice` (links made by scripts/onedrive-sync.ps1; docs/SETUP.md
-  section 7): VS Code open on one laptop at a time, and before the owner switches, finish, push and say when to close.
+  and docs/private are copied both ways through Google Drive (`My Drive\Complice`) by the Windows task "Complice laptop
+  sync" every 5 minutes (scripts/laptop-sync.ps1; docs/SETUP.md section 7). Before the owner switches: finish, push, run
+  the sync once, and say when to close.
 - Never send the owner's personal details to outside services.
 - Do not stop the owner's dev app (port 7180). Build the web project to a temp folder:
   `dotnet build src/Complice.Web -o $TEMP/complice-check-build2`.
