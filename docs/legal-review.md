@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-17 sample documents for a made-up business (#91): to read
+
+- New public PDFs, linked from the home and pilot pages of each province's own site only: Québec (in French) the
+  adopted harassment policy, one signature certificate and the proof binder of « Boulangerie Exemple inc. »; Ontario (in
+  English) one signature certificate and the proof binder of "Sample Hardware Ltd.". Files: src/Complice.Web/wwwroot/samples/.
+- Fictional: business names contain "Exemple"/"Sample", invented staff names, example.ca addresses, no real address or
+  telephone number. Made by the real app (scripts/make-samples.ps1), so every word in them, including the certificate
+  wording, is the app's own text of today; nothing was written for the samples. If a template or the certificate
+  wording changes, rerun the script.
+- Link texts (SamplesIntro, SamplesNote, Sample_*): "an example only, made with fictional names ... information and
+  tools, not legal advice"; no compliance word. To read: that the sample policy and binder do not read as a model
+  approved for any real business, and that the binder's own "not legal advice" notice shows in the PDFs.
+
 ## 2026-12-17 pre-pilot fixes A: to read
 
 - A person's title typed only in English now shows as « responsable » inside French policy text (e.g. « À titre de

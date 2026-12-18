@@ -248,6 +248,12 @@ app.Use(async (context, next) =>
     // Roadmap #98: tools that ask for /favicon.ico without reading the page get the icon of this domain's province.
     if (context.Request.Path == "/favicon.ico")
         context.Request.Path = Complice.Core.Seo.SiteIcons.For(RequestJurisdiction.Get(context)).Ico;
+    // Roadmap #91: a province's sample documents only from its own domain (Québec content never from the Ontario one).
+    if (Complice.Core.Seo.SampleDocuments.IsOtherProvince(context.Request.Path.Value, RequestJurisdiction.Get(context)))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
     await next();
 });
 

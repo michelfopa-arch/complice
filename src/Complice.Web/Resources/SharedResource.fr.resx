@@ -8159,4 +8159,25 @@
   <data name="UgPostersShot1" xml:space="preserve">
     <value>Les affiches : une notée comme affichée, la suivante ouverte pour la noter.</value>
   </data>
+  <data name="SamplesIntro" xml:space="preserve">
+    <value>Voir un exemple : ce que l&apos;application a produit pour {0}, une entreprise fictive au personnel inventé</value>
+  </data>
+  <data name="Sample_policy" xml:space="preserve">
+    <value>La politique sur le harcèlement, telle qu&apos;adoptée (PDF)</value>
+  </data>
+  <data name="Sample_certificate" xml:space="preserve">
+    <value>Un certificat de signature (PDF)</value>
+  </data>
+  <data name="Sample_binder" xml:space="preserve">
+    <value>Le cahier de preuves (PDF)</value>
+  </data>
+  <data name="SampleLanguage_fr" xml:space="preserve">
+    <value>en français</value>
+  </data>
+  <data name="SampleLanguage_en" xml:space="preserve">
+    <value>en anglais</value>
+  </data>
+  <data name="SamplesNote" xml:space="preserve">
+    <value>Un exemple seulement, fait avec des noms fictifs. Vos documents dépendent de vos réponses et de votre équipe; ce sont de l&apos;information et des outils, pas des conseils juridiques.</value>
+  </data>
 </root>

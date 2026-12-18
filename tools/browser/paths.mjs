@@ -515,6 +515,37 @@ step('Pilot programme: banner, page and application', async () => {
   check(await (await open(visitor, '/en')).locator('#pilot-banner').count() === 1, 'the Ontario home page has no pilot banner');
 });
 
+// Roadmap #91: the home and pilot pages link the sample documents the app made for a made-up business, the province's
+// own only, each opening as a PDF; the other province's samples are not served from this domain.
+step('Sample documents for a made-up business, per province', async () => {
+  const quebecVisitor = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase });
+  try {
+    for (const [context, own, other, business] of [[visitor, 'on', '/samples/qc/cahier-de-preuves-exemple.pdf', 'Sample Hardware Ltd.'], [quebecVisitor, 'qc', '/samples/on/proof-binder-sample.pdf', 'Boulangerie Exemple inc.']]) {
+      for (const language of ['en', 'fr']) {
+        for (const [url, box] of [[`/${language}`, '#home-samples'], [`/${language}/pilot`, '#pilot-samples']]) {
+          const page = await open(context, url);
+          const links = page.locator(`${box} a[data-sample]`);
+          const hrefs = await links.evaluateAll(as => as.map(a => a.getAttribute('href')));
+          check(hrefs.length >= 2 && hrefs.every(h => h.startsWith(`/samples/${own}/`)), `${url} on the ${own} site links ${hrefs.join(', ') || 'no sample'}`);
+          const text = squash(await page.locator(box).innerText());
+          check(text.includes(business), `${url} on the ${own} site does not name the made-up business ${business}`);
+          check(text.includes(language === 'en' ? 'not legal advice' : 'pas des conseils juridiques'), `${url} on the ${own} site does not say the samples are not legal advice`);
+          // Opens the first link as the browser would, and a sample of the other province, which this domain does not serve.
+          const opened = await page.evaluate(async ([href, otherHref]) => {
+            const mine = await fetch(href);
+            const bytes = new Uint8Array(await mine.arrayBuffer()).subarray(0, 5);
+            return { status: mine.status, type: mine.headers.get('content-type'), head: String.fromCharCode(...bytes), other: (await fetch(otherHref)).status };
+          }, [hrefs[0], other]);
+          check(opened.status === 200 && opened.type?.includes('application/pdf') && opened.head === '%PDF-', `${hrefs[0]} does not open as a PDF (${opened.status} ${opened.type})`);
+          check(opened.other === 404, `the ${own} site serves ${other} (${opened.other})`);
+        }
+      }
+    }
+  } finally {
+    await quebecVisitor.close();
+  }
+});
+
 // Fills the business set-up questions and submits; lands on the dashboard. "How did you hear about Complice?" is
 // asked after the first policy instead (simplify review 2026-12-16, change 9). Quality round 3: a new business with
 // its staff in the province lands on the "Start here" policy's form, whose note links to the dashboard; the helper

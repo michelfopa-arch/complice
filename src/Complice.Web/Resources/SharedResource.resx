@@ -8159,4 +8159,25 @@
   <data name="UgPostersShot1" xml:space="preserve">
     <value>The posters: one recorded as posted, the next one open to record.</value>
   </data>
+  <data name="SamplesIntro" xml:space="preserve">
+    <value>See an example: what the app made for {0}, a made-up business with invented staff</value>
+  </data>
+  <data name="Sample_policy" xml:space="preserve">
+    <value>The harassment policy as adopted (PDF)</value>
+  </data>
+  <data name="Sample_certificate" xml:space="preserve">
+    <value>A signature certificate (PDF)</value>
+  </data>
+  <data name="Sample_binder" xml:space="preserve">
+    <value>The proof binder (PDF)</value>
+  </data>
+  <data name="SampleLanguage_fr" xml:space="preserve">
+    <value>in French</value>
+  </data>
+  <data name="SampleLanguage_en" xml:space="preserve">
+    <value>in English</value>
+  </data>
+  <data name="SamplesNote" xml:space="preserve">
+    <value>An example only, made with fictional names. Your documents depend on your answers and your team; they are information and tools, not legal advice.</value>
+  </data>
 </root>

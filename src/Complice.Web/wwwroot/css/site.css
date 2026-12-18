@@ -1091,3 +1091,9 @@ main li + li {
     overflow-wrap: anywhere;
     hyphens: auto;
 }
+
+/* Roadmap #91: the sample documents under the home page's "what you get" list. */
+.hero .hero-samples {
+  max-width: 36rem;
+  margin-bottom: var(--space-4);
+}

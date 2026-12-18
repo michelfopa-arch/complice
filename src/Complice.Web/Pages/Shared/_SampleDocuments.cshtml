@@ -1,0 +1,18 @@
+@using Complice.Core.Seo
+@* Roadmap #91: the sample documents the app made for a made-up business (scripts/make-samples.ps1), this province's
+   only (Québec content never from the Ontario domain). An example of what the app produces, never a promise about
+   the law: the note under the links says so. *@
+@{
+    var culture = Cultures.Current(ViewContext.HttpContext);
+    var jurisdiction = RequestJurisdiction.Get(ViewContext.HttpContext);
+}
+<div class="samples small" data-samples="@jurisdiction.ToLowerInvariant()">
+    <p class="mb-1 fw-semibold">@T["SamplesIntro", SampleDocuments.BusinessName(jurisdiction)]</p>
+    <ul class="list-unstyled mb-1">
+        @foreach (var document in SampleDocuments.For(jurisdiction))
+        {
+            <li><a href="@document.Path" target="_blank" rel="noopener" type="application/pdf" hreflang="@document.Language" data-sample="@document.Kind"><icon name="file-earmark-pdf" />@T["Sample_" + document.Kind]@(document.Language == culture ? "" : $" ({T["SampleLanguage_" + document.Language]})")</a></li>
+        }
+    </ul>
+    <p class="text-muted mb-0" data-samples-note>@T["SamplesNote"]</p>
+</div>
