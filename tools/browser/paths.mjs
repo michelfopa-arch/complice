@@ -185,7 +185,7 @@ async function signIn(person, language = 'en') {
 
 async function signInOnce(person, language) {
   const before = Date.now();
-  const page = await open(person.context, `/${language}/account/signin`);
+  const page = await open(person.context, `/${language}/account/signin${person.returnUrl ? `?returnUrl=${encodeURIComponent(person.returnUrl)}` : ''}`);
   await page.fill('input[name=Email]', person.email);
   await submit(page, 'main form button[type=submit]');
   check(page.url().includes('/account/verify'), `sign-in went to ${page.url()} instead of the code page`);
@@ -2808,12 +2808,11 @@ step('Admin: the test business of each province', async () => {
     { base: quebecBase, language: 'fr', email: 'support+test-qc@complicequebec.ca', name: 'Boulangerie Essai inc.', staff: ['Alex Inventé', 'Charlie Imaginaire'], signed: 'Camille Fictif', paper: 'Sacha Modèle', other: 'compliceontario.ca' },
   ]) {
     const started = Date.now();
-    const operator = { email: owner.email, termsAccepted: true, context: await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base }) };
+    // Straight to the admin page: this operator also owns an Ontario business, whose pages the Québec site refuses.
+    const operator = { email: owner.email, termsAccepted: true, returnUrl: `/${site.language}/admin`, context: await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base }) };
     const tester = { email: site.email, context: await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base }) };
     const employee = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: site.base });
     try {
-      // Signs in as an operator on this site; the first page after it can be the "other province" page.
-      await open(operator.context, `/${site.language}/account/signin`);
       await signIn(operator, site.language);
       const admin = `/${site.language}/admin`;
       const page = await open(operator.context, admin);
@@ -2841,6 +2840,8 @@ step('Admin: the test business of each province', async () => {
       await page.goto(`${admin}?search=${encodeURIComponent(site.name)}`, { waitUntil: 'load' });
       check(!(await page.locator('#businesses tbody').innerText()).includes(site.name), 'the test business is in the list of businesses');
 
+      await page.goto(admin, { waitUntil: 'load' });
+      await shot(page, `admin-test-business-${site.language}`);
       // Nobody but an operator, and never without the antiforgery token.
       for (const context of outsiders) {
         const answer = await context.request.post(`${base}/en/admin?handler=TestBusiness`, { form: { shown: second.id, confirm: 'true' }, maxRedirects: 0 });
@@ -2856,6 +2857,7 @@ step('Admin: the test business of each province', async () => {
       const app = await signIn(tester, site.language);
       await app.goto(`/${site.language}/app`, { waitUntil: 'load' });
       check((await app.locator('main').innerText()).includes(site.name), 'the test owner does not land in the test business');
+      await shot(app, `test-business-dashboard-${site.language}`);
       check(await app.locator('[data-test-business]').count() === 1, 'the dashboard does not say it is a test business');
       await app.goto(`/${site.language}/app/signatures`, { waitUntil: 'load' });
       const waiting = await app.locator('main').innerText();
@@ -2871,6 +2873,7 @@ step('Admin: the test business of each province', async () => {
 
       // The employee side: the owner sends to everyone, then opens a link from the page.
       await app.goto(`/${site.language}/app/signatures`, { waitUntil: 'load' });
+      await app.evaluate(() => document.querySelectorAll('main details').forEach(d => { d.open = true; }));   // "Other ways" is folded for people with an address
       await submit(app, '[data-show-link]');
       const link = await app.inputValue('#signing-link-url');
       check(link.startsWith(site.base), `the signing link is on ${link}`);
