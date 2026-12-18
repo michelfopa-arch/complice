@@ -3351,6 +3351,50 @@ step('Quality round 5: the accountant\'s French menu is one row at 1280 px', asy
   } finally { await firm.close(); }
 }, ['Accountant: set up a client and hand it to its owner']);
 
+// Quality round 7 (docs/qa/quality-loop.md): the owner types their own harassment policy and says it meets the
+// harassment obligation. Our template's card then says "Covered by your own policy" (grey, linking to it), never
+// "Start here", and offers our template only as "Use our template instead"; in French too. Removing the own policy
+// brings back "may apply" and "Fill in and adopt".
+const r7Owner = { email: `e2e-check-r7-${suffix}@example.com` };
+step('Quality round 7: an own harassment policy covers our template on the policies page', async () => {
+  r7Owner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base });
+  await setUpBusiness(await signIn(r7Owner, 'en'), `E2E check r7 ${suffix} Bakery`);
+  const card = (page, language) => page.locator('.list-group-item').filter({ has: page.locator(`a[href="/${language}/app/policy/harassment_policy"]`) });
+
+  const own = await open(r7Owner.context, '/en/app/ownpolicy');
+  await own.fill('#TitleEn', 'Respect at work');
+  await own.fill('#BodyEn', '## Respect at work\nWe do not accept harassment of any kind.');
+  await own.selectOption('#ObligationCode', 'harassment_policy');
+  await own.check('#Attest');   // the owner's own statement that it meets the obligation
+  await submit(own, '#own-policy-form button[type=submit]');
+  const code = own.url().match(/\/app\/policydocument\/(own-\d+)/)?.[1];
+  check(code, `saving the own policy went to ${own.url()}`);
+
+  const policies = await open(r7Owner.context, '/en/app/policies');
+  const covered = card(policies, 'en');
+  check(await covered.count() === 1, 'the harassment template has no card');
+  const line = covered.locator('[data-covered-by-own="harassment_policy"]');
+  check(squash(await line.innerText()).startsWith('Covered by your own policy “Respect at work”'), `the covered line says: ${await line.innerText()}`);
+  check(await line.locator(`a[href="/en/app/policydocument/${code}"]`).count() === 1, 'the covered line does not link to the own policy');
+  check(await covered.locator('[data-start-here]').count() === 0, 'a covered template is "Start here"');
+  check(!(await covered.innerText()).includes('May apply'), 'a covered template still says it may apply (required)');
+  check(squash(await covered.locator('[data-use-template-instead]').innerText()) === 'Use our template instead', 'the covered template\'s button is not "Use our template instead"');
+  check(await policies.locator('[data-start-here]').count() === 1, 'no other template is "Start here"');
+
+  const french = await open(r7Owner.context, '/fr/app/policies');
+  const frLine = squash(await card(french, 'fr').locator('[data-covered-by-own="harassment_policy"]').innerText());
+  check(frLine.startsWith('Couverte par votre propre politique « Respect at work »'), `the French covered line says: ${frLine}`);
+  check(squash(await card(french, 'fr').locator('[data-use-template-instead]').innerText()) === 'Utiliser plutôt notre modèle', 'the French button is not "Utiliser plutôt notre modèle"');
+
+  const remove = await open(r7Owner.context, `/en/app/ownpolicy/${code.slice(4)}`);
+  await submit(remove, 'form[action*="handler=Remove"] button[type=submit]');
+  await expectAlert(remove);
+  const after = await open(r7Owner.context, '/en/app/policies');
+  const again = card(after, 'en');
+  check(await again.locator('[data-covered-by-own]').count() === 0, 'the removed own policy still covers the template');
+  check((await again.innerText()).includes('May apply') && (await again.innerText()).includes('Fill in and adopt'), 'after removing the own policy, the template is not required again');
+});
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with

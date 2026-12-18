@@ -94,9 +94,11 @@ public class IndexModel(
                 NothingSentYet = people.Count(p => p.Email is not null && p.LastEmailedUtc is null && p.LastShownUtc is null && p.LastRequestedUtc is null);
             }
             var adopted = await policies.ListAsync(tenantId, cancellationToken);
-            AdoptedPolicies = adopted.Count;
+            var own = await policies.ListOwnAsync(tenantId, cancellationToken);
+            // Round 7: the policies in force, templates and own policies (it counted every template of the province).
+            AdoptedPolicies = adopted.Count(p => p.AdoptedPolicyId is not null) + own.Count;
             OutdatedPolicies = adopted.Where(p => p.IsOutdated).ToList();
-            OwnReviews = ReminderDigest.OwnReviewsOf(await policies.ListOwnAsync(tenantId, cancellationToken), OntarioClock.Today);
+            OwnReviews = ReminderDigest.OwnReviewsOf(own, OntarioClock.Today);
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             NewHires = await newHires.LinesAsync(tenantId, Business.JurisdictionCode, Obligations.Any(o => o.ObligationCode == "new_hire_info"),

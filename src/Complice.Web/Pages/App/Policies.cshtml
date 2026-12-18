@@ -5,7 +5,7 @@
     var culture = Model.Culture;
     // Simplify review 2026-12-16 (change 6): required policies first; before any is adopted, the first gets "Start here".
     var anyAdopted = Model.Policies.Any(p => p.AdoptedPolicyId is not null);
-    var ordered = Model.Policies.OrderBy(p => p.IsRequired ? 0 : 1).ToList();
+    var ordered = Complice.Web.Pages.App.PoliciesModel.Ordered(Model.Policies);
     var startHere = Complice.Web.Pages.App.PoliciesModel.StartHere(Model.Policies);
 }
 
@@ -56,9 +56,22 @@
                             <span class="badge text-bg-success ms-1" data-start-here>@T["PolicyStartHere"]</span>
                         }
                     </div>
-                    <div class="small @(policy.IsRequired ? "text-danger-emphasis" : "text-muted")">
-                        @(policy.IsRequired ? T["PolicyRequired"] : T["PolicyNotRequired"])
-                    </div>
+                    @if (policy.IsCovered)
+                    {
+                        @* Round 7: the owner said their own policy meets this obligation. Only their choice, repeated: we
+                           never say their policy is compliant, complete or checked. *@
+                        <div class="small text-muted" data-covered-by-own="@policy.TemplateCode">
+                            <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@Complice.Core.Policies.OwnPolicies.Code(policy.CoveredByOwnPolicyId!.Value)"
+                               class="link-secondary">@T["PolicyCoveredByOwn", policy.CoveredByTitle(culture)!]</a>
+                            <span class="d-block">@T["PolicyCoveredByOwnHint"]</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="small @(policy.IsRequired ? "text-danger-emphasis" : "text-muted")">
+                            @(policy.IsRequired ? T["PolicyRequired"] : T["PolicyNotRequired"])
+                        </div>
+                    }
                     <div class="small mt-1">
                         @if (policy.AdoptedOn is { } adoptedOn)
                         {
@@ -101,13 +114,20 @@
                     @if (!policy.CanAdopt)
                     {
                         @* Free plan, its one policy used: buy this one once (roadmap #23) or subscribe. *@
-                        <button type="submit" form="buy-once" name="code" value="@policy.TemplateCode" class="btn btn-sm text-white bg-brand">@T["PolicyBuyOnce", T["PriceOnePolicy"]]</button>
+                        <button type="submit" form="buy-once" name="code" value="@policy.TemplateCode" class="btn btn-sm @(policy.IsCovered ? "btn-outline-secondary" : "text-white bg-brand")">@T["PolicyBuyOnce", T["PriceOnePolicy"]]</button>
                         <a asp-page="/App/Billing" asp-route-culture="@culture" class="small">@T["PolicyOrSubscribe"]</a>
                     }
                     else if (policy.IsOutdated)
                     {
                         <a asp-page="/App/PolicyUpdate" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm btn-warning">
                             @T["PolicyAdoptNewVersion", policy.CurrentVersionLabel]
+                        </a>
+                    }
+                    else if (policy.IsCovered && policy.AdoptedPolicyId is null)
+                    {
+                        @* Round 7: covered by the owner's own policy; our template stays available, as a second choice. *@
+                        <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="btn btn-sm btn-outline-secondary" data-use-template-instead>
+                            @T["PolicyUseOurTemplate"]
                         </a>
                     }
                     else

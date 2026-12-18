@@ -106,7 +106,8 @@ public class SimplifyTests
         var page = Web("Pages", "App", "Index.cshtml");
         Assert.True(page.IndexOf("Model.AdoptedPolicies > 0", StringComparison.Ordinal) < page.IndexOf("T[\"SignaturesKpiNone\"]", StringComparison.Ordinal));
         Assert.Contains("T[\"SignaturesKpiNoStaff\"]", page);
-        Assert.Contains("AdoptedPolicies = adopted.Count;", Web("Pages", "App", "Index.cshtml.cs"));
+        // Quality round 7: the policies in force (templates adopted and own policies), not every template of the province.
+        Assert.Contains("AdoptedPolicies = adopted.Count(p => p.AdoptedPolicyId is not null) + own.Count;", Web("Pages", "App", "Index.cshtml.cs"));
         Assert.Equal("No employees yet", English["SignaturesKpiNoStaff"]);
     }
 
@@ -206,7 +207,7 @@ public class SimplifyTests
     public void Change6_the_policies_list_says_where_to_start()
     {
         var page = Web("Pages", "App", "Policies.cshtml");
-        Assert.Contains("Model.Policies.OrderBy(p => p.IsRequired ? 0 : 1)", page);
+        Assert.Contains("PoliciesModel.Ordered(Model.Policies)", page);   // quality round 7: Core PolicyList.Ordered
         Assert.Contains("@foreach (var policy in ordered)", page);
         Assert.True(page.IndexOf("@if (anyAdopted)", StringComparison.Ordinal) < page.IndexOf("id=\"key-people-link\"", StringComparison.Ordinal));
         Assert.Equal("Commencez ici", French["PolicyStartHere"]);

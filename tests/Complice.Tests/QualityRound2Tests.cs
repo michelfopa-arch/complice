@@ -79,8 +79,11 @@ public class QualityRound2Tests
         Assert.Contains("asp-page=\"/App/Policies\" asp-route-culture=\"@culture\" asp-route-start=\"true\"", Web("Pages", "App", "_Checklist.cshtml"));
         var model = Web("Pages", "App", "Policies.cshtml.cs");
         Assert.Contains("if (Start && StartHere(Policies) is { } code) return RedirectToPage(\"/App/Policy\", new { culture = Culture, code });", model);
-        Assert.Contains("list.Any(p => p.AdoptedPolicyId is not null) ? null", model);
-        Assert.Contains("FirstOrDefault(p => p.CanAdopt)", model);
+        // Quality round 7: the rule moved to Core (PolicyList.StartHere), which also skips templates an own policy covers.
+        Assert.Contains("PolicyList.StartHere(policies)", model);
+        var core = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Core", "Policies", "PolicyData.cs"));
+        Assert.Contains("list.Any(p => p.AdoptedPolicyId is not null) ? null", core);
+        Assert.Contains("FirstOrDefault(p => p.CanAdopt && !p.IsCovered)", core);
         // The list's "Start here" badge uses the same rule.
         Assert.Contains("PoliciesModel.StartHere(Model.Policies)", Web("Pages", "App", "Policies.cshtml"));
     }
