@@ -1,6 +1,6 @@
 {
   "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
-  "built": "2026-12-15",
+  "built": "2026-12-18",
   "userAgent": "Complice law watch (+https://complicequebec.ca)",
   "sources": [
     {
@@ -344,6 +344,12 @@
       "dependsOn": {
         "guides": [
           "required-workplace-posters"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "pages": [
+          "src/Complice.Web/Signing/NewHirePackEmail.cs"
         ]
       },
       "extract": {
@@ -404,9 +410,11 @@
       "kind": "guidance",
       "title": "Ontario: Code of practice to address workplace harassment",
       "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment",
+      "urlAlt": "https://www.ontario.ca/fr/page/code-de-pratique-sur-le-harcelement-au-travail",
       "dependsOn": {
         "guides": [
           "harassment-complaint-next-steps",
+          "ontario-proof-staff-received-policies",
           "workplace-harassment-policy"
         ],
         "obligations": [
@@ -414,6 +422,34 @@
         ],
         "templates": [
           "ON/harassment_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-employment-standard-act-policy-and-interpretation-manual-part-ii-post",
+      "province": "ON",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.ontario.ca/document/employment-standard-act-policy-and-interpretation-manual/part-ii-posting-information-concerning-rights-and-obligations",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -624,6 +660,9 @@
           "hiring-your-first-employee",
           "required-workplace-posters"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "obligations": [
           "ON/ohs_policy",
           "ON/ohs_poster"
@@ -690,8 +729,10 @@
       "kind": "guidance",
       "title": "Ontario: Understand the law on workplace violence and harassment",
       "url": "https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment",
+      "urlAlt": "https://www.ontario.ca/fr/page/comprendre-la-loi-traitant-de-violence-et-de-harcelement-au-travail",
       "dependsOn": {
         "guides": [
+          "ontario-proof-staff-received-policies",
           "workplace-violence-policy"
         ],
         "obligations": [
@@ -881,6 +922,9 @@
           "new-employee-written-information",
           "required-workplace-posters"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "news": [
           "new-hire-written-information-2025"
         ],
@@ -972,6 +1016,35 @@
       "dependsOn": {
         "guides": [
           "ontario-overtime-pay"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-pregnancy-and-parental-leave",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Pregnancy and parental leave",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/pregnancy-and-parental-leave",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/conges-de-maternite-et-conges-parentaux",
+      "dependsOn": {
+        "guides": [
+          "ontario-pregnancy-and-parental-leave"
         ]
       },
       "extract": {
@@ -1392,6 +1465,32 @@
       }
     },
     {
+      "id": "on-wsib-health-and-safety-sign-business-safety-portal",
+      "province": "ON",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.wsib.ca/en/businesses/health-and-safety/sign-business-safety-portal",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "on-wsib-injuryposter",
       "province": "ON",
       "kind": "guidance",
@@ -1482,6 +1581,9 @@
       "dependsOn": {
         "guides": [
           "wsib-clearance-certificate"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -1542,6 +1644,7 @@
           "ontario-family-responsibility-and-bereavement-leave",
           "ontario-minimum-wage",
           "ontario-overtime-pay",
+          "ontario-pregnancy-and-parental-leave",
           "ontario-probation-period",
           "ontario-sick-days",
           "ontario-tips-and-tip-pooling",
@@ -1585,6 +1688,22 @@
       }
     },
     {
+      "id": "on-ontario-statute-90l08",
+      "province": "ON",
+      "kind": "law",
+      "title": null,
+      "url": "https://www.ontario.ca/laws/statute/90l08",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/90l08"
+      }
+    },
+    {
       "id": "on-ontario-statute-90o01",
       "province": "ON",
       "kind": "law",
@@ -1596,9 +1715,13 @@
           "harassment-complaint-next-steps",
           "health-and-safety-policy",
           "health-and-safety-representative-or-committee",
+          "ontario-proof-staff-received-policies",
           "required-workplace-posters",
           "workplace-harassment-policy",
           "workplace-violence-policy"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ],
         "obligations": [
           "ON/harassment_policy",
@@ -1665,7 +1788,8 @@
       "urlAlt": "https://www.ontario.ca/fr/lois/reglement/130297",
       "dependsOn": {
         "guides": [
-          "health-and-safety-awareness-training"
+          "health-and-safety-awareness-training",
+          "ontario-proof-staff-received-policies"
         ],
         "obligations": [
           "ON/awareness_training",
@@ -1785,6 +1909,93 @@
       }
     },
     {
+      "id": "qc-cnesst-adoption-naissance-conge-maternite",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Maternity leave or leave in connection with pregnancy or childbirth",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-maternite",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/maternity-leave",
+      "dependsOn": {
+        "guides": [
+          "quebec-maternity-paternity-parental-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-adoption-naissance-conge-parental",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Parental leave",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-parental",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/parental-leave",
+      "dependsOn": {
+        "guides": [
+          "quebec-maternity-paternity-parental-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-adoption-naissance-conge-paternite",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Paternity leave or leave for the parent who did not give birth to the child",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/lies-famille/adoption-naissance/conge-paternite",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/family-related-leave/adoption-or-birth/paternity-leave",
+      "dependsOn": {
+        "guides": [
+          "quebec-maternity-paternity-parental-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-communiques-nouveau-reglement-prevention",
       "province": "QC",
       "kind": "guidance",
@@ -1793,6 +2004,37 @@
       "dependsOn": {
         "news": [
           "quebec-prevention-mechanisms-october-2025"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-conditions-travail",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/_HelpFr.cshtml"
         ]
       },
       "extract": {
@@ -2129,6 +2371,34 @@
       }
     },
     {
+      "id": "qc-cnesst-division-v2-psychological-harassment-section-8118-section-8119",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide: Act respecting labour standards, section 81.19",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-v2-psychological-harassment-section-8118/section-8119",
+      "dependsOn": {
+        "guides": [
+          "quebec-proof-staff-signed-policies"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-82",
       "province": "QC",
       "kind": "guidance",
@@ -2165,6 +2435,34 @@
       "dependsOn": {
         "guides": [
           "quebec-probation-period"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-83",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-83",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -2296,6 +2594,9 @@
       "dependsOn": {
         "guides": [
           "quebec-required-workplace-posters"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -2348,9 +2649,12 @@
       "id": "qc-cnesst-droits-obligations-pour-tous-en-matiere-travail-droits-obligations-emp",
       "province": "QC",
       "kind": "guidance",
-      "title": "CNESST: Employer rights and obligations",
+      "title": "CNESST: Employers' rights and obligations (in French)",
       "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs",
       "dependsOn": {
+        "guides": [
+          "quebec-proof-staff-signed-policies"
+        ],
         "obligations": [
           "QC/cnesst_registration"
         ]
@@ -2381,6 +2685,34 @@
       "dependsOn": {
         "pages": [
           "src/Complice.Web/Signing/NewHirePackEmail.cs"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-employeurs-accueil-integration-personnel",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/accueil-integration-personnel",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -2576,6 +2908,34 @@
       }
     },
     {
+      "id": "qc-cnesst-faire-plan-action-plan-action",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/organiser-prevention/mesures-specifiques-etablissements/appliquer-mecanismes-prevention-participation/mecanismes-prevention/faire-plan-action/plan-action",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-faire-programme-prevention-programme-prevention-etablissement",
       "province": "QC",
       "kind": "guidance",
@@ -2642,6 +3002,65 @@
       }
     },
     {
+      "id": "qc-cnesst-formulaires-publications-etablissements-19-travailleurs-moins",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/etablissements-19-travailleurs-moins",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-formulaires-publications-modele-politique-en-matiere-harcelement",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Model psychological harassment prevention and complaint policy (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/formulaires-publications/modele-politique-en-matiere-harcelement",
+      "dependsOn": {
+        "guides": [
+          "quebec-harassment-policy"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-harcelement-au-travail-politique-prevention-prise-en-charge-harcelemen",
       "province": "QC",
       "kind": "guidance",
@@ -2651,6 +3070,7 @@
         "guides": [
           "quebec-harassment-complaint",
           "quebec-harassment-policy",
+          "quebec-proof-staff-signed-policies",
           "quebec-required-workplace-posters"
         ],
         "obligations": [
@@ -2955,7 +3375,8 @@
       "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement/aide-redaction-politique-prevention-harcelement",
       "dependsOn": {
         "guides": [
-          "quebec-harassment-complaint"
+          "quebec-harassment-complaint",
+          "quebec-proof-staff-signed-policies"
         ]
       },
       "extract": {
@@ -3234,6 +3655,34 @@
       }
     },
     {
+      "id": "qc-cnesst-termination-employment-collective-dismissal",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/termination-employment/collective-dismissal",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-wages-wages-employees-receiving-tips",
       "province": "QC",
       "kind": "guidance",
@@ -3247,6 +3696,37 @@
         ],
         "news": [
           "quebec-minimum-wage-may-1-2026"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-working-conditions",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/_HelpEn.cshtml"
         ]
       },
       "extract": {
@@ -3332,6 +3812,90 @@
       "dependsOn": {
         "guides": [
           "quebec-required-workplace-posters"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-assurance-parentale-informations-demande-conge",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Information the employer provides for a parental leave, RQAP (in French)",
+      "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/informations-demande-conge",
+      "dependsOn": {
+        "guides": [
+          "quebec-maternity-paternity-parental-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-assurance-parentale-remuneration",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Pay during an RQAP benefit period (in French)",
+      "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/remuneration",
+      "dependsOn": {
+        "guides": [
+          "quebec-maternity-paternity-parental-leave"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-autres-exigences-attestation-revenu-quebec",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Québec.ca: Attestation de Revenu Québec, government contract management (in French)",
+      "url": "https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/gestion-contractuelle/autres-exigences/attestation-revenu-quebec",
+      "dependsOn": {
+        "guides": [
+          "quebec-revenu-quebec-attestation"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -3756,6 +4320,36 @@
       }
     },
     {
+      "id": "qc-revenuquebec-mesures-particulieres-attestation-de-revenu-quebec",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Attestation de Revenu Québec (in French)",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/mesures-particulieres/attestation-de-revenu-quebec/",
+      "dependsOn": {
+        "guides": [
+          "quebec-revenu-quebec-attestation"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-embauche-dun-e",
       "province": "QC",
       "kind": "guidance",
@@ -3810,6 +4404,33 @@
       }
     },
     {
+      "id": "qc-revenuquebec-sector-specific-measures-attestation-de-revenu-quebec",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.revenuquebec.ca/en/businesses/sector-specific-measures/attestation-de-revenu-quebec/",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-legisquebec-lc-a-3-001",
       "province": "QC",
       "kind": "law",
@@ -3822,8 +4443,63 @@
           "quebec-cnesst-registration",
           "quebec-hiring-subcontractors"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "obligations": [
           "QC/cnesst_registration"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-b-1",
+      "province": "QC",
+      "kind": "law",
+      "title": null,
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-c-1-1",
+      "province": "QC",
+      "kind": "law",
+      "title": null,
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-1.1",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -3853,9 +4529,38 @@
           "quebec-francization-25-employees",
           "quebec-french-at-work"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "obligations": [
           "QC/francization",
           "QC/french_at_work"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-ccq-1991",
+      "province": "QC",
+      "kind": "law",
+      "title": null,
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -3984,11 +4689,40 @@
           "quebec-tips-and-tip-sharing",
           "quebec-vacation-pay"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "obligations": [
           "QC/harassment_policy"
         ],
         "templates": [
           "QC/harassment_policy"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-lc-n-3",
+      "province": "QC",
+      "kind": "law",
+      "title": null,
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-3",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -4016,6 +4750,9 @@
       "dependsOn": {
         "guides": [
           "quebec-law-25-personal-information"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ],
         "obligations": [
           "QC/privacy_officer"
@@ -4050,6 +4787,9 @@
         "guides": [
           "quebec-health-and-safety-liaison-officer",
           "quebec-required-workplace-posters"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ],
         "obligations": [
           "QC/hs_committee",
@@ -4119,6 +4859,32 @@
       "dependsOn": {
         "guides": [
           "quebec-food-handler-training"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-legisquebec-rc-s-2-1-r-8-3",
+      "province": "QC",
+      "kind": "regulation",
+      "title": null,
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%208.3",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {

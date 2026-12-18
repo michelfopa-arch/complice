@@ -1,0 +1,62 @@
+{
+  "jurisdiction": "ON",
+  "slug": "ontario-proof-staff-received-policies",
+  "slugFr": "preuve-personnel-politiques-recues-ontario",
+  "group": "policies",
+  "order": 30,
+  "updated": "2026-12-18",
+  "next": { "page": "/Account/SignIn" },
+  "obligations": ["harassment_policy", "violence_policy", "ohs_policy"],
+  "sources": [
+    { "en": "Occupational Health and Safety Act, sections 25, 32.0.1, 32.0.5 and 32.0.8", "fr": "Loi sur la santé et la sécurité au travail, articles 25, 32.0.1, 32.0.5 et 32.0.8", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : Code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment", "urlFr": "https://www.ontario.ca/fr/page/code-de-pratique-sur-le-harcelement-au-travail" },
+    { "en": "Ontario: Understand the law on workplace violence and harassment", "fr": "Ontario : Comprendre la loi traitant de violence et de harcèlement au travail", "url": "https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment", "urlFr": "https://www.ontario.ca/fr/page/comprendre-la-loi-traitant-de-violence-et-de-harcelement-au-travail" },
+    { "en": "O. Reg. 297/13: Occupational health and safety awareness and training", "fr": "Règl. de l'Ont. 297/13 : Sensibilisation et formation en matière de santé et de sécurité au travail", "url": "https://www.ontario.ca/laws/regulation/130297", "urlFr": "https://www.ontario.ca/fr/lois/reglement/130297" }
+  ],
+  "en": {
+    "title": "Proving your staff received your policies in Ontario",
+    "description": "Ontario employers post their workplace policies and give workers information and instruction on them. A signed, dated acknowledgment is one way to show it.",
+    "answer": "Under the Occupational Health and Safety Act (OHSA), every Ontario employer must prepare a workplace violence policy and a workplace harassment policy, review them at least annually, and give each worker information and instruction on the contents of these policies and their programs (sections 32.0.1, 32.0.5 and 32.0.8). With 6 or more workers regularly employed, these policies and the health and safety policy must be in writing and posted at a conspicuous place or in a readily accessible electronic format. Ontario's code of practice on harassment says documentation of the information and instruction given to workers should be kept for at least one year. The texts we read do not require a signature: we suggest it as a simple, dated way to keep that documentation.",
+    "who": [
+      "Every Ontario employer covered by the OHSA, whatever its size: violence and harassment policies, a written harassment program, and information and instruction for every worker, including part-time, temporary and student workers.",
+      "Workplaces with 6 or more workers regularly employed: the violence, harassment and health and safety policies must be written and posted. With 5 or fewer, an inspector may order the violence and harassment policies to be in writing."
+    ],
+    "steps": [
+      "Post the policies at a conspicuous place in the workplace, or in a readily accessible electronic format: the OHSA allows either.",
+      "Give every worker information and instruction on the contents of the violence and harassment policies and programs, when they start and when a policy or program changes substantially. Ontario's code of practice says it must be given in a manner and language the worker would reasonably understand.",
+      "Suggestion: have each worker sign an acknowledgment that names the policy, its version and the date. A signature is not a requirement in the texts we read; it is a simple record of the information you gave.",
+      "Review the violence and harassment policies at least once a year, and the harassment program too, as the OHSA requires. When a review changes a policy, give workers the new version and have it signed again.",
+      "Keep the signed acknowledgments and a note of each information session (date, topic, who attended) for at least one year, as the code of practice says. Separately, O. Reg. 297/13 requires a record of each worker's and supervisor's basic health and safety awareness training."
+    ],
+    "notes": [
+      "Posting and a signature do not replace instruction: Ontario says workers should know how to report harassment, including when the employer or supervisor is the alleged harasser, how complaints are investigated and how information is kept confidential.",
+      "Supervisors and anyone who receives complaints may need more instruction, such as how to respond to a complaint, investigate and keep records.",
+      "Ontario's pages are general information; the OHSA and its regulations are the official text."
+    ],
+    "nextText": "Create a free account: Complice sends your policies to sign by email or text message link, QR code or paper sheet, records who signed which version and when, and gathers it all in a proof binder ready to print. Signatures and the binder come with the monthly plans, which you can try for free.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Prouver que votre personnel a reçu vos politiques en Ontario",
+    "description": "En Ontario, l'employeur affiche ses politiques et donne au personnel information et directives à leur sujet. Un accusé de réception signé en garde trace.",
+    "answer": "Selon la Loi sur la santé et la sécurité au travail (LSST), tout employeur de l'Ontario doit élaborer une politique sur la violence au travail et une politique sur le harcèlement au travail, les revoir au moins une fois par année, et donner à chaque travailleuse ou travailleur des renseignements et des directives sur le contenu de ces politiques et de leurs programmes (articles 32.0.1, 32.0.5 et 32.0.8). Si 6 personnes ou plus travaillent régulièrement dans le lieu de travail, ces politiques et la politique de santé et de sécurité au travail doivent être écrites et affichées à un endroit bien en vue ou dans un format électronique facilement accessible. Le code de pratique de l'Ontario sur le harcèlement indique que l'employeur devrait conserver une trace des renseignements et directives fournis pendant au moins un an. Les textes consultés n'exigent pas de signature : nous la suggérons comme moyen simple de garder une trace datée.",
+    "who": [
+      "Tout employeur de l'Ontario visé par la LSST, peu importe sa taille : politiques sur la violence et le harcèlement, programme écrit contre le harcèlement, et renseignements et directives pour tout le personnel, y compris le personnel à temps partiel, temporaire ou étudiant.",
+      "Les lieux de travail où 6 personnes ou plus travaillent régulièrement : les politiques sur la violence, le harcèlement et la santé et la sécurité doivent être écrites et affichées. Avec 5 personnes ou moins, une inspection peut mener à un ordre de mettre par écrit les politiques sur la violence et le harcèlement."
+    ],
+    "steps": [
+      "Affichez les politiques à un endroit bien en vue dans le lieu de travail, ou dans un format électronique facilement accessible : la LSST permet l'un ou l'autre.",
+      "Donnez à tout le personnel des renseignements et des directives sur le contenu des politiques et des programmes sur la violence et le harcèlement, à l'embauche et quand une politique ou un programme change de façon importante. Selon le code de pratique de l'Ontario, ils doivent être donnés d'une manière et dans une langue que la personne peut raisonnablement comprendre.",
+      "Suggestion : faites signer à chaque personne un accusé de réception qui nomme la politique, sa version et la date. La signature n'est pas une exigence des textes consultés; c'est une trace simple de l'information donnée.",
+      "Revoyez les politiques sur la violence et le harcèlement au moins une fois par année, ainsi que le programme contre le harcèlement, comme l'exige la LSST. Quand une révision change une politique, remettez la nouvelle version au personnel et faites-la signer de nouveau.",
+      "Conservez les accusés de réception signés et une note de chaque séance d'information (date, sujet, personnes présentes) pendant au moins un an, comme le dit le code de pratique. Par ailleurs, le Règl. de l'Ont. 297/13 exige un dossier de la formation de base de sensibilisation à la santé et à la sécurité de chaque personne."
+    ],
+    "notes": [
+      "L'affichage et la signature ne remplacent pas les directives : selon l'Ontario, le personnel devrait savoir comment signaler du harcèlement, y compris quand la personne qui supervise ou l'employeur est en cause, comment les plaintes font l'objet d'une enquête et comment l'information reste confidentielle.",
+      "Les personnes qui supervisent et celles qui reçoivent les plaintes peuvent avoir besoin de directives supplémentaires, par exemple pour répondre à une plainte, mener une enquête et tenir des dossiers.",
+      "Les pages de l'Ontario sont de l'information générale; la LSST et ses règlements sont le texte officiel."
+    ],
+    "nextText": "Créez un compte gratuit : Complice envoie vos politiques à signer par lien (courriel ou texto), code QR ou feuille papier, consigne qui a signé quelle version et quand, et réunit le tout dans un cahier de preuves prêt à imprimer. Les signatures et le cahier font partie des forfaits mensuels, à essayer gratuitement.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}

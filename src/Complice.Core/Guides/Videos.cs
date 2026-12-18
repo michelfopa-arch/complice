@@ -46,18 +46,21 @@ public static class Videos
         Guides = [QuebecHarassmentPolicyGuide],
     };
 
-    /// <summary>Video 03: the team's signatures (published 2026-12-17). No Québec guide is about getting policies
-    /// signed, so it goes on the harassment policy guide, below video 02 (the step after adopting).</summary>
+    /// <summary>Video 03: the team's signatures (published 2026-12-17). On the harassment policy guide, below video 02
+    /// (the step after adopting), and on the guide about proving staff received the policies (batch 5, 2026-12-18).</summary>
     public static readonly GuideVideo QuebecTeamSignatures = new(
         "team-signatures", "QC", YouTubeIdEn: "mShUhvZQXIU", YouTubeIdFr: "1BpKmQstEPU",
         TitleEn: "Who signed? The proof that keeps up with your team",
         TitleFr: "Qui a signé? La preuve qui avance avec votre équipe")
     {
-        Guides = [QuebecHarassmentPolicyGuide],
+        Guides = [QuebecHarassmentPolicyGuide, QuebecProofGuide],
     };
 
     /// <summary>The Québec harassment policy guide (its English slug).</summary>
     public const string QuebecHarassmentPolicyGuide = "quebec-harassment-policy";
+
+    /// <summary>The Québec guide on proving staff received and signed the policies (its English slug).</summary>
+    public const string QuebecProofGuide = "quebec-proof-staff-signed-policies";
 
     /// <summary>Every published video, in the order they show on a page.</summary>
     public static readonly IReadOnlyList<GuideVideo> All = [QuebecEmployerObligations, QuebecHarassmentPolicy, QuebecTeamSignatures];

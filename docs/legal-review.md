@@ -3,6 +3,53 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-18 guide batch 5: legal check done (4 guides), closed except one item to watch
+
+Files: src/Complice.Core/Guides/Content/{quebec-proof-staff-signed-policies, ontario-proof-staff-received-policies,
+quebec-maternity-paternity-parental-leave, ontario-pregnancy-and-parental-leave}.json. Read on **2026-12-18** by the
+legal checker: LégisQuébec LNT N-1.1 (answered this time, "à jour au 15 octobre 2026"), ESA and OHSA on e-Laws (EN and
+FR, consolidations from 2026-01-01 and 2025-11-27, through the e-Laws API since the pages need JavaScript), the
+ontario.ca ESA guide (2024-07-08), code of practice (2026-03-25) and "Understand the law" page, the CNESST and
+Québec.ca pages cited. Nothing left from memory.
+
+**To watch (open):** Ontario placement of a child leave (ESA s. 47.1, and s. 49(1) 61/62/63 weeks, 2024, c. 41,
+Sched. 1) is still "not in force" on e-Laws; the guide says so with the date. When it is proclaimed, update the ON leave
+guide (16 weeks, parental 62 weeks after it, s. 15(7) records).
+
+**Closed, with what changed:**
+1. LNT s. 81.19 was amended by **2024, c. 4, a. 18**: the CNESST interpretation-guide page (ends at 2018) is out of date.
+   The current text keeps "adopter et rendre disponible" and now lists the policy contents, incl. complaint documents
+   kept at least two years (para. 7). The guide now cites LégisQuébec instead of the old CNESST page, and attributes the
+   2-year rule to s. 81.19.
+2. OHSA: information and instruction on the harassment policy and program is **s. 32.0.8** (Act and code of practice
+   Part IV); 32.0.7 is the investigation and yearly program review. The ontario.ca "Understand the law" page (3.6)
+   misnumbers it. The guide cites 32.0.8: correct, no change.
+3. Wording: "lets you show ... that the policy was known" implied proof of knowledge; now "it leaves a trace you can show
+   if you are ever asked" / « c'est une trace que vous pourrez présenter si on vous la demande »; "a good practice we
+   suggest" is now "a practice we suggest". "No signature is required" (QC descriptions) is now "The texts we read
+   require no signature" / « Aucun texte lu n'exige de signature ». "Section 81.19 and the CNESST pages we read do not
+   require a signature" is now true of what was read (the LSST itself was not read). ON "The texts we read do not require
+   a signature": fine. No promise of protection or compliance left.
+4. Placement of a child leave: correctly stated (passed in 2024, not in force on 2026-12-18). No change.
+5. ESA s. 46(4)(b) says "legally qualified medical practitioner", defined in s. 46.1 (physician, midwife, RN with an
+   extended certificate, a prescribed class); the official French is « médecin dûment qualifié ». « praticien de la
+   santé » is a different ESA term (family medical leave, s. 49.1). EN and FR now use the statutory terms, with the ontario.ca
+   guide's examples (médecin, sage-femme, infirmière praticienne ou infirmier praticien).
+6. LNT s. 81.14: « est présumée avoir démissionné » (not « considérée comme démissionnaire », which is the CNESST page's
+   paraphrase « peut considérer qu'il s'agit d'une démission »). Both languages now quote the Act with the article; the
+   CNESST's "better to try to reach them" is kept and attributed.
+7. Numbers: all checked against the Act and the pages. QC: 18 weeks (81.4), 16th week / 20 weeks after the week of the
+   birth (81.5), 3 weeks' notice and certificate (81.6), 6th week and 8 days (81.8), 5 weeks and 78 weeks (81.2, 81.2.1),
+   65 weeks and 85 weeks (81.10, 81.11), part-time return (81.13), split (81.14.1), insurance (81.15), reinstatement
+   (81.15.1). Fixed: 78 and 85 weeks run from **the week** of the birth or of the placement, and 81.11 allows 104 weeks
+   in cases set by regulation (now mentioned). ON: 13, 17, 61/63, 78 weeks, 2 and 4 weeks' notice, s. 15(7) 3 years,
+   ss. 51-53: all match. Fixed: a birth parent on pregnancy leave **must** start parental leave when it ends unless the
+   child is not yet in their care (s. 48(3)); it said "usually". Québec.ca RQAP pages (ROE, RQAP form, vacation during
+   the maternity benefit period, top-ups without approval) match.
+
+Tests: the QC source check now allows LégisQuébec; new pins on « présumée avoir démissionné (article 81.14) » and the
+ESA terms.
+
 ## 2026-12-18 own policy replacing a template (quality rounds 7 and 8): read, closed
 
 Legal checker (not a lawyer, no legal opinion). No legal statement and no source in these texts; read for "does it

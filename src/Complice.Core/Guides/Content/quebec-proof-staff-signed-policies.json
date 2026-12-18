@@ -1,0 +1,62 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-proof-staff-signed-policies",
+  "slugFr": "preuve-personnel-politiques-signees-quebec",
+  "group": "policies",
+  "order": 28,
+  "updated": "2026-12-18",
+  "next": { "page": "/Account/SignIn" },
+  "obligations": ["harassment_policy"],
+  "sources": [
+    { "en": "CNESST: Psychological harassment prevention and complaint policy (in French)", "fr": "CNESST : Politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement" },
+    { "en": "CNESST: Help writing a psychological harassment prevention and complaint policy (in French)", "fr": "CNESST : Aide à la rédaction d'une politique de prévention et de prise en charge du harcèlement psychologique", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement/aide-redaction-politique-prevention-harcelement", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/milieu-travail-sain/harcelement-au-travail/politique-prevention-prise-en-charge-harcelement/aide-redaction-politique-prevention-harcelement" },
+    { "en": "Act respecting labour standards, section 81.19", "fr": "Loi sur les normes du travail, article 81.19", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "CNESST: Employers' rights and obligations (in French)", "fr": "CNESST : Droits et obligations des employeurs", "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/cnesst/droits-obligations-pour-tous-en-matiere-travail/droits-obligations-employeurs" }
+  ],
+  "en": {
+    "title": "Proving your staff received and signed your policies in Québec",
+    "description": "In Québec, your harassment policy must be made available to staff. The texts we read require no signature; a dated, signed receipt shows who got it.",
+    "answer": "Every Québec employer must adopt a psychological harassment prevention and complaint processing policy and make it available to its employees (Act respecting labour standards, section 81.19). The CNESST says the policy must be easily accessible so that staff know it, for example shared online or posted where everyone can see it. Section 81.19 and the CNESST pages we read do not require a signature or an acknowledgment of receipt. Keeping a dated record of who received which version is a practice we suggest: it leaves a trace you can show if you are ever asked.",
+    "who": [
+      "Every Québec employer, from the first employee: the harassment policy applies to all businesses.",
+      "Your other written policies and rules (health and safety, absences, phone use and so on): the CNESST also reminds employers that they must inform each worker of the risks of their work and provide training and supervision."
+    ],
+    "steps": [
+      "Make the policy easy to reach. As examples, the CNESST lists posting it in an easily accessible place, giving it to each worker, or sharing it on the company intranet.",
+      "Give it to each new hire on their first days. The CNESST suggests including information on harassment in the welcome training of new workers.",
+      "Suggestion: ask each person to sign an acknowledgment that names the document and its version, with the date. An electronic signature or a sheet signed by hand both leave a record; the CNESST pages we read do not set a form.",
+      "When the policy changes, have the new version signed: a signature on the old version does not show the new one was read. As an example, the CNESST mentions reviewing and updating the policy every year.",
+      "Keep the signed acknowledgments with the version that was signed, and note each information or training session (date, topic, who attended), so you can find them quickly."
+    ],
+    "notes": [
+      "A signature does not replace information: the CNESST says the policy covers information and training programs on preventing harassment, and suggests reminding staff of the measures in place regularly.",
+      "Documents about a complaint are a separate matter: under section 81.19, the policy sets out how they stay confidential and how long they are kept, at least 2 years.",
+      "The acknowledgment of receipt is a practice we suggest, not a requirement we read in section 81.19 or the CNESST pages. The CNESST pages are general information; the Act prevails."
+    ],
+    "nextText": "Create a free account: Complice sends your policies to sign by email or text message link, QR code or paper sheet, records who signed which version and when, and gathers it all in a proof binder ready to print. Signatures and the binder come with the monthly plans, which you can try for free.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Prouver que votre personnel a reçu et signé vos politiques au Québec",
+    "description": "Au Québec, la politique sur le harcèlement doit être accessible au personnel. Aucun texte lu n'exige de signature; un accusé de réception en garde trace.",
+    "answer": "Tout employeur québécois doit adopter une politique de prévention et de prise en charge des situations de harcèlement psychologique et la rendre disponible à son personnel (Loi sur les normes du travail, article 81.19). Selon la CNESST, la politique doit être facilement accessible pour être connue du personnel, par exemple diffusée en ligne ou affichée à la vue de tout le monde. L'article 81.19 et les pages de la CNESST que nous avons consultées n'exigent ni signature ni accusé de réception. Garder une trace datée de qui a reçu quelle version est une pratique que nous suggérons : c'est une trace que vous pourrez présenter si on vous la demande.",
+    "who": [
+      "Tout employeur québécois, dès la première personne salariée : la politique contre le harcèlement vise toutes les entreprises.",
+      "Vos autres politiques et règles écrites (santé et sécurité, absences, usage du téléphone, etc.) : la CNESST rappelle aussi que l'employeur doit informer chaque travailleuse ou travailleur des risques liés à son travail et lui offrir formation et supervision."
+    ],
+    "steps": [
+      "Rendez la politique facile à consulter. La CNESST donne comme exemples de l'afficher dans un endroit facilement accessible, de la remettre à chaque membre du personnel ou de la diffuser dans l'intranet de l'entreprise.",
+      "Remettez-la à chaque personne nouvellement embauchée dès son accueil. La CNESST suggère d'intégrer l'information sur le harcèlement dans la formation d'accueil.",
+      "Suggestion : demandez à chaque personne de signer un accusé de réception qui nomme le document et sa version, avec la date. Une signature électronique ou une feuille signée à la main laissent toutes deux une trace; les pages de la CNESST consultées n'imposent aucune forme particulière.",
+      "Quand la politique change, faites signer la nouvelle version : une signature sur l'ancienne ne montre pas que la nouvelle a été lue. À titre d'exemple, la CNESST mentionne une révision et une mise à jour de la politique chaque année.",
+      "Conservez les accusés de réception signés avec la version correspondante, et notez chaque séance d'information ou de formation (date, sujet, personnes présentes), pour les retrouver rapidement."
+    ],
+    "notes": [
+      "La signature ne remplace pas l'information : selon la CNESST, la politique prévoit des programmes d'information et de formation sur la prévention du harcèlement, et elle suggère de rappeler régulièrement au personnel les mesures en place.",
+      "Les documents liés à une plainte sont une autre question : selon l'article 81.19, la politique précise comment en assurer la confidentialité et combien de temps les conserver, soit au moins 2 ans.",
+      "L'accusé de réception est une pratique que nous suggérons, pas une exigence relevée dans l'article 81.19 ni dans les pages de la CNESST. Les pages de la CNESST sont de l'information générale; la loi a préséance."
+    ],
+    "nextText": "Créez un compte gratuit : Complice envoie vos politiques à signer par lien (courriel ou texto), code QR ou feuille papier, consigne qui a signé quelle version et quand, et réunit le tout dans un cahier de preuves prêt à imprimer. Les signatures et le cahier font partie des forfaits mensuels, à essayer gratuitement.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}

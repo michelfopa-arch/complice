@@ -48,8 +48,10 @@ public partial class VideoTests
         var guide = new GuideLibrary().Find(Videos.QuebecHarassmentPolicyGuide, "QC");
         Assert.NotNull(guide);
         Assert.Equal([Videos.QuebecHarassmentPolicy, Videos.QuebecTeamSignatures], Videos.ForGuide("QC", guide!.Slug));
-        // No Québec guide is about getting policies signed: video 03 goes with video 02 (see Videos.cs).
-        Assert.DoesNotContain(new GuideLibrary().All, g => g.Jurisdiction == "QC" && g.Slug.Contains("sign"));
+        // The guide about proving staff signed the policies (batch 5) shows video 03 alone, on the Québec site only.
+        Assert.NotNull(new GuideLibrary().Find(Videos.QuebecProofGuide, "QC"));
+        Assert.Equal([Videos.QuebecTeamSignatures], Videos.ForGuide("QC", Videos.QuebecProofGuide));
+        Assert.Empty(Videos.ForGuide("ON", "ontario-proof-staff-received-policies"));
         // Every other Québec guide and the guides list keep video 01.
         Assert.Equal([Videos.QuebecEmployerObligations], Videos.ForGuide("QC", "quebec-statutory-holidays"));
         Assert.Same(Videos.QuebecEmployerObligations, Videos.ForGuides("QC"));
