@@ -3,6 +3,53 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-18 guide batch 6: legal check done (4 guides), closed except two items to confirm
+
+Files: src/Complice.Core/Guides/Content/{quebec-record-of-employment, ontario-record-of-employment, quebec-pay-slip,
+quebec-reprisals-prohibited-practices}.json. Read on **2026-12-18** by the legal checker (not a lawyer, no legal
+opinion): LégisQuébec N-1.1 and its 7 regulations (r. 0.1 to r. 6), C-27 and C-11 (« à jour au 15 octobre 2026 »,
+C-27 au 28 octobre 2026); EI Regulations SOR/96-332 in Justice Canada's laws-lois-xml (EN and FR, current-date
+2026-11-29); ESA 2000 on e-Laws through its own API (EN and FR, version in force from 2026-12-10); the CNESST,
+Québec.ca and ontario.ca pages cited. Nothing left from memory.
+
+**To confirm (open, low):**
+1. Justice Laws (laws-lois.justice.gc.ca) still answers 403 here: confirm EI Regulations ss. 14 and 19 there (the XML
+   is Justice Canada's own publication, so a difference is unlikely).
+2. canada.ca does not answer curl; Service Canada's ROE guide was read through WebFetch (first 100,000 characters,
+   quoted passages). Its paper deadline says "within 5 calendar days of" the first day **or** the day the employer
+   becomes aware; s. 19(3)(a) says 5 days after **the later of** the two. The guides follow the Regulations. No change
+   unless a full read of the guide shows otherwise.
+
+**Verdict per guide (closed):**
+1. **QC record of employment: facts right, 3 fixed.** ROE duty s. 19(2), interruption s. 14(1)-(2) ("more than 40%"
+   reduction = "below 60%"), electronic deadline s. 19(3.1)(a), work certificate LNT s. 84, RQAP page (updated
+   2026-12-15): all match. Fixed: the answer's "paper ROE, within 5 days" now says from the later of the first day and
+   the day you learn of it (s. 19(3)(a)); the English names the plan QPIP (its English name, as Service Canada writes
+   it), keeping « RQAP » for the French form; the RQAP form case adds "because of the nature of their job", as Québec.ca
+   says.
+2. **ON record of employment: facts right, 2 fixed.** Same federal facts. **ESA s. 11(5) read** (EN and FR): wages due
+   no later than the later of 7 days after employment ends and the day that would have been the next pay day. The step
+   now cites s. 11(5) (new source, e-Laws) with the Act's "would have been the next pay day" (it said "next regular pay
+   day"); that vacation, termination and severance pay are included stays attributed to the ontario.ca guide. Same
+   paper deadline fix as item 1.
+3. **QC pay slip: facts right, 2 fixed.** LNT ss. 42, 43, 46 (13 items), 47, 48, 49, 140 and the CNESST guide on s. 46
+   (no format, remit not just make available, "where applicable", penal proceedings) match. **"No regulation under
+   s. 46" confirmed:** none of the 7 regulations on LégisQuébec is made under s. 46 (enabling sections 29, 88, 89, 90,
+   90.1, 91, 92.1, 92.7) and none mentions the pay slip; the note now cites that reading. Fixed: s. 43's one-month
+   interval also covers some other workers (s. 1, para. 10), not only managers.
+4. **QC reprisals: facts right, 4 fixed, wording made neutral.** LNT ss. 122, 122.1, 123, 123.1, 123.2, 123.3, 123.4,
+   124 and Labour Code s. 17 match. **Charter of the French language s. 45 and s. 47 read:** the language ground is a
+   Charter prohibition (not LNT s. 122), with its own 45-day complaint to the CNESST; the guide now says so and cites
+   C-11. Fixed: s. 122(3) is a "seizure in the hands of a third person" (it said "seizure of wages"); jury and witness
+   grounds now as in s. 122(18)-(19); s. 124 applies "unless another remedy, other than damages, is provided" (it said
+   "can also complain", which read as cumulative). Wording: step 1 was an instruction ("check whether the person
+   recently used a right"), now a description of what s. 122 can cover; "We suggest writing down the facts" now adds
+   that whether a cause is good and sufficient is for the Tribunal to decide, so it does not read as a way around the
+   presumption. No promise of compliance or protection left in the four guides.
+
+**Law watch:** canada.ca and laws-lois.justice.gc.ca are still not watched hosts (tools/law-watch/build-sources.mjs),
+so the two ROE guides' federal sources are not watched yet; ESA (statute/00e41) and LégisQuébec are.
+
 ## 2026-12-18 guide batch 5: legal check done (4 guides), closed except one item to watch
 
 Files: src/Complice.Core/Guides/Content/{quebec-proof-staff-signed-policies, ontario-proof-staff-received-policies,

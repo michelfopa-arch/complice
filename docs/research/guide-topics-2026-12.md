@@ -81,13 +81,20 @@ docs/legal-review.md, entry of the same day).
 | 15 | Maternity, paternity and parental leave and the RQAP | QC | `quebec-maternity-paternity-parental-leave` / `conges-maternite-paternite-parental-quebec` (batch 5, was rank 3) |
 | 16 | Pregnancy and parental leave: what the employer does | ON | `ontario-pregnancy-and-parental-leave` / `conge-de-maternite-et-conge-parental-ontario` (batch 5, was rank 2) |
 
-Still to write:
+**Batch 6 (2026-12-18), done.** The three topics left on the list: the record of employment, one guide per province
+(federal Employment Insurance Regulations and Service Canada's guide, plus each province's own angle: the RQAP form and
+the LNT work certificate in Québec, the ESA final pay date in Ontario), the Québec pay slip (LNT s. 46) and the Québec
+prohibited practices (LNT s. 122 to 123.4, 45 days, the Labour Code presumption). The guide tests now allow canada.ca and
+Justice Laws as sources on both sites. Pages read and gaps in docs/legal-review.md, entry of the same day.
 
-| Rank | Topic | Province | Sample queries | Evidence and fit |
-|---|---|---|---|---|
-| 1 | Record of employment (ROE) when someone leaves | both (federal, one guide per province) | « relevé d'emploi délai employeur », "ROE deadline employer" | [ESTIMATE] high demand; canada.ca source; fits the termination calculators. Each province's guide must link only its own provincial rules. The Québec leave guide (batch 5) already says the ROE is filled in when someone announces a parental leave (Québec.ca). |
-| 2 | Statement of wages and pay slips: what must be on them | QC | « bulletin de paie obligatoire Québec » | [ESTIMATE] CNESST; fits the new-hire pack. |
-| 3 | Reprisals: what an employer must not do after a complaint | QC | « pratique interdite CNESST », « représailles employeur » | [VERIFIED in part] the 45-day prohibited-practice complaint was read for #70 and again for batch 2. Fits the harassment kit. Partly covered by the Québec probation guide (2026-12-14). |
+| Done | Topic | Province | Guide (EN / FR slug) |
+|---|---|---|---|
+| 17 | Record of employment (ROE) | QC | `quebec-record-of-employment` / `releve-d-emploi-quebec` (batch 6, was rank 1) |
+| 18 | Record of employment (ROE) | ON | `ontario-record-of-employment` / `releve-d-emploi-ontario` (batch 6, was rank 1) |
+| 19 | Pay slips: what must be on them | QC | `quebec-pay-slip` / `bulletin-de-paie-quebec` (batch 6, was rank 2) |
+| 20 | Reprisals and prohibited practices | QC | `quebec-reprisals-prohibited-practices` / `pratiques-interdites-represailles-quebec` (batch 6, was rank 3) |
+
+Still to write: nothing left from this list; Mary's next scan sets the following topics.
 
 ## 4. Searches run this time
 
@@ -106,3 +113,8 @@ Batch 5 (2026-12-18): searches restricted to cnesst.gouv.qc.ca and quebec.ca («
 harcèlement diffusion », « obligations de l'employeur informer former superviser », « congé de maternité paternité
 parental », « RQAP employeur relevé d'emploi ») and the CNESST interpretation guide s. 81.19; the ontario.ca pages were
 taken from the existing guides' sources and the e-Laws texts (OHSA, ESA, O. Reg. 297/13).
+
+Batch 6 (2026-12-18): searches restricted to canada.ca (« Record of Employment employers when to issue ROE deadline »,
+« Chapitre 1 Comprendre le formulaire du relevé d'emploi ») and cnesst.gouv.qc.ca (« bulletin de paie mentions
+obligatoires salaire », « pratique interdite plainte 45 jours représailles employeur »); LégisQuébec N-1.1 and C-27,
+the Employment Insurance Regulations and the ontario.ca ESA guide were opened directly.

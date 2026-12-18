@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 31 for Ontario and 29 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 32 for Ontario and 32 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_31_Ontario_guides_and_the_29_Quebec_guides()
+    public void Loads_the_32_Ontario_guides_and_the_32_Quebec_guides()
     {
-        Assert.Equal(60, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 31), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 29), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(64, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 32), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 32), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(120, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(128, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -437,12 +437,83 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_record_of_employment_pay_slip_and_reprisal_guides_cite_their_own_texts()
+    {
+        // Weekly guides batch 6 (2026-12-18): the federal record of employment on each province's site, the Québec pay
+        // slip (LNT s. 46) and the Québec prohibited practices (LNT s. 122 and 123, 45 days).
+        var quebecRoe = Library.Find("releve-d-emploi-quebec", "QC")!;
+        var ontarioRoe = Library.Find("ontario-record-of-employment", "ON")!;
+        foreach (var roe in new[] { quebecRoe, ontarioRoe })
+        {
+            Assert.Contains("section 19 of the Employment Insurance Regulations", roe.En.Answer);
+            Assert.Contains("l'article 19 du Règlement sur l'assurance-emploi", roe.Fr.Answer);
+            Assert.Contains("60%", roe.En.Answer);
+            Assert.Contains("60\u00a0%", roe.Fr.Answer);
+            Assert.Contains(roe.En.Steps, s => s.Contains("13 or fewer pay periods") && s.Contains("whichever is later"));
+            Assert.Contains(roe.Sources, s => s.Url.StartsWith("https://www.canada.ca/en/") && s.UrlFr!.StartsWith("https://www.canada.ca/fr/"));
+            Assert.Contains(roe.Sources, s => s.Url == "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/");
+        }
+        Assert.Contains(quebecRoe.En.Steps, s => s.Contains("RQAP"));
+        Assert.Contains(quebecRoe.Fr.Steps, s => s.Contains("certificat de travail (article 84"));
+        Assert.Contains(ontarioRoe.En.Steps, s => s.Contains("7 days after the employment ends"));
+        Assert.Equal("/Tools/QuebecTerminationNotice", quebecRoe.Next.Page);
+        Assert.Equal("/Tools/TerminationPay", ontarioRoe.Next.Page);
+
+        var paySlip = Library.Find("bulletin-de-paie-quebec", "QC")!;
+        Assert.Equal("pay", paySlip.Group);
+        Assert.Contains("L'article 46", paySlip.Fr.Answer);
+        Assert.Contains("pas seulement le rendre disponible", paySlip.Fr.Answer);
+        Assert.Contains(paySlip.Fr.Steps, s => s.Contains("article 47"));
+        Assert.Contains(paySlip.Fr.Steps, s => s.Contains("16 jours"));
+
+        var reprisals = Library.Find("pratiques-interdites-represailles-quebec", "QC")!;
+        Assert.Contains("45 jours", reprisals.Fr.Answer);
+        Assert.Contains("90 jours", reprisals.Fr.Answer);
+        Assert.Contains("(article 123)", reprisals.Fr.Answer);
+        Assert.Contains(reprisals.Fr.Steps, s => s.Contains("l'article 17 de ce code"));
+        Assert.Contains(reprisals.Fr.Steps, s => s.Contains("20 semaines"));
+        Assert.Contains("Nous suggérons", reprisals.Fr.Steps[1]);
+        Assert.Contains("We suggest", reprisals.En.Steps[1]);
+
+        foreach (var guide in new[] { quebecRoe, paySlip, reprisals })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.quebec\.ca/|^https://www\.canada\.ca/|^https://laws-lois\.justice\.gc\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+            Assert.Null(Library.Find(guide.SlugFr, "ON"));
+        }
+        Assert.All(ontarioRoe.Sources, s => Assert.Matches(@"^https://www\.ontario\.ca/|^https://www\.canada\.ca/|^https://laws-lois\.justice\.gc\.ca/", s.Url));
+        Assert.Null(Library.Find(ontarioRoe.Slug, "QC"));
+        Assert.Null(Library.Find(ontarioRoe.SlugFr, "QC"));
+        var ontarioText = string.Concat(new[] { ontarioRoe.En, ontarioRoe.Fr }.SelectMany(t => new[] { t.Answer, t.Description }.Concat(t.Who).Concat(t.Steps).Concat(t.Notes ?? [])));
+        Assert.DoesNotContain("CNESST", ontarioText);
+        Assert.DoesNotContain("RQAP", ontarioText);
+
+        // The record of employment guides link each province's own calculators.
+        Assert.Contains(quebecRoe, Library.ForTool("QC", "/Tools/QuebecTerminationNotice"));
+        Assert.Contains(ontarioRoe, Library.ForTool("ON", "/Tools/TerminationPay"));
+        Assert.Contains(paySlip, Library.ForTool("QC", "/Tools/QuebecVacationPay"));
+
+        // Information, never a promise; French typography and search snippet length.
+        foreach (var guide in new[] { quebecRoe, ontarioRoe, paySlip, reprisals })
+        {
+            Assert.DoesNotContain("complian", string.Concat(guide.En.Steps) + guide.En.Answer + guide.En.NextText, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("conformité", string.Concat(guide.Fr.Steps) + guide.Fr.Answer + guide.Fr.NextText, StringComparison.OrdinalIgnoreCase);
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" ?", line));
+            Assert.All(fr, line => Assert.DoesNotContain("« ", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" »", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(60, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(64, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
