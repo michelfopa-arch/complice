@@ -63,6 +63,7 @@ builder.Services.AddScoped<Complice.Web.Account.BusinessExport>();
 builder.Services.AddSingleton<Complice.Web.News.NewsletterSignup>();
 builder.Services.AddSingleton<Complice.Web.Tools.ToolResultEmailer>();
 builder.Services.AddSingleton<Complice.Web.Signing.SigningRequests>();
+builder.Services.AddSingleton<Complice.Web.Admin.TestBusinessBuilder>();
 builder.Services.AddHostedService<NewsletterWorker>();
 builder.Services.AddHostedService<RetentionWorker>();
 // The "update in progress" banner during a deploy, ended by the newly started app (roadmap item 115).

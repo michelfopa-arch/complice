@@ -36,6 +36,8 @@ BEGIN
     FROM OPENJSON(@EmailsJson) WITH ([party] VARCHAR(8), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX), [attach] BIT) j
     WHERE j.[party] IN ('employee', 'employer');
     DELETE FROM @Email WHERE [ToAddress] IS NULL;
+    -- A test business (roadmap #116) emails nobody on its staff; the owner's own copy goes.
+    DELETE FROM @Email WHERE [Party] = 'employee' AND (SELECT [IsTest] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId) = 1;
     -- One email per party at most.
     WITH [ranked] AS (SELECT ROW_NUMBER() OVER (PARTITION BY [Party] ORDER BY (SELECT 0)) AS [n] FROM @Email) DELETE FROM [ranked] WHERE [n] > 1;
 

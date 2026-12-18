@@ -24,7 +24,8 @@ public class BillingModel(
 
     public PlanInfo Plan { get; private set; } = new();
     public BusinessProfile? Business { get; private set; }
-    public bool PaymentsReady => stripe.IsConfigured;
+    /// <summary>Never for the operator's test businesses (roadmap item 116): no checkout, no portal.</summary>
+    public bool PaymentsReady => stripe.IsConfigured && !Plan.IsTest;
     public bool JustPaid { get; private set; }
     public string? Message { get; private set; }
     public bool JustBought { get; private set; }

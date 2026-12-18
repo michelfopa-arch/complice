@@ -1,5 +1,5 @@
 -- The trial email due now for a business (roadmap #50), on a connection for that tenant. No row when none is due:
--- only a business on its trial (billing.fn_Access), not one an accountant manages (they hear from the accountant).
+-- only a business on its trial (billing.fn_Access), not a test business (roadmap #116), not one an accountant manages (they hear from the accountant).
 --   ending   from 2 days before the trial ends;
 --   day7     from day 7, unless the ending email is already due (it says more);
 --   welcome  in the first 2 days.
@@ -20,7 +20,7 @@ BEGIN
         ('day7', 2, CASE WHEN @Now >= DATEADD(DAY, 7, t.[CreatedUtc]) AND @Now < DATEADD(DAY, -2, a.[TrialEndsUtc]) THEN 1 ELSE 0 END),
         ('welcome', 3, CASE WHEN @Now < DATEADD(DAY, 2, t.[CreatedUtc]) THEN 1 ELSE 0 END)
     ) d ([EmailCode], [Priority], [IsDue])
-    WHERE t.[TenantId] = @TenantId AND t.[IsArchived] = 0 AND a.[Access] = 'trial' AND d.[IsDue] = 1
+    WHERE t.[TenantId] = @TenantId AND t.[IsArchived] = 0 AND t.[IsTest] = 0 AND a.[Access] = 'trial' AND d.[IsDue] = 1
       AND NOT EXISTS (SELECT 1 FROM [ops].[TrialEmail] e WHERE e.[TenantId] = t.[TenantId] AND e.[EmailCode] = d.[EmailCode])
       AND NOT EXISTS (SELECT 1 FROM [auth].[PracticeClient] pc WHERE pc.[TenantId] = t.[TenantId] AND pc.[RemovedUtc] IS NULL)
     ORDER BY d.[Priority];

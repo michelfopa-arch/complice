@@ -13,11 +13,17 @@ public sealed class ClosedBusinessPurge(AccountData account, IFileStore files)
         var count = 0;
         foreach (var closure in await account.ListDueClosuresAsync(cancellationToken))
         {
-            await account.PurgeBusinessAsync(closure.TenantId, cancellationToken);
-            await files.DeleteFolderAsync($"tenants/{closure.TenantPublicId:N}", cancellationToken);
-            await account.MarkPurgedAsync(closure.TenantId, cancellationToken);
+            await PurgeAsync(closure, cancellationToken);
             count++;
         }
         return count;
+    }
+
+    /// <summary>One closed business: its rows (nothing left to delete is fine), then its files, then marked done.</summary>
+    public async Task PurgeAsync(DueClosure closure, CancellationToken cancellationToken = default)
+    {
+        await account.PurgeBusinessAsync(closure.TenantId, cancellationToken);
+        await files.DeleteFolderAsync($"tenants/{closure.TenantPublicId:N}", cancellationToken);
+        await account.MarkPurgedAsync(closure.TenantId, cancellationToken);
     }
 }

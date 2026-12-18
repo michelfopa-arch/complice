@@ -6,7 +6,8 @@
 -- @AsClient = 1: an accountant sets up a client of their practice (roadmap #24) instead; the business has no owner
 -- until the accountant hands it over, and it opens for them (AppUser.CurrentClientTenantId).
 -- Errors: 50020 USER_HAS_BUSINESS, 50021 JURISDICTION_NOT_OPEN, 50022 PROFILE_INCOMPLETE, 50023 NAME_REQUIRED,
---         50094 CLIENT_LIMIT, 50096 PRACTICE_REQUIRED.
+--         50094 CLIENT_LIMIT, 50096 PRACTICE_REQUIRED, 50170 OPERATOR_REQUIRED.
+-- @IsTest = 1 (roadmap #116): the operator's test business, only on the operator connection; not counted as a sign-up.
 -- Runs before the tenant exists, so the connection has no tenant session context.
 CREATE PROCEDURE [tenant].[Tenant_Create]
     @UserId           INT,
@@ -16,11 +17,15 @@ CREATE PROCEDURE [tenant].[Tenant_Create]
     @AnswersJson      NVARCHAR(MAX),
     @AsClient         BIT = 0,
     @MaxClients       INT = 25,
-    @HeardFrom        VARCHAR(20) = NULL
+    @HeardFrom        VARCHAR(20) = NULL,
+    @IsTest           BIT = 0
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+
+    IF @IsTest = 1 AND ISNULL(CAST(SESSION_CONTEXT(N'Operator') AS INT), 0) <> 1
+        THROW 50170, N'OPERATOR_REQUIRED', 1;
 
     SET @LegalName = LTRIM(RTRIM(@LegalName));
     IF @LegalName IS NULL OR @LegalName = N''
@@ -60,8 +65,8 @@ BEGIN
         THROW 50020, N'USER_HAS_BUSINESS', 1;
     END;
 
-    INSERT INTO [tenant].[Tenant] ([JurisdictionCode], [LegalName], [PreferredCulture], [HeardFrom])
-    VALUES (@JurisdictionCode, @LegalName, @PreferredCulture, @HeardFrom);
+    INSERT INTO [tenant].[Tenant] ([JurisdictionCode], [LegalName], [PreferredCulture], [HeardFrom], [IsTest])
+    VALUES (@JurisdictionCode, @LegalName, @PreferredCulture, @HeardFrom, ISNULL(@IsTest, 0));
     DECLARE @TenantId INT = SCOPE_IDENTITY();
 
     -- Roadmap #93: the business's journal starts empty (Seq 0, 32 zero bytes).
@@ -80,7 +85,8 @@ BEGIN
     ELSE
         UPDATE [auth].[AppUser] SET [TenantId] = @TenantId, [Role] = 'owner', [CurrentClientTenantId] = NULL WHERE [UserId] = @UserId;
 
-    EXEC [ops].[Usage_Count] @EventCode = 'account.created', @JurisdictionCode = @JurisdictionCode;
+    IF ISNULL(@IsTest, 0) = 0
+        EXEC [ops].[Usage_Count] @EventCode = 'account.created', @JurisdictionCode = @JurisdictionCode;
 
     COMMIT TRANSACTION;
 

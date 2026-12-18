@@ -27,7 +27,8 @@ public sealed record ProfileQuestion(
 public sealed record BusinessProfile(
     int TenantId, string JurisdictionCode, string JurisdictionNameEn, string JurisdictionNameFr,
     string LegalName, string PreferredCulture, bool RemindersEnabled = true, Guid PublicId = default,
-    string? LogoFileKey = null, string? LogoContentType = null, DateTime CreatedUtc = default, bool StaffRemindersEnabled = true)
+    string? LogoFileKey = null, string? LogoContentType = null, DateTime CreatedUtc = default, bool StaffRemindersEnabled = true,
+    bool IsTest = false)
 {
     /// <summary>LR3-03: lets Dapper set the properties by column name when the columns differ from the constructor's
     /// (code and database briefly out of step during a deploy): an unknown column is ignored, a missing one keeps this default.</summary>

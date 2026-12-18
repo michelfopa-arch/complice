@@ -48,10 +48,12 @@ BEGIN
     SELECT [TokenHash], @TenantId, [ContractSignerId], [EmployeeId], DATEADD(DAY, @ValidDays, @Now), @ActorUserId, 'email', [Email]
     FROM @Request;
 
+    -- A test business (roadmap #116) emails nobody on its staff: the owner opens the links from the app.
     -- Sensitive: the link lets anyone holding it sign, so the body is cleared once sent.
     INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName])
     SELECT [Email], [Subject], [HtmlBody], [TextBody], 1, (SELECT [JurisdictionCode] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId), (SELECT [LegalName] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId)
-    FROM @Request;
+    FROM @Request
+    WHERE (SELECT [IsTest] FROM [tenant].[Tenant] WHERE [TenantId] = @TenantId) = 0;
 
     DECLARE @EmployeeId INT;
     DECLARE sent CURSOR LOCAL FAST_FORWARD FOR SELECT [EmployeeId] FROM @Request ORDER BY [ContractSignerId];

@@ -36,6 +36,9 @@ $business = 'E2E check'   # paths.mjs names every business "E2E check …" and e
 Install-BrowserTools
 if (-not $SkipBuild) { Build-TestApp $root }
 Remove-TestData $Server $Database $business 'e2e-check-'   # what a crashed run left
+# The two test businesses (roadmap #116) have fixed addresses and stay after the run, as their last reset made them.
+# Their old sign-in codes go, so that several runs in a row do not reach the limit of codes per address.
+Invoke-TestSql $Server $Database "DELETE FROM auth.LoginCode WHERE Email IN ('support+test-on@compliceontario.ca', 'support+test-qc@complicequebec.ca');" | Out-Null
 
 # The path of the update banner (roadmap #115) raises and ends the notice with sqlcmd, as a deploy does.
 $env:COMPLICE_CHECK_SERVER = $Server

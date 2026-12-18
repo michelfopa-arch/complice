@@ -99,7 +99,7 @@
             }
             else
             {
-                <p class="small text-danger mb-0">@T["BillingNotSetUp"]</p>
+                <p class="small text-danger mb-0">@T[plan.IsTest ? "BillingTestBusiness" : "BillingNotSetUp"]</p>
             }
         </div>
         @if (plan.StripeCustomerId is not null && Model.PaymentsReady)
@@ -119,7 +119,7 @@
         <p class="small text-muted">@T["OnceIntro", Purchases.UpdateMonths]</p>
         @if (!Model.PaymentsReady)
         {
-            <p class="small text-danger mb-0">@T["BillingNotSetUp"]</p>
+            <p class="small text-danger mb-0">@T[plan.IsTest ? "BillingTestBusiness" : "BillingNotSetUp"]</p>
         }
         else if (!Model.ToBuy.Any())
         {
