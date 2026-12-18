@@ -1,11 +1,16 @@
-// The user guide screenshots of the pages roadmap #87 changed (staff, key people, policy, signatures, staff without
-// email), kept in the repo so they can be retaken, on a fresh fake business "Boulangerie Exemple"
-// per province and language. node tools/browser/guide-shots.mjs <port> <outRoot> <suffix> [only=on-en,...]
+// Every user guide screenshot except the contracts page (guide-shots-contracts.mjs), kept in the repo so they can be
+// retaken, on a fresh fake business "Boulangerie Exemple" per province and language, along the path a new owner takes
+// today: sign in, the set-up questions, the dashboard, key people, the "Start here" policy (adopt it, then add the
+// first person and send in one step), more staff and an import, a second policy, signatures by person, staff without
+// email, training, subcontractors, reminders, the binder, My account, the plan and help.
+// node tools/browser/guide-shots.mjs <port> <outRoot> <suffix> [only=on-en,...] [textDir]
+// With a textDir, the main text of each page shot is also written there ({province}-{language}/{name}.txt), to
+// compare with the guide's steps.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [port, outRoot, suffix, onlyArg] = process.argv.slice(2);
+const [port, outRoot, suffix, onlyArg, textDir] = process.argv.slice(2);
 const only = onlyArg && onlyArg !== 'all' ? onlyArg.split(',') : null;
 const sites = { on: `https://localhost:${port}`, qc: `https://quebec.dev.localhost:${port}` };
 const browsers = {};
@@ -15,7 +20,7 @@ for (const language of ['en', 'fr']) {
 }
 const converter = await (await browsers.en.newContext()).newPage();
 const daysAgo = n => new Date(Date.now() - n * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
-let total = 0;
+let total = 0, count = 0;
 
 async function webp(png, file, quality = 0.72) {
   const data = await converter.evaluate(async ([b64, q]) => {
@@ -27,10 +32,12 @@ async function webp(png, file, quality = 0.72) {
   const bytes = Buffer.from(data.split(',')[1], 'base64');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, bytes);
-  total += bytes.length;
+  total += bytes.length; count++;
   console.log(`${file} ${(bytes.length / 1024).toFixed(0)} KB`);
 }
 
+// Shoots the box around the selectors (the first match of each), at most maxHeight high. The test sign-in address
+// "guide-…@example.com" shows as alex.tremblay@example.com.
 async function shot(page, dir, name, selectors, { pad = 16, maxHeight = 760 } = {}) {
   await page.evaluate(() => document.querySelectorAll('header, nav.navbar').forEach(e => { e.style.position = 'static'; e.style.top = 'auto'; }));
   await page.evaluate(() => {
@@ -38,6 +45,11 @@ async function shot(page, dir, name, selectors, { pad = 16, maxHeight = 760 } = 
     for (let n = walker.nextNode(); n; n = walker.nextNode())
       if (/guide-[a-z0-9-]+@example\.com/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/guide-[a-z0-9-]+@example\.com/g, 'alex.tremblay@example.com');
   });
+  if (textDir) {
+    const file = path.join(textDir, dir.split(path.sep).slice(-2).join('-'), `${name}.txt`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `${page.url()}\n\n${await page.locator('main').innerText()}`);
+  }
   const boxes = [];
   for (const s of selectors) {
     const loc = page.locator(s).first();
@@ -52,7 +64,8 @@ async function shot(page, dir, name, selectors, { pad = 16, maxHeight = 760 } = 
   let right = Math.max(...boxes.map(b => b.x + b.width)) + pad, bottom = Math.max(...boxes.map(b => b.y + b.height)) + pad;
   x = Math.max(0, x); y = Math.max(0, y);
   bottom = Math.min(bottom, y + maxHeight);
-  const png = await page.screenshot({ clip: { x, y, width: Math.min(1280, right) - x, height: bottom - y }, fullPage: true });
+  const width = page.viewportSize().width;
+  const png = await page.screenshot({ clip: { x, y, width: Math.min(width, right) - x, height: bottom - y }, fullPage: true });
   await webp(png, path.join(dir, `${name}.webp`));
 }
 
@@ -87,54 +100,43 @@ for (const [province, base] of Object.entries(sites)) {
     const page = await context.newPage();
     const fr = language === 'fr';
     const L = p => `/${language}${p}`;
+    const owner = `guide-${key}-${suffix}@example.com`;
 
-    // Sign in and set up the business.
+    // Start: the sign-in page (shown with a sample address), then the code page.
     await page.goto(L('/account/signin'));
-    await page.fill('input[name=Email]', `guide-${key}-${suffix}@example.com`);
+    await page.fill('input[name=Email]', 'alex.tremblay@example.com');
+    await page.evaluate(() => document.activeElement?.blur());
+    await shot(page, dir, 'signin', ['main .col-md-6'], { maxHeight: 560 });
+    await page.fill('input[name=Email]', owner);
     await submit(page, 'main form button[type=submit]');
     const code = (await page.locator('.code-spaced').innerText()).replace(/\D/g, '');
-    await page.fill('input[name=Code]', code);
+    await page.evaluate(() => document.querySelector('.code-spaced')?.closest('.alert')?.remove());   // the development-only notice
+    await page.fill('input[name=Code]', `${code.slice(0, 3)} ${code.slice(3)}`);
+    await page.evaluate(() => document.activeElement?.blur());
+    await shot(page, dir, 'verify', ['main .col-md-6'], { maxHeight: 400 });
     await submit(page, 'main form button[type=submit]');
     // Director decision 2026-12-16: the terms of use are accepted once, before the app.
     await page.check('#accept-terms');
     await submit(page, 'main [data-accept-terms-button]');
+
+    // Set up the business: the questions, then the "Start here" policy's form opens.
     await page.fill('input[name=LegalName]', 'Boulangerie Exemple');
-    const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'food', unionized: 'no', ai_hiring: 'no', vehicles_equipment: 'no', payroll_2m: 'no', subcontractors: 'no' };
+    const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'food', unionized: 'no', ai_hiring: 'no', vehicles_equipment: 'no', payroll_2m: 'no', subcontractors: 'yes' };
     const questions = [...new Set(await page.$$eval('form input[type=radio][name^="Answers["]', inputs => inputs.map(i => i.name)))];
     for (const name of questions) {
       const c = name.match(/\[(.+)\]/)[1];
       const preferred = page.locator(`input[name="${name}"][value="${picks[c]}"]`);
       await (await preferred.count() ? preferred : page.locator(`input[name="${name}"]`).first()).check();
     }
+    await page.evaluate(() => scrollTo(0, 0));
+    await shot(page, dir, 'business', ['main .col-lg-8'], { maxHeight: 760 });
     await submit(page, 'main form button[type=submit]');
+    if (!/\/app\/policy\//.test(page.url())) console.warn(`  ! set-up did not open a policy form: ${page.url()}`);
+    const startPolicy = new URL(page.url()).pathname;
 
-    // Staff: the add form (already working here or a new hire), then an import.
-    const form = 'form[action*="handler=Add"]';
-    const people = [
-      { name: 'Alex Tremblay', email: 'alex.tremblay@example.com', lang: fr ? 'fr' : 'en', job: fr ? 'Service au comptoir' : 'Counter staff', start: daysAgo(400), hire: 'existing' },
-      { name: 'Sam Gagnon', email: 'sam.gagnon@example.com', lang: 'fr', job: fr ? 'Boulangerie' : 'Baker', start: daysAgo(200), hire: 'existing' },
-      { name: 'Jordan Roy', email: '', lang: fr ? 'fr' : 'en', job: fr ? 'Livraison' : 'Delivery', start: daysAgo(3), hire: 'new' },
-    ];
-    for (const [i, person] of people.entries()) {
-      await page.goto(L('/app/employees'));
-      await page.check(`${form} #hire-${person.hire}`);
-      await page.fill(`${form} #FullName`, person.name);
-      if (person.email) await page.fill(`${form} #Email`, person.email);
-      await page.selectOption(`${form} #Language`, person.lang);
-      await page.fill(`${form} #JobTitle`, person.job);
-      await page.fill(`${form} #StartedOn`, person.start);
-      await page.evaluate(() => document.activeElement?.blur());
-      if (i === 0) await shot(page, dir, 'add-employee', ['main h1', form]);
-      await submit(page, `${form} button[type=submit]`);
-    }
-    await page.goto(L('/app/employeeimport'));
-    const csv = path.join(outRoot, `import-${key}.csv`);
-    fs.writeFileSync(csv, `name,email,language,job title,start date\nMaya Lefebvre,maya.lefebvre@example.com,fr,${fr ? 'Service au comptoir' : 'Counter staff'},${daysAgo(30)}\nNoah Martin,noah.martin@example.com,en,${fr ? 'Boulangerie' : 'Baker'},${daysAgo(10)}\nAlex Tremblay,alex.tremblay@example.com,en,,\n`);
-    await page.setInputFiles('input[type=file]', csv);
-    await submit(page, 'form[action*="handler=Preview"] button[type=submit]');
-    await shot(page, dir, 'import', ['main h1', '#import-add', '#import-skipped', 'form[action*="handler=Import"] button[type=submit]']);
-    await submit(page, 'form[action*="handler=Import"] button[type=submit]');
-    fs.rmSync(csv);
+    // Dashboard during set-up: the checklist.
+    await page.goto(L('/app'));
+    await shot(page, dir, 'checklist', ['main h1', '#checklist'], { maxHeight: 620 });
 
     // Key people: once, before the first policy.
     await page.goto(L('/app/key-people'));
@@ -156,20 +158,55 @@ for (const [province, base] of Object.entries(sites)) {
     await shot(page, dir, 'key-people', ['main h1', 'main form'], { maxHeight: 760 });
     await submit(page, 'main form button[type=submit]');
 
-    // Policies: fill in and adopt the first two.
-    await page.goto(L('/app/policies'));
-    const hrefs = [...new Set(await page.$$eval('main a[href*="/app/policy/"]', links => links.map(a => a.getAttribute('href'))))].slice(0, 2);
-    for (const [i, href] of hrefs.entries()) {
-      await page.goto(href);
-      await fillPolicy(page, fr);
-      if (i === 0) {
-        await submit(page, '#policy-form button[formaction*="handler=Preview"]');
-        await page.evaluate(() => scrollTo(0, 0));
-        await shot(page, dir, 'policy-form', ['main h1', '#policy-form'], { maxHeight: 700 });
-      }
-      await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
-      if (!/\/app\/policydocument\/|\/app\/policies\/|document/i.test(page.url()) && await page.locator('#policy-form').count()) console.warn(`  ! adopt stayed on ${page.url()}`);
+    // The "Start here" policy: fill in, preview, adopt; then the first person is added and sent their link at once.
+    await page.goto(startPolicy);
+    await fillPolicy(page, fr);
+    await submit(page, '#policy-form button[formaction*="handler=Preview"]');
+    await page.evaluate(() => scrollTo(0, 0));
+    await shot(page, dir, 'policy-form', ['main h1', '#policy-form'], { maxHeight: 700 });
+    await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+    await page.fill('[data-quick-add] #FullName', 'Alex Tremblay');
+    await page.fill('[data-quick-add] #Email', 'alex.tremblay@example.com');
+    await page.selectOption('[data-quick-add] #Language', language);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.evaluate(() => scrollTo(0, 0));
+    await shot(page, dir, 'adopted', ['main p:has(> a[href$="/app/policies"])', '[data-just-adopted] [data-quick-add]'], { maxHeight: 420 });
+    await submit(page, '[data-quick-add] button[type=submit]');
+    if (!/\/app\/signatures/.test(page.url())) console.warn(`  ! add and send stayed on ${page.url()}`);
+
+    // Staff: the add form (someone already working here), a new hire without email, then an import.
+    const form = 'form[action*="handler=Add"]';
+    const people = [
+      { name: 'Sam Gagnon', email: 'sam.gagnon@example.com', lang: 'fr', job: fr ? 'Boulangerie' : 'Baker', start: daysAgo(200) },
+      { name: 'Jordan Roy', email: '', lang: fr ? 'fr' : 'en', job: fr ? 'Livraison' : 'Delivery', start: daysAgo(3) },
+    ];
+    for (const [i, person] of people.entries()) {
+      await page.goto(L('/app/employees'));
+      await page.fill(`${form} #FullName`, person.name);
+      if (person.email) await page.fill(`${form} #Email`, person.email);
+      await page.selectOption(`${form} #Language`, person.lang);
+      await page.fill(`${form} #JobTitle`, person.job);
+      await page.fill(`${form} #StartedOn`, person.start);
+      await page.evaluate(() => document.activeElement?.blur());
+      if (i === 0) await shot(page, dir, 'add-employee', ['main h1', form], { maxHeight: 620 });
+      await submit(page, `${form} button[type=submit]`);
     }
+    await page.goto(L('/app/employeeimport'));
+    const csv = path.join(outRoot, `import-${key}.csv`);
+    fs.writeFileSync(csv, `name,email,language,job title,start date\nMaya Lefebvre,maya.lefebvre@example.com,fr,${fr ? 'Service au comptoir' : 'Counter staff'},${daysAgo(300)}\nNoah Martin,noah.martin@example.com,en,${fr ? 'Boulangerie' : 'Baker'},${daysAgo(120)}\nAlex Tremblay,alex.tremblay@example.com,en,,\n`);
+    await page.setInputFiles('input[type=file]', csv);
+    await submit(page, 'form[action*="handler=Preview"] button[type=submit]');
+    await shot(page, dir, 'import', ['main h1', '#import-add', '#import-skipped', 'form[action*="handler=Import"] button[type=submit]']);
+    await submit(page, 'form[action*="handler=Import"] button[type=submit]');
+    fs.rmSync(csv);
+
+    // A second policy, then the list of policies.
+    await page.goto(L('/app/policies'));
+    const startCode = startPolicy.split('/').pop();
+    const next = (await page.$$eval('main a[href*="/app/policy/"]', links => links.map(a => a.getAttribute('href')))).find(h => !h.endsWith('/' + startCode));
+    await page.goto(next);
+    await fillPolicy(page, fr);
+    await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
     await page.goto(L('/app/policies'));
     await shot(page, dir, 'policies', ['main h1', 'main .list-group, main .card'], { maxHeight: 560 });
 
@@ -187,8 +224,61 @@ for (const [province, base] of Object.entries(sites)) {
     await page.goto(sheetHref);
     await shot(page, dir, 'sign-off-sheet', ['[data-sign-off-sheet]'], { maxHeight: 640 });
 
+    // Training: one recorded for Alex.
+    await page.goto(L('/app/training'));
+    await page.locator('#add-training input[name=TrainingCode]').first().check();
+    await page.locator('#add-training label:has-text("Alex Tremblay") input, #add-training input[name=EmployeeIds]').first().check();
+    await page.fill('#CompletedOn', daysAgo(20));
+    await submit(page, '#add-training button[type=submit]');
+    await shot(page, dir, 'training', ['main section[id^="course-"]'], { maxHeight: 560 });
+
+    // Posters: the first one recorded as posted.
+    await page.goto(L('/app/posters'));
+    const firstPoster = page.locator('main details[data-record-poster]').first();
+    await firstPoster.locator('summary').click();
+    await firstPoster.locator('input[name=Location]').fill(fr ? 'Salle du personnel' : 'Staff room');
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), firstPoster.locator('button[type=submit]').click()]);
+    await page.locator('main details[data-record-poster]').nth(1).locator('summary').click();
+    await page.evaluate(() => scrollTo(0, 0));
+    await shot(page, dir, 'posters', ['main h1', 'main .list-group-item:nth-child(2)'], { maxHeight: 640 });
+
+    // Subcontractors: one business, its province's document saved.
+    await page.goto(L('/app/subcontractors'));
+    await page.fill('#add-subcontractor #Name', fr ? 'Déneigement Exemple inc.' : 'Example Snow Removal Inc.');
+    await submit(page, '#add-subcontractor button[type=submit]');
+    const docForm = page.locator('section[data-subcontractor] details[data-doc-form][open] form').first();
+    await docForm.locator('input[name=ObtainedOn]').fill(daysAgo(10));
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), docForm.locator('button[type=submit]').click()]);
+    await shot(page, dir, 'subcontractors', ['main h1', 'section[data-subcontractor]'], { maxHeight: 750 });
+
+    // Dashboard after set-up: the obligations with their status, the binder and the weekly reminder.
+    await page.goto(L('/app'));
+    await shot(page, dir, 'obligations', ['main h2.h5:has(+ p + div.list-group)', 'main h2.h5 + p + div.list-group'], { maxHeight: 560 });
+    await shot(page, dir, 'binder', ['main div.border:has(> a[href*="/app/binder"])'], { maxHeight: 200 });
+    await shot(page, dir, 'reminders', ['[data-reminders-card]'], { maxHeight: 200 });
+
+    // My account: emails, download and close.
+    await page.goto(L('/app/account'));
+    await shot(page, dir, 'emails', ['#emails'], { maxHeight: 420 });
+    await shot(page, dir, 'export', ['#export'], { maxHeight: 300 });
+    await page.fill('#ConfirmName', 'Boulangerie Exemple');
+    await page.evaluate(() => document.activeElement?.blur());
+    await shot(page, dir, 'close', ['#close'], { maxHeight: 640 });
+
+    // The plan.
+    await page.goto(L('/app/billing'));
+    await shot(page, dir, 'billing', ['main'], { maxHeight: 640 });
+
+    // Help: the Help button at the top (a narrower window, as on a tablet), then the help page.
+    await page.setViewportSize({ width: 1150, height: 900 });
+    await page.goto(L('/app/employees'));
+    await shot(page, dir, 'help-link', ['header .navbar-brand', 'header #page-help', 'header .navbar-toggler', 'main h1'], { pad: 12, maxHeight: 160 });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(L('/help'));
+    await shot(page, dir, 'help', ['main .help'], { maxHeight: 560 });
+
     await context.close();
   }
 }
-console.log(`total ${(total / 1024).toFixed(0)} KB`);
+console.log(`${count} screenshots, total ${(total / 1024).toFixed(0)} KB`);
 for (const b of Object.values(browsers)) await b.close();

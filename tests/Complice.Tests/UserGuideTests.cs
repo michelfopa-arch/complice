@@ -228,7 +228,10 @@ public partial class UserGuideTests
         Assert.Equal("/fr/guide-utilisation/nommer-vos-personnes-cles", UserGuide.HelpPath("/App/KeyPeople", "fr"));
         Assert.Equal("/en/user-guide/signatures-by-email", UserGuide.HelpPath("/App/Signatures", "en"));
         Assert.Equal("/fr/guide-utilisation/personnel-sans-courriel", UserGuide.HelpPath("/App/SignOffSheetPerson", "fr"));
-        Assert.Equal("/en/user-guide", UserGuide.HelpPath("/App/Posters", "en"));
+        // Round 6 (user guide): posters have their page; a page no guide page covers opens the contents.
+        Assert.Equal("/en/user-guide/record-your-posters", UserGuide.HelpPath("/App/Posters", "en"));
+        Assert.Equal("/fr/guide-utilisation/noter-vos-affiches", UserGuide.HelpPath("/App/PosterPack", "fr"));
+        Assert.Equal("/en/user-guide", UserGuide.HelpPath("/App/Team", "en"));
         Assert.Equal("/fr/guide-utilisation", UserGuide.HelpPath(null, "fr"));
         // The main screens of the tasks each have their own page, not the contents.
         foreach (var page in new[] { "/App/Index", "/App/Business", "/App/Employees", "/App/EmployeeImport", "/App/Policies", "/App/Policy",

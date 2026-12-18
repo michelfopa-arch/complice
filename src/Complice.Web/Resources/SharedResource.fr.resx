@@ -6138,10 +6138,10 @@
     <value>La question [[HeardFromQuestion]] est posée une fois, après votre première politique, et elle est facultative.</value>
   </data>
   <data name="UgSetupStep5" xml:space="preserve">
-    <value>Cliquez sur [[BusinessCreateButton]]. Votre tableau de bord s'ouvre, avec les obligations qui correspondent à vos réponses.</value>
+    <value>Cliquez sur [[BusinessCreateButton]]. La première politique à remplir et à adopter s'ouvre; votre liste d'obligations est dans le tableau de bord.</value>
   </data>
   <data name="UgSetupNote1" xml:space="preserve">
-    <value>Quelque chose a changé, par exemple la taille de votre équipe? Dans le tableau de bord, cliquez sur [[EditBusinessLink]], modifiez la réponse et cliquez sur [[BusinessSaveButton]]. Votre liste d'obligations est mise à jour tout de suite.</value>
+    <value>Quelque chose a changé, par exemple la taille de votre équipe? Cliquez sur [[NavAccountMenu]], puis sur [[NavBusinessProfile]] (dans le tableau de bord, [[EditBusinessLink]] l'ouvre aussi), modifiez la réponse et cliquez sur [[BusinessSaveButton]]. Votre liste d'obligations est mise à jour tout de suite.</value>
   </data>
   <data name="UgSetupNote2" xml:space="preserve">
     <value>Sur la même page, sous [[LogoTitle]], vous pouvez ajouter votre logo : il paraît sur vos politiques et vos feuilles de signature.</value>
@@ -6150,7 +6150,7 @@
     <value>Si une partie de votre personnel travaille dans une autre province, la première question vous le dira : pour l'instant, Complice s'adresse aux entreprises dont tout le personnel travaille dans une seule province.</value>
   </data>
   <data name="UgSetupNext" xml:space="preserve">
-    <value>Votre tableau de bord indique quoi faire en premier.</value>
+    <value>La première politique s'ouvre ensuite. Le tableau de bord montre les autres étapes.</value>
   </data>
   <data name="UgSetupShot1" xml:space="preserve">
     <value>Les questions de configuration, chacune avec sa raison.</value>
@@ -6168,13 +6168,13 @@
     <value>Cliquez sur [[NavDashboard]] dans le menu pour y revenir en tout temps.</value>
   </data>
   <data name="UgDashboardStep2" xml:space="preserve">
-    <value>Commencez par la liste [[ChecklistTitle]]. Chaque étape a son bouton, comme [[ChecklistGo_adopt]] ou [[ChecklistGo_employees]]. Une fois les quatre étapes faites, vous pouvez cliquer sur [[ChecklistHide]].</value>
+    <value>Commencez par la liste [[ChecklistTitle]]. Chaque étape a son bouton : [[ChecklistGo_adopt]] ouvre la première politique à adopter, [[ChecklistGo_employees]] la page du personnel. La liste disparaît une fois les quatre étapes faites; [[ChecklistHide]] la masque plus tôt.</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Lisez les trois cases : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[UnsignedTitle]] : chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection. Cette page est aussi dans le menu, sous [[NavSignatures]].</value>
+    <value>Une fois la liste terminée ou masquée, trois cases s'affichent : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[SignaturesByPersonTitle]], où [[UnsignedPrintLink]] nomme chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Plus bas se trouve la liste des obligations de votre entreprise. Chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
+    <value>Plus bas se trouve la liste des obligations de votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Cliquez sur une obligation pour voir ce qu'elle demande, ses sources officielles et quoi faire dans Complice.</value>
@@ -6216,21 +6216,18 @@
     <value>Cliquez sur [[NavEmployees]] dans le menu.</value>
   </data>
   <data name="UgStaffStep2" xml:space="preserve">
-    <value>Sous [[AddEmployeeTitle]], indiquez le [[StartedOnLabel]] : un jour à venir, ou dans les 30 derniers jours, en fait une nouvelle embauche. Pour une personne qui travaille déjà ici, une date approximative suffit.</value>
+    <value>Sous [[AddEmployeeTitle]], tapez le [[FullNameLabel]] et l'adresse sous [[EmployeeEmailLabel]] : le lien de signature y est envoyé. Le poste est facultatif. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
   </data>
   <data name="UgStaffStep3" xml:space="preserve">
-    <value>Tapez le [[FullNameLabel]] et l'adresse courriel : elle sert à envoyer les liens de signature par courriel. Choisissez la [[LanguageLabel]] dans laquelle la personne lit et signe.</value>
+    <value>Le [[StartedOnLabel]] indique qui est une nouvelle embauche : un jour à venir, ou dans les 30 derniers jours. Complice suit alors ce qu'il faut lui remettre, et pour quand. Pour une personne qui travaille déjà ici, une date approximative suffit, ou laissez la case vide.</value>
   </data>
   <data name="UgStaffStep4" xml:space="preserve">
-    <value>Pour une nouvelle embauche, entrez le [[StartedOnLabel]] : Complice suit alors ce qu'il faut lui remettre, et pour quand. Pour une personne qui travaille déjà ici, la date est facultative et une date approximative suffit; elle n'est pas comptée comme une nouvelle embauche.</value>
+    <value>Cliquez sur [[AddButton]]. La personne est ajoutée à la liste ci-dessous; rien n'est encore envoyé. Une fois une politique adoptée, le message offre [[ChecklistGo_sign]] : un clic lui envoie son lien de signature par courriel. [[EmployeeAddedOpen]] ouvre sa fiche, où [[EmployeePoliciesTitle]] montre chaque politique, avec la date, l'heure et la façon dont elle l'a signée.</value>
   </data>
   <data name="UgStaffStep5" xml:space="preserve">
-    <value>Cliquez sur [[AddButton]]. La personne est ajoutée à la liste ci-dessous et le formulaire est prêt pour la suivante. [[EmployeeAddedOpen]] ouvre sa fiche. Sur la fiche d'une personne, [[EmployeePoliciesTitle]] montre chaque politique, avec la date, l'heure et la façon dont elle l'a signée.</value>
-  </data>
-  <data name="UgStaffStep6" xml:space="preserve">
     <value>Sur la page du personnel, cliquez sur [[ImportLink]]. Choisissez votre fichier et cliquez sur [[ImportPreviewButton]].</value>
   </data>
-  <data name="UgStaffStep7" xml:space="preserve">
+  <data name="UgStaffStep6" xml:space="preserve">
     <value>Vérifiez qui sera ajouté, et qui sera ignoré et pourquoi. Rien n'est enregistré avant que vous cliquiez sur [[ImportConfirm|2]].</value>
   </data>
   <data name="UgStaffNote1" xml:space="preserve">
@@ -6240,10 +6237,10 @@
     <value>Pas d'adresse courriel? Ajoutez quand même la personne : elle peut signer au moyen d'un lien que vous lui envoyez par texto, d'un code QR ou sur papier, comme l'explique la page « Personnel sans courriel » de ce guide.</value>
   </data>
   <data name="UgStaffNote3" xml:space="preserve">
-    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique. L'envoi ne compte pas comme la remise de l'affiche : sur sa page, indiquez en un clic comment vous l'avez remise (imprimée, par courriel ou par lien).</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers l'affiche sur les normes d'emploi (PDF) et un lien pour signer chaque politique. Le même bouton se trouve sur sa fiche, sous [[NewHireTitle]]. L'envoi ne compte pas comme la remise de l'affiche : sur sa fiche, indiquez en un clic comment vous l'avez remise (imprimée, par courriel ou par lien).</value>
   </data>
   <data name="UgStaffNote3__QC" xml:space="preserve">
-    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique.</value>
+    <value>Dès que vous ajoutez une nouvelle embauche qui a une adresse courriel, le bouton principal est [[ChecklistGo_sign]] : un seul courriel avec un lien vers la page de la CNESST sur les droits au travail et un lien pour signer chaque politique. Le même bouton se trouve sur sa fiche, sous [[NewHireTitle]].</value>
   </data>
   <data name="UgStaffNote4" xml:space="preserve">
     <value>Une fois vos politiques adoptées, le bouton [[SendAllButton|3]] en haut de la page du personnel envoie à chaque personne un seul courriel, avec un lien pour toutes les politiques qu'elle doit signer.</value>
@@ -6255,7 +6252,7 @@
     <value>Nommez ensuite vos personnes clés une seule fois : chaque formulaire de politique est rempli à partir de ces renseignements.</value>
   </data>
   <data name="UgStaffShot1" xml:space="preserve">
-    <value>Le formulaire pour ajouter une personne : déjà en poste ou nouvelle embauche.</value>
+    <value>Le formulaire pour ajouter une personne : le premier jour de travail indique qui est une nouvelle embauche.</value>
   </data>
   <data name="UgStaffShot2" xml:space="preserve">
     <value>La vérification de l'importation : qui sera ajouté et qui sera ignoré.</value>
@@ -6315,7 +6312,7 @@
     <value>Adopter une politique remplit un modèle avec vos réponses et indique que son obligation est faite.</value>
   </data>
   <data name="UgPolicyStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavPolicies]] (sur un téléphone, dans le menu). Les politiques marquées [[PolicyRequired]] viennent en premier.</value>
+    <value>Après la configuration, la première politique à remplir s'ouvre d'elle-même. Plus tard, cliquez sur [[NavDocumentsMenu]], puis sur [[NavPolicies]] (sur un téléphone, dans le menu). Les politiques marquées [[PolicyRequired]] viennent en premier.</value>
   </data>
   <data name="UgPolicyStep2" xml:space="preserve">
     <value>Cliquez sur [[PolicyFillIn]] à côté d'une politique.</value>
@@ -6333,10 +6330,10 @@
     <value>Vérifiez la [[AdoptedOnLabel]], puis cliquez sur [[AdoptButton]].</value>
   </data>
   <data name="UgPolicyStep7" xml:space="preserve">
-    <value>La politique adoptée s'ouvre. En haut, [[SendAllButton|3]] l'envoie à votre personnel pour signature. Les pages suivantes de ce guide expliquent comment. Cliquez sur [[PrintButton]] pour l'afficher au travail.</value>
+    <value>La politique adoptée s'ouvre. Pas encore de personnel? Ajoutez la première personne sur la même page et cliquez sur [[AddAndSendButton]] : la page suivante de ce guide explique comment. Sinon, [[SendAllButton|3]], en haut, l'envoie à votre personnel pour signature. Cliquez sur [[PrintButton]] pour l'afficher au travail.</value>
   </data>
   <data name="UgPolicyNote1" xml:space="preserve">
-    <value>Version : chaque modèle a un numéro de version, par exemple 2026.2. Votre liste de politiques indique la version adoptée et sa date.</value>
+    <value>Version : chaque modèle a un numéro de version, par exemple 2026.4. Votre liste de politiques indique la version adoptée et sa date.</value>
   </data>
   <data name="UgPolicyNote2" xml:space="preserve">
     <value>Mise à jour : la ligne [[PolicyWhatChanged|…]] d'un modèle résume en quelques mots ce que sa dernière version a changé.</value>
@@ -6369,22 +6366,22 @@
     <value>Chaque personne reçoit un seul courriel, avec un lien personnel pour toutes les politiques qu'elle doit signer, et vous gardez la preuve.</value>
   </data>
   <data name="UgSignaturesStep1" xml:space="preserve">
-    <value>Cliquez sur [[SendAllButton|3]]. Ce bouton se trouve en haut de la liste des politiques, de chaque politique adoptée et de la page du personnel. La page [[SignaturesByPersonTitle]] s'ouvre.</value>
+    <value>Votre première politique est adoptée et vous n'avez pas encore de personnel? Sur la politique adoptée, tapez le [[FullNameLabel]] de la première personne et son adresse sous [[EmployeeEmailLabel]], choisissez la [[LanguageLabel]] et cliquez sur [[AddAndSendButton]] : la personne est ajoutée et reçoit son lien de signature par courriel en une seule étape, et [[SignaturesByPersonTitle]] s'ouvre. Sans adresse courriel, le bouton indique [[AddButton]] et rien n'est envoyé.</value>
   </data>
   <data name="UgSignaturesStep2" xml:space="preserve">
-    <value>Sous [[SignaturesByEmailTitle|3]], chaque ligne indique combien de politiques la personne doit signer; [[PersonPoliciesSummary]] en donne la liste.</value>
+    <value>Pour toutes les autres personnes, cliquez sur [[SendAllButton|3]] : ce bouton se trouve en haut de la liste des politiques, de chaque politique adoptée et de la page du personnel. [[NavSignatures]], dans le menu, ouvre la même page, [[SignaturesByPersonTitle]].</value>
   </data>
   <data name="UgSignaturesStep3" xml:space="preserve">
-    <value>Toutes les personnes sont cochées, sauf celles qui ont reçu un courriel dans les 24 dernières heures, pour éviter un envoi en double. Décochez les personnes à laisser de côté, puis cliquez sur [[SendAllConfirm]].</value>
+    <value>Sous [[SignaturesByEmailTitle|3]], chaque ligne indique combien de politiques la personne doit signer; [[PersonPoliciesSummary]] en donne la liste.</value>
   </data>
   <data name="UgSignaturesStep4" xml:space="preserve">
-    <value>Chaque personne ouvre le lien, lit chaque politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignAndContinue]], puis sur [[SignButton]] pour la dernière. Elle n'a pas besoin de compte.</value>
+    <value>Toutes les personnes sont cochées, sauf celles qui ont reçu un courriel dans les 24 dernières heures, pour éviter un envoi en double. Décochez les personnes à laisser de côté, puis cliquez sur [[SendAllConfirm]].</value>
   </data>
   <data name="UgSignaturesStep5" xml:space="preserve">
-    <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien et celle du dernier rappel. Sur la page de chaque politique, chaque nom affiche [[SignatureReceived]] avec la date, l'heure et la façon de signer, ou [[NotSigned]].</value>
+    <value>Chaque personne ouvre le lien, lit chaque politique dans sa langue, répond à quelques courtes questions s'il y en a, et clique sur [[SignAndContinue]], puis sur [[SignButton]] pour la dernière. Elle n'a pas besoin de compte.</value>
   </data>
   <data name="UgSignaturesNote1" xml:space="preserve">
-    <value>Une personne n'a pas encore signé? Complice lui envoie un rappel par courriel 3 jours et 7 jours après votre demande, en semaine, s'il lui reste quelque chose à signer; vous pouvez désactiver ces rappels sur la page de l'entreprise, sous [[StaffRemindersTitle]]. Pour lui envoyer un rappel tout de suite, cliquez sur [[PersonRemindButton]] à côté de son nom : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours; si son lien est expiré, la personne peut en demander un nouveau en l'ouvrant. Le courriel hebdomadaire nomme aussi les personnes qui ont encore des politiques à signer.</value>
+    <value>Une personne n'a pas encore signé? Complice lui envoie un rappel par courriel 3 jours et 7 jours après votre demande, en semaine, s'il lui reste quelque chose à signer; vous pouvez désactiver ces rappels sous [[StaffRemindersTitle]], dans [[NavAccountMenu]], [[NavBusinessProfile]]. Pour lui envoyer un rappel tout de suite, cliquez sur [[PersonRemindButton]] à côté de son nom : elle reçoit un nouveau lien, et le lien envoyé plus tôt cesse de fonctionner. Un lien est valide 30 jours; si son lien est expiré, la personne peut en demander un nouveau en l'ouvrant. Le courriel hebdomadaire nomme aussi les personnes qui ont encore des politiques à signer.</value>
   </data>
   <data name="UgSignaturesNote2" xml:space="preserve">
     <value>Une seule politique à envoyer? Sur sa page, sous [[SignaturesTitle]], [[RequestSignaturesButton|4]] envoie un lien pour cette politique seulement.</value>
@@ -6399,7 +6396,7 @@
     <value>Des personnes n'ont pas d'adresse courriel? La page suivante montre les autres façons de signer.</value>
   </data>
   <data name="UgSignaturesShot1" xml:space="preserve">
-    <value>Signatures par personne : une ligne par personne, cochée pour recevoir un seul courriel pour toutes ses politiques.</value>
+    <value>Sur la politique qui vient d'être adoptée : la première personne ajoutée et invitée à signer en une seule étape.</value>
   </data>
   <data name="UgNoEmailTitle" xml:space="preserve">
     <value>Personnel sans courriel : lien, code QR ou papier</value>
@@ -6411,7 +6408,7 @@
     <value>Les personnes sans adresse courriel signent toutes leurs politiques au moyen d'un lien envoyé par texto ou d'un code QR, ou sur papier avec une seule feuille.</value>
   </data>
   <data name="UgNoEmailStep1" xml:space="preserve">
-    <value>Ouvrez [[SignaturesByPersonTitle]] : cliquez sur [[SendAllButton|3]] en haut de la liste des politiques ou de la page du personnel. Les personnes sans courriel figurent sous [[SignaturesNoEmailTitle|1]].</value>
+    <value>Cliquez sur [[NavSignatures]] dans le menu : la page [[SignaturesByPersonTitle]] s'ouvre. Les personnes sans courriel figurent sous [[SignaturesNoEmailTitle|1]].</value>
   </data>
   <data name="UgNoEmailStep2" xml:space="preserve">
     <value>Par lien : cliquez sur [[PersonLinkButton|3]]. Cliquez sur [[CopyButton]] et collez le lien dans un texto ou WhatsApp, ou faites balayer le code QR avec le téléphone de la personne. Elle signe chaque politique à son tour, comme avec un lien reçu par courriel.</value>
@@ -6453,13 +6450,13 @@
     <value>Au plus une fois par semaine, un courriel vous dit ce qui est à faire, ce qui est en retard et qui n'a pas signé.</value>
   </data>
   <data name="UgRemindersStep1" xml:space="preserve">
-    <value>Le rappel est activé dès le départ. Dans le tableau de bord, l'encadré [[RemindersTitle]] indique [[RemindersOn]] ou [[RemindersOff]].</value>
+    <value>Le rappel est activé dès le départ. Dans le tableau de bord, une fois la liste de départ terminée ou masquée, l'encadré [[RemindersTitle]] indique [[RemindersOn]] ou [[RemindersOff]].</value>
   </data>
   <data name="UgRemindersStep2" xml:space="preserve">
     <value>La personne propriétaire peut y cliquer sur [[RemindersTurnOff]] ou [[RemindersTurnOn]], pour toute l'entreprise.</value>
   </data>
   <data name="UgRemindersStep3" xml:space="preserve">
-    <value>Chaque personne peut aussi activer ou désactiver son propre rappel : cliquez sur [[NavAccount]], puis voyez [[AccountRemindersLabel]] sous [[AccountEmailsTitle]].</value>
+    <value>Chaque personne peut aussi activer ou désactiver son propre rappel : cliquez sur [[NavAccountMenu]], puis sur [[NavAccount]], et voyez [[AccountRemindersLabel]] sous [[AccountEmailsTitle]].</value>
   </data>
   <data name="UgRemindersStep4" xml:space="preserve">
     <value>Cliquez sur [[NavCalendar]] dans le menu pour voir vos dates de révision et les nouvelles règles à venir. Vous pouvez vous y abonner à partir de votre propre application de calendrier.</value>
@@ -6516,7 +6513,7 @@
     <value>Sur la page d'un membre du personnel, [[EmployeeRecordTraining]] ouvre le formulaire avec cette personne déjà cochée.</value>
   </data>
   <data name="UgTrainingNext" xml:space="preserve">
-    <value>Imprimez ensuite votre cahier de preuves.</value>
+    <value>Notez ensuite vos affiches.</value>
   </data>
   <data name="UgTrainingShot1" xml:space="preserve">
     <value>Une formation, avec le statut de chaque personne.</value>
@@ -6531,7 +6528,7 @@
     <value>Le cahier réunit vos preuves dans un PDF, à présenter lors d'une inspection; l'exportation vous donne une copie de toutes vos données.</value>
   </data>
   <data name="UgBinderStep1" xml:space="preserve">
-    <value>Dans le tableau de bord, sous [[BinderDownload]], cliquez sur [[BinderOpen]]. Le PDF s'ouvre dans un autre onglet.</value>
+    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavBinder]] (sur un téléphone, dans le menu), ou, dans le tableau de bord, sous [[BinderDownload]], cliquez sur [[BinderOpen]]. Le PDF s'ouvre.</value>
   </data>
   <data name="UgBinderStep2" xml:space="preserve">
     <value>Imprimez-le ou enregistrez-le. Il montre où en est chaque obligation, les politiques en vigueur et qui les a signées, vos formations et vos affiches.</value>
@@ -6540,7 +6537,7 @@
     <value>Imprimez-en une nouvelle copie après chaque changement.</value>
   </data>
   <data name="UgBinderStep4" xml:space="preserve">
-    <value>Pour tout télécharger, cliquez sur [[NavAccount]], puis sous [[AccountExportTitle]], cliquez sur [[AccountExportButton]]. Vous obtenez un fichier ZIP avec vos dossiers en tableurs (CSV), le texte de vos politiques en français et en anglais, et les fichiers que vous avez téléversés.</value>
+    <value>Pour tout télécharger, cliquez sur [[NavAccountMenu]], puis sur [[NavAccount]]; sous [[AccountExportTitle]], cliquez sur [[AccountExportButton]]. Vous obtenez un fichier ZIP avec vos dossiers en tableurs (CSV), le texte de vos politiques en français et en anglais, et les fichiers que vous avez téléversés.</value>
   </data>
   <data name="UgBinderNote1" xml:space="preserve">
     <value>Le cahier fait partie des forfaits payants et de l'essai gratuit.</value>
@@ -6570,10 +6567,10 @@
     <value>Cliquez sur [[NavAccountMenu]], puis sur [[NavBilling]] (la personne propriétaire seulement; sur un téléphone, le lien est dans le menu). La page indique les jours qui restent à l'essai et le forfait qui convient à votre entreprise.</value>
   </data>
   <data name="UgBillingStep2" xml:space="preserve">
-    <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l'année.</value>
+    <value>Cochez la case pour confirmer que Complice donne de l'information et des outils, et non des conseils juridiques, qu'il ne garantit pas que votre entreprise respecte la loi, et que vous acceptez les conditions d'utilisation.</value>
   </data>
   <data name="UgBillingStep3" xml:space="preserve">
-    <value>Cochez la case pour confirmer que Complice donne de l'information et des outils, et non des conseils juridiques, et que vous acceptez les conditions d'utilisation. Cliquez ensuite sur [[BillingSubscribe|Essentiel]].</value>
+    <value>Sous [[BillingIntervalLegend]], choisissez de payer au mois ou à l'année, puis cliquez sur [[BillingSubscribe|Essentiel]].</value>
   </data>
   <data name="UgBillingStep4" xml:space="preserve">
     <value>Payez sur la page sécurisée de Stripe. Vous revenez dans Complice une fois le paiement fait.</value>
@@ -6609,10 +6606,10 @@
     <value>La fermeture met fin à l'accès tout de suite; les dossiers et fichiers de l'entreprise sont supprimés 30 jours après la fermeture.</value>
   </data>
   <data name="UgCloseStep1" xml:space="preserve">
-    <value>Téléchargez d'abord vos données : cliquez sur [[NavAccount]], puis sur [[AccountExportButton]] sous [[AccountExportTitle]]. La fermeture est définitive.</value>
+    <value>Cliquez sur [[NavAccountMenu]], puis sur [[NavAccount]]. Sous [[AccountCloseTitle]], téléchargez d'abord vos preuves : [[AccountCloseBinderButton]] et [[AccountCloseZipButton]]. La fermeture est définitive.</value>
   </data>
   <data name="UgCloseStep2" xml:space="preserve">
-    <value>Sous [[AccountCloseTitle]], tapez le nom de l'entreprise exactement comme il est affiché, pour confirmer.</value>
+    <value>Tapez ensuite le nom de l'entreprise exactement comme il est affiché, pour confirmer.</value>
   </data>
   <data name="UgCloseStep3" xml:space="preserve">
     <value>Cliquez sur [[AccountCloseButton]].</value>
@@ -6624,7 +6621,7 @@
     <value>Si vous avez un abonnement, il est annulé immédiatement. Le mois déjà commencé n'est pas remboursé.</value>
   </data>
   <data name="UgCloseNote3" xml:space="preserve">
-    <value>Tous les dossiers et fichiers sont supprimés 30 jours après la fermeture. D'ici là, vous pouvez nous écrire pour en obtenir une copie.</value>
+    <value>Tous les dossiers et fichiers sont supprimés 30 jours après la fermeture. D'ici là, le lien du courriel de fermeture permet d'en télécharger une copie.</value>
   </data>
   <data name="UgCloseNote4" xml:space="preserve">
     <value>Une personne gestionnaire invitée par la personne propriétaire voit plutôt [[AccountDeleteButton]] : elle perd l'accès, et l'entreprise conserve ses dossiers.</value>
@@ -7830,13 +7827,13 @@
     <value>La page Sous-traitance conserve, pour chaque entreprise engagée, les documents officiels de votre province et leur date d'expiration.</value>
   </data>
   <data name="UgSubcontractorsStep1" xml:space="preserve">
-    <value>Cliquez sur [[NavEmployees]] dans le menu, puis sur [[SubStaffLink]]. Sur un téléphone, [[NavSubcontractors]] est aussi dans le menu.</value>
+    <value>Cliquez sur [[NavDocumentsMenu]], puis sur [[NavSubcontractors]] (sur un téléphone, dans le menu). La page du personnel y mène aussi : [[SubStaffLink]].</value>
   </data>
   <data name="UgSubcontractorsStep2" xml:space="preserve">
-    <value>Sous [[SubAddTitle]], entrez le [[SubNameLabel]] et cliquez sur [[SubAddButton]].</value>
+    <value>Sous [[SubAddTitle]], entrez le [[SubNameLabel]] et cliquez sur [[SubAddButton]]. Une fois une entreprise ajoutée, le formulaire est replié : ouvrez [[SubAddTitle]] pour la suivante.</value>
   </data>
   <data name="UgSubcontractorsStep3" xml:space="preserve">
-    <value>Sous un document, cliquez sur [[SubDocAddLink]], entrez la [[SubObtainedLabel]] et la [[SubExpiresLabel]], ajoutez le fichier si vous l'avez, puis cliquez sur [[SubDocSaveButton]].</value>
+    <value>Juste après l'ajout d'une entreprise, le formulaire de son document est ouvert (plus tard, cliquez sur [[SubDocAddLink]] sous le document). Entrez la [[SubObtainedLabel]], et la [[SubExpiresLabel]] si le document en a une, ajoutez le fichier si vous l'avez, puis cliquez sur [[SubDocSaveButton]].</value>
   </data>
   <data name="UgSubcontractorsStep4" xml:space="preserve">
     <value>Chaque document a un lien vers la page de la CSPAAT où vous pouvez l'obtenir ou le vérifier.</value>
@@ -7929,10 +7926,10 @@
     <value>Entrez un nom court pour l'autre document.</value>
   </data>
   <data name="UgSubcontractorsNote4" xml:space="preserve">
-    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver un certificat d'assurance responsabilité, une licence ou un permis, ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier${N}; Complice n'indique pas lesquels votre contrat exige.</value>
+    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver un certificat d'assurance responsabilité, une licence ou un permis, ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier; Complice n'indique pas lesquels votre contrat exige.</value>
   </data>
   <data name="UgSubcontractorsNote4__QC" xml:space="preserve">
-    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver l'attestation de Revenu Québec, un certificat d'assurance responsabilité, une licence ou un permis (par exemple une licence de la RBQ), ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier${N}; Complice n'indique pas lesquels votre contrat exige.</value>
+    <value>Sous [[SubDocAddOther]], vous pouvez aussi conserver l'attestation de Revenu Québec, un certificat d'assurance responsabilité, une licence ou un permis (par exemple une licence de la RBQ), ou un autre document que vous nommez, chacun avec une date d'expiration facultative. Chacun s'affiche dès qu'il est au dossier; Complice n'indique pas lesquels votre contrat exige.</value>
   </data>
   <data name="SubRemExpiredSubject" xml:space="preserve">
     <value>{0} : un document de sous-traitance est expiré</value>
@@ -8119,5 +8116,47 @@
   </data>
   <data name="TitleFrenchMissing" xml:space="preserve">
     <value>Titre en français manquant : le texte en français indique « responsable » à la place.</value>
+  </data>
+  <data name="UgSignaturesStep6" xml:space="preserve">
+    <value>De retour dans [[SignaturesByPersonTitle]], seules les personnes qui ont encore des politiques à signer sont listées, avec la date d'envoi de leur lien et celle du dernier rappel. Sur la page de chaque politique, chaque nom affiche [[SignatureReceived]] avec la date, l'heure et la façon de signer, ou [[NotSigned]].</value>
+  </data>
+  <data name="UgSignaturesShot2" xml:space="preserve">
+    <value>Signatures par personne : une ligne par personne, cochée pour recevoir un seul courriel pour toutes ses politiques.</value>
+  </data>
+  <data name="UgPostersTitle" xml:space="preserve">
+    <value>Noter vos affiches</value>
+  </data>
+  <data name="UgPostersDescription" xml:space="preserve">
+    <value>Téléchargez la trousse d'affichage, installez chaque affiche qui peut s'appliquer à votre entreprise et notez quand et où, avec une photo au besoin.</value>
+  </data>
+  <data name="UgPostersPurpose" xml:space="preserve">
+    <value>La page Affiches nomme les affiches et les documents qui peuvent devoir être affichés dans votre milieu de travail, et garde quand et où chacun a été installé.</value>
+  </data>
+  <data name="UgPostersStep1" xml:space="preserve">
+    <value>Cliquez sur [[NavPosters]] dans le menu. Chaque affiche ou document qui peut s'appliquer à votre entreprise a sa ligne, avec [[PosterWhereToGet]] quand il existe une version officielle.</value>
+  </data>
+  <data name="UgPostersStep2" xml:space="preserve">
+    <value>Cliquez sur [[PosterPackDownload]] : une page à imprimer par affiche, avec le lien et le code QR vers la version officielle. Imprimez chacune, ou la politique que vous avez adoptée, et installez-la là où le personnel peut la voir.</value>
+  </data>
+  <data name="UgPostersStep3" xml:space="preserve">
+    <value>Sous une affiche, cliquez sur [[PosterRecordLink]]. Vérifiez la date sous [[PosterPostedOnLabel]], indiquez l'endroit sous [[PosterLocationLabel]], ajoutez une photo si vous le souhaitez, puis cliquez sur [[PosterRecordButton]].</value>
+  </data>
+  <data name="UgPostersStep4" xml:space="preserve">
+    <value>La ligne indique alors [[PosterPostedOn|…]]. Une affiche a été retirée? Cliquez sur [[PosterTakeDownButton]]; une fois qu'elle est réinstallée, cliquez sur [[PosterRecordAgain]].</value>
+  </data>
+  <data name="UgPostersNote1" xml:space="preserve">
+    <value>La trousse ne contient pas les affiches gouvernementales elles-mêmes : téléchargez toujours la version officielle à jour à partir de son lien.</value>
+  </data>
+  <data name="UgPostersNote2" xml:space="preserve">
+    <value>Tant que toutes les affiches ne sont pas notées, le tableau de bord affiche [[DashPostersTitle]], avec un bouton vers cette page.</value>
+  </data>
+  <data name="UgPostersNote3" xml:space="preserve">
+    <value>Votre cahier de preuves montre chaque affiche, la date de son installation et l'endroit.</value>
+  </data>
+  <data name="UgPostersNext" xml:space="preserve">
+    <value>Imprimez ensuite votre cahier de preuves.</value>
+  </data>
+  <data name="UgPostersShot1" xml:space="preserve">
+    <value>Les affiches : une notée comme affichée, la suivante ouverte pour la noter.</value>
   </data>
 </root>
