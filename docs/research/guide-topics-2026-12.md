@@ -94,7 +94,18 @@ Justice Laws as sources on both sites. Pages read and gaps in docs/legal-review.
 | 19 | Pay slips: what must be on them | QC | `quebec-pay-slip` / `bulletin-de-paie-quebec` (batch 6, was rank 2) |
 | 20 | Reprisals and prohibited practices | QC | `quebec-reprisals-prohibited-practices` / `pratiques-interdites-represailles-quebec` (batch 6, was rank 3) |
 
-Still to write: nothing left from this list; Mary's next scan sets the following topics.
+**Batch 7 (2026-12-19), done.** Ranks ON 1 and QC 1 of the order set in `market-scan-2026-12-19.md` (section 5): the
+Ontario accessibility rules by size (report due 2026-12-31) and the Québec regulation on sexual violence at work (Order in
+Council 741-2026, in force 2027-05-27, training 2028-05-27). How each page was read, and the gaps, in
+docs/legal-review.md, entry of the same day.
+
+| Done | Topic | Province | Guide (EN / FR slug) |
+|---|---|---|---|
+| 21 | Accessibility policy, training or report, by size | ON | `ontario-accessibility-policy-training-report` / `accessibilite-politique-formation-rapport-ontario` (batch 7) |
+| 22 | Regulation on sexual violence at work | QC | `quebec-sexual-violence-regulation` / `reglement-violence-caractere-sexuel-travail-quebec` (batch 7) |
+
+Still to write: the four other guides of the December scan (staff paying for uniforms or breakage, self-employed or
+worker for the CNESST, washroom cleaning records, temporary layoff in Québec).
 
 ## 4. Searches run this time
 

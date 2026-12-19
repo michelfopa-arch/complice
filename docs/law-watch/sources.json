@@ -1,6 +1,6 @@
 {
   "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "userAgent": "Complice law watch (+https://complicequebec.ca)",
   "sources": [
     {
@@ -335,6 +335,50 @@
       }
     },
     {
+      "id": "on-forms-mgcs-dataset-on00897",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Accessibility Compliance Reporting Portal (where the report is filed)",
+      "url": "https://forms.mgcs.gov.on.ca/en/dataset/on00897",
+      "urlAlt": "https://forms.mgcs.gov.on.ca/fr/dataset/on00897",
+      "dependsOn": {
+        "guides": [
+          "ontario-accessibility-policy-training-report"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "on-forms-mgcs-download-on00897e-pdf",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Accessibility Compliance Reporting Portal User Guide, February 2026 (PDF)",
+      "url": "https://forms.mgcs.gov.on.ca/dataset/c5707f5d-2b2d-4137-9cfc-0479ef0bb696/resource/2196b466-51fa-48c4-8116-f3037eaa179c/download/on00897e.pdf",
+      "urlAlt": "https://forms.mgcs.gov.on.ca/dataset/c5707f5d-2b2d-4137-9cfc-0479ef0bb696/resource/6733a593-866f-443e-a703-cd0f75ff3a4f/download/portail-des-rapports-de-conformite-sur-laccessibilite.pdf",
+      "dependsOn": {
+        "guides": [
+          "ontario-accessibility-policy-training-report"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
       "id": "on-ontario-2024-11-mlitsd-employment-standards-poster-en-2023-08-28-pdf",
       "province": "ON",
       "kind": "guidance",
@@ -379,6 +423,9 @@
       "title": "Ontario: Accessibility rules for businesses and non-profits",
       "url": "https://www.ontario.ca/page/accessibility-rules-businesses-and-non-profits",
       "dependsOn": {
+        "guides": [
+          "ontario-accessibility-policy-training-report"
+        ],
         "news": [
           "accessibility-report-due-december-31-2026"
         ],
@@ -1675,6 +1722,7 @@
           "ontario-overtime-pay",
           "ontario-pregnancy-and-parental-leave",
           "ontario-probation-period",
+          "ontario-record-of-employment",
           "ontario-sick-days",
           "ontario-tips-and-tip-pooling",
           "public-holiday-pay",
@@ -3248,6 +3296,34 @@
       }
     },
     {
+      "id": "qc-cnesst-liste-informations-prevention-violence-caractere-sexuel-en-milieu-trav",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Sexual violence in the workplace (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/violence-caractere-sexuel-en-milieu-travail",
+      "dependsOn": {
+        "guides": [
+          "quebec-sexual-violence-regulation"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-mecanismes-participation-agent-liaison-sante-securite",
       "province": "QC",
       "kind": "guidance",
@@ -3888,6 +3964,38 @@
           "aside",
           "form"
         ]
+      }
+    },
+    {
+      "id": "qc-publicationsduquebec-2024-2024c4a-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Statutes of Québec, 2024, chapter 4: definition of sexual violence, harassment policy, prevention program and action plan (sections 18, 33, 35 and 36, PDF)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2024/2024C4A.PDF",
+      "urlAlt": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/83238.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-sexual-violence-regulation"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
+      "id": "qc-publicationsduquebec-2026a-108144-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Gazette officielle du Québec, May 27, 2026: Order in Council 741-2026, Regulation respecting the measures to prevent or put a stop to sexual violence (PDF)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026A/108144.pdf",
+      "urlAlt": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026F/88106.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-sexual-violence-regulation"
+        ]
+      },
+      "extract": {
+        "type": "hash"
       }
     },
     {
@@ -4588,7 +4696,8 @@
       "dependsOn": {
         "guides": [
           "quebec-francization-25-employees",
-          "quebec-french-at-work"
+          "quebec-french-at-work",
+          "quebec-reprisals-prohibited-practices"
         ],
         "legalReview": [
           "docs/legal-review.md"
