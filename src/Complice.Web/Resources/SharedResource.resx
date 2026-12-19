@@ -8277,6 +8277,6 @@
     <value>Complice does not provide this program, and adopting a policy does not cover it. Once your business has its program, mark this line as done below.</value>
   </data>
   <data name="ProgramNotProvidedPublic" xml:space="preserve">
-    <value>Complice does not provide this program: it is a separate document from the policy.</value>
+    <value>Complice does not provide this program: it is separate from the policy.</value>
   </data>
 </root>

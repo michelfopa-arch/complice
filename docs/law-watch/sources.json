@@ -465,7 +465,8 @@
           "workplace-harassment-policy"
         ],
         "obligations": [
-          "ON/harassment_policy"
+          "ON/harassment_policy",
+          "ON/harassment_program"
         ],
         "templates": [
           "ON/harassment_policy"
@@ -783,7 +784,8 @@
           "workplace-violence-policy"
         ],
         "obligations": [
-          "ON/violence_policy"
+          "ON/violence_policy",
+          "ON/violence_program"
         ],
         "templates": [
           "ON/violence_policy"
@@ -1491,6 +1493,9 @@
       "dependsOn": {
         "guides": [
           "wsib-clearance-certificate"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
@@ -1802,11 +1807,14 @@
         ],
         "obligations": [
           "ON/harassment_policy",
+          "ON/harassment_program",
           "ON/hs_representative",
           "ON/jhsc",
           "ON/ohs_policy",
           "ON/ohs_poster",
-          "ON/violence_policy"
+          "ON/ohs_program",
+          "ON/violence_policy",
+          "ON/violence_program"
         ],
         "posters": [
           "ON/ohs_act"
@@ -1843,17 +1851,40 @@
       "id": "on-ontario-statute-97w16",
       "province": "ON",
       "kind": "law",
-      "title": "Workplace Safety and Insurance Act, 1997, section 141",
+      "title": "Workplace Safety and Insurance Act, 1997, sections 141 to 141.2, 151.2 and 158",
       "url": "https://www.ontario.ca/laws/statute/97w16",
       "urlAlt": "https://www.ontario.ca/fr/lois/loi/97w16",
       "dependsOn": {
         "guides": [
           "wsib-clearance-certificate"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {
         "type": "elaws-versions",
         "alias": "statute/97w16"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-110191",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "Ontario Regulation 191/11: Integrated Accessibility Standards (sections 3, 4, 7, 12, 14, 22 to 32, 80.46 to 80.50 and 86.1)",
+      "url": "https://www.ontario.ca/laws/regulation/110191",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/110191",
+      "dependsOn": {
+        "guides": [
+          "ontario-accessibility-policy-training-report"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/110191"
       }
     },
     {
@@ -1939,6 +1970,33 @@
       "extract": {
         "type": "elaws-versions",
         "alias": "regulation/r24476"
+      }
+    },
+    {
+      "id": "qc-cai-information-entreprises-privees-incidents-confidentialite-mesures-securit",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises",
+      "dependsOn": {
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
       }
     },
     {
@@ -3819,6 +3877,37 @@
       }
     },
     {
+      "id": "qc-cnesst-travaux-equite-salariale-declaration-employeur-en-matiere-equite-salar",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Employer's pay equity statement (DEMES)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/declaration-employeur-en-matiere-equite-salariale",
+      "dependsOn": {
+        "guides": [
+          "quebec-pay-equity"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-wages-wages-employees-receiving-tips",
       "province": "QC",
       "kind": "guidance",
@@ -3906,6 +3995,9 @@
       "dependsOn": {
         "guides": [
           "quebec-francization-25-employees"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ]
       },
       "extract": {

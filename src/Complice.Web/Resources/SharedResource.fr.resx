@@ -8277,6 +8277,6 @@
     <value>Complice ne fournit pas ce programme, et l'adoption d'une politique n'en tient pas lieu. Quand votre entreprise a son programme, marquez cette ligne comme faite ci-dessous.</value>
   </data>
   <data name="ProgramNotProvidedPublic" xml:space="preserve">
-    <value>Complice ne fournit pas ce programme : c'est un document distinct de la politique.</value>
+    <value>Complice ne fournit pas ce programme : il est distinct de la politique.</value>
   </data>
 </root>

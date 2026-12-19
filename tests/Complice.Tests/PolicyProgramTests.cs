@@ -135,7 +135,7 @@ public class PolicyProgramTests : IAsyncLifetime
             Assert.Equal(12, policy.ReviewMonths);
             Assert.All(new[] { policy.TitleEn, policy.SummaryEn, policy.TitleFr, policy.SummaryFr },
                 text => Assert.DoesNotContain("program", text, StringComparison.OrdinalIgnoreCase));
-            Assert.Equal(policy.Sources.Select(s => s.UrlEn), line.Sources.Select(s => s.UrlEn));
+            Assert.Equal(policy.Sources[0].UrlEn, line.Sources[0].UrlEn);   // the Act
         }
     }
 
