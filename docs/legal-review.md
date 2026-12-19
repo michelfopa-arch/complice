@@ -125,7 +125,6 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
 4. Not reached in this pass: Competition Act, the Azure OpenAI and Microsoft 365 data pages, and the older notes below
    that cite no official text.
 
-## 2026-12-18 quality round 10: read 2026-12-19, closed except C1 above (one new public PDF, no new legal statement)
 ## 2026-12-19 guide batch 7: legal check done (2 guides, 1 news item), closed except two low items
 
 Files: src/Complice.Core/Guides/Content/{ontario-accessibility-policy-training-report,
@@ -187,7 +186,7 @@ Writer's notes:
   accompanied by a person of one's choosing (s. 8), and a policy posted or made available is not the written information
   sent to all workers (s. 3). Neither is required before 2027-05-27.
 
-## 2026-12-18 quality round 10: to read (one new public PDF, no new legal statement)
+## 2026-12-18 quality round 10: read 2026-12-19, closed except C1 above (one new public PDF, no new legal statement)
 
 - New public PDF on the Ontario home and pilot pages (QT18-07), first in the samples list as in Québec: the workplace
   harassment policy as adopted by the fictional "Sample Hardware Ltd." (src/Complice.Web/wwwroot/samples/on/
