@@ -49,7 +49,7 @@ public class GovernmentModelTests
 
     /// <summary>
     /// SHA-256 of BodyEn + "|" + BodyFr (UTF-16, carriage returns removed) of every version published before
-    /// 2026-12-17. A published version never changes: a wrong one is corrected by a newer version.
+    /// 2026-12-19. A published version never changes: a wrong one is corrected by a newer version.
     /// </summary>
     private static readonly Dictionary<string, string> PublishedBodies = new()
     {
@@ -80,6 +80,16 @@ public class GovernmentModelTests
         ["QC/prevention_action_plan/2026.3"] = "5AE11987BCDBA96F554150DCE203EC82F86082723BA15F68AE95B753686FA6E4",
         ["QC/prevention_program/2026.3"] = "403061283429773A57914CA355AF9BD7DBCFCA8D2E6877763492FBF035C717BB",
         ["QC/privacy_policy/2026.2"] = "3F5F6C512F0A86DCE79D6FF0172AF93A84A5B220B4939895CD90D6153C3AEBDD",
+        // Published 2026-12-17 (no source note in the text), pinned when the Ontario 2026.5 was added.
+        ["ON/disconnect_policy/2026.4"] = "7F2A37C5691BE6634E737D1E2123EFAD0FFF6DF0104A8F34F6CED75DC7E4BF64",
+        ["ON/harassment_policy/2026.4"] = "98DA90F18220A609DEB14D97C878B94DA16BDA7BD1883BD441DC97A42C62F113",
+        ["ON/monitoring_policy/2026.4"] = "33ED22E0511B68C42F97B4785795328C367CFEC03E4E2910175DF6AB38B63AF1",
+        ["ON/ohs_policy/2026.4"] = "226376024579E312A64CB3EE358302076C0C54FA703563822C1B8281A852854D",
+        ["ON/violence_policy/2026.4"] = "5C9BF28D90A0E122A3103B0A601EF1720FA34DB84665928766346B51DA03470D",
+        ["QC/harassment_policy/2026.4"] = "3D0513D3D95B9C4C6477B2DB2A6F989DF869C3C8ECEECB523FCDE9D178741264",
+        ["QC/prevention_action_plan/2026.4"] = "5EE859CD7030681DD809B5BE443EBFF9BFADE48C0E19C00059C93893E4BEDD64",
+        ["QC/prevention_program/2026.4"] = "0E0814C737F117BF419397A5E3B3B1A4EE965A705222328D372A8267F726C5F3",
+        ["QC/privacy_policy/2026.4"] = "1436A72AC1A7092FA1C5F87A40741D3A889037B84134F846F04674608B29ED10",
     };
 
     private sealed record Version(string Key, string Label, DateTime PublishedOn, string BodyEn, string BodyFr);
@@ -192,7 +202,7 @@ public class GovernmentModelTests
     [Fact]
     public async Task Published_versions_never_change()
     {
-        var published = (await SeededVersionsAsync()).Where(v => v.PublishedOn < new DateTime(2026, 12, 17))
+        var published = (await SeededVersionsAsync()).Where(v => v.PublishedOn < new DateTime(2026, 12, 19))
             .ToDictionary(v => $"{v.Key}/{v.Label}", v => Hash(v.BodyEn, v.BodyFr));
         Assert.Equal(PublishedBodies.Keys.Order().ToList(), published.Keys.Order().ToList());
         foreach (var (key, hash) in PublishedBodies)

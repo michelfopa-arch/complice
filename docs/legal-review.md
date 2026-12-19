@@ -3,6 +3,14 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-19 Ontario templates 2026.5: the program is a duty, not a fact
+
+Director. Read on e-Laws the same day (EN and FR): OHSA ss. 25(2)(j), 25(4), 32.0.1, 32.0.2, 32.0.3(1). The violence policy
+said "We have a workplace violence program" and "We assess the risks", the health and safety policy "A program carries it
+out", although the program is its own line and may be to do (#119). Both now say who is responsible for it, and the violence
+policy lists the contents required by s. 32.0.2(2)(a) to (d). The harassment policy only promises the yearly review: kept.
+**To check:** the new wording in both languages (LawChanges/2026-12-19-template-*).
+
 ## 2026-12-19 guide batch 8 (7 guides), and two open items closed from laptop 1
 
 Written by the Director from official texts opened the same day; nothing stated from memory. The legal checker has not

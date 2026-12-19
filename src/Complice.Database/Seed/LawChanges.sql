@@ -2184,3 +2184,132 @@ FROM [rules].[TemplateField] x
 JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
 JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.4' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy';
 
+-- 2026-12-19-template-ohs_policy-2026.5
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.5', '2026-12-19', N'## Health and Safety Policy
+## Our commitment
+The employer and management of {{business_name}} care deeply about the health and safety of our workers. Protecting workers from injury and occupational illness is a priority that never stops.
+We will do everything we reasonably can to provide a safe and healthy workplace. Everyone at {{business_name}}, from management to every worker, shares the goal of reducing the risk of injury.
+## The employer
+{{business_name}}, as the employer, is ultimately responsible for the health and safety of its workers. As {{signed_by_title}} of {{business_name}}, I personally commit to meeting my duties under the Occupational Health and Safety Act and its regulations, including taking every precaution reasonable in the circumstances to protect workers. We provide the equipment, training and information workers need.
+## Supervisors
+Supervisors are accountable for the health and safety of the workers they supervise. They make sure equipment and machinery are safe, that workers follow safe work practices and procedures, use the required protective equipment, and know the hazards of their work.
+## Workers
+Every worker protects their own health and safety by working in compliance with the law and with the safe work practices and procedures we set. Workers use the equipment and protective devices required, and report hazards, injuries and incidents to their supervisor right away. Workers receive information, training and competent supervision for the tasks they do.
+## Working together
+Every worker has the right to know about the hazards of their work, to take part in health and safety through the health and safety representative or joint health and safety committee where there is one, and to refuse work they believe is unsafe.
+Health and safety are part of every activity at {{business_name}}.
+## Review
+This policy is posted in the workplace and will be reviewed at least once a year. We are responsible for developing and maintaining a program that carries it out.
+Signed by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique de santé et de sécurité au travail
+## Notre engagement
+L''employeur et la direction de {{business_name}} accordent une grande importance à la santé et à la sécurité de notre personnel. La protection des travailleuses et travailleurs contre les blessures et les maladies professionnelles est une priorité constante.
+Nous ferons tout ce qui est raisonnablement possible pour offrir un milieu de travail sain et sécuritaire. Chaque personne de {{business_name}}, de la direction jusqu''à chaque membre du personnel, partage l''objectif de réduire le risque de blessure.
+## L''employeur
+À titre d''employeur, {{business_name}} est responsable en dernier ressort de la santé et de la sécurité de son personnel. À titre de {{signed_by_title}} de {{business_name}}, je m''engage personnellement à remplir mes obligations prévues par la Loi sur la santé et la sécurité au travail et ses règlements, notamment à prendre toutes les précautions raisonnables dans les circonstances pour protéger le personnel. Nous fournissons l''équipement, la formation et l''information dont le personnel a besoin.
+## Personnes qui supervisent
+Les personnes qui supervisent sont responsables de la santé et de la sécurité des membres du personnel qu''elles supervisent. Elles veillent à ce que l''équipement et les machines soient sécuritaires, et à ce que le personnel suive les méthodes et les procédures de travail sécuritaires, utilise l''équipement de protection requis et connaisse les dangers de son travail.
+## Membres du personnel
+Chaque membre du personnel protège sa propre santé et sa sécurité en travaillant conformément à la loi et aux méthodes et procédures de travail sécuritaires que nous établissons. Les membres du personnel utilisent l''équipement et les dispositifs de protection requis et signalent immédiatement les dangers, les blessures et les incidents à la personne qui les supervise. Chaque membre du personnel reçoit l''information, la formation et la supervision compétente nécessaires à ses tâches.
+## Travailler ensemble
+Chaque membre du personnel a le droit de connaître les dangers de son travail, de participer à la santé et à la sécurité par l''entremise de la déléguée ou du délégué à la santé et à la sécurité ou du comité mixte sur la santé et la sécurité, s''il y en a un, et de refuser un travail en ayant des raisons de croire qu''il est dangereux.
+La santé et la sécurité font partie de chaque activité de {{business_name}}.
+## Révision
+Cette politique est affichée au travail et sera révisée au moins une fois par année. Il nous revient d''élaborer et de maintenir un programme qui la met en œuvre.
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'The policy no longer says that your health and safety program already exists: it says you are responsible for developing and maintaining it. The law has not changed.', N'La politique n''affirme plus que votre programme de santé et de sécurité existe déjà : elle dit qu''il vous revient de l''élaborer et de le maintenir. La loi n''a pas changé.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'signed_by_name', 10, N'Signed by (name)', N'Signé par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'ohs_policy';
+
+-- 2026-12-19-template-violence_policy-2026.5
+INSERT INTO [rules].[TemplateVersion] ([TemplateId], [VersionLabel], [PublishedOn], [BodyEn], [BodyFr], [ChangeSummaryEn], [ChangeSummaryFr])
+SELECT t.[TemplateId], N'2026.5', '2026-12-19', N'## Workplace Violence Policy
+## Our commitment
+The management of {{business_name}} is committed to preventing workplace violence. As the employer, we are ultimately responsible for the health and safety of our workers, and we will take every reasonable step to protect them from workplace violence, whatever its source.
+## What is workplace violence
+Workplace violence means:
+- the exercise of physical force by a person against a worker, in a workplace, that causes or could cause physical injury to the worker;
+- an attempt to exercise physical force against a worker, in a workplace, that could cause physical injury to the worker;
+- a statement or behaviour that a worker could reasonably interpret as a threat to exercise physical force against the worker, in a workplace, that could cause physical injury to the worker.
+## Who this policy applies to
+Violent behaviour is not acceptable from anyone: workers, supervisors, managers, customers, clients, visitors, delivery people or anyone else at the workplace. Everyone is expected to follow this policy and to work together to prevent workplace violence.
+## Our workplace violence program
+We are responsible for developing and maintaining a workplace violence program that carries out this policy. The program must include measures and procedures to control the risks found in our risk assessment, to summon immediate help and for workers to report incidents. It must also set out how we will investigate and deal with incidents and complaints.
+We are responsible for assessing the risks of workplace violence that may arise from the nature of the workplace, the type of work or the conditions of work, and for assessing them again as often as necessary. We will share the results with the joint health and safety committee or the health and safety representative, or with the workers if there is neither.
+{{business_name}}, as the employer, is responsible for making sure this policy and the program are carried out and kept up to date, and that every worker and supervisor receives information and instruction about them.
+## Supervisors
+Supervisors follow this policy and the program. They make sure workers follow the measures and procedures and have the information they need to protect themselves.
+## Workers
+Every worker works in compliance with this policy and the program.
+## Getting help right away
+If violence happens or is about to happen, call {{emergency_contact}} and alert {{report_to_name}}, {{report_to_title}}. Move away from the danger if you can.
+## Reporting
+Report every incident, threat or concern about workplace violence to {{report_to_name}}, {{report_to_title}}, as soon as possible. Reports can be made verbally or in writing. No worker will face negative consequences for a report made in good faith.
+## Investigation
+Every incident or complaint will be investigated and dealt with in a fair and timely way, respecting the privacy of everyone involved as much as possible. We will take corrective action to prevent it from happening again and will inform the people involved of the outcome, as appropriate.
+## Domestic violence
+If we become aware, or ought reasonably to be aware, that domestic violence that would likely expose a worker to physical injury may occur in the workplace, we will take every precaution reasonable in the circumstances to protect the worker.
+## Review
+This policy will be reviewed at least once a year, and the program that carries it out will be kept up to date. For concerns about harassment, see our workplace harassment policy.
+Signed by {{signed_by_name}}, {{signed_by_title}}, on {{adopted_on}}.', N'## Politique sur la violence au travail
+## Notre engagement
+La direction de {{business_name}} s''engage à prévenir la violence au travail. À titre d''employeur, nous sommes responsables en dernier ressort de la santé et de la sécurité de notre personnel, et nous prendrons toutes les mesures raisonnables pour le protéger contre la violence au travail, quelle qu''en soit la source.
+## Qu''est-ce que la violence au travail
+La violence au travail s''entend :
+- de l''emploi par une personne contre une travailleuse ou un travailleur, dans un lieu de travail, d''une force physique qui lui cause ou pourrait lui causer un préjudice corporel;
+- d''une tentative d''employer contre une travailleuse ou un travailleur, dans un lieu de travail, une force physique qui pourrait lui causer un préjudice corporel;
+- d''une déclaration ou d''un comportement qu''une travailleuse ou un travailleur peut raisonnablement interpréter comme une menace d''employer contre sa personne, dans un lieu de travail, une force physique qui pourrait lui causer un préjudice corporel.
+## Personnes visées
+Aucun comportement violent n''est acceptable, de qui que ce soit : membres du personnel, personnes qui supervisent, gestionnaires, clientèle, personnes en visite, livreuses et livreurs ou toute autre personne présente au lieu de travail. Chaque personne doit respecter cette politique et collaborer à la prévention de la violence au travail.
+## Notre programme sur la violence au travail
+Il nous revient d''élaborer et de maintenir un programme sur la violence au travail qui met en œuvre cette politique. Le programme doit comprendre des mesures et des méthodes pour contrôler les risques relevés dans notre évaluation des risques, pour obtenir de l''aide immédiate et pour que le personnel puisse signaler les incidents. Il doit aussi préciser comment nous enquêterons sur les incidents et les plaintes et comment nous y donnerons suite.
+Il nous revient d''évaluer les risques de violence au travail qui peuvent découler de la nature du lieu de travail, du genre de travail ou des conditions de travail, et de les réévaluer aussi souvent que nécessaire. Nous communiquerons les résultats au comité mixte sur la santé et la sécurité ou à la déléguée ou au délégué à la santé et à la sécurité, ou au personnel s''il n''y a ni l''un ni l''autre.
+À titre d''employeur, {{business_name}} est responsable de veiller à ce que cette politique et le programme soient appliqués et tenus à jour, et à ce que chaque membre du personnel et chaque personne qui supervise reçoive de l''information et des directives à leur sujet.
+## Personnes qui supervisent
+Les personnes qui supervisent respectent cette politique et le programme. Elles veillent à ce que le personnel applique les mesures et les méthodes prévues et dispose de l''information nécessaire pour se protéger.
+## Membres du personnel
+Chaque membre du personnel travaille conformément à cette politique et au programme.
+## Obtenir de l''aide immédiatement
+Si de la violence se produit ou est sur le point de se produire, appelez le {{emergency_contact}} et prévenez {{report_to_name}}, {{report_to_title}}. Éloignez-vous du danger si vous le pouvez.
+## Signalement
+Signalez dès que possible tout incident, toute menace ou toute inquiétude liée à la violence au travail à {{report_to_name}}, {{report_to_title}}. Le signalement peut se faire verbalement ou par écrit. Aucun signalement fait de bonne foi n''entraînera de conséquence négative pour la personne qui le fait.
+## Enquête
+Chaque incident ou plainte fera l''objet d''une enquête et sera traité de façon équitable et rapide, dans le respect de la vie privée des personnes concernées dans toute la mesure du possible. Nous prendrons des mesures correctives pour éviter qu''il ne se reproduise et informerons les personnes concernées du résultat, selon le cas.
+## Violence familiale
+Si nous apprenons, ou devrions raisonnablement savoir, que de la violence familiale susceptible d''exposer un membre du personnel à un préjudice corporel peut se produire au travail, nous prendrons toutes les précautions raisonnables dans les circonstances pour protéger cette personne.
+## Révision
+Cette politique sera révisée au moins une fois par année, et le programme qui l''applique sera tenu à jour. Pour toute préoccupation liée au harcèlement, consultez notre politique sur le harcèlement au travail.
+Signé par {{signed_by_name}}, {{signed_by_title}}, le {{adopted_on}}.', N'The policy no longer says that your violence program and risk assessment are already done: it says you are responsible for them, and what the program must include. The law has not changed.', N'La politique n''affirme plus que votre programme sur la violence et l''évaluation des risques existent déjà : elle dit que vous en êtes responsable et ce que le programme doit comprendre. La loi n''a pas changé.'
+FROM [rules].[Template] t
+WHERE t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy'
+  AND NOT EXISTS (SELECT 1 FROM [rules].[TemplateVersion] v WHERE v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5');
+INSERT INTO [rules].[TemplateField] ([TemplateVersionId], [FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+SELECT v.[TemplateVersionId], f.[FieldCode], f.[SortOrder], f.[LabelEn], f.[LabelFr], f.[HintEn], f.[HintFr], f.[IsRequired], f.[MaxLength], f.[DefaultValue], f.[IsTranslatable]
+FROM (VALUES
+    (N'report_to_name', 10, N'Who receives reports (name)', N'Personne qui reçoit les signalements (nom)', N'Usually the owner or the manager.', N'Habituellement la personne propriétaire ou gestionnaire.', 1, 100, NULL, 0),
+    (N'report_to_title', 20, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1),
+    (N'emergency_contact', 30, N'Emergency number', N'Numéro d''urgence', N'Usually 911.', N'Habituellement le 911.', 1, 50, N'911', 0),
+    (N'signed_by_name', 40, N'Signed by (name)', N'Signé par (nom)', N'The highest level of management, for example the owner.', N'La plus haute direction, par exemple la personne propriétaire.', 1, 100, NULL, 0),
+    (N'signed_by_title', 50, N'Their job title', N'Son poste', NULL, NULL, 1, 100, NULL, 1)
+) f ([FieldCode], [SortOrder], [LabelEn], [LabelFr], [HintEn], [HintFr], [IsRequired], [MaxLength], [DefaultValue], [IsTranslatable])
+JOIN [rules].[Template] t ON t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy'
+JOIN [rules].[TemplateVersion] v ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5'
+WHERE NOT EXISTS (SELECT 1 FROM [rules].[TemplateField] x WHERE x.[TemplateVersionId] = v.[TemplateVersionId] AND x.[FieldCode] = f.[FieldCode]);
+UPDATE x SET [IsTranslatable] = CASE WHEN x.[FieldCode] IN (N'report_to_title', N'signed_by_title') THEN 1 ELSE 0 END
+FROM [rules].[TemplateField] x
+JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = x.[TemplateVersionId]
+JOIN [rules].[Template] t ON v.[TemplateId] = t.[TemplateId] AND v.[VersionLabel] = N'2026.5' AND t.[JurisdictionCode] = N'ON' AND t.[TemplateCode] = N'violence_policy';
+

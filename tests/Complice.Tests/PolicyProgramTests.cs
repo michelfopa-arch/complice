@@ -75,6 +75,22 @@ public class PolicyProgramTests : IAsyncLifetime
             template.Fields.ToDictionary(f => f.FieldCode, _ => "x"), Today)).Status);
     }
 
+    /// <summary>Version 2026.5: the program may still be to do, so the policy says who is responsible for it and never
+    /// that it exists.</summary>
+    [Theory]
+    [InlineData("violence_policy", "We are responsible for developing and maintaining a workplace violence program", "Il nous revient d'élaborer et de maintenir un programme sur la violence au travail")]
+    [InlineData("ohs_policy", "We are responsible for developing and maintaining a program that carries it out.", "Il nous revient d'élaborer et de maintenir un programme qui la met en œuvre.")]
+    public async Task The_policy_text_does_not_say_that_the_program_exists(string code, string en, string fr)
+    {
+        var version = (await _policies.GetVersionAsync("ON", code))!;
+        Assert.Contains(en, version.BodyEn);
+        Assert.Contains(fr, version.BodyFr);
+        foreach (var claim in new[] { "We have a workplace violence program", "A program carries it out", "We assess the risks" })
+            Assert.DoesNotContain(claim, version.BodyEn);
+        foreach (var claim in new[] { "applique cette politique", "Un programme l'applique", "Nous évaluons les risques" })
+            Assert.DoesNotContain(claim, version.BodyFr);
+    }
+
     [Theory]
     [InlineData("ohs_policy", "ohs_program", null)]
     [InlineData("violence_policy", "violence_program", null)]

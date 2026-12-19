@@ -1,0 +1,35 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Wording fix, no change in the law: the policy stated that a program exists, although the program is a separate obligation that may still be to do (roadmap #119). It now states the employer's duty in the terms of OHSA s. 25(2)(j) (read on e-Laws 2026-12-19). Started from version 2026.4.",
+  "template": "ohs_policy",
+  "versionLabel": "2026.5",
+  "publishedOn": "2026-12-19",
+  "changeSummaryEn": "The policy no longer says that your health and safety program already exists: it says you are responsible for developing and maintaining it. The law has not changed.",
+  "changeSummaryFr": "La politique n'affirme plus que votre programme de santé et de sécurité existe déjà : elle dit qu'il vous revient de l'élaborer et de le maintenir. La loi n'a pas changé.",
+  "fields": [
+    {
+      "code": "signed_by_name",
+      "sortOrder": 10,
+      "labelEn": "Signed by (name)",
+      "labelFr": "Signé par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}

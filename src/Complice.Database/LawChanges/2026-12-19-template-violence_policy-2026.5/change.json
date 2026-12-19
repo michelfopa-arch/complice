@@ -1,0 +1,67 @@
+{
+  "kind": "template",
+  "jurisdiction": "ON",
+  "note": "Wording fix, no change in the law: the policy stated that the program and the risk assessment exist, although the program is a separate obligation that may still be to do (roadmap #119). It now states the employer's duties in the terms of OHSA ss. 32.0.2(1) and (2), 32.0.3 (read on e-Laws 2026-12-19, EN and FR). Started from version 2026.4.",
+  "template": "violence_policy",
+  "versionLabel": "2026.5",
+  "publishedOn": "2026-12-19",
+  "changeSummaryEn": "The policy no longer says that your violence program and risk assessment are already done: it says you are responsible for them, and what the program must include. The law has not changed.",
+  "changeSummaryFr": "La politique n'affirme plus que votre programme sur la violence et l'évaluation des risques existent déjà : elle dit que vous en êtes responsable et ce que le programme doit comprendre. La loi n'a pas changé.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Who receives reports (name)",
+      "labelFr": "Personne qui reçoit les signalements (nom)",
+      "hintEn": "Usually the owner or the manager.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "emergency_contact",
+      "sortOrder": 30,
+      "labelEn": "Emergency number",
+      "labelFr": "Numéro d'urgence",
+      "hintEn": "Usually 911.",
+      "hintFr": "Habituellement le 911.",
+      "required": true,
+      "maxLength": 50,
+      "defaultValue": "911",
+      "translatable": false
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 40,
+      "labelEn": "Signed by (name)",
+      "labelFr": "Signé par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 50,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}
