@@ -1,0 +1,63 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-sexual-violence-regulation",
+  "slugFr": "reglement-violence-caractere-sexuel-travail-quebec",
+  "group": "policies",
+  "order": 33,
+  "updated": "2026-12-19",
+  "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
+  "obligations": ["harassment_policy", "prevention_action_plan", "prevention_program"],
+  "sources": [
+    { "en": "Gazette officielle du Québec, May 27, 2026: Order in Council 741-2026, Regulation respecting the measures to prevent or put a stop to sexual violence (PDF)", "fr": "Gazette officielle du Québec, 27 mai 2026 : décret 741-2026, Règlement concernant les mesures pour prévenir ou faire cesser une situation de violence à caractère sexuel (PDF)", "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026A/108144.pdf", "urlFr": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026F/88106.pdf" },
+    { "en": "CNESST: Sexual violence in the workplace (in French)", "fr": "CNESST : Violence à caractère sexuel en milieu de travail", "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/violence-caractere-sexuel-en-milieu-travail" },
+    { "en": "Statutes of Québec, 2024, chapter 4: definition of sexual violence, harassment policy, prevention program and action plan (sections 18, 33, 35 and 36, PDF)", "fr": "Lois du Québec, 2024, chapitre 4 : définition de la violence à caractère sexuel, politique contre le harcèlement, programme de prévention et plan d'action (articles 18, 33, 35 et 36, PDF)", "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2024/2024C4A.PDF", "urlFr": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/83238.pdf" }
+  ],
+  "en": {
+    "title": "Sexual violence at work: what Québec's new regulation asks from May 27, 2027",
+    "description": "Québec's sexual violence regulation: written information, a complaint procedure and a designated person by May 27, 2027, then training by May 27, 2028.",
+    "answer": "A new Québec regulation (Order in Council 741-2026) sets measures that every employer must take to prevent or put a stop to sexual violence. It comes into force on May 27, 2027. By then, you must have given all your workers written information adapted to your workplace, have a procedure for complaints and reports available at work, and have designated a person to handle them. The training part comes into force a year later: by May 27, 2028, every worker must have been trained, and the training is given again every 3 years. These new duties are not in force yet, but the harassment policy and the prevention program or action plan are already required today.",
+    "who": [
+      "Every employer (section 1). The regulation sets no minimum number of workers.",
+      "It covers sexual violence as defined in the Act respecting occupational health and safety: any form of violence targeting sexuality, or any other misconduct, including unwanted gestures, practices, comments, behaviours or attitudes with sexual connotations, whether they occur once or repeatedly. Violence relating to sexual and gender diversity is included.",
+      "It is not limited to the workplace: you must also take into account work-related social activities and technology, and interactions between workers, with a client or with an employer (section 2)."
+    ],
+    "steps": [
+      "By May 27, 2027, written information to all workers (section 3), taking into account your organization, sector and work environment: the risks identified, the social interactions that could result in sexual violence, the measures in your prevention program or action plan, and how to file a complaint or make a report.",
+      "By May 27, 2027, a procedure available in the workplace (sections 7, 8 and 10): the steps to file a complaint or make a report, and how it is handled. A worker who files a complaint or makes a report has the right to be accompanied by a person of their choosing. Each case is handled diligently, measures are taken to avoid creating additional risks, such as secondary victimization, and the risks found along the way are controlled.",
+      "By May 27, 2027, a designated person to receive and handle complaints and reports (section 9). You must make sure that this person acts impartially and has the knowledge and skills needed.",
+      "By May 27, 2028, training for every worker, given again every 3 years (sections 4 to 6). It covers, among other things, the definition, the forms sexual violence can take at work, its effects, the rights and obligations of each, the resources and recourses, and what to do as a witness. The person who gives it must be able to identify and analyze these risks, through their knowledge, training or experience.",
+      "What you can prepare now, as a suggestion: start from what you already have. The harassment policy must already say how to complain and who is designated, and the prevention program or action plan must already cover the risks related to sexual violence. Reread both next to the regulation, note what is missing, think about who could be designated, and put the two dates in your calendar."
+    ],
+    "notes": [
+      "The CNESST says it will develop tools to support employers before the regulation comes into force. When we read its page on December 19, 2026, we saw no tool for the new regulation yet.",
+      "The regulation sets no number of hours for the training, only a \"sufficient duration\", and does not say how to show that the information and training were given. We suggest keeping the documents, names and dates.",
+      "The CNESST says the regulation adds to the obligations already in the Act respecting occupational health and safety. This guide is general information; the official texts prevail."
+    ],
+    "nextText": "The harassment policy is the natural starting point, and it is already required today. See the rule and its template; you will still need to compare your policy with the new regulation before May 27, 2027.",
+    "nextButton": "See the harassment policy rule"
+  },
+  "fr": {
+    "title": "Violence à caractère sexuel au travail : le règlement québécois du 27 mai 2027",
+    "description": "Règlement sur la violence à caractère sexuel au Québec : information écrite et procédure de plainte au 27 mai 2027, puis formation au 27 mai 2028.",
+    "answer": "Un nouveau règlement québécois (décret 741-2026) fixe des mesures que tout employeur doit prendre pour prévenir ou faire cesser une situation de violence à caractère sexuel. Il entre en vigueur le 27 mai 2027. À cette date, vous devez avoir transmis à tout votre personnel une information écrite adaptée à votre milieu de travail, avoir une procédure de plainte et de signalement disponible sur les lieux de travail et avoir désigné une personne pour s'en occuper. La partie sur la formation entre en vigueur un an plus tard : au 27 mai 2028, chaque personne doit avoir été formée, et la formation est donnée de nouveau tous les 3 ans. Ces nouvelles obligations ne sont pas encore en vigueur, mais la politique contre le harcèlement et le programme de prévention ou le plan d'action sont déjà obligatoires.",
+    "who": [
+      "Tout employeur (article 1). Le règlement ne fixe aucun nombre minimal de travailleuses et travailleurs.",
+      "Il vise la violence à caractère sexuel au sens de la Loi sur la santé et la sécurité du travail : toute forme de violence visant la sexualité ou toute autre inconduite se manifestant notamment par des gestes, des pratiques, des paroles, des comportements ou des attitudes à connotation sexuelle non désirés, à une seule occasion ou de manière répétée. La violence relative à la diversité sexuelle et de genre est incluse.",
+      "Il ne se limite pas au lieu de travail : vous devez aussi tenir compte des activités sociales liées au travail et des moyens technologiques, et des interactions entre collègues, avec la clientèle ou avec un employeur (article 2)."
+    ],
+    "steps": [
+      "Au 27 mai 2027, une information écrite transmise à tout le personnel (article 3), qui tient compte de votre organisation, de votre secteur et de votre environnement de travail : les risques identifiés, les interactions sociales susceptibles d'entraîner de la violence à caractère sexuel, les mesures de votre programme de prévention ou de votre plan d'action, et la façon de porter plainte ou de faire un signalement.",
+      "Au 27 mai 2027, une procédure disponible sur les lieux de travail (articles 7, 8 et 10) : les étapes pour porter plainte ou faire un signalement, et la prise en charge. La personne qui porte plainte ou fait un signalement a le droit d'être accompagnée par la personne de son choix. Chaque cas est pris en charge avec diligence, des mesures sont prises pour éviter des risques supplémentaires, comme la victimisation secondaire, et les risques découverts en cours de route sont contrôlés.",
+      "Au 27 mai 2027, une personne désignée pour recevoir et prendre en charge les plaintes et les signalements (article 9). Vous devez vous assurer qu'elle agit avec impartialité et possède les connaissances et les compétences requises.",
+      "Au 27 mai 2028, une formation pour chaque personne, donnée de nouveau tous les 3 ans (articles 4 à 6). Elle porte notamment sur la définition, les manifestations possibles au travail, les effets, les obligations et les droits de chaque partie, les ressources et les recours, et les bonnes pratiques quand on est témoin. La personne qui la donne doit pouvoir identifier et analyser ces risques, grâce à ses connaissances, à sa formation ou à son expérience.",
+      "Ce que vous pouvez préparer dès maintenant, à titre de suggestion : partez de ce que vous avez déjà. La politique contre le harcèlement doit déjà dire comment porter plainte et qui est la personne désignée, et le programme de prévention ou le plan d'action doit déjà couvrir les risques liés à la violence à caractère sexuel. Relisez les deux à côté du règlement, notez ce qui manque, pensez à la personne qui pourrait être désignée et inscrivez les deux dates à votre calendrier."
+    ],
+    "notes": [
+      "La CNESST annonce qu'elle développera des outils pour accompagner les employeurs d'ici l'entrée en vigueur du règlement. À notre lecture de sa page, le 19 décembre 2026, nous n'y avons vu encore aucun outil propre au nouveau règlement.",
+      "Le règlement ne fixe pas de nombre d'heures de formation, seulement une « durée suffisante », et ne dit pas comment démontrer que l'information et la formation ont été données. Nous suggérons de conserver les documents, les noms et les dates.",
+      "Selon la CNESST, le règlement s'ajoute aux obligations déjà prévues dans la Loi sur la santé et la sécurité du travail. Ce guide est de l'information générale; les textes officiels ont préséance."
+    ],
+    "nextText": "La politique contre le harcèlement est le point de départ naturel, et elle est déjà obligatoire. Consultez la règle et son modèle; il vous restera à comparer votre politique avec le nouveau règlement avant le 27 mai 2027.",
+    "nextButton": "Voir la règle sur la politique"
+  }
+}

@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 32 for Ontario and 32 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 33 for Ontario and 33 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_32_Ontario_guides_and_the_32_Quebec_guides()
+    public void Loads_the_33_Ontario_guides_and_the_33_Quebec_guides()
     {
-        Assert.Equal(64, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 32), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 32), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(66, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 33), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 33), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(128, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(132, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public partial class GuideTests
         var harassment = Library.ForObligation("ON", "harassment_policy").Select(g => g.Slug).ToList();
         Assert.Contains("workplace-harassment-policy", harassment);
         Assert.Contains("harassment-complaint-next-steps", harassment);
-        Assert.Equal(["quebec-hiring-your-first-employee", "quebec-harassment-policy", "quebec-required-workplace-posters", "quebec-proof-staff-signed-policies", "quebec-harassment-complaint"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
+        Assert.Equal(["quebec-hiring-your-first-employee", "quebec-harassment-policy", "quebec-required-workplace-posters", "quebec-proof-staff-signed-policies", "quebec-sexual-violence-regulation", "quebec-harassment-complaint"], Library.ForObligation("QC", "harassment_policy").Select(g => g.Slug));
 
         // Each province's site finds only its own guides.
         Assert.NotNull(Library.Find("jours-feries-quebec", "QC"));
@@ -508,12 +508,67 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_accessibility_and_sexual_violence_guides_give_their_thresholds_and_dates()
+    {
+        // Weekly guides batch 7 (2026-12-19): Ontario accessibility by size (1, 20, 50) and the Québec regulation on
+        // sexual violence (Order in Council 741-2026), not in force before 2027-05-27 (training 2028-05-27).
+        var accessibility = Library.Find("ontario-accessibility-policy-training-report", "ON")!;
+        Assert.Equal(accessibility, Library.Find("accessibilite-politique-formation-rapport-ontario", "ON"));
+        Assert.Contains("With fewer than 20 employees, there is no report to file", accessibility.En.Answer);
+        Assert.Contains("every three years: the current deadline is December 31, 2026", accessibility.En.Answer);
+        Assert.Contains("With 50 or more, the policies must be in writing", accessibility.En.Answer);
+        Assert.Contains("À moins de 20 personnes employées, il n'y a pas de rapport à déposer", accessibility.Fr.Answer);
+        Assert.Contains("le 31 décembre 2026", accessibility.Fr.Answer);
+        Assert.Contains("À partir de 50, les politiques doivent être écrites", accessibility.Fr.Answer);
+        Assert.All(accessibility.Sources, s => Assert.Matches(@"^https://www\.ontario\.ca/|^https://forms\.mgcs\.gov\.on\.ca/", s.Url));
+        Assert.Null(Library.Find(accessibility.Slug, "QC"));
+        Assert.Null(Library.Find(accessibility.SlugFr, "QC"));
+        Assert.Contains(accessibility, Library.ForObligation("ON", "aoda_report"));
+        Assert.Contains(accessibility, Library.ForObligation("ON", "aoda_customer_service"));
+
+        // Linked with the 25-employee guide (same group, both ways) and from the news on the report's deadline.
+        var reaching25 = Library.Find("reaching-25-employees", "ON")!;
+        Assert.Contains(reaching25, RelatedLinks.ForGuide(Library, "ON", [], accessibility).Guides);
+        Assert.Contains(accessibility, RelatedLinks.ForGuide(Library, "ON", [], reaching25).Guides);
+        Assert.Contains(accessibility.Slug, new Complice.Core.News.NewsLibrary().All.Single(n => n.Slug == "accessibility-report-due-december-31-2026").Guides);
+
+        var violence = Library.Find("reglement-violence-caractere-sexuel-travail-quebec", "QC")!;
+        Assert.Equal(violence, Library.Find("quebec-sexual-violence-regulation", "QC"));
+        Assert.Contains("décret 741-2026", violence.Fr.Answer);
+        Assert.Contains("Il entre en vigueur le 27 mai 2027", violence.Fr.Answer);
+        Assert.Contains("27 mai 2028", violence.Fr.Answer);
+        Assert.Contains("tous les 3 ans", violence.Fr.Answer);
+        Assert.Contains("ne sont pas encore en vigueur", violence.Fr.Answer);
+        Assert.Contains("not in force yet", violence.En.Answer);
+        Assert.Contains("à titre de suggestion", violence.Fr.Steps[4]);
+        Assert.Contains("as a suggestion", violence.En.Steps[4]);
+        Assert.Contains(violence.Fr.Notes!, n => n.Contains("CNESST") && n.Contains("19 décembre 2026"));
+        Assert.Contains(violence.En.Notes!, n => n.Contains("CNESST") && n.Contains("December 19, 2026"));
+        Assert.All(violence.Sources, s => Assert.Matches(@"^https://www\.(cnesst|publicationsduquebec)\.gouv\.qc\.ca/", s.Url));
+        Assert.Contains(violence.Sources, s => s.Url.EndsWith("2026A/108144.pdf") && s.UrlFr!.EndsWith("2026F/88106.pdf"));
+        Assert.Null(Library.Find(violence.Slug, "ON"));
+        Assert.Null(Library.Find(violence.SlugFr, "ON"));
+        Assert.Contains(violence, RelatedLinks.ForGuide(Library, "QC", [], Library.Find("quebec-harassment-policy")!).Guides);
+
+        // French typography and search snippet length.
+        foreach (var guide in new[] { accessibility, violence })
+        {
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" ?", line));
+            Assert.All(fr, line => Assert.DoesNotContain("« ", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" »", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(64, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(66, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
