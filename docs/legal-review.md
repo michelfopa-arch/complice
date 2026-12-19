@@ -11,6 +11,11 @@ $25 a day up to $2,500, while the CNESST page gives the lower of $25 a day or 5%
 rule; (2) "not covered as a worker for that role" for an officer (CNESST table, status « Dirigeant » : « Non »);
 (3) **January:** remove the note on the online service closed until January 11, 2027; the pages still show the 2025 maximum.
 
+Same day, `quebec-employee-handbook`: LNT ss. 1(4), 81.19, 87, 93, 94, Charter of the French language ss. 41 and 91, P-39.1 s. 3.2,
+LSST ss. 51, 59, 61.2 (French, LégisQuébec) and the CNESST onboarding guide DC200-989 (January 2026). **To check:** "a rule
+that gives less than the Act is void" applies s. 93 (« disposition d'une convention ») to a handbook rule, relying on the wide
+definition of « convention » in s. 1(4) (« toute autre entente relative à des conditions de travail »).
+
 ## 2026-12-19 evening: guide batch 8 checked, Québec harassment template closed
 
 Legal checker (independent reading), then applied by the Director the same evening. LégisQuébec answered from laptop 2 ("à jour

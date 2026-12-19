@@ -1,0 +1,92 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-employee-handbook",
+  "slugFr": "manuel-du-personnel-quebec",
+  "group": "policies",
+  "order": 38,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Account/SignIn"
+  },
+  "obligations": [
+    "french_at_work",
+    "privacy_officer"
+  ],
+  "sources": [
+    {
+      "en": "CNESST: Steps for integrating your workers, January 2026 (PDF, in French)",
+      "fr": "CNESST : Démarche d'intégration de vos travailleuses et travailleurs, janvier 2026 (PDF)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc200-989web.pdf"
+    },
+    {
+      "en": "Act respecting labour standards, sections 1, 81.19, 87, 93 and 94",
+      "fr": "Loi sur les normes du travail, articles 1, 81.19, 87, 93 et 94",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1"
+    },
+    {
+      "en": "Charter of the French language, sections 41 and 91",
+      "fr": "Charte de la langue française, articles 41 et 91",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    },
+    {
+      "en": "Act respecting the protection of personal information in the private sector, section 3.2",
+      "fr": "Loi sur la protection des renseignements personnels dans le secteur privé, article 3.2",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1"
+    },
+    {
+      "en": "Act respecting occupational health and safety, sections 51, 59 and 61.2",
+      "fr": "Loi sur la santé et la sécurité du travail, articles 51, 59 et 61.2",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1"
+    }
+  ],
+  "en": {
+    "title": "Do I need an employee handbook in Québec?",
+    "description": "No text we read requires an employee handbook in Québec, but some policies are mandatory. What to put in it, the French rule and what it cannot change.",
+    "answer": "None of the laws and CNESST pages we read require an employee handbook. Some of what people usually put in one is mandatory, though: every employer must have a psychological harassment policy and make it available to its staff (Act respecting labour standards, section 81.19), and every business must have policies on protecting personal information (Act respecting the protection of personal information in the private sector, section 3.2). A handbook is one way to keep these texts and your own rules in one place.",
+    "who": [
+      "Any Québec employer that wants its rules in writing, from the first employee.",
+      "If your staff is unionized, the collective agreement also sets working conditions: check it before you write a rule."
+    ],
+    "steps": [
+      "Start with the mandatory texts: the harassment policy, how you protect personal information, and the health and safety information that comes from your action plan or your prevention program.",
+      "Add your working conditions. For a new hire, the CNESST lists, among others: wages and how they are paid, the pay period, the work schedule, vacation, tip sharing if there is any, and required uniform or equipment.",
+      "Compare each rule with the labour standards. A rule that gives less than the Act is void; one that gives more is allowed (sections 93 and 94).",
+      "Write it in French. If you also offer it in another language, the French version must be just as easy to get (Charter of the French language, section 41).",
+      "As a suggestion, put a version number and a date on it, give it to each person when they start and when it changes, and keep a record of who received which version."
+    ],
+    "notes": [
+      "A handbook is not an employment contract. The CNESST says that no law requires a written contract, but recommends one to prevent misunderstandings.",
+      "You must also give employees any information document on labour standards that the CNESST supplies to you (section 87).",
+      "This guide is general information. It does not say whether a given rule in your handbook is valid."
+    ],
+    "nextText": "Create a free account: Complice has templates for the harassment policy and the personal information policy, and you can add your own policies, then have your staff sign them. One adopted policy is free; signatures come with the monthly plans, which you can try for free.",
+    "nextButton": "Create a free account"
+  },
+  "fr": {
+    "title": "Faut-il un manuel du personnel au Québec?",
+    "description": "Aucun texte consulté n'exige un manuel du personnel au Québec, mais certaines politiques sont obligatoires. Quoi y mettre, en français, et ses limites.",
+    "answer": "Aucune des lois ni des pages de la CNESST que nous avons consultées n'exige un manuel du personnel. Une partie de ce qu'on y met d'habitude est toutefois obligatoire : tout employeur doit avoir une politique contre le harcèlement psychologique et la rendre disponible à son personnel (Loi sur les normes du travail, article 81.19), et toute entreprise doit avoir des politiques sur la protection des renseignements personnels (Loi sur la protection des renseignements personnels dans le secteur privé, article 3.2). Un manuel est une façon de réunir ces textes et vos propres règles.",
+    "who": [
+      "Tout employeur du Québec qui veut mettre ses règles par écrit, dès la première embauche.",
+      "Si votre personnel est syndiqué, la convention collective fixe aussi des conditions de travail : consultez-la avant d'écrire une règle."
+    ],
+    "steps": [
+      "Commencez par les textes obligatoires : la politique contre le harcèlement, la façon dont vous protégez les renseignements personnels, et l'information en santé et sécurité tirée de votre plan d'action ou de votre programme de prévention.",
+      "Ajoutez vos conditions de travail. Pour une nouvelle embauche, la CNESST énumère notamment : le salaire et le mode de rémunération, la période de paie, l'horaire de travail, les vacances, le partage des pourboires s'il y a lieu, et l'uniforme ou le matériel obligatoire.",
+      "Comparez chaque règle aux normes du travail. Une règle qui accorde moins que la Loi est nulle; une règle qui accorde plus est permise (articles 93 et 94).",
+      "Rédigez-le en français. Si vous l'offrez aussi dans une autre langue, la version française doit être au moins aussi facile à obtenir (Charte de la langue française, article 41).",
+      "À titre de suggestion, indiquez un numéro de version et une date, remettez-le à chaque personne à son arrivée et à chaque changement, et notez qui a reçu quelle version."
+    ],
+    "notes": [
+      "Un manuel n'est pas un contrat de travail. Selon la CNESST, aucune disposition légale n'oblige à signer un contrat écrit, mais elle le recommande pour prévenir les malentendus.",
+      "Vous devez aussi remettre à votre personnel tout document d'information sur les normes du travail que la CNESST vous fournit (article 87).",
+      "Ce guide donne de l'information générale. Il ne dit pas si une règle précise de votre manuel est valide."
+    ],
+    "nextText": "Créez un compte gratuit : Complice offre des modèles pour la politique contre le harcèlement et la politique sur les renseignements personnels, et vous pouvez ajouter vos propres politiques, puis les faire signer par votre personnel. Une politique adoptée est gratuite; les signatures font partie des forfaits mensuels, à essayer gratuitement.",
+    "nextButton": "Créer un compte gratuit"
+  }
+}

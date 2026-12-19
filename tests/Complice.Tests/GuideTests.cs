@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_37_Ontario_guides_and_the_37_Quebec_guides()
+    public void Loads_the_37_Ontario_guides_and_the_38_Quebec_guides()
     {
-        Assert.Equal(74, Library.All.Count);
+        Assert.Equal(75, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 37), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 37), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 38), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(148, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(150, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -635,12 +635,25 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_handbook_guide_separates_what_is_mandatory_from_the_handbook_itself()
+    {
+        var handbook = Library.Find("manuel-du-personnel-quebec", "QC")!;
+        Assert.StartsWith("None of the laws and CNESST pages we read require", handbook.En.Answer);
+        Assert.Contains("article 81.19", handbook.Fr.Answer);
+        Assert.Contains("article 3.2", handbook.Fr.Answer);
+        Assert.Contains(handbook.Fr.Steps, s => s.Contains("en français") && s.Contains("article 41"));
+        Assert.Contains(handbook.Fr.Steps, s => s.Contains("est nulle"));
+        Assert.Null(Library.Find(handbook.Slug, "ON"));
+        Assert.All(new[] { handbook.En.Description, handbook.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(74, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(75, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
