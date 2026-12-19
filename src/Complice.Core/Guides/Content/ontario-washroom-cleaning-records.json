@@ -1,0 +1,77 @@
+{
+  "slug": "ontario-washroom-cleaning-records",
+  "slugFr": "registre-nettoyage-salles-de-toilette-ontario",
+  "group": "policies",
+  "order": 35,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Tools/WhichRules"
+  },
+  "obligations": [],
+  "sources": [
+    {
+      "en": "Ontario: Maintaining clean washroom facilities for workers",
+      "fr": "Ontario : Maintien de la propreté des salles de toilette pour les travailleurs",
+      "url": "https://www.ontario.ca/page/maintaining-clean-washroom-facilities-workers",
+      "urlFr": "https://www.ontario.ca/fr/page/maintien-de-la-proprete-des-salles-de-toilette-pour-les-travailleurs"
+    },
+    {
+      "en": "Ontario Regulation 480/24: Washroom Facilities, Records of Cleaning",
+      "fr": "Règlement de l'Ontario 480/24 : dossiers concernant le nettoyage des salles de toilette",
+      "url": "https://www.ontario.ca/laws/regulation/240480",
+      "urlFr": "https://www.ontario.ca/fr/lois/reglement/240480"
+    },
+    {
+      "en": "Occupational Health and Safety Act, sections 1, 23.1, 25.3 and 29.1",
+      "fr": "Loi sur la santé et la sécurité au travail, articles 1, 23.1, 25.3 et 29.1",
+      "url": "https://www.ontario.ca/laws/statute/90o01",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01"
+    }
+  ],
+  "en": {
+    "title": "Washroom cleaning log in Ontario: is it required, and what goes on it?",
+    "description": "Ontario employers must keep washroom cleaning records for the washrooms they provide to workers. What to write, where to post it, and a simple log layout.",
+    "answer": "Yes, if you provide a washroom for your workers. The Occupational Health and Safety Act requires you to keep it clean and sanitary and to keep cleaning records and make them available. You can meet the record requirement by posting, in or near the washroom, the date and time of its two most recent cleanings. You can also post the record electronically, if workers can access it and you tell them where and how.",
+    "who": [
+      "Every employer covered by the Act who provides a washroom for workers. Section 25.3 and the regulation set no minimum number of workers.",
+      "A washroom facility includes toilets, urinals, showers and clean-up facilities, but not eye wash stations or emergency showers.",
+      "On a construction project, the constructor has the same duty for the washrooms it provides."
+    ],
+    "steps": [
+      "List each washroom you provide for your workers, including one that customers also use. If it is shared with other tenants or cleaned by the landlord, find out who cleans it and how you will get the dates and times.",
+      "Put up one record per washroom, where workers are likely to see it, with at least the date and time of the two most recent cleanings. Nothing else is listed in the regulation. As a suggestion, use four columns: date, time, initials, remarks.",
+      "Set how often to clean. The regulation gives no number: the Ministry says an inspector may look at the actual condition, the frequency compared with the type and use of the washroom, and the cleaning practices.",
+      "If you post it electronically instead, tell workers where and how to open it, and make sure it works for people who have no computer at work."
+    ],
+    "notes": [
+      "The duty to keep washrooms clean and to keep records has applied since July 1, 2025.",
+      "Delivery people: with some exceptions, the owner of a workplace must also give access to a washroom, on request, to workers who are there to deliver or pick something up (section 29.1).",
+      "The regulation does not impose a form: a sheet of paper in or near the washroom works, as long as it shows the two most recent cleanings."
+    ],
+    "nextText": "Answer a few questions about your business and see which other Ontario rules may apply to you.",
+    "nextButton": "See which rules may apply"
+  },
+  "fr": {
+    "title": "Registre de nettoyage des toilettes en Ontario : obligatoire? Quoi y écrire?",
+    "description": "En Ontario, l'employeur tient un dossier du nettoyage des toilettes offertes au personnel. Quoi y inscrire, où l'afficher et une feuille simple à copier.",
+    "answer": "Oui, si vous mettez une salle de toilette à la disposition de votre personnel. La Loi sur la santé et la sécurité au travail exige de la maintenir propre et hygiénique, de tenir un dossier du nettoyage et de le rendre disponible. Vous pouvez satisfaire à l'exigence du dossier en affichant, dans la salle de toilette ou tout près, la date et l'heure de ses deux derniers nettoyages. Le dossier peut aussi être affiché électroniquement, si le personnel y a accès et si vous lui dites où et comment.",
+    "who": [
+      "Tout employeur visé par la Loi qui met une salle de toilette à la disposition du personnel. L'article 25.3 et le règlement ne fixent aucun nombre minimal de personnes.",
+      "Le terme comprend les toilettes, les urinoirs, les douches et les installations pour se laver, mais pas les postes pour le lavage des yeux ni les douches de décontamination.",
+      "Sur un chantier de construction, le constructeur a la même obligation pour les salles de toilette qu'il fournit."
+    ],
+    "steps": [
+      "Faites la liste des salles de toilette que vous offrez à votre personnel, y compris celles que la clientèle utilise aussi. Si elles sont partagées avec d'autres locataires ou nettoyées par le locateur, informez-vous : qui les nettoie, et comment obtiendrez-vous les dates et les heures?",
+      "Affichez un dossier par salle de toilette, là où le personnel est susceptible de le voir, avec au moins la date et l'heure des deux derniers nettoyages. Le règlement n'énumère rien d'autre. À titre de suggestion, prévoyez quatre colonnes : date, heure, initiales, remarques.",
+      "Décidez de la fréquence du nettoyage. Le règlement ne donne aucun chiffre : selon le ministère, une inspection peut tenir compte de l'état réel, de la fréquence par rapport au type de salle de toilette et à son utilisation, et des pratiques de nettoyage.",
+      "Si vous l'affichez plutôt électroniquement, dites au personnel où et comment l'ouvrir, et assurez-vous que cela fonctionne pour les personnes qui n'ont pas d'ordinateur au travail."
+    ],
+    "notes": [
+      "L'obligation de propreté et de tenue d'un dossier s'applique depuis le 1er juillet 2025.",
+      "Livraisons : sauf exceptions, la personne propriétaire d'un lieu de travail doit aussi donner accès à une salle de toilette, sur demande, aux personnes qui viennent y livrer ou y prendre quelque chose (article 29.1).",
+      "Le règlement n'impose aucun formulaire : une feuille dans la salle de toilette ou tout près convient, si elle montre les deux derniers nettoyages."
+    ],
+    "nextText": "Répondez à quelques questions sur votre entreprise et voyez quelles autres règles de l'Ontario peuvent s'appliquer à vous.",
+    "nextButton": "Voir les règles qui peuvent s'appliquer"
+  }
+}

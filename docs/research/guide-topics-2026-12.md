@@ -104,8 +104,21 @@ docs/legal-review.md, entry of the same day.
 | 21 | Accessibility policy, training or report, by size | ON | `ontario-accessibility-policy-training-report` / `accessibilite-politique-formation-rapport-ontario` (batch 7) |
 | 22 | Regulation on sexual violence at work | QC | `quebec-sexual-violence-regulation` / `reglement-violence-caractere-sexuel-travail-quebec` (batch 7) |
 
-Still to write: the four other guides of the December scan (staff paying for uniforms or breakage, self-employed or
-worker for the CNESST, washroom cleaning records, temporary layoff in Québec).
+**Batch 8 (2026-12-19), done.** The four guides left from the December scan, plus a Québec version of the pay deduction
+guide and the two Ontario topics next in line (temporary layoff, first aid).
+
+| Done | Topic | Province | Guide (EN / FR slug) |
+|---|---|---|---|
+| 23 | Uniforms, breakage, short till | ON | `ontario-uniforms-breakage-and-pay-deductions` / `uniformes-bris-et-retenues-sur-la-paie-ontario` |
+| 24 | Uniforms, tools, deductions | QC | `quebec-uniforms-equipment-and-pay-deductions` / `uniforme-equipement-et-retenues-sur-la-paie-quebec` |
+| 25 | Self-employed or worker for the CNESST | QC | `quebec-self-employed-or-worker-cnesst` / `travail-autonome-ou-personnel-cnesst-quebec` |
+| 26 | Washroom cleaning records | ON | `ontario-washroom-cleaning-records` / `registre-nettoyage-salles-de-toilette-ontario` |
+| 27 | Temporary layoff | ON | `ontario-temporary-layoff` / `mise-a-pied-temporaire-ontario` |
+| 28 | Temporary layoff and notice | QC | `quebec-temporary-layoff-notice` / `mise-a-pied-temporaire-preavis-quebec` |
+| 29 | First aid by size | ON | `ontario-first-aid-requirements` / `premiers-soins-au-travail-ontario` |
+
+Next: Québec employee handbook (what it may contain, nothing requires one: to verify), Québec statement of wages before
+March 15 (January), then what Search Console shows people really type.
 
 ## 4. Searches run this time
 

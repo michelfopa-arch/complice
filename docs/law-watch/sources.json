@@ -639,6 +639,35 @@
       }
     },
     {
+      "id": "on-ontario-maintaining-clean-washroom-facilities-workers",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Maintaining clean washroom facilities for workers",
+      "url": "https://www.ontario.ca/page/maintaining-clean-washroom-facilities-workers",
+      "urlAlt": "https://www.ontario.ca/fr/page/maintien-de-la-proprete-des-salles-de-toilette-pour-les-travailleurs",
+      "dependsOn": {
+        "guides": [
+          "ontario-washroom-cleaning-records"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-ministry-labour-immigration-training-skills-development",
       "province": "ON",
       "kind": "guidance",
@@ -1093,7 +1122,8 @@
       "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/versement-des-salaires",
       "dependsOn": {
         "guides": [
-          "ontario-record-of-employment"
+          "ontario-record-of-employment",
+          "ontario-uniforms-breakage-and-pay-deductions"
         ]
       },
       "extract": {
@@ -1284,6 +1314,7 @@
       "dependsOn": {
         "guides": [
           "ontario-probation-period",
+          "ontario-temporary-layoff",
           "termination-pay"
         ],
         "pages": [
@@ -1519,8 +1550,10 @@
       "kind": "guidance",
       "title": "WSIB: First aid program",
       "url": "https://www.wsib.ca/en/firstaid",
+      "urlAlt": "https://www.wsib.ca/fr/premierssoins",
       "dependsOn": {
         "guides": [
+          "ontario-first-aid-requirements",
           "required-workplace-posters"
         ],
         "obligations": [
@@ -1729,7 +1762,9 @@
           "ontario-probation-period",
           "ontario-record-of-employment",
           "ontario-sick-days",
+          "ontario-temporary-layoff",
           "ontario-tips-and-tip-pooling",
+          "ontario-uniforms-breakage-and-pay-deductions",
           "public-holiday-pay",
           "right-to-disconnect-policy",
           "severance-pay",
@@ -1798,6 +1833,7 @@
           "health-and-safety-policy",
           "health-and-safety-representative-or-committee",
           "ontario-proof-staff-received-policies",
+          "ontario-washroom-cleaning-records",
           "required-workplace-posters",
           "workplace-harassment-policy",
           "workplace-violence-policy"
@@ -1927,13 +1963,33 @@
       }
     },
     {
+      "id": "on-ontario-regulation-240480",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "Ontario Regulation 480/24: Washroom Facilities, Records of Cleaning",
+      "url": "https://www.ontario.ca/laws/regulation/240480",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/240480",
+      "dependsOn": {
+        "guides": [
+          "ontario-washroom-cleaning-records"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/240480"
+      }
+    },
+    {
       "id": "on-ontario-regulation-901101",
       "province": "ON",
       "kind": "regulation",
-      "title": "R.R.O. 1990, Reg. 1101: First Aid Requirements",
+      "title": "R.R.O. 1990, Regulation 1101: First Aid Requirements",
       "url": "https://www.ontario.ca/laws/regulation/901101",
       "urlAlt": "https://www.ontario.ca/fr/lois/reglement/901101",
       "dependsOn": {
+        "guides": [
+          "ontario-first-aid-requirements"
+        ],
         "obligations": [
           "ON/first_aid"
         ]
@@ -2317,7 +2373,8 @@
       "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires",
       "dependsOn": {
         "guides": [
-          "quebec-cnesst-registration"
+          "quebec-cnesst-registration",
+          "quebec-self-employed-or-worker-cnesst"
         ]
       },
       "extract": {
@@ -2510,10 +2567,12 @@
       "province": "QC",
       "kind": "guidance",
       "title": "CNESST interpretation guide: Act respecting labour standards, section 82",
-      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-82",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vi-lavis-cessation-demploi-mise-pied/article-82",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-82",
       "dependsOn": {
         "guides": [
-          "quebec-probation-period"
+          "quebec-probation-period",
+          "quebec-temporary-layoff-notice"
         ]
       },
       "extract": {
@@ -2565,9 +2624,13 @@
       "id": "qc-cnesst-division-vi-notice-termination-employment-or-section-83",
       "province": "QC",
       "kind": "guidance",
-      "title": null,
-      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-83",
+      "title": "CNESST interpretation guide, section 83: compensatory indemnity",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vi-lavis-cessation-demploi-mise-pied/article-83",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-83",
       "dependsOn": {
+        "guides": [
+          "quebec-temporary-layoff-notice"
+        ],
         "legalReview": [
           "docs/legal-review.md"
         ]
@@ -3446,6 +3509,35 @@
       }
     },
     {
+      "id": "qc-cnesst-montants-declarer-distinction-entre-travailleur-travailleur-autonome",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Distinction between a worker and a self-employed worker",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/distinction-entre-travailleur-travailleur-autonome",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/9981/distinction-between-worker-and-self-employed",
+      "dependsOn": {
+        "guides": [
+          "quebec-self-employed-or-worker-cnesst"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-paye-paye-bulletin-paye",
       "province": "QC",
       "kind": "guidance",
@@ -3762,6 +3854,35 @@
       }
     },
     {
+      "id": "qc-cnesst-section-i-salaire-art-391-511-article-49",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide, section 49: deductions from wages",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-i-salaire-art-391-511/article-49",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-i-wages-section-391-511/section-49",
+      "dependsOn": {
+        "guides": [
+          "quebec-uniforms-equipment-and-pay-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-section-v-repos-art-78-79-article-78",
       "province": "QC",
       "kind": "guidance",
@@ -3800,6 +3921,64 @@
       "dependsOn": {
         "guides": [
           "quebec-meal-breaks"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-section-vii-diverses-autres-normes-travail-art-85-article-85",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide, section 85: special clothing",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vii-diverses-autres-normes-travail-art-85/article-85",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vii-miscellaneous-other-labour-standards/section-85",
+      "dependsOn": {
+        "guides": [
+          "quebec-uniforms-equipment-and-pay-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-section-vii-diverses-autres-normes-travail-art-85-article-851",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST interpretation guide, section 85.1: material and equipment",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vii-diverses-autres-normes-travail-art-85/article-851",
+      "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vii-miscellaneous-other-labour-standards/section-851",
+      "dependsOn": {
+        "guides": [
+          "quebec-uniforms-equipment-and-pay-deductions"
         ]
       },
       "extract": {
@@ -4980,7 +5159,9 @@
           "quebec-reprisals-prohibited-practices",
           "quebec-required-workplace-posters",
           "quebec-sick-days",
+          "quebec-temporary-layoff-notice",
           "quebec-tips-and-tip-sharing",
+          "quebec-uniforms-equipment-and-pay-deductions",
           "quebec-vacation-pay"
         ],
         "legalReview": [

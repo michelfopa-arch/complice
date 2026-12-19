@@ -3,6 +3,28 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-19 guide batch 8 (7 guides), and two open items closed from laptop 1
+
+Written by the Director from official texts opened the same day; nothing stated from memory. The legal checker has not
+read these guides separately yet. **ontario.ca answered from this laptop** (it refused laptop 2): try it here first.
+
+Read: ESA ss. 13, 54 to 57, 66.1 and OHSA ss. 1, 23.1, 25.3, 29.1 (EN, FR); O. Reg. 480/24 (EN, FR); Reg. 1101 (EN, the API
+has no French version); the ontario.ca pages on payment of wages, termination and washrooms (EN, FR); the WSIB first aid page
+(EN, FR); LNT ss. 49 to 50.1, 82 to 85.2, 84.0.1 (EN, FR, copy of LégisQuébec made 2026-12-18); the CNESST interpretation
+guide on ss. 49, 82, 82.1, 83, 85, 85.1 and its page on worker or self-employed status (EN, FR).
+
+To check in the next reading pass:
+1. ON uniforms: "it contained no such rule" rests on a word search of the ESA in force from 2026-12-10. Final Bill 105 not read.
+2. QC status: the exceptions and lines 1, 2 and 4 come from the CNESST page only; AIAOD s. 9 itself not read (403).
+3. QC deductions: the note on setting off an undisputed debt summarizes court decisions as the CNESST guide reports them.
+4. "A layoff usually also calls for a record of employment" rests on the reading made for the ROE guides (batch 6).
+5. ON first aid: the WSIB gives the duration of the Basic course as 8 hours in English and 8.5 in French: left out.
+
+**Closed:** C1 below: Schedule C of the Ministry's code of practice (https://www.ontario.ca/page/code-practice-address-workplace-harassment)
+does say "except as necessary to protect workers, to investigate the complaint or incident, to take corrective action or as
+otherwise required by law", and Part I asks for it: **keep our sentence**. C2 below, LNT part: ss. 81.18 to 81.20 read; s. 81.19
+lists the same seven elements as 2024, c. 4, s. 18, all in the template. LSST and P-39.1 ss. 3.5 and 3.8 stay open.
+
 ## 2026-12-19 reading pass: the 6 changes of part A applied the same day, the rest confirmed or still open
 
 Legal checker (not a lawyer, no legal opinion). Read on **2026-12-19**: e-Laws through its own API (OHSA and ESA, EN and
@@ -122,11 +144,11 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
   breach records are kept two years and reports go to the OPC.
 
 **C. Still open**
-1. **Ontario templates against the ministry samples** (code of practice, Schedule C; guide section 5; Appendix A):
+1. **[Closed 2026-12-19 for the confidentiality sentence, see batch 8 above]** **Ontario templates against the ministry samples** (code of practice, Schedule C; guide section 5; Appendix A):
    ontario.ca refused. Main point: our "necessary to protect workers" in the confidentiality sentence is wider than
    s. 32.0.6(2)(d) (investigation, corrective action, or required by law); it was added from Schedule C on 2026-12-16. If
    Schedule C does not say it, remove "to protect workers," / « protéger le personnel, » from the next version.
-2. **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
+2. **[LNT part closed 2026-12-19, see batch 8 above]** **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
    today. No reference line to 81.18-81.20 until s. 81.20 is read.
 3. **CASL s. 6 and the CRTC questions page:** refused. The trial emails now carry the unsubscribe link. ISED
    (https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en/getting-consent-send-email, 2019) asks for "a current

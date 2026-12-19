@@ -1,0 +1,84 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-uniforms-equipment-and-pay-deductions",
+  "slugFr": "uniforme-equipement-et-retenues-sur-la-paie-quebec",
+  "group": "pay",
+  "order": 34,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Tools/WhichRules"
+  },
+  "obligations": [],
+  "sources": [
+    {
+      "en": "Act respecting labour standards, sections 49, 50.1, 85, 85.1 and 85.2",
+      "fr": "Loi sur les normes du travail, articles 49, 50.1, 85, 85.1 et 85.2",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1"
+    },
+    {
+      "en": "CNESST interpretation guide, section 85: special clothing",
+      "fr": "CNESST, guide d'interprétation, article 85 : vêtements",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vii-miscellaneous-other-labour-standards/section-85",
+      "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vii-diverses-autres-normes-travail-art-85/article-85"
+    },
+    {
+      "en": "CNESST interpretation guide, section 85.1: material and equipment",
+      "fr": "CNESST, guide d'interprétation, article 85.1 : matériel et équipement",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vii-miscellaneous-other-labour-standards/section-851",
+      "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vii-diverses-autres-normes-travail-art-85/article-851"
+    },
+    {
+      "en": "CNESST interpretation guide, section 49: deductions from wages",
+      "fr": "CNESST, guide d'interprétation, article 49 : retenue sur le salaire",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-i-wages-section-391-511/section-49",
+      "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-i-salaire-art-391-511/article-49"
+    }
+  ],
+  "en": {
+    "title": "Uniforms, tools, breakage: what can I deduct from pay in Québec?",
+    "description": "Québec: who pays for the uniform, the tools or a breakage, when a deduction from pay is allowed, and what the written consent must say (sections 49, 85).",
+    "answer": "You can never make someone pay for clothing that identifies them as your employee, such as a shirt with your logo, nor make them buy clothing or accessories that you sell. Other required clothing, and required tools or equipment, are free for anyone paid the minimum wage; for others, the cost must never bring them below the minimum wage. To take any amount from a pay, apart from what a law, a court order or a collective agreement requires, you need the employee's written consent for a specific purpose, and they can withdraw it at any time.",
+    "who": [
+      "Employers whose staff are covered by Québec's Act respecting labour standards.",
+      "Employees who receive tips: for clothing (section 85), wages plus the tips declared or attributed must reach at least the general minimum wage, not the lower rate for tipped employees."
+    ],
+    "steps": [
+      "Sort what you require. Clothing that identifies your business, or that you sell: you pay, whatever the wage. Any other required clothing, tools, equipment or materials: you pay for staff at minimum wage, and for others you check that the cost does not bring them below it.",
+      "Before a deduction, get a written consent that states its purpose. The CNESST says it should be precise: the reason, the amount, how long and how often. The employee can revoke it at any time, except for a group insurance or supplemental pension plan.",
+      "Do not pass on your operating costs. Credit card costs are named in the Act (section 50.1), and no employee can be asked to pay for expenses related to your operations or your mandatory employment-related costs (section 85.1).",
+      "Breakage, redone work or a short till: the Act has no exception that lets you take it from the pay on your own. The same rule applies: no deduction without a written consent for that specific purpose. The CNESST cites a decision that found amounts withheld for redone work contrary to section 49.",
+      "Pay back the reasonable expenses of a trip or a training that you asked for (section 85.2)."
+    ],
+    "notes": [
+      "The CNESST's guide reports court decisions that accept setting off a debt that the employee does not dispute, whose exact amount is known and which is already due. If the employee disputes it, that does not apply. For a real case, ask the CNESST or a professional.",
+      "Consent does not make everything possible: it cannot be used for clothing that identifies your business, nor to go below the minimum wage.",
+      "This guide is general information; the official texts prevail. A collective agreement or a decree may say more."
+    ],
+    "nextText": "Answer a few questions about your business and see which other Québec rules may apply to you.",
+    "nextButton": "See which rules may apply"
+  },
+  "fr": {
+    "title": "Uniforme, outils, bris : que puis-je retenir sur la paie au Québec?",
+    "description": "Québec : qui paie l'uniforme, les outils ou un bris, quand une retenue sur la paie est permise et ce que le consentement écrit doit dire (art. 49, 85).",
+    "answer": "Vous ne pouvez jamais faire payer un vêtement qui identifie la personne comme membre de votre personnel, par exemple un chandail avec votre logo, ni exiger l'achat de vêtements ou d'accessoires que vous vendez. Les autres vêtements obligatoires, ainsi que les outils et l'équipement obligatoires, sont gratuits pour toute personne payée au salaire minimum; pour les autres, leur coût ne doit jamais faire passer le salaire sous le minimum. Pour retenir une somme sur une paie, sauf ce qu'exige une loi, une ordonnance d'un tribunal ou une convention collective, il vous faut le consentement écrit de la personne, pour une fin précise, et elle peut le retirer en tout temps.",
+    "who": [
+      "Les entreprises dont le personnel est couvert par la Loi sur les normes du travail.",
+      "Les personnes qui reçoivent des pourboires : pour les vêtements (article 85), le salaire et les pourboires déclarés ou attribués doivent atteindre au moins le salaire minimum général, et non le taux réduit du personnel au pourboire."
+    ],
+    "steps": [
+      "Faites le tri de ce que vous exigez. Un vêtement qui identifie votre entreprise, ou que vous vendez : vous payez, peu importe le salaire. Tout autre vêtement, outil, équipement ou matériel obligatoire : vous payez pour les personnes au salaire minimum et, pour les autres, vous vérifiez que le coût ne les fait pas passer sous ce salaire.",
+      "Avant une retenue, obtenez un consentement écrit qui en indique la fin. Selon la CNESST, il doit être précis : la raison, le montant, la durée et la fréquence. La personne peut le révoquer en tout temps, sauf pour un régime d'assurance collective ou un régime complémentaire de retraite.",
+      "Ne refilez pas vos frais d'exploitation. Les frais de carte de crédit sont nommés dans la Loi (article 50.1), et vous ne pouvez demander à personne de payer des frais liés aux opérations ou aux charges sociales de l'entreprise (article 85.1).",
+      "Bris, travail à reprendre ou manque dans la caisse : la Loi ne prévoit aucune exception qui vous permettrait de retenir la somme de votre propre initiative. La même règle s'applique : pas de retenue sans consentement écrit pour cette fin précise. La CNESST cite une décision selon laquelle des sommes retenues pour du travail repris sont contraires à l'article 49.",
+      "Remboursez les frais raisonnables d'un déplacement ou d'une formation que vous avez demandés (article 85.2)."
+    ],
+    "notes": [
+      "Le guide de la CNESST rapporte des décisions des tribunaux qui acceptent la compensation d'une dette que la personne ne conteste pas, dont le montant exact est connu et qui est déjà exigible. Si la personne la conteste, cela ne s'applique pas. Pour un cas réel, adressez-vous à la CNESST ou à une ou un professionnel.",
+      "Le consentement ne permet pas tout : il ne peut pas servir à faire payer un vêtement qui identifie votre entreprise, ni à passer sous le salaire minimum.",
+      "Ce guide est de l'information générale; les textes officiels ont préséance. Une convention collective ou un décret peut en dire plus."
+    ],
+    "nextText": "Répondez à quelques questions sur votre entreprise et voyez quelles autres règles du Québec peuvent s'appliquer à vous.",
+    "nextButton": "Voir les règles qui peuvent s'appliquer"
+  }
+}

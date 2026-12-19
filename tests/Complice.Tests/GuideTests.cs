@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 33 for Ontario and 33 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 37 for Ontario and 36 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_33_Ontario_guides_and_the_33_Quebec_guides()
+    public void Loads_the_37_Ontario_guides_and_the_36_Quebec_guides()
     {
-        Assert.Equal(66, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 33), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 33), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(73, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 37), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 36), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(132, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(146, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -563,12 +563,69 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_pay_deduction_layoff_worker_status_washroom_and_first_aid_guides_state_their_own_province_rules()
+    {
+        // Weekly guides batch 8 (2026-12-19): the limits people get wrong, each on its own province's site.
+        var ontarioPay = Library.Find("uniformes-bris-et-retenues-sur-la-paie-ontario", "ON")!;
+        Assert.Contains("specific amount or a formula", ontarioPay.En.Answer);
+        Assert.Contains("faulty work", ontarioPay.En.Answer);
+        Assert.Contains("anyone else had access", ontarioPay.En.Answer);
+        var quebecPay = Library.Find("uniforme-equipement-et-retenues-sur-la-paie-quebec", "QC")!;
+        Assert.Contains("consentement écrit", quebecPay.Fr.Answer);
+        Assert.Contains("en tout temps", quebecPay.Fr.Answer);
+        Assert.Contains(quebecPay.Fr.Steps, s => s.Contains("article 50.1"));
+
+        var ontarioLayoff = Library.Find("ontario-temporary-layoff", "ON")!;
+        Assert.Contains("13 weeks in any period of 20", ontarioLayoff.En.Answer);
+        Assert.Contains("under 35 weeks in any 52", ontarioLayoff.En.Answer);
+        Assert.Contains("constructive dismissal", ontarioLayoff.En.Answer);
+        Assert.Equal(["/Tools/TerminationPay"], ontarioLayoff.RelatedTools.Select(t => t.Page));
+        var quebecLayoff = Library.Find("mise-a-pied-temporaire-preavis-quebec", "QC")!;
+        Assert.Contains("6 mois ou plus", quebecLayoff.Fr.Answer);
+        Assert.Contains("est nul", quebecLayoff.Fr.Answer);
+        Assert.Equal(["/Tools/QuebecTerminationNotice"], quebecLayoff.RelatedTools.Select(t => t.Page));
+
+        var status = Library.Find("travail-autonome-ou-personnel-cnesst-quebec", "QC")!;
+        Assert.Contains("ligne 2", status.Fr.Answer);
+        Assert.Contains(status.Fr.Steps, s => s.Contains("420 heures"));
+        Assert.Contains(status.Fr.Steps, s => s.Contains("15 mars"));
+
+        var washroom = Library.Find("ontario-washroom-cleaning-records", "ON")!;
+        Assert.Contains("two most recent cleanings", washroom.En.Answer);
+        Assert.Contains(washroom.En.Notes!, n => n.Contains("July 1, 2025"));
+        var firstAid = Library.Find("ontario-first-aid-requirements", "ON")!;
+        Assert.Contains("Basic First Aid", firstAid.En.Answer);
+        Assert.Contains("Intermediate", firstAid.En.Answer);
+        Assert.Equal(("/Obligations/Detail", "first-aid"), (firstAid.Next.Page, firstAid.Next.Slug));
+
+        foreach (var guide in new[] { ontarioPay, ontarioLayoff, washroom, firstAid })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(ontario|wsib|canada)\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "QC"));
+            Assert.DoesNotContain("CNESST", guide.En.Answer + guide.Fr.Answer + string.Concat(guide.En.Steps));
+        }
+        foreach (var guide in new[] { quebecPay, quebecLayoff, status })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.(cnesst|legisquebec)\.gouv\.qc\.ca/|^https://www\.canada\.ca/", s.Url));
+            Assert.Null(Library.Find(guide.Slug, "ON"));
+            Assert.DoesNotContain("Ontario", guide.En.Answer + guide.Fr.Answer + string.Concat(guide.Fr.Steps));
+        }
+        foreach (var guide in new[] { ontarioPay, ontarioLayoff, washroom, firstAid, quebecPay, quebecLayoff, status })
+        {
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" ?", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(66, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(73, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

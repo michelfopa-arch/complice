@@ -1,0 +1,89 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-temporary-layoff-notice",
+  "slugFr": "mise-a-pied-temporaire-preavis-quebec",
+  "group": "situations",
+  "order": 36,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Tools/QuebecTerminationNotice"
+  },
+  "obligations": [],
+  "tools": [
+    "/Tools/QuebecTerminationNotice"
+  ],
+  "sources": [
+    {
+      "en": "CNESST interpretation guide, section 82: written notice",
+      "fr": "CNESST, guide d'interprétation, article 82 : avis écrit",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-82",
+      "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vi-lavis-cessation-demploi-mise-pied/article-82"
+    },
+    {
+      "en": "CNESST interpretation guide, section 83: compensatory indemnity",
+      "fr": "CNESST, guide d'interprétation, article 83 : indemnité compensatrice",
+      "url": "https://www.cnesst.gouv.qc.ca/en/node/1147646/interpretation-guide/act-respecting-labour-standards/chapter-iv-larbour-standards-section-391-97/division-vi-notice-termination-employment-or/section-83",
+      "urlFr": "https://www.cnesst.gouv.qc.ca/fr/organisation/documentation/acces-linformation/documents-servant-prise-decision/normes-travail/loi-sur-normes-travail/chapitre-iv-normes-travail-art-391-97/section-vi-lavis-cessation-demploi-mise-pied/article-83"
+    },
+    {
+      "en": "Act respecting labour standards, sections 82 to 83.1 and 84.0.1 to 84.0.4",
+      "fr": "Loi sur les normes du travail, articles 82 à 83.1 et 84.0.1 à 84.0.4",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1"
+    },
+    {
+      "en": "Service Canada: Employers, how to complete the record of employment (ROE) form",
+      "fr": "Service Canada : Employeurs, comment remplir le relevé d'emploi (RE)",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/roe-guide.html",
+      "urlFr": "https://www.canada.ca/fr/emploi-developpement-social/programmes/assurance-emploi/ae-liste/rapports/re-guide.html"
+    }
+  ],
+  "en": {
+    "title": "Temporary layoff in Québec: do I have to give notice?",
+    "description": "Québec layoff: no notice under the labour standards when it lasts under 6 months, written notice at 6 months or more, and the indemnity if it drags on.",
+    "answer": "Not if the layoff is planned for less than 6 months: the Act respecting labour standards asks for a written notice only before ending a job or laying someone off for 6 months or more. But watch the calendar. If the layoff has no end date, or was to be short and goes past 6 months, you then owe an indemnity equal to the notice the person should have had: 1 to 8 weeks of regular wages, depending on their service. A notice of termination given while the person is already laid off is not valid, except in seasonal jobs that usually last 6 months a year or less.",
+    "who": [
+      "Employers whose staff are covered by the Act respecting labour standards and have at least 3 months of continuous service.",
+      "The notice is not required when a fixed-term contract or a specific job ends, after a serious fault, or in a case of superior force (section 82.1).",
+      "A collective agreement may say more. For someone with a right of recall of more than 6 months under a collective agreement, the indemnity follows other dates (section 83.1)."
+    ],
+    "steps": [
+      "Decide how long you expect the layoff to last. 6 months or more: give a written notice before it starts. The CNESST says a verbal or posted notice does not meet the Act's requirements.",
+      "Length of the notice: 1 week from 3 months to under 1 year of continuous service, 2 weeks from 1 to under 5 years, 4 weeks from 5 to under 10 years, 8 weeks from 10 years.",
+      "Under 6 months: put the layoff in writing anyway, as a suggestion, with its start date and the expected return, and enter the 6-month date in your calendar the same day.",
+      "Before 6 months are up, decide: recall the person, or plan to pay the indemnity. It is due when the 6 months end, and it equals the regular wages, without overtime, for the notice that was not given.",
+      "If layoffs of 6 months or more, or other job cuts, affect at least 10 employees of the same establishment within 2 months, the collective dismissal rules also apply (sections 84.0.1 and following): read them before you give any notice."
+    ],
+    "notes": [
+      "A layoff usually also calls for a record of employment for Employment Insurance: see our guide on the ROE.",
+      "The notice of section 82 does not take away other rights, such as those in the Civil Code of Québec.",
+      "This guide is general information; the official texts prevail."
+    ],
+    "nextText": "Calculate the notice, or the indemnity, from the hiring date with the free calculator.",
+    "nextButton": "Calculate the notice"
+  },
+  "fr": {
+    "title": "Mise à pied temporaire au Québec : dois-je donner un préavis?",
+    "description": "Mise à pied au Québec : aucun avis selon les normes du travail si elle dure moins de 6 mois, avis écrit à 6 mois ou plus, et indemnité si elle s'étire.",
+    "answer": "Non, si la mise à pied est prévue pour moins de 6 mois : la Loi sur les normes du travail exige un avis écrit seulement avant de mettre fin à un emploi ou de mettre une personne à pied pour 6 mois ou plus. Mais surveillez le calendrier. Si la mise à pied n'a pas de date de fin, ou si elle devait être courte et dépasse 6 mois, vous devez alors une indemnité égale à l'avis que la personne aurait dû recevoir : de 1 à 8 semaines de salaire habituel, selon son service continu. Un avis de cessation d'emploi remis pendant la mise à pied est nul, sauf pour un emploi saisonnier qui dure habituellement 6 mois ou moins par année.",
+    "who": [
+      "Les entreprises dont le personnel est couvert par la Loi sur les normes du travail et compte au moins 3 mois de service continu.",
+      "L'avis n'est pas exigé à la fin d'un contrat à durée déterminée ou d'un travail précis, après une faute grave ou dans un cas de force majeure (article 82.1).",
+      "Une convention collective peut en dire plus. Pour une personne qui a un droit de rappel de plus de 6 mois selon une convention collective, l'indemnité suit d'autres dates (article 83.1)."
+    ],
+    "steps": [
+      "Estimez la durée de la mise à pied. Si c'est 6 mois ou plus, remettez un avis écrit avant le début. Selon la CNESST, un avis verbal ou affiché ne répond pas aux exigences de la Loi.",
+      "Durée de l'avis : 1 semaine de 3 mois à moins de 1 an de service continu, 2 semaines de 1 an à moins de 5 ans, 4 semaines de 5 à moins de 10 ans, 8 semaines à partir de 10 ans.",
+      "Si c'est moins de 6 mois : mettez quand même la mise à pied par écrit, à titre de suggestion, avec la date de début et le retour prévu, et inscrivez le jour même la date des 6 mois à votre calendrier.",
+      "Avant la fin des 6 mois, décidez : rappeler la personne, ou prévoir l'indemnité. Elle est due à l'expiration des 6 mois et correspond au salaire habituel, sans les heures supplémentaires, pour la durée de l'avis qui n'a pas été donné.",
+      "Si des mises à pied de 6 mois ou plus, ou d'autres fins d'emploi, touchent au moins 10 personnes du même établissement en 2 mois, les règles du licenciement collectif s'appliquent aussi (articles 84.0.1 et suivants) : lisez-les avant de remettre un avis."
+    ],
+    "notes": [
+      "Une mise à pied demande habituellement aussi un relevé d'emploi pour l'assurance-emploi : voyez notre guide sur le relevé d'emploi.",
+      "L'avis de l'article 82 n'enlève pas les autres droits, comme ceux du Code civil du Québec.",
+      "Ce guide est de l'information générale; les textes officiels ont préséance."
+    ],
+    "nextText": "Calculez l'avis, ou l'indemnité, à partir de la date d'embauche avec la calculatrice gratuite.",
+    "nextButton": "Calculer l'avis"
+  }
+}

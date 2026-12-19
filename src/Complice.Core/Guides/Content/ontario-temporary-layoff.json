@@ -1,0 +1,80 @@
+{
+  "slug": "ontario-temporary-layoff",
+  "slugFr": "mise-a-pied-temporaire-ontario",
+  "group": "situations",
+  "order": 36,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Tools/TerminationPay"
+  },
+  "obligations": [],
+  "tools": [
+    "/Tools/TerminationPay"
+  ],
+  "sources": [
+    {
+      "en": "Employment Standards Act, 2000, sections 54 to 57 and 66.1",
+      "fr": "Loi de 2000 sur les normes d'emploi, articles 54 à 57 et 66.1",
+      "url": "https://www.ontario.ca/laws/statute/00e41",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Termination of employment",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Licenciement",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/licenciement"
+    },
+    {
+      "en": "Service Canada: Employers, how to complete the record of employment (ROE) form",
+      "fr": "Service Canada : Employeurs, comment remplir le relevé d'emploi (RE)",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/roe-guide.html",
+      "urlFr": "https://www.canada.ca/fr/emploi-developpement-social/programmes/assurance-emploi/ae-liste/rapports/re-guide.html"
+    }
+  ],
+  "en": {
+    "title": "Temporary layoff in Ontario: how long can it last, and is notice required?",
+    "description": "Ontario temporary layoff: 13 weeks in 20, or under 35 weeks in 52 on conditions, no notice under the ESA, and what happens past the limit.",
+    "answer": "A temporary layoff can last up to 13 weeks in any period of 20 consecutive weeks. It can last longer, but under 35 weeks in any 52 consecutive weeks, if a condition is met, for example if you keep paying into the employee's group insurance. The Employment Standards Act, 2000 (ESA) does not require written notice or a reason for a temporary layoff. Past the limit, the job is considered ended as of the first day of the layoff, and termination pay is generally owed. First check the employment contract: if it does not allow layoffs, even a short one may result in a constructive dismissal.",
+    "who": [
+      "Employers whose staff are covered by the ESA and who cut back or stop someone's work without ending the job.",
+      "A reduced week can count too: for someone with a regular work week, a week of layoff is a week in which they earn less than half of their regular pay. A week in which they were not able or available to work for one or more days does not count."
+    ],
+    "steps": [
+      "Read the employment contract, and the collective agreement if there is one, before you decide. Ontario's guide warns that a layoff the contract does not allow may be a constructive dismissal. If you are not sure, talk to a lawyer before the layoff, not after.",
+      "Put it in writing, as a suggestion, even if the ESA does not require it: the start date, the expected recall date if you know it, and what happens to insurance. Not giving a recall date does not by itself make the layoff permanent.",
+      "Count the weeks from the first day, in a calendar: 13 in 20. To go further, under 35 in 52, one of the conditions in section 56 must be met: for example, you keep making substantial payments, you keep paying into a legitimate insurance or pension plan, or you recall a non-union employee within the time set in an agreement with them.",
+      "From 35 weeks to under 52 weeks in a period of 78, for a non-union employee, you need a written agreement and the approval of the Director of Employment Standards. The application must arrive at least 30 days before you need the approval.",
+      "When the limit is near, choose: recall the person, or end the job with the notice or the termination pay owed."
+    ],
+    "notes": [
+      "A layoff usually also calls for a record of employment for Employment Insurance: see our guide on the ROE.",
+      "Severance pay is a separate amount with its own rules; see our guide on severance pay.",
+      "This guide is general information and covers only the ESA. Employees may have other rights under their contract or court decisions."
+    ],
+    "nextText": "If the layoff goes past the limit, estimate the notice or the termination pay with the free calculator.",
+    "nextButton": "Calculate termination pay"
+  },
+  "fr": {
+    "title": "Mise à pied temporaire en Ontario : durée maximale et préavis",
+    "description": "Mise à pied temporaire en Ontario : 13 semaines sur 20, ou moins de 35 sur 52 à certaines conditions, sans préavis selon la LNE, et après la limite.",
+    "answer": "Une mise à pied temporaire peut durer jusqu'à 13 semaines dans toute période de 20 semaines consécutives. Elle peut être plus longue, mais de moins de 35 semaines dans toute période de 52 semaines consécutives, si une condition est remplie, par exemple si vous continuez de cotiser à l'assurance collective de la personne. La Loi de 2000 sur les normes d'emploi (LNE) n'exige ni préavis écrit ni motif pour une mise à pied temporaire. Après la limite, l'emploi est considéré comme terminé depuis le premier jour de la mise à pied, et une indemnité de licenciement est généralement due. Vérifiez d'abord le contrat de travail : s'il ne permet pas la mise à pied, même une courte mise à pied peut aboutir à un licenciement implicite.",
+    "who": [
+      "Les entreprises dont le personnel est couvert par la LNE et qui réduisent ou arrêtent le travail d'une personne sans mettre fin à son emploi.",
+      "Une semaine réduite peut compter aussi : pour une personne qui a une semaine de travail régulière, une semaine de mise à pied est une semaine où elle gagne moins de la moitié de son salaire habituel. Une semaine où elle n'était pas en mesure de travailler ou pas disponible pendant un ou plusieurs jours ne compte pas."
+    ],
+    "steps": [
+      "Lisez le contrat de travail, et la convention collective s'il y en a une, avant de décider. Le guide de l'Ontario prévient qu'une mise à pied que le contrat n'autorise pas peut aboutir à un licenciement implicite. En cas de doute, consultez une avocate ou un avocat avant la mise à pied, pas après.",
+      "Mettez-la par écrit, à titre de suggestion, même si la LNE ne l'exige pas : la date de début, la date de rappel prévue si vous la connaissez, et ce qui arrive aux assurances. L'absence de date de rappel ne rend pas à elle seule la mise à pied définitive.",
+      "Comptez les semaines à partir du premier jour, dans un calendrier : 13 sur 20. Pour aller plus loin, à moins de 35 sur 52, l'une des conditions de l'article 56 doit être remplie : par exemple, vous continuez de faire des versements importants, vous continuez de cotiser à un régime légitime d'assurance ou de retraite, ou vous rappelez une personne non syndiquée dans le délai prévu dans une entente avec elle.",
+      "De 35 semaines à moins de 52 semaines dans une période de 78, pour une personne non syndiquée, il faut une entente écrite et l'approbation de la Direction des normes d'emploi. La demande doit arriver au moins 30 jours avant la date où l'approbation est nécessaire.",
+      "Quand la limite approche, choisissez : rappeler la personne, ou mettre fin à l'emploi avec le préavis ou l'indemnité de licenciement qui est dû."
+    ],
+    "notes": [
+      "Une mise à pied demande habituellement aussi un relevé d'emploi pour l'assurance-emploi : voyez notre guide sur le relevé d'emploi.",
+      "L'indemnité de cessation d'emploi est une somme distincte, qui a ses propres règles; voyez notre guide à ce sujet.",
+      "Ce guide est de l'information générale et porte seulement sur la LNE. La personne peut avoir d'autres droits selon son contrat ou les décisions des tribunaux."
+    ],
+    "nextText": "Si la mise à pied dépasse la limite, estimez le préavis ou l'indemnité de licenciement avec la calculatrice gratuite.",
+    "nextButton": "Calculer l'indemnité de licenciement"
+  }
+}

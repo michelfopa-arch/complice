@@ -1,0 +1,69 @@
+{
+  "slug": "ontario-uniforms-breakage-and-pay-deductions",
+  "slugFr": "uniformes-bris-et-retenues-sur-la-paie-ontario",
+  "group": "pay",
+  "order": 34,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Tools/WhichRules"
+  },
+  "obligations": [],
+  "sources": [
+    {
+      "en": "Employment Standards Act, 2000, section 13 (deductions)",
+      "fr": "Loi de 2000 sur les normes d'emploi, article 13 (retenues)",
+      "url": "https://www.ontario.ca/laws/statute/00e41",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Payment of wages",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Versement des salaires",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/versement-des-salaires"
+    }
+  ],
+  "en": {
+    "title": "Can I make staff pay for uniforms, breakage or a short till in Ontario?",
+    "description": "Ontario: when an employer may deduct a uniform, broken equipment, a short till or a dine and dash from pay, and what the written authorization must say.",
+    "answer": "Only in narrow cases. In Ontario you may take money from someone's wages only if a law or a court order allows it, or if the employee has signed a written authorization that gives a specific amount or a formula to calculate it. Even with a signature, you cannot deduct for faulty work, such as broken tools or a damaged vehicle. You also cannot deduct for a cash shortage, lost property or theft, including a customer who leaves without paying, when anyone else had access to the cash or the property.",
+    "who": [
+      "Employers whose staff are covered by Ontario's Employment Standards Act, 2000 (ESA).",
+      "Asking an employee to hand wages back after payday follows the same rules as a deduction (section 13)."
+    ],
+    "steps": [
+      "Uniforms: the ESA has no rule written for uniforms, so section 13 applies. Before any deduction, get a signed authorization that says you may deduct from wages and gives the amount, or the way to calculate it. A verbal yes, or a general statement that the employee will owe you money, is not enough.",
+      "Breakage and mistakes: do not deduct. Ontario's guide gives examples of faulty work: a mistake in a credit card transaction, spoiled or rejected work, broken tools, or an employer's vehicle damaged while on the employer's business.",
+      "Short till, theft, dine and dash, gas and dash: a deduction is possible only when the employee was the only person with access to the cash or property and gave a written authorization. If a manager or a co-worker also had access, you cannot deduct.",
+      "Show every deduction on the wage statement, with its amount and its purpose. We suggest keeping the signed authorization with the payroll records."
+    ],
+    "notes": [
+      "You may have read that Ontario would ban charging staff for uniforms. When we read the ESA on December 19, 2026, it contained no such rule.",
+      "Taxes, Employment Insurance and Canada Pension Plan contributions are deductions set by law; they need no authorization. You cannot deduct more than the law allows.",
+      "This guide is general information. A contract or a collective agreement may give employees more protection."
+    ],
+    "nextText": "Answer a few questions about your business and see which other Ontario rules may apply to you.",
+    "nextButton": "See which rules may apply"
+  },
+  "fr": {
+    "title": "Uniforme, bris ou caisse à découvert : puis-je retenir sur la paie en Ontario?",
+    "description": "Ontario : quand retenir sur la paie un uniforme, un bris, un manque dans la caisse ou un client parti sans payer, et ce que l'autorisation doit dire.",
+    "answer": "Seulement dans des cas limités. En Ontario, vous pouvez retenir une somme sur le salaire seulement si une loi ou une ordonnance d'un tribunal le permet, ou si la personne a signé une autorisation écrite qui indique une somme précise ou une formule pour la calculer. Même avec une signature, aucune retenue n'est permise pour une malfaçon, comme des outils brisés ou un véhicule endommagé. Aucune retenue n'est permise non plus pour un manque dans la caisse, des biens perdus ou un vol, y compris quand la clientèle part sans payer, si quelqu'un d'autre avait accès à l'argent ou aux biens.",
+    "who": [
+      "Les entreprises dont le personnel est couvert par la Loi de 2000 sur les normes d'emploi de l'Ontario (LNE).",
+      "Demander à une personne de vous remettre une partie de son salaire après la paie suit les mêmes règles qu'une retenue (article 13)."
+    ],
+    "steps": [
+      "Uniforme : la LNE n'a pas de règle propre aux uniformes, donc l'article 13 s'applique. Avant toute retenue, obtenez une autorisation signée qui dit que vous pouvez faire une retenue sur le salaire et qui indique la somme ou la façon de la calculer. Un oui de vive voix, ou une déclaration générale selon laquelle la personne vous devra de l'argent, ne suffit pas.",
+      "Bris et erreurs : ne faites pas de retenue. Le guide de l'Ontario donne des exemples de malfaçon : une erreur dans une opération par carte de crédit, un travail endommagé ou rejeté, des outils brisés ou un véhicule de l'entreprise endommagé dans le cadre du travail.",
+      "Manque dans la caisse, vol, départ sans payer au restaurant ou à la station-service : une retenue est possible seulement si la personne était la seule à avoir accès à l'argent ou aux biens et a donné une autorisation écrite. Si quelqu'un d'autre y avait aussi accès, aucune retenue n'est permise.",
+      "Inscrivez chaque retenue sur le relevé de salaire, avec son montant et son objet. Nous suggérons de conserver l'autorisation signée avec les dossiers de paie."
+    ],
+    "notes": [
+      "Vous avez peut-être lu que l'Ontario interdirait de faire payer les uniformes au personnel. À notre lecture de la LNE, le 19 décembre 2026, elle ne contenait aucune règle de ce genre.",
+      "L'impôt, l'assurance-emploi et le Régime de pensions du Canada sont des retenues prévues par la loi et ne demandent aucune autorisation. Vous ne pouvez pas retenir plus que ce que la loi permet.",
+      "Ce guide est de l'information générale. Un contrat ou une convention collective peut offrir une meilleure protection."
+    ],
+    "nextText": "Répondez à quelques questions sur votre entreprise et voyez quelles autres règles de l'Ontario peuvent s'appliquer à vous.",
+    "nextButton": "Voir les règles qui peuvent s'appliquer"
+  }
+}

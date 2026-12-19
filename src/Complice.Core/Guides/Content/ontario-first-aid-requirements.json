@@ -1,0 +1,73 @@
+{
+  "slug": "ontario-first-aid-requirements",
+  "slugFr": "premiers-soins-au-travail-ontario",
+  "group": "policies",
+  "order": 37,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Obligations/Detail",
+    "slug": "first-aid"
+  },
+  "obligations": [
+    "first_aid"
+  ],
+  "sources": [
+    {
+      "en": "WSIB: First aid program",
+      "fr": "CSPAAT (WSIB) : programme de premiers soins",
+      "url": "https://www.wsib.ca/en/firstaid",
+      "urlFr": "https://www.wsib.ca/fr/premierssoins"
+    },
+    {
+      "en": "R.R.O. 1990, Regulation 1101: First Aid Requirements",
+      "fr": "R.R.O. 1990, Règlement 1101 : First Aid Requirements",
+      "url": "https://www.ontario.ca/laws/regulation/901101"
+    }
+  ],
+  "en": {
+    "title": "First aid at work in Ontario: kit, first aiders and poster by size",
+    "description": "Ontario first aid rules for businesses covered by WSIB: who needs which certificate, what goes in the kit and at the station, and checks every 3 months.",
+    "answer": "If your business is covered by the Workplace Safety and Insurance Act, Regulation 1101 applies from the first worker. You need a first aid station with a first aid box and, at all times, a trained first aider close by. With up to 5 workers per shift, that person needs at least a Basic First Aid certificate; with more than 5, an Intermediate one. Since June 22, 2026 these are the new names of the Emergency and Standard certificates.",
+    "who": [
+      "Businesses covered by the Workplace Safety and Insurance Act, for all their workplaces, off-site work included.",
+      "The size that counts is the number of workers on any one shift at a place of employment, not your total staff."
+    ],
+    "steps": [
+      "Choose first aiders for every shift, plan for absences, and send them to a provider approved by the WSIB. The WSIB says the business pays for the training and the wages of the people it designates.",
+      "Set up the station where everyone can reach it quickly. It holds the first aid box and a board with the WSIB's \"In case of injury\" poster (Form 82), the valid certificates of the first aiders on duty and the inspection card. Post Form 82 in other visible places too.",
+      "Fill the box for your size, from the lists in Regulation 1101: up to 5 workers per shift (section 8), 6 to 15 (section 9), 16 to 199 (section 10, which adds a stretcher and two blankets). The WSIB also accepts kits that meet the CSA Z1220 standard. From 200 workers, a first aid room is required (section 11).",
+      "Check every box at least every 3 months, then date and sign the inspection card (section 6).",
+      "After an accident, write down what the injured worker says happened, the date and time, the witnesses, the injuries and each first aid treatment given (section 5)."
+    ],
+    "notes": [
+      "Certificates issued up to June 21, 2026 stay valid until they expire. Note the expiry dates: the regulation asks for a valid certificate.",
+      "The WSIB says not to put medication in the kit, and that a defibrillator is not required under Regulation 1101.",
+      "A vehicle you use to transport workers needs its own first aid box (section 16). Construction sites have their own rules (sections 14 and 15)."
+    ],
+    "nextText": "See the first aid rule. In Complice, you can record the certificates and get a reminder before they expire.",
+    "nextButton": "See the first aid rule"
+  },
+  "fr": {
+    "title": "Premiers soins au travail en Ontario : trousse, secouristes et affiche",
+    "description": "Premiers soins en Ontario pour les entreprises couvertes par la CSPAAT : quel certificat, quoi mettre dans la trousse et vérification tous les 3 mois.",
+    "answer": "Si votre entreprise est couverte par la Loi de 1997 sur la sécurité professionnelle et l'assurance contre les accidents du travail, le Règlement 1101 s'applique dès la première personne. Il vous faut un poste de secours avec une trousse et, en tout temps, une personne secouriste formée à proximité. Jusqu'à 5 personnes par quart de travail, elle doit avoir au moins un certificat de Premiers soins fondamentaux; à plus de 5, un certificat de Premiers soins intermédiaires. Depuis le 22 juin 2026, ce sont les nouveaux noms des certificats de Premiers soins d'urgence et de Premiers soins généraux.",
+    "who": [
+      "Les entreprises couvertes par cette loi, pour tous leurs lieux de travail, y compris le travail hors site.",
+      "La taille qui compte est le nombre de personnes pendant un même quart à un lieu de travail, et non l'ensemble de votre personnel."
+    ],
+    "steps": [
+      "Choisissez des secouristes pour chaque quart, prévoyez les absences et inscrivez ces personnes auprès d'un fournisseur approuvé par la CSPAAT. Selon la CSPAAT, l'entreprise paie la formation et le salaire des personnes qu'elle désigne.",
+      "Installez le poste là où tout le monde peut l'atteindre rapidement. Il contient la trousse et un tableau avec l'affiche « En cas de blessure » de la CSPAAT (formulaire 82), les certificats valides des secouristes en poste et la fiche d'inspection. Affichez aussi le formulaire 82 à d'autres endroits bien en vue.",
+      "Remplissez la trousse selon votre taille, à partir des listes du Règlement 1101 : jusqu'à 5 personnes par quart (article 8), de 6 à 15 (article 9), de 16 à 199 (article 10, qui ajoute une civière et deux couvertures). La CSPAAT accepte aussi les trousses conformes à la norme CSA Z1220. À partir de 200 personnes, il faut une salle de premiers soins (article 11).",
+      "Vérifiez chaque trousse au moins tous les 3 mois, puis datez et signez la fiche d'inspection (article 6).",
+      "Après un accident, notez les circonstances selon la personne blessée, la date et l'heure, les témoins, les blessures et chacun des premiers soins donnés (article 5)."
+    ],
+    "notes": [
+      "Les certificats délivrés jusqu'au 21 juin 2026 restent valides jusqu'à leur expiration. Notez les dates : le règlement demande un certificat valide.",
+      "La CSPAAT dit de ne pas mettre de médicaments dans la trousse, et le Règlement 1101 n'exige pas de défibrillateur.",
+      "Un véhicule qui sert à transporter le personnel doit avoir sa propre trousse (article 16). Les chantiers ont leurs propres règles (articles 14 et 15)."
+    ],
+    "nextText": "Consultez la règle sur les premiers soins. Dans Complice, vous pouvez inscrire les certificats et recevoir un rappel avant leur expiration.",
+    "nextButton": "Voir la règle sur les premiers soins"
+  }
+}
