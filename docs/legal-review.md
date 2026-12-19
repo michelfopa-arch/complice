@@ -3,6 +3,29 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-19 evening: guide batch 8 checked, Québec harassment template closed
+
+Legal checker (independent reading), then applied by the Director the same evening. LégisQuébec answered from laptop 2 ("à jour
+au 15 octobre 2026") with curl and a browser user agent: try it again before calling it refused. ola.org refused (403).
+
+**Corrected:**
+- QC worker status: line 2 takes only the labour part, or the CNESST percentage of the total (it said the whole amount); the
+  detailed list of self-employed people is required, not a suggestion; s. 9 asks for short work "for each person", the 420
+  hours are the CNESST's figure.
+- QC layoff: the indemnity is owed only past 6 months. QC deductions: consent never covers operating costs (LNT s. 85.1) nor
+  goods the employer sells; full list of s. 49 exceptions.
+- ON layoff: conditions that make an extended layoff agreement valid (ESA s. 66.1(3)); a contract may require written notice.
+- ON first aid: official French poster title « En cas de lésion au travail » (guide and rule); the number of workers decides
+  the certificate, not how many first aiders. ON washrooms: s. 29.1 covers workers making or picking up deliveries.
+- ON uniforms: Bill 105 as passed (S.O. 2026, c. 13) read: no rule on uniforms.
+
+**Closed:** the 5 points of batch 8 below. C2: the Québec harassment template 2026.4 compared with LNT s. 81.19 para. 3: the
+seven elements are there (1 prevention and risks, 2 information and training, 3 social activities, 4 complaint and designated
+person, 5 protection, 6 handling and investigation, 7 confidentiality and 2 years); 81.18 definition and the 2-year delay of
+s. 123.7 match; LSST ss. 49 and 51 match Annexe 1. P-39.1 ss. 3.5 and 3.8 match the privacy policy's incident paragraph.
+**Open:** whether the 420 hours count per client or in total; whether breakage or a short till is an "operating cost"
+(s. 85.1): no official text found, the guides do not conclude.
+
 ## 2026-12-19 Ontario templates 2026.5: the program is a duty, not a fact
 
 Director. Read on e-Laws the same day (EN and FR): OHSA ss. 25(2)(j), 25(4), 32.0.1, 32.0.2, 32.0.3(1). The violence policy
@@ -156,7 +179,7 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
    ontario.ca refused. Main point: our "necessary to protect workers" in the confidentiality sentence is wider than
    s. 32.0.6(2)(d) (investigation, corrective action, or required by law); it was added from Schedule C on 2026-12-16. If
    Schedule C does not say it, remove "to protect workers," / « protéger le personnel, » from the next version.
-2. **[LNT part closed 2026-12-19, see batch 8 above]** **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
+2. **[Closed 2026-12-19, see the evening section above]** **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
    today. No reference line to 81.18-81.20 until s. 81.20 is read.
 3. **CASL s. 6 and the CRTC questions page:** refused. The trial emails now carry the unsubscribe link. ISED
    (https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en/getting-consent-send-email, 2019) asks for "a current

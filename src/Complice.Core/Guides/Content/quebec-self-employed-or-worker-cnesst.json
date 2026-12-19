@@ -23,12 +23,23 @@
       "en": "CNESST: Obligation to declare wages",
       "fr": "CNESST : Obligation de déclarer les salaires",
       "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires"
+    },
+    {
+      "en": "CNESST: Self-employed persons considered workers, line 2 (in French)",
+      "fr": "CNESST : Travailleurs autonomes considérés comme des travailleurs, ligne 2",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/travailleurs-autonomes-consideres-comme"
+    },
+    {
+      "en": "Act respecting industrial accidents and occupational diseases, sections 2, 2.1, 9 and 310",
+      "fr": "Loi sur les accidents du travail et les maladies professionnelles, articles 2, 2.1, 9 et 310",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001"
     }
   ],
   "en": {
     "title": "They send me an invoice: self-employed or worker for the CNESST?",
     "description": "The person who helps you bills you? How the CNESST tells a worker from a self-employed person, the 420-hour exception and your statement of wages.",
-    "answer": "An invoice does not settle it. The CNESST first looks at how you really work together: pay, who directs the work, who owns the tools, who can make a profit or a loss, and how much the person is part of your business. Then, even a truly self-employed person is considered a worker if they have no employees and do work similar or related to yours, unless an exception applies. In that case you declare what you paid them on line 2 of your statement of wages.",
+    "answer": "An invoice does not settle it. The CNESST first looks at how you really work together: pay, who directs the work, who owns the tools, who can make a profit or a loss, and how much the person is part of your business. Then, even a truly self-employed person is considered a worker if they have no employees and do work similar or related to yours, unless an exception applies. In that case you declare the labour part of what you paid them on line 2 of your statement of wages.",
     "who": [
       "Any Québec business that pays someone who works for themselves: an installer, a hairdresser who rents a chair, a bookkeeper, a delivery person.",
       "The CNESST may reach a different answer from a ministry or another public body, even if they recognize the person as self-employed."
@@ -36,9 +47,9 @@
     "steps": [
       "Compare your working relationship with the CNESST's five criteria: pay, subordination, ownership of tools and equipment, chance of profit and financial risk, and integration into the business. If they point to an employment contract, the person is a worker.",
       "If the person is self-employed, ask two questions. Do they have employees? Then they are an employer themselves. Is their work similar or related to yours (running your business, producing or distributing your goods, providing your services)? If so, and they have no employees, they are considered a worker unless an exception applies.",
-      "Check the exceptions: they work for several people at the same time; they exchange services with another self-employed person who does similar work; they do short jobs for several people in turn, under 420 hours a year, with their own equipment; or you need the work only occasionally.",
-      "Report each amount in the right place in the statement of wages, due before March 15: worker, line 4, or line 1 if the wages are in box A of the RL-1 slip; self-employed person considered a worker, line 2; other self-employed person, nothing to declare.",
-      "As a suggestion, keep in one place, for each person, the contract, the invoices, the hours and the reason for your answer. If you are not sure, call the CNESST at 1 844 838-0808: it says it will help you determine the status."
+      "Check the exceptions: they work for several people at the same time; they exchange services with another self-employed person who does similar work; they do short jobs for several people in turn, with their own equipment (section 9 of the Act says the work for each person must be short; the CNESST gives under 420 hours a year); or you need the work only occasionally.",
+      "Report each amount in the right place in the statement of wages, due before March 15: worker, line 4, or line 1 if the wages are in box A of the RL-1 slip; self-employed person considered a worker, line 2, for the labour part only (if you cannot tell it apart, the CNESST gives a percentage of the total, for example 100% if the person supplies no materials and 50% if they supply the basic and accessory materials); other self-employed person, nothing to declare.",
+      "Keep a detailed list of the self-employed people you hire: the CNESST requires it and may check it. It shows each person's name, address, phone number, type of work, work periods and pay. As a suggestion, keep the contract, the invoices and the reason for your answer with it. If you are not sure, call the CNESST at 1 844 838-0808: it says it will help you determine the status."
     ],
     "notes": [
       "An incorporated person may also be a worker: the CNESST uses the same criteria for an officer who personally does work for someone else, and gives the example of an incorporated truck driver.",
@@ -50,7 +61,7 @@
   "fr": {
     "title": "Cette personne me facture : travail autonome ou personnel pour la CNESST?",
     "description": "La personne qui vous aide vous facture? Comment la CNESST détermine son statut, l'exception de 420 heures et la ligne de votre déclaration des salaires.",
-    "answer": "Une facture ne règle pas la question. La CNESST regarde d'abord comment vous travaillez vraiment ensemble : la rémunération, qui dirige le travail, à qui sont les outils, qui peut faire un profit ou une perte, et la place de la personne dans votre entreprise. Ensuite, même une personne réellement à son compte est considérée comme faisant partie de votre personnel si elle n'emploie personne et si son activité est similaire ou connexe à la vôtre, sauf exception. Dans ce cas, vous déclarez ce que vous lui avez versé à la ligne 2 de votre Déclaration des salaires.",
+    "answer": "Une facture ne règle pas la question. La CNESST regarde d'abord comment vous travaillez vraiment ensemble : la rémunération, qui dirige le travail, à qui sont les outils, qui peut faire un profit ou une perte, et la place de la personne dans votre entreprise. Ensuite, même une personne réellement à son compte est considérée comme faisant partie de votre personnel si elle n'emploie personne et si son activité est similaire ou connexe à la vôtre, sauf exception. Dans ce cas, vous déclarez à la ligne 2 de votre Déclaration des salaires la partie de sa rémunération qui correspond à la main-d'œuvre.",
     "who": [
       "Toute entreprise du Québec qui paie une personne à son compte : installation, coiffure avec location de chaise, tenue de livres, livraison, etc.",
       "La réponse de la CNESST peut être différente de celle d'un ministère ou d'un autre organisme public, même s'il reconnaît que la personne est à son compte."
@@ -58,12 +69,12 @@
     "steps": [
       "Comparez votre relation de travail aux cinq critères de la CNESST : la rémunération, le lien de subordination, la propriété des outils et des équipements, la possibilité de profit et les risques de pertes financières, et l'intégration dans l'entreprise. S'ils mènent à un contrat de travail, la personne fait partie de votre personnel.",
       "Si la personne est à son compte, posez deux questions. A-t-elle du personnel? Elle a alors elle-même le statut d'employeur. Son activité est-elle similaire ou connexe à la vôtre (administrer votre entreprise, produire ou distribuer vos biens, fournir vos services)? Si oui, et qu'elle n'emploie personne, la CNESST la considère comme faisant partie du personnel, sauf exception.",
-      "Vérifiez les exceptions : la personne travaille pour plusieurs personnes au même moment; elle échange des services avec une autre personne à son compte qui exerce des activités semblables; elle fait des travaux de courte durée pour plusieurs personnes, à tour de rôle, moins de 420 heures par année et avec son propre équipement; ou vous avez besoin de ces activités seulement à l'occasion.",
-      "Inscrivez chaque somme au bon endroit dans la Déclaration des salaires, à produire avant le 15 mars : personnel, ligne 4, ou ligne 1 si le salaire figure à la case A du relevé 1; personne à son compte considérée comme faisant partie du personnel, ligne 2; autre personne à son compte, rien à déclarer.",
-      "À titre de suggestion, gardez au même endroit, pour chaque personne, le contrat, les factures, les heures et la raison de votre réponse. En cas de doute, appelez la CNESST au 1 844 838-0808 : elle dit qu'elle vous aidera à déterminer le statut."
+      "Vérifiez les exceptions : la personne travaille pour plusieurs personnes au même moment; elle échange des services avec une autre personne à son compte qui exerce des activités semblables; elle fait des travaux pour plusieurs personnes, à tour de rôle, avec son propre équipement (selon l'article 9 de la Loi, les travaux pour chaque personne doivent être de courte durée; la CNESST indique moins de 420 heures par année); ou vous avez besoin de ces activités seulement à l'occasion.",
+      "Inscrivez chaque somme au bon endroit dans la Déclaration des salaires, à produire avant le 15 mars : personnel, ligne 4, ou ligne 1 si le salaire figure à la case A du relevé 1; personne à son compte considérée comme faisant partie du personnel, ligne 2, pour la main-d'œuvre seulement (si vous ne pouvez pas l'isoler, la CNESST donne un pourcentage du total, par exemple 100 % si la personne ne fournit aucun matériel et 50 % si elle fournit le matériel de base et le matériel accessoire); autre personne à son compte, rien à déclarer.",
+      "Tenez une liste détaillée des personnes à leur compte dont vous retenez les services : la CNESST l'exige et peut la vérifier. Elle indique le nom, l'adresse, le numéro de téléphone, la nature du travail, les périodes de travail et la rémunération de chaque personne. À titre de suggestion, gardez-y aussi le contrat, les factures et la raison de votre réponse. En cas de doute, appelez la CNESST au 1 844 838-0808 : elle dit qu'elle vous aidera à déterminer le statut."
     ],
     "notes": [
-      "Une personne incorporée peut aussi être visée : la CNESST applique les mêmes critères à une personne dirigeante qui exécute elle-même un travail pour quelqu'un d'autre, et donne l'exemple d'un chauffeur incorporé.",
+      "Une personne incorporée peut aussi être visée : la CNESST applique les mêmes critères à une personne dirigeante qui exécute elle-même un travail pour quelqu'un d'autre, et donne l'exemple d'une personne incorporée qui conduit un camion.",
       "Ce guide porte seulement sur l'assurance contre les accidents du travail. L'impôt et les normes du travail ont leurs propres règles."
     ],
     "nextText": "Si la personne fait partie de votre personnel, vous pourriez devoir vous inscrire à la CNESST. Consultez la règle et ses délais.",
