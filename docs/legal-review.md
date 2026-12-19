@@ -3,6 +3,14 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-19 guide batch 9: Québec statement of wages
+
+Director. Read the same day, in French: the CNESST pages listed as sources of `quebec-cnesst-statement-of-wages` (plus lines 1 to
+8, line 5 and the excess calculation), and AIAOD ss. 18, 291, 319 on LégisQuébec. **To check:** (1) s. 319 sets a penalty of
+$25 a day up to $2,500, while the CNESST page gives the lower of $25 a day or 5% of the assessment: the guide gives the CNESST's
+rule; (2) "not covered as a worker for that role" for an officer (CNESST table, status « Dirigeant » : « Non »);
+(3) **January:** remove the note on the online service closed until January 11, 2027; the pages still show the 2025 maximum.
+
 ## 2026-12-19 evening: guide batch 8 checked, Québec harassment template closed
 
 Legal checker (independent reading), then applied by the Director the same evening. LégisQuébec answered from laptop 2 ("à jour

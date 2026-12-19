@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_37_Ontario_guides_and_the_36_Quebec_guides()
+    public void Loads_the_37_Ontario_guides_and_the_37_Quebec_guides()
     {
-        Assert.Equal(73, Library.All.Count);
+        Assert.Equal(74, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 37), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 36), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 37), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(146, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(148, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -620,12 +620,27 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_statement_of_wages_guide_gives_the_date_the_lines_and_the_penalty()
+    {
+        // Batch 9 (2026-12-19), read on cnesst.gouv.qc.ca the same day.
+        var wages = Library.Find("declaration-des-salaires-cnesst-quebec", "QC")!;
+        Assert.Contains("avant le 15 mars", wages.Fr.Answer);
+        Assert.Contains("even if it paid no wages", wages.En.Answer);
+        Assert.Contains(wages.En.Who, w => w.Contains("45 days"));
+        Assert.Contains(wages.En.Steps, s => s.Contains("$103,000 for 2026"));
+        Assert.Contains(wages.En.Notes!, n => n.Contains("lower of $25 a day or 5%"));
+        Assert.Null(Library.Find(wages.Slug, "ON"));
+        Assert.All(new[] { wages.En.Description, wages.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        Assert.All(wages.Fr.Who.Concat(wages.Fr.Steps).Concat(wages.Fr.Notes!).Append(wages.Fr.Title).Append(wages.Fr.Answer), line => Assert.DoesNotContain(" :", line));
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(73, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(74, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

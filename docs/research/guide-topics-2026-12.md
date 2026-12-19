@@ -117,8 +117,9 @@ guide and the two Ontario topics next in line (temporary layoff, first aid).
 | 28 | Temporary layoff and notice | QC | `quebec-temporary-layoff-notice` / `mise-a-pied-temporaire-preavis-quebec` |
 | 29 | First aid by size | ON | `ontario-first-aid-requirements` / `premiers-soins-au-travail-ontario` |
 
-Next: Québec employee handbook (what it may contain, nothing requires one: to verify), Québec statement of wages before
-March 15 (January), then what Search Console shows people really type.
+**Batch 9 (2026-12-19), done.** 30: statement of wages, QC, `quebec-cnesst-statement-of-wages` / `declaration-des-salaires-cnesst-quebec`.
+
+Next: Québec employee handbook (what it may contain, nothing requires one: to verify), then what Search Console shows people really type.
 
 ## 4. Searches run this time
 

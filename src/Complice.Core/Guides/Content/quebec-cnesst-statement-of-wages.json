@@ -1,0 +1,94 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-cnesst-statement-of-wages",
+  "slugFr": "declaration-des-salaires-cnesst-quebec",
+  "group": "hiring",
+  "order": 37,
+  "updated": "2026-12-19",
+  "next": {
+    "page": "/Obligations/Detail",
+    "slug": "cnesst-registration"
+  },
+  "obligations": [
+    "cnesst_registration"
+  ],
+  "sources": [
+    {
+      "en": "CNESST: Obligation to declare wages (in French)",
+      "fr": "CNESST : Obligation de déclarer les salaires",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires"
+    },
+    {
+      "en": "CNESST: Filing and sending the statement of wages (in French)",
+      "fr": "CNESST : Production et transmission de la Déclaration des salaires",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission"
+    },
+    {
+      "en": "CNESST: Explanations of the lines to fill in (in French)",
+      "fr": "CNESST : Explications sur les lignes à remplir",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/explications-sur-lignes-remplir"
+    },
+    {
+      "en": "CNESST: Late statement of wages (in French)",
+      "fr": "CNESST : Déclaration des salaires en retard",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/declaration-salaires-en-retard"
+    },
+    {
+      "en": "CNESST: Amounts used to calculate periodic payments, 2026 maximum (in French)",
+      "fr": "CNESST : Montants servant au calcul du versement, maximum de 2026",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/versements-periodiques/calcul-versement/montants-servant-au-calcul"
+    },
+    {
+      "en": "Act respecting industrial accidents and occupational diseases, sections 18, 291 and 319",
+      "fr": "Loi sur les accidents du travail et les maladies professionnelles, articles 18, 291 et 319",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001"
+    }
+  ],
+  "en": {
+    "title": "CNESST statement of wages: what do I declare before March 15?",
+    "description": "The yearly CNESST statement of wages, line by line for a small business: RL-1 slips, self-employed people, owners paid by their company, late penalties.",
+    "answer": "Every employer covered by the CNESST files a statement of wages each year before March 15, even if it paid no wages during the year and even if it makes periodic payments to Revenu Québec. It shows the insurable wages paid in the past year, and the CNESST uses it to set your premium. You then receive a notice of assessment with the balance, if there is one.",
+    "who": [
+      "Every Québec employer covered by the Act respecting industrial accidents and occupational diseases.",
+      "If your last worker leaves for good, do not wait for March: the statement is due no later than 45 days after they leave."
+    ],
+    "steps": [
+      "Gather the RL-1 slips, the list of self-employed people you hired and the detail of any other pay. Keep these documents for 6 years: the CNESST may check them.",
+      "Line 1: the total of box A of all the RL-1 slips. Line 2: self-employed people considered workers. Line 4: other amounts to include, such as wages that are not in box A.",
+      "Then take off what is not insurable. Line 5: the pay of the officers of a company, if it is in line 1, even if they asked for no personal protection. Line 6: other amounts to exclude. Line 7: the part of each person's pay above the yearly maximum ($103,000 for 2026).",
+      "Line 8 is the total. If the CNESST placed your activities in more than one classification unit, or if you took over another employer's activities or workers during the year, you also split that total on the lines 9.",
+      "Send it online, from MonEspace CNESST or with the access codes received by mail. You can have someone outside the business, such as an accountant, fill it in. For a paper form, call 1 844 838-0808."
+    ],
+    "notes": [
+      "Late: the penalty is the lower of $25 a day or 5% of the yearly assessment, with a minimum of $25. Interest is added if your periodic payments were less than your assessment.",
+      "An officer whose pay is taken off at line 5 is not covered as a worker for that role. The Act lets them ask the CNESST for personal protection (section 18).",
+      "On December 19, 2026, the CNESST said that its online service was closed for an update until January 11, 2027."
+    ],
+    "nextText": "Not registered yet? See the CNESST registration rule and its deadlines.",
+    "nextButton": "See the CNESST registration rule"
+  },
+  "fr": {
+    "title": "Déclaration des salaires à la CNESST : quoi déclarer avant le 15 mars?",
+    "description": "La Déclaration des salaires à la CNESST, ligne par ligne pour une petite entreprise : relevés 1, travail autonome, direction et pénalités de retard.",
+    "answer": "Tout employeur visé par la CNESST produit une Déclaration des salaires chaque année avant le 15 mars, même s'il n'a versé aucun salaire durant l'année et même s'il fait des versements périodiques à Revenu Québec. Elle indique les salaires assurables versés au cours de la dernière année, et la CNESST s'en sert pour calculer votre prime. Vous recevez ensuite un avis de cotisation avec le solde à payer, s'il y a lieu.",
+    "who": [
+      "Tout employeur du Québec visé par la Loi sur les accidents du travail et les maladies professionnelles.",
+      "Si la dernière personne à votre service part définitivement, n'attendez pas le mois de mars : la déclaration est due au plus tard 45 jours après son départ."
+    ],
+    "steps": [
+      "Rassemblez les relevés 1, la liste des personnes à leur compte dont vous avez retenu les services et le détail de toute autre rémunération. Conservez ces documents pendant 6 ans : la CNESST peut les vérifier.",
+      "Ligne 1 : le total de la case A de tous les relevés 1. Ligne 2 : les personnes à leur compte considérées comme faisant partie du personnel. Ligne 4 : les autres montants à inclure, par exemple un salaire qui ne figure pas à la case A.",
+      "Retirez ensuite ce qui n'est pas assurable. Ligne 5 : la rémunération des personnes qui dirigent une société, si elle figure à la ligne 1, même sans demande de protection personnelle. Ligne 6 : les autres montants à exclure. Ligne 7 : la partie de la rémunération de chaque personne qui dépasse le maximum annuel (103 000 $ pour 2026).",
+      "La ligne 8 donne le total. Si la CNESST a classé vos activités dans plus d'une unité de classification, ou si vous avez repris les activités ou le personnel d'un autre employeur durant l'année, vous répartissez aussi ce total aux lignes 9.",
+      "Transmettez-la en ligne, à partir de MonEspace CNESST ou avec les codes d'accès reçus par la poste. Vous pouvez la faire remplir par une personne de l'extérieur, par exemple en comptabilité. Pour un formulaire papier, appelez au 1 844 838-0808."
+    ],
+    "notes": [
+      "En retard : la pénalité est le moins élevé de ces montants : 25 $ par jour ou 5 % de la cotisation annuelle, avec un minimum de 25 $. Des intérêts s'ajoutent si vos versements périodiques sont inférieurs à votre cotisation.",
+      "Une personne qui dirige la société et dont la rémunération est retirée à la ligne 5 n'est pas protégée à titre de membre du personnel pour ce rôle. La Loi lui permet de demander une protection personnelle à la CNESST (article 18).",
+      "Le 19 décembre 2026, la CNESST indiquait que son service en ligne était fermé pour une mise à jour jusqu'au 11 janvier 2027."
+    ],
+    "nextText": "Pas encore d'inscription? Consultez la règle sur l'inscription à la CNESST et ses délais.",
+    "nextButton": "Voir la règle sur l'inscription"
+  }
+}
