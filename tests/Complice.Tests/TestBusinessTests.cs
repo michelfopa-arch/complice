@@ -20,6 +20,8 @@ namespace Complice.Tests;
 /// that province; a test business emails nobody but its owner, is never billed and is in no count. A database holds one
 /// per province, so these tests replace the ones there and leave none.
 /// </summary>
+// A reset deletes a whole business: run in parallel with other database tests it can deadlock with them, so it runs alone.
+[Collection("PolicyUpdate")]
 public class TestBusinessTests : IAsyncLifetime
 {
     private static readonly SqlConnectionFactory Connections = new(

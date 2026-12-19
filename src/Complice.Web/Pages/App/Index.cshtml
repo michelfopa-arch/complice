@@ -270,7 +270,8 @@ else
                         @* LR2-03: adding a person emails nothing; say who has not been sent anything yet. *@
                         <div class="small fw-semibold" data-signatures-not-sent>@T["DashNothingSentYet", Model.NothingSentYet]</div>
                     }
-                    <a asp-page="/App/Signatures" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
+                    @* QT18-03: "See who has not signed" opens the plain list (it links to sending), not the sending form. *@
+                    <a asp-page="@(Model.PeopleToSign > 0 ? "/App/Unsigned" : "/App/Signatures")" asp-route-culture="@culture" class="small" data-see-unsigned>@T[Model.PeopleToSign > 0 ? "DashSeeUnsigned" : "SignaturesSeeList"]</a>
                 }
                 else if (Model.AdoptedPolicies > 0)
                 {

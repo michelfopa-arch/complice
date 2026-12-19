@@ -6210,7 +6210,7 @@
     <value>Start with the list [[ChecklistTitle]]. Each step has its button: [[ChecklistGo_adopt]] opens the first policy to adopt, [[ChecklistGo_employees]] the staff page. The list goes away once the four steps are done; [[ChecklistHide]] hides it sooner.</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Once the list is done or hidden, three boxes show: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[SignaturesByPersonTitle]], where [[UnsignedPrintLink]] lists each person and the policies they still have to sign, ready to show an inspector.</value>
+    <value>Once the list is done or hidden, three boxes show: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[UnsignedTitle]]: each person and the policies they still have to sign, ready to show an inspector, with [[UnsignedSendLink]] to send them.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
     <value>Below is the list of obligations for your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
@@ -6843,7 +6843,7 @@
     <value>Send to the people checked</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>Nobody gets the same email twice in 24 hours: people emailed since then start unchecked. The link works for 30 days, and an earlier emailed link stops working.</value>
+    <value>The link works for 30 days, and an earlier emailed link stops working.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Sent to {0} {0:plural:person|people}.</value>
@@ -8224,6 +8224,12 @@
   </data>
   <data name="SamplesNote" xml:space="preserve">
     <value>An example only, made with fictional names. Your documents depend on your answers and your team; they are information and tools, not legal advice.</value>
+  </data>
+  <data name="SignaturesRecentUnchecked" xml:space="preserve">
+    <value>Nobody gets the same email twice in 24 hours: people emailed since then start unchecked.</value>
+  </data>
+  <data name="SamePersonAsAbove" xml:space="preserve">
+    <value>Same person as above</value>
   </data>
   <data name="AdminTestTitle" xml:space="preserve">
     <value>Test business</value>

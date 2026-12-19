@@ -43,6 +43,9 @@ public partial class SampleDocumentTests
     public void Quebec_has_the_adopted_harassment_policy_in_French_and_Ontario_its_samples_in_English()
     {
         Assert.Contains(SampleDocuments.Quebec, d => d.Kind == "policy");
+        // QT18-07: an Ontario visitor sees what a policy looks like too, first in the list as in Québec.
+        Assert.Equal("policy", SampleDocuments.Ontario[0].Kind);
+        Assert.Equal("policy", SampleDocuments.Quebec[0].Kind);
         Assert.All(SampleDocuments.Quebec, d => Assert.Equal("fr", d.Language));
         Assert.All(SampleDocuments.Ontario, d => Assert.Equal("en", d.Language));
         Assert.Contains("Exemple", SampleDocuments.BusinessName("QC"));

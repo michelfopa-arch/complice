@@ -8,8 +8,8 @@
     tools/browser/make-samples.mjs: per province, a fictional business ("Boulangerie Exemple inc." in Québec, in
     French; "Sample Hardware Ltd." in Ontario, in English) with invented staff adopts its policies, gets them signed
     (one person from the email link on a phone, one on paper), records a training and a poster. The script then saves
-    what the app produces: the proof binder, a signature certificate and (Québec) the adopted harassment policy as
-    printed by the browser. They go to -Out, and with -Publish to src/Complice.Web/wwwroot/samples/<province>/, where
+    what the app produces: the proof binder, a signature certificate and the adopted harassment policy as
+    printed by the browser (both provinces since QT18-07). They go to -Out, and with -Publish to src/Complice.Web/wwwroot/samples/<province>/, where
     the home and pilot pages link them. Stops only the app it started.
 
 .EXAMPLE

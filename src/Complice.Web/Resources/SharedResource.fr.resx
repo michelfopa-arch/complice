@@ -6210,7 +6210,7 @@
     <value>Commencez par la liste [[ChecklistTitle]]. Chaque étape a son bouton : [[ChecklistGo_adopt]] ouvre la première politique à adopter, [[ChecklistGo_employees]] la page du personnel. La liste disparaît une fois les quatre étapes faites; [[ChecklistHide]] la masque plus tôt.</value>
   </data>
   <data name="UgDashboardStep3" xml:space="preserve">
-    <value>Une fois la liste terminée ou masquée, trois cases s'affichent : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[SignaturesByPersonTitle]], où [[UnsignedPrintLink]] nomme chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection.</value>
+    <value>Une fois la liste terminée ou masquée, trois cases s'affichent : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[UnsignedTitle]] : chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection, avec [[UnsignedSendLink]] pour les lui envoyer.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
     <value>Plus bas se trouve la liste des obligations de votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
@@ -6834,7 +6834,7 @@
     <value>lien envoyé par courriel le {0}</value>
   </data>
   <data name="PersonEmailedRecently" xml:space="preserve">
-    <value>lien envoyé par courriel le {0} : rien de nouveau à signer depuis, case non cochée pour éviter un envoi en double</value>
+    <value>lien envoyé par courriel le {0}</value>
   </data>
   <data name="PersonPoliciesSummary" xml:space="preserve">
     <value>Politiques à signer</value>
@@ -6843,7 +6843,7 @@
     <value>Envoyer aux personnes cochées</value>
   </data>
   <data name="SendAllConfirmHint" xml:space="preserve">
-    <value>Personne ne reçoit le même courriel deux fois en 24 heures : les personnes qui en ont reçu un depuis sont décochées. Le lien est valide pendant 30 jours, et un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
+    <value>Le lien est valide pendant 30 jours, et un lien envoyé plus tôt par courriel cesse de fonctionner.</value>
   </data>
   <data name="SendAllSent" xml:space="preserve">
     <value>Envoyé à {0} {0:plural:personne|personnes}.</value>
@@ -8224,6 +8224,12 @@
   </data>
   <data name="SamplesNote" xml:space="preserve">
     <value>Un exemple seulement, fait avec des noms fictifs. Vos documents dépendent de vos réponses et de votre équipe; ce sont de l&apos;information et des outils, pas des conseils juridiques.</value>
+  </data>
+  <data name="SignaturesRecentUnchecked" xml:space="preserve">
+    <value>Personne ne reçoit le même courriel deux fois en 24 heures : les personnes qui en ont reçu un depuis sont décochées.</value>
+  </data>
+  <data name="SamePersonAsAbove" xml:space="preserve">
+    <value>Même personne que ci-dessus</value>
   </data>
   <data name="AdminTestTitle" xml:space="preserve">
     <value>Entreprise d&apos;essai</value>

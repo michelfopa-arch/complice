@@ -127,6 +127,11 @@ else
                 @(Model.StaffRemindersOn ? T["StaffRemindersOnNote"] : T["StaffRemindersOffNote"])
                 <a asp-page="/App/Business" asp-route-culture="@culture" asp-fragment="staff-reminders">@T["StaffRemindersChange"]</a>
             </p>
+            @* QT18-05: the 24-hour rule said once, above the list, when it leaves someone unchecked; each person gets one short line. *@
+            @if (Model.WithEmail.Any(Model.IsRecent))
+            {
+                <p class="small text-muted" data-recent-unchecked>@T["SignaturesRecentUnchecked"]</p>
+            }
             <ul class="list-group mb-3">
                 @foreach (var person in Model.WithEmail)
                 {
@@ -173,7 +178,9 @@ else
             </ul>
             <form method="post" asp-page-handler="Send" asp-route-culture="@culture" asp-route-from="@(Model.FromDashboard ? "dashboard" : null)" id="send-form">
                 <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
-                <button type="submit" class="btn text-white bg-brand"><icon name="send" />@T["SendAllConfirm"]</button>
+                @* QT18-06: with no box ticked, sending is not the page's main button (page.js follows the boxes). *@
+                @{ var anyTicked = Model.WithEmail.Any(p => !Model.IsRecent(p)); }
+                <button type="submit" class="btn @(anyTicked ? "text-white bg-brand" : "btn-outline-secondary")" data-send-ticked="@(anyTicked ? "primary" : "secondary")"><icon name="send" />@T["SendAllConfirm"]</button>
                 <p class="small text-muted mt-1 mb-0">@T["SendAllConfirmHint"]</p>
             </form>
         </section>

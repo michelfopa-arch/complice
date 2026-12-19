@@ -1668,10 +1668,8 @@ step('Ask for signatures; the employee signs three policies from one link on a p
   // QT-03: one tap from the dashboard, and in the menu, to a read-only "Who has not signed": Sam with his 3 policies, not Dana.
   const dashboard = await open(owner.context, '/en/app');
   check(squash(await dashboard.locator('[data-signatures-progress]').innerText()).includes('person still to sign'), 'the dashboard does not say how many people still have to sign');
-  // Simplification 11: the dashboard goes to the one Signatures page; "Who has not signed" is its print view.
-  await Promise.all([dashboard.waitForURL(/\/app\/signatures/), dashboard.locator('[data-see-unsigned]').click()]);
-  await dashboard.waitForLoadState('load');
-  await Promise.all([dashboard.waitForURL(/\/app\/unsigned/), dashboard.locator('[data-print-unsigned]').click()]);
+  // QT18-03: the dashboard opens the plain list directly; the Signatures page still links to it.
+  await Promise.all([dashboard.waitForURL(/\/app\/unsigned/), dashboard.locator('[data-see-unsigned]').click()]);
   await dashboard.waitForLoadState('load');
   check(await dashboard.locator(`[data-person="${sam.id}"]`).count() === 1 && await dashboard.locator(`[data-person="${dana.id}"]`).count() === 0,
     'Who has not signed does not list only Sam');
@@ -1680,6 +1678,8 @@ step('Ask for signatures; the employee signs three policies from one link on a p
   check(await dashboard.locator('main input, main button[type=submit]').count() === 0, 'Who has not signed has sending controls');
   check(await dashboard.locator('a[data-send-link][href*="/app/signatures"]').count() === 1, 'Who has not signed does not lead to the sending page');
   check(await dashboard.locator('[data-nav-signatures][href*="/app/signatures"]').count() === 1, 'the menu has no Signatures entry');
+  const signaturesPage = await open(owner.context, '/en/app/signatures');
+  check(await signaturesPage.locator('[data-print-unsigned][href*="/app/unsigned"]').count() === 1, 'the Signatures page no longer links to Who has not signed');
 }, ['Adopt the harassment policy', 'Add employees']);
 
 step('Send the new-hire information', async () => {
@@ -3570,6 +3570,72 @@ step('Quality round 9: Send for signature after adding several people emails all
   check((await expectAlert(page)).includes('Sent to 1 person'), 'the person added last was not sent alone');
 });
 
+// Quality round 10 (QT18-03 to QT18-07), on round 9's shop (everyone emailed minutes ago) and the Québec café.
+step('Quality round 10: plain unsigned list, same person as above, quieter signatures page, Ontario sample policy', async () => {
+  // QT18-03: the dashboard's "See who has not signed" opens the plain list.
+  const dashboard = await open(r9Owner.context, '/en/app');
+  check((await dashboard.locator('[data-see-unsigned]').getAttribute('href'))?.endsWith('/app/unsigned'), 'the dashboard link does not open the plain list');
+
+  // QT18-05 and QT18-06: everyone was emailed minutes ago, so no box is ticked.
+  for (const language of ['en', 'fr']) {
+    const page = await open(r9Owner.context, `/${language}/app/signatures`);
+    check(await page.locator('[data-recent-unchecked]').count() === 1, `${language}: the 24-hour rule is not said above the list`);
+    check(!squash(await page.locator('#send-form').innerText()).includes('24'), `${language}: the 24-hour rule is repeated under the button`);
+    const lines = await page.locator('[data-last-emailed]').allInnerTexts();
+    const expected = language === 'en' ? /^link emailed on [^:;]+$/ : /^lien envoyé par courriel le [^:;]+$/;
+    check(lines.length >= 4 && lines.every(l => expected.test(squash(l))), `${language}: the note per person is not one short line: ${lines[0]}`);
+    const button = page.locator('#send-form button[type=submit]');
+    check(await button.getAttribute('data-send-ticked') === 'secondary' && !(await button.getAttribute('class')).includes('bg-brand'),
+      `${language}: with nothing ticked, sending is still the main button`);
+    if (language === 'en') {
+      await page.locator('input[form=send-form][name=Send]').first().check();
+      check(await button.getAttribute('data-send-ticked') === 'primary' && (await button.getAttribute('class')).includes('bg-brand'), 'ticking a box does not make sending the main button');
+      await page.locator('input[form=send-form][name=Send]').first().uncheck();
+      check(await button.getAttribute('data-send-ticked') === 'secondary', 'unticking the box keeps sending the main button');
+    }
+  }
+
+  // QT18-04: "Same person as above" copies the complaints person into "Adopted by", with JavaScript (Ontario, English)...
+  const form = await open(r9Owner.context, '/en/app/policy/harassment_policy');
+  await form.fill('#field-report_to_name', 'Riley Roundten');
+  await form.fill('#field-report_to_title-en', 'Store manager');
+  await form.fill('#field-signed_by_name', '');
+  await form.locator('[data-same-as-above]').click();
+  check(await form.inputValue('#field-signed_by_name') === 'Riley Roundten' && await form.inputValue('#field-signed_by_title-en') === 'Store manager',
+    'Same person as above did not copy the name and job title');
+  check(new URL(form.url()).pathname === '/en/app/policy/harassment_policy', 'with JavaScript, Same person as above left the page');
+  // Enter in a box still previews and never copies over the signer.
+  await form.fill('#field-signed_by_name', 'Alex Signer');
+  await Promise.all([form.waitForNavigation({ waitUntil: 'load' }), form.press('#field-report_to_name', 'Enter')]);
+  check(form.url().includes('handler=Preview') && await form.inputValue('#field-signed_by_name') === 'Alex Signer', `Enter did not preview, or changed the signer (${form.url()})`);
+  // ...and without it, through a preview (Québec, French).
+  const noScript = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase, javaScriptEnabled: false, storageState: await m01Owner.context.storageState() });
+  try {
+    const page = await noScript.newPage();
+    lastPage = page;
+    await page.goto('/fr/app/policy/harassment_policy', { waitUntil: 'load' });
+    const sameAs = page.locator('[data-same-as-above]');
+    check(squash(await sameAs.innerText()) === 'Même personne que ci-dessus', `the French button reads "${await sameAs.innerText()}"`);
+    await page.fill('#field-report_to_name', 'Camille Roundten');
+    await page.fill('#field-report_to_title-fr', 'Gestionnaire');
+    await page.fill('#field-signed_by_name', '');
+    // By keyboard: without JavaScript, Playwright's click can wait forever for this button to be "stable".
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), sameAs.press('Enter')]);
+    check(await page.inputValue('#field-signed_by_name') === 'Camille Roundten' && await page.inputValue('#field-signed_by_title-fr') === 'Gestionnaire',
+      'without JavaScript, Same person as above did not copy the name and job title');
+  } finally {
+    await noScript.close();
+  }
+
+  // QT18-07: the Ontario home offers the sample policy first, in both languages (an English PDF).
+  for (const language of ['en', 'fr']) {
+    const home = await open(visitor, `/${language}`);
+    const first = home.locator('#home-samples a[data-sample]').first();
+    check(await first.getAttribute('data-sample') === 'policy' && await first.getAttribute('href') === '/samples/on/harassment-policy-sample.pdf',
+      `${language}: the Ontario home does not offer the sample policy first`);
+  }
+}, ['Quality round 9: Send for signature after adding several people emails all of them', 'Pre-pilot fixes A: a policy adopted later the same day is sent to everyone (Québec, French)']);
+
 // Roadmap #115: during a deploy every page says so, in both languages, pages already open learn it, and a form sent while
 // the site restarts stays on the page with what was typed. Last, since the notice is on for the whole site.
 const deployOwner = { email: `e2e-check-deploy-${suffix}@example.com` };
@@ -3700,7 +3766,7 @@ for (const p of paths) {
     fs.mkdirSync(failDir, { recursive: true });
     const shot = path.join(failDir, p.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png');
     await lastPage?.screenshot({ path: shot, fullPage: true }).catch(() => {});
-    const message = error instanceof PathError ? error.message : String(error.message ?? error).split('\n')[0];
+    const message = error instanceof PathError ? error.message : String(error.message ?? error).split('\n')[0] + (String(error.stack ?? '').match(/ \(?[^ ]*paths\.mjs:\d+/)?.[0].replace(/^.*paths/, ' (paths') ?? '').replace(/(\d)$/, '$1)');
     results.push({ name: p.name, status: 'failed', message, screenshot: shot });
     console.log(`  XX ${p.name}: ${message}`);
   }

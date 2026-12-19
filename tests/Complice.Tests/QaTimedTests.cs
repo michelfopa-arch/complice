@@ -80,15 +80,15 @@ public class QaTimedTests
         Assert.DoesNotContain("checkbox", view);
         Assert.Contains("asp-page=\"/App/Signatures\"", view);   // sending stays on its own page, as a secondary button
         Assert.Contains("employees.PeopleToSignAsync", Web("Pages", "App", "Unsigned.cshtml.cs"));
-        // Simplification 11: the dashboard and the menu go to the one Signatures page, which links to this print view.
-        Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@culture\" class=\"small\" data-see-unsigned", Web("Pages", "App", "Index.cshtml"));
+        // QT18-03: the dashboard's "See who has not signed" opens this list; the menu goes to Signatures, which links here.
+        Assert.Contains("asp-page=\"@(Model.PeopleToSign > 0 ? \"/App/Unsigned\" : \"/App/Signatures\")\" asp-route-culture=\"@culture\" class=\"small\" data-see-unsigned", Web("Pages", "App", "Index.cshtml"));
         Assert.Contains("asp-page=\"/App/Unsigned\"", Web("Pages", "App", "Signatures.cshtml"));
         var layout = Web("Pages", "Shared", "_Layout.cshtml");
         Assert.Contains("asp-page=\"/App/Signatures\" asp-route-culture=\"@language\" data-nav-signatures", layout);
         Assert.Contains("asp-page=\"/App/Binder\"", layout);
         Assert.Equal("link emailed on {0}", English["PersonEmailedRecently"]);
-        Assert.Contains("24 hours", English["SendAllConfirmHint"]);
-        Assert.Contains("24 heures", French["SendAllConfirmHint"]);
+        Assert.Contains("24 hours", English["SignaturesRecentUnchecked"]);   // QT18-05: above the list, no longer under the button
+        Assert.Contains("24\u00a0heures", French["SignaturesRecentUnchecked"]);
     }
 
     /// <summary>QT-10: what "8 / 15" counts, with the number of people, singular and plural.</summary>

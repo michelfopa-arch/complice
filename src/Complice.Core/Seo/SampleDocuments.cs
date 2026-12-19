@@ -20,9 +20,10 @@ public static class SampleDocuments
         new("binder", "/samples/qc/cahier-de-preuves-exemple.pdf", "fr"),
     ];
 
-    /// <summary>Ontario: Sample Hardware Ltd., in English; a certificate and the binder.</summary>
+    /// <summary>Ontario: Sample Hardware Ltd., in English; the adopted harassment policy (QT18-07), a certificate, the binder.</summary>
     public static readonly IReadOnlyList<SampleDocument> Ontario =
     [
+        new("policy", "/samples/on/harassment-policy-sample.pdf", "en"),
         new("certificate", "/samples/on/signature-certificate-sample.pdf", "en"),
         new("binder", "/samples/on/proof-binder-sample.pdf", "en"),
     ];

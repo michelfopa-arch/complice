@@ -25,6 +25,15 @@
    A class, not a data- attribute: Razor writes data- attributes even when their value is null. *@
 <div class="mb-3 @(field.IsRequired && field.IsTranslatable ? "one-of" : "") @(Model.FromList ? "from-list" : "")">
     <label for="@Id(shownKey)" class="form-label small fw-semibold">@field.Label(culture)</label>
+    @if (Model.SameAsAbove is { Count: > 0 } copies)
+    {
+        @* QT18-04: the person who receives complaints often adopts the policy too. page.js copies the boxes in place;
+           without JavaScript the button posts to SamePerson, a preview that copies them on the server. *@
+        <div class="mb-2">
+            <button type="submit" asp-page-handler="SamePerson" asp-fragment="@Id(shownKey)" formnovalidate
+                    class="btn btn-outline-secondary btn-sm" data-same-as-above="@string.Join(' ', copies.Select(c => Id(c.From) + ">" + Id(c.To)))">@T["SamePersonAsAbove"]</button>
+        </div>
+    }
     <div class="@(field.IsTranslatable ? "input-group" : "")">
         @if (field.IsTranslatable)
         {

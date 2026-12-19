@@ -14,7 +14,8 @@ namespace Complice.Web.Pages.App;
 /// filled from the key people (roadmap #87); <paramref name="FromList"/>: a position from the list, both languages filled.
 /// </summary>
 public sealed record PolicyFieldInput(
-    TemplateField Field, IReadOnlyDictionary<string, string?> Values, string Culture, bool FromKeyPeople = false, bool FromList = false);
+    TemplateField Field, IReadOnlyDictionary<string, string?> Values, string Culture, bool FromKeyPeople = false, bool FromList = false,
+    IReadOnlyList<(string From, string To)>? SameAsAbove = null);
 
 /// <summary>Fill in a template, preview it in the page's language, and adopt it (AD-6, AD-7).</summary>
 public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleData keyPeople, IStringLocalizer<SharedResource> t) : PageModel
@@ -37,7 +38,8 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
     public PolicyPrefill? Prefill { get; private set; }
 
     public PolicyFieldInput FieldInput(TemplateField field) => new(field, Values, Culture,
-        Prefill?.FromKeyPeople.Contains(field.FieldCode) == true, Prefill?.FromList.Contains(field.FieldCode) == true);
+        Prefill?.FromKeyPeople.Contains(field.FieldCode) == true, Prefill?.FromList.Contains(field.FieldCode) == true,
+        field.FieldCode == SamePersonAsAbove.ButtonField(Template!.Fields) ? SamePersonAsAbove.KeyPairs(Template.Fields) : null);
     public IReadOnlyList<DocumentBlock> Preview { get; private set; } = [];
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
@@ -60,10 +62,20 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         return Page();
     }
 
-    public async Task<IActionResult> OnPostPreviewAsync(CancellationToken cancellationToken)
+    public Task<IActionResult> OnPostPreviewAsync(CancellationToken cancellationToken) => PreviewAsync(false, cancellationToken);
+
+    /// <summary>QT18-04: "Same person as above" without JavaScript: the signer's blanks take the complaints person's answers, then the preview.</summary>
+    public Task<IActionResult> OnPostSamePersonAsync(CancellationToken cancellationToken) => PreviewAsync(true, cancellationToken);
+
+    private async Task<IActionResult> PreviewAsync(bool copySamePerson, CancellationToken cancellationToken)
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         ModelState.Clear();
+        if (copySamePerson)
+        {
+            SamePersonAsAbove.Copy(Template!.Fields, Values);
+            Prefill = Prefill!.StillMatching(Values);
+        }
         BuildPreview();
         return Page();
     }
