@@ -3642,8 +3642,8 @@ const deployOwner = { email: `e2e-check-deploy-${suffix}@example.com` };
 const deployHire = { name: 'Ida Gagnon', email: `e2e-check-deploy-emp-${suffix}@example.com` };
 step('Update in progress: the banner in both languages, and a signature kept during the restart', async () => {
   const texts = {
-    en: 'Update in progress: the site will be unavailable for about a minute.',
-    fr: 'Mise à jour en cours\u00a0: le site sera indisponible environ une minute.',
+    en: 'Update in progress: the site may be unavailable for a moment.',
+    fr: 'Mise à jour en cours\u00a0: le site pourrait être indisponible un court instant.',
   };
   deployOwner.context = await newContext();
   await setUpBusiness(await signIn(deployOwner, 'en'), `E2E check deploy ${suffix}`);

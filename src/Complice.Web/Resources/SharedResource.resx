@@ -5505,7 +5505,7 @@
     <value>Apply</value>
   </data>
   <data name="DeployBannerText" xml:space="preserve">
-    <value>Update in progress: the site will be unavailable for about a minute.</value>
+    <value>Update in progress: the site may be unavailable for a moment.</value>
   </data>
   <data name="DeployFormNotSent" xml:space="preserve">
     <value>The site is not answering right now, so nothing was sent. What you entered is still here: stay on this page and try again in about a minute.</value>

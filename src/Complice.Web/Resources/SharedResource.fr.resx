@@ -5505,7 +5505,7 @@
     <value>Proposer votre entreprise</value>
   </data>
   <data name="DeployBannerText" xml:space="preserve">
-    <value>Mise à jour en cours : le site sera indisponible environ une minute.</value>
+    <value>Mise à jour en cours : le site pourrait être indisponible un court instant.</value>
   </data>
   <data name="DeployFormNotSent" xml:space="preserve">
     <value>Le site ne répond pas en ce moment; rien n&apos;a été envoyé. Ce que vous avez saisi est toujours là : restez sur cette page et réessayez dans environ une minute.</value>

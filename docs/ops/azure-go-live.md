@@ -79,7 +79,7 @@ rollback from the laptop.
   summary shows the restore point. Deploys never overlap (concurrency group `deploy-production`) and run in the
   GitHub environment `production`, where an approval rule can be added.
 - **The update banner** (roadmap #115): after the database publish, while the SQL firewall is still open, the deploy runs
-  `ops.DeployNotice_Start`; every page then says the site will be unavailable for about a minute, and the deploy waits
+  `ops.DeployNotice_Start`; every page then says the site may be unavailable for a moment, and the deploy waits
   until a minute has passed. The newly started app ends the notice about 25 seconds after its start, once healthy (also
   after a rollback); otherwise it expires after 15 minutes. A failure here is a warning in the run, never a failed
   deploy. To end it by hand: `EXEC ops.DeployNotice_Clear`.

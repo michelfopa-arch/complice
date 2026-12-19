@@ -110,8 +110,8 @@ public class DeployNoticeTests : IAsyncLifetime
         var layout = File.ReadAllText(Path.Combine(Root, "src", "Complice.Web", "Pages", "Shared", "_Layout.cshtml"));
         Assert.Contains("id=\"deploy-banner\" role=\"status\"", layout);
         Assert.Contains("~/js/deploy-notice.js", layout);
-        Assert.Equal("Update in progress: the site will be unavailable for about a minute.", Text("SharedResource.resx", "DeployBannerText"));
-        Assert.Equal("Mise à jour en cours\u00a0: le site sera indisponible environ une minute.", Text("SharedResource.fr.resx", "DeployBannerText"));
+        Assert.Equal("Update in progress: the site may be unavailable for a moment.", Text("SharedResource.resx", "DeployBannerText"));
+        Assert.Equal("Mise à jour en cours\u00a0: le site pourrait être indisponible un court instant.", Text("SharedResource.fr.resx", "DeployBannerText"));
         var script = File.ReadAllText(Path.Combine(Root, "src", "Complice.Web", "wwwroot", "js", "deploy-notice.js"));
         Assert.DoesNotContain("localStorage", script);      // nothing typed or signed is stored in the browser
         Assert.DoesNotContain("sessionStorage", script);
