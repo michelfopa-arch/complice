@@ -3604,6 +3604,10 @@ step('Quality round 10: plain unsigned list, same person as above, quieter signa
   check(await form.inputValue('#field-signed_by_name') === 'Riley Roundten' && await form.inputValue('#field-signed_by_title-en') === 'Store manager',
     'Same person as above did not copy the name and job title');
   check(new URL(form.url()).pathname === '/en/app/policy/harassment_policy', 'with JavaScript, Same person as above left the page');
+  // Enter in a box still previews and never copies over the signer.
+  await form.fill('#field-signed_by_name', 'Alex Signer');
+  await Promise.all([form.waitForNavigation({ waitUntil: 'load' }), form.press('#field-report_to_name', 'Enter')]);
+  check(form.url().includes('handler=Preview') && await form.inputValue('#field-signed_by_name') === 'Alex Signer', `Enter did not preview, or changed the signer (${form.url()})`);
   // ...and without it, through a preview (Québec, French).
   const noScript = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: quebecBase, javaScriptEnabled: false, storageState: await m01Owner.context.storageState() });
   try {
@@ -3615,7 +3619,8 @@ step('Quality round 10: plain unsigned list, same person as above, quieter signa
     await page.fill('#field-report_to_name', 'Camille Roundten');
     await page.fill('#field-report_to_title-fr', 'Gestionnaire');
     await page.fill('#field-signed_by_name', '');
-    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), sameAs.click()]);
+    // By keyboard: without JavaScript, Playwright's click can wait forever for this button to be "stable".
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), sameAs.press('Enter')]);
     check(await page.inputValue('#field-signed_by_name') === 'Camille Roundten' && await page.inputValue('#field-signed_by_title-fr') === 'Gestionnaire',
       'without JavaScript, Same person as above did not copy the name and job title');
   } finally {
@@ -3761,7 +3766,7 @@ for (const p of paths) {
     fs.mkdirSync(failDir, { recursive: true });
     const shot = path.join(failDir, p.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png');
     await lastPage?.screenshot({ path: shot, fullPage: true }).catch(() => {});
-    const message = error instanceof PathError ? error.message : String(error.message ?? error).split('\n')[0];
+    const message = error instanceof PathError ? error.message : String(error.message ?? error).split('\n')[0] + (String(error.stack ?? '').match(/ \(?[^ ]*paths\.mjs:\d+/)?.[0].replace(/^.*paths/, ' (paths') ?? '').replace(/(\d)$/, '$1)');
     results.push({ name: p.name, status: 'failed', message, screenshot: shot });
     console.log(`  XX ${p.name}: ${message}`);
   }

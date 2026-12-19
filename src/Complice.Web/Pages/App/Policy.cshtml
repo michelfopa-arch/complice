@@ -27,6 +27,8 @@ else
 <div class="row g-4">
     <div class="col-lg-4">
         <form method="post" id="policy-form">
+            @* Enter in a box presses the form's first button: keep it the preview, not "Same person as above" (QT18-04). *@
+            <input type="submit" asp-page-handler="Preview" formnovalidate value="@T["PreviewButton"]" class="visually-hidden" tabindex="-1" aria-hidden="true" data-enter-previews />
             @* QA-006: after a refused adoption the page opens here (the Adopt button posts to #form-errors) and says what to fix. *@
             <div id="form-errors">
                 @if (!ViewData.ModelState.IsValid)

@@ -102,6 +102,10 @@ public class QualityRound10Tests
         Assert.Contains("SamePersonAsAbove.Copy(Template!.Fields, Values)", Web("Pages", "App", "Policy.cshtml.cs"));
         Assert.Contains("OnPostSamePersonAsync", Web("Pages", "App", "Policy.cshtml.cs"));
         Assert.Contains("[data-same-as-above]", Web("wwwroot", "js", "page.js"));
+        // Enter presses the form's first button: the preview, never the copy (it would overwrite the signer).
+        var form = Web("Pages", "App", "Policy.cshtml");
+        Assert.True(form.IndexOf("data-enter-previews", StringComparison.Ordinal) is > 0 and var enter
+            && enter < form.IndexOf("_PolicyField", StringComparison.Ordinal));
         Assert.Equal("Same person as above", English["SamePersonAsAbove"]);
         Assert.Equal("Même personne que ci-dessus", French["SamePersonAsAbove"]);
     }
