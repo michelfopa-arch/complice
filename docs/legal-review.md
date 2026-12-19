@@ -3,10 +3,32 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
-## 2026-12-19 guide batch 7 (content writer): two new guides, to check before they ship
+## 2026-12-19 guide batch 7: legal check done (2 guides, 1 news item), closed except two low items
 
 Files: src/Complice.Core/Guides/Content/{ontario-accessibility-policy-training-report,
 quebec-sexual-violence-regulation}.json. Nothing is stated from memory.
+
+**Legal checker verdict (2026-12-19; not a lawyer, no legal opinion).** Read: O. Reg. 191/11 (EN, with the French terms,
+version from 2026-03-30, https://www.ontario.ca/laws/regulation/110191) through the e-Laws API; Order in Council 741-2026
+in full, EN and FR; 2024, c. 4, EN.
+1. **ON, thresholds right, gaps fixed.** Right: policies for everyone (s. 3(1)), written documents from 50 (ss. 3(3),
+   80.46(4)), plan and 5-year review from 50 (s. 4(1)), training for everyone (ss. 7, 80.49), training record from 50
+   (ss. 7(5), 80.49(5)), websites from 50 (s. 14(2), (4)), no report under 20 and every three years from 2014 at 20 or
+   more (s. 86.1). Fixed: "not in writing" was said only for under 20, it is under 50; the 20 to 49 report covers only
+   customer service (s. 86.1(1)(b)); people who develop policies or provide services on your behalf **must** be trained
+   (it said "may need to"); added the WCAG level, and the accommodation plan and return to work processes from 50
+   (ss. 28, 29); added the hiring and emergency information duties that apply at every size (ss. 22 to 25, 27).
+   The regulation is now a source.
+2. **QC, nothing overstated.** Sections 1 to 11, both dates (s. 11), the 3 years (s. 4) and the definition (2024, c. 4,
+   s. 33) match; no future duty is shown as in force. Fixed (EN): the right to be accompanied also covers a worker who
+   makes a report (s. 8).
+3. **News, accessibility report:** "The report confirms that you meet" replaced by "you say whether you meet"; the French
+   name is now the portal's, « rapport de conformité sur l'accessibilité ».
+4. **Side result:** 2024, c. 4, s. 18 gives the seven policy elements of LNT s. 81.19 as enacted; the Québec harassment
+   template 2026.4 has all seven. The consolidated Act stays to be read when LégisQuébec answers.
+**Open (low):** the live ontario.ca rules page and LégisQuébec (HTTP 403).
+
+Writer's notes:
 
 **1. ON, accessibility by size**
 - Read: the ontario.ca page "Accessibility rules for businesses and non-profits" in our law watch copy of
@@ -17,13 +39,13 @@ quebec-sexual-violence-regulation}.json. Nothing is stated from memory.
   three years, December 31, 2026. 50: written policies, multi-year plan, written training record, websites: rules page.
 - 1 question at 20 to 49, 6 at 50 or more, account, certification by a person with authority to bind, "No" accepted:
   portal guide, sections 2.1, 4.3, 4.4, 4.6 and 4.7.
-- **To confirm (medium): O. Reg. 191/11 was not read** (e-Laws answers 403 here). The guide names the regulation but cites no
+- **Closed by the verdict above.** O. Reg. 191/11 was not read by the writer (e-Laws answers 403 here). The guide names the regulation but cites no
   section. Read the size thresholds (20 and 50) and the exemptions there, in the version in force.
 - **Official sources disagree:** the French portal guide says in its section 4.3 that organizations of 1 to 19 "doivent
   soumettre un rapport", then in 4.7 that they "ne sont pas tenus" to. The English guide says "not required" in both, and so
   does the ministry's 2023 presentation. We follow "not required".
-- The French follows the portal: « rapport de conformité sur l'accessibilité ». The news item, the 25-employee guide and
-  the rule say « en matière d'accessibilité »: the French editor may align them.
+- The French follows the portal: « rapport de conformité sur l'accessibilité ». The 25-employee guide and
+  the rule still say « en matière d'accessibilité »: the French editor may align them.
 - Our suggestion, not a duty: a list of names and dates of training under 50 employees.
 
 **2. QC, regulation on sexual violence (Order in Council 741-2026)**
