@@ -339,6 +339,8 @@ step('Which rules apply to my business', async () => {
   await submit(page, 'main form button[type=submit]');
   const rules = await page.locator('#result a[href*="/obligations/"]').count();
   check(rules >= 5, `the result lists ${rules} rules`);
+  for (const slug of ['ohs-policy', 'ohs-program', 'violence-policy', 'violence-program', 'harassment-policy', 'harassment-program'])
+    check(await page.locator(`#result a[href="/en/obligations/${slug}"]`).count() === 1, `the result does not list ${slug}`);
 
   // Roadmap #77: "yes" to subcontractors points to the WSIB clearance guide, which leads back to the quiz.
   const guideLink = page.locator('#result a[href="/en/guides/wsib-clearance-certificate"]');
@@ -353,6 +355,8 @@ step('Which rules apply to my business', async () => {
   check((await french.locator('main').innerText()).includes('certificat de décharge'), 'the French WSIB clearance guide is missing');
   const quebecGuide = await french.goto('/fr/guides/sous-traitance-attestation-conformite-cnesst');
   check(quebecGuide?.status() === 404, `the Québec subcontractor guide answered ${quebecGuide?.status()} on the Ontario site`);
+  const programRule = await open(visitor, '/en/obligations/harassment-program');
+  check(await programRule.locator('[data-program-not-provided]').count() === 1, 'the public program page does not say that Complice does not provide it');
 });
 
 // Roadmap #60: the rules quiz is the main call to action of the home page and of every guide, and its result leads
@@ -688,6 +692,7 @@ step('Québec: adopt the harassment policy and the prevention program', async ()
         'the two designated persons do not read "signature à venir"');
       check(shownText.includes('Signature : à venir (signature électronique ou copie imprimée)'), 'the "à venir" wording is missing');
       check(!/Complice/.test(shownText), 'the adopted policy text names Complice');
+      check(await page.locator('[data-program-to-do]').count() === 0, 'the Québec policy speaks of an Ontario program');
       await page.emulateMedia({ media: 'print' });
       check((await page.locator('[data-signature-paper]').filter({ visible: true }).count()) === 2
         && (await page.locator('[data-signature-to-come]').filter({ visible: true }).count()) === 0,
@@ -1287,6 +1292,10 @@ step('Adopt the harassment policy', async () => {
   await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
   check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
   await expectAlert(page);
+  // Legal review 2026-12-19 (A1): the policy is done, its program is not, and Complice does not provide it.
+  const program = page.locator('[data-just-adopted] [data-program-to-do="harassment_program"]');
+  check(await program.count() === 1 && (await program.innerText()).includes('Complice does not provide it')
+    && await program.locator('a[href="/en/app/obligation/harassment_program"]').count() === 1, 'after adopting, the page does not say that the program is still to do');
   // QT-13: no "#form-errors" left in the address. QT-05: the next step is the main button, above the text; Print is secondary.
   check(!page.url().includes('form-errors'), `the address after adopting is ${page.url()}`);
   check(await page.locator('[data-template-notice]').count() === 1, 'the adopted policy page does not say it is a model with no guarantee');
@@ -1308,6 +1317,9 @@ step('Adopt the harassment policy', async () => {
   await page.selectOption('#heard-from select[name=heardFrom]', 'search');
   await submit(page, '#heard-from button[type=submit]');
   check((await page.locator('main').innerText()).includes('Thank you for telling us.'), 'the answer is not thanked');
+  const toDo = await open(owner.context, '/en/app');
+  check(await toDo.locator('[data-obligations-to-do] a[href*="/app/obligation/harassment_program"]').count() === 1
+    && await toDo.locator('[data-obligations-to-do] a[href*="/app/obligation/harassment_policy"]').count() === 0, 'the dashboard does not list the program, without the policy, as still to do');
 }, ['Sign up and set up the business']);
 
 // Roadmap #72: each adopted policy shows the template version it is on, with its date; the home page says what
@@ -2213,12 +2225,24 @@ step('Québec: contracts in French on the Québec site', async () => {
   check(await page.locator('[data-nav-contracts]').count() === 1, 'Contracts is not in the menu');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
-step('Mark an obligation done', async () => {
+step('Mark an obligation done, and a program Complice does not provide', async () => {
   const page = await open(owner.context, '/en/app/obligation/wsib_registration');
   await page.fill('input[name=CompletedOn]', today);
   await page.fill('textarea[name=Note]', 'Account 1234567');
   await submit(page, 'form[action*="handler=Done"] button[type=submit]');
   await expectAlert(page);
+
+  // Legal review 2026-12-19 (A1): a program line says Complice does not provide it, offers no template, and is marked by hand.
+  for (const language of ['fr', 'en']) {
+    await page.goto(`/${language}/app/obligation/violence_program`);
+    check(await page.locator('[data-program-not-provided]').count() === 1, `the ${language} program page does not say that Complice does not provide it`);
+    check(await page.locator('main a[href*="/app/policy/"]').count() === 0, 'the program page offers a policy template');
+    check(await page.locator('form[action*="handler=Undo"]').count() === 0, 'the program is done before the owner marked it');
+  }
+  await page.fill('input[name=CompletedOn]', today);
+  await submit(page, 'form[action*="handler=Done"] button[type=submit]');
+  await expectAlert(page);
+  check(await page.locator('form[action*="handler=Undo"]').count() === 1, 'the program was not marked done');
 }, ['Sign up and set up the business']);
 
 // Roadmap #95: pick the course once, tick everyone who attended, save. The date is today and the expiry comes from the

@@ -3,7 +3,7 @@
   "slugFr": "certificat-decharge-cspaat",
   "group": "hiring",
   "order": 21,
-  "updated": "2026-12-14",
+  "updated": "2026-12-19",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
@@ -13,7 +13,7 @@
     { "en": "WSIB operational policy 14-02-04: Clearance Certificate", "fr": "Politique opérationnelle 14-02-04 de la CSPAAT : Certificat de décharge", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge" },
     { "en": "WSIB operational policy 14-02-19: Clearance Certificate in Construction", "fr": "Politique opérationnelle 14-02-19 de la CSPAAT : Certificat de décharge dans l'industrie de la construction", "url": "https://www.wsib.ca/en/operational-policy-manual/clearance-certificate-construction", "urlFr": "https://www.wsib.ca/fr/manuel-politiques-operationnelles/certificat-decharge-dans-lindustrie-construction" },
     { "en": "WSIB: Get a clearance certificate (no login)", "fr": "CSPAAT : Obtenir un certificat de décharge (sans ouverture de session)", "url": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=en", "urlFr": "https://clearances.wsib.ca/Clearances/eclearance/start?lang=fr" },
-    { "en": "Workplace Safety and Insurance Act, 1997, section 141", "fr": "Loi de 1997 sur la sécurité professionnelle et l'assurance contre les accidents du travail, article 141", "url": "https://www.ontario.ca/laws/statute/97w16", "urlFr": "https://www.ontario.ca/fr/lois/loi/97w16" }
+    { "en": "Workplace Safety and Insurance Act, 1997, sections 141 to 141.2, 151.2 and 158", "fr": "Loi de 1997 sur la sécurité professionnelle et l'assurance contre les accidents du travail, articles 141 à 141.2, 151.2 et 158", "url": "https://www.ontario.ca/laws/statute/97w16", "urlFr": "https://www.ontario.ca/fr/lois/loi/97w16" }
   ],
   "en": {
     "title": "WSIB clearance certificate: what to check when you hire a contractor in Ontario",
@@ -32,7 +32,7 @@
       "If the contractor cannot get a clearance, ask it to contact the WSIB before work starts. With a WSIB online services account, you can also keep a list of your contractors and get reminder emails."
     ],
     "notes": [
-      "In construction, starting work without a clearance is an offence for both the contractor and the business that hired it; the maximum fine under the Workplace Safety and Insurance Act is $100,000.",
+      "In construction, starting work without a clearance is an offence for both the contractor and the business that hired it. The Workplace Safety and Insurance Act, 1997 (s. 158) sets fines of up to $25,000 for an individual, who can also be sentenced to up to 6 months in prison, and up to $500,000 for a business that is not an individual.",
       "This guide is about the WSIB. Other documents, such as an electrical contractor's licence or insurance, are not covered here."
     ],
     "nextText": "Answer a few questions in the free quiz to see the other rules that may apply to your business.",
@@ -55,7 +55,7 @@
       "Si l'entreprise ne peut pas obtenir de certificat, demandez-lui de communiquer avec la CSPAAT avant le début des travaux. Avec un compte aux services en ligne de la CSPAAT, vous pouvez aussi tenir une liste de vos entreprises sous-traitantes et recevoir des courriels de rappel."
     ],
     "notes": [
-      "En construction, commencer les travaux sans certificat est une infraction pour l'entreprise sous-traitante comme pour l'entreprise qui l'a engagée; l'amende maximale prévue par la Loi sur la sécurité professionnelle et l'assurance contre les accidents du travail est de 100 000 $.",
+      "En construction, commencer les travaux sans certificat est une infraction pour l'entreprise sous-traitante comme pour l'entreprise qui l'a engagée. La Loi de 1997 sur la sécurité professionnelle et l'assurance contre les accidents du travail (art. 158) prévoit une amende maximale de 25 000 $ pour une personne physique, qui peut aussi recevoir une peine d'emprisonnement d'au plus 6 mois, et de 500 000 $ pour une entreprise qui n'est pas une personne physique.",
       "Ce guide porte sur la CSPAAT. D'autres documents, comme la licence d'une entreprise d'électricité ou une assurance, n'y sont pas traités."
     ],
     "nextText": "Répondez à quelques questions dans le questionnaire gratuit pour voir les autres règles qui peuvent s'appliquer à votre entreprise.",

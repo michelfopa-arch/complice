@@ -28,8 +28,8 @@ BEGIN
     VALUES (N'sophie@example.com', N'Sophie Tremblay', 1, 'en');
 END;
 
--- Bistro Lumière's records: most obligations done, the harassment policy due for its yearly review,
--- and three still to do (committee, pay equity, accessibility report).
+-- Bistro Lumière's records: most obligations done, the harassment policy and program due for their yearly review,
+-- and five still to do (health and safety program, violence program, committee, pay equity, accessibility report).
 EXEC sp_set_session_context @key = N'TenantId', @value = 1;
 
 IF NOT EXISTS (SELECT 1 FROM [tenant].[ObligationEvidence] WHERE [TenantId] = 1)
@@ -39,7 +39,8 @@ BEGIN
     FROM (VALUES
         ('ohs_policy',            CAST('2026-01-15' AS DATE), N'Signed by Sophie, posted by the staff room door.'),
         ('violence_policy',       CAST('2026-01-15' AS DATE), NULL),
-        ('harassment_policy',     CAST('2025-11-01' AS DATE), N'Program binder in the office.'),
+        ('harassment_policy',     CAST('2025-11-01' AS DATE), N'Posted by the staff room door.'),
+        ('harassment_program',    CAST('2025-11-01' AS DATE), N'Program binder in the office.'),
         ('ohs_poster',            CAST('2025-03-10' AS DATE), NULL),
         ('awareness_training',    CAST('2025-03-10' AS DATE), N'All staff completed the ministry e-learning. Certificates in the binder.'),
         ('first_aid',             CAST('2025-06-01' AS DATE), N'Marc and Julie certified.'),

@@ -61,7 +61,7 @@ des 3 mois, votre entreprise choisit de s'abonner ou non; sans abonnement, le co
 n'est supprimé. Ce certificat est lié au compte de votre entreprise; il ne peut pas être échangé contre de l'argent
 ni cédé à une autre entreprise. Les conditions d'utilisation, l'avis de non-responsabilité et la politique de
 confidentialité de Complice s'appliquent. Complice donne de l'information et des outils, et non des conseils
-juridiques; nous ne garantissons pas que votre entreprise est conforme.
+juridiques; nous ne garantissons pas que votre entreprise soit conforme.
 
 ### Courriel d'accompagnement
 

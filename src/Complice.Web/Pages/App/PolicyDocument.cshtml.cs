@@ -2,6 +2,7 @@ using Complice.Core.Billing;
 using Complice.Core.Email;
 using Complice.Core.Employees;
 using Complice.Core.Policies;
+using Complice.Core.Rules;
 using Complice.Core.Tenants;
 using Complice.Web.Auth;
 using Complice.Web.Localization;
@@ -30,7 +31,7 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
     SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.SignatureProofData proof, OwnPolicyFiles ownFiles,
-    IStringLocalizer<SharedResource> t) : PageModel
+    ObligationData obligations, IStringLocalizer<SharedResource> t) : PageModel
 {
     public const string RequestedKey = "SignaturesRequested";
     public const string MessageKey = "SignaturesMessage";
@@ -47,6 +48,8 @@ public class PolicyDocumentModel(
     public TemplateVersion? Version { get; private set; }
     public bool IsOutdated { get; private set; }
     public bool JustAdopted { get; private set; }
+    /// <summary>After adopting (legal review 2026-12-19, A1): the program the Act asks for besides this policy, still to do.</summary>
+    public Obligation? ProgramToDo { get; private set; }
     /// <summary>Simplify review 2026-12-16 (change 9): after a policy is adopted, the optional "How did you hear about
     /// Complice?" while the business has not answered it.</summary>
     public bool AskHeardFrom { get; private set; }
@@ -81,7 +84,12 @@ public class PolicyDocumentModel(
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         JustAdopted = TempData[PolicyModel.AdoptedKey] is true;
-        if (JustAdopted) AskHeardFrom = await business.HeardFromAsync(UserClaims.TenantId(User)!.Value, cancellationToken: cancellationToken);
+        if (JustAdopted)
+        {
+            var tenantId = UserClaims.TenantId(User)!.Value;
+            AskHeardFrom = await business.HeardFromAsync(tenantId, cancellationToken: cancellationToken);
+            ProgramToDo = PolicyPrograms.StillToDo(await obligations.ForTenantAsync(tenantId, cancellationToken: cancellationToken), Version?.ObligationCode);
+        }
         JustRequested = TempData[RequestedKey] as int?;
         Message = TempData[MessageKey] as string;
         return Page();

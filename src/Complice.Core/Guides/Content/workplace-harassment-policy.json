@@ -3,9 +3,9 @@
   "slugFr": "politique-harcelement-travail",
   "group": "policies",
   "order": 5,
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
-  "obligations": ["harassment_policy"],
+  "obligations": ["harassment_policy", "harassment_program"],
   "sources": [
     { "en": "Occupational Health and Safety Act, sections 32.0.1, 32.0.6 and 32.0.7", "fr": "Loi sur la santé et la sécurité au travail, articles 32.0.1, 32.0.6 et 32.0.7", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
     { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" }
@@ -28,7 +28,7 @@
     "notes": [
       "After an investigation, the worker who complained and the alleged harasser must each be told the results, and any corrective action, in writing."
     ],
-    "nextText": "Complice has a bilingual harassment policy and program template you fill in with a few answers. One adopted policy is free.",
+    "nextText": "Complice has a bilingual harassment policy template you fill in with a few answers. The written program is a separate document. One adopted policy is free.",
     "nextButton": "See the rule and its template"
   },
   "fr": {
@@ -49,7 +49,7 @@
     "notes": [
       "Après une enquête, la personne qui a porté plainte et la personne visée doivent chacune être informées par écrit des résultats et de toute mesure corrective."
     ],
-    "nextText": "Complice offre un modèle bilingue de politique et de programme contre le harcèlement, à remplir en quelques réponses. Une politique adoptée est gratuite.",
+    "nextText": "Complice offre un modèle bilingue de politique contre le harcèlement, à remplir en quelques réponses. Le programme écrit est un document distinct. Une politique adoptée est gratuite.",
     "nextButton": "Voir la règle et son modèle"
   }
 }

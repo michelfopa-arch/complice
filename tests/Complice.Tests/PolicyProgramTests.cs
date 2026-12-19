@@ -1,0 +1,153 @@
+using Complice.Core.Data;
+using Complice.Core.Policies;
+using Complice.Core.Rules;
+using Complice.Core.Tenants;
+using Dapper;
+
+namespace Complice.Tests;
+
+/// <summary>
+/// Legal review 2026-12-19, A1: in Ontario the policy and the program that carries it out are two obligations. Adopting
+/// a policy marks only the policy; Complice has no program template, so the owner marks the program done.
+/// </summary>
+public class PolicyProgramTests : IAsyncLifetime
+{
+    private static readonly SqlConnectionFactory Connections = new(
+        Environment.GetEnvironmentVariable("COMPLICE_TEST_DB")
+        ?? @"Server=.\SQLEXPRESS;Database=Complice;Trusted_Connection=True;TrustServerCertificate=True");
+
+    private static readonly DateOnly Today = DateOnly.FromDateTime(
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("America/Toronto")));
+
+    private static readonly string[] Programs = ["ohs_program", "violence_program", "harassment_program"];
+
+    private readonly ObligationData _obligations = new(Connections);
+    private readonly PolicyData _policies = new(Connections);
+    private readonly string _suffix = Guid.NewGuid().ToString("N");
+    private readonly List<(int UserId, int TenantId)> _made = [];
+
+    public Task InitializeAsync() => Task.CompletedTask;
+
+    public async Task DisposeAsync()
+    {
+        await using var connection = await Connections.OpenAsync();
+        foreach (var (userId, tenantId) in _made)
+            await connection.ExecuteAsync("""
+                UPDATE auth.AppUser SET TenantId = NULL WHERE UserId = @UserId;
+                EXEC sp_set_session_context N'TenantId', @TenantId;
+                DELETE FROM tenant.ActivityLog WHERE TenantId = @TenantId;
+                DELETE FROM ops.ProofChainHead WHERE TenantId = @TenantId;
+                DELETE FROM tenant.AdoptedPolicy WHERE TenantId = @TenantId;
+                DELETE FROM tenant.ObligationEvidence WHERE TenantId = @TenantId;
+                DELETE FROM tenant.TenantProfileAnswer WHERE TenantId = @TenantId;
+                DELETE FROM tenant.Tenant WHERE TenantId = @TenantId;
+                DELETE FROM auth.AppUser WHERE UserId = @UserId;
+                """, new { UserId = userId, TenantId = tenantId });
+    }
+
+    private static Dictionary<string, string> Ontario(string headcount) => new()
+    {
+        ["all_in_province"] = "yes", ["headcount"] = headcount, ["sector"] = "retail",
+        ["unionized"] = "no", ["ai_hiring"] = "no", ["vehicles_equipment"] = "no", ["subcontractors"] = "no",
+    };
+
+    private static readonly Dictionary<string, string> Quebec = new()
+    {
+        ["all_in_province"] = "yes", ["headcount"] = "n6_9", ["sector"] = "food",
+        ["unionized"] = "no", ["payroll_2m"] = "no", ["subcontractors"] = "no",
+    };
+
+    private async Task<(int UserId, int TenantId)> BusinessAsync(string jurisdiction, Dictionary<string, string> answers)
+    {
+        await using var connection = await Connections.OpenAsync();
+        var userId = await connection.QuerySingleAsync<int>("INSERT INTO auth.AppUser (Email) OUTPUT inserted.UserId VALUES (@Email)",
+            new { Email = $"program-{_made.Count}-{_suffix}@test.complice.local" });
+        var created = await new BusinessData(Connections).CreateAsync(userId, jurisdiction, "Program Test", "en", answers);
+        var made = (userId, created.User!.TenantId!.Value);
+        _made.Add(made);
+        return made;
+    }
+
+    private async Task AdoptAsync(string jurisdiction, int userId, int tenantId, string code)
+    {
+        var template = (await _policies.GetVersionAsync(jurisdiction, code))!;
+        Assert.Equal(AdoptStatus.Adopted, (await _policies.AdoptAsync(tenantId, userId, template.TemplateVersionId,
+            template.Fields.ToDictionary(f => f.FieldCode, _ => "x"), Today)).Status);
+    }
+
+    [Theory]
+    [InlineData("ohs_policy", "ohs_program", null)]
+    [InlineData("violence_policy", "violence_program", null)]
+    [InlineData("harassment_policy", "harassment_program", 12)]
+    public async Task Adopting_a_policy_leaves_its_program_to_do_until_the_owner_marks_it_done(string policy, string program, int? reviewMonths)
+    {
+        var (userId, tenantId) = await BusinessAsync("ON", Ontario("n6_9"));
+        await AdoptAsync("ON", userId, tenantId, policy);
+
+        var list = await _obligations.ForTenantAsync(tenantId);
+        Assert.Equal(policy, Assert.Single(list, o => o.IsDone).ObligationCode);
+        var line = list.Single(o => o.ObligationCode == program);
+        Assert.Equal(ObligationStatus.Missing, line.Status);
+        Assert.Equal(program, PolicyPrograms.StillToDo(list, policy)?.ObligationCode);
+        Assert.Equal(list.ToList().FindIndex(o => o.ObligationCode == policy) + 1, list.ToList().FindIndex(o => o.ObligationCode == program));
+
+        Assert.Equal(RecordEvidenceStatus.Recorded, await _obligations.RecordAsync(tenantId, userId, line.ObligationId, true, Today, "In the office."));
+        var after = await _obligations.ForTenantAsync(tenantId);
+        var done = after.Single(o => o.ObligationCode == program);
+        Assert.Equal(ObligationStatus.Done, done.Status);
+        Assert.Equal(reviewMonths, done.ReviewMonths);
+        Assert.Equal(reviewMonths is { } months ? Today.AddMonths(months).ToDateTime(TimeOnly.MinValue) : null, done.NextReviewOn);
+        Assert.Null(PolicyPrograms.StillToDo(after, policy));
+        Assert.Equal(2, after.Count(o => o.IsDone));
+    }
+
+    [Theory]
+    [InlineData("n1_5", false)]
+    [InlineData("n6_9", true)]
+    [InlineData("n10_19", true)]
+    [InlineData("n20_24", true)]
+    [InlineData("n25_49", true)]
+    [InlineData("n50_99", true)]
+    [InlineData("n100_plus", true)]
+    public async Task The_health_and_safety_program_applies_from_6_workers_and_the_others_to_everyone(string headcount, bool healthAndSafety)
+    {
+        var codes = (await _obligations.ForAnswersAsync("ON", Ontario(headcount))).Select(o => o.ObligationCode).ToHashSet();
+        Assert.Contains("violence_program", codes);
+        Assert.Contains("harassment_program", codes);
+        Assert.Equal(healthAndSafety, codes.Contains("ohs_program"));
+        Assert.Equal(healthAndSafety, codes.Contains("ohs_policy"));
+    }
+
+    [Fact]
+    public async Task The_policy_lines_no_longer_speak_of_a_program_and_the_program_lines_offer_no_template()
+    {
+        var all = await _obligations.PublicListAsync("ON");
+        foreach (var program in Programs)
+        {
+            var line = all.Single(o => o.ObligationCode == program);
+            Assert.True(PolicyPrograms.IsProgram(program));
+            Assert.Empty(line.Templates);
+            Assert.Contains("program", line.TitleEn);
+            Assert.Contains("rogramme", line.TitleFr);
+
+            var policy = all.Single(o => o.ObligationCode == program.Replace("_program", "_policy"));
+            Assert.NotEmpty(policy.Templates);
+            Assert.Equal(12, policy.ReviewMonths);
+            Assert.All(new[] { policy.TitleEn, policy.SummaryEn, policy.TitleFr, policy.SummaryFr },
+                text => Assert.DoesNotContain("program", text, StringComparison.OrdinalIgnoreCase));
+            Assert.Equal(policy.Sources.Select(s => s.UrlEn), line.Sources.Select(s => s.UrlEn));
+        }
+    }
+
+    [Fact]
+    public async Task Quebec_has_no_such_line()
+    {
+        Assert.DoesNotContain(await _obligations.PublicListAsync("QC"), o => PolicyPrograms.IsProgram(o.ObligationCode));
+
+        var (userId, tenantId) = await BusinessAsync("QC", Quebec);
+        await AdoptAsync("QC", userId, tenantId, "harassment_policy");
+        var list = await _obligations.ForTenantAsync(tenantId);
+        Assert.True(list.Single(o => o.ObligationCode == "harassment_policy").IsDone);
+        Assert.Null(PolicyPrograms.StillToDo(list, "harassment_policy"));
+    }
+}

@@ -6,7 +6,7 @@
   "order": 30,
   "updated": "2026-12-18",
   "next": { "page": "/Account/SignIn" },
-  "obligations": ["harassment_policy", "violence_policy", "ohs_policy"],
+  "obligations": ["harassment_policy", "harassment_program", "violence_policy", "violence_program", "ohs_policy"],
   "sources": [
     { "en": "Occupational Health and Safety Act, sections 25, 32.0.1, 32.0.5 and 32.0.8", "fr": "Loi sur la santé et la sécurité au travail, articles 25, 32.0.1, 32.0.5 et 32.0.8", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
     { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : Code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment", "urlFr": "https://www.ontario.ca/fr/page/code-de-pratique-sur-le-harcelement-au-travail" },

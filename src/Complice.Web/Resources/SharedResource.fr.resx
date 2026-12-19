@@ -1426,7 +1426,7 @@
     <value>Vérifier une autre offre</value>
   </data>
   <data name="HomeJobCheck" xml:space="preserve">
-    <value>Nouveau : vérifiez gratuitement votre offre d&apos;emploi selon les règles ontariennes de 2026.</value>
+    <value>Nouveau : comparez gratuitement votre offre d&apos;emploi aux règles ontariennes de 2026.</value>
   </data>
   <data name="JobCheckFromObligation" xml:space="preserve">
     <value>Vérifier une offre d&apos;emploi</value>
@@ -4635,7 +4635,7 @@
     <value>Y a-t-il un risque de préjudice sérieux?</value>
   </data>
   <data name="IncidentSeriousRiskHint" xml:space="preserve">
-    <value>Pensez à la sensibilité des renseignements, à ce qu'on pourrait en faire et à la probabilité d'une mauvaise utilisation.</value>
+    <value>Pensez à la sensibilité des renseignements, à ce qu'on pourrait en faire et à la probabilité d'une mauvaise utilisation. Inscrivez les raisons de votre réponse sous « Mesures prises » : le registre doit les contenir.</value>
   </data>
   <data name="IncidentRiskUnknown" xml:space="preserve">
     <value>Pas encore évalué</value>
@@ -8269,5 +8269,14 @@
   </data>
   <data name="BillingTestBusiness" xml:space="preserve">
     <value>Ceci est une entreprise d&apos;essai. Elle n&apos;est jamais facturée.</value>
+  </data>
+  <data name="PolicyProgramNote" xml:space="preserve">
+    <value>La Loi demande aussi un programme pour appliquer cette politique. Complice ne le fournit pas : cette ligne reste à faire dans votre liste jusqu'à ce que vous la marquiez comme faite :</value>
+  </data>
+  <data name="ProgramNotProvided" xml:space="preserve">
+    <value>Complice ne fournit pas ce programme, et l'adoption d'une politique n'en tient pas lieu. Quand votre entreprise a son programme, marquez cette ligne comme faite ci-dessous.</value>
+  </data>
+  <data name="ProgramNotProvidedPublic" xml:space="preserve">
+    <value>Complice ne fournit pas ce programme : c'est un document distinct de la politique.</value>
   </data>
 </root>

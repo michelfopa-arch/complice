@@ -4,16 +4,17 @@
   "slugFr": "equite-salariale-quebec",
   "group": "pay",
   "order": 6,
-  "updated": "2026-12-13",
+  "updated": "2026-12-19",
   "next": { "page": "/Obligations/Detail", "slug": "pay-equity" },
   "obligations": ["pay_equity"],
   "sources": [
     { "en": "Pay Equity Act", "fr": "Loi sur l'équité salariale", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/E-12.001", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-12.001" },
-    { "en": "CNESST: Your right to pay equity", "fr": "CNESST : Votre droit à l'équité salariale", "url": "https://www.cnesst.gouv.qc.ca/fr/equite-salariale/votre-droit-lequite-salariale" }
+    { "en": "CNESST: Your right to pay equity", "fr": "CNESST : Votre droit à l'équité salariale", "url": "https://www.cnesst.gouv.qc.ca/fr/equite-salariale/votre-droit-lequite-salariale" },
+    { "en": "CNESST: Employer's pay equity statement (DEMES)", "fr": "CNESST : Déclaration de l'employeur en matière d'équité salariale (DEMES)", "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/declaration-employeur-en-matiere-equite-salariale" }
   ],
   "en": {
     "title": "Pay equity in Québec: does it apply to my business?",
-    "description": "A Québec business with an average of 10 or more employees must do a pay equity exercise, post its results, check it every 5 years and file a yearly statement with the CNESST.",
+    "description": "A Québec business with an average of 10 or more employees must do a pay equity exercise, post its results, check it every 5 years and file a pay equity statement (DEMES) with the CNESST when it is due.",
     "answer": "Yes, if your business has an average of 10 or more employees. You must make sure that jobs held mostly by women are paid as well as jobs of equal value held mostly by men, post the results, and evaluate pay equity again every 5 years.",
     "who": [
       "Québec businesses with an average of 10 or more employees in a year.",
@@ -23,15 +24,15 @@
       "Identify the jobs held mostly by women and those held mostly by men.",
       "Compare their value and their pay, and correct the pay of the jobs held mostly by women where needed.",
       "Post the results for 60 days where employees can see them.",
-      "Evaluate pay equity again every 5 years, post the results, and file the employer's pay equity statement (DEMES) with the CNESST each year.",
+      "Evaluate pay equity again every 5 years and post the results. If you must file the employer's pay equity statement (DEMES), send it to the CNESST within 6 months after the end of your financial year: every year until you attest that the initial exercise is done, then again when each 5-year evaluation is due.",
       "Keep the documents for 6 years."
     ],
-    "nextText": "Complice reminds you of the 5-year evaluation and of the yearly statement.",
+    "nextText": "Complice reminds you of the 5-year evaluation.",
     "nextButton": "See the rule"
   },
   "fr": {
     "title": "Équité salariale au Québec : mon entreprise est-elle visée?",
-    "description": "Une entreprise québécoise qui compte en moyenne 10 personnes salariées ou plus doit faire l'exercice d'équité salariale, en afficher les résultats, l'évaluer tous les 5 ans et produire une déclaration annuelle.",
+    "description": "Une entreprise québécoise qui compte en moyenne 10 personnes salariées ou plus doit faire l'exercice d'équité salariale, en afficher les résultats, l'évaluer tous les 5 ans et produire une déclaration (DEMES) à la CNESST aux moments prévus.",
     "answer": "Oui, si votre entreprise compte en moyenne 10 personnes salariées ou plus. Vous devez vous assurer que les emplois à prédominance féminine sont payés autant que les emplois de même valeur à prédominance masculine, afficher les résultats et évaluer de nouveau l'équité tous les 5 ans.",
     "who": [
       "Les entreprises québécoises qui comptent en moyenne 10 personnes salariées ou plus pendant une année.",
@@ -41,10 +42,10 @@
       "Repérez les emplois à prédominance féminine et ceux à prédominance masculine.",
       "Comparez leur valeur et leur salaire, et corrigez au besoin le salaire des emplois à prédominance féminine.",
       "Affichez les résultats pendant 60 jours là où le personnel peut les voir.",
-      "Évaluez le maintien de l'équité tous les 5 ans, affichez-en les résultats et produisez chaque année la Déclaration de l'employeur en matière d'équité salariale (DEMES) auprès de la CNESST.",
+      "Évaluez le maintien de l'équité tous les 5 ans et affichez-en les résultats. Si vous devez produire la Déclaration de l'employeur en matière d'équité salariale (DEMES), transmettez-la à la CNESST dans les 6 mois suivant la fin de votre année financière : chaque année jusqu'à ce que vous attestiez avoir réalisé l'exercice initial, puis de nouveau au moment de chaque évaluation du maintien.",
       "Conservez les documents pendant 6 ans."
     ],
-    "nextText": "Complice vous rappelle l'évaluation aux 5 ans et la déclaration annuelle.",
+    "nextText": "Complice vous rappelle l'évaluation aux 5 ans.",
     "nextButton": "Voir la règle"
   }
 }

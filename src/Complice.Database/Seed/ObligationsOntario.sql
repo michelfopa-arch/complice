@@ -4,6 +4,11 @@
 --
 -- A law change: give the current row an EffectiveTo, add a row with the same code and a new EffectiveFrom.
 -- Never change the meaning of a row that businesses may have relied on.
+--
+-- Policy and program are two lines (legal review 2026-12-19, A1; OHSA 25(2)(j), 32.0.1 to 32.0.3, 32.0.6, 32.0.7(1)(c)):
+-- adopting a policy in Complice marks only the policy. The programs have no template: the owner marks them done.
+-- Only the harassment program has a yearly review in the Act; the violence risks are reassessed "as often as is necessary".
+-- Done in place, without a new version, before the first customers: an earlier record stays on the policy line.
 
 DECLARE @Obligation TABLE
 (
@@ -17,18 +22,33 @@ INSERT INTO @Obligation ([Code], [Category], [SortOrder], [EffectiveFrom], [Effe
 ('ohs_policy', 'policy', 10, '2000-01-01', NULL, 12,
     N'Written health and safety policy',
     N'Politique écrite de santé et de sécurité au travail',
-    N'With more than 5 workers regularly employed, write a health and safety policy, post it in the workplace, review it at least once a year and keep a program to carry it out.',
-    N'Si vous employez régulièrement plus de 5 travailleuses et travailleurs, rédigez une politique de santé et de sécurité, affichez-la au travail, révisez-la au moins une fois par année et maintenez un programme pour l''appliquer.'),
+    N'With more than 5 workers regularly employed, write a health and safety policy, post it in the workplace and review it at least once a year.',
+    N'Si vous employez régulièrement plus de 5 travailleuses et travailleurs, rédigez une politique de santé et de sécurité, affichez-la au travail et révisez-la au moins une fois par année.'),
+('ohs_program', 'safety', 12, '2000-01-01', NULL, NULL,
+    N'Health and safety program',
+    N'Programme de santé et de sécurité au travail',
+    N'With more than 5 workers regularly employed, develop and maintain a program to carry out your health and safety policy.',
+    N'Si vous employez régulièrement plus de 5 travailleuses et travailleurs, élaborez et maintenez un programme pour appliquer votre politique de santé et de sécurité au travail.'),
 ('violence_policy', 'policy', 20, '2010-06-15', NULL, 12,
-    N'Workplace violence policy and program',
-    N'Politique et programme sur la violence au travail',
-    N'Have a workplace violence policy, assess the risks of violence and keep a program to carry out the policy. Review the policy at least once a year. With more than 5 workers, the policy must be written and posted.',
-    N'Ayez une politique sur la violence au travail, évaluez les risques de violence et maintenez un programme pour appliquer la politique. Révisez la politique au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+    N'Workplace violence policy',
+    N'Politique sur la violence au travail',
+    N'Have a workplace violence policy and review it at least once a year. With more than 5 workers, the policy must be written and posted.',
+    N'Ayez une politique sur la violence au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+('violence_program', 'safety', 22, '2010-06-15', NULL, NULL,
+    N'Workplace violence risk assessment and program',
+    N'Évaluation des risques et programme sur la violence au travail',
+    N'Assess the risks of workplace violence, and develop and maintain a program to carry out your violence policy: how the risks found are controlled, how to get help right away, how workers report incidents, and how you investigate and deal with them. Assess the risks again as often as necessary.',
+    N'Évaluez les risques de violence au travail, puis élaborez et maintenez un programme pour appliquer votre politique sur la violence : comment les risques relevés sont contrôlés, comment obtenir une aide immédiate, comment le personnel signale les incidents et comment vous enquêtez sur ceux-ci et y faites face. Réévaluez les risques aussi souvent que nécessaire.'),
 ('harassment_policy', 'policy', 30, '2010-06-15', NULL, 12,
-    N'Workplace harassment policy and written program',
-    N'Politique et programme écrit sur le harcèlement au travail',
-    N'Have a workplace harassment policy and a written program that explains how workers report harassment and how complaints are investigated. Review both at least once a year. With more than 5 workers, the policy must be written and posted.',
-    N'Ayez une politique sur le harcèlement au travail et un programme écrit qui explique comment le personnel signale le harcèlement et comment les plaintes font l''objet d''une enquête. Révisez-les au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+    N'Workplace harassment policy',
+    N'Politique sur le harcèlement au travail',
+    N'Have a workplace harassment policy and review it at least once a year. With more than 5 workers, the policy must be written and posted.',
+    N'Ayez une politique sur le harcèlement au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+('harassment_program', 'safety', 32, '2010-06-15', NULL, 12,
+    N'Written workplace harassment program',
+    N'Programme écrit sur le harcèlement au travail',
+    N'Develop and maintain a written program to carry out your harassment policy, in consultation with the committee or the health and safety representative, if any: how workers report harassment, including when the employer or supervisor is the alleged harasser, how complaints are investigated and dealt with, how information stays confidential and how the people involved are told the results. Review it at least once a year.',
+    N'Élaborez et maintenez un programme écrit pour appliquer votre politique sur le harcèlement, en consultation avec le comité ou la personne déléguée à la santé et à la sécurité, s''il y en a : comment le personnel signale le harcèlement, y compris quand l''employeur ou la personne qui supervise est en cause, comment les plaintes font l''objet d''une enquête et sont traitées, comment les renseignements restent confidentiels et comment les personnes concernées sont informées des résultats. Révisez-le au moins une fois par année.'),
 ('ohs_poster', 'posting', 40, '2000-01-01', NULL, NULL,
     N'Health and safety poster',
     N'Affiche sur la santé et la sécurité',
@@ -143,7 +163,7 @@ INSERT INTO @Band VALUES
 DECLARE @Condition TABLE ([Code] VARCHAR(60), [QuestionCode] VARCHAR(40), [OptionCode] VARCHAR(40));
 INSERT INTO @Condition ([Code], [QuestionCode], [OptionCode])
 SELECT r.[Code], 'headcount', b.[OptionCode]
-FROM (VALUES ('ohs_policy', '6+'), ('hs_representative', '6-19'), ('jhsc', '20+'), ('pay_equity', '10+'),
+FROM (VALUES ('ohs_policy', '6+'), ('ohs_program', '6+'), ('hs_representative', '6-19'), ('jhsc', '20+'), ('pay_equity', '10+'),
              ('aoda_report', '20+'), ('disconnect_policy', '25+'), ('monitoring_policy', '25+'),
              ('new_hire_info', '25+'), ('job_postings', '25+'), ('ai_disclosure', '25+')) AS r ([Code], [Band])
 JOIN @Band b ON b.[Band] = r.[Band];
@@ -171,10 +191,16 @@ DECLARE @Aoda NVARCHAR(500) = N'https://www.ontario.ca/page/accessibility-rules-
 INSERT INTO @Source VALUES
     ('ohs_policy', 1, N'Occupational Health and Safety Act, clause 25(2)(j)', N'Loi sur la santé et la sécurité au travail, alinéa 25(2)j)', @Ohsa, @OhsaFr),
     ('ohs_policy', 2, N'Ontario: Posters required in the workplace', N'Ontario : affiches obligatoires au travail', N'https://www.ontario.ca/page/posters-required-workplace', NULL),
+    ('ohs_program', 1, N'Occupational Health and Safety Act, clause 25(2)(j)', N'Loi sur la santé et la sécurité au travail, alinéa 25(2)j)', @Ohsa, @OhsaFr),
+    ('ohs_program', 2, N'Ontario: Posters required in the workplace', N'Ontario : affiches obligatoires au travail', N'https://www.ontario.ca/page/posters-required-workplace', NULL),
     ('violence_policy', 1, N'Occupational Health and Safety Act, sections 32.0.1 to 32.0.5', N'Loi sur la santé et la sécurité au travail, articles 32.0.1 à 32.0.5', @Ohsa, @OhsaFr),
     ('violence_policy', 2, N'Ontario: Understand the law on workplace violence and harassment', N'Ontario : comprendre la loi sur la violence et le harcèlement au travail', N'https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment', NULL),
+    ('violence_program', 1, N'Occupational Health and Safety Act, sections 32.0.1 to 32.0.5', N'Loi sur la santé et la sécurité au travail, articles 32.0.1 à 32.0.5', @Ohsa, @OhsaFr),
+    ('violence_program', 2, N'Ontario: Understand the law on workplace violence and harassment', N'Ontario : comprendre la loi sur la violence et le harcèlement au travail', N'https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment', NULL),
     ('harassment_policy', 1, N'Occupational Health and Safety Act, sections 32.0.1, 32.0.6 and 32.0.7', N'Loi sur la santé et la sécurité au travail, articles 32.0.1, 32.0.6 et 32.0.7', @Ohsa, @OhsaFr),
     ('harassment_policy', 2, N'Ontario: Code of practice to address workplace harassment', N'Ontario : code de pratique sur le harcèlement au travail', N'https://www.ontario.ca/page/code-practice-address-workplace-harassment', NULL),
+    ('harassment_program', 1, N'Occupational Health and Safety Act, sections 32.0.1, 32.0.6 and 32.0.7', N'Loi sur la santé et la sécurité au travail, articles 32.0.1, 32.0.6 et 32.0.7', @Ohsa, @OhsaFr),
+    ('harassment_program', 2, N'Ontario: Code of practice to address workplace harassment', N'Ontario : code de pratique sur le harcèlement au travail', N'https://www.ontario.ca/page/code-practice-address-workplace-harassment', NULL),
     ('ohs_poster', 1, N'Ontario: Posters required in the workplace', N'Ontario : affiches obligatoires au travail', N'https://www.ontario.ca/page/posters-required-workplace', NULL),
     ('awareness_training', 1, N'O. Reg. 297/13: Occupational Health and Safety Awareness and Training', N'Règl. de l''Ont. 297/13 : sensibilisation et formation en matière de santé et de sécurité au travail', @Reg297, @Reg297Fr),
     ('awareness_training', 2, N'Ontario: Guide to basic awareness training requirements', N'Ontario : guide sur la formation de base de sensibilisation', N'https://www.ontario.ca/document/guide-occupational-health-and-safety-act-requirements-basic-awareness-training', NULL),

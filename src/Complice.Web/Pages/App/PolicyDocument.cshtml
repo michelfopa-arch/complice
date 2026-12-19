@@ -16,6 +16,11 @@
         @* QT-05: the next step, as the main button, above the text. *@
         <div class="alert alert-success" id="adopted" data-just-adopted>
             <p class="mb-2">@T["PolicyAdoptedMessage"] @T["PostReminder"]</p>
+            @if (Model.ProgramToDo is { } program)
+            {
+                <p class="mb-2" data-program-to-do="@program.ObligationCode">@T["PolicyProgramNote"]
+                    <a asp-page="/App/Obligation" asp-route-culture="@culture" asp-route-code="@program.ObligationCode" class="alert-link">@program.Title(culture)</a></p>
+            }
             @if (Model.Signatures.Count == 0)
             {
                 @* Quality loop round 2 (UI): the first person is added here, without opening the staff page first; the
