@@ -34,13 +34,18 @@
       "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/declaration-salaires-en-retard"
     },
     {
-      "en": "CNESST: Amounts used to calculate periodic payments, 2026 maximum (in French)",
-      "fr": "CNESST : Montants servant au calcul du versement, maximum de 2026",
-      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/versements-periodiques/calcul-versement/montants-servant-au-calcul"
+      "en": "CNESST: Penalties and interest (PDF, in French)",
+      "fr": "CNESST : Pénalités et intérêts (PDF)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/penalites-et-interets_0.pdf"
     },
     {
-      "en": "Act respecting industrial accidents and occupational diseases, sections 18, 291 and 319",
-      "fr": "Loi sur les accidents du travail et les maladies professionnelles, articles 18, 291 et 319",
+      "en": "CNESST: Guide to the 2026 statement of wages (PDF, in French)",
+      "fr": "CNESST : Guide, Déclaration des salaires 2026 (PDF)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/guide-declaration-salaires-2026.pdf"
+    },
+    {
+      "en": "Act respecting industrial accidents and occupational diseases, sections 2, 18, 291 and 319",
+      "fr": "Loi sur les accidents du travail et les maladies professionnelles, articles 2, 18, 291 et 319",
       "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/A-3.001",
       "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-3.001"
     }
@@ -55,14 +60,14 @@
     ],
     "steps": [
       "Gather the RL-1 slips, the list of self-employed people you hired and the detail of any other pay. Keep these documents for 6 years: the CNESST may check them.",
-      "Line 1: the total of box A of all the RL-1 slips. Line 2: self-employed people considered workers. Line 4: other amounts to include, such as wages that are not in box A.",
-      "Then take off what is not insurable. Line 5: the pay of the officers of a company, if it is in line 1, even if they asked for no personal protection. Line 6: other amounts to exclude. Line 7: the part of each person's pay above the yearly maximum ($103,000 for 2026).",
-      "Line 8 is the total. If the CNESST placed your activities in more than one classification unit, or if you took over another employer's activities or workers during the year, you also split that total on the lines 9.",
+      "Line 1: the total of box A of all the RL-1 slips. Line 2: self-employed people considered workers, only the labour part of what you paid them. Line 3: volunteers, only if you asked the CNESST to protect them. Line 4: other amounts to include, such as wages that are not in box A.",
+      "Then take off what is not insurable. Line 5: the pay of the company's officers (board members who also manage the company, such as the president or the secretary), if it is in line 1, even if they asked for no personal protection. Line 6: other amounts to exclude. Line 7: the part of each person's pay above the yearly maximum ($103,000 for 2026; in construction and residential renovation, a weekly maximum may apply).",
+      "Line 8 is the total. If the CNESST placed your activities in more than one classification unit, if you have more than one experience file for the same unit, or if you took over another employer's activities or workers during the year, you also split that total on the lines 9.",
       "Send it online, from MonEspace CNESST or with the access codes received by mail. You can have someone outside the business, such as an accountant, fill it in. For a paper form, call 1 844 838-0808."
     ],
     "notes": [
-      "Late: the penalty is the lower of $25 a day or 5% of the yearly assessment, with a minimum of $25. Interest is added if your periodic payments were less than your assessment.",
-      "An officer whose pay is taken off at line 5 is not covered as a worker for that role. The Act lets them ask the CNESST for personal protection (section 18).",
+      "Late: the Act sets a penalty of $25 a day, up to $2,500 (section 319). The CNESST currently charges the lower of $25 a day or 5% of the yearly assessment, with a minimum of $25 and a maximum of $2,500. Interest is added if your periodic payments were less than your assessment.",
+      "An officer is not covered as a worker, whatever work they do for the company (section 2): for example, an owner who is the president and also works on job sites. The Act lets them ask the CNESST for personal protection (section 18).",
       "On December 19, 2026, the CNESST said that its online service was closed for an update until January 11, 2027."
     ],
     "nextText": "Not registered yet? See the CNESST registration rule and its deadlines.",
@@ -78,14 +83,14 @@
     ],
     "steps": [
       "Rassemblez les relevés 1, la liste des personnes à leur compte dont vous avez retenu les services et le détail de toute autre rémunération. Conservez ces documents pendant 6 ans : la CNESST peut les vérifier.",
-      "Ligne 1 : le total de la case A de tous les relevés 1. Ligne 2 : les personnes à leur compte considérées comme faisant partie du personnel. Ligne 4 : les autres montants à inclure, par exemple un salaire qui ne figure pas à la case A.",
-      "Retirez ensuite ce qui n'est pas assurable. Ligne 5 : la rémunération des personnes qui dirigent une société, si elle figure à la ligne 1, même sans demande de protection personnelle. Ligne 6 : les autres montants à exclure. Ligne 7 : la partie de la rémunération de chaque personne qui dépasse le maximum annuel (103 000 $ pour 2026).",
-      "La ligne 8 donne le total. Si la CNESST a classé vos activités dans plus d'une unité de classification, ou si vous avez repris les activités ou le personnel d'un autre employeur durant l'année, vous répartissez aussi ce total aux lignes 9.",
+      "Ligne 1 : le total de la case A de tous les relevés 1. Ligne 2 : les personnes à leur compte considérées comme faisant partie du personnel, seulement pour la part de main-d'œuvre des sommes versées. Ligne 3 : les bénévoles, seulement si vous avez demandé leur protection. Ligne 4 : les autres montants à inclure, par exemple un salaire qui ne figure pas à la case A.",
+      "Retirez ensuite ce qui n'est pas assurable. Ligne 5 : la rémunération des dirigeantes et dirigeants d'une personne morale, comme une compagnie (membres du conseil d'administration qui exercent aussi une fonction de direction, par exemple la présidence ou le secrétariat), si elle figure à la ligne 1, même sans demande de protection personnelle. Ligne 6 : les autres montants à exclure. Ligne 7 : la partie de la rémunération de chaque personne qui dépasse le maximum annuel (103 000 $ pour 2026; en construction et en rénovation résidentielle, un maximum hebdomadaire peut s'appliquer).",
+      "La ligne 8 donne le total. Si la CNESST a classé vos activités dans plus d'une unité de classification, si vous avez plus d'un dossier d'expérience pour une même unité, ou si vous avez repris les activités ou le personnel d'un autre employeur durant l'année, vous répartissez aussi ce total aux lignes 9.",
       "Transmettez-la en ligne, à partir de MonEspace CNESST ou avec les codes d'accès reçus par la poste. Vous pouvez la faire remplir par une personne de l'extérieur, par exemple en comptabilité. Pour un formulaire papier, appelez au 1 844 838-0808."
     ],
     "notes": [
-      "En retard : la pénalité est le moins élevé de ces montants : 25 $ par jour ou 5 % de la cotisation annuelle, avec un minimum de 25 $. Des intérêts s'ajoutent si vos versements périodiques sont inférieurs à votre cotisation.",
-      "Une personne qui dirige la société et dont la rémunération est retirée à la ligne 5 n'est pas protégée à titre de membre du personnel pour ce rôle. La Loi lui permet de demander une protection personnelle à la CNESST (article 18).",
+      "En retard : la Loi prévoit une pénalité de 25 $ par jour, jusqu'à 2 500 $ (article 319). La CNESST retient actuellement le moins élevé de ces montants : 25 $ par jour ou 5 % de la cotisation annuelle, avec un minimum de 25 $ et un maximum de 2 500 $. Des intérêts s'ajoutent si vos versements périodiques sont inférieurs à votre cotisation.",
+      "Une dirigeante ou un dirigeant n'a pas la protection accordée au personnel, quel que soit le travail exécuté pour l'entreprise (article 2) : par exemple, une personne propriétaire qui assure la présidence et travaille aussi sur les chantiers. La Loi lui permet de demander une protection personnelle à la CNESST (article 18).",
       "Le 19 décembre 2026, la CNESST indiquait que son service en ligne était fermé pour une mise à jour jusqu'au 11 janvier 2027."
     ],
     "nextText": "Pas encore d'inscription? Consultez la règle sur l'inscription à la CNESST et ses délais.",

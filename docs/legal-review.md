@@ -16,6 +16,14 @@ LSST ss. 51, 59, 61.2 (French, LégisQuébec) and the CNESST onboarding guide DC
 that gives less than the Act is void" applies s. 93 (« disposition d'une convention ») to a handbook rule, relying on the wide
 definition of « convention » in s. 1(4) (« toute autre entente relative à des conditions de travail »).
 
+**Checked by the legal checker before publishing (same evening), all corrections applied.** Officers are excluded whatever work they do
+(AIAOD s. 2); s. 319 and the CNESST's lower penalty agree (its « Pénalités et intérêts » calls it a measure it can withdraw: check
+yearly); line 2 is the labour part only; handbook step 3 now uses the Act's own words, since no official text says whether a rule
+written by the employer alone is an « entente » (open). Ontario templates 2026.5: match the Act in both languages.
+**Left for the next version of the Ontario health and safety policy (low):** "This policy is posted in the workplace" is a fact, the
+Act makes it a duty (s. 25(2)(k)): "will be posted" / « sera affichée ».
+**Still for January:** remove the note on the online service in the statement of wages guide.
+
 ## 2026-12-19 evening: guide batch 8 checked, Québec harassment template closed
 
 Legal checker (independent reading), then applied by the Director the same evening. LégisQuébec answered from laptop 2 ("à jour
