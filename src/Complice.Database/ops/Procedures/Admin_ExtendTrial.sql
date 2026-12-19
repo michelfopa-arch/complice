@@ -2,7 +2,7 @@
 -- The new end counts from the current end, or from now when the trial is already over (the business is back on its
 -- trial at once). Records who did it in ops.TrialExtension, the admin page's activity, and lets the "trial ending"
 -- email go again before the new end. Returns the new TrialEndsUtc.
--- Errors: 50110 BAD_DAYS (1 to 90), 50111 BUSINESS_NOT_FOUND (also a closed business), 50112 ALREADY_PAID.
+-- Errors: 50110 BAD_DAYS (1 to 90), 50111 BUSINESS_NOT_FOUND (also a closed or a test business), 50112 ALREADY_PAID.
 CREATE PROCEDURE [ops].[Admin_ExtendTrial]
     @TenantId      INT,
     @Days          INT,
@@ -23,7 +23,7 @@ BEGIN
     SELECT @Access = a.[Access], @EndsUtc = a.[TrialEndsUtc]
     FROM [tenant].[Tenant] t WITH (UPDLOCK, HOLDLOCK)
     CROSS APPLY [billing].[fn_Access](t.[TenantId], @Now) a
-    WHERE t.[TenantId] = @TenantId
+    WHERE t.[TenantId] = @TenantId AND t.[IsTest] = 0
       AND NOT EXISTS (SELECT 1 FROM [ops].[TenantClosure] c WHERE c.[TenantId] = t.[TenantId]);
 
     IF @Access IS NULL

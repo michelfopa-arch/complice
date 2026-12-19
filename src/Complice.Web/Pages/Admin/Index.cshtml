@@ -203,6 +203,36 @@
     }
 </section>
 
+@if (Model.Test is { } test)
+{
+    <section class="mb-5" id="test-business">
+        <h2 class="h5">@T["AdminTestTitle"]</h2>
+        <p class="small text-muted">@T["AdminTestHelp", Model.TestOwner!]</p>
+        @if (test.OwnerElsewhere)
+        {
+            <p class="small text-danger mb-0" data-test-elsewhere>@T["AdminTestOwnerElsewhere"]</p>
+        }
+        else
+        {
+            @if (test.TenantId is not null)
+            {
+                <p class="small mb-2" data-test-current><span class="fw-semibold">@test.LegalName</span> · @T["AdminTestState", When(test.CreatedUtc!.Value), test.Employees]</p>
+            }
+            <form method="post" asp-page-handler="TestBusiness" asp-route-culture="@culture">
+                @if (test.TenantId is { } shown)
+                {
+                    <input type="hidden" name="shown" value="@shown" />
+                    <div class="form-check mb-2 small">
+                        <input class="form-check-input" type="checkbox" name="confirm" value="true" id="test-confirm" required />
+                        <label class="form-check-label" for="test-confirm">@T["AdminTestConfirm"]</label>
+                    </div>
+                }
+                <button type="submit" class="btn btn-sm btn-outline-secondary">@T[test.TenantId is null ? "AdminTestCreate" : "AdminTestReset"]</button>
+            </form>
+        }
+    </section>
+}
+
 <section class="mb-5" id="activity">
     <h2 class="h5">@T["AdminActivityTitle"]</h2>
     @if (Model.Activity.Count == 0)

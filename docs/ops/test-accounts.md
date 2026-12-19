@@ -25,15 +25,26 @@ ignored by the mailbox, but Complice treats each one as a different email).
 The owner's earlier Ontario account (personal Gmail) can stay as it is, but the two support+test addresses are the
 official test businesses: same inbox, same setup, one per province.
 
-## Steps
+## The two ready-made businesses (roadmap #116)
 
-1. On the province's site, start a free trial with the test address. Read the sign-in code in the support@ inbox.
-2. Accept the terms and set up the business as a customer would (use an obviously fake business name, for example
-   "Test QC Inc.").
-3. Add test employees with the `+emp` addresses and send them policies; open the links from the support@ inbox, ideally
-   on a phone.
-4. Tell the Director the test businesses exist. The Director keeps their trials open from the admin page
-   (`Admin_ExtendTrial`, up to 90 days at a time), so they never expire.
+| Business | Sign-in email | Site | Language |
+|---|---|---|---|
+| Boulangerie Essai inc. | support+test-qc@complicequebec.ca | complicequebec.ca | French |
+| Test Hardware Ltd. | support+test-on@compliceontario.ca | compliceontario.ca | English |
+
+There is no password: sign in with the code sent to the support@ inbox.
+
+Each one holds 3 adopted policies, 4 invented staff (one signed by link, one signed on paper, two still to sign), key
+people, a first aid certificate that ends in 25 days, a poster and a subcontractor whose document ends in 20 days.
+
+- **Create or reset:** admin page of the province's own site, section "Test business". A reset deletes everything in the
+  test business and makes it again; sign in again afterwards. It can never touch an ordinary business.
+- **Do not sign up with these two addresses** before the business is created: an address that already owns an ordinary
+  business is refused until that business is closed.
+- **The employee side:** the invented staff get no email. Open their signing links from the Signatures page.
+- A test business stays on its trial, is never billed, gets no reminders and is left out of every count.
+
+The `+emp` and `+sub1` addresses above are only for testing real emails, from an ordinary business.
 
 If a sign-in code does not arrive within about 2 minutes, plus addressing may be turned off for the mailbox: tell the
 Director, who gives the steps to turn it on in the Microsoft 365 admin center.

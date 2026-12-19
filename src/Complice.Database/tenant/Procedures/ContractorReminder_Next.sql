@@ -1,5 +1,6 @@
 -- What one business's subcontractor reminder says (roadmap #101), on a connection for that tenant.
--- Result 1: the business (no row when it is archived): JurisdictionCode, LegalName, PreferredCulture, RemindersEnabled.
+-- Result 1: the business (no row when it is archived): JurisdictionCode, LegalName, PreferredCulture, RemindersEnabled
+--           (0 for a test business, roadmap #116: nothing is emailed).
 -- Result 2: the documents due, with Notice: 'expiring' (expiring within 14 days and not yet expired, reminder not
 --           recorded) or 'expired' (expired today or up to 2 days ago, final notice not recorded). Only the latest
 --           document of its kind (of its name for 'other') for a listed subcontractor: a newer one recorded in the
@@ -12,7 +13,8 @@ BEGIN
     SET NOCOUNT ON;
     SET @Today = COALESCE(@Today, [rules].[fn_Today]());
 
-    SELECT [JurisdictionCode], [LegalName], [PreferredCulture], [RemindersEnabled]
+    SELECT [JurisdictionCode], [LegalName], [PreferredCulture],
+           CASE WHEN [IsTest] = 1 THEN CAST(0 AS BIT) ELSE [RemindersEnabled] END AS [RemindersEnabled]
     FROM [tenant].[Tenant]
     WHERE [TenantId] = @TenantId AND [IsArchived] = 0;
 

@@ -5504,6 +5504,21 @@
   <data name="PilotBannerLink" xml:space="preserve">
     <value>Proposer votre entreprise</value>
   </data>
+  <data name="DeployBannerText" xml:space="preserve">
+    <value>Mise à jour en cours : le site sera indisponible environ une minute.</value>
+  </data>
+  <data name="DeployFormNotSent" xml:space="preserve">
+    <value>Le site ne répond pas en ce moment; rien n&apos;a été envoyé. Ce que vous avez saisi est toujours là : restez sur cette page et réessayez dans environ une minute.</value>
+  </data>
+  <data name="DeployFormSiteBack" xml:space="preserve">
+    <value>Le site est de retour. Ce que vous avez saisi est toujours là : vous pouvez l&apos;envoyer maintenant.</value>
+  </data>
+  <data name="DeployFormRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="DeployFormClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
   <data name="PilotBannerClose" xml:space="preserve">
     <value>Fermer le message du programme pilote</value>
   </data>
@@ -8215,5 +8230,44 @@
   </data>
   <data name="SamePersonAsAbove" xml:space="preserve">
     <value>Même personne que ci-dessus</value>
+  </data>
+  <data name="AdminTestTitle" xml:space="preserve">
+    <value>Entreprise d&apos;essai</value>
+  </data>
+  <data name="AdminTestHelp" xml:space="preserve">
+    <value>Une entreprise fictive pour cette province, déjà remplie et prête à essayer. Ouvrez une session avec {0} et le code envoyé à cette adresse. Son personnel et son sous-traitant ne reçoivent aucun courriel, elle n&apos;est jamais facturée et elle ne compte pas dans les chiffres de cette page.</value>
+  </data>
+  <data name="AdminTestState" xml:space="preserve">
+    <value>créée le {0}, {1} {1:plural:personne|personnes} à l&apos;effectif</value>
+  </data>
+  <data name="AdminTestCreate" xml:space="preserve">
+    <value>Créer l&apos;entreprise d&apos;essai</value>
+  </data>
+  <data name="AdminTestReset" xml:space="preserve">
+    <value>Réinitialiser l&apos;entreprise d&apos;essai</value>
+  </data>
+  <data name="AdminTestConfirm" xml:space="preserve">
+    <value>Supprimer tout ce que contient cette entreprise d&apos;essai et recommencer</value>
+  </data>
+  <data name="AdminTestConfirmNeeded" xml:space="preserve">
+    <value>Rien n&apos;a changé. Cochez la case pour confirmer la réinitialisation.</value>
+  </data>
+  <data name="AdminTestReady" xml:space="preserve">
+    <value>L&apos;entreprise d&apos;essai est prête. Si vous y aviez une session ouverte, ouvrez-la de nouveau.</value>
+  </data>
+  <data name="AdminTestNotFilled" xml:space="preserve">
+    <value>L&apos;entreprise d&apos;essai a été créée, mais une partie de son contenu manque. Réinitialisez-la pour réessayer; l&apos;erreur est dans la liste ci-dessous.</value>
+  </data>
+  <data name="AdminTestChanged" xml:space="preserve">
+    <value>Rien n&apos;a changé. L&apos;entreprise d&apos;essai n&apos;est plus celle que cette page montrait. Vérifiez-la ci-dessous, puis réessayez.</value>
+  </data>
+  <data name="AdminTestOwnerElsewhere" xml:space="preserve">
+    <value>L&apos;adresse d&apos;essai donne déjà accès à une entreprise ordinaire, et une adresse correspond à une seule entreprise. Fermez cette entreprise à partir de sa page de compte, puis revenez ici.</value>
+  </data>
+  <data name="TestBusinessNote" xml:space="preserve">
+    <value>Ceci est une entreprise d&apos;essai : aucun courriel n&apos;est envoyé à son personnel ni à son sous-traitant. Pour essayer le côté du personnel, affichez le lien de signature d&apos;une personne sur cette page :</value>
+  </data>
+  <data name="BillingTestBusiness" xml:space="preserve">
+    <value>Ceci est une entreprise d&apos;essai. Elle n&apos;est jamais facturée.</value>
   </data>
 </root>

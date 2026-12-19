@@ -20,7 +20,7 @@ public sealed class StaffReminderService(
     public async Task<int> RunAsync(int tenantId, IReadOnlyList<DueStaffReminder> due, CancellationToken cancellationToken = default)
     {
         var profile = await business.GetAsync(tenantId, cancellationToken);
-        if (profile is not { StaffRemindersEnabled: true }) return 0;
+        if (profile is not { StaffRemindersEnabled: true, IsTest: false }) return 0;  // nothing goes to a test business's invented staff (roadmap item 116)
         if ((await billing.GetPlanAsync(tenantId, cancellationToken))?.HasPaidFeatures != true) return 0;  // a paid feature
 
         var byEmployee = due.Where(d => d.TenantId == tenantId).GroupBy(d => d.EmployeeId).ToDictionary(g => g.Key, g => g.First());

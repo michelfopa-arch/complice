@@ -48,7 +48,7 @@ $log = Join-Path $LogFolder 'laptop-sync.log'
 function Write-Log([string]$text) {
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $text"
     $kept = @(Get-Content $log -Tail 300 -ErrorAction SilentlyContinue)
-    Set-Content -Path $log -Value ($kept + $line) -Encoding utf8
+    try { Set-Content -Path $log -Value ($kept + $line) -Encoding utf8 -ErrorAction Stop } catch { }   # another run may be writing it: the line still shows below
     Write-Host $line
 }
 
@@ -73,23 +73,58 @@ if (-not $Cloud) {
 
 # Newer wins, both ways. /XO skips older files; /FFT compares times within 2 seconds (the Google Drive disk is FAT32),
 # so a file just copied is not copied back; nothing is deleted (no /MIR, no /PURGE).
-function Copy-Newer([string]$from, [string]$to) {
-    if (-not (Test-Path $from)) { return 0 }
-    New-Item -ItemType Directory -Force -Path $to | Out-Null
-    $out = robocopy $from $to /E /XO /FFT /XJ /R:1 /W:2 /NDL /NJH /NJS /NP /XF desktop.ini
-    if ($LASTEXITCODE -ge 8) { Write-Log "Some files could not be copied from $from (robocopy $LASTEXITCODE); tried again next time." }
-    return @($out | Where-Object { $_ -match '\S' }).Count
+# Conversations (*.jsonl) are never opened by robocopy: Claude Code writes the open one every few seconds, and
+# robocopy reading it, or any exclusive open, makes Claude Code fail to save ("another program had its file open").
+# They are copied by Copy-Conversations instead, which reads with full sharing (the writer is never blocked), and only
+# once a file has been quiet for $QuietMinutes minutes, so the open conversation (over 150 MB) is not re-uploaded
+# every 5 minutes; it goes up on the first run after VS Code closes. Nothing here opens a file to test it.
+$QuietMinutes = 3
+function Get-Active([string]$folder) {
+    if (-not (Test-Path $folder)) { return @() }
+    $since = (Get-Date).AddMinutes(-$QuietMinutes)
+    Get-ChildItem $folder -Recurse -File -Filter *.jsonl -ErrorAction SilentlyContinue | Where-Object LastWriteTime -gt $since | ForEach-Object Name
 }
 
-$pairs = @(
-    @{ Local = $History; Shared = (Join-Path $Cloud 'claude-history') },
-    @{ Local = (Join-Path $Repo 'docs\private'); Shared = (Join-Path $Cloud 'docs-private') }
-)
-$received = 0; $sent = 0
-foreach ($pair in $pairs) {
-    $received += Copy-Newer $pair.Shared $pair.Local
-    $sent += Copy-Newer $pair.Local $pair.Shared
+function Copy-Conversations([string]$from, [string]$to) {
+    if (-not (Test-Path $from)) { return 0 }
+    $quiet = (Get-Date).AddMinutes(-$QuietMinutes); $copied = 0
+    foreach ($file in Get-ChildItem $from -Recurse -File -Filter *.jsonl -ErrorAction SilentlyContinue) {
+        if ($file.LastWriteTime -gt $quiet) { continue }
+        $target = Join-Path $to $file.FullName.Substring($from.Length).TrimStart("\")
+        $existing = Get-Item -LiteralPath $target -ErrorAction SilentlyContinue
+        if ($existing -and $existing.LastWriteTime -ge $file.LastWriteTime.AddSeconds(-2)) { continue }
+        try {
+            New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+            $in = [IO.File]::Open($file.FullName, "Open", "Read", "ReadWrite, Delete")
+            try { $out = [IO.File]::Create($target); try { $in.CopyTo($out) } finally { $out.Close() } } finally { $in.Close() }
+            (Get-Item -LiteralPath $target).LastWriteTime = $file.LastWriteTime
+            $copied++
+        } catch { Write-Log "Could not copy $($file.Name) ($($_.Exception.Message)); tried again next time." }
+    }
+    return $copied
 }
+
+function Copy-Newer([string]$from, [string]$to, [string[]]$skip) {
+    if (-not (Test-Path $from)) { return 0 }
+    New-Item -ItemType Directory -Force -Path $to | Out-Null
+    $exclude = @("desktop.ini") + @($skip)
+    $out = robocopy $from $to /E /XO /FFT /XJ /R:1 /W:2 /NDL /NJH /NJS /NP /XF @exclude
+    if ($LASTEXITCODE -ge 8) { Write-Log "Some files could not be copied from $from (robocopy $LASTEXITCODE); tried again next time." }
+    return @($out | Where-Object { $_ -match "\S" }).Count
+}
+
+$historyShared = Join-Path $Cloud "claude-history"
+$privateShared = Join-Path $Cloud "docs-private"
+$privateLocal = Join-Path $Repo "docs\private"
+$active = @(Get-Active $History | Select-Object -Unique)
+$received = 0; $sent = 0
+# Received: the other laptop's newer conversations too, but never over one being written here.
+$received += Copy-Newer $historyShared $History $active
+$sent += Copy-Newer $History $historyShared @("*.jsonl")
+$sent += Copy-Conversations $History $historyShared
+$received += Copy-Newer $privateShared $privateLocal @()
+$sent += Copy-Newer $privateLocal $privateShared @()
+if ($active.Count) { Write-Log "Waiting for $($active.Count) conversation file(s) in use to be quiet for $QuietMinutes minutes." }
 Set-Content -Path (Join-Path $Cloud "last-sync-$env:COMPUTERNAME.txt") -Encoding utf8 -Value "$env:COMPUTERNAME synced at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz')"
 
 $readme = Join-Path $Cloud 'START-HERE.txt'

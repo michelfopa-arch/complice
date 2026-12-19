@@ -65,6 +65,10 @@
     <a asp-page="/App/Business" asp-route-culture="@culture">@T["EditBusinessLink"]</a>
 </div>
 <p class="text-muted">@T["DashboardWelcome", Model.Email]</p>
+@if (business.IsTest)
+{
+    <partial name="_TestBusinessNote" />
+}
 @if (Model.Plan is { } plan)
 {
     <p class="small">

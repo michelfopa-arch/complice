@@ -26,7 +26,9 @@ public class ClientsModel(
 
     public Practice? Practice { get; private set; }
     public IReadOnlyList<PracticeClient> Clients { get; private set; } = [];
-    public bool PaymentsReady => stripe.IsConfigured;
+    /// <summary>Never for the owners of the operator's test businesses (roadmap item 116).</summary>
+    public bool PaymentsReady => stripe.IsConfigured && !IsTestOwner;
+    public bool IsTestOwner => Complice.Core.Admin.TestBusinesses.IsOwnerEmail(User.FindFirstValue(ClaimTypes.Email));
     public bool JustPaid { get; private set; }
     public string? Message { get; private set; }
     public string? Error { get; private set; }

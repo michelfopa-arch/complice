@@ -1,11 +1,13 @@
 -- The business's plan and subscription, for the billing page and feature checks (no row if not found).
+-- IsTest: a test business (roadmap #116), which cannot start a payment.
 -- CoveredBy: the accountant practice whose subscription pays for this business (roadmap #24), else NULL.
 CREATE PROCEDURE [billing].[Plan_Get]
     @TenantId INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT a.[Access], a.[TrialEndsUtc], a.[RecommendedPlan],
+    SELECT (SELECT t.[IsTest] FROM [tenant].[Tenant] t WHERE t.[TenantId] = @TenantId) AS [IsTest],
+           a.[Access], a.[TrialEndsUtc], a.[RecommendedPlan],
            s.[PlanCode], s.[Status], s.[CurrentPeriodEndUtc], COALESCE(s.[CancelAtPeriodEnd], 0) AS [CancelAtPeriodEnd],
            s.[StripeCustomerId], s.[BillingInterval],
            (SELECT TOP (1) p.[Name]

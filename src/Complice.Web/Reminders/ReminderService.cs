@@ -28,7 +28,8 @@ public sealed class ReminderService(
     {
         var profile = await business.GetAsync(tenantId, cancellationToken);
         if (profile is null) return await NothingAsync(tenantId, isTest, ReminderOutcome.NotFound, cancellationToken);
-        if (!profile.RemindersEnabled && !isTest) return await NothingAsync(tenantId, isTest, ReminderOutcome.Disabled, cancellationToken);
+        // No weekly email for the operator's test businesses (roadmap item 116).
+        if ((!profile.RemindersEnabled || profile.IsTest) && !isTest) return await NothingAsync(tenantId, isTest, ReminderOutcome.Disabled, cancellationToken);
         if (!profile.AllEmployeesInJurisdiction) return await NothingAsync(tenantId, isTest, ReminderOutcome.NothingToSay, cancellationToken);
         // QA2-012: not on the first day, when the trial's welcome email already lists the first steps.
         if (!isTest && ReminderSchedule.IsTooNew(DateOnly.FromDateTime(OntarioClock.FromUtc(profile.CreatedUtc)), OntarioClock.Today))

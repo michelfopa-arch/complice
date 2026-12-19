@@ -1,0 +1,62 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-reprisals-prohibited-practices",
+  "slugFr": "pratiques-interdites-represailles-quebec",
+  "group": "situations",
+  "order": 32,
+  "updated": "2026-12-18",
+  "next": { "page": "/Tools/WhichRules" },
+  "obligations": [],
+  "sources": [
+    { "en": "CNESST: Complaint concerning a prohibited practice", "fr": "CNESST : Plainte pour pratique interdite", "url": "https://www.cnesst.gouv.qc.ca/en/client-services/complaints-recourses/labour-standards-complaints/complaint-concerning-prohibited-practice", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/service-clientele/plaintes-recours/plaintes-en-normes-travail/plainte-pour-pratique-interdite" },
+    { "en": "Act respecting labour standards, sections 122 to 123.4 and 124", "fr": "Loi sur les normes du travail, articles 122 à 123.4 et 124", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "Charter of the French language, sections 45 and 47", "fr": "Charte de la langue française, articles 45 et 47", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" },
+    { "en": "Labour Code, section 17 (presumption)", "fr": "Code du travail, article 17 (présomption)", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-27", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-27" }
+  ],
+  "en": {
+    "title": "Reprisals in Québec: what an employer must not do after an employee uses a right",
+    "description": "In Québec, the Act forbids dismissing, suspending or punishing an employee for using a labour standards right. The employee has 45 days to complain.",
+    "answer": "Section 122 of the Act respecting labour standards forbids an employer or its agent to dismiss, suspend or transfer an employee, to discriminate or take reprisals against them, or to impose any other sanction for a reason the Act lists: among others, because the employee exercised a right under the Act or a regulation, gave information to the CNESST or testified, reported psychological harassment of another person or helped handle such a report or complaint, is pregnant, or refused to work beyond their regular hours to care for their child or a relative after taking reasonable steps otherwise. An employee who believes they are the victim of such a prohibited practice has 45 days from the practice to complain to the CNESST (section 123), or 90 days when the ground is reaching retirement age or years of service (sections 122.1 and 123.1).",
+    "who": [
+      "Employers covered by the Act respecting labour standards, and anyone acting on their behalf.",
+      "Section 122 also lists, among others, a seizure in the hands of a third person (garnishment), being a support debtor, being summoned as a prospective juror or serving as a juror, being summoned or appearing as a witness before a court, and good-faith disclosures under some other Acts. The CNESST's page also names absences for sickness or for maternity, paternity or parental leave. Separately, section 45 of the Charter of the French language forbids such sanctions because the person speaks only French, does not know a language other than French well enough, or demanded a right under the Charter's chapter on the language of labour relations; the complaint goes to the CNESST within 45 days (section 47)."
+    ],
+    "steps": [
+      "What section 122 can cover in practice: a dismissal, suspension, transfer or other sanction that follows a right the person used, for example a leave or an absence under the Act, a complaint or a wage claim, a harassment report, a pregnancy announcement, or a refusal of overtime for family reasons.",
+      "Know how the proof works. Section 123.4 applies the Labour Code: if it is shown that the employee exercised a right, section 17 of that Code presumes the sanction was imposed because of it, and the employer must prove another good and sufficient cause. The CNESST says it will be up to the employer to prove it did not act for one of these reasons. We suggest writing down the facts and reasons behind each sanction when it happens; whether a cause is good and sufficient is for the Tribunal to decide.",
+      "After a maternity, paternity or parental leave, the presumption continues to apply for at least 20 weeks after the person returns to work (section 123.2).",
+      "If a complaint is filed, the CNESST offers free mediation. Without a settlement, the CNESST refers the complaint to the Administrative Labour Tribunal (section 123.4).",
+      "If the complaint is founded, the CNESST says the Tribunal may order the employer to reinstate the person with all their rights and privileges, pay an indemnity equal to the wages and benefits lost, or change the disciplinary record. Section 123.4 says the Tribunal cannot order the reinstatement of a domestic worker or of a person whose sole duty is caring for a child, a sick, disabled or elderly person in the employer's home."
+    ],
+    "notes": [
+      "A complaint filed within the 45 days with the Administrative Labour Tribunal instead of the CNESST is also admissible (section 123). The CNESST counts the 45 days from the day of the dismissal or the sanction.",
+      "A separate recourse: an employee with 2 years of continuous service who believes they were dismissed without good and sufficient cause may complain to the CNESST within 45 days of the dismissal (section 124), unless another remedy, other than damages, is provided by the Act, another Act or an agreement; see the guide on notice of termination in Québec.",
+      "The CNESST pages are general information; the Acts prevail."
+    ],
+    "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
+    "nextButton": "See which rules apply"
+  },
+  "fr": {
+    "title": "Représailles au Québec : ce que l'employeur ne peut pas faire après l'exercice d'un droit",
+    "description": "Au Québec, la loi interdit de congédier, suspendre ou sanctionner une personne qui exerce un droit que lui donne la loi. Délai de plainte : 45 jours.",
+    "answer": "L'article 122 de la Loi sur les normes du travail interdit à l'employeur ou à son agent de congédier, de suspendre ou de déplacer une personne salariée, d'exercer à son endroit des mesures discriminatoires ou des représailles, ou de lui imposer toute autre sanction pour un motif que la loi énumère : entre autres, parce qu'elle a exercé un droit prévu par la loi ou un règlement, a fourni des renseignements à la CNESST ou a témoigné, a fait un signalement de harcèlement psychologique commis envers une autre personne ou a collaboré au traitement d'un tel signalement ou d'une plainte, est enceinte, ou a refusé de travailler au-delà de ses heures habituelles pour s'occuper de son enfant ou d'un proche après avoir pris les moyens raisonnables pour faire autrement. La personne qui croit avoir été victime d'une telle pratique interdite a 45 jours à partir de la pratique pour porter plainte à la CNESST (article 123), ou 90 jours quand le motif est que la personne a atteint l'âge ou le nombre d'années de service de la retraite (articles 122.1 et 123.1).",
+    "who": [
+      "Les employeurs visés par la Loi sur les normes du travail, et toute personne qui agit en leur nom.",
+      "L'article 122 vise aussi, entre autres, une saisie en mains tierces, le statut de débiteur alimentaire, l'assignation pour faire partie d'un jury ou la participation à un jury, la citation à comparaître ou le témoignage devant un tribunal judiciaire, et certaines communications de bonne foi prévues par d'autres lois. La page de la CNESST nomme aussi les absences pour maladie ou pour un congé de maternité, de paternité ou parental. Par ailleurs, l'article 45 de la Charte de la langue française interdit ces sanctions parce que la personne ne parle que le français, ne connaît pas suffisamment une autre langue que le français ou a exigé le respect d'un droit prévu au chapitre de la Charte sur la langue du travail; la plainte se fait à la CNESST dans les 45 jours (article 47)."
+    ],
+    "steps": [
+      "Ce que l'article 122 peut viser en pratique : un congédiement, une suspension, un déplacement ou une autre sanction qui suit l'exercice d'un droit, par exemple un congé ou une absence prévus par la loi, une plainte ou une réclamation de salaire, un signalement de harcèlement, l'annonce d'une grossesse, ou le refus d'heures supplémentaires pour des raisons familiales.",
+      "Sachez comment fonctionne la preuve. L'article 123.4 rend applicable le Code du travail : s'il est établi que la personne a exercé un droit, l'article 17 de ce code présume que la sanction lui a été imposée à cause de ce droit, et l'employeur doit prouver une autre cause juste et suffisante. Selon la CNESST, ce sera à l'employeur de prouver que ce n'est pas pour l'une ou l'autre de ces raisons qu'il a agi. Nous suggérons de noter par écrit, au moment même, les faits et les motifs de chaque sanction; c'est le Tribunal qui décide si une cause est juste et suffisante.",
+      "Après un congé de maternité, de paternité ou parental, la présomption continue de s'appliquer pendant au moins 20 semaines après le retour au travail de la personne (article 123.2).",
+      "Si une plainte est déposée, la CNESST offre un service de médiation sans frais. À défaut de règlement, la CNESST défère la plainte au Tribunal administratif du travail (article 123.4).",
+      "Si la plainte est justifiée, selon la CNESST, le Tribunal peut ordonner à l'employeur de réintégrer la personne avec tous ses droits et privilèges, de lui verser une indemnité équivalente au salaire et aux avantages perdus, ou de modifier son dossier disciplinaire. Selon l'article 123.4, le Tribunal ne peut pas ordonner la réintégration d'une personne domestique ni d'une personne dont la fonction exclusive est de prendre soin d'un enfant, d'une personne malade, handicapée ou âgée dans le logement de l'employeur."
+    ],
+    "notes": [
+      "Une plainte soumise dans les 45 jours au Tribunal administratif du travail plutôt qu'à la CNESST est aussi recevable (article 123). La CNESST compte les 45 jours à partir du jour du congédiement ou de la sanction.",
+      "Un autre recours : la personne qui a 2 ans de service continu et croit avoir été congédiée sans cause juste et suffisante peut porter plainte à la CNESST dans les 45 jours de son congédiement (article 124), sauf si une autre procédure de réparation, autre que le recours en dommages-intérêts, est prévue par la loi, une autre loi ou une convention; consultez le guide sur l'avis de cessation d'emploi au Québec.",
+      "Les pages de la CNESST sont de l'information générale; les lois ont préséance."
+    ],
+    "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",
+    "nextButton": "Voir les règles qui s'appliquent"
+  }
+}
