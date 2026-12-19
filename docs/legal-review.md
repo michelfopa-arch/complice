@@ -3,15 +3,15 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
-## 2026-12-19 reading pass: 6 changes proposed, the rest confirmed or still open
+## 2026-12-19 reading pass: the 6 changes of part A applied the same day, the rest confirmed or still open
 
 Legal checker (not a lawyer, no legal opinion). Read on **2026-12-19**: e-Laws through its own API (OHSA and ESA, EN and
 FR, versions from 2026-12-10; WSIA from 2026-11-23; Electronic Commerce Act; Evidence Act; Consumer Protection Act, 2002;
 Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSIB, ISED and OPC pages named below.
 **Refused (HTTP 403):** LégisQuébec, the ontario.ca guide pages, Justice Laws, crtc.gc.ca. No code or page changed.
 
-**A. To change (Director / developer), highest first**
-1. **Ontario: adopting the policy alone marks "policy and written program" as Done. High.** OHSA s. 32.0.6(1) asks every
+**A. Changes, highest first: all applied on 2026-12-19** (branch legal-fixes-1219)
+1. **[Applied]** **Ontario: adopting the policy alone marks "policy and written program" as Done. High.** OHSA s. 32.0.6(1) asks every
    employer for a *written program* besides the policy, and s. 32.0.2(1) for a violence program. Our two templates are
    policies that mention "the program" as another document; tenant.Policy_Adopt marks the whole obligation done, and the
    public binder sample (samples/on/proof-binder-sample.pdf, page 2) shows "Workplace harassment policy and written
@@ -29,7 +29,16 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
      note shown on the dashboard and in the binder: EN "Policy adopted. The Act also asks for a program to carry it out:
      not recorded here." FR « Politique adoptée. La Loi demande aussi un programme pour l'appliquer : non inscrit ici. »
      Then make the Ontario samples again.
-2. **Québec pay equity guide: the statement (DEMES) is not always yearly. Wrong today.** CNESST,
+   - **Done (Director's decision):** two lines instead of one. `ohs_policy`, `violence_policy` and `harassment_policy`
+     cover only the policy; new `ohs_program` (6+ workers), `violence_program` (with the risk assessment) and
+     `harassment_program` stay to do until the owner marks them done, with a note that Complice does not provide them.
+     Texts written from the Act on e-Laws, read 2026-12-19 (EN and FR): ss. 25(2)(j), 25(4), 32.0.1 to 32.0.3, 32.0.6,
+     32.0.7(1)(c). Yearly review only on the harassment program (32.0.7(1)(c)); the violence risks are reassessed "as often
+     as is necessary" (32.0.3(4)) and s. 25(2)(j) gives no interval for the program. **To check:** the new wording in
+     ObligationsOntario.sql, and whether the posters page should stay as second source of `ohs_program`.
+     The Ontario binder sample was made again (2026-12-19): both policies Done, both programs To do. The policy and
+     certificate samples do not show the status and keep their date of 2026-12-18.
+2. **[Applied]** **Québec pay equity guide: the statement (DEMES) is not always yearly. Wrong today.** CNESST,
    https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/declaration-employeur-en-matiere-equite-salariale :
    « Vous devez la produire chaque année jusqu'à ce que vous attestiez avoir réalisé l'exercice initial », then « au moment
    où vous devez réaliser l'évaluation du maintien » (5 years later), « dans les 6 mois suivant la fin de votre année
@@ -48,7 +57,7 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
    - Line 29 EN "Complice reminds you of the 5-year evaluation." Line 47 FR « Complice vous rappelle l'évaluation aux
      5 ans. » (the rule's only review interval is 60 months, ObligationsQuebec.sql line 51: no yearly reminder found).
    The 10-employee average, the 5 years and "6 years" (« au moins 6 ans ») match the CNESST pages.
-3. **Ontario WSIB clearance guide: the maximum fine is not what the Act says.** WSIA s. 158(1)
+3. **[Applied]** **Ontario WSIB clearance guide: the maximum fine is not what the Act says.** WSIA s. 158(1)
    (https://www.ontario.ca/laws/statute/97w16): up to $25,000 (and up to 6 months in prison) for an individual, up to
    $500,000 for a person that is not an individual. The $100,000 is on the WSIB's questions page
    (https://www.wsib.ca/en/clearancefaqs, updated 2026-07-20); the Act governs. In
@@ -64,7 +73,7 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
      personne physique. »
    - Source line 16: "sections 141 to 141.2, 151.2 and 158" / « articles 141 à 141.2, 151.2 et 158 » (construction is
      141.1 and 141.2, not 141). Optional: certificates are kept at least 3 years (s. 141.2(9)).
-4. **Québec incident register: one listed item has no place.** CAI,
+4. **[Applied]** **Québec incident register: one listed item has no place.** CAI,
    https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises :
    the register also holds the reasons for concluding that there is or is not a risk of serious injury, why the
    information is unknown when it is, and whether public notices were given. Cheapest fix, `IncidentSeriousRiskHint`,
@@ -72,10 +81,10 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
    under “Measures taken”: the register must include them." FR « Inscrivez les raisons de votre réponse sous « Mesures
    prises » : le registre doit les contenir. » **5 years: confirmed** (« une période minimale de cinq ans », from the day
    the business learned of it).
-5. **`HomeJobCheck` (Ontario home), still the old text.** The 2026-12-17 verdict (item 5 of the home notice) was not
+5. **[Applied]** **`HomeJobCheck` (Ontario home), still the old text.** The 2026-12-17 verdict (item 5 of the home notice) was not
    applied. Line 1429 of both resx: EN "New: compare your job posting with Ontario's 2026 rules, free." FR « Nouveau :
    comparez gratuitement votre offre d'emploi aux règles ontariennes de 2026. »
-6. **Pilot certificate (FR), grammar.** docs/marketing/pilot-certificate.md line 64 and
+6. **[Applied]** **Pilot certificate (FR), grammar.** docs/marketing/pilot-certificate.md line 64 and
    pilot-certificate.html line 240: « nous ne garantissons pas que votre entreprise **soit** conforme ». English: no change.
 
 **B. Confirmed and closed**

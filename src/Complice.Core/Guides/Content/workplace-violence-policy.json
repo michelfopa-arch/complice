@@ -3,9 +3,9 @@
   "slugFr": "politique-violence-travail",
   "group": "policies",
   "order": 6,
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "next": { "page": "/Obligations/Detail", "slug": "violence-policy" },
-  "obligations": ["violence_policy"],
+  "obligations": ["violence_policy", "violence_program"],
   "sources": [
     { "en": "Occupational Health and Safety Act, sections 32.0.1 to 32.0.5", "fr": "Loi sur la santé et la sécurité au travail, articles 32.0.1 à 32.0.5", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
     { "en": "Ontario: Understand the law on workplace violence and harassment", "fr": "Ontario : comprendre la loi sur la violence et le harcèlement au travail", "url": "https://www.ontario.ca/page/understand-law-workplace-violence-and-harassment" }
@@ -25,7 +25,7 @@
       "With more than 5 workers, post the policy where workers can see it, and train workers on the program.",
       "Review the policy at least once a year, and assess the risks again when the work changes."
     ],
-    "nextText": "Complice has a bilingual violence policy and program template you fill in with a few answers. One adopted policy is free.",
+    "nextText": "Complice has a bilingual violence policy template you fill in with a few answers. The program is a separate document. One adopted policy is free.",
     "nextButton": "See the rule and its template"
   },
   "fr": {
@@ -43,7 +43,7 @@
       "Avec plus de 5 travailleuses et travailleurs, affichez la politique à la vue du personnel et formez-le au programme.",
       "Révisez la politique au moins une fois par année et réévaluez les risques quand le travail change."
     ],
-    "nextText": "Complice offre un modèle bilingue de politique et de programme sur la violence, à remplir en quelques réponses. Une politique adoptée est gratuite.",
+    "nextText": "Complice offre un modèle bilingue de politique sur la violence, à remplir en quelques réponses. Le programme est un document distinct. Une politique adoptée est gratuite.",
     "nextButton": "Voir la règle et son modèle"
   }
 }

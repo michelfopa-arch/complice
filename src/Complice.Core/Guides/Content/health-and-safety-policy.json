@@ -5,7 +5,7 @@
   "order": 7,
   "updated": "2026-12-11",
   "next": { "page": "/Obligations/Detail", "slug": "ohs-policy" },
-  "obligations": ["ohs_policy"],
+  "obligations": ["ohs_policy", "ohs_program"],
   "sources": [
     { "en": "Occupational Health and Safety Act, clause 25(2)(j)", "fr": "Loi sur la santé et la sécurité au travail, alinéa 25(2)j)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
     { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" }

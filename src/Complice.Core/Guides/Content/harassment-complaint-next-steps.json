@@ -5,7 +5,7 @@
   "order": 20,
   "updated": "2026-12-11",
   "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
-  "obligations": ["harassment_policy"],
+  "obligations": ["harassment_policy", "harassment_program"],
   "sources": [
     { "en": "Ontario: Workplace harassment investigations", "fr": "Ontario : enquêtes sur le harcèlement au travail", "url": "https://www.ontario.ca/page/workplace-harassment-investigations" },
     { "en": "Ontario: Code of practice to address workplace harassment", "fr": "Ontario : code de pratique sur le harcèlement au travail", "url": "https://www.ontario.ca/page/code-practice-address-workplace-harassment" },

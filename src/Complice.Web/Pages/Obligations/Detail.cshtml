@@ -59,6 +59,10 @@
             }
         </section>
 
+        @if (Complice.Core.Rules.PolicyPrograms.IsProgram(obligation.ObligationCode))
+        {
+            <p class="small" data-program-not-provided>@T["ProgramNotProvidedPublic"]</p>
+        }
         @if (obligation.Templates.Count > 0)
         {
             <section class="mt-4">

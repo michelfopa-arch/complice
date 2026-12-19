@@ -5,7 +5,7 @@
   "order": 18,
   "updated": "2026-12-11",
   "next": { "page": "/Tools/WhichRules" },
-  "obligations": ["wsib_registration", "esa_poster", "ohs_poster", "awareness_training", "violence_policy", "harassment_policy"],
+  "obligations": ["wsib_registration", "esa_poster", "ohs_poster", "awareness_training", "violence_policy", "violence_program", "harassment_policy", "harassment_program"],
   "tools": ["/Tools/JobPostingChecker", "/Tools/VacationPay", "/Tools/HolidayPay"],
   "sources": [
     { "en": "WSIB: Registration questions and answers", "fr": "CSPAAT : questions et réponses sur l'inscription", "url": "https://www.wsib.ca/en/businesses/registration-and-coverage/questions-and-answers-registration" },

@@ -27,6 +27,27 @@ public static class ObligationStatus
     public const string Changed = "changed";
 }
 
+/// <summary>The Ontario obligations to have a program that carries out a policy (legal review 2026-12-19, A1). Complice
+/// has a template for each policy, never for its program: the owner marks the program done.</summary>
+public static class PolicyPrograms
+{
+    private static readonly Dictionary<string, string> ProgramOf = new()
+    {
+        ["ohs_policy"] = "ohs_program",
+        ["violence_policy"] = "violence_program",
+        ["harassment_policy"] = "harassment_program",
+    };
+
+    public static bool IsProgram(string obligationCode) => ProgramOf.ContainsValue(obligationCode);
+
+    /// <summary>The program of a policy's obligation that the business still has to mark done; null when there is none,
+    /// as in Québec, where no such obligation is in the list.</summary>
+    public static Obligation? StillToDo(IEnumerable<Obligation> applying, string? policyObligationCode) =>
+        policyObligationCode is not null && ProgramOf.TryGetValue(policyObligationCode, out var program)
+            ? applying.FirstOrDefault(o => o.ObligationCode == program && o.Status == ObligationStatus.Missing)
+            : null;
+}
+
 /// <summary>An obligation that applies, in both languages (AD-15), with its official sources.
 /// For a business, also its status; for unsaved answers the status stays "missing".</summary>
 public sealed record Obligation
