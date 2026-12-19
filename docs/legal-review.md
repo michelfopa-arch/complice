@@ -3,7 +3,129 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
-## 2026-12-18 quality round 10: to read (one new public PDF, no new legal statement)
+## 2026-12-19 reading pass: 6 changes proposed, the rest confirmed or still open
+
+Legal checker (not a lawyer, no legal opinion). Read on **2026-12-19**: e-Laws through its own API (OHSA and ESA, EN and
+FR, versions from 2026-12-10; WSIA from 2026-11-23; Electronic Commerce Act; Evidence Act; Consumer Protection Act, 2002;
+Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSIB, ISED and OPC pages named below.
+**Refused (HTTP 403):** LégisQuébec, the ontario.ca guide pages, Justice Laws, crtc.gc.ca. No code or page changed.
+
+**A. To change (Director / developer), highest first**
+1. **Ontario: adopting the policy alone marks "policy and written program" as Done. High.** OHSA s. 32.0.6(1) asks every
+   employer for a *written program* besides the policy, and s. 32.0.2(1) for a violence program. Our two templates are
+   policies that mention "the program" as another document; tenant.Policy_Adopt marks the whole obligation done, and the
+   public binder sample (samples/on/proof-binder-sample.pdf, page 2) shows "Workplace harassment policy and written
+   program: Done", "Workplace violence policy and program: Done". Both guides also promise a program template.
+   Source: https://www.ontario.ca/laws/statute/90o01.
+   - src/Complice.Core/Guides/Content/workplace-harassment-policy.json line 31 EN "Complice has a bilingual harassment
+     policy template you fill in with a few answers. The written program is a separate document. One adopted policy is
+     free." Line 52 FR « Complice offre un modèle bilingue de politique contre le harcèlement, à remplir en quelques
+     réponses. Le programme écrit est un document distinct. Une politique adoptée est gratuite. »
+   - workplace-violence-policy.json, same folder, line 28 EN "Complice has a bilingual violence policy template you fill in
+     with a few answers. The program is a separate document. One adopted policy is free." Line 46 FR « Complice offre un
+     modèle bilingue de politique sur la violence, à remplir en quelques réponses. Le programme est un document distinct.
+     Une politique adoptée est gratuite. »
+   - Status (code, Director's call): keep the line to do until the owner says the program exists, or at least add to the
+     note shown on the dashboard and in the binder: EN "Policy adopted. The Act also asks for a program to carry it out:
+     not recorded here." FR « Politique adoptée. La Loi demande aussi un programme pour l'appliquer : non inscrit ici. »
+     Then make the Ontario samples again.
+2. **Québec pay equity guide: the statement (DEMES) is not always yearly. Wrong today.** CNESST,
+   https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/travaux-equite-salariale/declaration-employeur-en-matiere-equite-salariale :
+   « Vous devez la produire chaque année jusqu'à ce que vous attestiez avoir réalisé l'exercice initial », then « au moment
+   où vous devez réaliser l'évaluation du maintien » (5 years later), « dans les 6 mois suivant la fin de votre année
+   financière ». It is asked of businesses registered with the REQ that declared 11 workers or more the year before, or
+   that already declared having to comply with the Act. In src/Complice.Core/Guides/Content/quebec-pay-equity.json (add
+   that page as a source):
+   - Line 16 EN, end: "check it every 5 years and file a pay equity statement (DEMES) with the CNESST when it is due."
+     Line 34 FR, end: « l'évaluer tous les 5 ans et produire une déclaration (DEMES) à la CNESST aux moments prévus. »
+   - Line 26 EN "Evaluate pay equity again every 5 years and post the results. If you must file the employer's pay equity
+     statement (DEMES), send it to the CNESST within 6 months after the end of your financial year: every year until you
+     attest that the initial exercise is done, then again when each 5-year evaluation is due."
+     Line 44 FR « Évaluez le maintien de l'équité tous les 5 ans et affichez-en les résultats. Si vous devez produire la
+     Déclaration de l'employeur en matière d'équité salariale (DEMES), transmettez-la à la CNESST dans les 6 mois suivant
+     la fin de votre année financière : chaque année jusqu'à ce que vous attestiez avoir réalisé l'exercice initial, puis
+     de nouveau au moment de chaque évaluation du maintien. »
+   - Line 29 EN "Complice reminds you of the 5-year evaluation." Line 47 FR « Complice vous rappelle l'évaluation aux
+     5 ans. » (the rule's only review interval is 60 months, ObligationsQuebec.sql line 51: no yearly reminder found).
+   The 10-employee average, the 5 years and "6 years" (« au moins 6 ans ») match the CNESST pages.
+3. **Ontario WSIB clearance guide: the maximum fine is not what the Act says.** WSIA s. 158(1)
+   (https://www.ontario.ca/laws/statute/97w16): up to $25,000 (and up to 6 months in prison) for an individual, up to
+   $500,000 for a person that is not an individual. The $100,000 is on the WSIB's questions page
+   (https://www.wsib.ca/en/clearancefaqs, updated 2026-07-20); the Act governs. In
+   src/Complice.Core/Guides/Content/wsib-clearance-certificate.json:
+   - Line 35 EN "In construction, starting work without a clearance is an offence for both the contractor and the
+     business that hired it. The Workplace Safety and Insurance Act, 1997 (s. 158) sets fines of up to $25,000 for an
+     individual, who can also be sentenced to up to 6 months in prison, and up to $500,000 for a business that is not an
+     individual."
+   - Line 58 FR « En construction, commencer les travaux sans certificat est une infraction pour l'entreprise
+     sous-traitante comme pour l'entreprise qui l'a engagée. La Loi de 1997 sur la sécurité professionnelle et l'assurance
+     contre les accidents du travail (art. 158) prévoit une amende maximale de 25 000 $ pour une personne physique, qui
+     peut aussi recevoir une peine d'emprisonnement d'au plus 6 mois, et de 500 000 $ pour une entreprise qui n'est pas une
+     personne physique. »
+   - Source line 16: "sections 141 to 141.2, 151.2 and 158" / « articles 141 à 141.2, 151.2 et 158 » (construction is
+     141.1 and 141.2, not 141). Optional: certificates are kept at least 3 years (s. 141.2(9)).
+4. **Québec incident register: one listed item has no place.** CAI,
+   https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises :
+   the register also holds the reasons for concluding that there is or is not a risk of serious injury, why the
+   information is unknown when it is, and whether public notices were given. Cheapest fix, `IncidentSeriousRiskHint`,
+   line 4638 of SharedResource.resx and SharedResource.fr.resx, add at the end: EN "Write the reasons for your answer
+   under “Measures taken”: the register must include them." FR « Inscrivez les raisons de votre réponse sous « Mesures
+   prises » : le registre doit les contenir. » **5 years: confirmed** (« une période minimale de cinq ans », from the day
+   the business learned of it).
+5. **`HomeJobCheck` (Ontario home), still the old text.** The 2026-12-17 verdict (item 5 of the home notice) was not
+   applied. Line 1429 of both resx: EN "New: compare your job posting with Ontario's 2026 rules, free." FR « Nouveau :
+   comparez gratuitement votre offre d'emploi aux règles ontariennes de 2026. »
+6. **Pilot certificate (FR), grammar.** docs/marketing/pilot-certificate.md line 64 and
+   pilot-certificate.html line 240: « nous ne garantissons pas que votre entreprise **soit** conforme ». English: no change.
+
+**B. Confirmed and closed**
+- **Ontario sample PDF and template harassment_policy 2026.4, against the Act.** OHSA s. 1(1) definitions, 32.0.1(1),
+  32.0.6(2)(a)-(c), 32.0.7(1)(a)-(c) (investigation, results in writing, yearly program review): match. The PDF does not
+  read as a model approved for a real business: made-up names, "Template provided for information ... adopting it is your
+  decision. It is not legal advice" on its last page, "An example only" beside the link. **Except** the confidentiality
+  sentence, C1 below. Note, not a wording change: s. 32.0.6(2)(b) asks the *program* for someone other than the employer
+  or supervisor when they are the alleged harasser; the sample's two contacts are the general manager and the owner.
+- **Binder and certificate samples (#91), both provinces:** "General information, not legal advice" / « Information
+  générale, pas un avis juridique » shows in the page footers; no approval claim. **Except** the status in A1 (Ontario).
+- **Round 10 interface texts and pre-pilot fixes A:** no legal statement; « À titre de responsable de … » reads correctly.
+- **Pilot certificate (#107) against the terms:** same promise and limits, no compliance promise.
+- **Other Ontario templates 2026.4, against the Acts:** violence (OHSA ss. 1(1), 32.0.1 to 32.0.5), health and safety
+  (s. 25(2)(j)-(k)), disconnecting (ESA ss. 21.1.1, 21.1.2, 15(8.1)), monitoring (ss. 41.1.1, 15(8.2)): match. The
+  reference lines "s. 21.1.2" and "s. 41.1.1" are right. The monitoring policy is silent on agency workers (copy within
+  24 hours of the start, s. 41.1.1(5)): low.
+- **ESA poster:** s. 2(5), (6), (7) read in the Act itself; our wording matches. **Sick leave is s. 50**, not 50.0.1
+  (family responsibility leave); the guide cites no section, and its French list of professions matches s. 50.
+- **French definition of disconnecting:** the Act says « de manière à être en inactivité » (s. 21.1.1); our « afin de
+  pouvoir se libérer de l'exécution du travail » is a paraphrase. Use the Act's words in the next template version.
+- **Electronic signature, Ontario:** ECA s. 1(1) ("creates or adopts in order to sign a document"), s. 3 (consent needed,
+  may be inferred from conduct) and s. 11 read. Evidence Act s. 34.1: the presumption of integrity is in **(7)**, not
+  (5)-(6); (5.1) accepts proof by the system's integrity or reliable encryption. Whether ours is enough stays a
+  professional's question.
+- **No smoking signs belong in the Ontario posters guide:** Smoke-Free Ontario Act, 2017 s. 14(1)(c) (washrooms
+  included), O. Reg. 268/18 s. 15 (sizes, signs dated April 1, 2020).
+- **Ontario consumer law:** "consumer" excludes "a person who is acting for business purposes" (CPA, 2002, s. 1).
+- **QC harassment policy 2026.4, against the CNESST pages only** (policy contents, definition, 2-year complaint limit,
+  documents kept at least 2 years): every listed element is in the template. The Act: C2.
+- **OQLF steps** (https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html, 2026-11-11): 25
+  people over 6 months, 3 months for the analysis, program, certificate: match. The 6-month registration limit is not on
+  that page; it rests on the Québec.ca page read earlier.
+- **PIPEDA:** the OPC asks to communicate the privacy official's "name or title" (guidance), so a title is enough there;
+  breach records are kept two years and reports go to the OPC.
+
+**C. Still open**
+1. **Ontario templates against the ministry samples** (code of practice, Schedule C; guide section 5; Appendix A):
+   ontario.ca refused. Main point: our "necessary to protect workers" in the confidentiality sentence is wider than
+   s. 32.0.6(2)(d) (investigation, corrective action, or required by law); it was added from Schedule C on 2026-12-16. If
+   Schedule C does not say it, remove "to protect workers," / « protéger le personnel, » from the next version.
+2. **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
+   today. No reference line to 81.18-81.20 until s. 81.20 is read.
+3. **CASL s. 6 and the CRTC questions page:** refused. The trial emails now carry the unsubscribe link. ISED
+   (https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en/getting-consent-send-email, 2019) asks for "a current
+   mailing address and either a phone number, email or website address"; it does not say whether a PO box is enough.
+4. Not reached in this pass: Competition Act, the Azure OpenAI and Microsoft 365 data pages, and the older notes below
+   that cite no official text.
+
+## 2026-12-18 quality round 10: read 2026-12-19, closed except C1 above (one new public PDF, no new legal statement)
 
 - New public PDF on the Ontario home and pilot pages (QT18-07), first in the samples list as in Québec: the workplace
   harassment policy as adopted by the fictional "Sample Hardware Ltd." (src/Complice.Web/wwwroot/samples/on/
@@ -137,7 +259,7 @@ confirm the owner's policy meets the law, or advise?". Changed and applied on br
    rule asks for before you confirm" is a step of the tool, not advice on the owner's situation),
    `OwnPolicyAttestRequired`, `OwnPolicyNote`, `OwnPolicyRemovedNote` (neutral history notes).
 
-## 2026-12-17 sample documents for a made-up business (#91): to read
+## 2026-12-17 sample documents for a made-up business (#91): read 2026-12-19, closed except A1 above
 
 - New public PDFs, linked from the home and pilot pages of each province's own site only: Québec (in French) the
   adopted harassment policy, one signature certificate and the proof binder of « Boulangerie Exemple inc. »; Ontario (in
@@ -150,7 +272,7 @@ confirm the owner's policy meets the law, or advise?". Changed and applied on br
   tools, not legal advice"; no compliance word. To read: that the sample policy and binder do not read as a model
   approved for any real business, and that the binder's own "not legal advice" notice shows in the PDFs.
 
-## 2026-12-17 pre-pilot fixes A: to read
+## 2026-12-17 pre-pilot fixes A: read 2026-12-19, closed
 
 - A person's title typed only in English now shows as « responsable » inside French policy text (e.g. « À titre de
   responsable de … »). Check it reads correctly in the harassment and prevention templates.
@@ -267,7 +389,7 @@ are pinned by hash (GovernmentModelTests), so template changes go in new version
   the 2026.4 date; the model check itself was made 2026-12-16. Recheck when the CNESST publishes its prevention
   program form.
 
-## 2026-12-17 pilot certificate (#107)
+## 2026-12-17 pilot certificate (#107): read 2026-12-19, one grammar fix (A6 above)
 
 New conditions added to docs/marketing/pilot-terms.md (EN and FR) the same day, from Clio's certificate text
 (docs/marketing/pilot-certificate.md): the certificate cannot be given to another business, and a pilot that subscribes
