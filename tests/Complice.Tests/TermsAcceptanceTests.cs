@@ -196,6 +196,19 @@ public class TermsAcceptanceTests : IAsyncLifetime
 
     // ---- Trial emails: the "stop these emails" link ------------------------------------------------------------------
 
+    /// <summary>Anti-spam Act s. 6(2) and SOR/2012-36 s. 2 (read 2026-12-19): an email that invites a purchase names its
+    /// sender with a mailing address. No address set: the last trial email has no link to the plans.</summary>
+    [Fact]
+    public void Trial_emails_name_the_sender_and_invite_no_purchase_without_a_mailing_address()
+    {
+        var text = Web("Reminders", "TrialEmailText.cs");
+        Assert.Contains("if (sender is { IsReady: true }) (button, buttonLink) = (t[\"TrialEndingButton\"].Value", text);
+        Assert.Equal(1, text.Split("/billing").Length - 1);
+        Assert.Contains("sender?.SenderName ?? \"Complice\", sender?.MailingAddress", text);
+        Assert.Contains(".Append(Encode(from))", text);
+        Assert.Contains("unsubscribe, sender)", Web("Reminders", "TrialEmailService.cs"));
+    }
+
     [Fact]
     public async Task Trial_emails_carry_the_stop_link_and_skip_an_owner_who_stopped_them()
     {

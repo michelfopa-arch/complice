@@ -2,6 +2,7 @@ using Complice.Core.Auth;
 using Complice.Core.Billing;
 using Complice.Core.Email;
 using Complice.Core.Jurisdictions;
+using Complice.Core.News;
 using Complice.Core.Reminders;
 using Complice.Core.Rules;
 using Complice.Core.Tenants;
@@ -13,7 +14,7 @@ namespace Complice.Web.Reminders;
 /// <summary>Sends the trial email due for a business, if any (roadmap #50), to its owners who keep reminder emails on, with the "stop these emails" link like the other non-essential emails.</summary>
 public sealed class TrialEmailService(
     TrialEmailData trialEmails, ReminderData reminders, ChecklistData checklists, ObligationData obligations,
-    JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    JurisdictionOptions jurisdictions, NewsletterOptions sender, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <summary>The code of the email queued, or null when none was due.</summary>
     public async Task<string?> RunAsync(int tenantId, DateTime? nowUtc = null, CancellationToken cancellationToken = default)
@@ -35,7 +36,7 @@ public sealed class TrialEmailService(
             {
                 var language = Cultures.IsSupported(r.PreferredCulture) ? r.PreferredCulture : due.PreferredCulture;
                 var unsubscribe = $"{baseUrl.TrimEnd('/')}/{language}/email-preferences/{r.EmailPrefsToken}";
-                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl, due.JurisdictionCode, unsubscribe);
+                var (subject, html, text) = TrialEmailText.Build(t, language, due.EmailCode, due.LegalName, due.TrialEndsUtc, checklist, open, baseUrl, due.JurisdictionCode, unsubscribe, sender);
                 return new TrialEmailMessage(r.Email, subject, html, text, unsubscribe);
             })
             .ToList();

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using Complice.Core.Email;
+using Complice.Core.News;
 using Complice.Core.Tenants;
 using Complice.Web.Localization;
 using Microsoft.Extensions.Localization;
@@ -18,9 +19,13 @@ public static class TrialEmailText
     /// <param name="openObligations">Obligations not done yet (day 7).</param>
     /// <param name="jurisdictionCode">The business's province ("ON", "QC"): the colour of the button and links.</param>
     /// <param name="unsubscribeUrl">The owner's "stop these emails" link (email preferences), as in the other non-essential emails.</param>
+    /// <param name="sender">Who sends it. The anti-spam Act (S.C. 2010, c. 23, s. 6(2)) and SOR/2012-36, s. 2 ask a commercial
+    /// email for the sender's name and mailing address. Without an address, the last email stays a notice about the
+    /// account: no "See the plans" button.</param>
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string emailCode, string businessName, DateTime trialEndsUtc,
-        Checklist? checklist, int openObligations, string baseUrl, string jurisdictionCode, string? unsubscribeUrl = null)
+        Checklist? checklist, int openObligations, string baseUrl, string jurisdictionCode, string? unsubscribeUrl = null,
+        NewsletterOptions? sender = null)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -62,13 +67,15 @@ public static class TrialEmailText
                     subject = t["TrialEndingSubject", endsOn];
                     intro = t["TrialEndingIntro", businessName, endsOn];
                     paragraphs.Add(t["TrialEndingFree"]);
-                    (button, buttonLink) = (t["TrialEndingButton"].Value, $"{app}/billing");
+                    if (sender is { IsReady: true }) (button, buttonLink) = (t["TrialEndingButton"].Value, $"{app}/billing");
                     break;
             }
             var footer = t["TrialFooter", businessName].Value;
             var stop = t["PolUpdStop"].Value;
             var manage = t["ReminderManage"].Value;
             var account = $"{app}/account#emails";
+            var from = string.Join(" · ", new[] { sender?.SenderName ?? "Complice", sender?.MailingAddress, $"{baseUrl.TrimEnd('/')}/{language}" }
+                .Where(p => !string.IsNullOrWhiteSpace(p)));
 
             var text = new StringBuilder().Append(intro).Append("\n\n");
             foreach (var (item, link) in items) text.Append("- ").Append(item).Append("\n  ").Append(link).Append('\n');
@@ -76,7 +83,7 @@ public static class TrialEmailText
             foreach (var paragraph in paragraphs) text.Append(paragraph).Append("\n\n");
             text.Append(button).Append(Cultures.Colon(language)).Append(buttonLink).Append("\n\n").Append(footer).Append('\n');
             if (unsubscribeUrl is not null) text.Append(stop).Append(Cultures.Colon(language)).Append(unsubscribeUrl).Append('\n');
-            text.Append(manage).Append(Cultures.Colon(language)).Append(account).Append('\n');
+            text.Append(manage).Append(Cultures.Colon(language)).Append(account).Append('\n').Append(from).Append('\n');
 
             var html = new StringBuilder()
                 .Append("<div style='font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:560px'>")
@@ -95,7 +102,7 @@ public static class TrialEmailText
                 .Append("<p style='font-size:12px;color:#5b6b75'>").Append(Encode(footer)).Append("<br>");
             if (unsubscribeUrl is not null)
                 html.Append("<a style='color:#5b6b75' href='").Append(Encode(unsubscribeUrl)).Append("'>").Append(Encode(stop)).Append("</a> · ");
-            html.Append("<a style='color:#5b6b75' href='").Append(Encode(account)).Append("'>").Append(Encode(manage)).Append("</a></p></div>");
+            html.Append("<a style='color:#5b6b75' href='").Append(Encode(account)).Append("'>").Append(Encode(manage)).Append("</a><br>").Append(Encode(from)).Append("</p></div>");
             return (subject, html.ToString(), text.ToString());
         }
         finally

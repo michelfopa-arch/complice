@@ -47,6 +47,26 @@ s. 123.7 match; LSST ss. 49 and 51 match Annexe 1. P-39.1 ss. 3.5 and 3.8 match 
 **Open:** whether the 420 hours count per client or in total; whether breakage or a short till is an "operating cost"
 (s. 85.1): no official text found, the guides do not conclude.
 
+## 2026-12-19 late evening: anti-spam Act read, trial emails corrected
+
+Director. Justice Laws and the CRTC refuse this laptop (403); read instead from other official copies: the Act as passed (S.C. 2010,
+c. 23, Bill C-28, royal assent, https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4), ss. 1(2) to (5), 6, 9 to
+11, and the CRTC regulations in the Canada Gazette, Part II, 2012-03-28 (SOR/2012-36,
+https://www.gazette.gc.ca/rp-pr/p2/2012/2012-03-28/html/sor-dors36-eng.html), ss. 2 to 4. English only. **These are the texts as
+passed: later amendments not checked.**
+- s. 6(6) (account and subscription information) lifts only the consent of s. 6(1)(a). The form rules of s. 6(2) stay for a message
+  that is commercial under s. 1(2): sender's name, mailing address plus a phone, email or web address, and an unsubscribe link
+  (valid 60 days, acted on within 10 business days, s. 11).
+- **Corrected:** the trial emails now name the sender and the site; the last one invites a purchase ("See the plans") only once
+  `Newsletter:MailingAddress` is set. Until then its button opens the app. The unsubscribe link was already there.
+- **Policy update and weekly reminder emails:** factual information about the owner's own account, no offer in them; unchanged.
+- **Newsletter and "Email me this result":** already off until the address is set.
+- **Outreach to pilots by email (marketing):** a first email that presents Complice needs consent or an implied consent of s. 10(9)
+  (for example (b): address conspicuously published, no statement refusing such messages, relevant to the person's role), and in
+  every case the sender's name, mailing address and a way to unsubscribe. A phone call or a visit is not an electronic message.
+- **Open:** whether a post office box is enough as "mailing address" (the CRTC's guidelines, not read); the current
+  consolidated text; the French text; the Governor in Council regulations on exempt messages (s. 6(5)(c)).
+
 ## 2026-12-19 Ontario templates 2026.5: the program is a duty, not a fact
 
 Director. Read on e-Laws the same day (EN and FR): OHSA ss. 25(2)(j), 25(4), 32.0.1, 32.0.2, 32.0.3(1). The violence policy
@@ -202,7 +222,7 @@ Smoke-Free Ontario Act, 2017 and O. Reg. 268/18), and the CNESST, CAI, OQLF, WSI
    Schedule C does not say it, remove "to protect workers," / « protéger le personnel, » from the next version.
 2. **[Closed 2026-12-19, see the evening section above]** **QC harassment template against LNT ss. 81.18 to 81.20, and LSST, P-39.1 ss. 3.5 and 3.8:** LégisQuébec refused
    today. No reference line to 81.18-81.20 until s. 81.20 is read.
-3. **CASL s. 6 and the CRTC questions page:** refused. The trial emails now carry the unsubscribe link. ISED
+3. **[Act read 2026-12-19, see the late evening section above]** **CASL s. 6 and the CRTC questions page:** refused. The trial emails now carry the unsubscribe link. ISED
    (https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en/getting-consent-send-email, 2019) asks for "a current
    mailing address and either a phone number, email or website address"; it does not say whether a PO box is enough.
 4. Not reached in this pass: Competition Act, the Azure OpenAI and Microsoft 365 data pages, and the older notes below
