@@ -1,0 +1,80 @@
+{
+  "slug": "ontario-wage-statement",
+  "slugFr": "releve-de-salaire-ontario",
+  "group": "pay",
+  "order": 38,
+  "updated": "2026-12-20",
+  "next": {
+    "page": "/Tools/VacationPay"
+  },
+  "obligations": [],
+  "tools": [
+    "/Tools/VacationPay"
+  ],
+  "sources": [
+    {
+      "en": "Employment Standards Act, 2000, sections 11, 12, 12.1, 15, 15.1, 16 and 36(3)",
+      "fr": "Loi de 2000 sur les normes d'emploi, articles 11, 12, 12.1, 15, 15.1, 16 et paragraphe 36 (3)",
+      "url": "https://www.ontario.ca/laws/statute/00e41",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Payment of wages",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Versement des salaires",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/versement-des-salaires"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Record keeping",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Tenue de dossiers",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/record-keeping",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/tenue-de-dossiers"
+    }
+  ],
+  "en": {
+    "title": "Wage statements in Ontario: what each pay stub must show",
+    "description": "Ontario: what the wage statement shows on or before each pay day, when email is allowed, the statement when a job ends, and the records to keep.",
+    "answer": "Under section 12 of the Employment Standards Act, 2000 (ESA), on or before each pay day you must give each employee a written statement that sets out: the pay period; the wage rate, if there is one; the gross wages and, unless the employee is given this information in some other manner, how they were calculated; the amount and purpose of each deduction; any amount for room or board deemed paid under subsection 23(2); and the net wages. You may send it by email instead of on paper if the employee has a way to make a paper copy. When the job ends, a statement with the final amounts is due by the day the final wages are due (section 12.1). You keep the information in each statement for 3 years after you gave it (section 15).",
+    "who": [
+      "Employers whose staff are covered by the ESA, at each pay day, for each employee.",
+      "If an employee agreed to be paid vacation pay on each pay as it accrues, the vacation pay is shown on the statement apart from the other wages, or on a separate statement given at the same time (subsection 36(3))."
+    ],
+    "steps": [
+      "Set a recurring pay period and a recurring pay day (subsection 11(1)). Pay by cash, by cheque payable only to the employee, or by direct deposit into an account the employee selected and that is in their name; Ontario's guide says direct deposit includes Interac e-Transfer.",
+      "Give the statement on or before pay day: in writing, or by email if the employee has access to a means of making a paper copy (subsection 12(3)). Ontario's guide says the employee must be able to keep this information separate from their cheque. The ESA lists what the statement sets out, not its layout.",
+      "Show each deduction with its amount and its purpose, for example income tax, Employment Insurance, the Canada Pension Plan, or a deduction the employee authorized in writing (section 13). If the employee is told in some other manner how the gross wages are calculated (Ontario's guide gives the employment contract as an example), the statement does not have to repeat it.",
+      "When the job ends, pay the wages owed no later than the later of 7 days after the end and what would have been the next pay day (subsection 11(5)). By that day, give a written statement that also sets out the gross termination or severance pay and the gross vacation pay being paid, how they were calculated unless the employee is told in some other manner, and the other wage items (section 12.1).",
+      "Keep the records: name, address and start date, for 3 years after the job ends; the dates and times worked and the hours each day and week, for 3 years after the day or week; the information in each wage statement, for 3 years after it was given (section 15); vacation time and vacation pay, for 5 years (section 15.1). They must be readily available for an employment standards officer, even if someone else keeps them for you (section 16)."
+    ],
+    "notes": [
+      "For an employee paid a salary, subsection 15(3) lets you record only the hours worked beyond the regular work week and beyond 8 a day (or beyond the regular work day if it is longer), or no hours at all if the hours of work and overtime rules do not apply to that employee. Ontario's guide on record keeping explains when a pay counts as a salary.",
+      "The record of employment (ROE) for Employment Insurance and the yearly T4 slips are federal documents, not covered here; see our guide on the ROE.",
+      "This guide is general information and covers only the ESA. A contract or a collective agreement may give employees more."
+    ],
+    "nextText": "If you pay vacation pay on each pay, the free calculator gives the amount to show on the statement.",
+    "nextButton": "Calculate vacation pay"
+  },
+  "fr": {
+    "title": "Relevé de salaire en Ontario : ce que chaque paie doit indiquer",
+    "description": "Ontario : ce que le relevé de salaire indique au plus tard le jour de paie, l'envoi par courriel, le relevé de fin d'emploi et les dossiers à conserver.",
+    "answer": "Selon l'article 12 de la Loi de 2000 sur les normes d'emploi (LNE), au plus tard chaque jour de paie, vous remettez à chaque personne salariée un relevé écrit qui indique : la période de paie; le taux de salaire, s'il y a lieu; le salaire brut et, à moins que ce renseignement ne soit fourni à la personne d'une autre manière, son mode de calcul; le montant et l'objet de chaque retenue; la somme réputée versée au titre du logement ou des repas selon le paragraphe 23 (2); et le salaire net. Vous pouvez l'envoyer par courriel plutôt que sur papier si la personne a accès à un moyen d'en produire une copie papier. À la fin de l'emploi, un relevé avec les dernières sommes est dû au plus tard le jour où le dernier salaire doit être versé (article 12.1). Vous conservez les renseignements de chaque relevé pendant 3 ans après sa remise (article 15).",
+    "who": [
+      "Les entreprises dont le personnel est couvert par la LNE, à chaque jour de paie, pour chaque personne salariée.",
+      "Si une personne a accepté de recevoir son indemnité de vacances à chaque paie, au fur et à mesure qu'elle s'accumule, cette indemnité figure sur le relevé séparément du reste du salaire, ou sur un relevé distinct remis en même temps (paragraphe 36 (3))."
+    ],
+    "steps": [
+      "Fixez une période de paie et un jour de paie réguliers (paragraphe 11 (1)). Payez en espèces, par chèque payable seulement à la personne, ou par dépôt direct dans un compte qu'elle a choisi et qui est à son nom; le guide de l'Ontario précise que le dépôt direct comprend les virements électroniques par Interac.",
+      "Remettez le relevé au plus tard le jour de paie : par écrit, ou par courriel si la personne a accès à un moyen d'en produire une copie papier (paragraphe 12 (3)). Le guide de l'Ontario précise que la personne doit pouvoir conserver ces renseignements séparément de son chèque. La LNE fixe ce que le relevé indique, pas sa présentation.",
+      "Indiquez chaque retenue, son montant et son objet, par exemple l'impôt, l'assurance-emploi, le Régime de pensions du Canada ou une retenue que la personne a autorisée par écrit (article 13). Si le mode de calcul du salaire brut est communiqué à la personne d'une autre façon (le guide de l'Ontario donne l'exemple du contrat de travail), le relevé n'a pas à le répéter.",
+      "À la fin de l'emploi, versez le salaire dû au plus tard à la plus tardive de ces dates : 7 jours après la fin de l'emploi ou le jour qui aurait été le prochain jour de paie (paragraphe 11 (5)). Au plus tard ce jour-là, remettez un relevé écrit qui indique aussi l'indemnité de licenciement ou de cessation d'emploi brute et l'indemnité de vacances brute versées, leur mode de calcul à moins qu'il ne soit communiqué d'une autre manière, et les autres éléments du salaire (article 12.1).",
+      "Conservez les dossiers : nom, adresse et date du début de l'emploi, pendant 3 ans après la fin de l'emploi; dates et heures de travail et nombre d'heures par jour et par semaine, pendant 3 ans après le jour ou la semaine visés; renseignements de chaque relevé de salaire, pendant 3 ans après sa remise (article 15); congés et indemnité de vacances, pendant 5 ans (article 15.1). Ils doivent être facilement accessibles à une agente ou un agent des normes d'emploi, même si une autre personne les conserve pour vous (article 16)."
+    ],
+    "notes": [
+      "Pour une personne payée à salaire fixe, le paragraphe 15 (3) permet de consigner seulement les heures faites au-delà de la semaine normale de travail et au-delà de 8 heures par jour (ou de la journée normale si elle est plus longue), ou aucune heure si les règles sur les heures de travail et les heures supplémentaires ne s'appliquent pas à cette personne. Le guide de l'Ontario sur la tenue de dossiers explique quand une paie compte comme un salaire fixe.",
+      "Le relevé d'emploi (RE) pour l'assurance-emploi et les feuillets T4 annuels sont des documents fédéraux, non traités ici; voyez notre guide sur le relevé d'emploi.",
+      "Ce guide est de l'information générale et porte seulement sur la LNE. Un contrat ou une convention collective peut offrir davantage."
+    ],
+    "nextText": "Si vous versez l'indemnité de vacances à chaque paie, la calculatrice gratuite donne la somme à indiquer sur le relevé.",
+    "nextButton": "Calculer l'indemnité de vacances"
+  }
+}

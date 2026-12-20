@@ -7,7 +7,7 @@ using Complice.Core.Tenants;
 
 namespace Complice.Tests;
 
-/// <summary>The public answer pages, 37 for Ontario and 36 for Québec: complete in both languages and pointing at things that exist.</summary>
+/// <summary>The public answer pages, 39 for Ontario and 39 for Québec: complete in both languages and pointing at things that exist.</summary>
 public partial class GuideTests
 {
     private static readonly GuideLibrary Library = new();
@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_37_Ontario_guides_and_the_39_Quebec_guides()
+    public void Loads_the_39_Ontario_guides_and_the_39_Quebec_guides()
     {
-        Assert.Equal(76, Library.All.Count);
-        Assert.Equal(Enumerable.Range(1, 37), Library.For("ON").Select(g => g.Order).Order());
+        Assert.Equal(78, Library.All.Count);
+        Assert.Equal(Enumerable.Range(1, 39), Library.For("ON").Select(g => g.Order).Order());
         Assert.Equal(Enumerable.Range(1, 39), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(152, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(156, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -661,12 +661,48 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_wage_statement_and_reprisal_guides_cite_the_ESA_and_the_OHSA()
+    {
+        // Batch 10 (2026-12-20), read on e-Laws (ESA, OHSA) and ontario.ca the same day.
+        var wages = Library.Find("releve-de-salaire-ontario", "ON")!;
+        Assert.Equal("ontario-wage-statement", wages.Slug);
+        Assert.Equal("pay", wages.Group);
+        Assert.Contains("amount and purpose of each deduction", wages.En.Answer);
+        Assert.Contains("make a paper copy", wages.En.Answer);
+        Assert.Contains("section 12.1", wages.En.Answer);
+        Assert.Contains(wages.En.Steps, s => s.Contains("subsection 11(5)") && s.Contains("7 days"));
+        Assert.Contains(wages.En.Steps, s => s.Contains("5 years") && s.Contains("section 16"));
+        Assert.Equal(["/Tools/VacationPay"], wages.RelatedTools.Select(t => t.Page));
+
+        var reprisals = Library.Find("represailles-ontario", "ON")!;
+        Assert.Equal("ontario-reprisals", reprisals.Slug);
+        Assert.Equal("situations", reprisals.Group);
+        Assert.Contains("Section 74", reprisals.En.Answer);
+        Assert.Contains("Section 50 of the Occupational Health and Safety Act", reprisals.En.Answer);
+        Assert.Contains("up to the employer to prove", reprisals.En.Answer);
+        Assert.Contains(reprisals.En.Steps, s => s.Contains("within 2 years") && s.Contains("section 104"));
+        Assert.Contains(reprisals.En.Steps, s => s.Contains("Ontario Labour Relations Board"));
+
+        foreach (var guide in new[] { wages, reprisals })
+        {
+            Assert.All(guide.Sources, s => Assert.Matches(@"^https://www\.ontario\.ca/", s.Url));
+            Assert.All(guide.Sources, s => Assert.StartsWith("https://www.ontario.ca/fr/", s.UrlFr));
+            Assert.Null(Library.Find(guide.Slug, "QC"));
+            Assert.DoesNotContain("CNESST", guide.En.Answer + guide.Fr.Answer + string.Concat(guide.En.Steps));
+            var fr = new[] { guide.Fr.Title, guide.Fr.Description, guide.Fr.Answer, guide.Fr.NextText }.Concat(guide.Fr.Who).Concat(guide.Fr.Steps).Concat(guide.Fr.Notes ?? []);
+            Assert.All(fr, line => Assert.DoesNotContain(" :", line));
+            Assert.All(fr, line => Assert.DoesNotContain(" ;", line));
+            Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+        }
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(76, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(78, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
