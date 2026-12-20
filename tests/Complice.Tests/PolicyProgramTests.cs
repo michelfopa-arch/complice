@@ -119,6 +119,22 @@ public class PolicyProgramTests : IAsyncLifetime
             Assert.Contains(line, version.BodyFr);
     }
 
+    /// <summary>QA 2026-12-20 (M-02): the second designated person is optional in Québec, so the quiz's right answer
+    /// also holds for a business that names only one: the CNESST complaint, which the policy always states.</summary>
+    [Fact]
+    public async Task The_Quebec_quiz_answer_holds_without_a_second_designated_person()
+    {
+        await using var connection = await Connections.OpenAsync();
+        var right = await connection.QuerySingleAsync<(string En, string Fr)>("""
+            SELECT TextEn AS En, TextFr AS Fr FROM rules.PolicyQuestionChoice
+            WHERE JurisdictionCode = 'QC' AND TemplateCode = 'harassment_policy' AND QuestionCode = 'alternate' AND IsCorrect = 1
+            """);
+        Assert.Contains("file a complaint with the CNESST", right.En);
+        Assert.Contains("porter plainte à la CNESST", right.Fr);
+        var version = (await _policies.GetVersionAsync("QC", "harassment_policy"))!;
+        Assert.Contains("filing a complaint with the CNESST", version.BodyEn);
+    }
+
     /// <summary>Québec 2026.5 program and action plan (regulation O.C. 741-2026, ss. 2 and 3): the risks of sexual
     /// violence are part of the risks identified, and the risks field says so.</summary>
     [Theory]

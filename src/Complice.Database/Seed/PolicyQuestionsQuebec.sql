@@ -15,8 +15,8 @@ INSERT INTO @QcQuestion VALUES
 ('harassment_policy', 'alternate', 10,
     N'The designated person who receives complaints is involved in the situation. What do you do?',
     N'La personne désignée pour recevoir les plaintes est visée par la situation. Que faites-vous?',
-    N'See "Designated persons": in that case, contact the second designated person.',
-    N'Voir « Personnes désignées » : dans ce cas, adressez-vous à la deuxième personne désignée.'),
+    N'See "Designated persons" and "Complaint to the CNESST": contact the second designated person if the policy names one. You can also file a complaint with the CNESST.',
+    N'Voir « Personnes désignées » et « Recours à la CNESST » : adressez-vous à la deuxième personne désignée si la politique en nomme une. Vous pouvez aussi porter plainte à la CNESST.'),
 ('harassment_policy', 'social', 20,
     N'Does the policy apply at the team''s holiday party?',
     N'La politique s''applique-t-elle au party des Fêtes de l''équipe?',
@@ -35,7 +35,7 @@ INSERT INTO @QcQuestion VALUES
 
 INSERT INTO @QcChoice VALUES
 ('harassment_policy', 'alternate', 'a', N'Say nothing', N'Ne rien dire', 0),
-('harassment_policy', 'alternate', 'b', N'Contact the second designated person', N'S''adresser à la deuxième personne désignée', 1),
+('harassment_policy', 'alternate', 'b', N'Contact the second designated person named in the policy, or file a complaint with the CNESST', N'S''adresser à la deuxième personne désignée nommée dans la politique, ou porter plainte à la CNESST', 1),
 ('harassment_policy', 'alternate', 'c', N'Wait for the yearly review of the policy', N'Attendre la révision annuelle de la politique', 0),
 ('harassment_policy', 'social', 'a', N'No, only during working hours', N'Non, seulement pendant les heures de travail', 0),
 ('harassment_policy', 'social', 'b', N'Only if alcohol is served', N'Seulement si de l''alcool est servi', 0),

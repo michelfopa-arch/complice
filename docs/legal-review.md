@@ -13,6 +13,8 @@ day on e-Laws (API, English and French): ESA ss. 11, 12, 12.1, 13, 15, 15.1, 16,
 - **Wage statement, our wording to check:** "The ESA lists what the statement sets out, not its layout" (our reading: s. 12
   sets content, not form); "Interac e-Transfer" counts as direct deposit and "keep this information separate from their
   cheque" come from Ontario's guide, not the Act. Salaried exception (s. 15(3)) shortened.
+- **Director check before publishing (2026-12-20):** "Under both Acts" narrowed to "When an employee makes a complaint
+  under either Act", in both languages, so it does not say more than OHSA s. 50(5).
 - **Reprisals, our wording to check:** "Under both Acts, it is up to the employer to prove" (ESA s. 74(2) "in any
   proceeding under this Act", subject to s. 122(4); OHSA s. 50(5) only on an inquiry by the Board). The examples of daily
   situations (overtime question, sick day, safety concern) are ours; "refusal of unsafe work" is named by the OHSA guide.

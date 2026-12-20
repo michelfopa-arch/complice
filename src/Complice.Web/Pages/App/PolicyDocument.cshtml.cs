@@ -131,7 +131,9 @@ public class PolicyDocumentModel(
         if (queued > 0) outbox.Notify();
 
         TempData[RequestedKey] = queued;
-        return RedirectToPage(new { culture = Culture, code = Code });
+        // QA 2026-12-20 (M-01): back where the confirmation is, not at the top of the page, where the same button
+        // still showed and invited a second send.
+        return RedirectToPage(null, null, new { culture = Culture, code = Code }, "signatures");
     }
 
     /// <summary>Makes one employee's signing link and shows it with its QR code, on this answer only (QA-002). The link

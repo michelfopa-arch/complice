@@ -116,7 +116,7 @@
         </span>
     </div>
     @* Roadmap #87: send every unsigned policy to everyone, above the text. *@
-    @if (Model.HasPaidFeatures && !Model.JustAdopted)
+    @if (Model.HasPaidFeatures && !Model.JustAdopted && Model.JustRequested is null)
     {
         <partial name="_SendAll" model="Model.SendAll" />
     }
@@ -157,7 +157,7 @@
     <h2 class="h5">@T["SignaturesTitle"]</h2>
     @if (Model.JustRequested is { } sent)
     {
-        <div class="alert alert-success">@T["SignaturesRequested", sent]</div>
+        <div class="alert alert-success" role="status" data-just-requested>@T["SignaturesRequested", sent]</div>
     }
     @if (Model.Message is { } message)
     {

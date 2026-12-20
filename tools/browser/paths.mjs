@@ -1570,6 +1570,10 @@ step('Ask for signatures; the employee signs three policies from one link on a p
   const page = await open(owner.context, '/en/app/policydocument/harassment_policy');
   await submit(page, 'form[action*="handler=RequestSignatures"] button[type=submit]');
   check((await expectAlert(page)).startsWith('2 '), 'the page does not say 2 signing links were sent');
+  // QA 2026-12-20 (M-01): the page opens on the confirmation, and the "send all" button above the text is gone.
+  check(new URL(page.url()).hash === '#signatures', 'after sending, the page does not open on the signatures');
+  check(await page.locator('[data-just-requested]').isVisible(), 'the confirmation is not shown');
+  check((await page.locator('[data-send-all]').count()) === 0, 'the send-all button still shows right after sending');
 
   const mail = await mailTo(dana.email, before, /\/fr\/sign\//);
   check(/3 politiques/.test(mail), 'the email does not say there are 3 policies to sign');
