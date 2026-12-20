@@ -3,6 +3,29 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 Québec harassment policy compared with the sexual violence regulation (#118, template 2026.5)
+
+Read the same day, English and French PDFs: Regulation respecting the measures to prevent or put a stop to sexual
+violence, O.C. 741-2026, Gazette officielle du Québec, Part 2, May 27, 2026, pp. 1688-1689 (ss. 1 to 11). In force
+May 27, 2027; training (ss. 4 to 6) May 27, 2028. Moved forward from January.
+
+| Section | 2026.4 | 2026.5 |
+|---|---|---|
+| 2 inside and outside the workplace, social activities, technology, clients, employer | covered (scope, our rule) | same |
+| 3 written information to all workers: risks, social interactions, measures, procedure | partly (information on harassment, not in writing, no risks or measures) | added, in writing |
+| 4 to 6 training every 3 years, sufficient length, trainer able to identify and analyze the risks | designated persons and managers only | added "by May 27, 2028 at the latest, then at least every 3 years" |
+| 7 procedure with the steps, available in the workplace | covered | same |
+| 8 right to be accompanied by a person of one's choosing | **missing** | added |
+| 9 designated person, impartial, knowledge and skills | partly (trained, impartial in appendix 2) | added in the body |
+| 10 diligence, secondary victimization, risks found while handling | partly (without delay) | added |
+
+- **Left for January:** the obligation text of `harassment_policy` (ObligationsQuebec.sql) and the action plan and prevention
+  program templates do not name the regulation; a rule version on 2027-05-27 could name s. 3 (written information) and s. 7.
+  The 5 subjects of s. 5 are for the training (#39), not the policy.
+- **Our wording to check:** "Handle the situation so that it does not cause further harm" for « éviter que la prise en
+  charge entraîne des risques supplémentaires » (s. 10); the French "identifier" (guide) and "repérés" (policy, as in 2026.4) for
+  the same idea. Nothing from memory.
+
 ## 2026-12-20 Ontario exemptions read in O. Reg. 285/01 (five guides corrected)
 
 Read the same day on e-Laws, English and French: O. Reg. 285/01, ss. 1 to 18, and ESA s. 22(9).

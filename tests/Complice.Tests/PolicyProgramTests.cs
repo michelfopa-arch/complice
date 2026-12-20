@@ -91,6 +91,34 @@ public class PolicyProgramTests : IAsyncLifetime
             Assert.DoesNotContain(claim, version.BodyFr);
     }
 
+    /// <summary>Québec 2026.5, read against the sexual violence regulation (O.C. 741-2026, roadmap #118): the right to
+    /// be accompanied (s. 8), written information to all staff (s. 3), secondary victimization (s. 10), training every
+    /// 3 years from 2028 (ss. 4 to 6) and an impartial designated person with the skills (s. 9).</summary>
+    [Fact]
+    public async Task The_Quebec_harassment_policy_carries_the_sexual_violence_regulation()
+    {
+        var version = (await _policies.GetVersionAsync("QC", "harassment_policy"))!;
+        Assert.Equal("2026.5", version.VersionLabel);
+        foreach (var line in new[]
+        {
+            "You can be accompanied by a person of your choice when you make a complaint or a report",
+            "We give all staff, in writing, information on the risks of sexual violence identified in our workplace",
+            "such as secondary victimization",
+            "By May 27, 2028 at the latest, and then at least every 3 years",
+            "makes sure these persons act impartially",
+        })
+            Assert.Contains(line, version.BodyEn);
+        foreach (var line in new[]
+        {
+            "Une personne de votre choix peut vous accompagner quand vous faites une plainte ou un signalement",
+            "Nous remettons par écrit à tout le personnel de l'information sur les risques de violence à caractère sexuel",
+            "comme la victimisation secondaire",
+            "Au plus tard le 27 mai 2028, puis au moins tous les 3 ans",
+            "s'assure que ces personnes agissent de façon impartiale",
+        })
+            Assert.Contains(line, version.BodyFr);
+    }
+
     [Theory]
     [InlineData("ohs_policy", "ohs_program", null)]
     [InlineData("violence_policy", "violence_program", null)]

@@ -1,0 +1,75 @@
+{
+  "kind": "template",
+  "jurisdiction": "QC",
+  "note": "Compared on 2026-12-20 with the Regulation respecting the measures to prevent or put a stop to sexual violence (O.C. 741-2026, Gazette officielle du Québec, Part 2, May 27, 2026, pp. 1688-1689, read in English and French): s. 3 written information to all workers (risks, social interactions, measures, complaint procedure), ss. 4-6 training every 3 years from May 27, 2028, s. 8 right to be accompanied by a person of one's choosing, s. 9 designated person impartial with the knowledge and skills, s. 10 diligence, secondary victimization, risks found during handling. Already covered in 2026.4: s. 2 (inside and outside the workplace, social activities, technology, clients), s. 7 (procedure available in the workplace). The Regulation is in force May 27, 2027 (ss. 4-6 May 27, 2028); these lines can be adopted now. Started from version 2026.4.",
+  "template": "harassment_policy",
+  "versionLabel": "2026.5",
+  "publishedOn": "2026-12-20",
+  "changeSummaryEn": "Ready for Québec's sexual violence regulation (in force May 27, 2027): the right to be accompanied by a person of one's choice, written information to all staff on the risks and the measures, care to avoid secondary victimization, and training every 3 years from 2028.",
+  "changeSummaryFr": "Prête pour le règlement québécois sur la violence à caractère sexuel (en vigueur le 27 mai 2027) : le droit à l'accompagnement par la personne de son choix, de l'information écrite à tout le personnel sur les risques et les mesures, le souci d'éviter la victimisation secondaire et une formation tous les 3 ans à compter de 2028.",
+  "fields": [
+    {
+      "code": "report_to_name",
+      "sortOrder": 10,
+      "labelEn": "Designated person who receives complaints (name)",
+      "labelFr": "Personne désignée pour recevoir les plaintes (nom)",
+      "hintEn": "Usually the owner or the manager. They must be trained to receive and handle complaints.",
+      "hintFr": "Habituellement la personne propriétaire ou gestionnaire. Elle doit être formée pour recevoir et prendre en charge les plaintes.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "report_to_title",
+      "sortOrder": 20,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "alternate_name",
+      "sortOrder": 30,
+      "labelEn": "Second designated person, if the first is involved (name)",
+      "labelFr": "Deuxième personne désignée, si la première est visée (nom)",
+      "hintEn": "The person who receives complaints and reports if the first is involved. The CNESST recommends designating people whose credibility and independence are established within the business (our translation). The choice is yours.",
+      "hintFr": "La personne qui reçoit les plaintes et les signalements si la première est visée. La CNESST recommande « de désigner des personnes dont la crédibilité et l'indépendance sont établies à l'intérieur de l'entreprise ». Le choix vous revient.",
+      "required": false,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "alternate_title",
+      "sortOrder": 40,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": false,
+      "maxLength": 100,
+      "translatable": true
+    },
+    {
+      "code": "signed_by_name",
+      "sortOrder": 50,
+      "labelEn": "Adopted by (name)",
+      "labelFr": "Adoptée par (nom)",
+      "hintEn": "The highest level of management, for example the owner.",
+      "hintFr": "La plus haute direction, par exemple la personne propriétaire.",
+      "required": true,
+      "maxLength": 100,
+      "translatable": false
+    },
+    {
+      "code": "signed_by_title",
+      "sortOrder": 60,
+      "labelEn": "Their job title",
+      "labelFr": "Son poste",
+      "required": true,
+      "maxLength": 100,
+      "translatable": true
+    }
+  ],
+  "sortOrder": 0,
+  "conditions": [],
+  "sources": []
+}
