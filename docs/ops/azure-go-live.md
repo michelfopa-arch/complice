@@ -133,7 +133,7 @@ neutral Azure address `DoNotReply@<code>.azurecomm.net`, never from the other pr
 | `Jurisdictions:Hosts`, `Default`, `AllowQueryOverride=false` | `JurisdictionResolver` | `appsettings.json` (in git) |
 | `Jurisdictions:BaseUrls:ON` / `:QC` | links in reminders, trial emails, newsletter, tool emails, admin alerts | provision (ON = azurewebsites); domain script; QC defaults to `https://complicequebec.ca` from `appsettings.json` |
 | `Operator:Emails:0` | admin page (404 for anyone else), `MonitoringWorker` error email | provision (`-AlertEmail`) |
-| `Support:Email` | contact-form notices | provision (`-SupportEmail`, default the alert address) |
+| `Support:Email` | contact-form and suggested-question notices | provision (`-SupportEmail`, default the alert address) |
 | `Legal:OperatorName` (or `Legal:OperatorNames:QC`/`ON`), `Legal:Reviewed` | the terms' "Who we are" line only (optional; no address on any page) | provision (`-OperatorName`, `-LegalReviewed`) |
 | `Legal:PrivacyEmails:<province>` | privacy page of that province | domain script (`-PrivacyAddress`, must be at that domain) |
 | `Newsletter:MailingAddress` | newsletter and tool-result emails (off until set: CASL); never on the pages | provision (`-MailingAddress`) |

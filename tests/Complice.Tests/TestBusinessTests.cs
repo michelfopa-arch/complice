@@ -393,7 +393,7 @@ public class TestBusinessTests : IAsyncLifetime
             ["LoginCode_Create"] = "the sign-in code", ["Tenant_Close"] = "the owner who closes", ["NewHirePack_Finished"] = "the owner",
             ["Invitation_Create"] = "an address the tester types", ["Issue_Queue"] = "confirmed subscribers; the two addresses cannot subscribe",
             ["Subscriber_Request"] = "the sign-up refuses the two addresses", ["AppError_QueueAlert"] = "the operator", ["OperatorEmail_Queue"] = "the operator",
-            ["ContactMessage_Create"] = "no business", ["PilotApplication_Create"] = "no business", ["SupportTicket_Create"] = "no business",
+            ["ContactMessage_Create"] = "no business", ["PilotApplication_Create"] = "no business", ["QuestionSuggestion_Create"] = "no business: a notice to support", ["SupportTicket_Create"] = "no business",
             ["SupportTicket_SetDraft"] = "no business", ["ToolEmail_Queue"] = "a visitor's own request",
             ["ContractorReminder_Record"] = "ContractorReminder_Next", ["PolicyUpdateEmail_Record"] = "PolicyUpdateEmail_Next",
             ["TrialEmail_Record"] = "TrialEmail_Next", ["Reminder_Record"] = "ReminderService reads BusinessProfile.IsTest",

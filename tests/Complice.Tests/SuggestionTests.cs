@@ -50,7 +50,7 @@ public class SuggestionDatabaseTests : IAsyncLifetime
     public async Task DisposeAsync()
     {
         await using var connection = await Connections.OpenAsync();
-        await connection.ExecuteAsync("DELETE FROM ops.QuestionSuggestion WHERE Question LIKE '%' + @Mark + '%'", new { Mark = _mark });
+        await connection.ExecuteAsync("DELETE FROM ops.QuestionSuggestion WHERE Question LIKE '%' + @Mark + '%'; DELETE FROM ops.EmailOutbox WHERE ToAddress LIKE @Mark + '%'", new { Mark = _mark });
     }
 
     [Fact]
@@ -64,6 +64,29 @@ public class SuggestionDatabaseTests : IAsyncLifetime
             "SELECT Culture, PagePath, Status FROM ops.QuestionSuggestion WHERE Question LIKE '%' + @Mark + '%' ORDER BY QuestionSuggestionId",
             new { Mark = _mark })).ToList();
         Assert.Equal([("fr", "/fr/guides/paie-de-vacances", "N"), ("en", null, "N")], rows);
+    }
+
+    [Fact]
+    public async Task Support_gets_a_notice_with_the_question_until_the_hourly_limit_of_notices()
+    {
+        var to = $"{_mark}@test.complice.local";
+        var notice = SuggestionData.Notice(to, "QC", "fr", $"Dois-je payer <b> {_mark}?", "/fr/guides", "https://complicequebec.ca/");
+        Assert.StartsWith("[Complice QC] Suggested question: Dois-je payer", notice.Subject);
+        Assert.Contains("&lt;b&gt;", notice.HtmlBody);
+        Assert.Contains("https://complicequebec.ca/en/admin#suggestions", notice.TextBody);
+
+        await using var connection = await Connections.OpenAsync();
+        async Task<string> SaveAsync(int maxNotices) => await connection.QuerySingleAsync<string>("ops.QuestionSuggestion_Create", new
+        {
+            JurisdictionCode = "QC", Culture = "fr", Question = $"Avis {_mark}?", NotifyTo = to, notice.Subject, notice.HtmlBody, notice.TextBody,
+            MaxPerHour = 1000000, MaxNoticesPerHour = maxNotices,
+        }, commandType: System.Data.CommandType.StoredProcedure);
+        Assert.Equal("saved", await SaveAsync(1000000));
+        Assert.Equal("saved", await SaveAsync(0));
+
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @to", new { to }));
+        Assert.Equal(2, await connection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM ops.QuestionSuggestion WHERE Question LIKE '%' + @Mark + '%'", new { Mark = _mark }));
     }
 
     [Fact]

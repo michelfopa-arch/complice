@@ -1,4 +1,7 @@
+using Complice.Core.Email;
+using Complice.Core.Jurisdictions;
 using Complice.Core.Suggestions;
+using Complice.Core.Support;
 using Complice.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -8,11 +11,11 @@ using Microsoft.Extensions.Localization;
 namespace Complice.Web.Pages;
 
 /// <summary>
-/// Visitors suggest a question for a new public page (roadmap #10). Stored without any name or email;
+/// Visitors suggest a question for a new public page (roadmap #10). Stored without any name or email, with a notice to the support address;
 /// the thank-you page offers the newsletter to hear about new pages.
 /// </summary>
 [EnableRateLimiting("suggest")]
-public class SuggestQuestionModel(SuggestionData suggestions, IStringLocalizer<SharedResource> t, ILogger<SuggestQuestionModel> logger) : PageModel
+public class SuggestQuestionModel(SuggestionData suggestions, SupportOptions support, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t, ILogger<SuggestQuestionModel> logger) : PageModel
 {
     public string Culture => Cultures.Current(HttpContext);
     public bool Sent { get; private set; }
@@ -37,7 +40,10 @@ public class SuggestQuestionModel(SuggestionData suggestions, IStringLocalizer<S
             return Page();
         }
 
-        var outcome = await suggestions.CreateAsync(RequestJurisdiction.Get(HttpContext), Culture, question, PagePath, cancellationToken);
+        var jurisdiction = RequestJurisdiction.Get(HttpContext);
+        var notice = string.IsNullOrWhiteSpace(support.Email) ? null
+            : SuggestionData.Notice(support.Email, jurisdiction, Culture, question, PagePath, jurisdictions.BaseUrls.GetValueOrDefault(jurisdiction));
+        var outcome = await suggestions.CreateAsync(jurisdiction, Culture, question, PagePath, notice, cancellationToken);
         if (outcome == SuggestOutcome.Busy)
         {
             logger.LogWarning("Suggested question refused: the hourly cap is reached.");
@@ -45,6 +51,7 @@ public class SuggestQuestionModel(SuggestionData suggestions, IStringLocalizer<S
             ViewData["SuggestText"] = question;
             return Page();
         }
+        if (notice is not null) outbox.Notify();
         return RedirectToPage(new { culture = Culture, sent = true });
     }
 }
