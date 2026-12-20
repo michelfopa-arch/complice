@@ -3,6 +3,27 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 older guides read against the Acts, part 1 (5 of 57)
+
+The 18 guides added since 2026-12-18 were legal-checked before or just after publishing. The 57 older ones mostly rest on
+official web pages, not on the Acts. They are now read against the texts, riskiest first. Read in full on 2026-12-20:
+LNT (LégisQuébec, French), ESA 2000, O. Reg. 288/01 and OHSA (e-Laws API, English).
+
+| Guide | Result |
+|---|---|
+| quebec-notice-of-termination | corrected: indemnity due when employment ends (s. 83; the CNESST page also says the pay that follows), notice during a layoff has no effect (s. 82), 45 days for a s. 124 complaint, collective dismissal: higher of the two indemnities (s. 84.0.14) |
+| termination-pay | corrected: employment counted up to the day the notice is given (O. Reg. 288/01, s. 8(1)), periods 13 weeks apart or less added, fixed term over 12 months not exempt (s. 2(2)(b)), vacation in the notice only with consent (s. 7) |
+| severance-pay | corrected: all time counts, continuous or not (s. 65(2)), missing notice weeks added (s. 65(4)), exceptions (s. 9), instalments 3 years at most (s. 66(2)) |
+| harassment-complaint-next-steps | corrected: written results go to the worker who may have experienced the harassment, and to the alleged harasser only if a worker of the employer (s. 32.0.7(1)(b)) |
+| quebec-harassment-complaint | matches ss. 81.18 to 81.20, 123, 123.6, 123.7: no change |
+
+**Ontario termination calculator corrected too:** new optional field "Day you give the written notice". Before, the weeks
+were counted to the last day (one week too many in some cases), and severance pay left out the notice not given (slightly
+too low without notice). Not covered: earlier periods of employment, mass terminations, the exemptions.
+
+**Not checked:** the French version of the Ontario Act and regulation. **Next:** harassment policies (both), vacation pay,
+statutory and public holidays, overtime, then the rest.
+
 ## 2026-12-19 guide batch 9: Québec statement of wages
 
 Director. Read the same day, in French: the CNESST pages listed as sources of `quebec-cnesst-statement-of-wages` (plus lines 1 to

@@ -3,13 +3,14 @@
   "slugFr": "indemnite-licenciement",
   "group": "pay",
   "order": 13,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/TerminationPay" },
   "obligations": [],
   "tools": ["/Tools/TerminationPay"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Termination of employment", "fr": "Guide de la Loi sur les normes d'emploi : licenciement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" },
-    { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, Part XV", "fr": "Loi sur les normes d'emploi, partie XV", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 288/01: Termination and severance of employment", "fr": "Règl. de l'Ont. 288/01 : licenciement et cessation d'emploi", "url": "https://www.ontario.ca/laws/regulation/010288", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010288" }
   ],
   "en": {
     "title": "Termination pay in Ontario: how much notice you owe",
@@ -17,12 +18,12 @@
     "answer": "After 3 months of employment, an Ontario employee who is let go is owed written notice or termination pay instead: 1 week under 1 year, 2 weeks from 1 to under 3 years, then 1 week per completed year, up to 8 weeks.",
     "who": [
       "Employees with 3 months or more of continuous employment.",
-      "Not owed in some cases, such as wilful misconduct or a fixed-term contract that ends as agreed. Mass terminations of 50 or more employees have longer notice."
+      "Not owed in some cases, such as wilful misconduct or a fixed-term contract of 12 months or less that ends as agreed. Mass terminations of 50 or more employees have longer notice."
     ],
     "steps": [
-      "Count the completed years and months from the first day of work to the last.",
+      "Count the completed years and months from the first day of work to the day you give the written notice, or to the last day if you give none. Two periods of employment 13 weeks apart or less are added together.",
       "Find the notice weeks: 1 week under 1 year, 2 weeks from 1 to under 3 years, 3 weeks at 3 years, up to 8 weeks at 8 years or more.",
-      "Give written notice that long in advance, or pay the regular wages for those weeks instead, or a mix of both.",
+      "Give written notice that long in advance, or pay the regular wages for those weeks instead, or a mix of both. Vacation counts in the notice period only if the employee agrees after receiving the notice.",
       "Keep paying benefit plan contributions during the notice period, even when you pay instead of notice.",
       "Pay termination pay by the later of 7 days after the job ends or the next regular pay day."
     ],
@@ -38,12 +39,12 @@
     "answer": "Après 3 mois d'emploi, une personne licenciée en Ontario a droit à un préavis écrit ou à une indemnité de licenciement à la place : 1 semaine pour moins de 1 an, 2 semaines de 1 an à moins de 3 ans, puis 1 semaine par année complète, jusqu'à 8 semaines.",
     "who": [
       "Les personnes employées depuis 3 mois ou plus sans interruption.",
-      "Non dû dans certains cas, comme une inconduite délibérée ou un contrat à durée déterminée qui se termine comme prévu. Les licenciements collectifs de 50 personnes employées ou plus ont des préavis plus longs."
+      "Non dû dans certains cas, comme une inconduite délibérée ou un contrat à durée déterminée de 12 mois ou moins qui se termine comme prévu. Les licenciements collectifs de 50 personnes employées ou plus ont des préavis plus longs."
     ],
     "steps": [
-      "Comptez les années et mois complets entre le premier et le dernier jour de travail.",
+      "Comptez les années et mois complets entre le premier jour de travail et le jour où vous donnez le préavis écrit, ou le dernier jour si vous n'en donnez pas. Deux périodes d'emploi séparées de 13 semaines ou moins s'additionnent.",
       "Trouvez les semaines de préavis : 1 semaine pour moins de 1 an, 2 semaines de 1 an à moins de 3 ans, 3 semaines à 3 ans, jusqu'à 8 semaines à 8 ans ou plus.",
-      "Donnez un préavis écrit de cette durée, ou payez le salaire normal de ces semaines à la place, ou une combinaison des deux.",
+      "Donnez un préavis écrit de cette durée, ou payez le salaire normal de ces semaines à la place, ou une combinaison des deux. Les vacances comptent dans le préavis seulement si la personne y consent après l'avoir reçu.",
       "Continuez de verser les cotisations aux régimes d'avantages sociaux pendant la période de préavis, même si vous payez à la place du préavis.",
       "Versez l'indemnité au plus tard 7 jours après la fin de l'emploi ou le jour de paie normal suivant, selon la date la plus tardive."
     ],

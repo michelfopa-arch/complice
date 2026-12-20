@@ -1669,7 +1669,7 @@
     <value>{0} {0:plural:semaine|semaines} de salaire normal</value>
   </data>
   <data name="TermSeveranceHow" xml:space="preserve">
-    <value>Une semaine de salaire normal par année d&apos;emploi complète, plus les mois complets en fraction d&apos;année, jusqu&apos;à 26 semaines. Elle s&apos;ajoute au préavis ou à l&apos;indemnité de licenciement.</value>
+    <value>Une semaine de salaire normal par année d&apos;emploi complète, plus les mois complets en fraction d&apos;année, jusqu&apos;à 26 semaines. Les semaines de préavis non données comptent comme travaillées. Elle s&apos;ajoute au préavis ou à l&apos;indemnité de licenciement.</value>
   </data>
   <data name="TermAlsoTitle" xml:space="preserve">
     <value>N&apos;oubliez pas</value>
@@ -1717,7 +1717,7 @@
     <value>L&apos;indemnité de cessation d&apos;emploi est due, en plus du préavis, à une personne employée qui compte 5 ans d&apos;emploi ou plus lorsque la masse salariale de l&apos;employeur atteint 2,5 millions de dollars ou plus, ou lorsque 50 personnes employées ou plus perdent leur emploi en 6 mois parce que l&apos;entreprise ferme définitivement, en tout ou en partie. Elle équivaut à une semaine de salaire normal par année d&apos;emploi, jusqu&apos;à 26 semaines.</value>
   </data>
   <data name="TermExceptions" xml:space="preserve">
-    <value>D&apos;autres règles s&apos;appliquent lorsque 50 personnes employées ou plus sont licenciées en 4 semaines (licenciement collectif), et certaines situations sont exemptées, comme l&apos;inconduite délibérée ou un contrat à durée déterminée qui prend fin comme prévu. Le calculateur ne couvre pas ces cas.</value>
+    <value>D&apos;autres règles s&apos;appliquent lorsque 50 personnes employées ou plus sont licenciées en 4 semaines (licenciement collectif), et certaines situations sont exemptées, comme l&apos;inconduite délibérée ou un contrat à durée déterminée de 12 mois ou moins qui prend fin comme prévu. Le calculateur ne couvre pas ces cas.</value>
   </data>
   <data name="TermSourceTermination" xml:space="preserve">
     <value>Guide de la Loi sur les normes d&apos;emploi : licenciement</value>
@@ -8278,5 +8278,23 @@
   </data>
   <data name="ProgramNotProvidedPublic" xml:space="preserve">
     <value>Complice ne fournit pas ce programme : il est distinct de la politique.</value>
+  </data>
+  <data name="TermNoticeGivenLabel" xml:space="preserve">
+    <value>Jour où vous donnez le préavis écrit (facultatif)</value>
+  </data>
+  <data name="TermNoticeGivenHint" xml:space="preserve">
+    <value>Laissez vide si vous versez une indemnité au lieu du préavis. Les semaines de préavis se calculent jusqu'à ce jour.</value>
+  </data>
+  <data name="TermNoticeGivenInvalid" xml:space="preserve">
+    <value>Entrez une date entre le premier jour et le jour où l'emploi prend fin.</value>
+  </data>
+  <data name="TermNoticeEnough" xml:space="preserve">
+    <value>Le préavis entré couvre ces semaines.</value>
+  </data>
+  <data name="TermNoticeShort" xml:space="preserve">
+    <value>Il manque {0} {0:plural:semaine|semaines} au préavis entré, à payer à la place :</value>
+  </data>
+  <data name="TermSourceRegulation" xml:space="preserve">
+    <value>Règl. de l'Ont. 288/01 (calcul de la durée de l'emploi)</value>
   </data>
 </root>

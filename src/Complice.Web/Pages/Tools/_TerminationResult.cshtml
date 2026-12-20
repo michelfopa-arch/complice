@@ -16,9 +16,17 @@ else
 {
     <p class="fs-5 fw-semibold mb-1">@T["TermNoticeWeeks", result.NoticeWeeks]</p>
     <p>@T["TermNoticeHow"]</p>
-    @if (result.TerminationPay is { } pay)
+    @if (result.MissingNoticeWeeks == 0)
     {
-        <p class="mb-3">@T["TermPayAmount", pay.ToString("C2"), result.NoticeWeeks, Model.WeeklyWages!.Value.ToString("C2")]</p>
+        <p class="mb-3">@T["TermNoticeEnough"]</p>
+    }
+    else if (result.NoticeTooShort)
+    {
+        <p class="mb-1">@T["TermNoticeShort", Weeks(result.MissingNoticeWeeks)]</p>
+    }
+    @if (result.TerminationPay is > 0 and { } pay)
+    {
+        <p class="mb-3">@T["TermPayAmount", pay.ToString("C2"), Weeks(result.MissingNoticeWeeks), Model.WeeklyWages!.Value.ToString("C2")]</p>
     }
 }
 

@@ -15,6 +15,10 @@ public class TerminationPayModel(IStringLocalizer<SharedResource> t, Complice.We
 {
     [BindProperty(SupportsGet = true)] public string? Start { get; set; }
     [BindProperty(SupportsGet = true)] public string? End { get; set; }
+
+    /// <summary>The day the written notice is given; empty when the employer pays instead of notice.</summary>
+    [BindProperty(SupportsGet = true)] public string? NoticeGiven { get; set; }
+
     [BindProperty(SupportsGet = true)] public string? Wages { get; set; }
     [BindProperty(SupportsGet = true)] public Answer Payroll { get; set; }
 
@@ -35,6 +39,10 @@ public class TerminationPayModel(IStringLocalizer<SharedResource> t, Complice.We
         if (end is null || end > today.AddYears(2)) ModelState.AddModelError(nameof(End), t["CalcDateInvalid"]);
         else if (start is not null && end < start) ModelState.AddModelError(nameof(End), t["CalcEndBeforeStart"]);
 
+        var noticeGiven = ParseDate(NoticeGiven);
+        if (!string.IsNullOrWhiteSpace(NoticeGiven) && (noticeGiven is null || noticeGiven < start || noticeGiven > end))
+            ModelState.AddModelError(nameof(NoticeGiven), t["TermNoticeGivenInvalid"]);
+
         if (!string.IsNullOrWhiteSpace(Wages))
         {
             WeeklyWages = EmploymentCalculators.ParseAmount(Wages);
@@ -42,7 +50,7 @@ public class TerminationPayModel(IStringLocalizer<SharedResource> t, Complice.We
         }
         if (!ModelState.IsValid) return Page();
 
-        Result = EmploymentCalculators.Termination(start!.Value, end!.Value, WeeklyWages, Payroll);
+        Result = EmploymentCalculators.Termination(start!.Value, end!.Value, WeeklyWages, Payroll, noticeGiven);
         HttpContext.CountTool("termination_pay");
         return Page();
     }

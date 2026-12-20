@@ -49,10 +49,10 @@ public class EmploymentCalculatorTests
     public void Severance_counts_completed_months_as_a_fraction()
     {
         // 7 years 6 months with a payroll of $2.5 million or more: 7 weeks of notice and 7.5 weeks of severance.
-        var result = EmploymentCalculators.Termination(D(2019, 1, 10), D(2026, 7, 10), 1_200m, Answer.Yes);
+        var result = EmploymentCalculators.Termination(D(2019, 1, 10), D(2026, 7, 10), 1_200m, Answer.Yes, D(2026, 5, 22));
 
         Assert.Equal(7, result.NoticeWeeks);
-        Assert.Equal(8_400m, result.TerminationPay);
+        Assert.Equal(0m, result.TerminationPay);   // 7 weeks of notice were given
         Assert.Equal(SeveranceStatus.Owed, result.Severance);
         Assert.Equal(7.5m, result.SeveranceWeeks);
         Assert.Equal(9_000m, result.SeverancePay);
@@ -73,13 +73,43 @@ public class EmploymentCalculatorTests
     [InlineData(Answer.NotSure, SeveranceStatus.OwedIfPayroll, 6)]
     public void Severance_depends_on_the_payroll(Answer payroll, SeveranceStatus status, int weeks)
     {
-        var result = EmploymentCalculators.Termination(D(2020, 1, 1), D(2026, 1, 1), null, payroll);
+        var result = EmploymentCalculators.Termination(D(2020, 1, 1), D(2026, 1, 1), null, payroll, D(2025, 11, 1));
 
         Assert.Equal(status, result.Severance);
         Assert.Equal(weeks, result.SeveranceWeeks);
         Assert.Null(result.TerminationPay);
         Assert.Null(result.SeverancePay);
     }
+
+    [Fact]
+    public void Notice_weeks_count_employment_up_to_the_day_the_notice_is_given()
+    {
+        // O. Reg. 288/01, s. 8 (1): 2 years 11 months when the notice is given, 3 years on the last day: 2 weeks, not 3.
+        var given = EmploymentCalculators.Termination(D(2023, 6, 1), D(2026, 6, 1), 1_000m, Answer.No, D(2026, 5, 18));
+        Assert.Equal((2, 0m, 0m), (given.NoticeWeeks, given.MissingNoticeWeeks, given.TerminationPay));
+
+        var none = EmploymentCalculators.Termination(D(2023, 6, 1), D(2026, 6, 1), 1_000m, Answer.No);
+        Assert.Equal((3, 3m, 3_000m), (none.NoticeWeeks, none.MissingNoticeWeeks, none.TerminationPay));
+
+        var tooShort = EmploymentCalculators.Termination(D(2023, 6, 1), D(2026, 6, 1), 1_000m, Answer.No, D(2026, 5, 25));
+        Assert.True(tooShort.NoticeTooShort);
+        Assert.Equal((2, 1m, 1_000m), (tooShort.NoticeWeeks, tooShort.MissingNoticeWeeks, tooShort.TerminationPay));
+    }
+
+    [Fact]
+    public void Severance_counts_the_notice_that_was_not_given()
+    {
+        // Act, s. 65 (4): 7 years 6 months and no notice: 7 weeks more, so 7 years 7 months.
+        var result = EmploymentCalculators.Termination(D(2019, 1, 10), D(2026, 7, 10), 1_200m, Answer.Yes);
+        Assert.Equal(7.58m, result.SeveranceWeeks);
+
+        // The missing weeks change the amount, not the 5 years needed (s. 64 (1)).
+        Assert.Equal(SeveranceStatus.UnderFiveYears, EmploymentCalculators.Termination(D(2021, 7, 1), D(2026, 6, 15), null, Answer.Yes).Severance);
+    }
+
+    [Fact]
+    public void A_notice_date_outside_the_employment_is_refused() =>
+        Assert.Throws<ArgumentException>(() => EmploymentCalculators.Termination(D(2020, 5, 1), D(2026, 4, 1), null, Answer.Yes, D(2026, 4, 2)));
 
     [Fact]
     public void End_before_start_is_refused() =>

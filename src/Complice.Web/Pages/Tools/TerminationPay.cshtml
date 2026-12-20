@@ -38,6 +38,12 @@
                     <span asp-validation-for="End" class="text-danger small"></span>
                 </div>
                 <div class="col-sm-6">
+                    <label for="notice-given" class="form-label fw-semibold">@T["TermNoticeGivenLabel"]</label>
+                    <input type="date" id="notice-given" name="NoticeGiven" value="@Model.NoticeGiven" class="form-control" aria-describedby="notice-given-hint" />
+                    <div id="notice-given-hint" class="form-text">@T["TermNoticeGivenHint"]</div>
+                    <span asp-validation-for="NoticeGiven" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
                     <label for="wages" class="form-label fw-semibold">@T["TermWagesLabel"]</label>
                     <input type="text" inputmode="decimal" id="wages" name="Wages" value="@Model.Wages" class="form-control" maxlength="20" aria-describedby="wages-hint" />
                     <div id="wages-hint" class="form-text">@T["TermWagesHint"]</div>
@@ -80,6 +86,7 @@
             <p class="small">
                 <span class="text-muted">@T["SourcesLabel"]</span>
                 <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" target="_blank" rel="noopener" class="me-2">@T["TermSourceTermination"]</a>
+                <a href="@(culture == "fr" ? "https://www.ontario.ca/fr/lois/reglement/010288" : "https://www.ontario.ca/laws/regulation/010288")" target="_blank" rel="noopener" class="me-2">@T["TermSourceRegulation"]</a>
                 <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/severance-pay" target="_blank" rel="noopener">@T["TermSourceSeverance"]</a>
                 @if (culture == "fr")
                 {

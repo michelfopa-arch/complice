@@ -4,13 +4,13 @@
   "slugFr": "avis-de-cessation-d-emploi-quebec",
   "group": "situations",
   "order": 3,
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/QuebecTerminationNotice" },
   "obligations": [],
   "tools": ["/Tools/QuebecTerminationNotice"],
   "sources": [
     { "en": "CNESST: Notice of termination of employment and indemnity", "fr": "CNESST : Avis de cessation d'emploi et indemnité", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/termination-employment/notice-termination-employment-and-indemnity", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/fin-demploi/avis-cessation-demploi-indemnite" },
-    { "en": "Act respecting labour standards, sections 82, 83 and 124", "fr": "Loi sur les normes du travail, articles 82, 83 et 124", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+    { "en": "Act respecting labour standards, sections 82 to 83, 84.0.1 to 84.0.14 and 124", "fr": "Loi sur les normes du travail, articles 82 à 83, 84.0.1 à 84.0.14 et 124", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
   ],
   "en": {
     "title": "How much notice to end employment in Québec?",
@@ -23,12 +23,13 @@
     "steps": [
       "Find the continuous service from the first day of employment to the last day.",
       "Give written notice of 1, 2, 4 or 8 weeks, as the service requires. Vacation cannot be part of the notice period.",
-      "If the notice is shorter, pay the regular wages for the missing weeks, without overtime, at the end of employment or with the next pay.",
+      "If the notice is shorter, pay the regular wages for the missing weeks, without overtime. The Act says to pay when employment ends (s. 83); the CNESST page also mentions the pay that follows.",
       "Pay what else is owed: wages, vacation indemnity earned and not taken, and any other amount due."
     ],
     "notes": [
-      "Apart from the notice or the indemnity in lieu of notice, Québec labour standards provide no separate severance pay. With 2 years or more of continuous service, an employee can complain to the CNESST about a dismissal made without good and sufficient cause.",
-      "Dismissing 10 or more employees of one establishment within 2 months is a collective dismissal, with its own notice; the two indemnities do not add up."
+      "A notice of termination given while the person is laid off has no effect, except in a seasonal job that usually lasts 6 months or less each year (s. 82).",
+      "Apart from the notice or the indemnity in lieu of notice, Québec labour standards provide no separate severance pay. With 2 years or more of continuous service, an employee can complain to the CNESST, within 45 days, about a dismissal made without good and sufficient cause (s. 124).",
+      "Dismissing 10 or more employees of one establishment within 2 months is a collective dismissal, with its own notice to the Minister of Employment, on top of the notice to each person. If both notices are missing, the person receives the higher of the two indemnities, not both (ss. 84.0.4 and 84.0.14)."
     ],
     "nextText": "The free calculator gives the weeks of notice and the indemnity in dollars.",
     "nextButton": "Calculate the notice"
@@ -44,12 +45,13 @@
     "steps": [
       "Calculez le service continu du premier au dernier jour d'emploi.",
       "Donnez un avis écrit de 1, 2, 4 ou 8 semaines selon le service. Les vacances ne peuvent pas faire partie de la période d'avis.",
-      "Si l'avis est plus court, versez le salaire habituel des semaines manquantes, sans les heures supplémentaires, à la fin de l'emploi ou avec la paie suivante.",
+      "Si l'avis est plus court, versez le salaire habituel des semaines manquantes, sans les heures supplémentaires. La loi prévoit le versement au moment de la cessation d'emploi (art. 83); la page de la CNESST mentionne aussi la paie qui suit.",
       "Versez aussi ce qui reste dû : salaire, indemnité de vacances acquise et non prise, et tout autre montant."
     ],
     "notes": [
-      "En dehors de l'avis ou de l'indemnité qui le remplace, les normes du travail du Québec ne prévoient pas d'indemnité de licenciement distincte. Avec 2 ans ou plus de service continu, la personne peut porter plainte à la CNESST contre un congédiement fait sans cause juste et suffisante.",
-      "Le licenciement de 10 personnes ou plus d'un même établissement en 2 mois est un licenciement collectif, avec son propre avis; les deux indemnités ne s'additionnent pas."
+      "Un avis de cessation d'emploi donné pendant une mise à pied est nul, sauf pour un emploi saisonnier qui ne dépasse habituellement pas 6 mois par année (art. 82).",
+      "En dehors de l'avis ou de l'indemnité qui le remplace, les normes du travail du Québec ne prévoient pas d'indemnité de licenciement distincte. Avec 2 ans ou plus de service continu, la personne peut porter plainte à la CNESST, dans les 45 jours, contre un congédiement fait sans cause juste et suffisante (art. 124).",
+      "Le licenciement de 10 personnes ou plus d'un même établissement en 2 mois est un licenciement collectif, avec son propre avis au ministre de l'Emploi, en plus de l'avis à chaque personne. Si les deux avis manquent, la personne reçoit la plus élevée des deux indemnités, pas les deux (art. 84.0.4 et 84.0.14)."
     ],
     "nextText": "Le calculateur gratuit donne les semaines d'avis et l'indemnité en dollars.",
     "nextButton": "Calculer l'avis"

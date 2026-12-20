@@ -1669,7 +1669,7 @@
     <value>{0} {0:plural:week|weeks} of regular wages</value>
   </data>
   <data name="TermSeveranceHow" xml:space="preserve">
-    <value>One week of regular wages per completed year of employment, plus completed months as a fraction of a year, up to 26 weeks. It is paid in addition to notice or termination pay.</value>
+    <value>One week of regular wages per completed year of employment, plus completed months as a fraction of a year, up to 26 weeks. Notice weeks that were not given are counted as worked. It is paid in addition to notice or termination pay.</value>
   </data>
   <data name="TermAlsoTitle" xml:space="preserve">
     <value>Also remember</value>
@@ -1717,7 +1717,7 @@
     <value>Severance pay is owed, on top of notice, to an employee with 5 or more years of employment when the employer&apos;s payroll is $2.5 million or more, or when 50 or more employees lose their jobs within 6 months because all or part of the business closes for good. It is one week of regular wages per year of employment, up to 26 weeks.</value>
   </data>
   <data name="TermExceptions" xml:space="preserve">
-    <value>Different rules apply when 50 or more employees are terminated within 4 weeks (mass termination), and some situations are exempt, such as wilful misconduct or a fixed-term contract that ends as agreed. The calculator does not cover these cases.</value>
+    <value>Different rules apply when 50 or more employees are terminated within 4 weeks (mass termination), and some situations are exempt, such as wilful misconduct or a fixed-term contract of 12 months or less that ends as agreed. The calculator does not cover these cases.</value>
   </data>
   <data name="TermSourceTermination" xml:space="preserve">
     <value>Your guide to the Employment Standards Act: Termination of employment</value>
@@ -8278,5 +8278,23 @@
   </data>
   <data name="ProgramNotProvidedPublic" xml:space="preserve">
     <value>Complice does not provide this program: it is separate from the policy.</value>
+  </data>
+  <data name="TermNoticeGivenLabel" xml:space="preserve">
+    <value>Day you give the written notice (optional)</value>
+  </data>
+  <data name="TermNoticeGivenHint" xml:space="preserve">
+    <value>Leave empty if you pay instead of giving notice. The weeks of notice are counted up to this day.</value>
+  </data>
+  <data name="TermNoticeGivenInvalid" xml:space="preserve">
+    <value>Enter a date between the first day and the day employment ends.</value>
+  </data>
+  <data name="TermNoticeEnough" xml:space="preserve">
+    <value>The notice you entered covers these weeks.</value>
+  </data>
+  <data name="TermNoticeShort" xml:space="preserve">
+    <value>The notice you entered is shorter by {0} {0:plural:week|weeks}, to pay instead:</value>
+  </data>
+  <data name="TermSourceRegulation" xml:space="preserve">
+    <value>O. Reg. 288/01 (counting employment)</value>
   </data>
 </root>

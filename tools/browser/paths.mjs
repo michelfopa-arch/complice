@@ -416,6 +416,10 @@ step('Pay calculators', async () => {
   await termination.check('input[name=Payroll][value="No"]');
   await submit(termination, 'main form button[type=submit]');
   check(await termination.locator('#result').count() > 0, 'the termination pay calculator shows no result');
+  // The day the notice is given sets the weeks: 2 years 11 months that day is 2 weeks, although 3 years are complete at the end.
+  const given = await open(visitor, '/en/tools/termination-pay-calculator?Start=2023-06-01&End=2026-06-01&NoticeGiven=2026-05-18&Wages=1000&Payroll=No');
+  const text = await given.locator('#result').innerText();
+  check(text.includes('2 weeks') && text.includes('covers these weeks'), `the notice date is not used: ${text}`);
 });
 
 step('Job posting checker', async () => {

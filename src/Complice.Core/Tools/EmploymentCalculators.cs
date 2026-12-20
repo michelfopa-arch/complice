@@ -35,8 +35,12 @@ public enum SeveranceStatus
 
 public sealed record TerminationResult(
     ServiceLength Service, int NoticeWeeks, decimal? TerminationPay,
-    SeveranceStatus Severance, decimal SeveranceWeeks, decimal? SeverancePay)
+    SeveranceStatus Severance, decimal SeveranceWeeks, decimal? SeverancePay,
+    decimal MissingNoticeWeeks = 0)
 {
+    /// <summary>Part of the notice was given, but not all of it.</summary>
+    public bool NoticeTooShort => MissingNoticeWeeks > 0 && MissingNoticeWeeks < NoticeWeeks;
+
     public bool SeveranceMayApply => Severance is SeveranceStatus.Owed or SeveranceStatus.OwedIfPayroll;
 }
 
@@ -68,14 +72,20 @@ public static class EmploymentCalculators
     /// <summary>
     /// Severance pay: with 5 years or more and a payroll of $2.5 million or more, one week of regular wages per completed
     /// year plus completed months as a fraction of a year, up to 26 weeks.
+    /// The notice weeks count employment up to the day the written notice is given, or to the last day without notice
+    /// (O. Reg. 288/01, s. 8 (1)). Severance pay is counted as if the missing notice had been worked (Act, s. 65 (4)).
     /// </summary>
-    public static TerminationResult Termination(DateOnly start, DateOnly end, decimal? weeklyWages, Answer payrollAtLeast25M)
+    /// <param name="noticeGiven">The day the written notice was given; null when the employer pays instead of notice.</param>
+    public static TerminationResult Termination(DateOnly start, DateOnly end, decimal? weeklyWages, Answer payrollAtLeast25M, DateOnly? noticeGiven = null)
     {
         if (end < start) throw new ArgumentException("The end date is before the start date.", nameof(end));
+        if (noticeGiven < start || noticeGiven > end) throw new ArgumentException("The notice date is outside the employment.", nameof(noticeGiven));
 
         var service = ServiceLength.Between(start, end);
-        var notice = NoticeWeeks(service);
-        var severanceWeeks = Math.Min(MaxSeveranceWeeks, Math.Round(service.AsYears, 2));
+        var notice = NoticeWeeks(ServiceLength.Between(start, noticeGiven ?? end));
+        var missingDays = Math.Max(0, notice * 7 - (end.DayNumber - (noticeGiven ?? end).DayNumber));
+        var missingWeeks = Math.Round(missingDays / 7m, 2);
+        var severanceWeeks = Math.Min(MaxSeveranceWeeks, Math.Round(ServiceLength.Between(start, end.AddDays(missingDays)).AsYears, 2));
         var status = service.Years < SeveranceMinYears ? SeveranceStatus.UnderFiveYears : payrollAtLeast25M switch
         {
             Answer.Yes => SeveranceStatus.Owed,
@@ -84,9 +94,9 @@ public static class EmploymentCalculators
         };
         if (status is SeveranceStatus.UnderFiveYears or SeveranceStatus.PayrollUnder) severanceWeeks = 0;
 
-        decimal? terminationPay = weeklyWages is { } wages ? Math.Round(wages * notice, 2) : null;
+        decimal? terminationPay = weeklyWages is { } wages ? Math.Round(wages * missingDays / 7m, 2) : null;
         decimal? severancePay = weeklyWages is { } weekly && severanceWeeks > 0 ? Math.Round(weekly * severanceWeeks, 2) : null;
-        return new TerminationResult(service, notice, terminationPay, status, severanceWeeks, severancePay);
+        return new TerminationResult(service, notice, terminationPay, status, severanceWeeks, severancePay, missingWeeks);
     }
 
     /// <summary>
