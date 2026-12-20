@@ -681,6 +681,7 @@ step('Québec: adopt the harassment policy and the prevention program', async ()
       if (await box.inputValue()) continue;
       const french = (await box.getAttribute('lang')) === 'fr';
       const multi = await box.evaluate(b => b.tagName === 'TEXTAREA');
+      if ((await box.getAttribute('id')) === 'field-alternate_name') { await box.fill('Deuxième personne'); continue; }   // never the first person (m-02)
       await box.fill(multi ? (french ? '- Plancher glissant\n- Charges lourdes' : '- Wet floor\n- Heavy boxes') : (french ? 'Valeur de test' : 'Test value'));
     }
     await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
@@ -1293,6 +1294,11 @@ step('Adopt the harassment policy', async () => {
   check(page.url().includes('/app/policy/harassment_policy'), `the form was sent without a job title: ${page.url()}`);
   for (const box of await page.locator(boxes).all())
     if (await box.isVisible() && !(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
+  // QA 2026-12-20 (m-02): the same name as the first and the second person is refused, with a message.
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
+  check(page.url().includes('/app/policy/harassment_policy') && (await page.locator('main').innerText()).includes('Name someone other than the first person'),
+    'the same person was accepted as the first and the second person');
+  await page.fill('#field-alternate_name', 'Second Person');
   await submit(page, '#policy-form button[formaction*="handler=Adopt"], #policy-form button:has-text("Adopt")');
   check(page.url().includes('/app/policydocument/harassment_policy'), `adopting went to ${page.url()}`);
   await expectAlert(page);
@@ -1553,7 +1559,8 @@ step('Ask for signatures; the employee signs three policies from one link on a p
   for (const code of ['ohs_policy', 'violence_policy']) {
     const form = await open(owner.context, `/en/app/policy/${code}`);
     for (const box of await form.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
-      if (!(await box.inputValue())) await box.fill((await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
+      if (!(await box.inputValue())) await box.fill((await box.getAttribute('id')) === 'field-alternate_name' ? 'Second Person'
+        : (await box.getAttribute('lang')) === 'fr' ? 'Valeur de test' : 'Test value');
     await submit(form, '#policy-form button[formaction*="handler=Adopt"]');
     check(form.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${form.url()}`);
   }
@@ -3081,7 +3088,7 @@ step('Quality loop round 2: checklist, policy, first person and send in four scr
   await submit(page, '#checklist a.checklist-go[href*="start=true"]');
   check(/\/fr\/app\/policy\/[a-z_]+$/.test(new URL(page.url()).pathname), `the checklist's first step went to ${page.url()}`);
   for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
-    if (await box.isVisible() && !(await box.inputValue())) await box.fill('Valeur de test');
+    if (await box.isVisible() && !(await box.inputValue())) await box.fill((await box.getAttribute('id')) === 'field-alternate_name' ? 'Deuxième personne' : 'Valeur de test');
   // Quality loop round 3: the owner double-clicks every button of the path (LR3-01, LR3-02, LR3-05).
   await doubleSubmit(page, '#policy-form button[formaction*="handler=Adopt"]');
   check(page.url().includes('/app/policydocument/'), `adopting went to ${page.url()}`);
@@ -3181,7 +3188,7 @@ step('Pre-pilot fixes A: a policy adopted later the same day is sent to everyone
     const form = await open(m01Owner.context, `/fr/app/policy/${code}`);
     for (const box of await form.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all()) {
       if (!(await box.isVisible()) || await box.inputValue()) continue;
-      await box.fill(await box.evaluate(b => b.tagName === 'TEXTAREA') ? multiLine : 'Valeur de test');
+      await box.fill(await box.evaluate(b => b.tagName === 'TEXTAREA') ? multiLine : (await box.getAttribute('id')) === 'field-alternate_name' ? 'Deuxième personne' : 'Valeur de test');
     }
     await submit(form, '#policy-form button[formaction*="handler=Adopt"]');
     check(form.url().includes(`/app/policydocument/${code}`), `adopting ${code} went to ${form.url()}`);

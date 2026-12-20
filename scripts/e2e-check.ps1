@@ -40,6 +40,12 @@ Remove-TestData $Server $Database $business 'e2e-check-'   # what a crashed run 
 # Their old sign-in codes go, so that several runs in a row do not reach the limit of codes per address.
 Invoke-TestSql $Server $Database "DELETE FROM auth.LoginCode WHERE Email IN ('support+test-on@compliceontario.ca', 'support+test-qc@complicequebec.ca');" | Out-Null
 
+# Another database than the default: the app uses it too, not only the clean-up and sqlcmd (2026-12-20: the app had
+# run on the old local database Complice and every sign-in failed).
+if ($Database -ne 'Complice') {
+    $env:ConnectionStrings__Complice = "Server=$Server;Database=$Database;Trusted_Connection=True;TrustServerCertificate=True"
+}
+
 # The path of the update banner (roadmap #115) raises and ends the notice with sqlcmd, as a deploy does.
 $env:COMPLICE_CHECK_SERVER = $Server
 $env:COMPLICE_CHECK_DATABASE = $Database
@@ -74,6 +80,7 @@ try {
 }
 finally {
     Remove-Item env:COMPLICE_CHECK_SERVER, env:COMPLICE_CHECK_DATABASE -ErrorAction SilentlyContinue
+    if ($Database -ne 'Complice') { Remove-Item env:ConnectionStrings__Complice -ErrorAction SilentlyContinue }
     Stop-TestApp $preview
     Stop-TestApp $app
     Remove-TestData $Server $Database $business 'e2e-check-'

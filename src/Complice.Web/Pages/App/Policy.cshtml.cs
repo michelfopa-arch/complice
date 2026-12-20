@@ -91,6 +91,10 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
             if (field.IsRequired && answers.All(a => a.Value.Length == 0)) ModelState.AddModelError($"Values[{field.FieldCode}]", t["FieldRequired"]);
             foreach (var (key, value) in answers) values[key] = value;
         }
+        // QA 2026-12-20 (m-02): the second person is there for when the first is involved, so it must be someone else.
+        if (values.GetValueOrDefault("alternate_name")?.Trim() is { Length: > 0 } second
+            && string.Equals(second, values.GetValueOrDefault("report_to_name")?.Trim(), StringComparison.CurrentCultureIgnoreCase))
+            ModelState.AddModelError("Values[alternate_name]", t["SecondPersonSameAsFirst"]);
         if (AdoptedOn is null) ModelState.AddModelError(nameof(AdoptedOn), t["DateRequired"]);
         else if (AdoptedOn > Today) ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
         else values[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Latest, AdoptedOn.Value);

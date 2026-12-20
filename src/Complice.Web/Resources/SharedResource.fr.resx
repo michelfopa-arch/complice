@@ -378,6 +378,9 @@
   <data name="PolicySeeWhole" xml:space="preserve">
     <value>Voir toute la politique</value>
   </data>
+  <data name="SecondPersonSameAsFirst" xml:space="preserve">
+    <value>Nommez une autre personne que la première : celle-ci reçoit les plaintes quand la première est visée.</value>
+  </data>
   <data name="FieldRequired" xml:space="preserve">
     <value>Remplissez ce champ.</value>
   </data>
