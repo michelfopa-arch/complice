@@ -9,16 +9,18 @@
   "tools": ["/Tools/HolidayPay"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Public holidays", "fr": "Guide de la Loi sur les normes d'emploi : jours fériés", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays" },
-    { "en": "Employment Standards Act, Part X", "fr": "Loi sur les normes d'emploi, partie X", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, Part X", "fr": "Loi sur les normes d'emploi, partie X", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules", "fr": "Règl. de l'Ont. 285/01 : travail réputé exécuté, exemptions et règles spéciales", "url": "https://www.ontario.ca/laws/regulation/010285", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010285" }
   ],
   "en": {
     "title": "Public holiday pay in Ontario: how to calculate it",
     "description": "Ontario public holiday pay is the regular wages and vacation pay of the 4 work weeks before the holiday's week, divided by 20. Who qualifies and what is owed for working that day.",
     "answer": "Add the regular wages earned and the vacation pay payable in the 4 work weeks before the work week of the holiday, and divide by 20. That is the public holiday pay.",
     "who": [
-      "Employees full-time or part-time, however long they have worked for you.",
+      "Most employees, full-time or part-time, however long they have worked for you.",
       "They must work their last scheduled day before the holiday and their first scheduled day after it, unless they had reasonable cause not to.",
-      "Ontario has 9 public holidays: New Year's Day, Family Day, Good Friday, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day."
+      "Ontario has 9 public holidays: New Year's Day, Family Day, Good Friday, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day.",
+      "These rules do not cover landscape gardeners, people who install and maintain swimming pools, caretakers who live in the residential building they look after, taxi drivers, seasonal hotel or restaurant staff (16 weeks or less in the year) who get room and board, real estate agents, outside salespeople paid by commission, most farm workers (people who harvest fruit, vegetables or tobacco have their own rules), and licensed professionals such as lawyers, public accountants, engineers, pharmacists, physiotherapists and massage therapists, or students in training for these professions. Construction employees are also excluded when they receive at least 7.7% of their wages as vacation or holiday pay (9.7% from 5 years of employment)."
     ],
     "steps": [
       "Find the 4 complete work weeks before the week of the holiday.",
@@ -35,9 +37,10 @@
     "description": "En Ontario, le salaire pour jour férié correspond au salaire normal et à l'indemnité de vacances des 4 semaines de travail avant la semaine du jour férié, divisés par 20. Qui y a droit et ce qui est dû pour travailler ce jour-là.",
     "answer": "Additionnez le salaire normal gagné et l'indemnité de vacances payable pendant les 4 semaines de travail avant la semaine du jour férié, et divisez par 20. C'est le salaire pour jour férié.",
     "who": [
-      "Les personnes employées à temps plein ou partiel, peu importe depuis quand elles travaillent pour vous.",
+      "La plupart des personnes employées, à temps plein ou partiel, peu importe depuis quand elles travaillent pour vous.",
       "Elles doivent travailler leur dernier jour prévu avant le jour férié et leur premier jour prévu après, sauf motif raisonnable.",
-      "L'Ontario compte 9 jours fériés : le jour de l'An, le jour de la Famille, le Vendredi saint, la fête de Victoria, la fête du Canada, la fête du Travail, l'Action de grâce, Noël et le lendemain de Noël."
+      "L'Ontario compte 9 jours fériés : le jour de l'An, le jour de la Famille, le Vendredi saint, la fête de Victoria, la fête du Canada, la fête du Travail, l'Action de grâce, Noël et le lendemain de Noël.",
+      "Ces règles ne visent pas le personnel d'aménagement paysager, le personnel qui installe et entretient des piscines, les concierges qui habitent l'immeuble d'habitation dont ils s'occupent, les chauffeuses et chauffeurs de taxi, le personnel saisonnier d'hôtel ou de restaurant (16 semaines ou moins dans l'année) logé et nourri, les agentes et agents immobiliers, le personnel de vente à commission qui travaille hors de vos locaux, la plupart du personnel agricole (le personnel qui récolte des fruits, des légumes ou du tabac a ses propres règles), ainsi que les personnes qui exercent certaines professions réglementées, par exemple le droit, l'expertise comptable, le génie, la pharmacie, la physiothérapie ou la massothérapie, et leurs stagiaires. Le personnel de la construction est aussi exclu s'il reçoit au moins 7,7 % de son salaire en indemnité de vacances ou de congé (9,7 % à partir de 5 ans d'emploi)."
     ],
     "steps": [
       "Trouvez les 4 semaines de travail complètes avant la semaine du jour férié.",

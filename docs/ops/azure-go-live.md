@@ -276,6 +276,10 @@ Director decision 2026-12-14: 2 sites until launch; on launch day switch to 3 si
 month, and confirm once that an alert email reaches support@ (stop the app 15 minutes). Classic URL ping tests are free but deprecated
 (removed 2028-09-30), so they are not used.
 
+Checked on the real bill 2026-12-20: 0.31 CAD a day (about 9 a month), as planned, so nothing changes. A single "Observability
+Agent" charge of 1.07 CAD on 2026-12-14 looks like Azure's alert-investigation assistant (cause not confirmed); it has not come back. If it
+does, look at the resource `observabilityagents/default`.
+
 ## 10. Monthly cost estimate
 
 All figures are **from memory** (Azure list prices, Canada Central, late 2025), in Canadian dollars, not verified

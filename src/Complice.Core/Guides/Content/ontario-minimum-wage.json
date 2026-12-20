@@ -4,12 +4,13 @@
   "slugFr": "salaire-minimum-ontario",
   "group": "pay",
   "order": 24,
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "sources": [
     { "en": "Ontario: Your guide to the Employment Standards Act, Minimum wage", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Salaire minimum", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/salaire-minimum" },
-    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules", "fr": "Règl. de l'Ont. 285/01 : travail réputé exécuté, exemptions et règles spéciales", "url": "https://www.ontario.ca/laws/regulation/010285", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010285" }
   ],
   "en": {
     "title": "Minimum wage in Ontario: $17.95 an hour since October 1, 2026",
@@ -17,7 +18,7 @@
     "answer": "From October 1, 2026 to September 30, 2027, Ontario's general minimum wage is $17.95 an hour. The student rate is $16.90 an hour and the homeworker rate is $19.70 an hour. The rates are indexed to inflation each year: Ontario publishes the new rate on or before April 1 and it takes effect on October 1, so the next change is expected on October 1, 2027.",
     "who": [
       "Most employees, whether full time, part time or casual, and whether paid by the hour, by commission, piece rate, flat rate or salary.",
-      "The student rate applies to students under 18 who work 28 hours a week or less while school is in session, or who work during a school break or summer holidays. Some jobs are exempt or have special rules: Ontario's special rule tool lists them."
+      "The student rate applies to students under 18 who work 28 hours a week or less while school is in session, or who work during a school break or summer holidays. The minimum wage does not cover students who supervise children or work at a children's camp, caretakers who live in the residential building they look after, real estate agents, outside salespeople paid by commission, most farm workers (people who harvest fruit, vegetables or tobacco have their own rules), and licensed professionals such as lawyers, public accountants, engineers, pharmacists, physiotherapists and massage therapists, or students in training for these professions. To check a job, use Ontario's special rule tool."
     ],
     "steps": [
       "Check the rate for each employee: $17.95 general, $16.90 for students under 18 as described above, $19.70 for homeworkers (people who do paid work in their own home, students included). Hunting, fishing and wilderness guides are paid by blocks of time instead.",
@@ -39,7 +40,7 @@
     "answer": "Du 1er octobre 2026 au 30 septembre 2027, le salaire minimum général en Ontario est de 17,95 $ l'heure. Le taux pour les élèves et les étudiantes et étudiants est de 16,90 $ l'heure, et celui des personnes qui travaillent à domicile est de 19,70 $ l'heure. Les taux sont indexés à l'inflation chaque année : l'Ontario publie le taux au plus tard le 1er avril et il entre en vigueur le 1er octobre; le prochain changement est donc prévu le 1er octobre 2027.",
     "who": [
       "La plupart des membres du personnel, à temps plein, à temps partiel ou occasionnels, qu'ils soient payés à l'heure, à la commission, à la pièce, à forfait ou à salaire.",
-      "Le taux pour les élèves et les étudiantes et étudiants vise les personnes aux études de moins de 18 ans qui travaillent 28 heures par semaine ou moins pendant l'année scolaire, ou qui travaillent pendant un congé scolaire ou les vacances d'été. Certains emplois sont exemptés ou ont des règles particulières : l'outil des règles particulières de l'Ontario les énumère."
+      "Le taux pour les élèves et les étudiantes et étudiants vise les personnes aux études de moins de 18 ans qui travaillent 28 heures par semaine ou moins pendant l'année scolaire, ou qui travaillent pendant un congé scolaire ou les vacances d'été. Le salaire minimum ne vise pas les étudiantes et étudiants qui surveillent des enfants ou travaillent dans un camp pour enfants, les concierges qui habitent l'immeuble d'habitation dont ils s'occupent, les agentes et agents immobiliers, le personnel de vente à commission qui travaille hors de vos locaux, la plupart du personnel agricole (le personnel qui récolte des fruits, des légumes ou du tabac a ses propres règles), ainsi que les personnes qui exercent certaines professions réglementées, par exemple le droit, l'expertise comptable, le génie, la pharmacie, la physiothérapie ou la massothérapie, et leurs stagiaires. Pour vérifier un poste, utilisez l'outil des règles particulières de l'Ontario."
     ],
     "steps": [
       "Vérifiez le taux de chaque personne : 17,95 $ en général, 16,90 $ pour les personnes aux études de moins de 18 ans décrites ci-dessus, 19,70 $ pour le travail à domicile (personnes qui font un travail rémunéré chez elles, y compris les personnes aux études). Les guides de chasse, de pêche et de plein air sont payés par blocs de temps.",

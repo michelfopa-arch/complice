@@ -9,14 +9,15 @@
   "tools": ["/Tools/VacationPay"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Vacation", "fr": "Guide de la Loi sur les normes d'emploi : vacances", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation" },
-    { "en": "Employment Standards Act, Part XI", "fr": "Loi sur les normes d'emploi, partie XI", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, Part XI", "fr": "Loi sur les normes d'emploi, partie XI", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules", "fr": "Règl. de l'Ont. 285/01 : travail réputé exécuté, exemptions et règles spéciales", "url": "https://www.ontario.ca/laws/regulation/010285", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010285" }
   ],
   "en": {
     "title": "Vacation pay in Ontario: 4% or 6%?",
     "description": "Ontario vacation pay is 4% of gross wages and 2 weeks of vacation under 5 years of employment, and 6% and 3 weeks from 5 years.",
     "answer": "Under 5 years of employment, an Ontario employee earns at least 2 weeks of vacation and 4% of gross wages as vacation pay. From 5 years, it is at least 3 weeks and 6%.",
     "who": [
-      "Most employees, full-time, part-time, temporary and students. Some jobs have special rules.",
+      "Most employees, full-time, part-time, temporary and students. Ontario's vacation rules do not cover real estate agents, outside salespeople paid by commission, most farm workers (people who harvest fruit, vegetables or tobacco have their own rules), and licensed professionals such as lawyers, public accountants, engineers, pharmacists, physiotherapists and massage therapists, or students in training for these professions.",
       "The 5 years count from the start of employment, not from a calendar date."
     ],
     "steps": [
@@ -34,7 +35,7 @@
     "description": "En Ontario, l'indemnité de vacances est de 4 % du salaire brut, avec 2 semaines de vacances, avant 5 ans d'emploi, et de 6 %, avec 3 semaines, à partir de 5 ans.",
     "answer": "Avant 5 ans d'emploi, une personne employée en Ontario a droit à au moins 2 semaines de vacances et à 4 % du salaire brut en indemnité de vacances. À partir de 5 ans, c'est au moins 3 semaines et 6 %.",
     "who": [
-      "La plupart des personnes employées : temps plein, temps partiel, temporaires et étudiantes. Certains emplois ont des règles particulières.",
+      "La plupart des personnes employées : temps plein, temps partiel, temporaires et étudiantes. Les règles ontariennes sur les vacances ne visent pas les agentes et agents immobiliers, le personnel de vente à commission qui travaille hors de vos locaux, la plupart du personnel agricole (le personnel qui récolte des fruits, des légumes ou du tabac a ses propres règles), ainsi que les personnes qui exercent certaines professions réglementées, par exemple le droit, l'expertise comptable, le génie, la pharmacie, la physiothérapie ou la massothérapie, et leurs stagiaires.",
       "Les 5 ans se comptent depuis le début de l'emploi, pas depuis une date du calendrier."
     ],
     "steps": [

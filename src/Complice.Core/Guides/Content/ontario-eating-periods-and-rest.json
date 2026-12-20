@@ -4,12 +4,13 @@
   "slugFr": "pauses-repas-et-repos-ontario",
   "group": "situations",
   "order": 26,
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "sources": [
     { "en": "Ontario: Your guide to the Employment Standards Act, Hours of work", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures de travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail" },
-    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules", "fr": "Règl. de l'Ont. 285/01 : travail réputé exécuté, exemptions et règles spéciales", "url": "https://www.ontario.ca/laws/regulation/010285", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010285" }
   ],
   "en": {
     "title": "Breaks in Ontario: 30 minutes after 5 hours, and 11 hours off a day",
@@ -17,7 +18,7 @@
     "answer": "Under the Employment Standards Act, an employee must not work more than 5 hours in a row without a 30-minute eating period free from work. It is unpaid unless the employment contract says otherwise, and it does not count as hours worked. Coffee breaks and other breaks are not required. Most employees must also get 11 consecutive hours off work each day, 8 hours off between shifts, and 24 consecutive hours off each week (or 48 in every 2 weeks).",
     "who": [
       "Most employees covered by the ESA, full time or part time.",
-      "Some jobs are exempt from these rules or have special rules: Ontario's special rule tool lists them. The 11-hour daily rest does not apply to an on-call employee called in when they would not normally work."
+      "Managers, supervisors and construction employees must get the eating period, but the rules on hours off do not cover them. Neither rule covers information technology professionals, real estate agents, outside salespeople paid by commission, most farm workers, and licensed professionals such as lawyers, public accountants, engineers, pharmacists, physiotherapists and massage therapists, or students in training for these professions. To check a job, use Ontario's special rule tool. The 11-hour daily rest does not apply to an on-call employee called in when they would not normally work."
     ],
     "steps": [
       "Schedule a 30-minute eating period so no one works more than 5 hours in a row. If you and the employee agree (orally or in writing), it can be split into 2 periods totalling at least 30 minutes within every 5 hours.",
@@ -39,7 +40,7 @@
     "answer": "Selon la Loi de 2000 sur les normes d'emploi (LNE), une personne ne doit pas travailler plus de 5 heures consécutives sans une pause-repas de 30 minutes libre de tout travail. Elle n'est pas payée, sauf si le contrat de travail le prévoit, et elle ne compte pas comme des heures travaillées. Les pauses-café et autres pauses ne sont pas obligatoires. La plupart des membres du personnel doivent aussi avoir 11 heures consécutives de repos par jour, 8 heures de repos entre deux quarts et 24 heures consécutives de repos par semaine (ou 48 heures toutes les 2 semaines).",
     "who": [
       "La plupart des membres du personnel visés par la LNE, à temps plein ou à temps partiel.",
-      "Certains emplois sont exemptés de ces règles ou ont des règles particulières : l'outil des règles particulières de l'Ontario les énumère. Le repos quotidien de 11 heures ne s'applique pas à une personne en disponibilité appelée au travail en dehors de ses heures normales."
+      "Les gestionnaires, le personnel de supervision et le personnel de la construction ont droit à la pause-repas, mais les règles sur les heures de repos ne les visent pas. Aucune de ces règles ne vise les spécialistes des technologies de l'information, les agentes et agents immobiliers, le personnel de vente à commission qui travaille hors de vos locaux, la plupart du personnel agricole, ainsi que les personnes qui exercent certaines professions réglementées, par exemple le droit, l'expertise comptable, le génie, la pharmacie, la physiothérapie ou la massothérapie, et leurs stagiaires. Pour vérifier un poste, utilisez l'outil des règles particulières de l'Ontario. Le repos quotidien de 11 heures ne s'applique pas à une personne en disponibilité appelée au travail en dehors de ses heures normales."
     ],
     "steps": [
       "Prévoyez une pause-repas de 30 minutes pour que personne ne travaille plus de 5 heures de suite. Si vous et la personne en convenez (verbalement ou par écrit), elle peut être scindée en 2 pauses d'au moins 30 minutes au total dans chaque période de 5 heures.",

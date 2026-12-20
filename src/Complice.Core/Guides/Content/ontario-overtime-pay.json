@@ -4,14 +4,15 @@
   "slugFr": "heures-supplementaires-ontario",
   "group": "pay",
   "order": 23,
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "sources": [
     { "en": "Ontario: Your guide to the Employment Standards Act, Overtime pay", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures supplémentaires", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-supplementaires" },
     { "en": "Ontario: Your guide to the Employment Standards Act, Hours of work", "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Heures de travail", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work", "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/heures-de-travail" },
     { "en": "Ontario: Information for Employees About Hours of Work and Overtime Pay (information sheet)", "fr": "Ontario : feuille d'information sur les heures de travail et les heures supplémentaires (version française)", "url": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-en-2024-12-12.pdf", "urlFr": "https://www.ontario.ca/files/2024-12/mlitsd-info-about-how-and-ot-fr-2024-12-12.pdf" },
-    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" }
+    { "en": "Employment Standards Act, 2000", "fr": "Loi de 2000 sur les normes d'emploi", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules", "fr": "Règl. de l'Ont. 285/01 : travail réputé exécuté, exemptions et règles spéciales", "url": "https://www.ontario.ca/laws/regulation/010285", "urlFr": "https://www.ontario.ca/fr/lois/reglement/010285" }
   ],
   "en": {
     "title": "Overtime pay in Ontario: after 44 hours a week",
@@ -19,7 +20,9 @@
     "answer": "For most employees, full-time or part-time, overtime starts after 44 hours in a work week and is paid at 1½ times the regular rate. There is no daily overtime under the ESA unless a contract says so. You and an employee cannot agree that they give up overtime pay; such an agreement is void. Banked time and averaging hours over several weeks are allowed only with an agreement made in writing or electronically.",
     "who": [
       "Most employees, whether hourly, on a fixed salary, paid by the piece or on commission. A fixed salary covers the hours up to 44 a week only.",
-      "Managers and supervisors whose work is managerial or supervisory do not qualify, even if they sometimes do other tasks. Many other jobs are exempt or have a higher threshold: check Ontario's special rules tool."
+      "Managers and supervisors whose work is managerial or supervisory do not qualify, as long as other tasks are irregular or exceptional. A manager who regularly serves customers or works on the floor may qualify.",
+      "Also without overtime pay under the ESA: information technology professionals, landscape gardeners, people who install and maintain swimming pools, caretakers who live in the residential building they look after, taxi drivers, students who supervise children, real estate agents, outside salespeople paid by commission, most farm workers, and licensed professionals such as lawyers, public accountants, engineers, pharmacists, physiotherapists and massage therapists, or students in training for these professions.",
+      "Overtime starts after 50 hours for local delivery drivers who carry goods for hire, sewer and watermain work, and hotel or restaurant staff who work 24 weeks or less in the year and get room and board. It starts after 60 hours for other drivers of trucks for hire. Road building has its own thresholds. To check a job, use Ontario's special rules tool."
     ],
     "steps": [
       "Count the hours worked in each work week and pay every hour after 44 at 1½ times the regular rate. For a fixed salary, the regular rate is the weekly salary divided by 44.",
@@ -29,6 +32,7 @@
       "Keep every signed agreement. If the job ends before banked time is taken, pay the overtime no later than 7 days after the job ends or the next regular pay day, whichever is later."
     ],
     "notes": [
+      "If a job mixes exempt work with other work, overtime applies to all the hours of any week in which the other work takes half of the time or more.",
       "You cannot lower an employee's regular rate in a week with overtime to reduce the overtime pay.",
       "Paid or unpaid meal breaks are not hours of work and do not count toward overtime, according to Ontario's hours of work guide."
     ],
@@ -41,7 +45,9 @@
     "answer": "Pour la plupart des personnes employées, à temps plein ou à temps partiel, les heures supplémentaires commencent après 44 heures dans une semaine de travail et sont payées à 1,5 fois le taux normal. La LNE ne prévoit pas d'heures supplémentaires par jour, sauf si un contrat le prévoit. Vous ne pouvez pas convenir avec une personne qu'elle renonce au paiement des heures supplémentaires; une telle entente est nulle. La banque de temps et la moyenne des heures sur plusieurs semaines sont permises seulement avec une entente écrite ou électronique.",
     "who": [
       "La plupart des personnes employées, payées à l'heure, à salaire fixe, à la pièce ou à commission. Un salaire fixe couvre seulement les heures jusqu'à 44 par semaine.",
-      "Les personnes qui occupent un poste de gestion ou de supervision n'y ont pas droit si leur travail est de gestion ou de supervision, même si elles font parfois d'autres tâches. Beaucoup d'autres postes sont exemptés ou ont un seuil plus élevé : consultez l'outil des règles particulières de l'Ontario."
+      "Les personnes qui occupent un poste de gestion ou de supervision n'y ont pas droit si leur travail est de gestion ou de supervision et que les autres tâches restent occasionnelles ou exceptionnelles. Une personne gestionnaire qui sert régulièrement la clientèle peut donc y avoir droit.",
+      "N'ont pas droit non plus aux heures supplémentaires de la LNE : les spécialistes des technologies de l'information, le personnel d'aménagement paysager, le personnel qui installe et entretient des piscines, les concierges qui habitent l'immeuble d'habitation dont ils s'occupent, les chauffeuses et chauffeurs de taxi, les étudiantes et étudiants qui surveillent des enfants, les agentes et agents immobiliers, le personnel de vente à commission qui travaille hors de vos locaux, la plupart du personnel agricole, ainsi que les personnes qui exercent certaines professions réglementées, par exemple le droit, l'expertise comptable, le génie, la pharmacie, la physiothérapie ou la massothérapie, et leurs stagiaires.",
+      "Le seuil est de 50 heures pour la livraison locale de marchandises pour autrui, les travaux d'égouts et de conduites d'eau, et le personnel d'hôtel ou de restaurant logé et nourri qui travaille 24 semaines ou moins dans l'année. Il est de 60 heures pour les autres camions qui transportent des marchandises pour autrui. La construction de routes a ses propres seuils. Pour vérifier un poste, utilisez l'outil des règles particulières de l'Ontario."
     ],
     "steps": [
       "Comptez les heures travaillées dans chaque semaine de travail et payez chaque heure après 44 à 1,5 fois le taux normal. Pour un salaire fixe, le taux normal est le salaire hebdomadaire divisé par 44.",
@@ -51,6 +57,7 @@
       "Gardez chaque entente signée. Si l'emploi prend fin avant que la banque de temps soit prise, payez les heures supplémentaires au plus tard 7 jours après la fin de l'emploi ou le jour de paie suivant, selon la date la plus tardive."
     ],
     "notes": [
+      "Si un poste combine du travail exempté et d'autres tâches, les heures supplémentaires s'appliquent à toutes les heures de chaque semaine où ces autres tâches prennent la moitié du temps ou plus.",
       "Vous ne pouvez pas baisser le taux normal d'une personne pendant une semaine où elle fait des heures supplémentaires pour réduire leur paiement.",
       "Selon le guide de l'Ontario sur les heures de travail, les pauses-repas, payées ou non, ne sont pas des heures de travail et ne comptent pas dans les heures supplémentaires."
     ],

@@ -1,6 +1,6 @@
 {
   "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "userAgent": "Complice law watch (+https://complicequebec.ca)",
   "sources": [
     {
@@ -463,6 +463,9 @@
           "harassment-complaint-next-steps",
           "ontario-proof-staff-received-policies",
           "workplace-harassment-policy"
+        ],
+        "legalReview": [
+          "docs/legal-review.md"
         ],
         "obligations": [
           "ON/harassment_policy",
@@ -1768,7 +1771,8 @@
           "public-holiday-pay",
           "right-to-disconnect-policy",
           "severance-pay",
-          "termination-pay"
+          "termination-pay",
+          "vacation-pay"
         ],
         "obligations": [
           "ON/disconnect_policy",
@@ -1824,7 +1828,7 @@
       "id": "on-ontario-statute-90o01",
       "province": "ON",
       "kind": "law",
-      "title": "Occupational Health and Safety Act, section 32.0.7",
+      "title": "Occupational Health and Safety Act, sections 32.0.6, 32.0.7 and 55.3",
       "url": "https://www.ontario.ca/laws/statute/90o01",
       "urlAlt": "https://www.ontario.ca/fr/lois/loi/90o01",
       "dependsOn": {
@@ -1901,6 +1905,48 @@
       "extract": {
         "type": "elaws-versions",
         "alias": "statute/97w16"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-010285",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "O. Reg. 285/01: When Work Deemed to be Performed, Exemptions and Special Rules",
+      "url": "https://www.ontario.ca/laws/regulation/010285",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/010285",
+      "dependsOn": {
+        "guides": [
+          "ontario-eating-periods-and-rest",
+          "ontario-minimum-wage",
+          "ontario-overtime-pay",
+          "public-holiday-pay",
+          "vacation-pay"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/010285"
+      }
+    },
+    {
+      "id": "on-ontario-regulation-010288",
+      "province": "ON",
+      "kind": "regulation",
+      "title": "O. Reg. 288/01: Termination and severance of employment",
+      "url": "https://www.ontario.ca/laws/regulation/010288",
+      "urlAlt": "https://www.ontario.ca/fr/lois/reglement/010288",
+      "dependsOn": {
+        "guides": [
+          "severance-pay",
+          "termination-pay"
+        ],
+        "pages": [
+          "src/Complice.Web/Pages/Tools/TerminationPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "regulation/010288"
       }
     },
     {
@@ -2366,6 +2412,34 @@
       }
     },
     {
+      "id": "qc-cnesst-declaration-salaires-declaration-salaires-en-retard",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Late statement of wages (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/declaration-salaires-en-retard",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-statement-of-wages"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
       "id": "qc-cnesst-declaration-salaires-obligation-declarer-salaires",
       "province": "QC",
       "kind": "guidance",
@@ -2374,6 +2448,7 @@
       "dependsOn": {
         "guides": [
           "quebec-cnesst-registration",
+          "quebec-cnesst-statement-of-wages",
           "quebec-self-employed-or-worker-cnesst"
         ]
       },
@@ -2398,9 +2473,12 @@
       "id": "qc-cnesst-declaration-salaires-production-transmission",
       "province": "QC",
       "kind": "guidance",
-      "title": "CNESST: Filing and sending the wage statement (in French)",
+      "title": "CNESST: Filing and sending the statement of wages (in French)",
       "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/production-transmission",
       "dependsOn": {
+        "guides": [
+          "quebec-cnesst-statement-of-wages"
+        ],
         "news": [
           "quebec-cnesst-wage-statement-due-march-2027"
         ]
@@ -2696,6 +2774,21 @@
       }
     },
     {
+      "id": "qc-cnesst-documents-dc200-989web-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Steps for integrating your workers, January 2026 (PDF, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/dc200-989web.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-employee-handbook"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
       "id": "qc-cnesst-documents-dc900-801web-1-pdf",
       "province": "QC",
       "kind": "guidance",
@@ -2756,6 +2849,21 @@
       }
     },
     {
+      "id": "qc-cnesst-documents-guide-declaration-salaires-2026-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Guide to the 2026 statement of wages (PDF, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/guide-declaration-salaires-2026.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-statement-of-wages"
+        ]
+      },
+      "extract": {
+        "type": "hash"
+      }
+    },
+    {
       "id": "qc-cnesst-documents-modele-politique-harcelement-docx",
       "province": "QC",
       "kind": "guidance",
@@ -2784,6 +2892,21 @@
           ".breadcrumb",
           ".region-header"
         ]
+      }
+    },
+    {
+      "id": "qc-cnesst-documents-penalites-et-interets-0-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Penalties and interest (PDF, in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/sites/default/files/documents/penalites-et-interets_0.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-statement-of-wages"
+        ]
+      },
+      "extract": {
+        "type": "hash"
       }
     },
     {
@@ -3515,6 +3638,62 @@
       "title": "CNESST: Distinction between a worker and a self-employed worker",
       "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/distinction-entre-travailleur-travailleur-autonome",
       "urlAlt": "https://www.cnesst.gouv.qc.ca/en/node/9981/distinction-between-worker-and-self-employed",
+      "dependsOn": {
+        "guides": [
+          "quebec-self-employed-or-worker-cnesst"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-montants-declarer-explications-sur-lignes-remplir",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Explanations of the lines to fill in (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/explications-sur-lignes-remplir",
+      "dependsOn": {
+        "guides": [
+          "quebec-cnesst-statement-of-wages"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".breadcrumb",
+          ".region-header"
+        ]
+      }
+    },
+    {
+      "id": "qc-cnesst-montants-declarer-travailleurs-autonomes-consideres-comme",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "CNESST: Self-employed persons considered workers, line 2 (in French)",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/montants-declarer/travailleurs-autonomes-consideres-comme",
       "dependsOn": {
         "guides": [
           "quebec-self-employed-or-worker-cnesst"
@@ -4760,6 +4939,34 @@
       }
     },
     {
+      "id": "qc-revenuquebec-demandes-du-particulier-pouvant-modifier-sa-retenue-dimpot-decla",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Source Deductions Return (TP-1015.3-V)",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/retenue-dimpot-du-quebec/demandes-du-particulier-pouvant-modifier-sa-retenue-dimpot/declaration-pour-la-retenue-dimpot/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/source-deductions-of-quebec-income-tax/change-in-income-tax-deductions-requested-by-individuals/source-deductions-return/",
+      "dependsOn": {
+        "guides": [
+          "quebec-payroll-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-revenuquebec-mesures-particulieres-attestation-de-revenu-quebec",
       "province": "QC",
       "kind": "guidance",
@@ -4790,6 +4997,34 @@
       }
     },
     {
+      "id": "qc-revenuquebec-outils-webras-calculer-les-retenues-a-la-source",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: WebRAS, free calculation tool",
+      "url": "https://www.revenuquebec.ca/fr/services-en-ligne/outils/webras-calculer-les-retenues-a-la-source/",
+      "urlAlt": "https://www.revenuquebec.ca/en/online-services/tools/webras/",
+      "dependsOn": {
+        "guides": [
+          "quebec-payroll-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-embauche-dun-e",
       "province": "QC",
       "kind": "guidance",
@@ -4798,6 +5033,34 @@
       "dependsOn": {
         "guides": [
           "quebec-hiring-your-first-employee"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-employeur-prin",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Principal changes for 2027 (rates and maximums)",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/employeur-principaux-changements-2027/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/",
+      "dependsOn": {
+        "guides": [
+          "quebec-payroll-deductions"
         ]
       },
       "extract": {
@@ -4871,6 +5134,62 @@
       }
     },
     {
+      "id": "qc-revenuquebec-verser-les-retenues-a-la-source-et-vos-cotisations-demployeur-fr",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Frequency of remittances and due dates",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/verser-les-retenues-a-la-source-et-vos-cotisations-demployeur/frequence-de-paiement/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/remitting-source-deductions-and-employer-contributions/frequency-of-remittances/",
+      "dependsOn": {
+        "guides": [
+          "quebec-payroll-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-revenuquebec-verser-les-retenues-a-la-source-et-vos-cotisations-demployeur-re",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Revenu Québec: Liability for payment",
+      "url": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/verser-les-retenues-a-la-source-et-vos-cotisations-demployeur/responsabilite-de-paiement/",
+      "urlAlt": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/remitting-source-deductions-and-employer-contributions/liability-for-payment/",
+      "dependsOn": {
+        "guides": [
+          "quebec-payroll-deductions"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-legisquebec-lc-a-3-001",
       "province": "QC",
       "kind": "law",
@@ -4881,7 +5200,9 @@
         "guides": [
           "quebec-accident-and-incident-register",
           "quebec-cnesst-registration",
-          "quebec-hiring-subcontractors"
+          "quebec-cnesst-statement-of-wages",
+          "quebec-hiring-subcontractors",
+          "quebec-self-employed-or-worker-cnesst"
         ],
         "legalReview": [
           "docs/legal-review.md"
@@ -4961,11 +5282,12 @@
       "id": "qc-legisquebec-lc-c-11",
       "province": "QC",
       "kind": "law",
-      "title": "Charter of the French language",
+      "title": "Charter of the French language, sections 41 and 91",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
       "dependsOn": {
         "guides": [
+          "quebec-employee-handbook",
           "quebec-francization-25-employees",
           "quebec-french-at-work",
           "quebec-reprisals-prohibited-practices"
@@ -5108,6 +5430,33 @@
       }
     },
     {
+      "id": "qc-legisquebec-lc-f-1-1",
+      "province": "QC",
+      "kind": "law",
+      "title": "National Holiday Act",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/F-1.1",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/F-1.1",
+      "dependsOn": {
+        "guides": [
+          "quebec-statutory-holidays"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "#mainContent",
+          "main",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-legisquebec-lc-l-6-2",
       "province": "QC",
       "kind": "law",
@@ -5138,11 +5487,12 @@
       "id": "qc-legisquebec-lc-n-1-1",
       "province": "QC",
       "kind": "law",
-      "title": "Act respecting labour standards, sections 79.6.1 to 80.2",
+      "title": "Act respecting labour standards, sections 1, 81.19, 87, 93 and 94",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
       "dependsOn": {
         "guides": [
+          "quebec-employee-handbook",
           "quebec-family-obligations-and-bereavement",
           "quebec-harassment-complaint",
           "quebec-harassment-policy",
@@ -5153,12 +5503,14 @@
           "quebec-notice-of-termination",
           "quebec-overtime-pay",
           "quebec-pay-slip",
+          "quebec-payroll-deductions",
           "quebec-probation-period",
           "quebec-proof-staff-signed-policies",
           "quebec-record-of-employment",
           "quebec-reprisals-prohibited-practices",
           "quebec-required-workplace-posters",
           "quebec-sick-days",
+          "quebec-statutory-holidays",
           "quebec-temporary-layoff-notice",
           "quebec-tips-and-tip-sharing",
           "quebec-uniforms-equipment-and-pay-deductions",
@@ -5219,11 +5571,12 @@
       "id": "qc-legisquebec-lc-p-39-1",
       "province": "QC",
       "kind": "law",
-      "title": "Act respecting the protection of personal information in the private sector",
+      "title": "Act respecting the protection of personal information in the private sector, section 3.2",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
       "dependsOn": {
         "guides": [
+          "quebec-employee-handbook",
           "quebec-law-25-personal-information"
         ],
         "legalReview": [
@@ -5255,11 +5608,12 @@
       "id": "qc-legisquebec-lc-s-2-1",
       "province": "QC",
       "kind": "law",
-      "title": "Act respecting occupational health and safety",
+      "title": "Act respecting occupational health and safety, sections 51, 59 and 61.2",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-2.1",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/S-2.1",
       "dependsOn": {
         "guides": [
+          "quebec-employee-handbook",
           "quebec-health-and-safety-liaison-officer",
           "quebec-required-workplace-posters"
         ],

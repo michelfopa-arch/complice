@@ -3,6 +3,22 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 Ontario exemptions read in O. Reg. 285/01 (five guides corrected)
+
+Read the same day on e-Laws, English and French: O. Reg. 285/01, ss. 1 to 18, and ESA s. 22(9).
+
+| Guide | Result |
+|---|---|
+| ontario-overtime-pay | corrected: managers only if other tasks are "irregular or exceptional" (s. 8(b)); jobs without overtime named (ss. 2, 8); 50 and 60 hour thresholds (ss. 14, 16, 17, 18); mixed work (ESA s. 22(9)) |
+| public-holiday-pay | added: no exemption was mentioned; now ss. 2 and 9, and construction at 7.7% or 9.7% |
+| vacation-pay | added: who is outside Part XI (s. 2) |
+| ontario-eating-periods-and-rest | added: managers and construction employees keep the eating period but not the hours off (s. 4(1) excludes ESA ss. 17 to 19, not s. 20) |
+| ontario-minimum-wage | added: who is outside Part IX (ss. 2, 7) |
+
+- **Our shortening:** the lists name the jobs found in small businesses, not all of them; the guides send people to Ontario's tool.
+  Not named: fruit and vegetable canning (s. 15), flower and tree growing, firefighters, ambulance staff.
+- **Not read in detail:** ss. 24 to 27 (harvesters), said to have their own rules.
+
 ## 2026-12-20 guide: what to deduct from a pay in Québec
 
 File: quebec-payroll-deductions. Read the same day: Revenu Québec (principal changes for 2027, WebRAS, TP-1015.3-V, frequency of
