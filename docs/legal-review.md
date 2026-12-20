@@ -3,6 +3,24 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 guides: Ontario wage statements and reprisals (batch 10)
+
+Files: ontario-wage-statement (FR releve-de-salaire-ontario), ontario-reprisals (FR represailles-ontario). Read the same
+day on e-Laws (API, English and French): ESA ss. 11, 12, 12.1, 13, 15, 15.1, 16, 36(3), 74, 96, 97, 99, 104; OHSA s. 1
+("Board") and s. 50. On ontario.ca, English and French: ESA guide chapters "Payment of wages", "Record keeping",
+"Reprisals", "Filing a claim"; OHSA guide "Part VI: Reprisals by the employer prohibited". Nothing from memory.
+
+- **Wage statement, our wording to check:** "The ESA lists what the statement sets out, not its layout" (our reading: s. 12
+  sets content, not form); "Interac e-Transfer" counts as direct deposit and "keep this information separate from their
+  cheque" come from Ontario's guide, not the Act. Salaried exception (s. 15(3)) shortened.
+- **Reprisals, our wording to check:** "Under both Acts, it is up to the employer to prove" (ESA s. 74(2) "in any
+  proceeding under this Act", subject to s. 122(4); OHSA s. 50(5) only on an inquiry by the Board). The examples of daily
+  situations (overtime question, sick day, safety concern) are ours; "refusal of unsafe work" is named by the OHSA guide.
+  The 2-year limit is ESA s. 96(3); no time limit was found in OHSA s. 50 for a Board complaint, so none is stated.
+- **Older pages:** the OHSA guide page (updated 2022) still names the "Law Society of Upper Canada"; not used. The Office
+  of the Employer Adviser note (fewer than 50 employees) comes from that page only.
+- French: the OHSA "travailleur" is written "la personne"; "inspecteur" replaced by "après une inspection".
+
 ## 2026-12-20 Québec harassment policy compared with the sexual violence regulation (#118, template 2026.5)
 
 Read the same day, English and French PDFs: Regulation respecting the measures to prevent or put a stop to sexual

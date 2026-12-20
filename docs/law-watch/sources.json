@@ -611,6 +611,35 @@
       }
     },
     {
+      "id": "on-ontario-guide-occupational-health-and-safety-act-part-vi-reprisals-employer-p",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Guide to the Occupational Health and Safety Act, Part VI: Reprisals by the employer prohibited",
+      "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act/part-vi-reprisals-employer-prohibited",
+      "urlAlt": "https://www.ontario.ca/fr/document/guide-de-la-loi-sur-la-sante-et-la-securite-au-travail/partie-vi-interdiction-lemployeur-duser-de-represailles",
+      "dependsOn": {
+        "guides": [
+          "ontario-reprisals"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-guide-occupational-health-and-safety-act-requirements-basic-awareness",
       "province": "ON",
       "kind": "guidance",
@@ -962,6 +991,35 @@
       }
     },
     {
+      "id": "on-ontario-your-guide-employment-standards-act-0-filing-claim",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Filing a claim",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/depot-dune-reclamation",
+      "dependsOn": {
+        "guides": [
+          "ontario-reprisals"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
       "id": "on-ontario-your-guide-employment-standards-act-0-hours-work",
       "province": "ON",
       "kind": "guidance",
@@ -1126,7 +1184,8 @@
       "dependsOn": {
         "guides": [
           "ontario-record-of-employment",
-          "ontario-uniforms-breakage-and-pay-deductions"
+          "ontario-uniforms-breakage-and-pay-deductions",
+          "ontario-wage-statement"
         ]
       },
       "extract": {
@@ -1187,6 +1246,64 @@
         ],
         "pages": [
           "src/Complice.Web/Pages/Tools/HolidayPay.cshtml"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-record-keeping",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Record keeping",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/record-keeping",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/tenue-de-dossiers",
+      "dependsOn": {
+        "guides": [
+          "ontario-wage-statement"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "#main-content",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form",
+          ".ontario-page__date"
+        ]
+      }
+    },
+    {
+      "id": "on-ontario-your-guide-employment-standards-act-0-reprisals",
+      "province": "ON",
+      "kind": "guidance",
+      "title": "Ontario: Your guide to the Employment Standards Act, Reprisals",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/reprisals",
+      "urlAlt": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/represailles",
+      "dependsOn": {
+        "guides": [
+          "ontario-reprisals"
         ]
       },
       "extract": {
@@ -1764,10 +1881,12 @@
           "ontario-pregnancy-and-parental-leave",
           "ontario-probation-period",
           "ontario-record-of-employment",
+          "ontario-reprisals",
           "ontario-sick-days",
           "ontario-temporary-layoff",
           "ontario-tips-and-tip-pooling",
           "ontario-uniforms-breakage-and-pay-deductions",
+          "ontario-wage-statement",
           "public-holiday-pay",
           "right-to-disconnect-policy",
           "severance-pay",
@@ -1837,6 +1956,7 @@
           "health-and-safety-policy",
           "health-and-safety-representative-or-committee",
           "ontario-proof-staff-received-policies",
+          "ontario-reprisals",
           "ontario-washroom-cleaning-records",
           "required-workplace-posters",
           "workplace-harassment-policy",

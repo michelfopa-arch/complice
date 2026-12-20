@@ -1,0 +1,89 @@
+{
+  "slug": "ontario-reprisals",
+  "slugFr": "represailles-ontario",
+  "group": "situations",
+  "order": 39,
+  "updated": "2026-12-20",
+  "next": {
+    "page": "/Tools/WhichRules"
+  },
+  "obligations": [],
+  "sources": [
+    {
+      "en": "Employment Standards Act, 2000, sections 74, 96, 99 and 104",
+      "fr": "Loi de 2000 sur les normes d'emploi, articles 74, 96, 99 et 104",
+      "url": "https://www.ontario.ca/laws/statute/00e41",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41"
+    },
+    {
+      "en": "Occupational Health and Safety Act, section 50",
+      "fr": "Loi sur la santé et la sécurité au travail, article 50",
+      "url": "https://www.ontario.ca/laws/statute/90o01",
+      "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Reprisals",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Représailles",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/reprisals",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/represailles"
+    },
+    {
+      "en": "Ontario: Your guide to the Employment Standards Act, Filing a claim",
+      "fr": "Ontario : Votre guide de la Loi sur les normes d'emploi, Dépôt d'une réclamation",
+      "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim",
+      "urlFr": "https://www.ontario.ca/fr/document/votre-guide-de-la-loi-sur-les-normes-demploi-0/depot-dune-reclamation"
+    },
+    {
+      "en": "Ontario: Guide to the Occupational Health and Safety Act, Part VI: Reprisals by the employer prohibited",
+      "fr": "Ontario : Guide de la Loi sur la santé et la sécurité au travail, Partie VI : Interdiction à l'employeur d'user de représailles",
+      "url": "https://www.ontario.ca/document/guide-occupational-health-and-safety-act/part-vi-reprisals-employer-prohibited",
+      "urlFr": "https://www.ontario.ca/fr/document/guide-de-la-loi-sur-la-sante-et-la-securite-au-travail/partie-vi-interdiction-lemployeur-duser-de-represailles"
+    }
+  ],
+  "en": {
+    "title": "Reprisals in Ontario: what an employer must not do when an employee asks about their rights",
+    "description": "Ontario: the ESA and the OHSA forbid penalizing an employee who asks about or uses a right. Where a complaint goes, and who has to prove what.",
+    "answer": "Section 74 of the Employment Standards Act, 2000 (ESA) forbids an employer, or anyone acting on its behalf, to intimidate, dismiss or otherwise penalize an employee, or to threaten to, because the employee asked the employer to comply with the ESA, asked about their rights under it, filed a complaint, exercised or tried to exercise a right, gave information to an employment standards officer, took part in a proceeding, or is eligible for, intends to take or takes a leave under the ESA, among other reasons. Section 50 of the Occupational Health and Safety Act (OHSA) protects a worker in the same way for following the OHSA, seeking its enforcement or giving evidence. Under both Acts, it is up to the employer to prove that it did not act for one of these reasons.",
+    "who": [
+      "Every employer whose staff are covered by the ESA or the OHSA, and anyone acting on its behalf, such as a manager or a supervisor.",
+      "Section 74 also covers an employee who asks about another employee's rate of pay or discloses their own to check equal pay for equal work, who asks whether a temporary help agency or a recruiter holds a licence, and an employee whose wages the employer is or may be required to pay to a third party under a court order or a garnishment."
+    ],
+    "steps": [
+      "Know what counts as a penalty. Ontario's guide lists punishing, reducing pay, intimidating, suspending or firing the employee, penalizing them in any other way, and threatening any of these. Under the OHSA, it includes discipline, suspension, any penalty, intimidation and coercion (subsection 50(1)).",
+      "Day to day, the rule can come up after a question about overtime or vacation pay, a request for a sick day or a pregnancy or parental leave, a claim to the Ministry, a safety concern, or a refusal of unsafe work, which Ontario's OHSA guide names as a right protected by section 50.",
+      "Because the employer has to prove its reasons (ESA subsection 74(2), OHSA subsection 50(5)), we suggest writing down, when they happen, the facts and reasons behind a discipline, a cut in hours or a dismissal. Whether a reason holds is decided by the officer or the Board, not by us.",
+      "Under the ESA, an employee may file a claim with the Ministry of Labour, Immigration, Training and Skills Development, online or with the PDF form, generally within 2 years of the alleged violation (section 96). An employment standards officer who finds a reprisal may order the employer to reinstate the employee, to compensate them for their loss, or both (section 104). An employee represented by a union under a collective agreement goes through the agreement instead (section 99).",
+      "Under the OHSA, the worker may file a complaint with the Ontario Labour Relations Board, or use arbitration under the collective agreement if there is one (subsection 50(2)). An inspector may also refer the matter to the Board if the worker consents (subsection 50(2.1)). Ontario's guide says the Board may try mediation, and may order the employer to remove or change the penalty, reinstate or rehire the worker, or compensate their losses."
+    ],
+    "notes": [
+      "Ontario's OHSA guide says the Office of the Employer Adviser gives free help and representation before the Board to employers with fewer than 50 employees.",
+      "Ontario's page on filing a claim says an ESA claim is not the way for a complaint about health and safety or human rights; the Human Rights Code has its own process, not covered here.",
+      "This guide is general information, not an opinion on a decision you are making. A contract or a collective agreement may give employees more protection."
+    ],
+    "nextText": "Answer a few questions about your business and see which other Ontario rules may apply to you.",
+    "nextButton": "See which rules may apply"
+  },
+  "fr": {
+    "title": "Représailles en Ontario : ce que l'employeur ne peut pas faire quand une personne s'informe de ses droits",
+    "description": "Ontario : la LNE et la LSST interdisent de pénaliser une personne qui s'informe d'un droit ou l'exerce. Où porter plainte, et à qui revient la preuve.",
+    "answer": "L'article 74 de la Loi de 2000 sur les normes d'emploi (LNE) interdit à l'employeur, ou à quiconque agit pour son compte, d'intimider, de congédier ou de pénaliser une personne salariée, ou de menacer de le faire, parce qu'elle a demandé à l'employeur de se conformer à la LNE, s'est informée de ses droits, a déposé une plainte, a exercé ou tenté d'exercer un droit, a donné des renseignements à une agente ou un agent des normes d'emploi, a participé à une instance, ou a le droit de prendre un congé prévu par la LNE, a l'intention d'en prendre un ou en prend un, entre autres motifs. L'article 50 de la Loi sur la santé et la sécurité au travail (LSST) protège de la même façon la personne qui a agi conformément à la LSST, a cherché à la faire respecter ou a témoigné. Selon les deux lois, c'est à l'employeur de prouver qu'il n'a pas agi pour l'un de ces motifs.",
+    "who": [
+      "Toutes les entreprises dont le personnel est couvert par la LNE ou la LSST, et quiconque agit pour leur compte, comme une personne gestionnaire ou une personne qui supervise.",
+      "L'article 74 vise aussi la personne qui s'informe du taux de salaire d'une autre personne ou divulgue le sien pour vérifier l'égalité de salaire pour un travail égal, qui s'informe si une agence de placement temporaire ou un recruteur est titulaire d'un permis, et la personne dont l'employeur est ou peut être tenu de verser le salaire à un tiers selon une ordonnance d'un tribunal ou une saisie-arrêt."
+    ],
+    "steps": [
+      "Sachez ce qui compte comme une sanction. Le guide de l'Ontario énumère le fait de punir la personne, de réduire sa paie, de l'intimider, de la suspendre ou de la congédier, de la pénaliser de toute autre façon, et de menacer de le faire. Selon la LSST, cela comprend une peine disciplinaire, une suspension, toute sanction, l'intimidation et la contrainte (paragraphe 50 (1)).",
+      "Au quotidien, la règle peut entrer en jeu après une question sur les heures supplémentaires ou l'indemnité de vacances, une demande de congé de maladie, de congé de maternité ou de congé parental, une réclamation au ministère, une préoccupation de sécurité, ou le refus d'un travail dangereux, que le guide de l'Ontario sur la LSST nomme comme un droit protégé par l'article 50.",
+      "Comme c'est à l'employeur de prouver ses motifs (LNE, paragraphe 74 (2); LSST, paragraphe 50 (5)), nous suggérons de noter par écrit, au moment même, les faits et les motifs d'une mesure disciplinaire, d'une réduction des heures ou d'un congédiement. C'est l'agente ou l'agent, ou la Commission, qui décide si un motif tient, pas nous.",
+      "Selon la LNE, la personne peut déposer une réclamation auprès du ministère du Travail, de l'Immigration, de la Formation et du Développement des compétences, en ligne ou avec le formulaire PDF, généralement dans les 2 ans suivant l'infraction alléguée (article 96). L'agente ou l'agent des normes d'emploi qui constate des représailles peut ordonner à l'employeur de réintégrer la personne, de l'indemniser de ses pertes, ou les deux (article 104). Une personne représentée par un syndicat et visée par une convention collective passe plutôt par cette convention (article 99).",
+      "Selon la LSST, la personne peut déposer une plainte auprès de la Commission des relations de travail de l'Ontario (CRTO), ou recourir à l'arbitrage prévu par la convention collective s'il y en a une (paragraphe 50 (2)). Après une inspection, l'affaire peut aussi être renvoyée à la CRTO si la personne y consent (paragraphe 50 (2.1)). Selon le guide de l'Ontario, la CRTO peut tenter une médiation, puis ordonner à l'employeur de supprimer ou de modifier la sanction, de réintégrer ou de réembaucher la personne, ou de l'indemniser de ses pertes."
+    ],
+    "notes": [
+      "Selon le guide de l'Ontario sur la LSST, le Bureau des conseillers des employeurs offre gratuitement de l'aide et de la représentation devant la CRTO aux employeurs qui comptent moins de 50 personnes salariées.",
+      "Selon la page de l'Ontario sur le dépôt d'une réclamation, une réclamation selon la LNE n'est pas la voie pour une plainte en santé et sécurité ou en droits de la personne; le Code des droits de la personne a sa propre procédure, non traitée ici.",
+      "Ce guide est de l'information générale, pas un avis sur une décision que vous prenez. Un contrat ou une convention collective peut offrir une meilleure protection."
+    ],
+    "nextText": "Répondez à quelques questions sur votre entreprise et voyez quelles autres règles de l'Ontario peuvent s'appliquer à vous.",
+    "nextButton": "Voir les règles qui peuvent s'appliquer"
+  }
+}
