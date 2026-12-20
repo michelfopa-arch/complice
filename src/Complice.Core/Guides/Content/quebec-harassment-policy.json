@@ -4,7 +4,7 @@
   "slugFr": "politique-harcelement-quebec",
   "group": "policies",
   "order": 4,
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "harassment-policy" },
   "obligations": ["harassment_policy"],
   "sources": [
@@ -21,7 +21,7 @@
       "Psychological harassment includes sexual harassment, and harassment by customers, suppliers or co-workers."
     ],
     "steps": [
-      "Write the policy with the parts the Act now requires: how risks are found and controlled, training, who receives complaints, how to complain, how complaints are handled and investigated, protection of the people involved and confidentiality.",
+      "Write the policy with the parts the Act now requires: how risks are found and controlled, training, conduct at work-related social activities, who receives complaints, how to complain, how complaints are handled and investigated, protection of the people involved, confidentiality, and keeping the documents for at least 2 years (s. 81.19).",
       "Name the people who receive complaints and make sure they can act.",
       "Make the policy available to every employee, for example posted and in a shared folder.",
       "Add it to your prevention program or action plan, and review it with them."
@@ -41,7 +41,7 @@
       "Le harcèlement psychologique comprend le harcèlement sexuel, et celui venant de la clientèle, des fournisseurs ou des collègues."
     ],
     "steps": [
-      "Rédigez la politique avec les éléments que la Loi exige maintenant : repérage et contrôle des risques, formation, personnes qui reçoivent les plaintes, façon de porter plainte, prise en charge et enquête, protection des personnes concernées et confidentialité.",
+      "Rédigez la politique avec les éléments que la Loi exige maintenant : repérage et contrôle des risques, formation, conduites lors des activités sociales liées au travail, personnes qui reçoivent les plaintes, façon de porter plainte, prise en charge et enquête, protection des personnes concernées, confidentialité et conservation des documents pendant au moins 2 ans (art. 81.19).",
       "Désignez les personnes qui reçoivent les plaintes et assurez-vous qu'elles peuvent agir.",
       "Rendez la politique disponible pour tout le personnel, par exemple affichée et dans un dossier partagé.",
       "Intégrez-la à votre programme de prévention ou plan d'action, et révisez-la avec eux."

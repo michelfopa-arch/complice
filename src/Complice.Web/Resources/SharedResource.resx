@@ -1756,7 +1756,7 @@
     <value>Vacation pay: {0} ({1}% of {2})</value>
   </data>
   <data name="VacHowToPay" xml:space="preserve">
-    <value>Pay it before the employee&apos;s vacation, or on each pay as it is earned if the employee agrees in writing.</value>
+    <value>Pay it before the employee&apos;s vacation, or on each pay or at another agreed time if the employee agrees in writing.</value>
   </data>
   <data name="VacRulesTitle" xml:space="preserve">
     <value>Ontario&apos;s minimum vacation</value>
@@ -4464,7 +4464,7 @@
     <value>The 8 holidays: January 1; Good Friday or Easter Monday (the employer's choice); the Monday before May 25; June 24; July 1 (July 2 if July 1 is a Sunday); Labour Day; Thanksgiving; December 25.</value>
   </data>
   <data name="QcHolRuleFormula" xml:space="preserve">
-    <value>The indemnity is 1/20 of the wages earned in the 4 complete pay weeks before the week of the holiday, overtime excluded.</value>
+    <value>The indemnity is 1/20 of the wages earned in the 4 complete pay weeks before the week of the holiday, overtime excluded. With commissions, it is 1/60 of the wages of the 12 complete pay weeks before: the calculator does not cover this case.</value>
   </data>
   <data name="QcHolRuleEligibility" xml:space="preserve">
     <value>Full-time and part-time employees are entitled, unless absent without a valid reason or permission on the working day before or after the holiday.</value>
@@ -4473,7 +4473,7 @@
     <value>If the employee works that day: the regular pay for the hours worked, plus the indemnity or a paid day off within 3 weeks before or after the holiday.</value>
   </data>
   <data name="QcHolRuleNational" xml:space="preserve">
-    <value>June 24 has its own rules: being employed that day is enough, and when it falls on a Sunday the day off moves to June 25 for those who do not usually work on Sundays.</value>
+    <value>June 24 has its own rules: being employed that day is enough, and when it falls on a Sunday the day off moves to June 25 for those who do not usually work on Sundays. A day off given in its place is taken on the working day before or after.</value>
   </data>
   <data name="QcHolSource" xml:space="preserve">
     <value>CNESST: Statutory holidays</value>
@@ -4491,7 +4491,7 @@
     <value>Or pay the hours worked ({0}) and give a day off paid {1}, taken within 3 weeks before or after the holiday.</value>
   </data>
   <data name="QcHolOptionDayOffNational" xml:space="preserve">
-    <value>Or pay the hours worked ({0}) and give a day off paid {1}, on the day before or after June 24.</value>
+    <value>Or pay the hours worked ({0}) and give a day off paid {1}, on the working day before or after June 24.</value>
   </data>
   <data name="QcHolResultEligibility" xml:space="preserve">
     <value>The employee is entitled unless absent without a valid reason or permission on the working day before or after the holiday.</value>

@@ -4,13 +4,13 @@
   "slugFr": "indemnite-de-vacances-quebec",
   "group": "pay",
   "order": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/QuebecVacationPay" },
   "obligations": [],
   "tools": ["/Tools/QuebecVacationPay"],
   "sources": [
     { "en": "CNESST: Annual vacation", "fr": "CNESST : Vacances annuelles", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/annual-vacation", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/vacances-annuelles" },
-    { "en": "Act respecting labour standards", "fr": "Loi sur les normes du travail", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
+    { "en": "Act respecting labour standards, sections 66 to 77", "fr": "Loi sur les normes du travail, articles 66 à 77", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" }
   ],
   "en": {
     "title": "Vacation pay in Québec: 4% or 6%?",
@@ -27,7 +27,10 @@
       "Pay the vacation indemnity in one payment before the vacation starts, or with the regular pay that covers the vacation period."
     ],
     "notes": [
-      "The vacation cannot be replaced by money, except in the cases the Act allows, such as a collective agreement or decree."
+      "The vacation cannot be replaced by money, except in the cases the Act allows, such as a collective agreement or decree.",
+      "With 1 year but less than 3 years of service, an employee who asks for it also gets extra unpaid vacation, up to 3 weeks in all (s. 68.1).",
+      "When employment ends, pay the indemnity for the vacation not taken, plus 4% or 6% of the gross wages earned since the start of the current reference year (s. 76).",
+      "If an absence such as illness, or a maternity or paternity leave, lowers the indemnity, the Act sets another calculation, based on the average weekly wage (s. 74). The calculator does not cover this case."
     ],
     "nextText": "The free calculator gives the vacation and the indemnity from the gross wages.",
     "nextButton": "Calculate vacation pay"
@@ -47,7 +50,10 @@
       "Versez l'indemnité de vacances en un seul versement avant le début des vacances, ou avec la paie habituelle qui couvre la période de vacances."
     ],
     "notes": [
-      "Les vacances ne peuvent pas être remplacées par de l'argent, sauf dans les cas prévus par la Loi, comme une convention collective ou un décret."
+      "Les vacances ne peuvent pas être remplacées par de l'argent, sauf dans les cas prévus par la Loi, comme une convention collective ou un décret.",
+      "De 1 an à moins de 3 ans de service, la personne qui le demande a aussi droit à un congé supplémentaire sans salaire, jusqu'à 3 semaines en tout (art. 68.1).",
+      "À la fin de l'emploi, versez l'indemnité des vacances non prises, plus 4 % ou 6 % du salaire brut gagné depuis le début de l'année de référence en cours (art. 76).",
+      "Si une absence, par exemple pour maladie, ou un congé de maternité ou de paternité diminue l'indemnité, la loi prévoit un autre calcul, selon le salaire hebdomadaire moyen (art. 74). Le calculateur ne couvre pas ce cas."
     ],
     "nextText": "Le calculateur gratuit donne les vacances et l'indemnité à partir du salaire brut.",
     "nextButton": "Calculer l'indemnité de vacances"

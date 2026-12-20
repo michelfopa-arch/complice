@@ -4,7 +4,7 @@
   "slugFr": "heures-supplementaires-quebec",
   "group": "pay",
   "order": 19,
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "sources": [
@@ -27,10 +27,10 @@
       "Pay every hour beyond 40 at 1.5 times the regular hourly rate. Shift premiums, such as night premiums, are not included in the rate. For a fixed salary, divide the wage by the regular hours to get the hourly rate.",
       "If an employee asks to bank the overtime, you decide whether to accept. Give 1.5 hours of paid leave per hour of overtime, taken within 12 months; leave not taken by then is paid, and it is paid with the final pay if the job ends first.",
       "To average hours over up to 4 weeks without a CNESST authorization, sign a written staggering agreement with the employee. No week may exceed the regular week by more than 10 hours, the employee must agree freely, and either side may end it with 2 weeks' notice.",
-      "Respect the right to refuse: the CNESST says an employee may refuse to work more than 2 hours beyond their usual daily hours, more than 14 hours in 24 hours, or more than 50 hours in a week (unless hours are staggered). The right does not apply when refusing would endanger someone's life, health or safety, risk serious damage to property, in any other case of force majeure, or if it goes against a professional code of ethics."
+      "Respect the right to refuse: the CNESST says an employee may refuse to work more than 2 hours beyond their usual daily hours, more than 14 hours in 24 hours (12 hours if the daily hours vary or are split), or more than 50 hours in a week (unless hours are staggered). They may also refuse if they were not told at least 5 days ahead that they would have to work, with some exceptions (s. 59.0.1). The right does not apply when refusing would endanger someone's life, health or safety, risk serious damage to property, in any other case of force majeure, or if it goes against a professional code of ethics."
     ],
     "notes": [
-      "The CNESST says it must show the hours were worked at your request or with your knowledge. Keep a record of the hours each employee works.",
+      "To claim overtime for an employee, the CNESST must be able to prove that the hours were worked at your request or with your knowledge. Keep a record of the hours each employee works.",
       "The CNESST pages are general information: they say the Act prevails."
     ],
     "nextText": "Answer a few questions to see the other Québec rules that may apply to your business.",
@@ -49,10 +49,10 @@
       "Payez chaque heure au-delà de 40 à 1,5 fois le taux horaire habituel. Les primes, comme une prime de nuit, ne sont pas incluses dans le taux. Pour un salaire fixe, divisez le salaire par les heures habituelles pour obtenir le taux horaire.",
       "Si une personne demande de mettre ses heures en banque, c'est vous qui décidez d'accepter. Accordez 1,5 heure de congé payé par heure supplémentaire, à prendre dans les 12 mois; un congé non pris à la fin de cette période est payé, et il est payé avec la dernière paie si l'emploi se termine avant.",
       "Pour faire la moyenne des heures sur 4 semaines au plus sans autorisation de la CNESST, signez une entente écrite d'étalement avec la personne. Aucune semaine ne peut dépasser la semaine normale de plus de 10 heures, la personne doit être d'accord librement, et chaque partie peut y mettre fin avec un avis de 2 semaines.",
-      "Respectez le droit de refus : selon la CNESST, une personne peut refuser de travailler plus de 2 heures au-delà de ses heures habituelles par jour, plus de 14 heures par période de 24 heures ou plus de 50 heures par semaine (sauf étalement). Ce droit ne s'applique pas si le refus met en danger la vie, la santé ou la sécurité d'autres personnes, s'il y a risque de dommages graves à des biens, dans tout autre cas de force majeure, ou si le refus va contre un code de déontologie."
+      "Respectez le droit de refus : selon la CNESST, une personne peut refuser de travailler plus de 2 heures au-delà de ses heures habituelles par jour, plus de 14 heures par période de 24 heures (12 heures si l'horaire quotidien est variable ou non continu) ou plus de 50 heures par semaine (sauf étalement). La personne peut aussi refuser si elle n'a pas été informée au moins 5 jours à l'avance qu'elle devrait travailler, sauf exceptions (art. 59.0.1). Ce droit ne s'applique pas si le refus met en danger la vie, la santé ou la sécurité d'autres personnes, s'il y a risque de dommages graves à des biens, dans tout autre cas de force majeure, ou si le refus va contre un code de déontologie."
     ],
     "notes": [
-      "Selon la CNESST, la personne salariée doit démontrer que les heures ont été faites à votre demande ou à votre connaissance. Tenez un registre des heures travaillées par chaque personne.",
+      "Pour réclamer des heures supplémentaires au nom d'une personne, la CNESST doit pouvoir prouver que les heures ont été faites à votre demande ou à votre connaissance. Tenez un registre des heures travaillées par chaque personne.",
       "Les pages de la CNESST sont de l'information générale : elles précisent que la loi a préséance."
     ],
     "nextText": "Répondez à quelques questions pour voir les autres règles québécoises qui peuvent s'appliquer à votre entreprise.",

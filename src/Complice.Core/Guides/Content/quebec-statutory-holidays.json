@@ -4,29 +4,32 @@
   "slugFr": "jours-feries-quebec",
   "group": "pay",
   "order": 2,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/QuebecHolidayPay" },
   "obligations": [],
   "tools": ["/Tools/QuebecHolidayPay"],
   "sources": [
-    { "en": "CNESST: Statutory holidays", "fr": "CNESST : Jours fériés, chômés et payés", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries" }
+    { "en": "CNESST: Statutory holidays", "fr": "CNESST : Jours fériés, chômés et payés", "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays", "urlFr": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries" },
+    { "en": "Act respecting labour standards, sections 59.1 to 65", "fr": "Loi sur les normes du travail, articles 59.1 à 65", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1" },
+    { "en": "National Holiday Act", "fr": "Loi sur la fête nationale", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/F-1.1", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/F-1.1" }
   ],
   "en": {
     "title": "Statutory holiday pay in Québec",
     "description": "Québec has 8 paid statutory holidays. The indemnity is 1/20 of the wages earned in the 4 complete pay weeks before the week of the holiday, overtime excluded.",
-    "answer": "Québec employees have 8 paid statutory holidays. For each one, the indemnity is 1/20 of the wages earned during the 4 complete pay weeks before the week of the holiday, not counting overtime.",
+    "answer": "Québec employees have 8 paid statutory holidays. For each one, the indemnity is 1/20 of the wages earned during the 4 complete pay weeks before the week of the holiday, not counting overtime. For an employee paid in whole or in part by commission, it is 1/60 of the wages of the 12 complete pay weeks before.",
     "who": [
       "Full-time and part-time employees, whatever their status, if they are not absent without a valid reason or without permission on the working day before or after the holiday.",
       "For June 24, the National Holiday, being employed on that day is enough."
     ],
     "steps": [
       "Mark the 8 holidays: January 1; Good Friday or Easter Monday (your choice); the Monday before May 25; June 24; July 1 (July 2 when July 1 is a Sunday); Labour Day; Thanksgiving; December 25.",
-      "Add up the wages each employee earned in the 4 complete pay weeks before the week of the holiday, without overtime, and divide by 20.",
+      "Add up the wages each employee earned in the 4 complete pay weeks before the week of the holiday, without overtime, and divide by 20. With commissions, add up 12 weeks and divide by 60.",
       "If the employee works that day, pay the hours worked as usual, plus the indemnity or a paid day off taken within 3 weeks before or after the holiday.",
       "If the holiday falls on a day the employee does not work, or during their vacation, pay the indemnity or give a paid day off on a date you agree on."
     ],
     "notes": [
-      "June 24 has its own rules: when it falls on a Sunday, the day off moves to June 25 for those who do not usually work on Sundays.",
+      "June 24 has its own Act. A day off given in its place is taken on the working day before or after June 24, not within 3 weeks; if the employee is on vacation, on a date you agree on. When June 24 is not a usual workday, an employee on a fixed salary gets the day off, not only the indemnity (National Holiday Act, ss. 5 and 6).",
+      "When June 24 falls on a Sunday, the day off moves to June 25 for those who do not usually work on Sundays.",
       "Remembrance Day and the National Day for Truth and Reconciliation are not statutory holidays for Québec employers."
     ],
     "nextText": "The free calculator gives the indemnity for a holiday, and the pay if the employee works that day.",
@@ -35,19 +38,20 @@
   "fr": {
     "title": "Indemnité pour jour férié au Québec",
     "description": "Le Québec compte 8 jours fériés, chômés et payés. L'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires.",
-    "answer": "Les personnes salariées au Québec ont 8 jours fériés, chômés et payés. Pour chacun, l'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans compter les heures supplémentaires.",
+    "answer": "Les personnes salariées au Québec ont 8 jours fériés, chômés et payés. Pour chacun, l'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans compter les heures supplémentaires. Pour une personne payée en tout ou en partie à commission, c'est 1/60 du salaire des 12 semaines complètes de paie précédentes.",
     "who": [
       "Les personnes salariées à temps plein et à temps partiel, quel que soit leur statut, si elles ne s'absentent pas sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.",
       "Pour le 24 juin, fête nationale du Québec, il suffit d'être à l'emploi ce jour-là."
     ],
     "steps": [
       "Notez les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (à votre choix); Journée nationale des patriotes (lundi précédant le 25 mai); 24 juin (fête nationale du Québec); 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.",
-      "Additionnez le salaire gagné par chaque personne pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires, et divisez par 20.",
+      "Additionnez le salaire gagné par chaque personne pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires, et divisez par 20. Avec des commissions, additionnez 12 semaines et divisez par 60.",
       "Si la personne travaille ce jour-là, payez les heures travaillées comme d'habitude, plus l'indemnité ou un congé payé pris dans les 3 semaines avant ou après le jour férié.",
       "Si le congé tombe un jour où la personne ne travaille pas, ou pendant ses vacances, versez l'indemnité ou accordez un congé payé à une date convenue."
     ],
     "notes": [
-      "Le 24 juin a ses propres règles : s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.",
+      "Le 24 juin a sa propre loi. Le congé accordé à sa place se prend le jour ouvrable avant ou après le 24 juin, et non dans les 3 semaines; si la personne est en vacances, à une date convenue. Si le 24 juin n'est pas un jour habituel de travail, une personne à salaire fixe reçoit le congé, pas seulement l'indemnité (Loi sur la fête nationale, art. 5 et 6).",
+      "Si le 24 juin tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.",
       "Le jour du Souvenir et la Journée nationale de la vérité et de la réconciliation ne sont pas des jours fériés pour les employeurs québécois."
     ],
     "nextText": "Le calculateur gratuit donne l'indemnité pour un jour férié, et la paie si la personne travaille ce jour-là.",

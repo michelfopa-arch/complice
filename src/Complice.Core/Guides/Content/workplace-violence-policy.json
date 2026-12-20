@@ -3,7 +3,7 @@
   "slugFr": "politique-violence-travail",
   "group": "policies",
   "order": 6,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "violence-policy" },
   "obligations": ["violence_policy", "violence_program"],
   "sources": [
@@ -22,7 +22,7 @@
       "Assess the risks of violence that come from the nature, place and conditions of the work, and share the results with the health and safety representative or committee, or with workers.",
       "Write a policy against workplace violence.",
       "Write the program: measures to control the risks you found, how to summon immediate help, how workers report incidents, and how you investigate them.",
-      "With more than 5 workers, post the policy where workers can see it, and train workers on the program.",
+      "With more than 5 workers, post the policy where workers can see it, or electronically in a format they can easily open at work, once you have told them where and how. Train workers on the program.",
       "Review the policy at least once a year, and assess the risks again when the work changes."
     ],
     "nextText": "Complice has a bilingual violence policy template you fill in with a few answers. The program is a separate document. One adopted policy is free.",
@@ -40,7 +40,7 @@
       "Évaluez les risques de violence liés à la nature, au lieu et aux conditions du travail, et communiquez les résultats à la personne déléguée ou au comité de santé et sécurité, ou au personnel.",
       "Rédigez une politique contre la violence au travail.",
       "Rédigez le programme : mesures pour contrôler les risques relevés, façon d'obtenir de l'aide immédiate, façon de signaler les incidents et façon d'enquêter.",
-      "Avec plus de 5 travailleuses et travailleurs, affichez la politique à la vue du personnel et formez-le au programme.",
+      "Avec plus de 5 travailleuses et travailleurs, affichez la politique à la vue du personnel, ou par voie électronique, dans un format facile à ouvrir au travail, après avoir indiqué où et comment. Formez le personnel au programme.",
       "Révisez la politique au moins une fois par année et réévaluez les risques quand le travail change."
     ],
     "nextText": "Complice offre un modèle bilingue de politique sur la violence, à remplir en quelques réponses. Le programme est un document distinct. Une politique adoptée est gratuite.",

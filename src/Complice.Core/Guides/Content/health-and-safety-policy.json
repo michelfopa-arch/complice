@@ -3,11 +3,11 @@
   "slugFr": "politique-sante-securite",
   "group": "policies",
   "order": 7,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "ohs-policy" },
   "obligations": ["ohs_policy", "ohs_program"],
   "sources": [
-    { "en": "Occupational Health and Safety Act, clause 25(2)(j)", "fr": "Loi sur la santé et la sécurité au travail, alinéa 25(2)j)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
+    { "en": "Occupational Health and Safety Act, clauses 25(2)(j) and (k)", "fr": "Loi sur la santé et la sécurité au travail, alinéa 25(2)j)", "url": "https://www.ontario.ca/laws/statute/90o01", "urlFr": "https://www.ontario.ca/fr/lois/loi/90o01" },
     { "en": "Ontario: Posters required in the workplace", "fr": "Ontario : affiches obligatoires au travail", "url": "https://www.ontario.ca/page/posters-required-workplace" }
   ],
   "en": {
@@ -22,7 +22,7 @@
       "Write a short statement of your commitment to health and safety, signed by the most senior person in the business.",
       "Say who is responsible for what: owner, supervisors, workers.",
       "Set up the program: inspections, training, reporting hazards and injuries.",
-      "Post the policy where workers can see it.",
+      "Post the policy where workers can see it, or electronically in a format they can easily open at work, once you have told them where and how.",
       "Review it at least once a year and record the date."
     ],
     "nextText": "Complice has a bilingual health and safety policy template, and reminds you when the yearly review is due. One adopted policy is free.",
@@ -40,7 +40,7 @@
       "Rédigez un court énoncé de votre engagement envers la santé et la sécurité, signé par la personne la plus haut placée de l'entreprise.",
       "Précisez qui est responsable de quoi : personne propriétaire, personnes qui supervisent, personnel.",
       "Mettez en place le programme : inspections, formation, signalement des dangers et des blessures.",
-      "Affichez la politique à la vue du personnel.",
+      "Affichez la politique à la vue du personnel, ou par voie électronique, dans un format facile à ouvrir au travail, après avoir indiqué où et comment.",
       "Révisez-la au moins une fois par année et notez la date."
     ],
     "nextText": "Complice offre un modèle bilingue de politique de santé et sécurité et vous rappelle la révision annuelle. Une politique adoptée est gratuite.",

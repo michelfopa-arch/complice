@@ -1756,7 +1756,7 @@
     <value>Indemnité de vacances : {0} ({1} % de {2})</value>
   </data>
   <data name="VacHowToPay" xml:space="preserve">
-    <value>Versez-la avant les vacances de la personne employée, ou à chaque paie au fur et à mesure si elle y consent par écrit.</value>
+    <value>Versez-la avant les vacances de la personne employée, ou à chaque paie ou à un autre moment convenu si elle y consent par écrit.</value>
   </data>
   <data name="VacRulesTitle" xml:space="preserve">
     <value>Vacances minimales en Ontario</value>
@@ -4464,7 +4464,7 @@
     <value>Les 8 jours fériés : 1er janvier; Vendredi saint ou lundi de Pâques (au choix de l'employeur); Journée nationale des patriotes (lundi précédant le 25 mai); 24 juin (fête nationale du Québec); 1er juillet (2 juillet si le 1er tombe un dimanche); fête du Travail; Action de grâces; 25 décembre.</value>
   </data>
   <data name="QcHolRuleFormula" xml:space="preserve">
-    <value>L'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires.</value>
+    <value>L'indemnité est de 1/20 du salaire gagné pendant les 4 semaines complètes de paie avant la semaine du congé, sans les heures supplémentaires. Avec des commissions, c'est 1/60 du salaire des 12 semaines complètes de paie précédentes : le calculateur ne couvre pas ce cas.</value>
   </data>
   <data name="QcHolRuleEligibility" xml:space="preserve">
     <value>Les personnes à temps plein et à temps partiel y ont droit, sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>
@@ -4473,7 +4473,7 @@
     <value>Si la personne travaille ce jour-là : le salaire habituel des heures travaillées, plus l'indemnité ou un congé payé dans les 3 semaines avant ou après le jour férié.</value>
   </data>
   <data name="QcHolRuleNational" xml:space="preserve">
-    <value>Le 24 juin a ses propres règles : il suffit d'être à l'emploi ce jour-là, et s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche.</value>
+    <value>Le 24 juin a ses propres règles : il suffit d'être à l'emploi ce jour-là, et s'il tombe un dimanche, le congé est reporté au 25 juin pour les personnes qui ne travaillent pas habituellement le dimanche. Le congé accordé à sa place se prend le jour ouvrable avant ou après.</value>
   </data>
   <data name="QcHolSource" xml:space="preserve">
     <value>CNESST : Jours fériés, chômés et payés</value>
@@ -4491,7 +4491,7 @@
     <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, pris dans les 3 semaines avant ou après le jour férié.</value>
   </data>
   <data name="QcHolOptionDayOffNational" xml:space="preserve">
-    <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, la veille ou le lendemain du 24 juin.</value>
+    <value>Ou payer les heures travaillées ({0}) et accorder un congé payé {1}, le jour ouvrable avant ou après le 24 juin.</value>
   </data>
   <data name="QcHolResultEligibility" xml:space="preserve">
     <value>La personne y a droit sauf absence sans raison valable ou sans autorisation le jour ouvrable avant ou après le congé.</value>

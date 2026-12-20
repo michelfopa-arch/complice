@@ -3,6 +3,27 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 older guides read against the Acts, part 2 (14 of 57 done with part 1)
+
+Read: LNT ss. 52 to 77, National Holiday Act (F-1.1), ESA ss. 22 to 41 and "regular rate", OHSA ss. 25(2) to (5), 32.0.1 to
+32.0.7, CNESST interpretation guide on s. 55.
+
+| Guide | Result |
+|---|---|
+| quebec-harassment-policy | completed: social activities and 2 years of keeping documents (s. 81.19) |
+| quebec-vacation-pay | added: extra unpaid vacation (s. 68.1), end of employment (s. 76), absences and leaves (s. 74) |
+| quebec-statutory-holidays and calculator | corrected: commissions 1/60 of 12 weeks (s. 62); June 24 day off on the working day before or after, required for a fixed salary when June 24 is not a workday (F-1.1, ss. 5 and 6). Read as: "au temps ou au rendement ou sur une autre base" means everyone but a fixed salary. To confirm |
+| quebec-overtime-pay | corrected: FR said the employee had to prove the hours, the CNESST guide says the CNESST must; refusal: 12 hours with variable hours, 5 days' notice (s. 59.0.1) |
+| workplace-harassment-policy | corrected: who gets written results (s. 32.0.7(1)(b)); online harassment; electronic posting |
+| workplace-violence-policy, health-and-safety-policy | added: electronic posting (ss. 25(2)(k), 32.0.1(2), since 2024-10-28) |
+| vacation-pay (ON) | corrected: when it may be paid (s. 36) |
+| public-holiday-pay | added: written statement and 3 or 12 months for the replacement day (ss. 27 to 30), restaurants and hotels (s. 28) |
+| ontario-overtime-pay | matches ss. 1 and 22: no change (the exemptions in O. Reg. 285/01 not read) |
+
+**To do:** the app's own Ontario obligations (Seed/ObligationsOntario.sql) say "posted" without the electronic option: true,
+but add it with the next change of law content. **Next:** hiring, written information for new employees, sick days, family
+leaves, minimum wage, breaks, then the rest.
+
 ## 2026-12-20 older guides read against the Acts, part 1 (5 of 57)
 
 The 18 guides added since 2026-12-18 were legal-checked before or just after publishing. The 57 older ones mostly rest on

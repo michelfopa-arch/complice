@@ -3,7 +3,7 @@
   "slugFr": "paie-jours-feries",
   "group": "pay",
   "order": 16,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/HolidayPay" },
   "obligations": [],
   "tools": ["/Tools/HolidayPay"],
@@ -22,10 +22,10 @@
     ],
     "steps": [
       "Find the 4 complete work weeks before the week of the holiday.",
-      "Add the regular wages earned in those weeks, without overtime or premium pay, and any vacation pay payable for them.",
-      "Divide by 20.",
-      "If the employee works on the holiday, pay regular wages plus another day off with holiday pay, or, with their written agreement, holiday pay plus 1½ times the regular rate for the hours worked.",
-      "If the holiday falls on a day off or during vacation, give another day off with holiday pay, or holiday pay alone if the employee agrees in writing."
+      "Add the regular wages earned in those weeks, without overtime or premium pay, and any vacation pay payable for them. Divide by 20.",
+      "If the employee works on the holiday, pay regular wages plus another day off with holiday pay, or, with their written agreement, holiday pay plus 1½ times the regular rate for the hours worked. In a restaurant, hotel, hospital or continuous operation, the employer may require the work and chooses between the two (s. 28).",
+      "If the holiday falls on a day off or during vacation, give another day off with holiday pay, or holiday pay alone if the employee agrees in writing.",
+      "For any replacement day off, give the employee a written statement before the holiday with the holiday, the replacement date and the date of the statement. The day is taken within 3 months, or within 12 months if the employee agrees in writing."
     ],
     "nextText": "Pick the holiday in the free calculator, enter the wages and see the pay and the 4 weeks to count.",
     "nextButton": "Calculate public holiday pay"
@@ -41,10 +41,10 @@
     ],
     "steps": [
       "Trouvez les 4 semaines de travail complètes avant la semaine du jour férié.",
-      "Additionnez le salaire normal gagné pendant ces semaines, sans heures supplémentaires ni salaire majoré, et l'indemnité de vacances payable pour ces semaines.",
-      "Divisez par 20.",
-      "Si la personne travaille pendant le jour férié, versez son salaire normal et accordez un autre jour de congé payé, ou, avec son accord écrit, le salaire pour jour férié plus 1½ fois le taux normal pour les heures travaillées.",
-      "Si le jour férié tombe un jour de congé ou pendant les vacances, accordez un autre jour de congé payé, ou seulement le salaire pour jour férié si la personne l'accepte par écrit."
+      "Additionnez le salaire normal gagné pendant ces semaines, sans heures supplémentaires ni salaire majoré, et l'indemnité de vacances payable pour ces semaines. Divisez par 20.",
+      "Si la personne travaille pendant le jour férié, versez son salaire normal et accordez un autre jour de congé payé, ou, avec son accord écrit, le salaire pour jour férié plus 1½ fois le taux normal pour les heures travaillées. Dans un restaurant, un hôtel, un hôpital ou une exploitation à fonctionnement ininterrompu, l'employeur peut exiger le travail et choisit entre les deux (art. 28).",
+      "Si le jour férié tombe un jour de congé ou pendant les vacances, accordez un autre jour de congé payé, ou seulement le salaire pour jour férié si la personne l'accepte par écrit.",
+      "Pour tout jour de congé de remplacement, remettez à la personne un document écrit avant le jour férié : le jour férié, la date de remplacement et la date du document. Le congé se prend dans les 3 mois, ou dans les 12 mois si la personne l'accepte par écrit."
     ],
     "nextText": "Choisissez le jour férié dans le calculateur gratuit, entrez le salaire et obtenez le montant dû et les 4 semaines à compter.",
     "nextButton": "Calculer le salaire pour jour férié"
