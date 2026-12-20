@@ -1,4 +1,5 @@
 using Complice.Core.Storage;
+using Microsoft.Data.SqlClient;
 
 namespace Complice.Core.Account;
 
@@ -8,14 +9,36 @@ namespace Complice.Core.Account;
 /// </summary>
 public sealed class ClosedBusinessPurge(AccountData account, IFileStore files)
 {
-    public async Task<int> RunAsync(CancellationToken cancellationToken = default)
+    /// <summary>The number tenant.Tenant_Purge throws when the business is not closed or not due.</summary>
+    private const int NotDue = 50092;
+
+    public async Task<int> RunAsync(CancellationToken cancellationToken = default) =>
+        await RunAsync(await account.ListDueClosuresAsync(cancellationToken), cancellationToken);
+
+    /// <summary>Deletes each business of the list; returns how many. One failure never stops the others.</summary>
+    public async Task<int> RunAsync(IReadOnlyList<DueClosure> due, CancellationToken cancellationToken = default)
     {
         var count = 0;
-        foreach (var closure in await account.ListDueClosuresAsync(cancellationToken))
+        List<Exception>? failures = null;
+        foreach (var closure in due)
         {
-            await PurgeAsync(closure, cancellationToken);
-            count++;
+            try
+            {
+                await PurgeAsync(closure, cancellationToken);
+                count++;
+            }
+            catch (SqlException ex) when (ex.Number == NotDue)
+            {
+                // No longer due since the list was read (deleted or reset meanwhile): nothing to do.
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                (failures ??= []).Add(ex);
+            }
         }
+        // One business that fails never holds back the others; the error is still reported.
+        if (failures is not null)
+            throw new AggregateException($"{failures.Count} closed business(es) could not be deleted.", failures);
         return count;
     }
 

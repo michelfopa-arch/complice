@@ -177,6 +177,47 @@ public class AccountTests : IAsyncLifetime
         Assert.DoesNotContain(await _account.ListDueClosuresAsync(), c => c.TenantId == _tenantId);
     }
 
+    [Fact]
+    public async Task One_closed_business_that_cannot_be_deleted_never_holds_back_the_others()
+    {
+        var publicId = (await new BusinessData(Connections).GetAsync(_tenantId))!.PublicId;
+        var store = new LocalFileStore(_files);
+        await store.SaveAsync($"tenants/{publicId:N}/training/proof.pdf", new MemoryStream([1, 2, 3]), "application/pdf");
+        Assert.Equal(CloseBusinessStatus.Closed, await _account.CloseBusinessAsync(_tenantId, _ownerId, "Account Test Inc."));
+
+        // Two numbers no business has: one is not due any more, the other is due but its files cannot be deleted.
+        var gone = new DueClosure(-Random.Shared.Next(1_000_000, 1_000_000_000), Guid.NewGuid());
+        var stuck = new DueClosure(-Random.Shared.Next(1_000_000_000, 2_000_000_000), Guid.NewGuid());
+        await using var connection = await Connections.OpenAsync();
+        await connection.ExecuteAsync("""
+            UPDATE ops.TenantClosure SET PurgeAfterUtc = DATEADD(MINUTE, -1, SYSUTCDATETIME()) WHERE TenantId = @Id;
+            INSERT ops.TenantClosure (TenantId, TenantPublicId, PurgeAfterUtc) VALUES (@Stuck, @StuckPublicId, DATEADD(MINUTE, -1, SYSUTCDATETIME()));
+            """, new { Id = _tenantId, Stuck = stuck.TenantId, StuckPublicId = stuck.TenantPublicId });
+        try
+        {
+            var purge = new ClosedBusinessPurge(_account, new FailingFolderStore(store, $"tenants/{stuck.TenantPublicId:N}"));
+            var error = await Assert.ThrowsAsync<AggregateException>(() => purge.RunAsync([gone, stuck, new DueClosure(_tenantId, publicId)]));
+            Assert.IsType<IOException>(Assert.Single(error.InnerExceptions));
+            Assert.False(await store.ExistsAsync($"tenants/{publicId:N}/training/proof.pdf"));
+            Assert.Null(await new BusinessData(Connections).GetAsync(_tenantId));
+        }
+        finally
+        {
+            await connection.ExecuteAsync("DELETE FROM ops.TenantClosure WHERE TenantId = @Id", new { Id = stuck.TenantId });
+        }
+    }
+
+    /// <summary>A store that cannot delete one folder.</summary>
+    private sealed class FailingFolderStore(IFileStore inner, string failingPrefix) : IFileStore
+    {
+        public Task SaveAsync(string key, Stream content, string contentType, CancellationToken cancellationToken = default) => inner.SaveAsync(key, content, contentType, cancellationToken);
+        public Task<Stream?> OpenReadAsync(string key, CancellationToken cancellationToken = default) => inner.OpenReadAsync(key, cancellationToken);
+        public Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default) => inner.ExistsAsync(key, cancellationToken);
+        public Task DeleteAsync(string key, CancellationToken cancellationToken = default) => inner.DeleteAsync(key, cancellationToken);
+        public Task DeleteFolderAsync(string prefix, CancellationToken cancellationToken = default) =>
+            prefix == failingPrefix ? throw new IOException("Test: this folder cannot be deleted.") : inner.DeleteFolderAsync(prefix, cancellationToken);
+    }
+
     /// <summary>
     /// Director decision 2026-12-14: closing emails the owner (before the address is erased, from the business's
     /// province, body cleared once sent) a link to the copy of the records, which works until the deletion and no longer.
