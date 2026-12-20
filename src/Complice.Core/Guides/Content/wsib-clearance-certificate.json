@@ -3,7 +3,7 @@
   "slugFr": "certificat-decharge-cspaat",
   "group": "hiring",
   "order": 21,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/WhichRules" },
   "obligations": [],
   "quizAnswer": { "question": "subcontractors", "option": "yes" },
@@ -28,7 +28,7 @@
       "Before the work starts, ask the contractor for its WSIB clearance, or look the contractor up yourself on the WSIB's clearance service: it is free and needs no login. You can search by business name or check a clearance number.",
       "Check the dates: a clearance is valid for up to 90 days, and most expire on the 20th of February, May, August and November.",
       "Before it expires, get the new clearance for as long as the contract lasts. The WSIB issues a new one automatically if the contractor's account is still in good standing.",
-      "Keep a copy of each clearance with the contract. In construction, keeping clearance records is part of the rules for the business that hires the contractor.",
+      "Keep a copy of each clearance with the contract. In construction, the business that hires the contractor must keep it for at least 3 years after getting it, and get a new one if the WSIB revokes it.",
       "If the contractor cannot get a clearance, ask it to contact the WSIB before work starts. With a WSIB online services account, you can also keep a list of your contractors and get reminder emails."
     ],
     "notes": [
@@ -51,7 +51,7 @@
       "Avant le début des travaux, demandez à l'entreprise son certificat de décharge, ou cherchez-la vous-même dans le service des certificats de la CSPAAT : c'est gratuit et sans ouverture de session. Vous pouvez chercher par nom d'entreprise ou vérifier un numéro de certificat.",
       "Vérifiez les dates : un certificat est valide jusqu'à 90 jours, et la plupart expirent le 20 février, le 20 mai, le 20 août et le 20 novembre.",
       "Avant l'expiration, obtenez le nouveau certificat, pendant toute la durée du contrat. La CSPAAT en délivre un nouveau automatiquement si le compte de l'entreprise est toujours en règle.",
-      "Conservez une copie de chaque certificat avec le contrat. En construction, la conservation des certificats fait partie des règles pour l'entreprise qui engage.",
+      "Conservez une copie de chaque certificat avec le contrat. En construction, l'entreprise qui retient les services doit le garder au moins 3 ans après l'avoir obtenu, et en obtenir un nouveau si la CSPAAT le révoque.",
       "Si l'entreprise ne peut pas obtenir de certificat, demandez-lui de communiquer avec la CSPAAT avant le début des travaux. Avec un compte aux services en ligne de la CSPAAT, vous pouvez aussi tenir une liste de vos entreprises sous-traitantes et recevoir des courriels de rappel."
     ],
     "notes": [

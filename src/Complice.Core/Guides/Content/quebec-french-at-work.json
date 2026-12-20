@@ -4,7 +4,7 @@
   "slugFr": "francais-au-travail-quebec",
   "group": "hiring",
   "order": 8,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "french-at-work" },
   "obligations": ["french_at_work", "francization"],
   "sources": [
@@ -20,10 +20,10 @@
       "A business that employs 25 or more people in Québec over 6 months must also register with the Office québécois de la langue française and follow the francization process."
     ],
     "steps": [
-      "Write your notices, schedules, policies, forms and training documents for staff in French; add another language if you wish.",
+      "Write your notices, schedules, policies, application forms and training documents in French; add another language if you wish. You may write to one employee only in another language if that person asked for it.",
       "Publish your job postings in French. If you also publish one in another language, publish the French version at the same time and with comparable reach.",
       "Give offers of employment and employment contracts in French first. A contract may be in another language only if the person asks for it after seeing the French version.",
-      "Do not require knowledge of a language other than French for a job unless the work truly needs it and you have taken reasonable steps to avoid it.",
+      "Do not require knowledge of a language other than French for a job unless the work truly needs it and you have taken reasonable steps to avoid it. If you do require one, give the reasons in the job posting.",
       "From 25 employees, register with the OQLF and follow its francization steps."
     ],
     "notes": [
@@ -41,10 +41,10 @@
       "Une entreprise qui emploie 25 personnes ou plus au Québec pendant 6 mois doit aussi s'inscrire auprès de l'Office québécois de la langue française et suivre la démarche de francisation."
     ],
     "steps": [
-      "Rédigez en français vos avis, horaires, politiques, formulaires et documents de formation destinés au personnel; ajoutez une autre langue si vous le souhaitez.",
+      "Rédigez en français vos avis, horaires, politiques, formulaires de demande d'emploi et documents de formation; ajoutez une autre langue si vous le souhaitez. Vous pouvez écrire à une personne seulement dans une autre langue si elle vous l'a demandé.",
       "Publiez vos offres d'emploi en français. Si vous en publiez aussi une version dans une autre langue, publiez la version française en même temps et avec une diffusion comparable.",
       "Remettez d'abord en français les offres d'emploi et les contrats de travail. Un contrat peut être dans une autre langue seulement si la personne le demande après avoir vu la version française.",
-      "N'exigez pas la connaissance d'une autre langue que le français pour un poste, sauf si le travail le nécessite vraiment et que vous avez pris les moyens raisonnables pour l'éviter.",
+      "N'exigez pas la connaissance d'une autre langue que le français pour un poste, sauf si le travail le nécessite vraiment et que vous avez pris les moyens raisonnables pour l'éviter. Si vous l'exigez, indiquez-en les motifs dans l'offre d'emploi.",
       "À partir de 25 personnes, inscrivez-vous à l'OQLF et suivez ses étapes de francisation."
     ],
     "notes": [

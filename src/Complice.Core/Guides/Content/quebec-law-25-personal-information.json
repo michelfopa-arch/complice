@@ -4,7 +4,7 @@
   "slugFr": "loi-25-renseignements-personnels-quebec",
   "group": "policies",
   "order": 7,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "privacy-officer" },
   "obligations": ["privacy_officer"],
   "sources": [
@@ -20,7 +20,7 @@
       "By default the person with the highest authority, often the owner, is the person in charge. They may delegate the role in writing."
     ],
     "steps": [
-      "Confirm who is in charge of protecting personal information, and publish their title and contact details on your website.",
+      "Confirm who is in charge of protecting personal information, and publish their title and contact details on your website, or make them available another way if you have no website.",
       "Adopt a personal information protection policy: what you collect, why, who can see it, how long you keep it, and how to make a request or a complaint. Publish it in clear terms.",
       "Keep a register of every confidentiality incident. If one presents a risk of serious injury, notify the Commission d'accès à l'information and the people concerned promptly.",
       "Before a new system that handles personal information, or before sending information outside Québec, assess the privacy risks.",
@@ -41,7 +41,7 @@
       "Par défaut, la personne ayant la plus haute autorité, souvent la personne propriétaire, est la personne responsable. Elle peut déléguer cette fonction par écrit."
     ],
     "steps": [
-      "Confirmez qui est responsable de la protection des renseignements personnels, et publiez son titre et ses coordonnées sur votre site Web.",
+      "Confirmez qui est responsable de la protection des renseignements personnels, et publiez son titre et ses coordonnées sur votre site Web, ou rendez-les accessibles autrement si vous n'avez pas de site.",
       "Adoptez une politique de protection des renseignements personnels : ce que vous recueillez, pourquoi, qui peut y accéder, combien de temps vous les gardez et comment faire une demande ou une plainte. Publiez-la en termes simples et clairs.",
       "Tenez un registre de tous les incidents de confidentialité. Si un incident présente un risque de préjudice sérieux, avisez avec diligence la Commission d'accès à l'information et les personnes concernées.",
       "Avant un nouveau système qui traite des renseignements personnels, ou avant de communiquer des renseignements hors du Québec, évaluez les facteurs relatifs à la vie privée.",

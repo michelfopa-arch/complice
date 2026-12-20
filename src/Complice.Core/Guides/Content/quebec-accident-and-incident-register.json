@@ -4,7 +4,7 @@
   "slugFr": "registre-accidents-incidents-quebec",
   "group": "situations",
   "order": 14,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "first-aid" },
   "obligations": ["first_aid"],
   "sources": [
@@ -19,7 +19,7 @@
     "answer": "Keep a register of accidents, incidents and first aid. The law requires you to record the work accidents in your establishment that do not keep the worker from their job beyond the day of the injury, and to have the worker sign to confirm the accident and its date. The first aider who helps an injured worker fills in the register. Record near misses as well: the CNESST strongly recommends it to prevent accidents.",
     "who": [
       "Every Québec employer, from the first worker.",
-      "Serious accidents (a death, the loss of a limb or its use, a major trauma, several workers off for more than a working day, or major material damage) must also be reported to the CNESST as quickly as possible."
+      "Serious accidents (a death, the loss of a limb or its use, a major trauma, several workers injured so that they cannot do their job for a working day, or material damage of $150,000 or more) must also be reported to the CNESST by the fastest means, with a written report within 24 hours. Leave the scene unchanged for the inspector, except to keep things from getting worse."
     ],
     "steps": [
       "Use the CNESST register or your own form, and keep it in a visible place, near the first aid kit.",
@@ -29,7 +29,7 @@
       "Give the worker a copy of their entry if they ask, and show the register to the CNESST on request."
     ],
     "notes": [
-      "If the worker cannot finish the day, you pay the day of the accident in full; for an absence, the CNESST has its own forms and time limits."
+      "If the worker cannot finish the day, you pay their net wages for the rest of that day. You then pay 90% of their net wages for the days they would have worked in the next 14 days, once they give you the medical certificate; you claim this amount back from the CNESST (Act respecting industrial accidents, ss. 59 and 60)."
     ],
     "nextText": "Complice adds first aid and its register to your list of Québec rules.",
     "nextButton": "See the rule"
@@ -40,7 +40,7 @@
     "answer": "Tenez un registre d'accidents, d'incidents et de premiers secours. La loi vous oblige à y inscrire les accidents du travail survenus dans votre établissement qui ne rendent pas la travailleuse ou le travailleur incapable d'exercer son emploi au-delà de la journée de la lésion, et à faire signer la personne pour confirmer l'accident et sa date. La personne secouriste qui intervient remplit le registre. Inscrivez aussi les incidents : la CNESST le recommande fortement pour prévenir les accidents.",
     "who": [
       "Tout employeur québécois, dès la première embauche.",
-      "Les accidents graves (un décès, la perte d'un membre ou de son usage, un traumatisme important, plusieurs personnes absentes plus d'une journée de travail ou des dommages matériels importants) doivent aussi être déclarés à la CNESST le plus rapidement possible."
+      "Les accidents graves (un décès, la perte d'un membre ou de son usage, un traumatisme important, plusieurs personnes blessées au point de ne pas pouvoir faire leur travail pendant un jour ouvrable, ou des dommages matériels de 150 000 $ ou plus) doivent aussi être déclarés à la CNESST par le moyen le plus rapide, avec un rapport écrit dans les 24 heures. Laissez les lieux inchangés pour l'inspection, sauf pour empêcher que la situation s'aggrave."
     ],
     "steps": [
       "Utilisez le registre de la CNESST ou votre propre modèle, et gardez-le dans un endroit bien visible, près de la trousse de premiers secours.",
@@ -50,7 +50,7 @@
       "Remettez à la personne une copie de son inscription si elle le demande, et présentez le registre à la CNESST sur demande."
     ],
     "notes": [
-      "Si la personne ne peut pas terminer sa journée, vous payez la journée de l'accident en entier; pour une absence, la CNESST a ses propres formulaires et délais."
+      "Si la personne ne peut pas terminer sa journée, vous lui versez son salaire net pour le reste de cette journée. Vous versez ensuite 90 % de son salaire net pour les jours où elle aurait travaillé dans les 14 jours suivants, dès qu'elle vous remet l'attestation médicale; vous réclamez ce montant à la CNESST (Loi sur les accidents du travail, art. 59 et 60)."
     ],
     "nextText": "Complice ajoute les premiers secours et leur registre à votre liste de règles québécoises.",
     "nextButton": "Voir la règle"

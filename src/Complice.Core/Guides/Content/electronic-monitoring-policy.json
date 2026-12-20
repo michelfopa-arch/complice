@@ -3,7 +3,7 @@
   "slugFr": "politique-surveillance-electronique",
   "group": "policies",
   "order": 9,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "monitoring-policy" },
   "obligations": ["monitoring_policy"],
   "sources": [
@@ -22,7 +22,7 @@
       "List every way you monitor employees electronically, in the office, on the road and for remote work.",
       "For each, say how and when it monitors, and what you use the information for.",
       "If you do not monitor, say so in the policy.",
-      "Give each employee a copy, and new employees a copy within 30 days of hiring them.",
+      "Give each employee a copy within 30 days of preparing or changing the policy, and give new employees a copy within 30 days of hiring them.",
       "Keep a copy of every version for 3 years after it stops applying."
     ],
     "notes": [
@@ -43,7 +43,7 @@
       "Dressez la liste de chaque moyen de surveillance électronique, au bureau, sur la route et en télétravail.",
       "Pour chacun, indiquez comment et quand il surveille, et à quoi servent les renseignements.",
       "Si vous ne surveillez pas, dites-le dans la politique.",
-      "Remettez-en un exemplaire à chaque membre du personnel, et aux personnes nouvellement embauchées dans les 30 jours suivant leur embauche.",
+      "Remettez-en un exemplaire à chaque membre du personnel dans les 30 jours suivant la rédaction ou la modification de la politique, et aux personnes nouvellement embauchées dans les 30 jours suivant leur embauche.",
       "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
     ],
     "notes": [

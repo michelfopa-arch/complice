@@ -3,6 +3,33 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 older guides read against the Acts, part 3 (all older guides now done)
+
+Read: LSST ss. 58 to 62, 68, 80, 97.1 to 97.5; prevention regulation S-2.1, r. 8.3, ss. 4 and 5; LATMP ss. 59, 60, 280, 316;
+first aid regulation A-3.001, r. 10 (as amended by D. 37-2026); Pay Equity Act ss. 4 to 14.1, 35 to 38, 75 to 76.8; Charter
+of the French language ss. 41 to 46, 139, 140; LNT ss. 50, 57, 58, 78 to 80.2, 87; D-8.3; P-39.1; food regulation P-29, r. 1,
+ss. 2.2.4.1 to 2.2.4.9; Tobacco Control Act ss. 2, 10; ESA ss. 14.2 to 15, 18 to 23.1, 50 to 50.0.2, Part III.1; OHSA ss. 8, 9;
+O. Regs. 476/24, 297/13, 125/16, 493/17; WSIA ss. 141 to 141.2, 151.2, 158.
+
+| Guide | Result |
+|---|---|
+| quebec-accident-and-incident-register | corrected: net wages for the rest of the day, then 90% of net for 14 days (ss. 59, 60); serious accident: $150,000, report in 24 hours, scene unchanged (s. 62) |
+| quebec-prevention-program-or-action-plan, quebec-hiring-your-first-employee | added: 1 year to put the plan in place (r. 8.3, s. 4); keep the program until December 31 of the next year (s. 58) |
+| health-and-safety-representative-or-committee | corrected: designated substances mean a committee, at any size (s. 9(2)(c)); monthly paid inspection; meeting every 3 months |
+| quebec-pay-equity | added: start date (s. 4), 4 years (s. 37), second 60-day posting (ss. 76, 76.4), 6 years from it (ss. 14.1, 76.8) |
+| ontario-job-posting-rules, pay-ranges-in-job-postings | added: range ending above $200,000 is exempt; 3 years of records (ss. 15(7.1), (7.1.1)) |
+| right-to-disconnect-policy, electronic-monitoring-policy | added: copy within 30 days of preparing or changing the policy |
+| quebec-french-at-work | added: application forms, reasons for another language in the ad, writing to one person who asked |
+| quebec-first-aid | added: CSA Z1220, what the poster says, people present under 30 minutes |
+| quebec-health-and-safety-liaison-officer | added: training within a year, without loss of pay, CNESST pays |
+| quebec-sick-days, quebec-law-25-personal-information, wsib-clearance-certificate | added: s. 79.4 second paragraph; no website; 3 years of keeping in construction (s. 141.2(9)) |
+| The other older guides (both provinces) | no difference found |
+
+- **To do with the January law content change:** the app's rules `prevention_action_plan` and `prevention_program` do not
+  mention the 1 year given to an employer who becomes subject (r. 8.3, s. 4).
+- **Not reread in an Act:** what Revenu Québec, the CNESST, the WSIB and ontario.ca say on their own pages about their online
+  services and forms, and the minimum wage amounts (published by each government).
+
 ## 2026-12-20 older guides read against the Acts, part 2 (14 of 57 done with part 1)
 
 Read: LNT ss. 52 to 77, National Holiday Act (F-1.1), ESA ss. 22 to 41 and "regular rate", OHSA ss. 25(2) to (5), 32.0.1 to

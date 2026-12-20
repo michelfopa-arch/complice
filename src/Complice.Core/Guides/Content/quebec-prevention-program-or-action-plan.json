@@ -4,7 +4,7 @@
   "slugFr": "programme-de-prevention-ou-plan-d-action",
   "group": "policies",
   "order": 5,
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "prevention-action-plan" },
   "obligations": ["prevention_action_plan", "prevention_program"],
   "sources": [
@@ -17,11 +17,11 @@
     "description": "Health and safety action plan (19 workers or fewer) or prevention program (20 or more): which one Québec requires, what goes in it, and a template.",
     "answer": "Since October 1, 2025, one of the two is required, depending on the number of workers in the establishment. With 19 or fewer, have a written action plan, prepared with a health and safety liaison officer. With 20 or more, have a written prevention program, a health and safety committee and a representative chosen by the workers. The steps below give an example of what goes in it, and Complice includes a template for each.",
     "who": [
-      "Every Québec employer, by establishment, since October 1, 2025.",
-      "Both cover psychosocial risks, and your harassment policy is part of them."
+      "Every Québec employer, by establishment, since October 1, 2025. An employer who becomes subject to the rule has 1 year to prepare the program or plan and put it in place.",
+      "Both cover psychosocial risks, including sexual violence, and the risks for workers aged 16 and under. Your harassment policy is part of them."
     ],
     "steps": [
-      "Count the workers of each establishment to know whether you need an action plan (19 or fewer) or a program (20 or more).",
+      "Count the workers of each establishment to know whether you need an action plan (19 or fewer) or a program (20 or more during the year). Count workers lent or hired out to you. If you fall below 20, keep the program until December 31 of the next year.",
       "List the risks of the work, including psychosocial risks such as harassment and workload.",
       "Write the measures to eliminate or control each risk, who is responsible and by when.",
       "Add training, inspections, protective equipment and, for a program, health monitoring and first aid.",
@@ -35,11 +35,11 @@
     "description": "Plan d'action SST (19 travailleuses et travailleurs ou moins) ou programme de prévention (20 ou plus) : lequel est obligatoire, son contenu et un modèle.",
     "answer": "Depuis le 1er octobre 2025, l'un ou l'autre est obligatoire, selon le nombre de travailleuses et travailleurs de l'établissement. Avec 19 ou moins, ayez un plan d'action écrit, préparé avec une agente ou un agent de liaison en santé et en sécurité. Avec 20 ou plus, ayez un programme de prévention écrit, un comité de santé et de sécurité et une représentante ou un représentant en santé et en sécurité désigné par les travailleuses et travailleurs. Les étapes ci-dessous donnent un exemple de contenu, et Complice inclut un modèle pour chacun.",
     "who": [
-      "Tout employeur québécois, par établissement, depuis le 1er octobre 2025.",
-      "Les deux couvrent les risques psychosociaux, et votre politique contre le harcèlement en fait partie."
+      "Tout employeur québécois, par établissement, depuis le 1er octobre 2025. L'employeur qui devient assujetti a 1 an pour élaborer et mettre en application le programme ou le plan.",
+      "Les deux couvrent les risques psychosociaux, y compris la violence à caractère sexuel, et les risques pour les personnes de 16 ans et moins. Votre politique contre le harcèlement en fait partie."
     ],
     "steps": [
-      "Comptez les travailleuses et travailleurs de chaque établissement pour savoir s'il vous faut un plan d'action (19 ou moins) ou un programme (20 ou plus).",
+      "Comptez les travailleuses et travailleurs de chaque établissement pour savoir s'il vous faut un plan d'action (19 ou moins) ou un programme (20 ou plus au cours de l'année). Comptez aussi les personnes dont les services vous sont loués ou prêtés. Si vous passez sous 20, gardez le programme jusqu'au 31 décembre de l'année suivante.",
       "Dressez la liste des risques du travail, y compris les risques psychosociaux comme le harcèlement et la charge de travail.",
       "Écrivez les mesures pour éliminer ou contrôler chaque risque, avec les responsables et les échéances.",
       "Ajoutez la formation, les inspections, les équipements de protection et, pour un programme, la surveillance de la santé et les premiers secours.",

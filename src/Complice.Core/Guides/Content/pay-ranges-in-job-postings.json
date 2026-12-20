@@ -3,7 +3,7 @@
   "slugFr": "echelle-salariale-offres-emploi",
   "group": "hiring",
   "order": 2,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/JobPostingChecker" },
   "obligations": ["job_postings"],
   "tools": ["/Tools/JobPostingChecker"],
@@ -22,7 +22,7 @@
     "steps": [
       "Write one amount (\"$22 an hour\") or a range (\"$55,000 to $65,000 a year\").",
       "Keep the gap between the bottom and the top of the range at $50,000 or less.",
-      "For jobs paying more than $200,000 a year, you may leave the pay out.",
+      "For jobs paying more than $200,000 a year, or with a range that ends above $200,000, you may leave the pay out.",
       "Use the same pay information wherever the same posting appears."
     ],
     "notes": [
@@ -43,7 +43,7 @@
     "steps": [
       "Indiquez un montant (« 22 $ de l'heure ») ou une fourchette (« de 55 000 $ à 65 000 $ par année »).",
       "Gardez l'écart entre le bas et le haut de la fourchette à 50 000 $ ou moins.",
-      "Pour un emploi payé plus de 200 000 $ par année, vous pouvez omettre le salaire.",
+      "Pour un emploi payé plus de 200 000 $ par année, ou une fourchette dont le haut dépasse 200 000 $, vous pouvez omettre le salaire.",
       "Donnez la même information salariale partout où la même offre paraît."
     ],
     "notes": [

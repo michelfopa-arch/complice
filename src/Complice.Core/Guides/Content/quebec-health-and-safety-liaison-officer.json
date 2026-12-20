@@ -4,7 +4,7 @@
   "slugFr": "agent-de-liaison-sante-securite-quebec",
   "group": "policies",
   "order": 12,
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "hs-liaison-officer" },
   "obligations": ["hs_liaison_officer", "prevention_action_plan"],
   "sources": [
@@ -23,7 +23,7 @@
     "steps": [
       "Tell your staff that they must choose a liaison officer; if several people are interested, they decide by consensus or vote, and if only one comes forward, that person is named.",
       "If nobody volunteers, take the necessary steps, for example by explaining their health and safety role to your staff.",
-      "Have the liaison officer take the CNESST health and safety liaison officer training.",
+      "Have the liaison officer take the CNESST health and safety liaison officer training within the year after they are chosen, without loss of pay. The CNESST pays the registration, travel and lodging costs.",
       "Let the liaison officer leave their work for the time the role needs, with normal pay, give them what they reasonably need, and answer their written recommendations within 30 days.",
       "Do not dismiss, suspend, transfer or penalize the liaison officer for doing the role."
     ],
@@ -44,7 +44,7 @@
     "steps": [
       "Informez le personnel qu'il doit désigner une agente ou un agent de liaison en santé et en sécurité; si plusieurs personnes sont intéressées, la désignation se fait par consensus ou par vote, et si une seule se présente, elle est nommée.",
       "Si personne ne se porte volontaire, prenez les moyens nécessaires, par exemple en expliquant au personnel son rôle en santé et en sécurité.",
-      "Faites suivre à la personne désignée la formation de la CNESST pour les agentes et agents de liaison en santé et en sécurité.",
+      "Faites suivre à la personne désignée la formation de la CNESST pour les agentes et agents de liaison en santé et en sécurité dans l'année suivant sa désignation, sans perte de salaire. La CNESST assume les frais d'inscription, de déplacement et de séjour.",
       "Permettez-lui de s'absenter de son travail le temps nécessaire, avec son salaire habituel, fournissez-lui ce qui est raisonnablement nécessaire et répondez à ses recommandations écrites dans les 30 jours.",
       "Ne la congédiez pas, ne la suspendez pas, ne la déplacez pas et ne lui imposez aucune sanction parce qu'elle exerce ce rôle."
     ],

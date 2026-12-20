@@ -4,7 +4,7 @@
   "slugFr": "equite-salariale-quebec",
   "group": "pay",
   "order": 6,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "pay-equity" },
   "obligations": ["pay_equity"],
   "sources": [
@@ -17,15 +17,15 @@
     "description": "A Québec business with an average of 10 or more employees must do a pay equity exercise, post its results, check it every 5 years and file a pay equity statement (DEMES) with the CNESST when it is due.",
     "answer": "Yes, if your business has an average of 10 or more employees. You must make sure that jobs held mostly by women are paid as well as jobs of equal value held mostly by men, post the results, and evaluate pay equity again every 5 years.",
     "who": [
-      "Québec businesses with an average of 10 or more employees in a year.",
+      "Québec businesses with an average of 10 or more employees in a year. The Act applies from January 1 of the next year, and you then have 4 years to finish the first exercise.",
       "The exact steps depend on the size of the business: the CNESST explains each case."
     ],
     "steps": [
       "Identify the jobs held mostly by women and those held mostly by men.",
       "Compare their value and their pay, and correct the pay of the jobs held mostly by women where needed.",
-      "Post the results for 60 days where employees can see them.",
+      "Post the results for 60 days where employees can see them. They have these 60 days to ask questions or comment in writing; you then have 30 days to make a second 60-day posting with your answers, even if nobody wrote.",
       "Evaluate pay equity again every 5 years and post the results. If you must file the employer's pay equity statement (DEMES), send it to the CNESST within 6 months after the end of your financial year: every year until you attest that the initial exercise is done, then again when each 5-year evaluation is due.",
-      "Keep the documents for 6 years."
+      "Keep the information you used and every posting for 6 years after the second posting."
     ],
     "nextText": "Complice reminds you of the 5-year evaluation.",
     "nextButton": "See the rule"
@@ -35,15 +35,15 @@
     "description": "Une entreprise québécoise qui compte en moyenne 10 personnes salariées ou plus doit faire l'exercice d'équité salariale, en afficher les résultats, l'évaluer tous les 5 ans et produire une déclaration (DEMES) à la CNESST aux moments prévus.",
     "answer": "Oui, si votre entreprise compte en moyenne 10 personnes salariées ou plus. Vous devez vous assurer que les emplois à prédominance féminine sont payés autant que les emplois de même valeur à prédominance masculine, afficher les résultats et évaluer de nouveau l'équité tous les 5 ans.",
     "who": [
-      "Les entreprises québécoises qui comptent en moyenne 10 personnes salariées ou plus pendant une année.",
+      "Les entreprises québécoises qui comptent en moyenne 10 personnes salariées ou plus pendant une année. La loi s'applique à partir du 1er janvier de l'année suivante, et vous avez ensuite 4 ans pour terminer le premier exercice.",
       "Les étapes exactes dépendent de la taille de l'entreprise : la CNESST explique chaque cas."
     ],
     "steps": [
       "Repérez les emplois à prédominance féminine et ceux à prédominance masculine.",
       "Comparez leur valeur et leur salaire, et corrigez au besoin le salaire des emplois à prédominance féminine.",
-      "Affichez les résultats pendant 60 jours là où le personnel peut les voir.",
+      "Affichez les résultats pendant 60 jours là où le personnel peut les voir. Pendant ces 60 jours, le personnel peut poser des questions ou faire des observations par écrit; vous avez ensuite 30 jours pour faire un deuxième affichage de 60 jours avec vos réponses, même si personne n'a écrit.",
       "Évaluez le maintien de l'équité tous les 5 ans et affichez-en les résultats. Si vous devez produire la Déclaration de l'employeur en matière d'équité salariale (DEMES), transmettez-la à la CNESST dans les 6 mois suivant la fin de votre année financière : chaque année jusqu'à ce que vous attestiez avoir réalisé l'exercice initial, puis de nouveau au moment de chaque évaluation du maintien.",
-      "Conservez les documents pendant 6 ans."
+      "Conservez les renseignements utilisés et chaque affichage pendant 6 ans après le deuxième affichage."
     ],
     "nextText": "Complice vous rappelle l'évaluation aux 5 ans.",
     "nextButton": "Voir la règle"

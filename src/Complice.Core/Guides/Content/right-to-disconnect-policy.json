@@ -3,7 +3,7 @@
   "slugFr": "politique-deconnexion",
   "group": "policies",
   "order": 8,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Obligations/Detail", "slug": "disconnect-policy" },
   "obligations": ["disconnect_policy"],
   "sources": [
@@ -22,7 +22,7 @@
       "Count your employees on January 1, including part-time employees.",
       "Write the policy: when employees are expected to answer emails, calls and messages outside working hours, and when they are not.",
       "Add the date it was prepared and the date of any change.",
-      "Give each employee a copy, and give new employees a copy within 30 days of hiring them.",
+      "Give each employee a copy within 30 days of preparing or changing the policy, and give new employees a copy within 30 days of hiring them.",
       "Keep a copy of every version for 3 years after it stops applying."
     ],
     "notes": [
@@ -43,7 +43,7 @@
       "Comptez votre personnel au 1er janvier, y compris le temps partiel.",
       "Rédigez la politique : quand le personnel doit répondre aux courriels, appels et messages en dehors des heures de travail, et quand il n'a pas à le faire.",
       "Indiquez la date de rédaction et la date de chaque modification.",
-      "Remettez-en un exemplaire à chaque membre du personnel, et aux personnes nouvellement embauchées dans les 30 jours suivant leur embauche.",
+      "Remettez-en un exemplaire à chaque membre du personnel dans les 30 jours suivant la rédaction ou la modification de la politique, et aux personnes nouvellement embauchées dans les 30 jours suivant leur embauche.",
       "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
     ],
     "notes": [

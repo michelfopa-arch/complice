@@ -3,7 +3,7 @@
   "slugFr": "regles-offres-emploi-ontario",
   "group": "hiring",
   "order": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "next": { "page": "/Tools/JobPostingChecker" },
   "obligations": ["job_postings", "ai_disclosure"],
   "tools": ["/Tools/JobPostingChecker"],
@@ -21,14 +21,14 @@
       "Jobs done in Ontario, or partly in Ontario."
     ],
     "steps": [
-      "Add the expected pay or a pay range. The range can be at most $50,000 wide. Jobs paying over $200,000 a year do not need it.",
+      "Add the expected pay or a pay range. The range can be at most $50,000 wide. Jobs paying over $200,000 a year, or with a range that ends above $200,000, do not need it.",
       "Say whether the posting is for an existing vacancy, or for a role you are not yet filling.",
       "If AI screens, assesses or selects applicants, say so in the posting.",
       "Remove any Canadian experience requirement from the posting and its application form.",
-      "Tell each applicant you interviewed whether a hiring decision was made, within 45 days of their last interview."
+      "Tell each applicant you interviewed whether a hiring decision was made, within 45 days of their last interview: in person, in writing or by technology."
     ],
     "notes": [
-      "The rules count employees, not only full-time staff: part-time employees count too."
+      "The rules count employees, not only full-time staff: part-time employees count too. Keep each public posting, with its application form, for 3 years after it is taken down, and what you told each interviewed applicant for 3 years."
     ],
     "nextText": "Paste your job ad into the free checker: it flags missing pay, AI and vacancy statements, and Canadian experience requirements.",
     "nextButton": "Check a job posting"
@@ -43,14 +43,14 @@
       "Les emplois exercés en Ontario, ou en partie en Ontario."
     ],
     "steps": [
-      "Indiquez le salaire prévu ou une fourchette. L'écart peut être d'au plus 50 000 $. Ce n'est pas requis pour un emploi payé plus de 200 000 $ par année.",
+      "Indiquez le salaire prévu ou une fourchette. L'écart peut être d'au plus 50 000 $. Ce n'est pas requis pour un emploi payé plus de 200 000 $ par année, ni pour une fourchette dont le haut dépasse 200 000 $.",
       "Précisez si l'offre vise un poste vacant existant ou un poste que vous ne pourvoyez pas encore.",
       "Si l'IA trie, évalue ou choisit les candidatures, indiquez-le dans l'offre.",
       "Retirez toute exigence d'expérience canadienne de l'offre et du formulaire de candidature.",
-      "Dites à chaque personne reçue en entrevue si une décision d'embauche a été prise, dans les 45 jours suivant sa dernière entrevue."
+      "Dites à chaque personne reçue en entrevue si une décision d'embauche a été prise, dans les 45 jours suivant sa dernière entrevue : en personne, par écrit ou par un moyen technologique."
     ],
     "notes": [
-      "Les règles comptent tout le personnel, pas seulement le temps plein : le temps partiel compte aussi."
+      "Les règles comptent tout le personnel, pas seulement le temps plein : le temps partiel compte aussi. Conservez chaque offre publique et son formulaire de candidature pendant 3 ans après son retrait, et ce que vous avez dit à chaque personne reçue en entrevue pendant 3 ans."
     ],
     "nextText": "Collez votre offre dans le vérificateur gratuit : il signale le salaire, la mention de l'IA ou du poste vacant qui manquent, et les exigences d'expérience canadienne.",
     "nextButton": "Vérifier une offre d'emploi"
