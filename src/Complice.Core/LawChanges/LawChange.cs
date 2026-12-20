@@ -171,6 +171,10 @@ public sealed record LawChange
             if (BuiltInPlaceholders.Contains(f.Code)) yield return $"field \"{f.Code}\" is filled by the app: remove it from fields.";
             if (string.IsNullOrWhiteSpace(f.LabelEn) || string.IsNullOrWhiteSpace(f.LabelFr)) yield return $"field \"{f.Code}\" needs labelEn and labelFr.";
             if (f.MaxLength is < 1 or > 4000) yield return $"field \"{f.Code}\": maxLength must be between 1 and 4000.";
+            // The sizes of rules.TemplateField: a longer text stops the database publish halfway.
+            foreach (var (name, text, max) in new[] { ("labelEn", f.LabelEn, 200), ("labelFr", f.LabelFr, 200),
+                         ("hintEn", f.HintEn, 300), ("hintFr", f.HintFr, 300), ("defaultValue", f.DefaultValue, 200) })
+                if (text?.Length > max) yield return $"field \"{f.Code}\": {name} is {text.Length} characters, at most {max}.";
         }
         foreach (var dup in Fields.GroupBy(f => f.Code).Where(g => g.Count() > 1)) yield return $"field \"{dup.Key}\" is listed twice.";
     }

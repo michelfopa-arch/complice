@@ -119,6 +119,22 @@ public class PolicyProgramTests : IAsyncLifetime
             Assert.Contains(line, version.BodyFr);
     }
 
+    /// <summary>Québec 2026.5 program and action plan (regulation O.C. 741-2026, ss. 2 and 3): the risks of sexual
+    /// violence are part of the risks identified, and the risks field says so.</summary>
+    [Theory]
+    [InlineData("prevention_program")]
+    [InlineData("prevention_action_plan")]
+    public async Task The_Quebec_prevention_documents_include_the_risks_of_sexual_violence(string code)
+    {
+        var version = (await _policies.GetVersionAsync("QC", code))!;
+        Assert.Equal("2026.5", version.VersionLabel);
+        Assert.Contains("When we identify risks, we include the risks of sexual violence", version.BodyEn);
+        Assert.Contains("Quand nous identifions les risques, nous incluons les risques de violence à caractère sexuel", version.BodyFr);
+        var risks = version.Fields.Single(f => f.FieldCode == "risks");
+        Assert.Contains("sexual violence", risks.HintEn);
+        Assert.Contains("violence à caractère sexuel", risks.HintFr);
+    }
+
     [Theory]
     [InlineData("ohs_policy", "ohs_program", null)]
     [InlineData("violence_policy", "violence_program", null)]

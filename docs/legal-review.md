@@ -19,8 +19,11 @@ May 27, 2027; training (ss. 4 to 6) May 27, 2028. Moved forward from January.
 | 9 designated person, impartial, knowledge and skills | partly (trained, impartial in appendix 2) | added in the body |
 | 10 diligence, secondary victimization, risks found while handling | partly (without delay) | added |
 
-- **Left for January:** the obligation text of `harassment_policy` (ObligationsQuebec.sql) and the action plan and prevention
-  program templates do not name the regulation; a rule version on 2027-05-27 could name s. 3 (written information) and s. 7.
+- **Done the same evening:** the Québec prevention program and action plan, 2026.5: the risks of sexual violence (s. 2:
+  inside and outside the workplace, social activities, clients, technology) are part of the risks identified, and staff
+  receive the s. 3 information in writing; the risks field hint names sexual violence.
+- **Left for January:** the obligation text of `harassment_policy` (ObligationsQuebec.sql) does not name the regulation; a
+  rule version on 2027-05-27 could name s. 3 (written information) and s. 7.
   The 5 subjects of s. 5 are for the training (#39), not the policy.
 - **Our wording to check:** "Handle the situation so that it does not cause further harm" for « éviter que la prise en
   charge entraîne des risques supplémentaires » (s. 10); the French "identifier" (guide) and "repérés" (policy, as in 2026.4) for

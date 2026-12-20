@@ -42,6 +42,18 @@ public class LawChangeTests
         Assert.Contains(errors, e => e.Contains("\"contact_name\" is never used in the French text"));
     }
 
+    /// <summary>2026-12-20: a 322-character French hint passed the check and stopped the database publish halfway (the
+    /// column holds 300), leaving a version without its fields.</summary>
+    [Fact]
+    public void A_label_or_hint_longer_than_its_column_is_caught()
+    {
+        var longHint = Contact with { HintFr = new string('x', 301), LabelEn = new string('y', 201) };
+        var errors = Template("## Policy\n{{contact_name}}.", "## Politique\n{{contact_name}}.", longHint).Validate();
+        Assert.Contains(errors, e => e.Contains("hintFr is 301 characters, at most 300"));
+        Assert.Contains(errors, e => e.Contains("labelEn is 201 characters, at most 200"));
+        Assert.Empty(Template("## Policy\n{{contact_name}}.", "## Politique\n{{contact_name}}.", Contact with { HintFr = new string('x', 300) }).Validate());
+    }
+
     [Fact]
     public void A_heading_or_list_item_missing_in_one_language_is_caught()
     {
