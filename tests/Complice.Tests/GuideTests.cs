@@ -20,13 +20,13 @@ public partial class GuideTests
     }
 
     [Fact]
-    public void Loads_the_37_Ontario_guides_and_the_38_Quebec_guides()
+    public void Loads_the_37_Ontario_guides_and_the_39_Quebec_guides()
     {
-        Assert.Equal(75, Library.All.Count);
+        Assert.Equal(76, Library.All.Count);
         Assert.Equal(Enumerable.Range(1, 37), Library.For("ON").Select(g => g.Order).Order());
-        Assert.Equal(Enumerable.Range(1, 38), Library.For("QC").Select(g => g.Order).Order());
+        Assert.Equal(Enumerable.Range(1, 39), Library.For("QC").Select(g => g.Order).Order());
         Assert.All(Library.All, g => Assert.Contains(g.Jurisdiction, new[] { "ON", "QC" }));
-        Assert.Equal(150, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
+        Assert.Equal(152, Library.All.SelectMany(g => new[] { g.Slug, g.SlugFr }).Distinct().Count());
     }
 
     [Theory]
@@ -648,12 +648,25 @@ public partial class GuideTests
     }
 
     [Fact]
+    public void The_payroll_deductions_guide_gives_the_2027_rates_and_the_official_calculators()
+    {
+        var guide = Library.Find("retenues-a-la-source-paie-quebec", "QC")!;
+        Assert.Contains(guide.En.Steps, s => s.Contains("6.30%") && s.Contains("$76,700") && s.Contains("0.430%"));
+        Assert.Contains(guide.En.Steps, s => s.Contains("1.29%") && s.Contains("$913.32"));
+        Assert.Contains(guide.Fr.Steps, s => s.Contains("WebRAS"));
+        Assert.Contains(guide.Fr.Notes!, n => n.Contains("article 49"));
+        Assert.Contains(guide.Fr.Notes!, n => n.Contains("pas un conseil fiscal"));
+        Assert.Null(Library.Find(guide.Slug, "ON"));
+        Assert.All(new[] { guide.En.Description, guide.Fr.Description }, d => Assert.InRange(d.Length, 120, 155));
+    }
+
+    [Fact]
     public void The_app_container_gives_the_full_library()
     {
         var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
             .AddCompliceCore(new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = Microsoft.Extensions.DependencyInjection.ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(services);
-        Assert.Equal(75, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
+        Assert.Equal(76, Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<GuideLibrary>(provider).All.Count);
     }
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

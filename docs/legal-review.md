@@ -3,6 +3,17 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 guide: what to deduct from a pay in Québec
+
+File: quebec-payroll-deductions. Read the same day: Revenu Québec (principal changes for 2027, WebRAS, TP-1015.3-V, frequency of
+remittances, liability for payment, labour standards contribution); Canada.ca (Québec employees, EI rates, PDOC, TD1), read
+through a reading tool and search results. LNT ss. 46 and 49 in the Act.
+
+- **Our reading:** the CRA page gives no Québec employer EI rate, only "1.4 times". PDOC covers the federal amounts for Québec;
+  the page excludes only the Québec ones.
+- **Every December:** replace the rates with the new year's (Revenu Québec, "Principal changes", and the CRA page on EI).
+- Tax figures are general information, not tax advice: said in the guide.
+
 ## 2026-12-20 older guides read against the Acts, part 3 (all older guides now done)
 
 Read: LSST ss. 58 to 62, 68, 80, 97.1 to 97.5; prevention regulation S-2.1, r. 8.3, ss. 4 and 5; LATMP ss. 59, 60, 280, 316;

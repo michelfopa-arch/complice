@@ -1,0 +1,124 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-payroll-deductions",
+  "slugFr": "retenues-a-la-source-paie-quebec",
+  "group": "pay",
+  "order": 39,
+  "updated": "2026-12-20",
+  "next": {
+    "page": "/Tools/QuebecVacationPay"
+  },
+  "obligations": [],
+  "tools": [
+    "/Tools/QuebecVacationPay"
+  ],
+  "sources": [
+    {
+      "en": "Revenu Québec: Principal changes for 2027 (rates and maximums)",
+      "fr": "Revenu Québec : Principaux changements pour 2027 (taux et maximums)",
+      "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/",
+      "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/employeur-principaux-changements-2027/"
+    },
+    {
+      "en": "Revenu Québec: WebRAS, free calculation tool",
+      "fr": "Revenu Québec : WebRAS, outil de calcul gratuit",
+      "url": "https://www.revenuquebec.ca/en/online-services/tools/webras/",
+      "urlFr": "https://www.revenuquebec.ca/fr/services-en-ligne/outils/webras-calculer-les-retenues-a-la-source/"
+    },
+    {
+      "en": "Revenu Québec: Source Deductions Return (TP-1015.3-V)",
+      "fr": "Revenu Québec : Déclaration pour la retenue d'impôt (TP-1015.3)",
+      "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/source-deductions-of-quebec-income-tax/change-in-income-tax-deductions-requested-by-individuals/source-deductions-return/",
+      "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/retenue-dimpot-du-quebec/demandes-du-particulier-pouvant-modifier-sa-retenue-dimpot/declaration-pour-la-retenue-dimpot/"
+    },
+    {
+      "en": "Revenu Québec: Frequency of remittances and due dates",
+      "fr": "Revenu Québec : Fréquence de paiement",
+      "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/remitting-source-deductions-and-employer-contributions/frequency-of-remittances/",
+      "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/verser-les-retenues-a-la-source-et-vos-cotisations-demployeur/frequence-de-paiement/"
+    },
+    {
+      "en": "Revenu Québec: Liability for payment",
+      "fr": "Revenu Québec : Responsabilité de paiement",
+      "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/remitting-source-deductions-and-employer-contributions/liability-for-payment/",
+      "urlFr": "https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/verser-les-retenues-a-la-source-et-vos-cotisations-demployeur/responsabilite-de-paiement/"
+    },
+    {
+      "en": "Canada Revenue Agency: Employees whose province of employment is Quebec",
+      "fr": "Agence du revenu du Canada : Personnes dont la province d'emploi est le Québec",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/determining-tax-treatment/quebec-employee.html",
+      "urlFr": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/determiner-traitement-fiscal/employe-quebec.html"
+    },
+    {
+      "en": "Canada Revenue Agency: EI premium rates and maximums",
+      "fr": "Agence du revenu du Canada : Taux de cotisation à l'assurance-emploi et maximums",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+      "urlFr": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html"
+    },
+    {
+      "en": "Canada Revenue Agency: Payroll Deductions Online Calculator (PDOC)",
+      "fr": "Agence du revenu du Canada : Calculateur en direct de retenues sur la paie (CDRP)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html",
+      "urlFr": "https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-numeriques-entreprises/calculateur-direct-retenues-paie.html"
+    },
+    {
+      "en": "Canada Revenue Agency: Get the completed TD1 forms",
+      "fr": "Agence du revenu du Canada : Obtenir les formulaires TD1 remplis (page en anglais)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee/filing-form-td1.html"
+    },
+    {
+      "en": "Act respecting labour standards, sections 46 and 49",
+      "fr": "Loi sur les normes du travail, articles 46 et 49",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-1.1"
+    }
+  ],
+  "en": {
+    "title": "What to deduct from a pay in Québec: the 5 source deductions",
+    "description": "The 5 amounts a Québec employer deducts from each pay, the 2027 rates, what the employer adds, where to send the money and the free official calculators.",
+    "answer": "At each pay, a Québec employer generally deducts 5 amounts. Three go to Revenu Québec: Québec income tax, the Québec Pension Plan (QPP) contribution and the Québec parental insurance plan (QPIP) premium. Two go to the Canada Revenue Agency (CRA): federal income tax and the employment insurance (EI) premium, at the reduced Québec rate. What is left is the net pay. You also pay employer contributions on top of the wages. You do not have to work this out by hand: each government offers a free calculator.",
+    "who": [
+      "Every employer whose employees report for work at its establishment in Québec. What counts is the province of employment, not where the employee lives.",
+      "The rules differ for some jobs, some types of pay and some people: check the Revenu Québec and CRA pages for tips, taxable benefits, family members or people who do not live in Canada."
+    ],
+    "steps": [
+      "On the first day of work, get 2 completed forms from the employee: the federal TD1 and Québec's TP-1015.3-V. They tell you which tax credits to count. Keep them in your files. Register with Revenu Québec and the CRA for source deductions too.",
+      "Calculate the Québec amounts with WebRAS, Revenu Québec's free tool. For 2027, the employee's QPP contribution is 6.30% of pay above a $3,500 yearly exemption, up to $76,700 (then 4% up to $87,400). The QPIP premium is 0.430%, up to $106,000.",
+      "Calculate the federal amounts with the CRA's free online calculator (PDOC), choosing Québec as the province. For 2027, the employee's EI premium in Québec is 1.29% of pay, up to $70,800, so at most $913.32 for the year.",
+      "Add your own share. For 2027, you pay the same QPP contribution as the employee, 0.602% for the QPIP and 1.4 times the employee's EI premium. You also pay the health services fund (1.65% for most small businesses with a total payroll of $1 million or less), the labour standards contribution (0.06%) and the CNESST premium.",
+      "Show each deduction on the pay slip, then send the money on time. Revenu Québec's usual date for a new employer is the 15th of the month after the pay; a new employer whose total is under $1,000 a month may qualify to pay every 3 months. The CRA has its own account and its own dates."
+    ],
+    "notes": [
+      "The 2027 figures were read on December 20, 2026 and apply to pays from January 1, 2027. For 2026: QPP 6.30% up to $74,600, QPIP 0.430% up to $103,000, EI 1.30% up to $68,900. Income tax depends on the person: use the calculators.",
+      "You need no consent for these 5 deductions because a law requires them. For almost anything else, such as a uniform or an advance, section 49 of the Act respecting labour standards asks for the employee's written consent for a specific purpose.",
+      "The money deducted is not yours to use. Revenu Québec says the directors of a corporation can be held liable, with the corporation, for amounts that were deducted and not sent.",
+      "This guide is general information, not tax advice. Complice does not calculate net pay: the official calculators do it free of charge and follow each change of rate."
+    ],
+    "nextText": "The free calculator gives the vacation indemnity from the gross wages; source deductions apply to it too.",
+    "nextButton": "Calculate vacation pay"
+  },
+  "fr": {
+    "title": "Que déduire d'une paie au Québec : les 5 retenues à la source",
+    "description": "Les 5 sommes qu'un employeur québécois retient sur chaque paie, les taux de 2027, ce qu'il ajoute, où envoyer l'argent et les calculateurs officiels.",
+    "answer": "À chaque paie, un employeur québécois retient généralement 5 sommes. Trois vont à Revenu Québec : l'impôt du Québec, la cotisation au Régime de rentes du Québec (RRQ) et la cotisation au Régime québécois d'assurance parentale (RQAP). Deux vont à l'Agence du revenu du Canada (ARC) : l'impôt fédéral et la cotisation à l'assurance-emploi, au taux réduit du Québec. Ce qui reste est la paie nette. Vous payez aussi des cotisations d'employeur, en plus du salaire. Vous n'avez pas à faire ces calculs à la main : chaque gouvernement offre un calculateur gratuit.",
+    "who": [
+      "Tout employeur dont le personnel se présente au travail à son établissement au Québec. C'est la province d'emploi qui compte, pas l'endroit où la personne habite.",
+      "Les règles changent pour certains emplois, certains types de paie et certaines personnes : consultez les pages de Revenu Québec et de l'ARC pour les pourboires, les avantages imposables, les membres de la famille ou les personnes qui n'habitent pas au Canada."
+    ],
+    "steps": [
+      "Le premier jour de travail, obtenez 2 formulaires remplis par la personne : le TD1 fédéral et le TP-1015.3 du Québec. Ils vous disent de quels crédits d'impôt tenir compte. Gardez-les dans vos dossiers. Inscrivez-vous aussi aux retenues à la source auprès de Revenu Québec et de l'ARC.",
+      "Calculez les sommes du Québec avec WebRAS, l'outil gratuit de Revenu Québec. Pour 2027, la cotisation de la personne au RRQ est de 6,30 % de la paie au-delà d'une exemption de 3 500 $ par année, jusqu'à 76 700 $ (puis de 4 % jusqu'à 87 400 $). La cotisation au RQAP est de 0,430 %, jusqu'à 106 000 $.",
+      "Calculez les sommes fédérales avec le calculateur en direct gratuit de l'ARC (CDRP), en choisissant le Québec comme province. Pour 2027, la cotisation de la personne à l'assurance-emploi au Québec est de 1,29 % de la paie, jusqu'à 70 800 $, donc d'au plus 913,32 $ pour l'année.",
+      "Ajoutez votre part. Pour 2027, vous payez la même cotisation au RRQ que la personne, 0,602 % pour le RQAP et 1,4 fois sa cotisation à l'assurance-emploi. Vous payez aussi la cotisation au Fonds des services de santé (1,65 % pour la plupart des petites entreprises dont la masse salariale totale est de 1 million de dollars ou moins), la cotisation relative aux normes du travail (0,06 %) et la prime de la CNESST.",
+      "Indiquez chaque retenue sur le bulletin de paie, puis envoyez l'argent à temps. Pour un nouveau compte d'employeur, la date habituelle de Revenu Québec est le 15 du mois qui suit la paie; si votre total est de moins de 1 000 $ par mois, vous pourriez avoir droit au paiement tous les 3 mois. L'ARC a son propre compte et ses propres dates."
+    ],
+    "notes": [
+      "Les chiffres de 2027 ont été consultés le 20 décembre 2026 et s'appliquent aux paies versées à partir du 1er janvier 2027. Pour 2026 : RRQ 6,30 % jusqu'à 74 600 $, RQAP 0,430 % jusqu'à 103 000 $, assurance-emploi 1,30 % jusqu'à 68 900 $. L'impôt dépend de chaque personne : utilisez les calculateurs.",
+      "Ces 5 retenues ne demandent aucun consentement, car une loi les exige. Pour presque tout le reste, comme un uniforme ou une avance, l'article 49 de la Loi sur les normes du travail demande le consentement écrit de la personne pour une fin précise.",
+      "L'argent retenu ne vous appartient pas. Selon Revenu Québec, les membres du conseil d'administration d'une société peuvent être tenus responsables, avec la société, des sommes retenues et non versées.",
+      "Ce guide est de l'information générale, pas un conseil fiscal. Complice ne calcule pas la paie nette : les calculateurs officiels le font gratuitement et suivent chaque changement de taux."
+    ],
+    "nextText": "Le calculateur gratuit établit l'indemnité de vacances à partir du salaire brut; les retenues à la source s'y appliquent aussi.",
+    "nextButton": "Calculer l'indemnité de vacances"
+  }
+}
