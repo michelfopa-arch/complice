@@ -3,6 +3,16 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 Québec prevention program and action plan obligations: the 1 year given
+
+Read the same day on LégisQuébec, French and English: Regulation respecting prevention and participation mechanisms in
+an establishment (S-2.1, r. 8.3), s. 4: 1 year to prepare and implement a program or a plan from the time the employer
+becomes subject to it; no delay for an action plan when the employer already has or must have a prevention program.
+Both obligations now say so and list the regulation as a third source. Changed in place (adds information, takes
+nothing away), before the first customers. Not stated: the last paragraph of s. 4 (moving from a plan to a program
+keeps the plan until the program is in place). To check: "from the time this obligation applies to you" for "à compter
+du moment où il devient assujetti à cette obligation".
+
 ## 2026-12-20 Québec harassment policy obligation: the sexual violence regulation added to its sources (QA m-01)
 
 Third official source of the obligation, after LNT s. 81.19 and the CNESST page: O.C. 741-2026, Gazette officielle du
