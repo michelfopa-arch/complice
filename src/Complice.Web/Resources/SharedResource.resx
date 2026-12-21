@@ -8324,4 +8324,73 @@
   <data name="PolicyDraftSaved" xml:space="preserve">
     <value>Answers saved.</value>
   </data>
+  <data name="PassTitle" xml:space="preserve">
+    <value>Review and adopt, one after another</value>
+  </data>
+  <data name="PassOpen" xml:space="preserve">
+    <value>Review and adopt, one after another</value>
+  </data>
+  <data name="PassCardTitle" xml:space="preserve">
+    <value>{0} policies that may apply, based on your answers, are not adopted yet.</value>
+  </data>
+  <data name="PassCardHint" xml:space="preserve">
+    <value>Open them one after another. On each one, you read it and decide: adopt it yourself or skip it for now.</value>
+  </data>
+  <data name="PassIntro" xml:space="preserve">
+    <value>These {0} policies may apply, based on your answers, and are not adopted yet. They open one at a time, in this order, in their usual form: answers shared by several policies are already filled in, and what you type is kept.</value>
+  </data>
+  <data name="PassOwnerDecides" xml:space="preserve">
+    <value>You decide on each one. Read it, change what you need, then adopt it yourself with its own button, or skip it for now. Nothing is adopted unless you click that button, and there is no way to adopt them all at once.</value>
+  </data>
+  <data name="PassStart" xml:space="preserve">
+    <value>Open the first one</value>
+  </data>
+  <data name="PassNothing" xml:space="preserve">
+    <value>No policy that may apply, based on your answers, is waiting to be adopted. The full list is on the Policies page.</value>
+  </data>
+  <data name="PassStep" xml:space="preserve">
+    <value>Policy {0} of {1}</value>
+  </data>
+  <data name="PassSkip" xml:space="preserve">
+    <value>Skip for now</value>
+  </data>
+  <data name="PassStop" xml:space="preserve">
+    <value>Stop here</value>
+  </data>
+  <data name="PassReviewHint" xml:space="preserve">
+    <value>Read this policy and change what you need. It is adopted only when you click its Adopt button.</value>
+  </data>
+  <data name="PassAdoptedTitle" xml:space="preserve">
+    <value>Adopted by you in this pass ({0})</value>
+  </data>
+  <data name="PassSendHint" xml:space="preserve">
+    <value>Next step: send the policies to your staff to sign.</value>
+  </data>
+  <data name="PassNoStaff" xml:space="preserve">
+    <value>To have them signed, add your staff first.</value>
+  </data>
+  <data name="PassAddStaff" xml:space="preserve">
+    <value>Add your staff</value>
+  </data>
+  <data name="PassNoneAdopted" xml:space="preserve">
+    <value>No policy was adopted in this pass.</value>
+  </data>
+  <data name="PassLaterTitle" xml:space="preserve">
+    <value>Still to review</value>
+  </data>
+  <data name="PassSkippedBadge" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="PassNotOpenedBadge" xml:space="preserve">
+    <value>not opened yet</value>
+  </data>
+  <data name="PassAgain" xml:space="preserve">
+    <value>Start the pass again</value>
+  </data>
+  <data name="PassNeedPlan" xml:space="preserve">
+    <value>{0} other policies that may apply need a plan to be adopted.</value>
+  </data>
+  <data name="PassBackToPolicies" xml:space="preserve">
+    <value>Back to the policies</value>
+  </data>
 </root>

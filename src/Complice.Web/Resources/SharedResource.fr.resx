@@ -8324,4 +8324,73 @@
   <data name="PolicyDraftSaved" xml:space="preserve">
     <value>Réponses enregistrées.</value>
   </data>
+  <data name="PassTitle" xml:space="preserve">
+    <value>Réviser et adopter, une politique à la fois</value>
+  </data>
+  <data name="PassOpen" xml:space="preserve">
+    <value>Réviser et adopter, une politique à la fois</value>
+  </data>
+  <data name="PassCardTitle" xml:space="preserve">
+    <value>{0} politiques qui peuvent s'apos;appliquer selon vos réponses ne sont pas encore adoptées.</value>
+  </data>
+  <data name="PassCardHint" xml:space="preserve">
+    <value>Ouvrez-les une à une. Pour chacune, vous la lisez et décidez : l'apos;adopter vous-même ou la passer pour l'apos;instant.</value>
+  </data>
+  <data name="PassIntro" xml:space="preserve">
+    <value>Ces {0} politiques peuvent s'apos;appliquer selon vos réponses et ne sont pas encore adoptées. Elles s'apos;ouvrent une à la fois, dans cet ordre, dans leur formulaire habituel : les réponses communes à plusieurs politiques sont déjà remplies et ce que vous tapez est conservé.</value>
+  </data>
+  <data name="PassOwnerDecides" xml:space="preserve">
+    <value>Vous décidez pour chacune. Lisez-la, modifiez ce qu'apos;il faut, puis adoptez-la vous-même avec son propre bouton, ou passez-la pour l'apos;instant. Rien n'apos;est adopté sans votre clic sur ce bouton, et il n'apos;est pas possible de toutes les adopter d'apos;un coup.</value>
+  </data>
+  <data name="PassStart" xml:space="preserve">
+    <value>Ouvrir la première</value>
+  </data>
+  <data name="PassNothing" xml:space="preserve">
+    <value>Aucune politique qui peut s'apos;appliquer selon vos réponses n'apos;attend d'apos;être adoptée. La liste complète est sur la page Politiques.</value>
+  </data>
+  <data name="PassStep" xml:space="preserve">
+    <value>Politique {0} sur {1}</value>
+  </data>
+  <data name="PassSkip" xml:space="preserve">
+    <value>Passer pour l'apos;instant</value>
+  </data>
+  <data name="PassStop" xml:space="preserve">
+    <value>Arrêter ici</value>
+  </data>
+  <data name="PassReviewHint" xml:space="preserve">
+    <value>Lisez cette politique et modifiez ce qu'apos;il faut. Elle n'apos;est adoptée que si vous cliquez sur son bouton Adopter.</value>
+  </data>
+  <data name="PassAdoptedTitle" xml:space="preserve">
+    <value>Adoptées par vous pendant ce parcours ({0})</value>
+  </data>
+  <data name="PassSendHint" xml:space="preserve">
+    <value>Prochaine étape : envoyer les politiques au personnel pour signature.</value>
+  </data>
+  <data name="PassNoStaff" xml:space="preserve">
+    <value>Pour les faire signer, ajoutez d'apos;abord votre personnel.</value>
+  </data>
+  <data name="PassAddStaff" xml:space="preserve">
+    <value>Ajouter du personnel</value>
+  </data>
+  <data name="PassNoneAdopted" xml:space="preserve">
+    <value>Aucune politique n'apos;a été adoptée pendant ce parcours.</value>
+  </data>
+  <data name="PassLaterTitle" xml:space="preserve">
+    <value>Encore à réviser</value>
+  </data>
+  <data name="PassSkippedBadge" xml:space="preserve">
+    <value>passée</value>
+  </data>
+  <data name="PassNotOpenedBadge" xml:space="preserve">
+    <value>pas encore ouverte</value>
+  </data>
+  <data name="PassAgain" xml:space="preserve">
+    <value>Recommencer le parcours</value>
+  </data>
+  <data name="PassNeedPlan" xml:space="preserve">
+    <value>{0} autres politiques qui peuvent s'apos;appliquer demandent un abonnement pour être adoptées.</value>
+  </data>
+  <data name="PassBackToPolicies" xml:space="preserve">
+    <value>Retour aux politiques</value>
+  </data>
 </root>

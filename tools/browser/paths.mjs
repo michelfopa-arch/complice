@@ -3791,6 +3791,61 @@ step('Update in progress: the banner in both languages, and a signature kept dur
   }
 });
 
+// Roadmap #87, slice H: "Review and adopt, one after another", on a phone. The pass lists what it will open, then each
+// policy's own form ("Policy 2 of 5"); the owner skips or adopts each one themself; the summary lists both. Nothing is
+// adopted without the owner's click on that policy, and there is no "adopt all" (roadmap #94).
+const passOwner = { email: `e2e-check-pass-${suffix}@example.com` };
+step('Guided pass: review and adopt one after another, skip, stop, summary', async () => {
+  passOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 } });
+  await setUpBusiness(await signIn(passOwner, 'en'), `E2E check pass ${suffix}`);
+  const page = await open(passOwner.context, '/en/app/policies');
+  check(await page.locator('[data-guided-pass]').isVisible(), 'the policies page does not offer the guided pass');
+  check(!/adopt all/i.test(await page.locator('main').innerText()), 'the policies page offers to adopt all');
+  await submit(page, '[data-guided-pass-open]');
+  check(new URL(page.url()).pathname === '/en/app/policypass', `the pass opened ${page.url()}`);
+  const codes = await page.locator('[data-pass-item]').evaluateAll(items => items.map(i => i.getAttribute('data-pass-item')));
+  const total = codes.length;
+  check(total >= 3, `the pass lists ${total} policies for a 25-49 Ontario business`);
+  check(await page.locator('[data-pass-rule]').isVisible(), 'the pass does not say the owner decides on each policy');
+  check(await page.locator('main form').count() === 0, 'the pass list has a form that could adopt');
+
+  await submit(page, '[data-pass-start]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[0]}`, `the pass opened ${page.url()} first, not ${codes[0]}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 1 of ${total}`, 'the first form does not say "Policy 1 of ..."');
+  await submit(page, '[data-pass-skip]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[1]}`, `"Skip for now" went to ${page.url()}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 2 of ${total}`, 'the second form does not say "Policy 2 of ..."');
+
+  // A preview keeps the pass; then the owner adopts this one themself.
+  await submit(page, '#policy-form button[formaction*="handler=Preview"]');
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 2 of ${total}`, 'a preview lost the pass');
+  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+    if (await box.isVisible() && !(await box.inputValue()) && await box.getAttribute('required') !== null) await box.fill('Alex Martin');
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[2]}`, `adopting in the pass went to ${page.url()}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 3 of ${total}`, 'the third form does not say "Policy 3 of ..."');
+
+  // The same pass in French: the address carries it, nothing is stored.
+  const query = new URL(page.url()).search;
+  const french = await open(passOwner.context, `/fr/app/policy/${codes[2]}${query}`);
+  check(squash(await french.locator('[data-pass-step]').innerText()) === `Politique 3 sur ${total}`, 'the French form does not say "Politique 3 sur ..."');
+  await submit(french, '[data-pass-stop]');
+  check(await french.locator('[data-pass-summary]').isVisible(), `"Arrêter ici" went to ${french.url()}`);
+  check(await french.locator('[data-pass-adopted-item]').count() === 1 && await french.locator(`[data-pass-adopted-item="${codes[1]}"]`).count() === 1,
+    'the summary does not list the one policy adopted');
+  check(await french.locator(`[data-pass-later-item="${codes[0]}"]`).count() === 1, 'the summary does not list the skipped policy');
+  check(await french.locator(`[data-pass-later-item="${codes[2]}"]`).count() === 1, 'the summary does not list the policy not opened');
+  check(await french.locator('[data-send-all], [data-pass-add-staff]').count() >= 1, 'the summary offers no next step for the staff');
+
+  // Only the policy the owner adopted is adopted; the skipped one is not, and opened alone it has no pass bar.
+  const list = await open(passOwner.context, '/en/app/policies');
+  check(await list.locator(`a[href="/en/app/policydocument/${codes[1]}"]`).count() === 1, 'the policy adopted in the pass is not adopted');
+  check(await list.locator(`a[href="/en/app/policydocument/${codes[0]}"]`).count() === 0, 'the skipped policy was adopted');
+  const alone = await open(passOwner.context, `/en/app/policy/${codes[0]}`);
+  check(await alone.locator('[data-pass-bar]').count() === 0, 'a policy opened outside the pass shows the pass bar');
+  await passOwner.context.close();
+});
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with

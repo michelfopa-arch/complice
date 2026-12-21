@@ -18,6 +18,8 @@ public class PoliciesModel(PolicyData policies, BillingData billing, Complice.Co
     public bool HasPaidFeatures { get; private set; }
     /// <summary>Who has anything to sign, for "Send all unsigned policies" (roadmap #87).</summary>
     public SendAllSummary SendAll { get; private set; } = new(0, 0);
+    /// <summary>Roadmap #87, slice H: how many templates the guided pass would open (<see cref="GuidedPass.Queue"/>).</summary>
+    public int PassCount => GuidedPass.Queue(Policies).Count;
     public string? Message { get; private set; }
     /// <summary>QA pre-pilot m-08: the business was just renamed; said here once.</summary>
     public bool Renamed { get; private set; }

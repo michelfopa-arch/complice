@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-21 Guided pass "Review and adopt, one after another" (#87, slice H); who chooses
+
+New: from the policies page (and the dashboard once one policy is adopted), a pass opens, one at a time, the templates
+listed as "may apply, based on your answers" that are not adopted and not covered by the owner's own policy, in the
+policies page's order ("Policy 2 of 5"). On each, the owner reads the usual form and either clicks that policy's own
+Adopt button or "Skip for now"; there is no "adopt all", the pass page has no form, and adoptions are recorded with
+AdoptedVia = 'guided'. The standing rule of #94 (Ontario Law Society Act s. 1(6): the owner chooses and completes each
+policy) is kept. Wording that could read as us choosing for the owner, for the checker: (1) the queue itself, "These
+{0} policies may apply, based on your answers" / « Ces {0} politiques peuvent s'appliquer selon vos réponses » (the
+same basis as the list's existing "May apply" badge, no new legal statement); (2) the order we open them in; (3) "Next
+step: send the policies to your staff to sign" on the summary. No legal statement was added; nothing came from memory.
+Status: open, low.
+
 ## 2026-12-21 Policy form drafts (#87, slice E); privacy policy words
 
 New: the answers typed in a policy form (key people's names, phone numbers, emails, business details) are saved as a

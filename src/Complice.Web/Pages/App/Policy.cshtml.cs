@@ -39,6 +39,18 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
     /// <summary>Roadmap #87, slice E: when the answers shown were last saved as a draft (they were kept from then).</summary>
     public DateTime? DraftSavedUtc { get; private set; }
 
+    /// <summary>Roadmap #87, slice H: opened by the guided pass ("Review and adopt, one after another"); <see cref="Skip"/>
+    /// and <see cref="Done"/> carry what the owner skipped and adopted in it. Kept through previews (hidden fields).</summary>
+    [BindProperty(SupportsGet = true)] public bool Pass { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Skip { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Done { get; set; }
+    /// <summary>The guided pass as it stands, when this form is its next step ("Policy 2 of 5"); null otherwise.</summary>
+    public GuidedPass? PassState { get; private set; }
+    /// <summary>The address values of this page, keeping the pass going (Start over, a newer version).</summary>
+    private object Here => PassState is null
+        ? new { culture = Culture, code = Code }
+        : new { culture = Culture, code = Code, pass = true, skip = PassState.SkipValue, done = PassState.DoneValue };
+
     public PolicyFieldInput FieldInput(TemplateField field) => new(field, Values, Culture,
         Prefill?.FromKeyPeople.Contains(field.FieldCode) == true, Prefill?.FromList.Contains(field.FieldCode) == true,
         field.FieldCode == SamePersonAsAbove.ButtonField(Template!.Fields) ? SamePersonAsAbove.KeyPairs(Template.Fields) : null);
@@ -122,12 +134,20 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
 
         var hashes = PolicyText.ContentHashes(Template, values.ToDictionary(v => v.Key, v => (string?)v.Value), _business.LegalName);
+        // Roadmap #87, slice H: the owner's own click on Adopt, on this policy; the pass only records how it was opened.
         var result = await policies.AdoptAsync(
             UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, hashes, cancellationToken,
-            new AdoptTiming(FormOpenedUtc is { } opened ? DateTime.SpecifyKind(opened.Kind == DateTimeKind.Local ? opened.ToUniversalTime() : opened, DateTimeKind.Utc) : null));
+            new AdoptTiming(FormOpenedUtc is { } opened ? DateTime.SpecifyKind(opened.Kind == DateTimeKind.Local ? opened.ToUniversalTime() : opened, DateTimeKind.Utc) : null,
+                PassState is null ? AdoptTiming.Form : AdoptTiming.Guided));
         switch (result.Status)
         {
             case AdoptStatus.Adopted:
+                if (PassState is { } pass)
+                {
+                    // Slice H: on to the next policy of the pass (or its summary); the pass never adopts anything itself.
+                    var (skip, done) = pass.AfterAdopt(Code);
+                    return RedirectToPage("/App/PolicyPass", new { culture = Culture, go = true, skip, done });
+                }
                 TempData[AdoptedKey] = true;
                 // QT-13: a fragment of its own, so the URL does not keep the form's "#form-errors"; it opens on the next step (QT-05).
                 return RedirectToPage("/App/PolicyDocument", null, new { culture = Culture, code = Code }, "adopted");
@@ -135,7 +155,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
                 ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
                 return Page();
             case AdoptStatus.NotCurrent:
-                return RedirectToPage(new { culture = Culture, code = Code });
+                return RedirectToPage(Here);
             case AdoptStatus.PlanRequired:
                 TempData[BillingModel.MessageKey] = t["PlanRequiredPolicy"].Value;
                 return RedirectToPage("/App/Billing", new { culture = Culture });
@@ -158,7 +178,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         await policies.RemoveDraftAsync(UserClaims.TenantId(User)!.Value, Code, cancellationToken);
-        return RedirectToPage(new { culture = Culture, code = Code });
+        return RedirectToPage(Here);
     }
 
     private Task SaveDraftAsync(CancellationToken cancellationToken) =>
@@ -193,6 +213,12 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         Prefill = PolicyPrefill.For(Template, Latest, await keyPeople.GetAsync(tenantId, cancellationToken), Culture);
         // After a post the form holds what was typed: a key person answer the owner changed is no longer "from key people".
         if (HttpMethods.IsPost(Request.Method)) Prefill = Prefill.StillMatching(Values);
+        // Slice H: the pass bar shows only when this policy is the pass's next one (computed again, nothing stored).
+        if (Pass && !string.Equals(Request.Query["handler"], "AutoSave", StringComparison.OrdinalIgnoreCase))
+        {
+            var state = GuidedPass.Of(await policies.ListAsync(tenantId, cancellationToken), GuidedPass.Parse(Skip), GuidedPass.Parse(Done));
+            if (state.IsNext(Code)) PassState = state;
+        }
         return null;
     }
 }

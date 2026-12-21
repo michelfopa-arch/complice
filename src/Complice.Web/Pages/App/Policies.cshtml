@@ -34,6 +34,18 @@
 }
 @* Roadmap #87: every unsigned policy to everyone, in one click. *@
 <partial name="_SendAll" model="Model.SendAll" />
+@* Roadmap #87, slice H: the required templates not adopted yet, opened one after another. The owner adopts or skips
+   each one themself; there is no "adopt all" (roadmap #94). *@
+@if (Model.PassCount >= 2)
+{
+    <div class="border rounded p-3 bg-white mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" data-guided-pass>
+        <div>
+            <div class="fw-semibold">@T["PassCardTitle", Model.PassCount]</div>
+            <div class="small text-muted">@T["PassCardHint"]</div>
+        </div>
+        <a asp-page="/App/PolicyPass" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-guided-pass-open><icon name="journal-check" />@T["PassOpen"]</a>
+    </div>
+}
 
 @if (Model.Policies.Any(p => !p.CanAdopt))
 {

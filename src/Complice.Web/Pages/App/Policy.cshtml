@@ -6,7 +6,26 @@
     ViewData["Title"] = template.Title(culture);
 }
 
-@if (Model.JustSetUp)
+@if (Model.PassState is { } pass)
+{
+    @* Roadmap #87, slice H: the guided pass. The owner reads this policy and adopts it with the form's own Adopt button,
+       or skips it; nothing here adopts or chooses anything for them (roadmap #94). *@
+    var afterSkip = pass.AfterSkip(template.TemplateCode);
+    <nav class="border rounded p-2 px-3 mb-3 bg-white" aria-label="@T["PassTitle"]" data-pass-bar>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-semibold" data-pass-step>@T["PassStep", pass.Position, pass.Total]</span>
+            <span class="d-flex flex-wrap align-items-center gap-3">
+                <a href="@Url.Page("/App/PolicyPass", new { culture, go = true, skip = afterSkip.Skip, done = afterSkip.Done })" class="btn btn-sm btn-outline-secondary" data-pass-skip>@T["PassSkip"]</a>
+                <a href="@Url.Page("/App/PolicyPass", new { culture, end = true, skip = pass.SkipValue, done = pass.DoneValue })" class="small" data-pass-stop>@T["PassStop"]</a>
+            </span>
+        </div>
+        <div class="progress progress-6 mt-2" role="progressbar" aria-label="@T["PassTitle"]" aria-valuenow="@(pass.Position - 1)" aria-valuemin="0" aria-valuemax="@pass.Total">
+            <div class="progress-bar bg-brand" data-progress="@((pass.Position - 1) * 100 / pass.Total)"></div>
+        </div>
+        <p class="small text-muted mb-0 mt-1">@T["PassReviewHint"]</p>
+    </nav>
+}
+else if (Model.JustSetUp)
 {
     @* Quality round 3: right after the set-up questions the owner lands here, the checklist's first step. *@
     <div class="alert alert-success small py-2" role="status" data-just-set-up>@T["PolicyJustSetUp"] <a asp-page="/App/Index" asp-route-culture="@culture" class="alert-link">@T["PolicyJustSetUpDashboard"]</a></div>
@@ -30,6 +49,7 @@ else
     <div class="alert alert-info small py-2 d-flex flex-wrap align-items-center gap-2" role="status" data-draft-kept>
         <span>@T["PolicyDraftKept", DateOnly.FromDateTime(Complice.Core.Text.LongDate.EasternTime(saved)).ToLongText()]</span>
         <form method="post" asp-page-handler="StartOver" class="d-inline">
+            @if (Model.PassState is { } startOverPass) { <input type="hidden" name="Pass" value="true" /><input type="hidden" name="Skip" value="@startOverPass.SkipValue" /><input type="hidden" name="Done" value="@startOverPass.DoneValue" /> }
             <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" data-draft-start-over>@T["PolicyDraftStartOver"]</button>
         </form>
     </div>
@@ -57,6 +77,7 @@ else
                     ViewData["TranslateHintAbove"] = true;
                 }</p>
             @* Roadmap #87: when the form was first shown, to measure the time to adopt (kept through previews). *@
+            @if (Model.PassState is { } formPass) { <input type="hidden" name="Pass" value="true" /><input type="hidden" name="Skip" value="@formPass.SkipValue" /><input type="hidden" name="Done" value="@formPass.DoneValue" /> }
             <input type="hidden" name="FormOpenedUtc" value="@(Model.FormOpenedUtc?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture))" />
             @foreach (var field in template.Fields)
             {

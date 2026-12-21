@@ -135,6 +135,14 @@ else
             </ul>
         </div>
     }
+    @if (Model.PassCount >= 2 && Model.AdoptedPolicies > 0)
+    {
+        @* Roadmap #87, slice H: once the first policy is adopted, the others marked required, one after another. *@
+        <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center gap-2" data-dash-guided-pass>
+            <span>@T["PassCardTitle", Model.PassCount]</span>
+            <a asp-page="/App/PolicyPass" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["PassOpen"]</a>
+        </div>
+    }
     @if (Model.OwnReviews.Count > 0)
     {
         @* Roadmap #108: the reviews the owner chose for their own policies, next to the obligation reviews. Their own

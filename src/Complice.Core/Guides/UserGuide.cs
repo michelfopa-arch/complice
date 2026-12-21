@@ -32,7 +32,7 @@ public static class UserGuide
         new("Dashboard", "dashboard-and-checklist", "tableau-de-bord-et-liste", ["/App/Index", "/App/Obligation"], ["checklist", "obligations"]),
         new("Staff", "add-your-staff", "ajouter-votre-personnel", ["/App/Employees", "/App/Employee", "/App/EmployeeImport"], ["add-employee", "import"]),
         new("KeyPeople", "name-your-key-people", "nommer-vos-personnes-cles", ["/App/KeyPeople"], ["key-people"]),
-        new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/OwnPolicyPdfs", "/App/PolicyUpdate"], ["policies", "policy-form"]),
+        new("Policy", "adopt-a-policy", "adopter-une-politique", ["/App/Policies", "/App/Policy", "/App/OwnPolicy", "/App/OwnPolicyPdfs", "/App/PolicyUpdate", "/App/PolicyPass"], ["policies", "policy-form"]),
         new("Signatures", "signatures-by-email", "signatures-par-courriel", ["/App/PolicyDocument", "/App/Signatures", "/App/Unsigned"], ["adopted", "signatures"]),
         new("NoEmail", "staff-without-email", "personnel-sans-courriel", ["/App/SignOffSheet", "/App/SignOffSheetPerson"], ["other-ways", "sign-off-sheet"]),
         new("Contracts", "have-contracts-signed", "faire-signer-des-contrats", ["/App/Contracts", "/App/Contract", "/App/ContractSign"], ["contracts"]),
