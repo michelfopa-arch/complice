@@ -278,6 +278,15 @@ step('Home page in English and French', async () => {
   }
   const missing = await visitor.request.get('/en/page-that-does-not-exist');
   check(missing.status() === 404, `an unknown page answered ${missing.status()}, not 404`);
+  // A short address typed without the language ("/pilot") opens the page in the visitor's language; a file name stays 404.
+  const short = await visitor.request.get('/pilot?from=flyer', { maxRedirects: 0 });
+  check(short.status() === 302 && /^\/(en|fr)\/pilot\?from=flyer$/.test(short.headers()['location'] ?? ''), `/pilot answered ${short.status()} to ${short.headers()['location']}`);
+  const pilot = await open(visitor, '/pilot');
+  check(/\/(en|fr)\/pilot$/.test(new URL(pilot.url()).pathname), `/pilot went to ${pilot.url()}`);
+  const bot = await visitor.request.get('/wp-login.php', { maxRedirects: 0 });
+  check(bot.status() === 404, `/wp-login.php answered ${bot.status()}, not 404`);
+  const head = await visitor.request.head('/', { maxRedirects: 0 });
+  check(head.status() === 302, `HEAD / answered ${head.status()}, not 302`);
 });
 
 // "Continue with Google / Microsoft" shows only for a configured provider; the test app configures none

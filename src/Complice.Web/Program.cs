@@ -288,12 +288,25 @@ app.Use(async (context, next) =>
 app.UseRateLimiter();
 // Open pages ask whether an update is in progress (roadmap item 115): before sign-in, which it neither needs nor extends.
 app.Use(DeployStatus.HandleAsync);
+// A short address typed from a flyer, a call or a video ("complicequebec.ca/pilot") goes to the same page in the
+// visitor's language, as "/" does, instead of "not found". Only GET and HEAD, only when nothing else answers it, and
+// never a file name (bots asking for /wp-login.php still get 404).
+app.Use(async (context, next) =>
+{
+    if (context.GetEndpoint() is null && (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+        && Complice.Core.Seo.LanguageRedirect.For(context.Request.Path.Value, Cultures.ForVisitor(context, RequestJurisdiction.Get(context))) is { } target)
+    {
+        context.Response.Redirect(target + context.Request.QueryString);
+        return;
+    }
+    await next();
+});
 app.UseAuthentication();
 // A business's pages open only on its own province's site (AD-5); the other site shows where to continue.
 app.Use(Complice.Web.ProvinceSite.GuardAsync);
 app.UseAuthorization();
 
-app.MapGet("/", (HttpContext context) =>
+app.MapMethods("/", [HttpMethods.Get, HttpMethods.Head], (HttpContext context) =>
     Results.Redirect($"/{Cultures.ForVisitor(context, RequestJurisdiction.Get(context))}"));
 app.MapHealthChecks("/health");
 // The commit this app was built from (commit.txt, written by the Deploy workflow; the repository is public): the deploy
