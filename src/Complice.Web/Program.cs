@@ -296,6 +296,11 @@ app.UseAuthorization();
 app.MapGet("/", (HttpContext context) =>
     Results.Redirect($"/{Cultures.ForVisitor(context, RequestJurisdiction.Get(context))}"));
 app.MapHealthChecks("/health");
+// The commit this app was built from (commit.txt, written by the Deploy workflow; the repository is public): the deploy
+// waits until it shows the new commit, instead of trusting the deploy tracker (false failure 2026-12-20).
+var builtFrom = File.Exists(Path.Combine(AppContext.BaseDirectory, "commit.txt"))
+    ? File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "commit.txt")).Trim() : "local";
+app.MapGet("/health/commit", () => Results.Text(builtFrom));
 app.MapSeo();
 Complice.Web.Calendar.CalendarFile.Map(app);
 

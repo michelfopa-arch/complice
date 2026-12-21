@@ -137,6 +137,19 @@ public class DeployNoticeTests : IAsyncLifetime
         await connection.ExecuteAsync(sql);
     }
 
+    [Fact]
+    public void The_deploy_waits_for_the_new_commit_on_health_commit()
+    {
+        // False failure 2026-12-20: the deploy tracker said the site did not start while it had. The workflow writes
+        // commit.txt into the package, the app answers /health/commit with it, and the wait accepts only that commit.
+        var workflow = File.ReadAllText(Path.Combine(Root, ".github", "workflows", "deploy.yml"));
+        Assert.Contains("> \"$RUNNER_TEMP/publish/commit.txt\"", workflow);
+        Assert.Contains("\"$(curl -s --max-time 20 \"$url/commit\")\" = \"$sha\"", workflow);
+        var program = File.ReadAllText(Path.Combine(Root, "src", "Complice.Web", "Program.cs"));
+        Assert.Contains("app.MapGet(\"/health/commit\"", program);
+        Assert.Contains("\"commit.txt\"", program);
+    }
+
     private static async Task<int> Scalar(string sql)
     {
         await using var connection = await Connections.OpenAsync();

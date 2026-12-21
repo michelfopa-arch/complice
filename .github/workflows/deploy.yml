@@ -158,6 +158,8 @@ jobs:
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
           dotnet build src/Complice.Database/Complice.Database.sqlproj -c Release --nologo -v quiet
           dotnet publish src/Complice.Web -c Release -r linux-x64 --self-contained false -o "$RUNNER_TEMP/publish" --nologo -v quiet
+          # The app answers /health/commit with this, so the deploy knows the new commit is the one running.
+          echo "${{ steps.commit.outputs.sha }}" > "$RUNNER_TEMP/publish/commit.txt"
           mkdir -p "$RUNNER_TEMP/package"
           (cd "$RUNNER_TEMP/publish" && zip -q -r "$RUNNER_TEMP/package/webapp.zip" .)
           echo "${{ steps.commit.outputs.sha }}" > "$RUNNER_TEMP/package/commit.txt"
@@ -275,18 +277,20 @@ jobs:
         if: steps.newest.outputs.skip != 'true'
         run: |
           az webapp deploy --name "${{ steps.names.outputs.webapp }}" --resource-group "${{ steps.names.outputs.rg }}" \
-            --src-path "$RUNNER_TEMP/package/webapp.zip" --type zip --clean true --restart true --only-show-errors > /dev/null
+            --src-path "$RUNNER_TEMP/package/webapp.zip" --type zip --clean true --restart true --only-show-errors > /dev/null \
+            || echo "::warning::az webapp deploy reported a failure (on 2026-12-20 a false one: the site had started). The next step decides: it waits for this commit on /health/commit."
 
       - name: Wait for /health = Healthy
         id: health
         if: steps.newest.outputs.skip != 'true'
         run: |
           url="https://${{ steps.names.outputs.webapp }}.azurewebsites.net/health"
-          for i in $(seq 1 60); do
-            if [ "$(curl -s --max-time 20 "$url")" = "Healthy" ]; then echo "Healthy: $url"; exit 0; fi
+          sha="${{ steps.commit.outputs.sha }}"
+          for i in $(seq 1 120); do
+            if [ "$(curl -s --max-time 20 "$url")" = "Healthy" ] && [ "$(curl -s --max-time 20 "$url/commit")" = "$sha" ]; then echo "Healthy, running $sha: $url"; exit 0; fi
             sleep 5
           done
-          echo "::error::$url did not answer Healthy within 5 minutes."
+          echo "::error::$url did not answer Healthy with commit $sha within 10 minutes (now: $(curl -s --max-time 20 "$url/commit"))."
           exit 1
 
       - name: Keep this package for the next rollback
