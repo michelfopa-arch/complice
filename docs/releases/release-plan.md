@@ -50,8 +50,8 @@ payment, and nothing the team builds can shorten it. Starting it now lets it run
 | Release | Target | Gate that usually decides the date |
 |---|---|---|
 | R0 Private on Azure | week of 2026-12-14 | DevOps audit of the 3 scripts, owner's `az login` |
-| R1 Pilot | 2027-01-04 to 2027-01-29 (4 weeks) | applications through the pilot page (live 2026-12-14), at least the Québec pilot accepted |
-| R2 Public launch | Monday 2027-02-01 (Director decision 2026-12-14) | go/no-go (pilots no longer a gate, Director decision 2026-12-14: they can mostly find us only after launch; the pilot offer stays open after launch, docs/marketing/first-3-pilots.md): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, no lawyer (owner decision 2026-12-14), E&O insurance at first revenue |
+| R1 Pilot | Rolling, no end date (Director decision 2026-12-21, after the owner said not to rush): each business starts when it is ready and has 4 weeks from its own start; the pilot offer stays open after the launch | applications through the pilot page (live 2026-12-14); `r1` is tagged when the first pilot business starts |
+| R2 Public launch | Not before Monday 2027-02-01 (Director decision 2026-12-21): it waits for the lawyer's review of our own legal texts while that review is coming; if the lawyer declines or cannot do it, the launch goes ahead without it | go/no-go (pilots are not a gate, Director decision 2026-12-14): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, E&O insurance at first revenue |
 | First paying customer | February 2027 | a pilot business converting at R2, or a trial started at R2 ending 14 days later |
 | R3 First monthly release | 2027-03-01 | release check |
 | R4, R5, ... | first Monday of each month | release check |
@@ -162,7 +162,7 @@ legal-review.md.
 unit tests, browser paths, packages); both sites Healthy and answering /health/commit; privacy and support addresses
 set per province; the daily purge ran on Azure at 03:29 UTC; public pages indexed, app pages noindex; Stripe live
 since 2026-12-14 (both lines of the checklist updated to match). Missing: no pilot business has signed the pilot
-terms yet (owner's outreach), and the `r1` tag waits for the first accepted pilot. Nothing is deployed from
+terms yet (owner's outreach), and the `r1` tag waits for the first pilot business to start (the pilot is rolling since 2026-12-21). Nothing is deployed from
 December 24 to January 2 except a fix for an outage or a security problem.
 
 ---
@@ -255,3 +255,6 @@ domains bought (owner, now) -> azure-domain.ps1 -> Québec pilot can start.
 
 - 2026-12-13: plan written. Domains moved to R0 (the Québec site needs its domain); #55 and #56 proposed (to be
   added to the roadmap by Claude).
+- 2026-12-21: R1 becomes rolling with no end date; R2 is "not before 2027-02-01" and waits for the lawyer's review
+  of our own texts while it is coming (Director, after the owner said not to rush and that the lawyer may not be
+  available).
