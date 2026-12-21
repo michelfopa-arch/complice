@@ -8,7 +8,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT r.[TrainingRecordId], r.[EmployeeId], e.[FullName], e.[IsArchived], r.[TrainingCode],
-           r.[CompletedOn], r.[ExpiresOn], r.[Provider], r.[FileName], r.[RecordedUtc]
+           r.[CompletedOn], r.[ExpiresOn], r.[Provider], r.[FileName], r.[RecordedUtc], r.[TrainingCompletionId]
     FROM [tenant].[TrainingRecord] r
     JOIN [tenant].[Employee] e ON e.[TenantId] = r.[TenantId] AND e.[EmployeeId] = r.[EmployeeId]
     WHERE r.[TenantId] = @TenantId AND r.[RemovedUtc] IS NULL

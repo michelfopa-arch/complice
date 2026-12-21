@@ -2340,6 +2340,102 @@ step('Training on a phone', async () => {
   } finally { await page.close(); }
 }, ['Record training with a certificate']);
 
+// Roadmap #39 phase 1: training the owner imports. The owner adds a one-page PDF with one question and a 12-month
+// validity, sends it to Dana; Dana opens the emailed link on a 390 px phone in French ("contenu en anglais"), must open
+// the PDF first, answers wrongly then rightly, confirms with her name; the owner sees "1 of 1 done" and the record.
+// Then a YouTube link: no player (and nothing from YouTube) before the click, the youtube-nocookie player after it.
+step('Imported training taken through the person\'s link on a phone', async () => {
+  const list = await open(owner.context, '/en/app/training');
+  await Promise.all([list.waitForNavigation({ waitUntil: 'load' }), list.click('[data-own-training-add]')]);
+  const form = '#training-form';
+  await list.fill(`${form} input[name=Title]`, `Forklift safety ${suffix}`);
+  await list.check('#kind-pdf');
+  await list.locator(`${form} input[name=File]`).setInputFiles({ name: 'forklift.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await list.check('#lang-en');
+  await list.fill(`${form} input[name=ValidMonths]`, '12');
+  await list.locator('[data-own-training-quiz]').evaluate(d => { d.open = true; });
+  await list.fill(`${form} input[name="Questions[0].Text"]`, 'Who may drive the forklift?');
+  await list.fill(`${form} input[name="Questions[0].Choices[0]"]`, 'Anyone');
+  await list.fill(`${form} input[name="Questions[0].Choices[1]"]`, 'Trained people');
+  await list.check(`${form} input[name="Questions[0].Right"][value="1"]`);
+  check(await list.locator('[data-own-training-responsibility]').count() === 1, 'the form does not say the content is the owner\'s responsibility');
+  await submit(list, `${form} button[type=submit]`);
+  const id = new URL(list.url()).pathname.match(/\/owntraining\/(\d+)$/i)?.[1];
+  check(id, `saving the training went to ${list.url()}`);
+
+  async function sendToDana(page) {
+    const before = Date.now();
+    await page.locator('[data-own-training-send] input[name=EmployeeIds]').evaluateAll(boxes => boxes.forEach(b => { b.checked = false; }));
+    await page.check(`[data-own-training-send] input[name=EmployeeIds][value="${dana.id}"]`);
+    await submit(page, '[data-own-training-send-button]');
+    check((await expectAlert(page)).includes('Sent by email to 1 person'), 'sending the training to Dana is not confirmed');
+    return linkIn(await mailTo(dana.email, before, /\/fr\/sign\//), '/fr/sign/');
+  }
+  const link = await sendToDana(list);
+
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const fromYouTube = [];
+  await phone.route(/youtube|ytimg|googlevideo/, route => { fromYouTube.push(route.request().url()); return route.abort(); });
+  try {
+    const sign = await phone.newPage();
+    lastPage = sign;
+    await sign.goto(link, { waitUntil: 'load' });
+    const start = sign.locator(`[data-training-start][href$="/training/${id}"]`);
+    check(await start.count() === 1, 'the link\'s page does not list the training to take');
+    await Promise.all([sign.waitForNavigation({ waitUntil: 'load' }), start.click()]);
+    check(squash(await sign.locator('[data-training-title]').innerText()) === `Forklift safety ${suffix}`, 'the training page shows another title');
+    check((await sign.locator('[data-content-language]').innerText()).includes('(contenu en anglais)'), 'the French page does not say the content is in English');
+    check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, 'the training page is wider than the phone');
+
+    // Confirming before opening the PDF records nothing.
+    await sign.check('input[name="Answers[0]"][value="1"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(await sign.locator('[data-training-not-opened]').count() === 1, 'confirming without opening the PDF is not refused');
+
+    const file = await phone.request.get(await sign.locator('[data-training-open]').getAttribute('href'));
+    check(file.ok() && (await file.body()).subarray(0, 5).toString() === '%PDF-', 'opening the training does not give back the PDF');
+    check((file.headers()['x-content-type-options'] ?? '') === 'nosniff', 'the training PDF is served without nosniff');
+
+    await sign.check('input[name="Answers[0]"][value="0"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(await sign.locator('[data-quiz-error]').count() === 1, 'a wrong answer shows no message');
+    await sign.check('input[name="Answers[0]"][value="1"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(!new URL(sign.url()).pathname.includes('/training/'), `confirming the training stayed on ${sign.url()}`);
+
+    const owner1 = await open(owner.context, `/en/app/owntraining/${id}`);
+    check(squash(await owner1.locator('[data-own-training-done]').innerText()) === '1 of 1 done', 'the owner does not see "1 of 1 done"');
+    const state = squash(await owner1.locator(`[data-own-training-person="${dana.id}"] [data-person-state="done"]`).innerText());
+    check(state.includes(dana.name) && state.includes('0/1'), `Dana's line does not show her typed name and first try: ${state}`);
+    const training = await open(owner.context, '/en/app/training');
+    check(squash(await training.locator(`[data-own-training="${id}"] [data-own-training-count]`).innerText()) === '1 of 1 done', 'the training list does not count Dana');
+
+    // A YouTube link: the player comes only after the click, from youtube-nocookie.com.
+    const video = await open(owner.context, '/en/app/owntraining');
+    await video.fill(`${form} input[name=Title]`, `Ladder video ${suffix}`);
+    await video.check('#kind-video');
+    await video.fill(`${form} input[name=VideoUrl]`, 'https://youtu.be/dQw4w9WgXcQ');
+    await submit(video, `${form} button[type=submit]`);
+    const videoId = new URL(video.url()).pathname.match(/\/owntraining\/(\d+)$/i)?.[1];
+    check(videoId, `saving the video training went to ${video.url()}`);
+    const videoLink = await sendToDana(video);
+    await sign.goto(`${videoLink}/training/${videoId}`, { waitUntil: 'load' });
+    check(await sign.locator('iframe').count() === 0, 'the video player is on the page before the click');
+    await Promise.all([sign.waitForURL(/play=true/, { waitUntil: 'domcontentloaded' }), sign.click('[data-training-play]')]);
+    const frame = await sign.locator('[data-training-player] iframe').getAttribute('src');
+    check(frame === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', `the player is not the youtube-nocookie one: ${frame}`);
+    check(fromYouTube.every(u => u.includes('youtube-nocookie.com')), `the page asked YouTube for ${fromYouTube.find(u => !u.includes('youtube-nocookie.com'))}`);
+    await sign.fill('input[name=TypedName]', dana.name);
+    await Promise.all([sign.waitForNavigation({ waitUntil: 'domcontentloaded' }), sign.click('[data-training-confirm]')]);
+    check(!new URL(sign.url()).pathname.includes('/training/'), `confirming the video training stayed on ${sign.url()}`);
+    const owner2 = await open(owner.context, `/en/app/owntraining/${videoId}`);
+    check(squash(await owner2.locator('[data-own-training-done]').innerText()) === '1 of 1 done', 'the video training is not done');
+  } finally { await phone.close(); }
+}, ['Record training with a certificate']);
+
 // Roadmap #101: subcontractor documents. Ontario: the WSIB clearance only, its expiry filled in (at most 90 days),
 // the official WSIB page linked, the file kept, an expired clearance on the dashboard and in the binder; on a phone
 // nothing goes past the right edge. Québec: the CNESST attestation, no Ontario wording. Roadmap #104: the documents the

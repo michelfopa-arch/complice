@@ -3,6 +3,23 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-21 Training the owner imports (#39, phase 1); who is responsible for the content, what the proof says
+
+New (docs/design/imported-training-2026-12-16.md): the owner adds their own training (a PDF or a video link, up to 5
+questions they write, an optional validity); staff take it through their personal link and confirm with their typed
+name. Complice writes no training content and ties these trainings to no obligation: the app never says a training
+meets a legal requirement. Wording for the checker: (1) on the form, "You choose this content and are responsible forit. Complice does not review it and does not say whether it meets a legal requirement." (EN and FR,
+`OwnTrainingResponsibility`); (2) on the person's page, "Your name, the date and time, when you opened the training and
+your quiz answers are kept as proof for {business}. The content was chosen by {business}; Complice does not review it."
+(`OwnTrainingRecordNote`): the proof says what Complice knows (opened, answered, confirmed), never that the PDF was read
+or the video watched to the end; (3) a video stays on YouTube, Vimeo or the owner's site: YouTube plays from
+youtube-nocookie.com and Vimeo with dnt=1, only after the person clicks; another site opens in a new tab under that
+site's own privacy terms. **From memory** (no official text opened today): (a) Law 25 (CQLR c. P-39.1, s. 8 and 28) and
+PIPEDA Principle 4.5: the completion keeps the IP address and browser like a policy signature, until the account is
+closed and purged; whether the privacy policy's list "What the business records" must name imported trainings and the
+quiz answers explicitly; (b) whether a video host's own tracking after the click needs a sentence in the privacy
+policy. No legal statement was added to the app. Status: open, medium.
+
 ## 2026-12-21 Erasing a person's details from the journal without breaking its proof (#93)
 
 New (docs/design/journal-erasure-2026-12-21.md): the details of the journal entries about or by one person (or about

@@ -390,6 +390,7 @@ public class SignatureTests : IAsyncLifetime
             new { TenantId = _tenantId, EmployeeId = sol, SigningTokenId = 0 }, commandType: System.Data.CommandType.StoredProcedure);
         Assert.Empty(await results.ReadAsync());
         Assert.Empty(await results.ReadAsync());
+        Assert.Empty(await results.ReadAsync());   // roadmap #39: the imported trainings
         Assert.Empty(await other.QueryAsync("tenant.PendingSignature_List", new { TenantId = _tenantId }, commandType: System.Data.CommandType.StoredProcedure));
     }
 

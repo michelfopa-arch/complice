@@ -37,7 +37,7 @@ public static class UserGuide
         new("NoEmail", "staff-without-email", "personnel-sans-courriel", ["/App/SignOffSheet", "/App/SignOffSheetPerson"], ["other-ways", "sign-off-sheet"]),
         new("Contracts", "have-contracts-signed", "faire-signer-des-contrats", ["/App/Contracts", "/App/Contract", "/App/ContractSign"], ["contracts"]),
         new("Reminders", "reminders-and-weekly-email", "rappels-et-courriel-hebdomadaire", ["/App/Calendar"], ["reminders", "emails"]),
-        new("Training", "training-records", "registre-des-formations", ["/App/Training"], ["training"]),
+        new("Training", "training-records", "registre-des-formations", ["/App/Training", "/App/OwnTraining"], ["training"]),
         new("Posters", "record-your-posters", "noter-vos-affiches", ["/App/Posters", "/App/PosterPack"], ["posters"]),
         new("Binder", "binder-and-export", "cahier-et-exportation", ["/App/Binder"], ["binder", "export"]),
         new("Subcontractors", "subcontractor-documents", "documents-de-sous-traitance", ["/App/Subcontractors"], ["subcontractors"]),

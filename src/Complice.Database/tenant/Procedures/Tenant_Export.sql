@@ -66,4 +66,15 @@ BEGIN
     FROM [tenant].[OwnPolicyDraft] WHERE [TenantId] = @TenantId ORDER BY [OwnPolicyDraftId];
     -- Roadmap #87, slice E: answers typed in a policy's form and not adopted yet.
     SELECT * FROM [tenant].[PolicyDraft] WHERE [TenantId] = @TenantId ORDER BY [TemplateCode];
+    -- Roadmap #39: the trainings the business imported, every version (its PDF in the ZIP through FileKey, its
+    -- fingerprints as lowercase hex), who each was sent to, and each completion with how its link reached the person.
+    SELECT * FROM [tenant].[OwnTraining] WHERE [TenantId] = @TenantId ORDER BY [OwnTrainingId];
+    SELECT *, LOWER(CONVERT(CHAR(64), [FileSha256], 2)) AS [FileSha256Hex], LOWER(CONVERT(CHAR(64), [ContentHash], 2)) AS [ContentHashHex]
+    FROM [tenant].[OwnTrainingVersion] WHERE [TenantId] = @TenantId ORDER BY [OwnTrainingVersionId];
+    SELECT * FROM [tenant].[TrainingAssignment] WHERE [TenantId] = @TenantId ORDER BY [TrainingAssignmentId];
+    SELECT c.*, LOWER(CONVERT(CHAR(64), c.[ContentHash], 2)) AS [ContentHashHex],
+           t.[Channel] AS [LinkChannel], t.[SentTo] AS [LinkSentTo], t.[CreatedUtc] AS [LinkCreatedUtc]
+    FROM [tenant].[TrainingCompletion] c
+    LEFT JOIN [auth].[SigningToken] t ON t.[SigningTokenId] = c.[SigningTokenId] AND t.[TenantId] = @TenantId
+    WHERE c.[TenantId] = @TenantId ORDER BY c.[TrainingCompletionId];
 END;

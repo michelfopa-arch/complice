@@ -142,8 +142,9 @@ BEGIN
     IF @LinkPolicyId IS NOT NULL
         UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
     ELSE IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId)
+        AND NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingTrainings](@TenantId) WHERE [EmployeeId] = @EmployeeId)   -- roadmap #39
     BEGIN
-        -- Nothing left to sign: the per-person link is used up. Counted with how many were signed through it.
+        -- Nothing left to sign or to take: the per-person link is used up. Counted with how many were signed through it.
         UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
         DECLARE @SignedThrough INT =
             (SELECT COUNT(*) FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId AND [SigningTokenId] = @SigningTokenId);

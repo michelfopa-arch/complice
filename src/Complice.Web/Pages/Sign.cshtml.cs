@@ -67,7 +67,13 @@ public partial class SignModel(
     /// <summary>A one-policy link may lead on to a per-person link for the rest (roadmap #87).</summary>
     public bool CanContinue => Link is { IsPerPerson: false, IsPastExpiry: false, BusinessClosed: false } link && Current is null && link.Pending.Count > 0;
     /// <summary>"Ask for a new link" (slice G): an expired link of a person who still has something to sign.</summary>
-    public bool CanRenew => Link is { LinkStatus: "expired", BusinessClosed: false } link && Current is null && link.Pending.Count > 0 && !Renewed;
+    public bool CanRenew => Link is { LinkStatus: "expired", BusinessClosed: false } link && Current is null
+        && (link.Pending.Count > 0 || link.TrainingsToTake.Count > 0) && !Renewed;   // roadmap #39: a training to take counts
+    /// <summary>Roadmap #39: the business's own trainings to take through this link, after the policies.</summary>
+    public IReadOnlyList<Complice.Core.Training.SigningTraining> TrainingsToTake =>
+        Link is { IsPerPerson: true, LinkStatus: "ok", BusinessClosed: false } link ? link.TrainingsToTake : [];
+    /// <summary>The page of one training of this link (SignTraining).</summary>
+    public string TrainingUrl(int ownTrainingId) => $"/{Culture}/sign/{Uri.EscapeDataString(Token)}/training/{ownTrainingId}";
     /// <summary>
     /// "Download your receipt" (roadmap #93): something was signed through this link and the link is not past its
     /// date. The receipt holds only this link's own signatures.
@@ -263,7 +269,7 @@ public partial class SignModel(
     {
         Link = await employees.GetSigningBundleAsync(Token, cancellationToken);
         // Quality loop round 1: a closed business sends no new link (building it failed with TENANT_NOT_FOUND).
-        if (Link is not { LinkStatus: "expired", BusinessClosed: false } link || link.Pending.Count == 0) return Back();
+        if (Link is not { LinkStatus: "expired", BusinessClosed: false } link || (link.Pending.Count == 0 && link.TrainingsToTake.Count == 0)) return Back();
 
         var request = (await signingRequests.BuildAsync(link.TenantId, link.JurisdictionCode, link.LegalName,
             (c, k) => SiteLinks.Signing(HttpContext, link.JurisdictionCode, c, k), cancellationToken: cancellationToken,

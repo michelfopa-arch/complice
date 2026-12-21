@@ -147,8 +147,11 @@ public sealed record SigningBundle
     public bool BusinessClosed { get; init; }
     /// <summary>In the suggested order (template order, then the business's own policies).</summary>
     public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
+    /// <summary>Roadmap #39: the business's own trainings to take, then those completed through this link.</summary>
+    public IReadOnlyList<Training.SigningTraining> Trainings { get; init; } = [];
 
     public bool IsPerPerson => LinkPolicyId is null;
+    public IReadOnlyList<Training.SigningTraining> TrainingsToTake => Trainings.Where(t => t.IsPending).ToList();
     public IReadOnlyList<SigningPolicy> Pending => Policies.Where(p => p.IsPending).ToList();
     public IReadOnlyList<SigningPolicy> SignedThroughLink => Policies.Where(p => p.SignedThroughLink).ToList();
     /// <summary>The policy of a one-policy link; null for a per-person link.</summary>
@@ -506,10 +509,13 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         var bundle = await results.ReadSingleOrDefaultAsync<SigningBundle>();
         var policies = (await results.ReadAsync<SigningPolicy>()).AsList();
+        var trainings = (await results.ReadAsync<Training.SigningTraining>()).AsList();   // roadmap #39
         return bundle is null ? null : bundle with
         {
             TenantId = link.TenantId, EmployeeId = link.EmployeeId, LinkPolicyId = link.AdoptedPolicyId, LinkStatus = link.Status,
             IsPastExpiry = DateTime.SpecifyKind(link.ExpiresUtc, DateTimeKind.Utc) <= DateTime.UtcNow, Policies = policies,
+            // A one-policy link made before #87 deals with its policy only.
+            Trainings = link.AdoptedPolicyId is null ? trainings : [],
         };
     }
 

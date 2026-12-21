@@ -8393,4 +8393,241 @@
   <data name="PassBackToPolicies" xml:space="preserve">
     <value>Back to the policies</value>
   </data>
+  <data name="OwnTrainingEmailItem" xml:space="preserve">
+    <value>Training: {0}</value>
+  </data>
+  <data name="SignBundleEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="SignBundleEmailIntroSteps" xml:space="preserve">
+    <value>{0} asks you to complete {1} {1:plural:thing|things} (policies to read and sign, training to take), on your phone or computer. It takes about {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="StaffReminderEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: reminder, {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="StaffReminderEmailIntroSteps" xml:space="preserve">
+    <value>A reminder: you still have {1} {1:plural:thing|things} to do for {0} (policies to read and sign, training to take). It takes about {2} {2:plural:minute|minutes}, on your phone or computer. {0} asked Complice to send you this reminder.</value>
+  </data>
+  <data name="RenewEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: your new link, {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="RenewEmailIntroSteps" xml:space="preserve">
+    <value>Here is the new link you asked for. {0} asks you to complete {1} {1:plural:thing|things} (policies to read and sign, training to take). It takes about {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="OwnTrainingStep" xml:space="preserve">
+    <value>Training: {0}</value>
+  </data>
+  <data name="OwnTrainingFewMinutes" xml:space="preserve">
+    <value>A few minutes</value>
+  </data>
+  <data name="OwnTrainingToTakeTitle" xml:space="preserve">
+    <value>{0} {0:plural:training|trainings} to take</value>
+  </data>
+  <data name="OwnTrainingToTakeIntro" xml:space="preserve">
+    <value>{0} asks you to take this training, then confirm with your name.</value>
+  </data>
+  <data name="OwnTrainingBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="OwnTrainingFrom" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="OwnTrainingContentIn_en" xml:space="preserve">
+    <value>(content in English)</value>
+  </data>
+  <data name="OwnTrainingContentIn_fr" xml:space="preserve">
+    <value>(content in French)</value>
+  </data>
+  <data name="OwnTrainingChanged" xml:space="preserve">
+    <value>{0} changed this training. Please open it again.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstPdf" xml:space="preserve">
+    <value>Please open the document first, then confirm.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstVideo" xml:space="preserve">
+    <value>Please play the video first, then confirm.</value>
+  </data>
+  <data name="OwnTrainingOpenPdf" xml:space="preserve">
+    <value>Open the document (PDF)</value>
+  </data>
+  <data name="OwnTrainingVideoTrouble" xml:space="preserve">
+    <value>If the video does not play, tell {0}.</value>
+  </data>
+  <data name="OwnTrainingPlay" xml:space="preserve">
+    <value>Play the video. It loads from {0}.</value>
+  </data>
+  <data name="OwnTrainingOpenSite" xml:space="preserve">
+    <value>Open the video on {0}</value>
+  </data>
+  <data name="OwnTrainingQuizTryAgain" xml:space="preserve">
+    <value>Not quite. Try again.</value>
+  </data>
+  <data name="OwnTrainingConfirm" xml:space="preserve">
+    <value>I have taken this training</value>
+  </data>
+  <data name="OwnTrainingRecordNote" xml:space="preserve">
+    <value>Your name, the date and time, when you opened the training and your quiz answers are kept as proof for {0}. The content was chosen by {0}; Complice does not review it.</value>
+  </data>
+  <data name="OwnTrainingAddTitle" xml:space="preserve">
+    <value>Add your own training</value>
+  </data>
+  <data name="OwnTrainingWhoTitle" xml:space="preserve">
+    <value>Who should take it?</value>
+  </data>
+  <data name="OwnTrainingDoneCount" xml:space="preserve">
+    <value>{0} of {1} done</value>
+  </data>
+  <data name="OwnTrainingKindPdf" xml:space="preserve">
+    <value>A PDF file</value>
+  </data>
+  <data name="OwnTrainingKindVideo" xml:space="preserve">
+    <value>A video link</value>
+  </data>
+  <data name="OwnTrainingVideo" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="OwnTrainingVersionOf" xml:space="preserve">
+    <value>version of {0}</value>
+  </data>
+  <data name="OwnTrainingOpenFile" xml:space="preserve">
+    <value>Open the file</value>
+  </data>
+  <data name="OwnTrainingOpenLink" xml:space="preserve">
+    <value>Open the video</value>
+  </data>
+  <data name="OwnTrainingPersonDone" xml:space="preserve">
+    <value>Done {0}, name typed: {1}</value>
+  </data>
+  <data name="OwnTrainingFirstTry" xml:space="preserve">
+    <value>quiz {0} on the first try</value>
+  </data>
+  <data name="OwnTrainingPersonSent" xml:space="preserve">
+    <value>Sent {0}, not done yet</value>
+  </data>
+  <data name="OwnTrainingShowLink" xml:space="preserve">
+    <value>Show the link and QR code</value>
+  </data>
+  <data name="OwnTrainingNoEmail" xml:space="preserve">
+    <value>No email: you will get their link to text or show.</value>
+  </data>
+  <data name="OwnTrainingSendButton" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="OwnTrainingChangeTitle" xml:space="preserve">
+    <value>Change this training</value>
+  </data>
+  <data name="OwnTrainingChangeHint" xml:space="preserve">
+    <value>A change makes a new version. People who already took it keep their proof; people who have not get the new version.</value>
+  </data>
+  <data name="OwnTrainingTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="OwnTrainingKindLabel" xml:space="preserve">
+    <value>What is it?</value>
+  </data>
+  <data name="OwnTrainingFileHint" xml:space="preserve">
+    <value>PDF only, 10 MB max, no password. Slides? Save them as PDF first.</value>
+  </data>
+  <data name="OwnTrainingFileKeep" xml:space="preserve">
+    <value>Leave empty to keep {0}.</value>
+  </data>
+  <data name="OwnTrainingVideoHint" xml:space="preserve">
+    <value>YouTube, Vimeo or another site. The video stays on that site: keep it online as long as you need the proof.</value>
+  </data>
+  <data name="OwnTrainingLanguageLabel" xml:space="preserve">
+    <value>Language of the content</value>
+  </data>
+  <data name="OwnTrainingValidLabel" xml:space="preserve">
+    <value>Valid for (months)</value>
+  </data>
+  <data name="OwnTrainingValidHint" xml:space="preserve">
+    <value>Leave empty if it does not expire.</value>
+  </data>
+  <data name="OwnTrainingQuizToggle" xml:space="preserve">
+    <value>Add a quiz (optional, up to {0} questions)</value>
+  </data>
+  <data name="OwnTrainingQuizHint" xml:space="preserve">
+    <value>Write the question and 2 to 4 answers, and tick the right one. Leave a question empty to skip it.</value>
+  </data>
+  <data name="OwnTrainingQuestionLabel" xml:space="preserve">
+    <value>Question {0}</value>
+  </data>
+  <data name="OwnTrainingRightAnswer" xml:space="preserve">
+    <value>Answer {0} is the right one</value>
+  </data>
+  <data name="OwnTrainingAnswerLabel" xml:space="preserve">
+    <value>Answer {0}</value>
+  </data>
+  <data name="OwnTrainingResponsibility" xml:space="preserve">
+    <value>You choose this content and are responsible for it. Complice does not review it and does not say whether it meets a legal requirement.</value>
+  </data>
+  <data name="OwnTrainingSaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="OwnTrainingRemoveHint" xml:space="preserve">
+    <value>Records already made stay in the binder.</value>
+  </data>
+  <data name="OwnTrainingTitleRequired" xml:space="preserve">
+    <value>Give the training a title.</value>
+  </data>
+  <data name="OwnTrainingValidMonthsRange" xml:space="preserve">
+    <value>Enter 1 to {0} months, or leave it empty.</value>
+  </data>
+  <data name="OwnTrainingVideoInvalid" xml:space="preserve">
+    <value>This is not a web link (https://…).</value>
+  </data>
+  <data name="OwnTrainingFileTooLarge" xml:space="preserve">
+    <value>This file is over 10 MB.</value>
+  </data>
+  <data name="OwnTrainingFileNotPdf" xml:space="preserve">
+    <value>Please upload a PDF. Slides can be saved as PDF.</value>
+  </data>
+  <data name="OwnTrainingFileRequired" xml:space="preserve">
+    <value>Choose the PDF file.</value>
+  </data>
+  <data name="OwnTrainingSavedNew" xml:space="preserve">
+    <value>Saved. Who should take it?</value>
+  </data>
+  <data name="OwnTrainingSavedVersion" xml:space="preserve">
+    <value>Saved as a new version. People who already took it keep their proof.</value>
+  </data>
+  <data name="OwnTrainingSavedSame" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="OwnTrainingLimit" xml:space="preserve">
+    <value>You have {0} trainings. Remove one to add another.</value>
+  </data>
+  <data name="OwnTrainingSent" xml:space="preserve">
+    <value>Sent by email to {0} {0:plural:person|people}.</value>
+  </data>
+  <data name="OwnTrainingSentNoEmail" xml:space="preserve">
+    <value>{0} without email: show their link below.</value>
+  </data>
+  <data name="OwnTrainingRemoved" xml:space="preserve">
+    <value>Training removed. Records already made stay in the binder.</value>
+  </data>
+  <data name="OwnTrainingQuizQuestionRequired" xml:space="preserve">
+    <value>Write the question above its answers.</value>
+  </data>
+  <data name="OwnTrainingQuizTooLong" xml:space="preserve">
+    <value>A question is at most 300 characters and an answer 150.</value>
+  </data>
+  <data name="OwnTrainingQuizChoices" xml:space="preserve">
+    <value>Give each question 2 to 4 answers.</value>
+  </data>
+  <data name="OwnTrainingQuizRight" xml:space="preserve">
+    <value>Tick the right answer.</value>
+  </data>
+  <data name="OwnTrainingQuizTooMany" xml:space="preserve">
+    <value>5 questions at most.</value>
+  </data>
+  <data name="OwnTrainingListTitle" xml:space="preserve">
+    <value>Your trainings</value>
+  </data>
+  <data name="OwnTrainingListEmpty" xml:space="preserve">
+    <value>Upload your own training (a PDF or a video link) and send it to your staff like a policy.</value>
+  </data>
+  <data name="OwnTrainingBinderThroughLink" xml:space="preserve">
+    <value>Completed through the link, confirmed with the typed name</value>
+  </data>
 </root>

@@ -1,0 +1,110 @@
+@page "/sign/{token}/training/{id:int}"
+@model Complice.Web.Pages.SignTrainingModel
+@* Roadmap #39 (docs/design/imported-training-2026-12-16.md, P2): one of the business's own trainings, through the
+   person's link. The player is on the page only after the click (youtube-nocookie.com, player.vimeo.com with dnt=1); a
+   video on another site opens in a new tab. The proof states what Complice knows, never that it was read or watched. *@
+@{
+    var link = Model.Link;
+    var training = Model.Training;
+    var culture = Model.Culture;
+    ViewData["Title"] = training?.Title ?? T["SignTitle"].Value;
+}
+<div class="row justify-content-center">
+    <div class="col-lg-8 pack-page" data-training-page>
+        <p class="mb-1"><a href="@Model.HomeUrl" class="d-inline-block py-2" data-pack-back>← @T[Model.IsPack ? "PackBackToSteps" : "OwnTrainingBack"]</a></p>
+        @if (link is null || training is null)
+        {
+            <div class="alert alert-warning" data-training-gone>@T["SignLinkUnknown"]</div>
+        }
+        else
+        {
+            var video = training.Video;
+            <h1 class="h4 mb-1" data-training-title>@training.Title</h1>
+            <p class="small text-muted mb-1">@T["OwnTrainingFrom", link.LegalName]</p>
+            @if (training.Culture != culture)
+            {
+                <p class="small mb-2" data-content-language>@T["OwnTrainingContentIn_" + training.Culture]</p>
+            }
+            @if (Model.Changed)
+            {
+                <div class="alert alert-warning" role="alert" data-training-changed>@T["OwnTrainingChanged", link.LegalName]</div>
+            }
+            @if (Model.NotOpened)
+            {
+                <div class="alert alert-warning" role="alert" data-focus-on-load data-training-not-opened>@T[training.Kind == "pdf" ? "OwnTrainingOpenFirstPdf" : "OwnTrainingOpenFirstVideo"]</div>
+            }
+
+            <div class="border rounded p-3 mb-3 bg-white" id="video" data-training-content>
+                @if (training.Kind == "pdf")
+                {
+                    <a class="btn btn-lg btn-outline-secondary w-100 pack-action" href="@Model.OpenUrl" target="_blank" rel="noopener" data-training-open><icon name="file-earmark-pdf" />@T["OwnTrainingOpenPdf"]</a>
+                    @if (training.Minutes is { } minutes)
+                    {
+                        <p class="small text-muted mt-2 mb-0">@T["PackMinutes", minutes]</p>
+                    }
+                }
+                else if (video is { IsEmbedded: true } && Model.Play)
+                {
+                    <div class="ratio ratio-16x9" data-training-player>
+                        <iframe src="@video.EmbedUrl" title="@training.Title" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin"></iframe>
+                    </div>
+                    <p class="small text-muted mt-2 mb-0">@T["OwnTrainingVideoTrouble", link.LegalName]</p>
+                }
+                else if (video is { IsEmbedded: true })
+                {
+                    <a class="btn btn-lg btn-outline-secondary w-100 pack-action" href="@Model.OpenUrl" data-training-open data-training-play><icon name="mortarboard" />@T["OwnTrainingPlay", video.SiteName]</a>
+                    <p class="small text-muted mt-2 mb-0">@T["OwnTrainingVideoTrouble", link.LegalName]</p>
+                }
+                else if (video is not null)
+                {
+                    <a class="btn btn-lg btn-outline-secondary w-100 pack-action" href="@Model.OpenUrl" target="_blank" rel="noopener" data-training-open><icon name="box-arrow-right" />@T["OwnTrainingOpenSite", video.SiteName]</a>
+                    <p class="small text-muted mt-2 mb-0">@T["OwnTrainingVideoTrouble", link.LegalName]</p>
+                }
+            </div>
+
+            <form method="post" action="@Model.PageUrl" asp-antiforgery="true" class="border rounded p-3" data-training-form>
+                <input type="hidden" name="Version" value="@training.OwnTrainingVersionId" />
+                @{ var quiz = training.Quiz; }
+                @if (quiz.Count > 0)
+                {
+                    <fieldset class="mb-4" id="quiz">
+                        <legend class="h6">@T["SignQuizTitle"]</legend>
+                        @if (Model.WrongAnswers.Count > 0)
+                        {
+                            <div class="alert alert-danger py-2 small" role="alert" data-focus-on-load data-quiz-error>@T["OwnTrainingQuizTryAgain"]</div>
+                        }
+                        @for (var i = 0; i < quiz.Count; i++)
+                        {
+                            var question = quiz[i];
+                            var wrong = Model.WrongAnswers.Contains(i);
+                            Model.Answers.TryGetValue(i, out var given);
+                            <div class="mb-3 @(wrong ? "border-start border-3 border-danger ps-2" : "")" role="radiogroup" aria-labelledby="tq-@i-prompt" data-question>
+                                <div class="fw-semibold mb-1" id="tq-@i-prompt">@(i + 1). @question.Question</div>
+                                @for (var j = 0; j < question.Choices.Count; j++)
+                                {
+                                    var id = $"tq-{i}-{j}";
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="Answers[@i]" id="@id" value="@j" checked="@(Model.Answers.ContainsKey(i) && given == j)" required />
+                                        <label class="form-check-label" for="@id">@question.Choices[j]</label>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </fieldset>
+                }
+                <div class="mb-3">
+                    <label asp-for="TypedName" class="form-label">@T["SignNameLabel"]</label>
+                    <input asp-for="TypedName" class="form-control form-control-lg" maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" required />
+                    <span asp-validation-for="TypedName" class="text-danger small"></span>
+                    @if (Model.NameDiffers)
+                    {
+                        <div class="alert alert-warning small mt-2 mb-0" role="alert" data-name-differs data-focus-on-load>@T["SignNameDiffers", link.FullName, link.LegalName]</div>
+                        <input type="hidden" name="NameChecked" value="@Model.NameChecked" />
+                    }
+                </div>
+                <button type="submit" class="btn btn-lg w-100 text-white bg-brand" data-training-confirm>@T["OwnTrainingConfirm"]</button>
+                <p class="small text-muted mt-2 mb-0">@T["OwnTrainingRecordNote", link.LegalName]</p>
+            </form>
+        }
+    </div>
+</div>

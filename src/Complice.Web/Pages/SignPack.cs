@@ -14,7 +14,9 @@ namespace Complice.Web.Pages;
 /// <param name="SignedUtc">A policy: when it was signed through this link.</param>
 /// <param name="DoneOn">The rights: the day they were opened (or, in Ontario, recorded as given by the owner).</param>
 /// <param name="Minutes">About how long the step takes: 200 words a minute, rounded up, plus a minute for a quiz.</param>
-public sealed record PackStep(string Kind, int? AdoptedPolicyId, string Title, bool IsDone, DateTime? SignedUtc, DateOnly? DoneOn, int Minutes, bool HasQuiz);
+/// <param name="OwnTrainingId">A training (roadmap #39, Kind "training"): the business's own training to take; SignedUtc is when it was done.</param>
+public sealed record PackStep(string Kind, int? AdoptedPolicyId, string Title, bool IsDone, DateTime? SignedUtc, DateOnly? DoneOn, int Minutes, bool HasQuiz,
+    int? OwnTrainingId = null);
 
 /// <summary>
 /// Roadmap 103, slice NH-A: a new hire's per-person link opens a checklist (docs/design/packs-2026-12-16.md, 1.2): the
@@ -54,7 +56,7 @@ public partial class SignModel
     public string FirstName => (Link?.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
     /// <summary>"Step N of M" on a policy of the checklist: the rights step, then the policies signed through this link.</summary>
     public int PackPosition => 1 + (Link?.SignedThroughLink.Count ?? 0) + 1;
-    public int PackTotal => 1 + All.Count;
+    public int PackTotal => 1 + All.Count + (Link?.Trainings.Count ?? 0);
 
     public string HomeUrl => $"/{Culture}/sign/{Uri.EscapeDataString(Token)}";
     public string StepUrl(string step) => $"{HomeUrl}?step={step}";
@@ -134,6 +136,12 @@ public partial class SignModel
                     + (hasQuiz ? 1 : 0);
             }
             steps.Add(new("policy", policy.AdoptedPolicyId, policy.Title(Culture), policy.SignedThroughLink, policy.SignedUtc, null, minutes, hasQuiz));
+        }
+        // Roadmap #39: the business's own trainings come after the policies.
+        foreach (var training in link.Trainings)
+        {
+            steps.Add(new("training", null, Text["OwnTrainingStep", training.Title].Value, !training.IsPending, training.CompletedUtc, null,
+                training.Minutes ?? 0, training.HasQuiz, training.OwnTrainingId));
         }
         Steps = steps;
     }

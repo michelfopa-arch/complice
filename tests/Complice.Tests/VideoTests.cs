@@ -80,6 +80,14 @@ public partial class VideoTests
         foreach (var file in Directory.EnumerateFiles(Path.Combine(WebRoot, "Pages"), "*.cshtml", SearchOption.AllDirectories))
         {
             var text = File.ReadAllText(file);
+            // Roadmap #39: a business's own training video; the page puts the player in only after the person's click
+            // (the click goes through ?handler=Open, which records it and comes back with ?play=true).
+            if (Path.GetFileName(file) == "SignTraining.cshtml")
+            {
+                Assert.Matches(@"else if \(video is \{ IsEmbedded: true \} && Model\.Play\)\s*\{\s*<div[^>]*>\s*<iframe", text);
+                Assert.Single(Regex.Matches(text, "<iframe"));
+                continue;
+            }
             Assert.DoesNotMatch(@"<iframe", text);
             Assert.DoesNotMatch(@"ytimg\.com|img\.youtube\.com", text);
         }
@@ -97,7 +105,7 @@ public partial class VideoTests
 
         // The content security policy lets in the youtube-nocookie.com player and no other frame.
         var csp = SecurityHeaders.ContentSecurityPolicy();
-        Assert.Contains("frame-src https://www.youtube-nocookie.com;", csp);
+        Assert.Contains("frame-src https://www.youtube-nocookie.com https://player.vimeo.com;", csp);   // roadmap #39: Vimeo for own trainings
         Assert.DoesNotContain("youtube.com", csp.Replace("https://www.youtube-nocookie.com", ""));
     }
 

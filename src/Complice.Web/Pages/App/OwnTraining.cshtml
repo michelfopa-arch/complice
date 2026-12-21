@@ -1,0 +1,190 @@
+@page "{id:int?}"
+@model Complice.Web.Pages.App.OwnTrainingModel
+@using Complice.Core.Training
+@* Roadmap #39 (docs/design/imported-training-2026-12-16.md): O2 add or change, O3 send, O4 who took it. *@
+@{
+    ViewData["Title"] = Model.IsNew ? T["OwnTrainingAddTitle"].Value : Model.Training!.Title;
+    var culture = Model.Culture;
+    var training = Model.Training;
+    string When(DateTime utc) => OntarioClock.FromUtc(utc).ToLongText();
+}
+
+<p class="mb-1"><a asp-page="/App/Training" asp-route-culture="@culture" class="d-inline-block py-2">← @T["TrainingTitle"]</a></p>
+<h1 class="h3">@(Model.IsNew ? T["OwnTrainingAddTitle"] : training!.Title)</h1>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success" role="status" data-own-training-message>@message</div>
+}
+
+@if (training is not null)
+{
+    var done = Model.People.Count(p => p.IsDone);
+    var sent = Model.People.Count(p => p.IsSent);
+    <section class="border rounded p-3 mb-4" id="send" data-own-training-people>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+            <h2 class="h5 mb-1">@T["OwnTrainingWhoTitle"]</h2>
+            <span class="small" data-own-training-done>@T["OwnTrainingDoneCount", done, done + sent]</span>
+        </div>
+        <p class="small text-muted mb-2">
+            @(training.Kind == "pdf" ? T["OwnTrainingKindPdf"] : T["OwnTrainingKindVideo"])
+            · @(training.ValidMonths is { } m ? T["TrainingValidFor", m] : T["TrainingNoExpiry"])
+            · @T["OwnTrainingVersionOf", When(training.VersionUtc)]
+            @if (training.Kind == "pdf")
+            {
+                <text>· </text><a asp-page-handler="File" asp-route-culture="@culture" asp-route-id="@training.OwnTrainingId" asp-route-version="@training.OwnTrainingVersionId" target="_blank" rel="noopener" data-own-training-file>@T["OwnTrainingOpenFile"]</a>
+            }
+            else
+            {
+                <text>· </text><a href="@training.VideoUrl" target="_blank" rel="noopener noreferrer">@T["OwnTrainingOpenLink"]</a>
+            }
+        </p>
+        @if (Model.People.Count == 0)
+        {
+            <p class="mb-0">@T["TrainingNoStaff"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["NavEmployees"]</a></p>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="Send" asp-route-culture="@culture" asp-route-id="@training.OwnTrainingId" data-check-group data-own-training-send>
+                <input type="hidden" name="ShownTicks" value="@Model.NowTicks" />
+                <div class="list-group mb-3">
+                    @if (Model.People.Count(p => !p.IsDone && !p.IsSent) > 1)
+                    {
+                        <label class="list-group-item list-group-item-light d-flex align-items-center gap-3 py-2 lh-lg fw-semibold">
+                            <input class="form-check-input flex-shrink-0 m-0" type="checkbox" data-check-all />
+                            @T["TrainingSelectAll"]
+                        </label>
+                    }
+                    @foreach (var person in Model.People)
+                    {
+                        <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-2 lh-lg" data-own-training-person="@person.EmployeeId">
+                            @if (person.IsDone || person.IsSent)
+                            {
+                                <span class="flex-shrink-0 text-success" aria-hidden="true">@(person.IsDone ? "✓" : "○")</span>
+                                <span class="flex-grow-1">@person.FullName
+                                    <span class="d-block small text-muted" data-person-state="@(person.IsDone ? "done" : "sent")">@(person.IsDone
+                                        ? T["OwnTrainingPersonDone", When(person.CompletedUtc!.Value), person.TypedName ?? ""].Value + (person.FirstTryScore is { } score ? " · " + T["OwnTrainingFirstTry", score].Value : "")
+                                        : T["OwnTrainingPersonSent", When(person.AssignedUtc!.Value)].Value)</span>
+                                </span>
+                                @if (person.IsSent && person.Email is null)
+                                {
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary" formaction="?handler=Link&amp;employeeId=@person.EmployeeId" formnovalidate data-show-link>@T["OwnTrainingShowLink"]</button>
+                                }
+                            }
+                            else
+                            {
+                                <label class="d-flex align-items-center gap-3 flex-grow-1 m-0">
+                                    <input class="form-check-input flex-shrink-0 m-0" type="checkbox" name="EmployeeIds" value="@person.EmployeeId" />
+                                    <span>@person.FullName
+                                        @if (person.Email is null)
+                                        {
+                                            <span class="d-block small text-muted">@T["OwnTrainingNoEmail"]</span>
+                                        }
+                                    </span>
+                                </label>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (Model.People.Any(p => !p.IsDone && !p.IsSent))
+                {
+                    <button type="submit" class="btn btn-lg text-white bg-brand" data-own-training-send-button><icon name="send" />@T["OwnTrainingSendButton"]</button>
+                }
+            </form>
+            @if (Model.ShownLink is { } shown)
+            {
+                <partial name="_ShownSigningLink" model="shown" />
+            }
+        }
+    </section>
+}
+
+@* A new training has no id: an empty asp-route-id fails the {id:int?} constraint and leaves the action blank. *@
+<form method="post" action="/@culture/app/owntraining@(Model.Id is { } formId ? "/" + formId : "")?handler=Save" asp-antiforgery="true" enctype="multipart/form-data" class="border rounded p-3 mb-4" id="training-form" data-own-training-form>
+    @if (training is not null)
+    {
+        <h2 class="h5">@T["OwnTrainingChangeTitle"]</h2>
+        <p class="small text-muted">@T["OwnTrainingChangeHint"]</p>
+    }
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label fw-semibold">@T["OwnTrainingTitleLabel"]</label>
+        <input asp-for="Title" class="form-control form-control-lg" maxlength="200" required />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+
+    <fieldset class="mb-3">
+        <legend class="form-label fw-semibold fs-6">@T["OwnTrainingKindLabel"]</legend>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="Kind" id="kind-pdf" value="pdf" checked="@(Model.Kind != "video")" />
+            <label class="form-check-label" for="kind-pdf">@T["OwnTrainingKindPdf"]</label>
+        </div>
+        <div class="ms-4 mb-2">
+            <input asp-for="File" type="file" class="form-control" accept="@TrainingPdf.Accept" data-max-bytes="@TrainingPdf.MaxBytes" data-too-large="@T["OwnTrainingFileTooLarge"]" />
+            <div class="form-text">@T["OwnTrainingFileHint"]@if (training is { Kind: "pdf" }) { <text> @T["OwnTrainingFileKeep", training.FileName ?? ""]</text> }</div>
+            <span asp-validation-for="File" class="text-danger small"></span>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="Kind" id="kind-video" value="video" checked="@(Model.Kind == "video")" />
+            <label class="form-check-label" for="kind-video">@T["OwnTrainingKindVideo"]</label>
+        </div>
+        <div class="ms-4">
+            <input asp-for="VideoUrl" type="url" class="form-control" maxlength="500" placeholder="https://" />
+            <div class="form-text">@T["OwnTrainingVideoHint"]</div>
+            <span asp-validation-for="VideoUrl" class="text-danger small"></span>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-3">
+        <legend class="form-label fw-semibold fs-6">@T["OwnTrainingLanguageLabel"]</legend>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="ContentCulture" id="lang-en" value="en" checked="@(Model.ContentCulture != "fr")" />
+            <label class="form-check-label" for="lang-en">English</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="ContentCulture" id="lang-fr" value="fr" checked="@(Model.ContentCulture == "fr")" />
+            <label class="form-check-label" for="lang-fr">Français</label>
+        </div>
+    </fieldset>
+
+    <div class="mb-3">
+        <label asp-for="ValidMonths" class="form-label fw-semibold">@T["OwnTrainingValidLabel"]</label>
+        <input asp-for="ValidMonths" type="number" min="1" max="@OwnTrainings.MaxValidMonths" class="form-control w-auto" />
+        <div class="form-text">@T["OwnTrainingValidHint"]</div>
+        <span asp-validation-for="ValidMonths" class="text-danger small"></span>
+    </div>
+
+    <details class="mb-3" open="@(Model.Questions.Any(q => !string.IsNullOrWhiteSpace(q.Text)) || ViewData.ModelState[nameof(Model.Questions)]?.Errors.Count > 0)" data-own-training-quiz>
+        <summary class="py-2">@T["OwnTrainingQuizToggle", OwnTrainingQuiz.MaxQuestions]</summary>
+        <p class="small text-muted">@T["OwnTrainingQuizHint"]</p>
+        <span asp-validation-for="Questions" class="text-danger small d-block mb-2"></span>
+        @for (var i = 0; i < Model.Questions.Count; i++)
+        {
+            var question = Model.Questions[i];
+            <fieldset class="border rounded p-2 mb-2" data-quiz-question="@i">
+                <legend class="small fw-semibold float-none w-auto px-1 mb-1">@T["OwnTrainingQuestionLabel", i + 1]</legend>
+                <input name="Questions[@i].Text" value="@question.Text" class="form-control mb-2" maxlength="@OwnTrainingQuiz.MaxQuestionLength" aria-label="@T["OwnTrainingQuestionLabel", i + 1]" />
+                @for (var j = 0; j < question.Choices.Count; j++)
+                {
+                    <div class="input-group input-group-sm mb-1">
+                        <span class="input-group-text">
+                            <input class="form-check-input mt-0" type="radio" name="Questions[@i].Right" value="@j" checked="@(question.Right == j)" aria-label="@T["OwnTrainingRightAnswer", j + 1]" />
+                        </span>
+                        <input name="Questions[@i].Choices[@j]" value="@question.Choices[j]" class="form-control" maxlength="@OwnTrainingQuiz.MaxChoiceLength" aria-label="@T["OwnTrainingAnswerLabel", j + 1]" />
+                    </div>
+                }
+            </fieldset>
+        }
+    </details>
+
+    <p class="small border-start border-3 ps-2" data-own-training-responsibility>@T["OwnTrainingResponsibility"]</p>
+    <button type="submit" class="btn btn-lg text-white bg-brand"><icon name="upload" />@T["OwnTrainingSaveButton"]</button>
+</form>
+
+@if (training is not null)
+{
+    <form method="post" asp-page-handler="Remove" asp-route-culture="@culture" asp-route-id="@training.OwnTrainingId" class="mb-4" data-own-training-remove>
+        <button type="submit" class="btn btn-link text-danger p-0">@T["RemoveButton"]</button>
+        <span class="small text-muted ms-2">@T["OwnTrainingRemoveHint"]</span>
+    </form>
+}

@@ -19,6 +19,31 @@
     <div class="alert alert-success">@saved</div>
 }
 
+@* Roadmap #39 (O1): the business's own trainings, sent to its staff like a policy. Complice does not review them. *@
+<section class="border rounded p-3 mb-4" id="own-trainings" data-own-trainings>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 mb-0">@T["OwnTrainingListTitle"]</h2>
+        <a asp-page="/App/OwnTraining" asp-route-culture="@culture" class="btn text-white bg-brand" data-own-training-add><icon name="plus-lg" />@T["OwnTrainingAddTitle"]</a>
+    </div>
+    @if (Model.OwnTrainings.Count == 0)
+    {
+        <p class="small text-muted mb-0">@T["OwnTrainingListEmpty"]</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var own in Model.OwnTrainings)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0" data-own-training="@own.OwnTrainingId">
+                    <a asp-page="/App/OwnTraining" asp-route-culture="@culture" asp-route-id="@own.OwnTrainingId" class="fw-semibold py-2">@own.Title
+                        <span class="fw-normal small text-muted">(@(own.Kind == "pdf" ? "PDF" : T["OwnTrainingVideo"].Value))</span></a>
+                    <span class="small" data-own-training-count>@T["OwnTrainingDoneCount", own.Done, own.Assigned]</span>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
 @if (Model.Snapshot.Courses.Count == 0)
 {
     <p>@T["TrainingNoneApplies"]</p>

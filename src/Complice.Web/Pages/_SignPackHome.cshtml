@@ -7,10 +7,18 @@
     var link = Model.Link!;
     var culture = Model.Culture;
     var next = Model.NextIndex;
-    string Done(Complice.Web.Pages.PackStep step) => step.Kind == "rights"
-        ? T["PackStepDoneOn", step.DoneOn!.Value.ToLongText()].Value
-        : T["PackStepSignedOn", OntarioClock.FromUtc(step.SignedUtc!.Value).ToLongText()].Value;
-    string Url(Complice.Web.Pages.PackStep step) => step.Kind == "rights" ? Model.StepUrl("rights") : Model.PolicyUrl(step.AdoptedPolicyId!.Value);
+    string Done(Complice.Web.Pages.PackStep step) => step.Kind switch
+    {
+        "rights" => T["PackStepDoneOn", step.DoneOn!.Value.ToLongText()].Value,
+        "training" => T["PackStepDoneOn", OntarioClock.FromUtc(step.SignedUtc!.Value).ToLongText()].Value,   // roadmap #39
+        _ => T["PackStepSignedOn", OntarioClock.FromUtc(step.SignedUtc!.Value).ToLongText()].Value,
+    };
+    string Url(Complice.Web.Pages.PackStep step) => step.Kind switch
+    {
+        "rights" => Model.StepUrl("rights"),
+        "training" => Model.TrainingUrl(step.OwnTrainingId!.Value),
+        _ => Model.PolicyUrl(step.AdoptedPolicyId!.Value),
+    };
 }
 <div class="pack-page" data-pack-home>
     <div class="d-flex align-items-center gap-3 mb-3">
@@ -29,9 +37,9 @@
                 @foreach (var step in Model.Steps)
                 {
                     <li class="mb-1"><icon name="check2-circle" />@step.Title
-                        <span class="small">· @(step.Kind == "rights"
-                            ? T["PackStepDoneOn", step.DoneOn!.Value.ToLongText()]
-                            : T["PackReceiptSigned", Complice.Core.Proof.ProofWording.SignedText(step.SignedUtc!.Value, culture)])</span></li>
+                        <span class="small">· @(step.Kind is "rights" or "training"
+                            ? Done(step)
+                            : T["PackReceiptSigned", Complice.Core.Proof.ProofWording.SignedText(step.SignedUtc!.Value, culture)].Value)</span></li>
                 }
             </ul>
         </div>
@@ -68,7 +76,7 @@
                     <span class="pack-mark @(step.IsDone ? "is-done" : isNext ? "is-next" : "")" aria-hidden="true">@(step.IsDone ? "✓" : isNext ? "●" : "○")</span>
                     <span class="pack-step-text">
                         <span class="d-block @(isNext ? "fw-semibold" : "")">@step.Title</span>
-                        <span class="d-block small text-muted">@(step.IsDone ? Done(step) : T["PackMinutes", step.Minutes])</span>
+                        <span class="d-block small text-muted">@(step.IsDone ? Done(step) : step.Minutes > 0 ? T["PackMinutes", step.Minutes].Value : T["OwnTrainingFewMinutes"].Value)</span>
                     </span>
                     @if (isNext)
                     {
@@ -79,7 +87,7 @@
                         @* The rights can be opened again at any time. *@
                         <a class="small px-2" href="@Url(step)" data-pack-reopen>@T["PackOpenAgain"]</a>
                     }
-                    else if (step.IsDone && Model.CanDownloadReceipt)
+                    else if (step.IsDone && step.Kind == "policy" && Model.CanDownloadReceipt)
                     {
                         <a class="small px-2" href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@step.AdoptedPolicyId" target="_blank" rel="noopener" data-receipt-text>@T["PackSeeSigned"]</a>
                     }
