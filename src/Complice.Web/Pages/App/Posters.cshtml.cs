@@ -15,6 +15,8 @@ namespace Complice.Web.Pages.App;
 /// The posters and documents the business must post: which are up, since when, where, with an optional photo.
 /// Seeing the list is free; recording needs a paid plan. Records are never changed: taking a poster down is a new record.
 /// </summary>
+// Security review L9: a request well above the proof file limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class PostersModel(
     BusinessData business, PosterData posters, BillingData billing, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {

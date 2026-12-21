@@ -91,6 +91,10 @@ if (-not $exists) {
 $principalId = Invoke-Az webapp identity assign --name $n.WebApp --resource-group $rg --query principalId -o tsv
 Invoke-Az webapp update --name $n.WebApp --resource-group $rg --https-only true | Out-Null
 Invoke-Az webapp config set --name $n.WebApp --resource-group $rg --always-on true --http20-enabled true --min-tls-version 1.2 --ftps-state Disabled | Out-Null
+# Security review L2: no publishing with basic-auth (SCM or FTP) credentials; deploys sign in with Entra (GitHub OIDC).
+foreach ($kind in "scm", "ftp") {
+    Invoke-Az resource update --resource-group $rg --name $kind --namespace Microsoft.Web --resource-type basicPublishingCredentialsPolicies --parent "sites/$($n.WebApp)" --set properties.allow=false | Out-Null
+}
 $webScope = Invoke-Az webapp show --name $n.WebApp --resource-group $rg --query id -o tsv
 Invoke-Az resource update --ids "$webScope/config/web" --set properties.healthCheckPath=/health | Out-Null
 # Console output kept a few days on the instance, for "az webapp log tail" when a deploy does not start.

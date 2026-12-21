@@ -13,6 +13,8 @@ namespace Complice.Web.Pages.App;
 /// Business setup after the first sign-in, and later the place to change the answers (AD-16).
 /// A user without a business creates one here; a user with one edits it.
 /// </summary>
+// Security review L9: a request well above the logo limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.LogoFile.MaxBytes)]
 public class BusinessModel(BusinessData business, AuthData auth, IFileStore files, Complice.Core.Policies.PolicyData policies,
     IStringLocalizer<SharedResource> t) : PageModel
 {

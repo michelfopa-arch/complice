@@ -28,6 +28,8 @@ public sealed record ShownSigningLink(int EmployeeId, string FullName, string Ur
 /// <summary>The policy in force, rebuilt from its immutable template version and the saved answers. Printable.
 /// Also shows who signed it and sends signing links to the others. For staff without an email address (QA-002), the
 /// owner can show one person's link to copy or scan, or record a signature made on paper.</summary>
+// Security review L9: a request well above the proof file limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class PolicyDocumentModel(
     PolicyData policies, BusinessData business, EmployeeData employees, BillingData billing, PolicyQuiz quiz, OutboxSignal outbox,
     SigningRequests signingRequests, Complice.Core.Storage.IFileStore files, Complice.Core.Proof.SignatureProofData proof, OwnPolicyFiles ownFiles,

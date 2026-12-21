@@ -14,6 +14,8 @@ namespace Complice.Web.Pages.App;
 /// The business's own contracts (roadmap #102): the list with "X of Y signed", and the upload of a new one (a PDF, a
 /// title, the staff who sign it). Complice keeps the file exactly as uploaded and never looks at what it says.
 /// </summary>
+// Security review L9: a request well above the contract PDF limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(Complice.Core.Contracts.ContractPdf.MaxBytes + 1024 * 1024)]
 public class ContractsModel(
     ContractData contracts, ContractFiles contractFiles, EmployeeData employees, BusinessData business, BillingData billing,
     IStringLocalizer<SharedResource> t) : PageModel

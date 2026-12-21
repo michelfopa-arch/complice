@@ -24,6 +24,8 @@ public sealed record SendAllSummary(int WithEmail, int WithoutEmail)
 /// each checked person one link for all their policies (slice D). For staff without an email address (slice F): one
 /// link and QR code for all their policies, one printed sheet for all of them, and the signed sheet recorded at once.
 /// </summary>
+// Security review L9: a request well above the proof file limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class SignaturesModel(
     EmployeeData employees, BusinessData business, BillingData billing, OutboxSignal outbox, SigningRequests signingRequests,
     Complice.Core.Storage.IFileStore files, IStringLocalizer<SharedResource> t) : PageModel

@@ -22,6 +22,8 @@ namespace Complice.Web.Pages.App;
 /// insurance, a licence, another named document), added under "Add another document"; the page never says they are
 /// required, and each shows for a subcontractor only once one is on file.
 /// </summary>
+// Security review L9: a request well above the proof file limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class SubcontractorsModel(
     BusinessData business, SubcontractorData subcontractors, BillingData billing, IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
 {

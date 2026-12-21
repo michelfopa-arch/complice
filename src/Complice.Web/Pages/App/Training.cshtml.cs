@@ -18,6 +18,8 @@ namespace Complice.Web.Pages.App;
 /// Roadmap #95: one course, everyone who attended ticked, today's date and the course's usual validity by default; one
 /// save records them all. Opened from an employee's page (?employeeIds=5), that person is ticked.
 /// </summary>
+// Security review L9: a request well above the proof file limit is refused before it is read (Kestrel's default is 30 MB).
+[RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class TrainingModel(
     BusinessData business, TrainingData training, TrainingOverview overview, EmployeeData employees, BillingData billing,
     IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
