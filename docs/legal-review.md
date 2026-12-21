@@ -15,6 +15,11 @@ du moment où il devient assujetti à cette obligation".
 
 ## 2026-12-20 Québec harassment policy obligation: the sexual violence regulation added to its sources (QA m-01)
 
+Same day, #118 obligation text: the summary adds, from May 27, 2027, written information to all workers (s. 3), the
+right of a person who complains or reports to be accompanied (s. 8), a designated person who acts impartially (s. 9), and
+from May 27, 2028 training every 3 years (ss. 4 to 6), in the words of the guide quebec-sexual-violence-regulation (checked
+2026-12-19). Not stated: the procedure (s. 7) and diligence (s. 10), to keep the summary short.
+
 Third official source of the obligation, after LNT s. 81.19 and the CNESST page: O.C. 741-2026, Gazette officielle du
 Québec, May 27, 2026 (EN 108144.pdf, FR 88106.pdf on publicationsduquebec.gouv.qc.ca), with "in force May 27, 2027,
 training from May 27, 2028" in its title. Dates from the regulation, read in full on 2026-12-19 and 2026-12-20 (entries
