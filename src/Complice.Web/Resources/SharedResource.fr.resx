@@ -8315,4 +8315,13 @@
   <data name="SignReceiptEmailKeep" xml:space="preserve">
     <value>Gardez ce courriel : c'est votre propre copie, distincte des dossiers de votre employeur. Vous pouvez le transférer à une adresse personnelle.</value>
   </data>
+  <data name="PolicyDraftKept" xml:space="preserve">
+    <value>Vos réponses du {0} ont été gardées.</value>
+  </data>
+  <data name="PolicyDraftStartOver" xml:space="preserve">
+    <value>Recommencer</value>
+  </data>
+  <data name="PolicyDraftSaved" xml:space="preserve">
+    <value>Réponses enregistrées.</value>
+  </data>
 </root>

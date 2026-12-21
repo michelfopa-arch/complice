@@ -3,6 +3,13 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-21 Policy form drafts (#87, slice E); privacy policy words
+
+New: the answers typed in a policy form (key people's names, phone numbers, emails, business details) are saved as a
+draft while the owner types, kept until that policy is adopted, then deleted; they are included in the data export and
+deleted with the account. The privacy policy (EN and FR) list "What the business records" gained those words. No legal
+statement was added; nothing came from memory. For the checker: the wording in both languages. Status: open, low.
+
 ## 2026-12-21 Receipt emailed to the employee after signing (#93, slice 3); privacy policy sentence
 
 New: after each signature, a person whose email address is on file gets their receipt PDF by email (what they signed,

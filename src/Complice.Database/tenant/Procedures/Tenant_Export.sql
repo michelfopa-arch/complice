@@ -64,4 +64,6 @@ BEGIN
     -- fingerprint as lowercase hex.
     SELECT *, LOWER(CONVERT(CHAR(64), [FileHash], 2)) AS [FileHashHex]
     FROM [tenant].[OwnPolicyDraft] WHERE [TenantId] = @TenantId ORDER BY [OwnPolicyDraftId];
+    -- Roadmap #87, slice E: answers typed in a policy's form and not adopted yet.
+    SELECT * FROM [tenant].[PolicyDraft] WHERE [TenantId] = @TenantId ORDER BY [TemplateCode];
 END;

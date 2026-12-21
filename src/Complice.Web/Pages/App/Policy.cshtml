@@ -24,9 +24,20 @@ else
     }
 </p>
 
+@if (Model.DraftSavedUtc is { } saved)
+{
+    @* Roadmap #87, slice E: the answers typed last time came back; "Start over" drops them. *@
+    <div class="alert alert-info small py-2 d-flex flex-wrap align-items-center gap-2" role="status" data-draft-kept>
+        <span>@T["PolicyDraftKept", DateOnly.FromDateTime(Complice.Core.Text.LongDate.EasternTime(saved)).ToLongText()]</span>
+        <form method="post" asp-page-handler="StartOver" class="d-inline">
+            <button type="submit" class="btn btn-link btn-sm p-0 align-baseline" data-draft-start-over>@T["PolicyDraftStartOver"]</button>
+        </form>
+    </div>
+}
+
 <div class="row g-4">
     <div class="col-lg-4">
-        <form method="post" id="policy-form">
+        <form method="post" id="policy-form" data-autosave="@Url.Page("/App/Policy", "AutoSave", new { culture, code = template.TemplateCode })" data-autosave-done="@T["PolicyDraftSaved"]">
             @* Enter in a box presses the form's first button: keep it the preview, not "Same person as above" (QT18-04). *@
             <input type="submit" asp-page-handler="Preview" formnovalidate value="@T["PreviewButton"]" class="visually-hidden" tabindex="-1" aria-hidden="true" data-enter-previews />
             @* QA-006: after a refused adoption the page opens here (the Adopt button posts to #form-errors) and says what to fix. *@
@@ -56,6 +67,8 @@ else
                 <input asp-for="AdoptedOn" type="date" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" />
                 <span asp-validation-for="AdoptedOn" class="text-danger small"></span>
             </div>
+            @* Roadmap #87, slice E: "Answers saved" after each automatic save (page.js). *@
+            <p class="small text-muted mb-2" aria-live="polite" data-autosave-status></p>
             <div class="d-flex flex-wrap gap-2">
                 <button type="submit" asp-page-handler="Preview" name="PreviewIn" value="@culture" formnovalidate class="btn btn-outline-secondary">@T["PreviewButton"]</button>
                 <button type="submit" asp-page-handler="Adopt" asp-fragment="form-errors" class="btn text-white bg-brand">@T["AdoptButton"]</button>

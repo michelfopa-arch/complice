@@ -3800,6 +3800,24 @@ const wanted = new Set();
 const want = name => { if (wanted.has(name)) return; wanted.add(name); paths.find(p => p.name === name)?.needs.forEach(want); };
 if (only) paths.filter(p => only.test(p.name)).forEach(p => want(p.name));
 
+// Roadmap #87, slice E: what the owner typed in a policy's form is saved as they type and comes back the next time,
+// with a note; "Start over" drops it; adopting the policy deletes it.
+const draftOwner = { email: `e2e-check-draft-${suffix}@example.com` };
+step('Policy drafts: answers typed come back until the policy is adopted, and "Start over"', async () => {
+  draftOwner.context = await newContext();
+  await setUpBusiness(await signIn(draftOwner, 'en'), `E2E check draft ${suffix}`);
+  const form = await open(draftOwner.context, '/en/app/policy/harassment_policy');
+  check(await form.locator('[data-draft-kept]').count() === 0, 'a new form says answers were kept');
+  await form.fill('#field-report_to_name', 'Draft Person');
+  await form.locator('[data-autosave-status]').filter({ hasText: 'Answers saved.' }).waitFor({ timeout: 10000 });
+  const back = await open(draftOwner.context, '/en/app/policy/harassment_policy');
+  check(await back.inputValue('#field-report_to_name') === 'Draft Person', 'the answer typed did not come back');
+  check(await back.locator('[data-draft-kept]').isVisible(), 'the form does not say the answers were kept');
+  await submit(back, '[data-draft-start-over]');
+  check(await back.inputValue('#field-report_to_name') !== 'Draft Person', '"Start over" kept the answer');
+  check(await back.locator('[data-draft-kept]').count() === 0, '"Start over" still says answers were kept');
+});
+
 const results = [];
 for (const p of paths) {
   if (only && !wanted.has(p.name)) continue;
