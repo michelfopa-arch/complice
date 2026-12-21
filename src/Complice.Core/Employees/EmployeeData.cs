@@ -108,6 +108,12 @@ public sealed record SigningPolicy
 }
 
 /// <summary>What an employee sees on the signing page: who they are, the business, and the policies (roadmap #87).</summary>
+/// <summary>
+/// Roadmap #93, slice 3: the receipt email queued with a signature, to the person's address on file (none: not sent).
+/// The receipt PDF is attached when it is sent, built from the signature.
+/// </summary>
+public sealed record SignatureReceiptEmail(string Subject, string HtmlBody, string TextBody, string? FromName, string FileName);
+
 public sealed record SigningBundle
 {
     public int TenantId { get; init; }
@@ -516,7 +522,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
         IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
-        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null, byte[]? documentHash = null)
+        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null, byte[]? documentHash = null,
+        SignatureReceiptEmail? receipt = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -536,6 +543,11 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 ShownHash = shownHash,
                 EmployerSignedIn = employerSignedIn,
                 NameEntry = nameEntry,
+                ReceiptSubject = receipt?.Subject,
+                ReceiptHtml = receipt?.HtmlBody,
+                ReceiptText = receipt?.TextBody,
+                ReceiptFromName = receipt?.FromName,
+                ReceiptFileName = receipt?.FileName,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return result switch
             {

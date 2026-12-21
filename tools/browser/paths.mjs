@@ -1606,6 +1606,7 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     // Quality round 1: the person reads a finished document: the filled-in blanks are not tinted.
     check(await sign.locator('[data-signed-document] .policy-field').first().evaluate(e => getComputedStyle(e).backgroundColor) === 'rgba(0, 0, 0, 0)',
       'the filled-in blanks are tinted on the signing page');
+    const signingStarted = Date.now();
     for (let n = 1; n <= 3; n++) {
       check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
       check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
@@ -1658,6 +1659,9 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     const receipt = await fetchAs(phone, new URL(await receiptLink.getAttribute('href'), base).href, 'application/pdf');
     check((await receipt.body()).subarray(0, 5).toString() === '%PDF-', 'the receipt is not a PDF');
     check(/recu-dana-tremblay-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
+    // Roadmap #93, slice 3: each signature also sends the person their receipt by email, the PDF attached ("JVBERi0" is "%PDF-").
+    const mailed = await mailTo(dana.email, signingStarted, /filename="recu-dana-tremblay-[a-z0-9-]+-\d{8}\.pdf"[\s\S]*JVBERi0/);
+    check(mailed.includes('Gardez ce courriel') && !/\/sign\//.test(mailed), 'the receipt email does not say to keep it, or holds a signing link');
     const texts = sign.locator('[data-receipt-text]');
     check(await texts.count() === 3, `the last screen offers ${await texts.count()} exact texts, not 3`);
     const text = await fetchAs(phone, new URL(await texts.first().getAttribute('href'), base).href, 'text/plain');

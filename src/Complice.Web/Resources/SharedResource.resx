@@ -8306,4 +8306,13 @@
   <data name="TermSourceRegulation" xml:space="preserve">
     <value>O. Reg. 288/01 (counting employment)</value>
   </data>
+  <data name="SignReceiptEmailSubject" xml:space="preserve">
+    <value>Your copy: {0} ({1})</value>
+  </data>
+  <data name="SignReceiptEmailBody" xml:space="preserve">
+    <value>You signed "{0}" for {1}. Your receipt is attached: what you signed, its version, the date and time, and the exact text with its fingerprint.</value>
+  </data>
+  <data name="SignReceiptEmailKeep" xml:space="preserve">
+    <value>Keep this email: it is your own copy, separate from your employer's records. You can forward it to a personal address.</value>
+  </data>
 </root>

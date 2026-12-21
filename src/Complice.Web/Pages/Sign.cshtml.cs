@@ -153,7 +153,8 @@ public partial class SignModel(
             HttpContext.Connection.RemoteIpAddress?.ToString(), Request.Headers.UserAgent.ToString(),
             Questions.Count > 0 ? Questions.ToDictionary(q => q.QuestionCode, q => Answers[q.QuestionCode]) : null,
             current.AdoptedPolicyId, Convert.FromHexString(DocumentHash), cancellationToken,
-            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId, nameEntry: nameEntry, documentHash: Version.Pdf?.FileHash);
+            employerSignedIn: Auth.UserClaims.TenantId(User) == link.TenantId, nameEntry: nameEntry, documentHash: Version.Pdf?.FileHash,
+            receipt: SignatureReceipt.Build(t, Culture, link.JurisdictionCode, link.LegalName, current.Title(Culture)));
         switch (result)
         {
             case SignStatus.QuizNotPassed:
@@ -169,9 +170,11 @@ public partial class SignModel(
                 TextChanged = true;
                 return Page();
             case SignStatus.Signed when link.IsPerPerson:
+                outbox.Notify();   // roadmap #93: the receipt email queued with the signature
                 await NewHireDoneEmail.NotifyAsync(HttpContext, newHires, outbox, t, link, cancellationToken);   // roadmap 103
                 return Back(done: current.AdoptedPolicyId);
             case SignStatus.Signed:
+                outbox.Notify();
                 await NewHireDoneEmail.NotifyAsync(HttpContext, newHires, outbox, t, link, cancellationToken);
                 return Back();
             default:

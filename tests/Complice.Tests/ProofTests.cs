@@ -93,7 +93,7 @@ public class ProofTests : IAsyncLifetime
 
     /// <summary>Signs every pending policy through the link exactly as the signing page does: the text of the policy as
     /// shown (its version or own text, the answers, the business's name, the adoption date, in the language read).</summary>
-    private async Task<int> SignAllAsync(string token, string name, string culture, bool? employerSignedIn = null)
+    private async Task<int> SignAllAsync(string token, string name, string culture, bool? employerSignedIn = null, SignatureReceiptEmail? receipt = null)
     {
         var quiz = new PolicyQuiz(Connections);
         var signed = 0;
@@ -107,11 +107,41 @@ public class ProofTests : IAsyncLifetime
             var questions = await quiz.ForTemplateAsync(bundle.JurisdictionCode, policy.TemplateCode);
             var status = await _employees.SignAsync(bundle.TenantId, token, name, culture, text, "203.0.113.7", "Test browser",
                 questions.Count == 0 ? null : questions.ToDictionary(q => q.QuestionCode, q => q.Choices.Single(c => c.IsCorrect).ChoiceCode),
-                policy.AdoptedPolicyId, EmployeeData.HashDocument(text), employerSignedIn: employerSignedIn);
+                policy.AdoptedPolicyId, EmployeeData.HashDocument(text), employerSignedIn: employerSignedIn, receipt: receipt);
             Assert.Equal(SignStatus.Signed, status);
             signed++;
         }
         return signed;
+    }
+
+    [Fact]
+    public async Task Each_signature_queues_the_persons_receipt_email_and_nobody_without_an_address_gets_one()
+    {
+        // Roadmap #93, slice 3: the receipt email is queued with the signature, to the address on file; the receipt PDF
+        // is attached when it is sent, named by the signature ("proof-receipt/{tenant}/{signature}"), never stored.
+        var (userId, tenantId) = await BusinessAsync("QC", "Receipt");
+        await AdoptAsync(tenantId, userId, "QC", "harassment_policy");
+        var (employeeId, token) = await PersonWithLinkAsync(tenantId, userId, "Rita", "fr");
+        var receipt = new SignatureReceiptEmail("Votre copie", "<p>Reçu</p>", "Reçu", "Proof Test via Complice", "recu-signature.pdf");
+        Assert.Equal(1, await SignAllAsync(token, "Rita", "fr", receipt: receipt));
+
+        await using var connection = await Connections.OpenForTenantAsync(tenantId);
+        var acknowledgmentId = await connection.QuerySingleAsync<int>(
+            "SELECT AcknowledgmentId FROM tenant.Acknowledgment WHERE TenantId = @TenantId AND EmployeeId = @EmployeeId", new { TenantId = tenantId, EmployeeId = employeeId });
+        var queued = (await connection.QueryAsync<(string Subject, string FromName, string Key, string Name, string Type, string Province)>("""
+            SELECT Subject, FromName, AttachmentFileKey, AttachmentName, AttachmentContentType, JurisdictionCode
+            FROM ops.EmailOutbox WHERE ToAddress = @To
+            """, new { To = Email("rita") })).ToList();
+        var email = Assert.Single(queued);
+        Assert.Equal(("Votre copie", "Proof Test via Complice", $"proof-receipt/{tenantId}/{acknowledgmentId}", "recu-signature.pdf", "application/pdf", "QC"), email);
+
+        // Someone without an email address signs on the owner's phone: nothing is queued for them.
+        var noEmail = (await _employees.SaveAsync(tenantId, null, "Sans Courriel", null, "Clerk", "fr")).EmployeeId!.Value;
+        var link = LoginCodes.GenerateLinkToken();
+        Assert.Equal(SignatureActionStatus.Done, (await _employees.CreateSigningLinkAsync(tenantId, userId, null, noEmail, link)).Status);
+        var before = await connection.QuerySingleAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE AttachmentFileKey LIKE @Key", new { Key = $"proof-receipt/{tenantId}/%" });
+        Assert.Equal(1, await SignAllAsync(link, "Sans Courriel", "fr", receipt: receipt));
+        Assert.Equal(before, await connection.QuerySingleAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE AttachmentFileKey LIKE @Key", new { Key = $"proof-receipt/{tenantId}/%" }));
     }
 
     [Theory]

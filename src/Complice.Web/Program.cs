@@ -47,6 +47,7 @@ if (builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"] is { Length: 
     builder.Services.AddTokenMaskingTelemetry();
     builder.Services.AddOpenTelemetry().UseAzureMonitor();
 }
+builder.Services.AddSingleton<Complice.Web.Signing.SignatureReceiptAttachments>();
 builder.Services.AddHostedService<EmailOutboxWorker>();
 builder.Services.AddSingleton<Complice.Web.Reminders.ReminderService>();
 builder.Services.AddSingleton<Complice.Web.Reminders.TrialEmailService>();

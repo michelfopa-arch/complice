@@ -8,7 +8,7 @@ namespace Complice.Web.Background;
 /// </summary>
 public sealed class EmailOutboxWorker(
     OutboxData outbox, OutboxSignal signal, IEmailSender sender, EmailOptions options, Complice.Core.Storage.IFileStore files,
-    ILogger<EmailOutboxWorker> logger) : BackgroundService
+    Complice.Web.Signing.SignatureReceiptAttachments receipts, ILogger<EmailOutboxWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromMinutes(1);
 
@@ -40,6 +40,9 @@ public sealed class EmailOutboxWorker(
     private async Task<EmailAttachment?> AttachmentAsync(OutboxEmail email, CancellationToken cancellationToken)
     {
         if (email.AttachmentFileKey is not { } key) return null;
+        // Roadmap #93, slice 3: a signature receipt is built from the signature now, never stored as a file.
+        if (Complice.Web.Signing.SignatureReceiptAttachments.Parse(key) is { } receipt)
+            return await receipts.BuildAsync(receipt.TenantId, receipt.AcknowledgmentId, cancellationToken);
         await using var stream = await files.OpenReadAsync(key, cancellationToken)
             ?? throw new InvalidOperationException("The file to attach is missing.");
         using var buffer = new MemoryStream();

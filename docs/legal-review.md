@@ -3,6 +3,15 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-21 Receipt emailed to the employee after signing (#93, slice 3); privacy policy sentence
+
+New: after each signature, a person whose email address is on file gets their receipt PDF by email (what they signed,
+version, date and time, exact text and fingerprint; no IP address). The PDF is built when the email leaves and is not
+stored. The privacy policy (EN and FR) gained one sentence saying so, under "When an employee signs a policy". No legal
+statement was added; nothing came from memory. For the checker: (1) the wording of that sentence; (2) whether the
+email may be read as a promise about the legal value of the signature (it says only what is attached and to keep it).
+Status: open, low.
+
 ## 2026-12-20 Québec prevention program and action plan obligations: the 1 year given
 
 Read the same day on LégisQuébec, French and English: Regulation respecting prevention and participation mechanisms in

@@ -8306,4 +8306,13 @@
   <data name="TermSourceRegulation" xml:space="preserve">
     <value>Règl. de l'Ont. 288/01 (calcul de la durée de l'emploi)</value>
   </data>
+  <data name="SignReceiptEmailSubject" xml:space="preserve">
+    <value>Votre copie : {0} ({1})</value>
+  </data>
+  <data name="SignReceiptEmailBody" xml:space="preserve">
+    <value>Vous avez signé « {0} » pour {1}. Votre reçu est joint : ce que vous avez signé, sa version, la date et l'heure, et le texte exact avec son empreinte.</value>
+  </data>
+  <data name="SignReceiptEmailKeep" xml:space="preserve">
+    <value>Gardez ce courriel : c'est votre propre copie, distincte des dossiers de votre employeur. Vous pouvez le transférer à une adresse personnelle.</value>
+  </data>
 </root>
