@@ -2,6 +2,8 @@
 -- (roadmap #93, docs/design/proof-that-holds-up.md). Insert-only: only tenant.Activity_Record inserts, only
 -- tenant.Tenant_Purge deletes. Action is a code (text comes from the resx); Detail holds codes or short values, never
 -- free text a user typed into a confidential register. No IP address or browser: the signature keeps those.
+-- The only update: tenant.ActivityLog_EraseDetails blanks Detail and sets ErasedBySeq (Law 25; see
+-- docs/design/journal-erasure-2026-12-21.md).
 -- Chain (canonical form v1, Complice.Core.Proof.ProofChain):
 --   Seq         1, 2, 3... per business, no gaps (ops.ProofChainHead holds the last one).
 --   RecordId    the proof row the entry records: AcknowledgmentId (policy.signed), PaperSignatureId (paper.recorded,
@@ -10,6 +12,8 @@
 --   PayloadHash SHA-256 of the entry's own canonical form (every column below except the chain columns and ActivityId).
 --   PrevHash    EntryHash of entry Seq - 1; 32 zero bytes for Seq 1.
 --   EntryHash   SHA-256(PrevHash + Seq as 4 bytes big-endian + PayloadHash).
+--   ErasedBySeq the Seq of the 'details.erased' entry that blanked this entry's Detail; not hashed itself: that entry's
+--               RecordHash fingerprints what is left of every entry it erased.
 CREATE TABLE [tenant].[ActivityLog]
 (
     [ActivityId]      BIGINT        IDENTITY (1, 1) NOT NULL,
@@ -32,6 +36,7 @@ CREATE TABLE [tenant].[ActivityLog]
     [PayloadHash]     BINARY(32)    NOT NULL,
     [PrevHash]        BINARY(32)    NOT NULL,
     [EntryHash]       BINARY(32)    NOT NULL,
+    [ErasedBySeq]     INT           NULL,
     CONSTRAINT [PK_ActivityLog] PRIMARY KEY CLUSTERED ([ActivityId]),
     CONSTRAINT [UQ_ActivityLog_Seq] UNIQUE ([TenantId], [Seq]),
     CONSTRAINT [FK_ActivityLog_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
@@ -43,7 +48,8 @@ CREATE TABLE [tenant].[ActivityLog]
         ([ActorKind] IN ('owner', 'manager', 'accountant') AND [ActorUserId] IS NOT NULL AND [ActorEmployeeId] IS NULL)
         OR ([ActorKind] = 'employee' AND [ActorEmployeeId] IS NOT NULL AND [ActorUserId] IS NULL)
         OR ([ActorKind] IN ('system', 'operator') AND [ActorEmployeeId] IS NULL)),
-    CONSTRAINT [CK_ActivityLog_Seq] CHECK ([Seq] >= 1)
+    CONSTRAINT [CK_ActivityLog_Seq] CHECK ([Seq] >= 1),
+    CONSTRAINT [CK_ActivityLog_Erased] CHECK ([ErasedBySeq] IS NULL OR ([ErasedBySeq] > [Seq] AND [Detail] IS NULL))
 );
 GO
 

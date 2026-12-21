@@ -3,6 +3,23 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-21 Erasing a person's details from the journal without breaking its proof (#93)
+
+New (docs/design/journal-erasure-2026-12-21.md): the details of the journal entries about or by one person (or about
+one record) can be erased; the erasure is itself a chained entry, "details erased", with its date, who did it, the
+reason (`person_request`: the person asked to delete or anonymize what is about them; `retention`: no longer needed)
+and how many entries, and never the erased text. The journal check then still says "intact" and counts the erased
+entries; any other change is still found. An erasure is refused when an entry already no longer matches its
+fingerprint, so it can never hide an earlier change. Not erased: the signature rows themselves (typed name, IP
+address, browser), which are the employer's proof. No owner button yet: used through support for now, and by the
+future employee deletion. For the checker, **from memory** (no official text opened today): (1) Law 25 / Act respecting
+the protection of personal information in the private sector, CQLR c. P-39.1, s. 28 (deletion of information no
+longer needed or collected unlawfully) and s. 28.1 (de-indexing), and PIPEDA Principle 4.5 (retention): whether
+keeping the signature rows (typed name, IP, browser) after a person's deletion request is justified by the employer's
+need to prove the signature, and for how long; (2) whether the record of the erasure (date, reason, count, actor id) is
+itself personal information that must be kept or may be kept. No legal statement was added to the app. Status: open,
+medium.
+
 ## 2026-12-21 Guided pass "Review and adopt, one after another" (#87, slice H); who chooses
 
 New: from the policies page (and the dashboard once one policy is adopted), a pass opens, one at a time, the templates
