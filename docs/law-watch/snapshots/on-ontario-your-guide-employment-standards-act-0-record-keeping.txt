@@ -1,0 +1,107 @@
+Print all
+# Record keeping
+Tell us what you think about the information on this page and how you’re using it. Take our survey.
+## Overview
+The ESA requires records to be kept by the following:
+- employers are required to keep written records about each person they hire and about publicly advertised job postings
+- temporary help agencies are required to keep certain written records about assignment employees in addition to complying with the general record keeping requirements for employers
+- clients of temporary help agencies are required to keep certain written records about assignment employees
+- recruiters are required to keep certain written records about employers, prospective employers and prospective employees who use the services of the recruiter
+- persons, including a corporation, who operate job posting platforms must keep records related to policies on fraudulent publicly advertised job postings
+These records must be kept for a certain period by the employer, temporary help agency, client of the temporary help agency, recruiter, person operating the job posting platform, or by someone else on their behalf. They must also ensure the records are readily available for inspection.
+### Employer obligations: contents and retention of employee records
+The employer must record and retain the following information for each employee.
+## Employee’s personal information
+### The employee's name, address and starting date of employment
+This must be kept for three years after the employee stopped working for the employer.
+### The employee's date of birth if the employee is a student under 18
+This must be kept for either three years after the employee's 18th birthday or three years after the employee stopped working for the employer, whichever happens first.
+## Hours of work and pay
+### The dates, times and hours worked by the employee
+The employer must record and retain the dates and times the employee worked. The employer must also record the hours worked by the employee in each day and each week.
+This must be kept for three years after the day or week of work.
+If an employee receives a salary (such as, a fixed amount) for each pay period and the amount paid does not change (except if the employee works more than 44 hours in a week) the employer is only required to record:
+- the employee's hours in excess of those hours in the employee's regular work week
+and
+- the number of hours in excess of eight per day (or in excess of the hours in the employee's regular work day, if it is more than eight hours)
+Employers are not required to record the dates and times the employee worked or the hours of work for employees who are entitled to receive a fixed amount (salary) for each pay period where the amount paid does not change and who are exempt from overtime pay and the provisions for maximum hours of work.
+### The regular rate for each hour of overtime worked, where the employee has two or more regular rates of pay
+The employer must record the dates, times and regular rate for each overtime hour worked, if the employee:
+- has two or more regular pay rates, and
+- in a work week, performed work for the employer exceeding the overtime threshold
+These records must be kept for three years.
+### Written agreements to work excess hours or average overtime pay
+The employer must retain copies of every agreement made with an employee to work excess hours or to average overtime pay for three years after the last day on which work was performed under the agreement.
+### Information contained in an employee's wage statement
+This must be kept for three years after the information was given to the employee.
+## Tips sharing policy
+Effective June 21, 2024 an employer must keep a copy of every policy about the employer, or a director or shareholder of the employer, participating in a tip pooling arrangement. Each policy must be kept for three years after the policy is no longer in effect.
+## Vacation, public holidays and leaves
+### Vacation time records
+The employer must keep records of:
+- the vacation time earned since the date of hire but not taken before the start of the vacation entitlement year
+- the vacation time earned during the vacation entitlement year (or stub period)
+- the vacation time taken (if any) during the vacation entitlement year (or stub period)
+- the amount of vacation time earned since the date of hire but not taken as of the end of the vacation entitlement year (or stub period)
+The employer must make these records by whichever is later:
+- seven days after the start of the next vacation entitlement year (or first vacation entitlement year if the records relate to a stub period)
+- the first payday after the next vacation entitlement year ends (or first vacation entitlement year if the records relate to a stub period)
+Generally, this information must be kept for five years after the record of vacation time was made.
+### Vacation pay records
+The employer must keep records of the vacation pay earned and paid to the employee during the vacation entitlement year (or stub period, if any) and how that vacation pay was calculated.
+The employer must make these records by whichever is later:
+- seven days after the start of the next vacation entitlement year (or first vacation entitlement year if the records relate to a stub period)
+- the first payday after the next vacation entitlement year ends (or first vacation entitlement year if the records relate to a stub period)
+Generally, this information must be kept for five years after the record of vacation pay was made.
+### Substituted day off for public holiday
+If a day is substituted for a public holiday, the employer must provide the employee with a written statement containing:
+- the public holiday which is being substituted
+- the date of the substituted day
+- the date on which the statement is provided to the employee
+The employer must retain a record of the information contained on the statement for three years.
+### Information related to leaves
+An employer must keep, or arrange for some other person to keep, all notices, certificates, correspondence and other documents given to, or produced by, the employer that relate to an employee taking a leave. This information must be kept for three years after the day on which the leave expired.
+This includes all the documents relating to an employee’s:
+- pregnancy leave
+- parental leave
+- sick leave
+- long-term illness leave
+- family responsibility leave
+- bereavement leave
+- declared emergency leave
+- infectious disease emergency leave
+- family caregiver leave
+- family medical leave
+- critical illness leave
+- organ donor leave
+- reservist leave
+- domestic or sexual violence leave
+- child death leave
+- crime-related child disappearance leave
+- job seeking leave
+## Policies on disconnecting from work and electronic monitoring
+Employers must retain copies of every written policy on disconnecting from work and every written policy on electronic monitoring for three years after the policy is no longer in effect.
+## Extended lay-off agreements
+Employers must retain copies of every agreement for an extended lay-off made under the ESA for three years after the approval date of the extended lay-off expires.
+## Homeworker register
+Employers who employ “homeworkers” are also required to keep a register containing the name, address and the homeworker's rate of pay. This must be kept until three years after the homeworker stopped being employed by the employer.
+## Publicly advertised job postings
+Employers must retain or arrange for some other person to retain:
+- copies of every publicly advertised job posting and any associated application form, for three years after access to the posting by the general public is removed, and
+- copies of all information required to be provided to an applicant interviewed for a publicly advertised job posting, for three years after the day the information was provided to the applicant
+## Temporary help agencies and clients
+In addition to complying with the general record keeping obligations discussed in this chapter, a temporary help agency must also:
+- record the number of hours an assignment employee worked for each client in each day and each week
+- retain a copy of any written notice provided to an assignment employee about the termination of an assignment
+The client(s) of a temporary help agency must:
+- record the name of each assignment employee assigned to perform work for the client
+- record the number of hours each assignment employee worked for them in each day and each week
+The temporary help agency and its client(s) must retain, or arrange for someone else to retain, those records for three years after the day or week to which the information relates.
+## Recruiters
+A recruiter is any person who, for a fee, finds or attempts to find, employment in Ontario for prospective employees, or finds, or attempts to find, employees for prospective employers in Ontario. (There are certain exclusions from the definition of recruiter – see the Licensing – Temporary Help Agencies and Recruiters chapter of this guide or O. Reg. 99/23: Licensing - Temporary Help Agencies and Recruiters for details.)
+Recruiters are required to record:
+- the name of each prospective employee who uses the recruiter to find or attempt to find employment
+- the name and address of each employer or prospective employer who has engaged or used the services of the recruiter
+The recruiter must keep, or arrange for someone else to keep, those records for three years after the recruiter stops providing services to the prospective employee, employer or prospective employer.
+## Persons who operate job posting platforms
+A person who operates a job posting platform is required to retain, or arrange for some other person to retain, copies of every written policy on fraudulent publicly advertised job postings for three years after the policy stops being in effect.

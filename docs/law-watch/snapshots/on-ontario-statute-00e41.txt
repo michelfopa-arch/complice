@@ -1,4 +1,5 @@
-statute/00e41 | current | from 2026-01-01 | Employment Standards Act, 2000, S.O. 2000, c. 41
+statute/00e41 | current | from 2026-12-10 | Employment Standards Act, 2000, S.O. 2000, c. 41
+statute/00e41/v84 | historical | from 2026-01-01 to 2026-12-09 | Employment Standards Act, 2000, S.O. 2000, c. 41
 statute/00e41/v83 | historical | from 2025-11-27 to 2025-12-31 | Employment Standards Act, 2000, S.O. 2000, c. 41
 statute/00e41/v82 | historical | from 2025-06-19 to 2025-11-26 | Employment Standards Act, 2000, S.O. 2000, c. 41
 statute/00e41/v81 | historical | from 2024-12-19 to 2025-06-18 | Employment Standards Act, 2000, S.O. 2000, c. 41

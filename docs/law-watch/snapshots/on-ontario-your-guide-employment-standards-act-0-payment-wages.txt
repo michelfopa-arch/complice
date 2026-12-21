@@ -1,0 +1,74 @@
+Print all
+# Payment of wages
+Tell us what you think about the information on this page and how you’re using it. Take our survey.
+## Overview
+Employers must establish a regular pay period and a regular pay day for employees.
+An employer has to pay all the wages earned in each pay period, other than vacation pay that is accruing, no later than the employee’s regular pay day for the period.
+Some employees earn commissions or “bonuses” based on sales made in a pay period. In these situations, the employment contract or the practice of the employer often provide that the commission or bonus is not “due and owing” or “earned” until some future event has occurred. For example, this could be when goods or services have been delivered to the customer and full payment has been received. In such cases, the commission or bonus is not “earned” in the pay period in which the sales are actually made. Instead, in accordance with the employer’s accepted or agreed-on practice, it is “earned” and paid at a later date.
+There are special rules about when employees must be paid their vacation pay. Refer to “When to pay vacation pay” for more information.
+Use the Employment Standards Self-Service Tool to check compliance with rules on payment of wages and other employment standards entitlements.
+## How wages (including vacation pay) are paid
+An employer may pay wages, including vacation pay, by either:
+- cash
+- cheque
+- direct deposit, which includes Interac e-Transfer, into the employee's account at a bank or other financial institution
+The employer can decide which of the permitted payment methods to use. Depending on the payment method, specific criteria must be met.
+If payment is by cash or cheque, the employee must be paid the wages at the workplace or at some other place agreed to electronically or in writing by the employee.
+If the wages are paid by direct deposit:
+- Effective June 21, 2024, the account must be selected by the employee. This means the employee must decide which account to use. The employer cannot require an employee to use an account at a financial institution the employee did not choose.
+- The account must be in the employee’s name.
+- Nobody other than the employee can have access to the account, unless the employee has authorized it.
+Whether a method of payment is “direct deposit” will depend on the circumstances.
+For payments that are to be made after June 20, 2024, an employee has the right to select the account where their wages are to be deposited. If an employer previously restricted an employee’s account selection — for example, by requiring them to use an account at a particular financial institution — it is the employer’s responsibility to confirm the employee’s selection of their desired account before they make the next payment after June 20, 2024. An employee can also notify their employer that they want their wages deposited to a different account and, when that happens, the employer must make the change.
+## When employment ends
+If an employee’s employment ends, the employer must pay their outstanding wages, including vacation pay (plus any payments due to the employee because the employment has ended – see “Termination of employment” and “Severance pay”) no later than:
+- seven days after the employment ends;
+or
+- on what would ordinarily have been the employee’s next regular pay day;
+- whichever is later.
+## Wage statements
+On or before an employee’s pay day, the employer must provide the employee with a wage statement that sets out:
+- the pay period for which the wages are being paid;
+- the wage rate, if there is one;
+- the gross amount of wages and – unless the employee is given the information in some other manner (such as in an employment contract) – how the gross wages were calculated;
+- the amount and purpose of each deduction;
+- any amounts that were paid in respect of room or board;
+- the net amount of wages.
+The wage statement must be:
+- in writing;
+or
+- provided by e-mail if the employee has access to some means of making a paper copy.
+The employee must be able to keep this information separate from their cheque.
+## Special statements regarding vacation pay
+Employees may request (in writing) a statement containing the information in the employer’s vacation records. The employer is required to provide the information no later than:
+- seven days after the request,
+or
+- the first pay day after the employee makes the request,
+- whichever is later, but subject to the following:
+- If the employee asks for information concerning the current stub period or vacation entitlement year, the employer is required to provide the information no later than:
+- seven days after the stub period or vacation entitlement year ends,
+or
+- the first pay day after the stub period or vacation entitlement year ends, whichever is later.
+The employer is required to provide the information with respect to each stub year or vacation entitlement year only once.
+If the employee has agreed that vacation pay will be paid on each pay cheque as it is earned, the employer does not need to keep records and provide statements about vacation pay as discussed above. Instead, the employer must report the vacation pay that is being paid separately from the amount of other wages on each wage statement, or provide a separate statement setting out the vacation pay that is being paid. The employer must also keep a record of that information.
+## Deductions from wages
+Only three kinds of deductions can be made from an employee’s wages:
+### 1. Statutory deductions
+Certain statutes require an employer to withhold or make deductions from an employee’s wages. For example, employers are required to make deductions for income taxes, employment insurance premiums and Canada Pension Plan contributions.
+An employer is not permitted to deduct more than the applicable statute allows and cannot make deductions if the money is not remitted to the proper authority.
+### 2. Court orders
+A court order may indicate that an employee owes money either to the employer or to someone else other than their employer, and that the employer can make a deduction from the employee’s wages to pay what is owed.
+The court order must specifically state that the employer may make a deduction from the employee’s wages in order for the employer to make the deduction.
+If an employee owes money to someone other than their employer, a court order may direct an employer to make a deduction from an employee’s wages and send the money to the court clerk or other official, to be paid in turn to a third party. The employer is not allowed to make this deduction if the money is not sent to the court clerk or other official specified in the order.
+The Wages Act limits how much the employer is allowed to deduct at any one time.
+### 3. Written authorization
+An employer may also deduct money from an employee’s wages if the employee has signed a written statement authorizing the deduction. This is called a "written authorization."
+An employee’s written authorization must state that the employer may make a deduction from their wages. The authorization must also:
+- specify the amount of money to be deducted;
+or
+- provide a method of calculating the specific amount of money to be deducted.
+An employee’s oral authorization or a general statement (“blanket authorization”) that an employee owes money to the employer under certain circumstances is not sufficient to allow a deduction from wages.
+Even with a signed authorization, an employer cannot make a deduction from wages if:
+- the purpose is to cover a loss due to “faulty work.” For example, “faulty work” could be a mistake in a credit card transaction, work that is spoiled or rejected, or a situation where tools are broken or employer vehicles damaged while on employer business;
+or
+- the employer has a cash shortage or has had property lost or stolen when an employee did not have sole access and total control over the cash or property that is lost or stolen. This includes circumstances where a customer leaves an establishment without paying (e.g. “dine and dash” and “gas and dash”). A deduction can only be made when the employee was the only one to have access to the cash or property, and has provided a written authorization to the employer to make the deduction.

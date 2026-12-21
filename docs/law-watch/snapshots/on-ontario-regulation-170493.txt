@@ -1,0 +1,6 @@
+regulation/170493 | current | from 2025-01-01 | FOOD PREMISES
+regulation/170493/v5 | historical | from 2024-12-06 to 2024-12-31 | FOOD PREMISES
+regulation/170493/v4 | historical | from 2020-01-01 to 2024-12-05 | FOOD PREMISES
+regulation/170493/v3 | historical | from 2019-12-23 to 2019-12-31 | FOOD PREMISES
+regulation/170493/v2 | historical | from 2018-07-01 to 2019-12-22 | FOOD PREMISES
+regulation/170493/v1 | historical | from 2017-12-15 to 2018-06-30 | FOOD PREMISES

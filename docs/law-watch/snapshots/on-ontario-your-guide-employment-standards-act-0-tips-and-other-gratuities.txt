@@ -1,0 +1,98 @@
+Print all
+# Tips or other gratuities
+Tell us what you think about the information on this page and how you’re using it. Take our survey.
+## Overview
+An employer generally cannot withhold, make deductions from, or make an employee return their tips or other gratuities, except as permitted by the Employment Standards Act, 2000 (ESA).
+### What is a tip or other gratuity
+A “tip or other gratuity” is:
+- a payment voluntarily made or left by a customer to an employee
+- a payment voluntarily made by a customer to the employer for employees
+- a payment of a service or similar charge imposed by the employer,
+where a reasonable person would believe that the payment would be kept by an employee or shared among employees
+Whether a payment or service charge is a tip or other gratuity will depend on the circumstances.
+Examples of tips or other gratuities include:
+- money left on a table for a server
+- a tip added to a credit card or debit card payment for an employee
+- gratuity or service charges imposed by banquet halls or other establishments
+### What is not a tip or other gratuity
+The definition of a “tip or other gratuity” excludes a portion of a credit card processing fee charged to the employer by a credit card company for processing a credit card payment made by a customer.
+The excluded portion is the greater of:
+- the amount of the tip or other gratuity multiplied by the per cent charged by the credit card company for processing the payment and
+- the amount of the tip or other gratuity multiplied by 1.5%
+The above exclusion applies to credit card processing fees only. Employers are not permitted to deduct or withhold from an employee's tips or other gratuities any amounts representing debit card processing fees or any other type of processing fee.
+#### Tips or gratuities are not wages
+Tips or other gratuities are not considered wages for the purposes of the ESA. They are not included when calculating:
+- minimum wage
+- termination pay
+- severance pay
+- vacation pay
+- public holiday pay
+- the regular rate used for calculating overtime pay
+## The right to keep tips or other gratuities
+An employer is prohibited from withholding, making deductions from, or making an employee return their tips or other gratuities unless permitted under the ESA. For example, they cannot deduct for things, such as:
+- spillage
+- breakage
+- losses
+- damage
+If an employer is found to have violated the prohibition against taking an employee’s tips or other gratuities, the amount wrongfully kept will be considered a debt owing by the employer to the employee and is enforceable under the ESA as if it were wages owing to an employee.
+An employee’s ability under the ESA to keep tips or other gratuities, except in limited circumstances, is an employment standard. An employee cannot contract out of or waive this employment standard, even if the employee agrees to do so in writing or verbally.
+For example, an employee cannot agree to:
+- give the employer all of their tips or other gratuities in exchange for a higher rate of pay
+- waive the right to minimum wage in exchange for keeping all or a higher percentage of their tips
+- give the employer a certain percentage of their tips other than for a tip pool (for example, tipping out to “the house” to cover things like spillage, breakage, losses or damage, etc. is not allowed.)
+## Payment and redistribution of tips or other gratuities
+Employers can decide if tipping is allowed in their businesses. If tipping is not accepted, the employer should make it clear to the customers that tips or other gratuities will not be accepted by employees or the employer.
+### How tips or other gratuities must be paid
+Effective June 21, 2024, employers are required to pay tips or other gratuities by either:
+- cash
+- cheque
+- direct deposit, which includes Interac e-Transfer
+The employer can decide which of the permitted payment methods to use. Depending on the payment method, specific criteria must be met.
+If payment is by cash or cheque, the employee must be paid the tips or other gratuities at the workplace or at some other place agreed to in writing (including electronically) by the employee.
+If payment is made by direct deposit, the following requirements apply:
+- The account must be selected by the employee. This means the employee must decide which account to use. The employer cannot require an employee to use an account at a financial institution the employee did not choose.
+- The account must be in the employee’s name.
+- Nobody other than the employee can have access to the account unless the employee has authorized it.
+Whether a method of payment is “direct deposit” will depend on all the circumstances.
+For payments that are to be made after June 20, 2024, an employee has the right to select the account where their tips or other gratuities are to be deposited. If an employer previously restricted an employee’s account selection — for example, by requiring them to use an account at a particular financial institution — it is the employer’s responsibility to confirm the employee’s selection of their desired account before they make the next payment after June 20, 2024. An employee can also notify their employer that they want their tips or other gratuities deposited to a different account and, when that happens, the employer must make the change.
+Note that the ESA does not prohibit an employer from using a third party to process or distribute payment of tips or other gratuities to employees, so long as the rules of the ESA are followed. An employer who uses a third party continues to be responsible for compliance with the ESA.
+### When tips or other gratuities should be distributed
+There is no requirement under the Employment Standards Act, 2000 (ESA) for employers to establish a regular period for distributing tips or other gratuities to employees. However, the failure of an employer to distribute tips or other gratuities within a reasonable time frame may constitute the withholding of those tips or other gratuities.
+Whether a delay in the distribution of tips or other gratuities to employees is reasonable will depend on the circumstances. For example, if an employee experiences a delay in accessing their tips, the length of the delay and the reason for the delay are relevant factors in determining whether there has been a withholding of tips or other gratuities.
+## Allowable deductions from tips or other gratuities
+Only three kinds of deductions can be made from an employee’s tips or other gratuities:
+### Statutory deductions
+Certain statutes may require an employer to withhold or make deductions from an employee’s tips or other gratuities. The most frequently encountered deductions authorized by statute include income taxes, employment insurance premiums and Canada Pension Plan contributions.
+An employer is not permitted to deduct more than the applicable statute allows and cannot make deductions if the money is not remitted to the proper authority (such as the Canada Revenue Agency).
+### Court orders
+A court order may indicate that an employee owes money to the employer or to someone else, and that the employer may make a deduction from the employee’s tips or other gratuities to pay what is owed.
+If an employee owes money to someone other than the employer, a court order may direct an employer to make a deduction from an employee’s tips or other gratuities and send the money to the court clerk or other official, to be paid in turn to a third party. The employer is not allowed to make this deduction if the money is not sent to the court clerk or other official specified in the order.
+### Pooling of tips or other gratuities
+An employer may withhold or make deductions from an employee’s tips or other gratuities if the amount collected will be redistributed among some, or all, of the employees at the workplace. This practice is commonly known as tip pooling.
+A tip pool is a collection of employees’ tips that is redistributed by the employer to some or all employees. Tip outs are payments from one employee to another employee, generally by way of contributions to a tip pool and usually according to a formula established by the employer. Examples would be an employer requiring a server to "tip out" a busser or kitchen staff 1% of tips the server received, or requiring a server to contribute the equivalent of 2% of sales to a tip pool. That money is then distributed among several staff members.
+#### Tip pooling example
+In a tip pooling scenario, an employer has three servers and their tip pool arrangement requires servers to contribute 5% of their sales into a tip pool to be distributed among bussers, bartenders and hostesses. Server 1 has $1,000 in sales during their shift and makes $150 in tips, their contribution to the tip pool (tip out) would be $50. Server 2 has $100 in sales on their shift and makes $20 in tips. Server 2’s contribution to the tip pool (tip out) would be $5. Server 3 has $500 in sales during their shift but receives $0 in tips. Server 3’s contribution to the tip pool (tip out) would be $0 because tip pooling amounts cannot come from any source other than tips. In this scenario, the tip pool amount that can be distributed among the bussers and hostesses would be $55.
+#### Tip pooling terms
+Employers can decide if there will be tip pooling terms in the workplace, including who will participate, and how it will be distributed. For example, the employer can determine:
+- how much each employee is entitled to—for example, whether the amount received is based on number of hours worked or the employee’s position
+- when and how the tip pool shares will be distributed to employees—for example, weekly or daily, in cash or direct deposit (which includes Interac e-Transfer)
+- how and when tip pooling terms should be changed or varied—for example, adding or removing employees to and from the tip pool, changing the percentage received by employees, or cancelling the tip pool, etc.
+Tip pool terms may be written or oral. Under the ESA, employers do not need the employees’ agreement to make deductions from their tips or other gratuities if the amount will be redistributed as part of a tip pool. Participating in a tip pool could be a condition of employment.
+It is important to note that the terms of a tip pool cannot be enforced under the ESA. Only an employee whose tips or other gratuities were withheld or deducted can have an order issued on their behalf under the ESA. Other employees who did not have tips taken or deducted by the employer but would have normally received a percentage of the tip pool cannot have an order issued for those amounts.
+### Managers’ and employers’ participation in tip pooling arrangements
+Managers are allowed to keep the tips and gratuities they receive themselves, and generally may participate in tip pooling arrangements if their employers’ policy permits them to do so.
+Employers are allowed to keep the tips or other gratuities that they receive themselves.
+An employer cannot share in a tip pool unless the following apply:
+- they are a sole proprietor, partner, director or shareholder in the business
+- they regularly perform to a substantial degree the same work as either:
+- some or all the employees who share in the redistribution
+- employees of other employers in the same industry who commonly receive or share tips or other gratuities
+## Policy about employer sharing in tips
+Effective June 21, 2024, where an employer has a policy with respect to the employer, or a director or shareholder of the employer, sharing in a tip pool, the employer is required to post a copy of its tips sharing policy in at least one clearly visible place in the workplace where it is likely to be seen by employees.
+The requirement to post a policy does not require an employer to establish a policy. It applies if an employer has a written policy in place or if an employer has an established practice of sharing in a tip pool that is applied consistently (even if it’s not written down). If the employer has an unwritten but established, consistently-applied practice in place, the requirement to post would necessitate the employer putting the policy in writing first.
+If the employer changes or updates its policy, a revised copy must be posted.
+The ESA does not specify the information that must appear in the policy, as long as the posted document is a true copy of the policy that is in place and clearly states that the employer or a director or shareholder of the employer shares in the tip pool.
+Effective June 21, 2024, employers must keep a copy of every tips sharing policy that is required to be posted for three years after the policy is no longer in effect.
+## Collective agreements
+If a collective agreement that came into force before June 10, 2016, contains a provision that addresses the treatment of tips or other gratuities, the provision of the collective agreement prevails, even if it conflicts with the ESA. If a collective agreement expires but the provision that addresses the treatment of tips or other gratuities remains in effect, it continues to prevail until the collective agreement is renewed or a new agreement is ratified.
+Collective agreements that come into effect or are renewed after June 10, 2016, must comply with the tips or other gratuities provisions in the ESA.

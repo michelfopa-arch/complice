@@ -1,4 +1,5 @@
-statute/90o01 | current | from 2025-11-27 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1
+statute/90o01 | current | from 2026-12-10 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1
+statute/90o01/v52 | historical | from 2025-11-27 to 2026-12-09 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1
 statute/90o01/v51 | historical | from 2025-07-01 to 2025-11-26 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1
 statute/90o01/v50 | historical | from 2025-01-01 to 2025-06-30 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1
 statute/90o01/v49 | historical | from 2024-12-19 to 2024-12-31 | Occupational Health and Safety Act, R.S.O. 1990, c. O.1

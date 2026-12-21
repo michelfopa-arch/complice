@@ -2,441 +2,1026 @@
   "sources": {
     "on-feed-elaws-recent-regulations": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-feed-elaws-recent-statutes": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-feed-ministry-of-labour-news": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-feed-regulatory-registry": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-feed-wsib-newsroom": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-files-ontario-mltsd-2-mltsd-prevention-poster-en-2020-07-22-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-files-ontario-moh-sfo-signs-pdfs-2020-moh-sfo-tobacco-and-electronic-cigarett": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-forms-mgcs-dataset-on00897": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-forms-mgcs-download-on00897e-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-2024-11-mlitsd-employment-standards-poster-en-2023-08-28-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-2024-12-mlitsd-info-about-how-and-ot-en-2024-12-12-pdf": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-accessibility-rules-businesses-and-non-profits": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-code-practice-address-workplace-harassment": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
-    "on-ontario-esaposter": {
+    "on-ontario-employment-standard-act-policy-and-interpretation-manual-part-ii-post": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-filing-workplace-health-and-safety-complaint": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-food-handler-training-and-certification": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-guide-health-and-safety-committees-and-representatives": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-guide-occupational-health-and-safety-act-part-vi-reprisals-employer-p": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-guide-occupational-health-and-safety-act-requirements-basic-awareness": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-maintaining-clean-washroom-facilities-workers": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-ministry-labour-immigration-training-skills-development": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-no-smoking-no-vaping-signs-businesses": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-posters-required-workplace": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-public-health-unit-locations": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-regulation-010285": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-regulation-010288": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-regulation-110191": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-regulation-130297": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-regulation-170493": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-regulation-240480": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-regulation-901101": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-regulation-r24476": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-statute-00e41": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-statute-90h07": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-statute-90l08": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-statute-90o01": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-statute-90p07": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-statute-97w16": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-understand-law-workplace-violence-and-harassment": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-workplace-harassment-investigations": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-bereavement-leave": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-family-responsibility-leave": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-filing-claim": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-your-guide-employment-standards-act-0-hours-work": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-mandatory-information-employees": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-mandatory-poster-and-informatio": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-minimum-wage": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-your-guide-employment-standards-act-0-overtime-pay": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-payment-wages": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-pregnancy-and-parental-leave": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-your-guide-employment-standards-act-0-public-holidays": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-record-keeping": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-reprisals": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-your-guide-employment-standards-act-0-requirements-related-publicly-a": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-severance-pay": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-sick-leave": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-termination-employment": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-ontario-your-guide-employment-standards-act-0-tips-and-other-gratuities": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-ontario-your-guide-employment-standards-act-0-vacation": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-written-policy-disconnecting-fr": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-ontario-your-guide-employment-standards-act-0-written-policy-electronic-monit": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-payequity-i-hire-in-ontario": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "on-wsib-2026-03-0082a-eng-1234poster202601-8-5x11-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
     "on-wsib-clearancefaqs": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-wsib-firstaid": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
+    },
+    "on-wsib-health-and-safety-sign-business-safety-portal": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "on-wsib-injuryposter": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "on-wsib-operational-policy-manual-clearance-certificate": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-wsib-operational-policy-manual-clearance-certificate-construction": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "on-wsib-premiums-and-payment-clearances": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
-    "on-wsib-registration-and-coverage-registration-faqs": {
+    "on-wsib-registration-and-coverage-questions-and-answers-registration": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-cai-information-entreprises-privees-incidents-confidentialite-mesures-securit": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "qc-cdn-contenu-quebec-modernisation-07-ligne-temps-charte-napperon-pdf": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-accidents-maladies-maladie-accident-non-lie-au-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-adoption-naissance-conge-maternite": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-adoption-naissance-conge-parental": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-adoption-naissance-conge-paternite": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-communiques-nouveau-reglement-prevention": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-conditions-travail": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-conformite-paiement-cotisation-due-autre-employeur": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conformite-services-verification-conformite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conges-jours-feries": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-conges-vacances-annuelles": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-declaration-salaires-declaration-salaires-en-retard": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-declaration-salaires-obligation-declarer-salaires": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-declaration-salaires-production-transmission": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-ii-hours-work-section-52-5901-section-55": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-ii-recourse-against-psychological-section-1237": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-division-ix-effect-labour-standards-section-93-97-section-93": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-791": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-division-v01-absences-owing-sickness-organ-or-section-792": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-division-vi-notice-termination-employment-or-section-82": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-division-vi-notice-termination-employment-or-section-821": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-division-vi-notice-termination-employment-or-section-83": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-documents-affichage-10-49-0-docx": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-documents-dc-100-543-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-documents-dc200-989web-pdf": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-documents-dc900-801web-1-pdf": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-documents-etablissements-19-travailleurs-ou-moins-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-etablissements-20-travailleurs-plus-0-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-documents-feuillet-conformite-employeur-pdf": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-documents-guide-declaration-salaires-2026-pdf": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-documents-modele-politique-harcelement-docx": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-documents-penalites-et-interets-0-pdf": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-droit-refus-droit-refuser-faire-heures-supplementaires": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
-    "qc-cnesst-droits-obligations-employeurs": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+    "qc-cnesst-droits-obligations-pour-tous-en-matiere-travail-droits-obligations-emp": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-droits-obligations-travailleuses-travailleurs": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-employeurs-accueil-integration-personnel": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-employeurs-demarche-lemployeur-lors-dun-accident-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-employeurs-inscription-cnesst": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-entrevues-declaration-employeur-equite-salariale": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-equite-salariale-votre-droit-lequite-salariale": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
-    "qc-cnesst-faire-un-programme-prevention-programme-prevention": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+    "qc-cnesst-evaluation-maintien-afficher-resultats-evaluation-maintien": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-exercice-initial-resultats-entreprises-10-49-travailleurs": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-faire-plan-action-plan-action": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-faire-programme-prevention-programme-prevention-etablissement": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-fin-demploi-avis-cessation-demploi-indemnite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-cnesst-formulaires-publications-etablissements-19-travailleurs-moins": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-formulaires-publications-modele-politique-en-matiere-harcelement": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-cnesst-harcelement-au-travail-politique-prevention-prise-en-charge-harcelemen": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-horaire-travail-etalement-heures-travail": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-horaire-travail-presence-au-travail-pauses-repos-hebdomadaire": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-labour-standards-complaints-complaint-concerning-prohibited-practice": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-lies-famille-deces": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-lies-famille-obligations-parentales-familiales": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-liste-informations-prevention-violence-caractere-sexuel-en-milieu-trav": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-mecanismes-participation-agent-liaison-sante-securite": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
-    "qc-cnesst-node-3196": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+    "qc-cnesst-mesures-specifiques-etablissements-mecanismes-prevention-participation": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-montants-declarer-distinction-entre-travailleur-travailleur-autonome": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-montants-declarer-explications-sur-lignes-remplir": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-montants-declarer-travailleurs-autonomes-consideres-comme": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-paye-paye-bulletin-paye": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-plaintes-en-normes-travail-plainte-pour-congediement-sans-une-cause-ju": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-cnesst-plaintes-en-normes-travail-plainte-pour-harcelement-psychologique-sexu": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-politique-prevention-prise-en-charge-harcelement-aide-redaction-politi": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-publications-registre-accidents-incidents-et-premiers-secours-pdf": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-cnesst-regimeinterimaire": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-cnesst-salaire-heures-supplementaires": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-cnesst-salaire-salaire-minimum": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-cnesst-secourisme-materiel-premiers-secours": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-cnesst-wages-wages-employees-receiving-tips": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-cpmt-publications-guidep-formation-admissible-fdrcm-pdf": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-educaloi-actualites-juridiques-droits-linguistiques-de-nouvelles-regles-pour": {
       "ok": false,
-      "status": 404,
-      "error": "HTTP 404",
-      "failingSince": "2026-12-14",
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": "2026-12-14",
+      "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-salaire-pourboires-convention-partage": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": null,
       "lastChanged": null
     },
-    "qc-feed-cnesst-communiques": {
+    "qc-cnesst-salaire-salaire-minimum": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": "2026-12-14",
+      "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-secourisme-en-milieu-travail-formation-secourisme-en-milieu-travail": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-secourisme-en-milieu-travail-materiel-premiers-secours": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-i-salaire-art-391-511-article-46": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-i-salaire-art-391-511-article-49": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-v-repos-art-78-79-article-78": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-v-repos-art-78-79-article-79": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-vii-diverses-autres-normes-travail-art-85-article-85": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-section-vii-diverses-autres-normes-travail-art-85-article-851": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-statuts-particuliers-proches-aidants": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-termination-employment-collective-dismissal": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-travaux-equite-salariale-declaration-employeur-en-matiere-equite-salar": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cnesst-wages-wages-employees-receiving-tips": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": "2026-12-14",
+      "lastChanged": "2026-12-14"
+    },
+    "qc-cnesst-working-conditions": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-cpmt-publications-guidep-formation-admissible-fdrcm-pdf": {
       "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-14"
+    },
+    "qc-feed-cnesst-communiques": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-feed-gazette-officielle-partie-2": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "qc-feed-legisquebec-mises-a-jour": {
       "ok": false,
@@ -454,11 +1039,43 @@
       "lastOk": null,
       "lastChanged": null
     },
+    "qc-legisquebec-lc-b-1": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-lc-c-1-1": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-legisquebec-lc-c-11": {
       "ok": false,
       "status": 403,
       "error": "HTTP 403",
       "failingSince": "2026-12-14",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-lc-c-27": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-lc-ccq-1991": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": null,
       "lastChanged": null
     },
@@ -478,11 +1095,35 @@
       "lastOk": null,
       "lastChanged": null
     },
+    "qc-legisquebec-lc-f-1-1": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-lc-l-6-2": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-legisquebec-lc-n-1-1": {
       "ok": false,
       "status": 403,
       "error": "HTTP 403",
       "failingSince": "2026-12-14",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-lc-n-3": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": null,
       "lastChanged": null
     },
@@ -510,66 +1151,228 @@
       "lastOk": null,
       "lastChanged": null
     },
+    "qc-legisquebec-rc-p-29-r-1": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-legisquebec-rc-s-2-1-r-8-3": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-oqlf-entreprises-plus-demarche-html": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-publications-msss-2019-19-534-03w-pdf": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-publications-msss-sujets-loi-concernant-la-lutte-contre-le-tabagisme": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-publicationsduquebec-2024-2024c4a-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-publicationsduquebec-2026a-108144-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-assurance-parentale-informations-demande-conge": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-assurance-parentale-remuneration": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-autres-exigences-attestation-revenu-quebec": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "qc-quebec-details-demarche-de-francisation-les-entreprises-employant-de-25-a-49": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-quebec-details-hausse-du-salaire-minimum-des-aujourdhui-le-taux-general-du-sa": {
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-quebec-details-le-taux-general-du-salaire-minimum-passera-a-1660-lheure-le-1e": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-quebec-details-loi-modernisant-le-regime-de-sante-et-de-securite-du-travail-u": {
-      "ok": true,
+      "ok": false,
+      "status": 200,
+      "error": "almost no text extracted (0 characters): blocked or layout changed",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-quebec-exercer-droits-langue-francaise-obligations": {
       "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-gestionnaire-etab": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-manipulateur-alim": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-formation-obligatoire-hygiene-salubrite-alimentaires-types-formation-i": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-mandatory-food-hygiene-safety-training-recognition-equivalents": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
+    },
+    "qc-quebec-permis-alimentaires-permis-restauration-vente-detail": {
+      "ok": true,
+      "lastOk": "2026-12-21",
+      "lastChanged": "2026-12-21"
     },
     "qc-quebec-systeme-quebecois-de-sante-et-de-services-sociaux-reduction-paperasse": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "qc-rbq-citizen-check-a-contractors-licence": {
       "ok": true,
-      "lastOk": "2026-12-14",
+      "lastOk": "2026-12-21",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-calcul-des-retenues-et-des-cotisations-fonds-de-developpement-et": {
-      "ok": true,
-      "lastOk": "2026-12-14",
-      "lastChanged": "2026-12-14"
-    },
-    "qc-revenuquebec-calculer-les-retenues-a-la-source-et-vos-cotisations-demployeur": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
     "qc-revenuquebec-contrats-autorisation-et-permis-necessitant-lattestation-contrat": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-revenuquebec-demandes-du-particulier-pouvant-modifier-sa-retenue-dimpot-decla": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-revenuquebec-mesures-particulieres-attestation-de-revenu-quebec": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-revenuquebec-outils-webras-calculer-les-retenues-a-la-source": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     },
     "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-embauche-dun-e": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
     },
+    "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-employeur-prin": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
     "qc-revenuquebec-retenues-a-la-source-et-cotisations-de-lemployeur-inscription-au": {
-      "ok": true,
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
       "lastOk": "2026-12-14",
       "lastChanged": "2026-12-14"
+    },
+    "qc-revenuquebec-sector-specific-measures-attestation-de-revenu-quebec": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-revenuquebec-verser-les-retenues-a-la-source-et-vos-cotisations-demployeur-fr": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
+    },
+    "qc-revenuquebec-verser-les-retenues-a-la-source-et-vos-cotisations-demployeur-re": {
+      "ok": false,
+      "status": 403,
+      "error": "HTTP 403",
+      "failingSince": "2026-12-21",
+      "lastOk": null,
+      "lastChanged": null
     }
   },
-  "lastRun": "2026-12-14"
+  "lastRun": "2026-12-21"
 }

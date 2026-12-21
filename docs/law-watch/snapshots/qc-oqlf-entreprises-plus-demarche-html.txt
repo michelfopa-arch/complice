@@ -1,18 +1,137 @@
+Aller directement au contenu
 Office québécois de la langue française
-Commission de toponymie
-# Interruption de l’accès au site Web
-Veuillez réessayer plus tard.
-L’Office québécois de la langue française est désolé des inconvénients que cette situation pourrait occasionner.
-La Commission de toponymie est désolée des inconvénients que cette situation pourrait occasionner.
-Merci de votre compréhension!
-document.addEventListener("DOMContentLoaded", function() {
-var domaineActuel = window.location.hostname;
-if (domaineActuel.indexOf('oqlf.gouv.qc.ca') > -1) {
-document.getElementById('lien_oqlf').style.display = 'block';
-document.getElementById('txt_oqlf').style.display = 'block';
-} else {
-document.getElementById('lien_topo').style.display = 'block';
-document.getElementById('txt_topo').style.display = 'block';
-}
-});
-</script
+Nous joindre
+Vitrine linguistique
+# Entreprises
+Les entreprises qui emploient au Québec 25 personnes ou plus durant une période de 6 mois ont l’obligation de s’inscrire à l’Office québécois de la langue française afin d’entamer une démarche de francisation. Celles qui ne sont pas encore inscrites doivent le faire via le Portail OQLF. Notez que la création d’un compte sur le Portail OQLF n’est pas possible pour une entreprise déjà inscrite à l’Office ou ayant déjà un certificat de francisation.
+#### Accéder au Portail OQLF pour entreprendre une démarche de francisation
+#### Règlement sur la langue du commerce et des affaires
+#### Balado
+## Obligations des entreprises
+Toutes les entreprises ont des obligations en ce qui concerne la langue du travail ainsi que la langue du commerce et des affaires. Elles ont notamment l’obligation de respecter le droit fondamental des travailleurs et travailleuses d’exercer leurs activités en français. Elles sont aussi tenues de respecter le droit des consommateurs et consommatrices de biens et de services d’être informés et servis en français.
+### Démarche de francisation des entreprises employant 25 personnes ou plus
+Afficher tout le contenu
+Analyse de la situation linguistique
++
+Dans les trois mois suivant la date de délivrance de l’attestation d’inscription, l’entreprise évalue la situation de l’utilisation du français dans le cadre de son fonctionnement général ainsi que dans ses communications internes et externes, et elle transmet les renseignements pertinents à l’Office (Charte de la langue française, articles 136 et 139).
+##### Évaluation de la généralisation de l’utilisation du français
+Si, après avoir examiné l’analyse de la situation linguistique de l’entreprise, l’Office estime que l’utilisation du français est généralisée à tous les niveaux de celle-ci, il lui délivre un certificat de francisation. L’entreprise devra ensuite assurer la permanence de l’utilisation du français. Si, au contraire, l’Office estime que l’utilisation du français n’est pas généralisée dans l’entreprise, il l’avise qu’elle doit élaborer et adopter un programme de francisation (Charte de la langue française, article 140).
+Programme de francisation
+(si nécessaire, selon la situation de l’entreprise)
++
+#### Demande d’élaboration d’un programme de francisation
+L’Office demande à l’entreprise de lui soumettre un programme de francisation portant sur les éléments qui doivent être corrigés (Charte de la langue française, articles 140, 141 et 142). Ce programme doit avoir pour but la généralisation de l’utilisation du français au sein de l’entreprise.
+L’application d’un programme de francisation dans certains sièges sociaux et centres de recherche peut faire l’objet d’une entente particulière (PDF, 306 Ko) avec l’Office, qui est valable pour une période d’au plus cinq ans et qui est renouvelable. Les sièges sociaux et les centres de recherche admissibles à une telle entente peuvent utiliser une autre langue que le français comme langue de fonctionnement dans le cadre des activités visées par l’entente.
+#### Transmission du programme de francisation à l’Office
+L’entreprise élabore un programme de francisation et le soumet à l’approbation de l’Office dans les trois mois suivant la date de réception de la demande d’élaboration d’un programme (Charte de la langue française, article 140). Dans les entreprises qui emploient 100 personnes ou plus, c’est le comité de francisation qui voit à l’élaboration du programme.
+Un formulaire de programme de francisation est prévu à cette fin. Pour de plus amples renseignements sur le formulaire, veuillez contacter le conseiller ou la conseillère en francisation responsable du dossier de votre entreprise.
+#### Approbation du programme de francisation
+Après un examen du programme de francisation qui lui est soumis par l’entreprise, l’Office évalue si la mise en œuvre de celui-ci permettra à l’entreprise d’atteindre les objectifs prévus par la Charte de la langue française. Si c’est le cas, l’Office approuve le programme de l’entreprise, à qui il délivre une attestation d’application de programme (Charte de la langue française, articles 140 et 143).
+#### Application du programme de francisation
+L’entreprise met en œuvre les mesures du programme de francisation conformément à l’échéancier prévu. Tous les 12 mois, elle fait le point sur les progrès réalisés et remet à l’Office un rapport sur la mise en œuvre de son programme (Charte de la langue française, article 143). Dans les entreprises employant 100 personnes ou plus, c’est le comité de francisation qui voit à la rédaction du rapport de mise en œuvre.
+Un formulaire de rapport de mise en œuvre est prévu à cette fin. Pour de plus amples renseignements sur ce formulaire, veuillez contacter le conseiller ou la conseillère en francisation responsable du dossier de votre entreprise.
+L’entreprise doit diffuser son programme et les rapports sur sa mise en œuvre auprès de son personnel.
+L’entreprise qui prévoit qu’elle n’aura pas terminé la mise en œuvre de son programme de francisation dans le délai prévu peut demander la prolongation de celui-ci à l’Office. La demande doit être transmise à l’Office au plus tard trois mois avant l’expiration de l’échéance du programme (Charte de la langue française, article 144.1).
+Délivrance du certificat de francisation
++
+L’Office délivre un certificat de francisation à l’entreprise lorsqu’il estime que l’utilisation du français y est généralisée à tous les niveaux. Le certificat peut être délivré sans que l’application d’un programme soit nécessaire ou à la suite de l’application d’un programme (Charte de la langue française, article 140).
+Obtention d’une subvention ou d’un contrat public
++
+L’entreprise employant 25 personnes ou plus qui souhaite obtenir une subvention, participer à un appel d’offres public ou conclure un contrat avec un organisme de l’Administration doit joindre à sa demande ou à sa soumission une attestation d’inscription à l’Office, un certificat de francisation ou un autre document valide de l’Office qui confirme qu’elle est conforme au processus de francisation. L’entreprise peut être jugée conforme au processus de francisation, même si elle n’a pas encore obtenu son certificat de francisation. Il est ainsi possible pour une entreprise qui n’a pas encore été certifiée de recevoir une subvention, de participer à un appel d’offres public ou de conclure un contrat avec un organisme de l’Administration si elle détient une attestation d’inscription ou un autre document valide de l’Office confirmant sa conformité.
+Pour en savoir plus sur cette obligation, consultez le document d’information utilisé par les organismes de l’Administration : Conformité des entreprises au processus de francisation : vérification avant l’attribution d’un contrat ou d’une subvention (PDF, 220 Ko).
+L’entreprise employant moins de 25 personnes, quant à elle, n’a pas à fournir de preuve de conformité, car elle n’a pas l’obligation d’entreprendre une démarche de francisation (Charte de la langue française, article 139). Celle-ci doit toutefois indiquer le nombre de personnes qu’elle emploie dans le formulaire ou dans une lettre qu’elle joint à son offre de service ou à sa demande de subvention.
+#### Compléments d’information
+- Comité de francisation (entreprises employant 100 personnes ou plus)
+- Permanence de la francisation
+- Aide-mémoire Désignation des membres représentant les travailleurs et travailleuses au sein du comité de francisation (PDF, 395 Ko)
+- Aide-mémoire Processus de francisation des entreprises (PDF, 623 Ko)
+- Guide Les ententes particulières (PDF, 287 Ko)
+#### Formulaires
+##### Analyse de la situation linguistique
+- Formulaire pour les entreprises de moins de 100 employés (Word, 88 Ko)
+- Formulaire pour les entreprises de 100 employés et plus (Word, 106 Ko)
+##### Rapport triennal sur l’évolution de l’utilisation du français
+- Formulaire pour les entreprises de moins de 100 employés (Word, 96 Ko)
+- Formulaire pour les entreprises de 100 employés et plus (Word, 117 Ko)
+##### Autres formulaires
+- Composition du comité de francisation (Word, 71 Ko)
+- Situation linguistique des technologies de l’information (Word, 56 Ko)
+- Demande d’entente particulière – Nouvelle demande ou réexamen d’une entente (Word, 135 Ko)
+### Langue du travail, du commerce et des affaires du Québec
+Consultez les rubriques ci-dessous pour en apprendre plus sur les différentes obligations linguistiques des entreprises.
+- Association de salariés et de salariées
+- Congédiement ou rétrogradation
+- Conventions collectives
+- Formation
+- Formulaires de demande d’emploi
+- Langue de service
+- Médiation
+- Mesures disciplinaires
+- Nullité des actes juridiques
+- Outils de travail, machines et équipements
+- Publication d’une offre d’emploi
+- Réunions de travail
+- Technologies de l’information (logiciels)
+#### Règlement sur la langue du commerce et des affaires
+La Loi sur la langue officielle et commune du Québec, le français a entraîné de nouvelles obligations pour les entreprises. Ces obligations sont entrées en vigueur le 1er juin 2025.
+Le Règlement modifiant principalement le Règlement sur la langue du commerce et des affaires, publié le 26 juin 2024, fournit notamment des précisions sur l’affichage des marques de commerce, sur l’affichage des noms d’entreprises ainsi que sur les marques de commerce figurant sur les produits. Le Règlement apporte également des clarifications au sujet des règles en vigueur depuis le 1er juin 2023 concernant les contrats d’adhésion. Il entraîne des changements qui touchent principalement aux éléments suivants :
+- Affichage des marques de commerce et des noms d’entreprises
+- Marques de commerce sur les produits
+- Contrats d’adhésion
+### Guides et outils de l’Office sur l’utilisation du français dans les entreprises
+L’Office québécois de la langue française propose des outils d’information
+pour aider les entreprises à mieux comprendre leurs obligations à l’égard de la Charte de la
+langue française. Il offre également des conseils aux entreprises qui souhaitent employer un français de qualité dans leur affichage et dans leurs communications.
+- Balado Le français au travail : le bon réflexe
+- Conseils linguistiques pour les entreprises
+- Guide Bonnes pratiques linguistiques dans les entreprises (PDF, 4,8 Mo)
+- Guide Charte de la langue française : mythes et réalité (PDF, 594 Ko)
+- Guide La place du français dans les sites Web des collèges et des universités (PDF, 67 1Ko)
+- Guide Médias sociaux (PDF, 423 Ko)
+- Guide Votre aide-mémoire pour faire des affaires en français au Québec (PDF, 568 Ko)
+#### Politique linguistique
+- Modèle de politique linguistique (Word, 37 Ko)
+- Politique d’utilisation du français dans les technologies de l’information et des communications - version courte (Word, 31 Ko)
+- Politique d’utilisation du français dans les technologies de l’information et des communications - version longue (Word, 43 Ko)
+#### Exigence de la connaissance d’une autre langue que le français
+- Analyse des exigences linguistiques d’une entreprise (PDF, 1 158 Mo)
+- Aide-mémoire à l’intention des employeurs sur l’exigence relative à la connaissance d’une autre langue que le français (PDF, 261 Ko)
+## Listes
+Liste des
+entreprises certifiées par l’Office
+Liste des ententes particulières en vigueur
+Liste des entreprises
+non conformes au processus de francisation
+### Sondage de satisfaction
+&times;
+Bonjour
+Nous vous invitons à répondre à quelques questions pour nous faire connaître votre opinion au sujet de ce site.
+Non merci
+Je participe
+## LIENS RAPIDES
+### L’OFFICE
+- Accès à l’information
+- Programme Le français, au cœur de nos ambitions
+- Carrière
+- Déclaration de services aux citoyennes et aux citoyens
+### RESSOURCES LINGUISTIQUES
+- Formation en ligne sur la rédaction épicène
+- Lexiques et vocabulaires
+- Officialisation linguistique
+- Vitrine linguistique
+- Consultations linguistiques pour les médias : Immédi@t
+### PUBLICATIONS ET FORMULAIRES
+- Formulaires à l’intention des entreprises
+- Rapport annuel 2023-2024 (PDF, 1,8 Mo)
+- Données sociolinguistiques
+### AUTRES SITES
+- Commission de toponymie
+- Mérites du français
+### VOS DROITS ET OBLIGATIONS
+- Guide de l’examen de français (PDF, 1,4 Mo)
+- Dépôt d’une plainte ou d’une dénonciation
+### Suivez-nous
+- Plan du site
+- Politique de confidentialité
+- Accessibilité
+© Gouvernement du Québec, 2026

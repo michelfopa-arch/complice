@@ -1,0 +1,27 @@
+statute/90l08 | current | from 2024-12-04 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v26 | historical | from 2024-03-06 to 2024-12-03 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v25 | historical | from 2022-03-01 to 2024-03-05 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v24 | historical | from 2021-10-19 to 2022-02-28 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v23 | historical | from 2021-10-18 to 2021-10-18 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v22 | historical | from 2021-09-01 to 2021-10-17 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v21 | historical | from 2021-07-01 to 2021-08-31 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v20 | historical | from 2021-06-03 to 2021-06-30 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v19 | historical | from 2021-06-01 to 2021-06-02 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v18 | historical | from 2021-04-19 to 2021-05-31 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v17 | historical | from 2021-01-08 to 2021-04-18 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v16 | historical | from 2020-12-08 to 2021-01-07 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v15 | historical | from 2020-07-08 to 2020-12-07 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v14 | historical | from 2018-05-08 to 2020-07-07 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v13 | historical | from 2018-01-13 to 2018-05-07 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v12 | historical | from 2017-11-14 to 2018-01-12 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v11 | historical | from 2014-04-07 to 2017-11-13 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v10 | historical | from 2014-03-12 to 2014-04-06 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v9 | historical | from 2013-12-12 to 2014-03-11 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v8 | historical | from 2011-06-01 to 2013-12-11 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v7 | historical | from 2010-10-25 to 2011-05-31 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v6 | historical | from 2010-05-18 to 2010-10-24 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v5 | historical | from 2009-12-15 to 2010-05-17 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v4 | historical | from 2007-07-25 to 2009-12-14 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v3 | historical | from 2007-05-01 to 2007-07-24 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v2 | historical | from 2006-10-19 to 2007-04-30 | Law Society Act, R.S.O. 1990, c. L.8
+statute/90l08/v1 | historical | from 2002-11-26 to 2006-10-18 | Law Society Act, R.S.O. 1990, c. L.8
