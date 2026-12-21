@@ -158,9 +158,10 @@ else
     @if (Model.Training.NeedsAttention)
     {
         var training = Model.Training;
-        <div class="alert @(training.Expired + training.Missing > 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap justify-content-between align-items-center gap-2">
+        @* QA 2026-12-20 m-03: red only when a training has expired; training not yet recorded (often new staff) is a to-do. *@
+        <div class="alert @(training.Expired > 0 ? "alert-danger" : "alert-warning") d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
-                <div class="fw-semibold"><icon name="mortarboard" class="me-1" />@T["DashTrainingTitle"]</div>
+                <div class="fw-semibold"><icon name="mortarboard" class="me-1" />@T[training.Expired > 0 ? "DashTrainingTitle" : "DashTrainingToDoTitle"]</div>
                 <div class="small">
                     @if (training.Expired > 0) { <span class="me-2">@T["TrainingExpiredCount", training.Expired]</span> }
                     @if (training.Missing > 0) { <span class="me-2">@T["TrainingMissingCount", training.Missing]</span> }

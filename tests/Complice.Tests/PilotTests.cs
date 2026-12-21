@@ -8,7 +8,7 @@ using Dapper;
 namespace Complice.Tests;
 
 /// <summary>
-/// The pilot programme (roadmap #58): ops.PilotApplication_Create and ops.Admin_PilotApplications against the local
+/// The pilot program (roadmap #58): ops.PilotApplication_Create and ops.Admin_PilotApplications against the local
 /// database, and the page, its texts and the banner: both languages, each province's own wording, explicit consent
 /// only for the pilot, and the banner on public pages only.
 /// </summary>
@@ -249,7 +249,7 @@ public partial class PilotTests : IAsyncLifetime
     }
 
     [Theory]
-    [InlineData("_PrivacyEn.cshtml", "Pilot programme application", "Pilot programme applications</th><td>1 year")]
+    [InlineData("_PrivacyEn.cshtml", "Pilot program application", "Pilot program applications</th><td>1 year")]
     [InlineData("_PrivacyFr.cshtml", "Demande au programme pilote", "Demandes au programme pilote</th><td>1 an")]
     public void The_privacy_policy_lists_pilot_applications_and_their_retention(string file, string item, string retention)
     {

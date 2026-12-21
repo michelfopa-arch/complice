@@ -24,6 +24,15 @@ the right to be accompanied, the written information on sexual violence risks, s
 May 27, 2028 then every 3 years. Version label "2026.5" shows on the form, the adopted page, the binder and the
 signature. See M-02 and m-01 for what to fix around it.
 
+## Status (Director, 2026-12-20 evening, laptop 2)
+
+Fixed: M-01, M-02, m-02 (laptop 1); m-01 (the regulation is now the third official source of the Québec harassment
+policy obligation), m-03 (training not yet recorded is a yellow "Training to record"; red only when one expired), m-04
+(after a refused continue, a link opens the document in the same tab, then Back), p-01 ("program"), p-02 (sentence case).
+Left for the next Québec harassment template version (January, with #118): p-03 (French sentence) and p-05
+("(facultatif)" on the second person). p-04 stays as is (the page already tells the owner). m-04 still to try once on a
+real iPhone with pop-ups blocked.
+
 ## Summary
 
 | Severity | Count |

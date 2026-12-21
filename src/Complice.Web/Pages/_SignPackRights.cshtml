@@ -24,7 +24,9 @@
     }
     @if (Model.RightsNotOpened)
     {
-        <div class="alert alert-warning" role="alert" data-rights-not-opened data-focus-on-load>@T[quebec ? "PackRightsOpenFirstQuebec" : "PackRightsOpenFirst"]</div>
+        <div class="alert alert-warning" role="alert" data-rights-not-opened data-focus-on-load>@T[quebec ? "PackRightsOpenFirstQuebec" : "PackRightsOpenFirst"]
+            @* QA 2026-12-20 m-04: a phone that blocks the new tab must not leave the employee stuck: the same document in this tab (its open is recorded), then Back. *@
+            <a href="@documents[0].Url" class="d-block mt-2" data-rights-same-tab>@T["PackRightsOpenHere"]</a></div>
     }
     <a class="btn btn-lg text-white bg-brand w-100 pack-action" href="@documents[0].Url" target="_blank" rel="noopener" data-rights-link
        data-rights-continue="@(Model.StepUrl("rights"))&amp;next=true"><icon name="file-earmark-text" />@T[quebec ? "PackRightsOpenContinueQuebec" : "PackRightsOpenContinue"]</a>

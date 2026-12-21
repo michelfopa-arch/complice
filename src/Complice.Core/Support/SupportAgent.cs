@@ -196,7 +196,7 @@ public sealed partial class SupportAgent(
                 .OrderBy(g => g.Group).ThenBy(g => g.Order)
                 .Select(g => new SupportLink(g.Text(ticket.Culture).Title, $"{BaseUrl(province)}/{ticket.Culture}/guides/{g.SlugFor(ticket.Culture)}"))
                 .ToList();
-        var message = ticket.Source == "pilot" ? $"Pilot programme application from {ticket.BusinessName}. What they hope to fix:\n{ticket.Body}" : ticket.Body;
+        var message = ticket.Source == "pilot" ? $"Pilot program application from {ticket.BusinessName}. What they hope to fix:\n{ticket.Body}" : ticket.Body;
         return SupportPrompts.Build(ticket.Culture, province, ticket.Subject, message, account, links,
             province is null ? null : help.For(province, ticket.Culture), DateTime.UtcNow);
     }

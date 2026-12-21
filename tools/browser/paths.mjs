@@ -1150,7 +1150,7 @@ step('Legal pages: security and retention policies, no address', async () => {
   ];
   for (const [context, identityEn, identityFr] of sites) {
     for (const [language, identity, security, retention] of [
-      ['en', identityEn, 'Information Security Policy', 'Data Retention and Disposal Policy'],
+      ['en', identityEn, 'Information security policy', 'Data retention and disposal policy'],
       ['fr', identityFr, 'Politique de sécurité de l’information', 'Politique de conservation et de destruction des données'],
     ]) {
       for (const [path, title] of [['/information-security', security], ['/data-retention', retention]]) {

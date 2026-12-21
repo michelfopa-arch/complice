@@ -756,6 +756,9 @@
   <data name="PackRightsOpenFirst" xml:space="preserve">
     <value>L'affiche ne s'est pas encore ouverte. Touchez « Ouvrir l'affiche, puis continuer ».</value>
   </data>
+  <data name="PackRightsOpenHere" xml:space="preserve">
+    <value>Rien ne s'est ouvert? Ouvrez-la dans cet onglet, puis revenez ici avec le bouton Retour.</value>
+  </data>
   <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
     <value>La page de la CNESST ne s'est pas encore ouverte. Touchez « Ouvrir la page de la CNESST, puis continuer ».</value>
   </data>
@@ -2165,6 +2168,9 @@
   </data>
   <data name="DashTrainingTitle" xml:space="preserve">
     <value>Des formations demandent votre attention</value>
+  </data>
+  <data name="DashTrainingToDoTitle" xml:space="preserve">
+    <value>Formations à inscrire</value>
   </data>
   <data name="DashTrainingOpen" xml:space="preserve">
     <value>Voir les formations</value>

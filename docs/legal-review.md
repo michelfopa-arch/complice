@@ -3,6 +3,13 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-20 Québec harassment policy obligation: the sexual violence regulation added to its sources (QA m-01)
+
+Third official source of the obligation, after LNT s. 81.19 and the CNESST page: O.C. 741-2026, Gazette officielle du
+Québec, May 27, 2026 (EN 108144.pdf, FR 88106.pdf on publicationsduquebec.gouv.qc.ca), with "in force May 27, 2027,
+training from May 27, 2028" in its title. Dates from the regulation, read in full on 2026-12-19 and 2026-12-20 (entries
+below). Nothing from memory. To check: the title is the official one in both languages.
+
 ## 2026-12-20 guides: Ontario wage statements and reprisals (batch 10)
 
 Files: ontario-wage-statement (FR releve-de-salaire-ontario), ontario-reprisals (FR represailles-ontario). Read the same

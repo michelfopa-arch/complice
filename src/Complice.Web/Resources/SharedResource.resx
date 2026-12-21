@@ -756,6 +756,9 @@
   <data name="PackRightsOpenFirst" xml:space="preserve">
     <value>The poster has not opened yet. Tap “Open the poster, then continue”.</value>
   </data>
+  <data name="PackRightsOpenHere" xml:space="preserve">
+    <value>Nothing opened? Open it in this tab, then come back here with the Back button.</value>
+  </data>
   <data name="PackRightsOpenFirstQuebec" xml:space="preserve">
     <value>The CNESST page has not opened yet. Tap “Open the CNESST page, then continue”.</value>
   </data>
@@ -2166,6 +2169,9 @@
   <data name="DashTrainingTitle" xml:space="preserve">
     <value>Training needs attention</value>
   </data>
+  <data name="DashTrainingToDoTitle" xml:space="preserve">
+    <value>Training to record</value>
+  </data>
   <data name="DashTrainingOpen" xml:space="preserve">
     <value>See training</value>
   </data>
@@ -3103,13 +3109,13 @@
     <value>Complice gives general information about Ontario workplace rules, not legal advice.</value>
   </data>
   <data name="LegalSecurityTitle" xml:space="preserve">
-    <value>Information Security Policy</value>
+    <value>Information security policy</value>
   </data>
   <data name="LegalSecurityDescription" xml:space="preserve">
     <value>How Complice protects your information: access control, encryption, backups in Canada, suppliers, incident response and how to report a vulnerability.</value>
   </data>
   <data name="LegalRetentionTitle" xml:space="preserve">
-    <value>Data Retention and Disposal Policy</value>
+    <value>Data retention and disposal policy</value>
   </data>
   <data name="LegalRetentionDescription" xml:space="preserve">
     <value>How long Complice keeps each kind of information, why, and how it is deleted: account records, signatures and proof, emails, logs and backups.</value>
@@ -5187,7 +5193,7 @@
     <value>For business support organizations</value>
   </data>
   <data name="SnDescription" xml:space="preserve">
-    <value>Free tools and guides on Ontario&apos;s employment standards and health and safety rules that Small Business Enterprise Centres, new-business programmes and chambers of commerce can share with entrepreneurs who hire. In English and French.</value>
+    <value>Free tools and guides on Ontario&apos;s employment standards and health and safety rules that Small Business Enterprise Centres, new-business programs and chambers of commerce can share with entrepreneurs who hire. In English and French.</value>
   </data>
   <data name="SnDescription__QC" xml:space="preserve">
     <value>Free tools and guides on Québec&apos;s labour standards and health and safety rules that entrepreneur support services, local economic development offices, SADCs and chambers of commerce can share with entrepreneurs who hire. In French and English.</value>
@@ -5328,13 +5334,13 @@
     <value>For business support organizations</value>
   </data>
   <data name="PilotTitle" xml:space="preserve">
-    <value>Complice pilot programme</value>
+    <value>Complice pilot program</value>
   </data>
   <data name="PilotDescription" xml:space="preserve">
-    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot programme for small employers in Ontario with no HR department.</value>
+    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot program for small employers in Ontario with no HR department.</value>
   </data>
   <data name="PilotDescription__QC" xml:space="preserve">
-    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot programme for small employers in Québec with no HR department.</value>
+    <value>Try Complice free for 4 weeks, with our help to set it up: a pilot program for small employers in Québec with no HR department.</value>
   </data>
   <data name="PilotIntro" xml:space="preserve">
     <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
@@ -5499,10 +5505,10 @@
     <value>You have already applied today. We will reply by email.</value>
   </data>
   <data name="PilotBannerText" xml:space="preserve">
-    <value>Pilot programme: 3 small businesses, free for 4 weeks.</value>
+    <value>Pilot program: 3 small businesses, free for 4 weeks.</value>
   </data>
   <data name="PilotBannerText__QC" xml:space="preserve">
-    <value>Pilot programme: 3 small businesses in Québec, free for 4 weeks.</value>
+    <value>Pilot program: 3 small businesses in Québec, free for 4 weeks.</value>
   </data>
   <data name="PilotBannerLink" xml:space="preserve">
     <value>Apply</value>
@@ -5523,13 +5529,13 @@
     <value>Close</value>
   </data>
   <data name="PilotBannerClose" xml:space="preserve">
-    <value>Close the pilot programme message</value>
+    <value>Close the pilot program message</value>
   </data>
   <data name="FooterPilot" xml:space="preserve">
-    <value>Pilot programme</value>
+    <value>Pilot program</value>
   </data>
   <data name="AdminPilotTitle" xml:space="preserve">
-    <value>Pilot programme applications</value>
+    <value>Pilot program applications</value>
   </data>
   <data name="PrTitle" xml:space="preserve">
     <value>Prices and plans</value>

@@ -140,9 +140,9 @@ public class TrustPagesTests
     [Fact]
     public void The_titles_are_the_ones_decided()
     {
-        Assert.Equal("Information Security Policy", Value("SharedResource.resx", "LegalSecurityTitle"));
+        Assert.Equal("Information security policy", Value("SharedResource.resx", "LegalSecurityTitle"));
         Assert.Equal("Politique de sécurité de l'information", Value("SharedResource.fr.resx", "LegalSecurityTitle"));
-        Assert.Equal("Data Retention and Disposal Policy", Value("SharedResource.resx", "LegalRetentionTitle"));
+        Assert.Equal("Data retention and disposal policy", Value("SharedResource.resx", "LegalRetentionTitle"));
         Assert.Equal("Politique de conservation et de destruction des données", Value("SharedResource.fr.resx", "LegalRetentionTitle"));
     }
 
