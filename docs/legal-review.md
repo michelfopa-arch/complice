@@ -127,8 +127,9 @@ Read: LNT ss. 52 to 77, National Holiday Act (F-1.1), ESA ss. 22 to 41 and "regu
 | public-holiday-pay | added: written statement and 3 or 12 months for the replacement day (ss. 27 to 30), restaurants and hotels (s. 28) |
 | ontario-overtime-pay | matches ss. 1 and 22: no change (the exemptions in O. Reg. 285/01 not read) |
 
-**To do:** the app's own Ontario obligations (Seed/ObligationsOntario.sql) say "posted" without the electronic option: true,
-but add it with the next change of law content. **Next:** hiring, written information for new employees, sick days, family
+**Done 2026-12-20 (Director):** the Ontario health and safety, violence and harassment policy obligations now add "or made available electronically, in a format workers can easily open at work, once you have told them where and how" (wording of the guides above). To check: that wording against ss. 25(2)(k) and 32.0.1(2) as amended.
+~~To do:** the app's own Ontario obligations (Seed/ObligationsOntario.sql) say "posted" without the electronic option: true,
+but add it with the next change of law content.~~ **Next:** hiring, written information for new employees, sick days, family
 leaves, minimum wage, breaks, then the rest.
 
 ## 2026-12-20 older guides read against the Acts, part 1 (5 of 57)

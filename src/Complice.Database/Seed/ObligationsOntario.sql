@@ -9,6 +9,8 @@
 -- adopting a policy in Complice marks only the policy. The programs have no template: the owner marks them done.
 -- Only the harassment program has a yearly review in the Act; the violence risks are reassessed "as often as is necessary".
 -- Done in place, without a new version, before the first customers: an earlier record stays on the policy line.
+-- Same on 2026-12-20: the electronic option for posting the policies (OHSA 25(2)(k), 32.0.1(2), since 2024-10-28) adds a
+-- way to comply and takes nothing away.
 
 DECLARE @Obligation TABLE
 (
@@ -22,8 +24,8 @@ INSERT INTO @Obligation ([Code], [Category], [SortOrder], [EffectiveFrom], [Effe
 ('ohs_policy', 'policy', 10, '2000-01-01', NULL, 12,
     N'Written health and safety policy',
     N'Politique écrite de santé et de sécurité au travail',
-    N'With more than 5 workers regularly employed, write a health and safety policy, post it in the workplace and review it at least once a year.',
-    N'Si vous employez régulièrement plus de 5 travailleuses et travailleurs, rédigez une politique de santé et de sécurité, affichez-la au travail et révisez-la au moins une fois par année.'),
+    N'With more than 5 workers regularly employed, write a health and safety policy, post it in the workplace (or make it available electronically, in a format workers can easily open at work, once you have told them where and how) and review it at least once a year.',
+    N'Si vous employez régulièrement plus de 5 travailleuses et travailleurs, rédigez une politique de santé et de sécurité, affichez-la au travail (ou rendez-la accessible en format électronique, facile à ouvrir au travail, après avoir indiqué au personnel où et comment la consulter) et révisez-la au moins une fois par année.'),
 ('ohs_program', 'safety', 12, '2000-01-01', NULL, NULL,
     N'Health and safety program',
     N'Programme de santé et de sécurité au travail',
@@ -32,8 +34,8 @@ INSERT INTO @Obligation ([Code], [Category], [SortOrder], [EffectiveFrom], [Effe
 ('violence_policy', 'policy', 20, '2010-06-15', NULL, 12,
     N'Workplace violence policy',
     N'Politique sur la violence au travail',
-    N'Have a workplace violence policy and review it at least once a year. With more than 5 workers, the policy must be written and posted.',
-    N'Ayez une politique sur la violence au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+    N'Have a workplace violence policy and review it at least once a year. With more than 5 workers, the policy must be written and posted (or made available electronically, in a format workers can easily open at work, once you have told them where and how).',
+    N'Ayez une politique sur la violence au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée (ou rendue accessible en format électronique, facile à ouvrir au travail, après avoir indiqué au personnel où et comment la consulter).'),
 ('violence_program', 'safety', 22, '2010-06-15', NULL, NULL,
     N'Workplace violence risk assessment and program',
     N'Évaluation des risques et programme sur la violence au travail',
@@ -42,8 +44,8 @@ INSERT INTO @Obligation ([Code], [Category], [SortOrder], [EffectiveFrom], [Effe
 ('harassment_policy', 'policy', 30, '2010-06-15', NULL, 12,
     N'Workplace harassment policy',
     N'Politique sur le harcèlement au travail',
-    N'Have a workplace harassment policy and review it at least once a year. With more than 5 workers, the policy must be written and posted.',
-    N'Ayez une politique sur le harcèlement au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée.'),
+    N'Have a workplace harassment policy and review it at least once a year. With more than 5 workers, the policy must be written and posted (or made available electronically, in a format workers can easily open at work, once you have told them where and how).',
+    N'Ayez une politique sur le harcèlement au travail et révisez-la au moins une fois par année. Avec plus de 5 travailleuses et travailleurs, la politique doit être écrite et affichée (ou rendue accessible en format électronique, facile à ouvrir au travail, après avoir indiqué au personnel où et comment la consulter).'),
 ('harassment_program', 'safety', 32, '2010-06-15', NULL, 12,
     N'Written workplace harassment program',
     N'Programme écrit sur le harcèlement au travail',
