@@ -127,7 +127,8 @@ free, before anyone else is told about it. We learn what they get stuck on and f
   both sites answer on HTTPS; emails leave from each province's own domain (Québec emails from complicequebec.ca).
 - Support address receives mail (mail forwarding set up); `Support:Email`, `Legal:PrivacyEmail` and
   `Legal:PrivacyEmails:QC` set in Azure app settings.
-- #55 still on (no indexing) on both domains.
+- Public pages indexed, app and link pages noindex (changed 2026-12-14 for Québec and 2026-12-17 for Ontario: the public pages of both
+  sites were opened to search engines early, so guides and tools bring visitors before the launch).
 - #56 built and tested.
 - Each pilot business has agreed in writing, in plain words: free during the pilot, the legal texts are drafts
   marked as such, information and tools and not legal advice, real data may be used, and how to delete it.
@@ -156,6 +157,13 @@ free, before anyone else is told about it. We learn what they get stuck on and f
 can start with 2 and add the third). DNS and email record checks taking days. The holidays (Dec 24 to Jan 2):
 nothing is deployed in that week. A pilot finds a wrong rule: fix it with `law-change.ps1` and add it to
 legal-review.md.
+
+**Go/no-go dry run, 2026-12-21 (Director).** Ready on the team's side: CI green on 1e17660 (release check,
+unit tests, browser paths, packages); both sites Healthy and answering /health/commit; privacy and support addresses
+set per province; the daily purge ran on Azure at 03:29 UTC; public pages indexed, app pages noindex; Stripe live
+since 2026-12-14 (both lines of the checklist updated to match). Missing: no pilot business has signed the pilot
+terms yet (owner's outreach), and the `r1` tag waits for the first accepted pilot. Nothing is deployed from
+December 24 to January 2 except a fix for an outage or a security problem.
 
 ---
 
