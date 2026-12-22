@@ -305,10 +305,10 @@ const EN_HERO = 'The proof that keeps up with your team';
 const FR_HERO = 'La preuve qui avance avec votre équipe';
 step('Home page message and the free trial page', async () => {
   const sites = [
-    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
-    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
-    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
-    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
+    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of the HR rules that may apply to your business', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
+    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil des règles RH qui peuvent s\'appliquer à votre entreprise', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
+    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil des règles RH qui peuvent s\'appliquer à votre entreprise', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
+    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of the HR rules that may apply to your business', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
   ];
   for (const [context, site, language, expected, absent] of sites) {
     const home = await open(context, `/${language}`);
@@ -350,6 +350,18 @@ step('Which rules apply to my business', async () => {
   check(rules >= 5, `the result lists ${rules} rules`);
   for (const slug of ['ohs-policy', 'ohs-program', 'violence-policy', 'violence-program', 'harassment-policy', 'harassment-program'])
     check(await page.locator(`#result a[href="/en/obligations/${slug}"]`).count() === 1, `the result does not list ${slug}`);
+  // Legal review 2026-12-22: the limits of the list right under its count, before the trial offer; the "why" line gives
+  // the rule's own threshold; the title says "may apply".
+  const limits = page.locator('#result [data-quiz-limits]');
+  check(await limits.isVisible() && (await limits.innerText()).includes('it is not complete'), 'the result does not say what the list is not');
+  check(await page.evaluate(() => {
+    const notice = document.querySelector('#result [data-quiz-limits]'), first = document.querySelector('#result a[href*="/obligations/"]'),
+      offer = document.querySelector('#result a[href*="/account/signin"]');
+    return !!(notice.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(notice.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), 'the limits of the list do not come before the list and the trial offer');
+  check((await page.locator('main h1').innerText()).includes('may apply'), 'the quiz title does not say "may apply"');
+  const whyPolicy = await page.locator('#result li', { has: page.locator('a[href="/en/obligations/ohs-policy"]') }).locator('[data-why]').innerText();
+  check(whyPolicy.includes("the rule's threshold: more than 5 workers regularly employed"), `the "why" line of the health and safety policy reads "${whyPolicy}"`);
 
   // Roadmap #77: "yes" to subcontractors points to the WSIB clearance guide, which leads back to the quiz.
   const guideLink = page.locator('#result a[href="/en/guides/wsib-clearance-certificate"]');
@@ -921,6 +933,7 @@ step('Québec: email me this result, on a phone', async () => {
     const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'no' };
     for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
     await submit(quiz, 'main form button[type=submit]');
+    check((await quiz.locator('#result [data-quiz-limits]').innerText()).includes("Ce n'est pas une analyse de votre entreprise"), 'the Québec result does not say what the list is not');
     const box = quiz.locator('#email-result');
     if (await box.count() === 0) return;   // no mailing address configured: the box is not offered
     const label = await quiz.locator('label[for=result-newsletter]').innerText();
@@ -942,6 +955,8 @@ step('Québec: email me this result, on a phone', async () => {
     check(shown.focused, 'after sending, the "Sent" message does not have the focus');
     const mail = await mailTo(address, before, /demandé sur notre site/);
     check(!mail.includes("Vous ne recevrez pas d'autres courriels") && mail.includes('confirmez'), 'the result email says "no other emails" after the box was ticked');
+    // Legal review 2026-12-22 (A1): the email carries the limits of the list too.
+    check(mail.includes('data-quiz-limits') && mail.includes('pas une analyse de votre entreprise'), 'the result email does not say what the list is not');
     // QA-013: the French example in "Suggest a question" fits in its box on a phone.
     const suggest = (await open(phone, '/fr/tools')).locator('#suggest-question');
     check(await suggest.evaluate(t => { t.value = t.placeholder; const fits = t.scrollHeight <= t.clientHeight; t.value = ''; return fits; }),

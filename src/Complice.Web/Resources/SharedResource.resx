@@ -159,6 +159,63 @@
   <data name="ObligationWhyAnswer" xml:space="preserve">
     <value>you answered “{0}” to “{1}”</value>
   </data>
+  <data name="ObligationWhyThreshold" xml:space="preserve">
+    <value>the rule's threshold: {0}</value>
+  </data>
+  <data name="ObligationWhyCheckThreshold" xml:space="preserve">
+    <value>check the exact threshold in the source</value>
+  </data>
+  <data name="ObligationThreshold_prevention_action_plan__QC" xml:space="preserve">
+    <value>19 workers or fewer in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_hs_liaison_officer__QC" xml:space="preserve">
+    <value>19 workers or fewer in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_prevention_program__QC" xml:space="preserve">
+    <value>20 or more workers in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_hs_committee__QC" xml:space="preserve">
+    <value>20 or more workers in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity__QC" xml:space="preserve">
+    <value>an average of 10 or more employees</value>
+  </data>
+  <data name="ObligationThreshold_francization__QC" xml:space="preserve">
+    <value>25 or more people employed in Québec over a period of 6 months</value>
+  </data>
+  <data name="ObligationThreshold_ohs_policy" xml:space="preserve">
+    <value>more than 5 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_ohs_program" xml:space="preserve">
+    <value>more than 5 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_hs_representative" xml:space="preserve">
+    <value>6 to 19 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_jhsc" xml:space="preserve">
+    <value>20 or more workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity" xml:space="preserve">
+    <value>10 or more employees in Ontario</value>
+  </data>
+  <data name="ObligationThreshold_aoda_report" xml:space="preserve">
+    <value>20 or more employees in the province</value>
+  </data>
+  <data name="ObligationThreshold_disconnect_policy" xml:space="preserve">
+    <value>25 or more employees on January 1</value>
+  </data>
+  <data name="ObligationThreshold_monitoring_policy" xml:space="preserve">
+    <value>25 or more employees on January 1</value>
+  </data>
+  <data name="ObligationThreshold_new_hire_info" xml:space="preserve">
+    <value>25 or more employees on the new hire's first day</value>
+  </data>
+  <data name="ObligationThreshold_job_postings" xml:space="preserve">
+    <value>25 or more employees on the day the job is posted</value>
+  </data>
+  <data name="ObligationThreshold_ai_disclosure" xml:space="preserve">
+    <value>25 or more employees on the day the job is posted</value>
+  </data>
   <data name="ObligationWhyEveryEmployer" xml:space="preserve">
     <value>it may apply to every employer in Ontario</value>
   </data>
@@ -1123,13 +1180,13 @@
     <value>Free trial: {0} {0:plural:day|days} left</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
-    <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your obligations list and one policy.</value>
+    <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="BillingFree" xml:space="preserve">
     <value>Free plan</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>You keep your obligations list and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders, or buy a policy once.</value>
+    <value>You keep your list of rules that may apply and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders, or buy a policy once.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>Subscribe to {0}</value>
@@ -1456,7 +1513,7 @@
     <value>The employment standards and workplace safety rules that can apply to a business with employees in {0}, in plain language, with the official source for each. Which ones apply to you depends on your size and your work.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>Find out which rules apply to you</value>
+    <value>Find out which rules may apply to you</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>All workplace rules for {0} employers</value>
@@ -1534,7 +1591,7 @@
     <value>Hiring</value>
   </data>
   <data name="QuizTitle" xml:space="preserve">
-    <value>Which workplace rules apply to my business?</value>
+    <value>Which workplace rules may apply to my business?</value>
   </data>
   <data name="QuizDescription" xml:space="preserve">
     <value>Answer a few questions about your Ontario business and get the list of employment standards and workplace safety rules that may apply to you, with official sources. Free, no account needed.</value>
@@ -1554,14 +1611,17 @@
   <data name="QuizResultCount" xml:space="preserve">
     <value>Based on your answers, {0} workplace rules may apply to your business:</value>
   </data>
+  <data name="QuizResultLimits" xml:space="preserve">
+    <value>This list is general information, built only from your answers and from the rules Complice presents. It is not a review of your business and it is not complete: other rules may apply, for example those of your sector or of a collective agreement. A rule that is not listed may still apply to you. Read each rule's official source; for your own situation, ask a lawyer or the government body named in the source.</value>
+  </data>
   <data name="QuizOutsideProvince" xml:space="preserve">
     <value>Complice covers businesses whose employees all work in Ontario. With employees in another province, the rules of that province also apply to them, and Complice can&apos;t list them yet.</value>
   </data>
   <data name="QuizCtaTitle" xml:space="preserve">
-    <value>Turn this list into a plan</value>
+    <value>Keep track of these rules in Complice</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and a proof binder ready in one click.</value>
+    <value>Official models and templates you choose and adapt, staff signatures, reminders before each review and a proof binder ready to print.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Start your trial with this button and your answers come with you: no need to answer again.</value>
@@ -1789,7 +1849,7 @@
     <value>Free tools for Ontario employers</value>
   </data>
   <data name="ToolsDescription" xml:space="preserve">
-    <value>Free tools for Ontario employers: find which workplace rules apply to you, check a job posting, and calculate termination, severance and vacation pay.</value>
+    <value>Free tools for Ontario employers: find which workplace rules may apply to you, check a job posting, and calculate termination, severance and vacation pay.</value>
   </data>
   <data name="ToolsIntro" xml:space="preserve">
     <value>No account needed, nothing saved. Each tool links to the official sources.</value>
@@ -2875,7 +2935,7 @@
     <value>Hiring and job postings</value>
   </data>
   <data name="GuideGroup_policies" xml:space="preserve">
-    <value>Required policies, posters and training</value>
+    <value>Policies, posters and training the law requires of some employers</value>
   </data>
   <data name="GuideGroup_pay" xml:space="preserve">
     <value>Pay, termination and new employees</value>
@@ -4314,7 +4374,7 @@
     <value>Free tools for Québec employers</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Free tools for Québec employers: find which workplace rules apply to you, and calculate the notice of termination, vacation pay and statutory holiday pay.</value>
+    <value>Free tools for Québec employers: find which workplace rules may apply to you, and calculate the notice of termination, vacation pay and statutory holiday pay.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>French language</value>
@@ -5217,10 +5277,10 @@
     <value>For your resource page or your newsletter, in French and in English. Shorten or change it as you like.</value>
   </data>
   <data name="SnBlurb" xml:space="preserve">
-    <value>Complice: free tools for Ontario employers. Find which employment standards and health and safety rules apply to your business, calculate termination, vacation and public holiday pay, check a job posting, and read plain-language guides, each with its official source. Free, in English and French, no account needed. Information, not legal advice.</value>
+    <value>Complice: free tools for Ontario employers. Find which employment standards and health and safety rules may apply to your business, calculate termination, vacation and public holiday pay, check a job posting, and read plain-language guides, each with its official source. Free, in English and French, no account needed. Information, not legal advice.</value>
   </data>
   <data name="SnBlurb__QC" xml:space="preserve">
-    <value>Complice: free tools for Québec employers. Find which labour standards, health and safety and French-at-work rules apply to your business, calculate the notice of termination, vacation pay and statutory holiday pay, and read plain-language guides, each with its official source. Free, in French and English, no account needed. Information, not legal advice.</value>
+    <value>Complice: free tools for Québec employers. Find which labour standards, health and safety and French-at-work rules may apply to your business, calculate the notice of termination, vacation pay and statutory holiday pay, and read plain-language guides, each with its official source. Free, in French and English, no account needed. Information, not legal advice.</value>
   </data>
   <data name="SnInFrench" xml:space="preserve">
     <value>In French</value>
@@ -5274,10 +5334,10 @@
     <value>What Complice does for your clients</value>
   </data>
   <data name="AccWhat1" xml:space="preserve">
-    <value>The list of employment standards and health and safety rules that apply to each business, by its size and its work, with the official source.</value>
+    <value>The list of employment standards and health and safety rules that may apply to each business, by its size and its work, with the official source.</value>
   </data>
   <data name="AccWhat1__QC" xml:space="preserve">
-    <value>The list of labour standards, health and safety and French-at-work rules that apply to each business, by its size and its work, with the official source.</value>
+    <value>The list of labour standards, health and safety and French-at-work rules that may apply to each business, by its size and its work, with the official source.</value>
   </data>
   <data name="AccWhat2" xml:space="preserve">
     <value>Templates of policies the law may require, such as workplace harassment, workplace violence, disconnecting from work and electronic monitoring, to fill in, adopt and have signed by staff.</value>
@@ -5313,7 +5373,7 @@
     <value>A link to send to a client</value>
   </data>
   <data name="AccShareText" xml:space="preserve">
-    <value>The free quiz shows a business which rules apply to it, with the official sources, without an account. It is a good first step before talking about a plan.</value>
+    <value>The free quiz shows a business which rules may apply to it, with the official sources, without an account. It is a good first step before talking about a plan.</value>
   </data>
   <data name="AccLimitsTitle" xml:space="preserve">
     <value>Limits</value>
@@ -5556,7 +5616,7 @@
     <value>No subscription yet? Buy one policy once for {0}, or every policy for {1}: you fill it in, adopt it and print it, and you get its new versions for {2} months. Employee signatures, reminders and the binder come with a plan.</value>
   </data>
   <data name="PrFree" xml:space="preserve">
-    <value>Without a plan, the free plan keeps your obligations list and one policy.</value>
+    <value>Without a plan, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="PrAccountants" xml:space="preserve">
     <value>For accountants: {0} for up to 25 client businesses.</value>
@@ -5784,7 +5844,7 @@
     <value>When Complice fits</value>
   </data>
   <data name="PrBetterComplice" xml:space="preserve">
-    <value>When you want to know which rules may apply to you, adopt policies filled in from your answers, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
+    <value>When you want to know which rules may apply to you, complete policy templates with your own answers and adopt them, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
   </data>
   <data name="PrNotAdvice" xml:space="preserve">
     <value>Complice gives information and tools, not legal advice, and does not guarantee that your business follows the law.</value>
@@ -6222,7 +6282,7 @@
     <value>Once the list is done or hidden, three boxes show: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[UnsignedTitle]]: each person and the policies they still have to sign, ready to show an inspector, with [[UnsignedSendLink]] to send them.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Below is the list of obligations for your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
+    <value>Below is the list of rules that may apply to your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Click an obligation to see what it asks, its official sources and what to do in Complice.</value>
@@ -6249,7 +6309,7 @@
     <value>The checklist: four steps to get set up.</value>
   </data>
   <data name="UgDashboardShot2" xml:space="preserve">
-    <value>The list of obligations for your business, each with its status.</value>
+    <value>The list of rules that may apply to your business, each with its status.</value>
   </data>
   <data name="UgStaffTitle" xml:space="preserve">
     <value>Add your staff</value>
@@ -6633,7 +6693,7 @@
     <value>Cancel any time: your plan ends at the end of the month or year already paid. A month or year already started is not refunded, except where the law requires it.</value>
   </data>
   <data name="UgBillingNote2" xml:space="preserve">
-    <value>Without a plan, the free plan keeps your obligations list and one policy.</value>
+    <value>Without a plan, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="UgBillingNote3" xml:space="preserve">
     <value>No subscription? Under [[OnceTitle]], buy one policy once, or every policy: you get its new versions for 12 months. Signatures, reminders and the binder come with a plan.</value>
@@ -6996,7 +7056,7 @@
     <value>Your team changes, texts change, certificates expire: that is what the monthly price covers. If you only need the text, one policy for {0} or the free CNESST templates may suit you better.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>For small businesses without an HR department: your policies filled in from your answers, then the follow-up, month after month. Keep track of your HR obligations.</value>
+    <value>For small businesses without an HR department: policy templates you complete with your own answers, then the follow-up, month after month. Keep track of the HR rules that may apply to your business.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
     <value>Information that cites its official sources, and tools: not legal advice. We do not guarantee compliance.</value>

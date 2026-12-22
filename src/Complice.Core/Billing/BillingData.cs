@@ -44,6 +44,17 @@ public static class BillingIntervals
 }
 
 /// <summary>
+/// The language of a customer's invoices and receipts (Stripe's preferred_locales). Québec: always French, whatever the
+/// page language, because the Charter of the French language (C-11, s. 57) says invoices and receipts are written in
+/// French (legal review 2026-12-22, part 2). Elsewhere, the language of the page.
+/// </summary>
+public static class InvoiceLanguage
+{
+    public static string Locale(string jurisdictionCode, string language) =>
+        jurisdictionCode == "QC" || language == "fr" ? "fr-CA" : "en-CA";
+}
+
+/// <summary>
 /// Policies bought once, without a subscription (roadmap #23, decided 2026-12-12): one policy or every policy, with new
 /// versions included for 12 months. Stripe prices carry the lookup keys below, created by scripts/stripe-setup.ps1.
 /// </summary>

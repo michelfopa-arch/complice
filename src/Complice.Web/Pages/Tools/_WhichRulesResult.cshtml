@@ -12,6 +12,8 @@
 else
 {
     <p class="lead fs-6">@T["QuizResultCount", results.Count]</p>
+    @* Legal review 2026-12-22 (A1): what the list is not, next to the list and in the email, before the trial offer. *@
+    <p class="alert alert-secondary small" id="quiz-limits" data-quiz-limits>@T["QuizResultLimits"]</p>
     @foreach (var group in results.GroupBy(o => o.Category))
     {
         <h2 class="h6 mt-4 mb-2">@T["CategoryHeading_" + group.Key]</h2>

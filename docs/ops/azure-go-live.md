@@ -196,7 +196,7 @@ highlighted "to be completed" marker, which is a no-go item for launch, not for 
 | What | How it is kept | From memory unless noted |
 |---|---|---|
 | Database, point in time | Every change, restorable to any minute of the last 7 days (Basic maximum) | 7 days: set by provision |
-| Database, long term | Weekly 5 weeks, monthly 12 months, yearly 7 years (matches the privacy policy) | set by provision |
+| Database, long term | Weekly 5 weeks, monthly 3 months, no yearly copy (matches the privacy policy; Director decision 2026-12-22) | set by provision |
 | Database, region loss | Backups are geo-redundant: the SQL server is in Canada East (Canada Central refused it), copies go to the paired region, Canada Central | set by provision |
 | Files (documents, sign-in keys) | Storage GRS (copy in Canada East), soft delete 30 days, old versions deleted after 30 days | set by provision |
 | Code | git (GitHub) and the last 10 deploy packages on the laptop | |

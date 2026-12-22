@@ -3,6 +3,48 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-22 Done: part 1 (A1 to A5, B) and part 2 item 2 applied; Law 25 backup retention shortened
+
+Developer, same day. Nothing below came from memory except where said; the checker re-reads the items marked **Re-read**.
+
+- **A1 limits notice**: new key `QuizResultLimits` (the checker's EN and FR text, word for word) right under the count in
+  _WhichRulesResult.cshtml, so it shows on the page (both sites, both languages), before the trial offer, and in the
+  emailed result. Sector and union: the smaller fix, the questions' "Why we ask" now says what the list leaves out
+  (ReferenceData.sql): QC sector "Complice does not list them yet: check the rules of your sector with the CNESST";
+  ON sector "Complice lists only a few of them, such as working at heights training in construction: check the rules of
+  your sector with the Ministry of Labour"; union (both) "Complice does not take collective agreements into account:
+  check yours". **Re-read** the three texts (FR in the same file).
+- **A2 summaries in the third person**: every summary that ordered the reader (12 QC rows checked, 8 rewritten; 23 ON
+  rows, 22 rewritten, EN and FR) now states the rule: "The Act requires…", "The regulation requires…" (first aid in
+  both provinces, ON awareness training), "The accessibility rules require…" (AODA), « La loi exige… ». Changed in place
+  (the seed MERGE), no new row: the checker said the meaning does not change, and a new version would mark every
+  business's rule as changed. **Re-read** all summaries in ObligationsQuebec.sql and ObligationsOntario.sql, especially
+  the subject chosen ("the Act" vs "the regulation"): taken from each row's first source, not re-read today.
+- **A3 threshold**: the "why" line adds "the rule's threshold: {0}" / « seuil de la règle : {0} » for every rule counted by
+  headcount (resx `ObligationThreshold_{code}`, `__QC` for Québec), else "check the exact threshold in the source".
+  Thresholds copied from the existing summaries (QC per establishment for the prevention program, action plan,
+  committee and liaison officer; ON "regularly employed", "on January 1", "on the day the job is posted"). **Re-read**
+  the 17 texts; the ON AODA one says "in the province" (the test bans "Ontario" in a text the Québec site could show).
+- **A4, A5**: `QuizTitle` "Which workplace rules may apply to my business?" / « Quelles règles du travail peuvent
+  s'appliquer à mon entreprise? » (URL unchanged); also "may apply" in `PublicRulesCta`, `ToolsDescription(__QC)`,
+  `SnBlurb(__QC)`, `AccWhat1(__QC)`, `AccShareText`. Offer: the checker's text.
+- **B**: `HomeLead` "policy templates you complete with your own answers … Keep track of the HR rules that may apply to
+  your business"; `PrBetterComplice`; "obligations list" → "list of rules that may apply" in `PrFree`, `UgBillingNote2`,
+  `BillingTrialHint`, `BillingFreeHint`; `UgDashboardStep4`, `UgDashboardShot2`; `GuideGroup_policies`. Not changed:
+  `HomeTitle`/`HomeDescription` (search titles, still "keep track of your HR obligations") and the accountant invitations
+  (`…HR obligations`): **decide** whether they need it too.
+- **Privacy policy, 2026-12-22**: §3 now "show the rules that **may** apply to your business" (EN and FR). `LegalInfo.Updated`
+  was not moved (wording only, as for the 2026-12-20 and 12-21 privacy changes), so no one is asked to accept again.
+- **Part 2 item 2, Charter s. 57**: Stripe customers of the Québec site get French invoices and receipts
+  (`preferred_locales` fr-CA) whatever the page language; an existing Québec customer is switched to French before it
+  pays again (Core/Billing `InvoiceLanguage`, StripeBilling.cs). The Checkout page itself still follows the page
+  language. Not tried against Stripe (no test mode run): **check** one Québec test invoice at the first test payment.
+- **Law 25 backups (Director decision 2026-12-22, part 2 item 3)**: long-term database copies weekly for 5 weeks and
+  monthly for 3 months, no yearly copy (azure-provision.ps1 `--monthly-retention P3M --yearly-retention PT0S`;
+  point-in-time 7 days unchanged). Privacy §retention "up to 3 months", retention and security policies changed to
+  match (EN and FR). The live Azure setting is applied by the Director (not run here). `PT0S` as "no yearly copy" is
+  from memory of the Azure CLI: **check** with `az sql db ltr-policy show` after it is applied.
+
 ## 2026-12-22 Does Complice practise law? Part 1: the reserved acts, the public tool first
 
 Legal checker (not a lawyer, no legal opinion). Builds on "Question 1" of 2026-12-15 (section "For the reviewing

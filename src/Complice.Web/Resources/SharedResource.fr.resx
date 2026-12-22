@@ -159,6 +159,63 @@
   <data name="ObligationWhyAnswer" xml:space="preserve">
     <value>vous avez répondu « {0} » à « {1} »</value>
   </data>
+  <data name="ObligationWhyThreshold" xml:space="preserve">
+    <value>seuil de la règle : {0}</value>
+  </data>
+  <data name="ObligationWhyCheckThreshold" xml:space="preserve">
+    <value>vérifiez le seuil exact dans la source</value>
+  </data>
+  <data name="ObligationThreshold_prevention_action_plan__QC" xml:space="preserve">
+    <value>19 travailleuses et travailleurs ou moins dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_hs_liaison_officer__QC" xml:space="preserve">
+    <value>19 travailleuses et travailleurs ou moins dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_prevention_program__QC" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_hs_committee__QC" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity__QC" xml:space="preserve">
+    <value>une moyenne de 10 personnes salariées ou plus</value>
+  </data>
+  <data name="ObligationThreshold_francization__QC" xml:space="preserve">
+    <value>25 personnes ou plus au Québec pendant une période de 6 mois</value>
+  </data>
+  <data name="ObligationThreshold_ohs_policy" xml:space="preserve">
+    <value>plus de 5 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_ohs_program" xml:space="preserve">
+    <value>plus de 5 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_hs_representative" xml:space="preserve">
+    <value>de 6 à 19 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_jhsc" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity" xml:space="preserve">
+    <value>10 personnes employées ou plus en Ontario</value>
+  </data>
+  <data name="ObligationThreshold_aoda_report" xml:space="preserve">
+    <value>20 personnes employées ou plus dans la province</value>
+  </data>
+  <data name="ObligationThreshold_disconnect_policy" xml:space="preserve">
+    <value>25 personnes employées ou plus le 1er janvier</value>
+  </data>
+  <data name="ObligationThreshold_monitoring_policy" xml:space="preserve">
+    <value>25 personnes employées ou plus le 1er janvier</value>
+  </data>
+  <data name="ObligationThreshold_new_hire_info" xml:space="preserve">
+    <value>25 personnes employées ou plus le premier jour de la nouvelle personne</value>
+  </data>
+  <data name="ObligationThreshold_job_postings" xml:space="preserve">
+    <value>25 personnes employées ou plus le jour de la publication de l'offre</value>
+  </data>
+  <data name="ObligationThreshold_ai_disclosure" xml:space="preserve">
+    <value>25 personnes employées ou plus le jour de la publication de l'offre</value>
+  </data>
   <data name="ObligationWhyEveryEmployer" xml:space="preserve">
     <value>elle peut s'appliquer à tout employeur de l'Ontario</value>
   </data>
@@ -1123,13 +1180,13 @@
     <value>Essai gratuit : {0} {0:plural:jour restant|jours restants}</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
-    <value>Toutes les fonctionnalités sont accessibles jusqu'au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste d'obligations et une politique.</value>
+    <value>Toutes les fonctionnalités sont accessibles jusqu'au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste des règles qui peuvent s'appliquer et une politique.</value>
   </data>
   <data name="BillingFree" xml:space="preserve">
     <value>Forfait gratuit</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>Vous gardez votre liste d&apos;obligations et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels, ou achetez une politique une seule fois.</value>
+    <value>Vous gardez votre liste des règles qui peuvent s&apos;appliquer et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels, ou achetez une politique une seule fois.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>M&apos;abonner à {0}</value>
@@ -1456,7 +1513,7 @@
     <value>Les règles de normes d&apos;emploi et de santé-sécurité au travail qui peuvent s&apos;appliquer à une entreprise ayant du personnel en {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>Découvrez quelles règles s&apos;appliquent à vous</value>
+    <value>Découvrez quelles règles peuvent s'appliquer à vous</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>Toutes les règles du travail pour les employeurs de l&apos;{0}</value>
@@ -1534,7 +1591,7 @@
     <value>Embauche</value>
   </data>
   <data name="QuizTitle" xml:space="preserve">
-    <value>Quelles règles du travail s&apos;appliquent à mon entreprise?</value>
+    <value>Quelles règles du travail peuvent s'appliquer à mon entreprise?</value>
   </data>
   <data name="QuizDescription" xml:space="preserve">
     <value>Répondez à quelques questions sur votre entreprise en Ontario et obtenez la liste des règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à vous, avec les sources officielles. Gratuit, sans compte.</value>
@@ -1554,14 +1611,17 @@
   <data name="QuizResultCount" xml:space="preserve">
     <value>Selon vos réponses, {0} règles du travail peuvent s&apos;appliquer à votre entreprise :</value>
   </data>
+  <data name="QuizResultLimits" xml:space="preserve">
+    <value>Cette liste est de l'information générale, établie seulement à partir de vos réponses et des règles que Complice présente. Ce n'est pas une analyse de votre entreprise et elle n'est pas complète : d'autres règles peuvent s'appliquer, par exemple celles de votre secteur ou d'une convention collective. Une règle absente de la liste peut quand même s'appliquer à vous. Lisez la source officielle de chaque règle; pour votre situation, consultez une avocate ou un avocat, ou l'organisme public nommé dans la source.</value>
+  </data>
   <data name="QuizOutsideProvince" xml:space="preserve">
     <value>Complice vise les entreprises dont tout le personnel travaille en Ontario. Si une partie du personnel travaille dans une autre province, les règles de cette province s&apos;appliquent aussi, et Complice ne peut pas encore les présenter.</value>
   </data>
   <data name="QuizCtaTitle" xml:space="preserve">
-    <value>Transformez cette liste en plan</value>
+    <value>Suivez ces règles dans Complice</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature du personnel, rappels avant chaque révision et un cahier de preuves prêt en un clic.</value>
+    <value>Des modèles officiels et des modèles à choisir et à adapter, la signature du personnel, des rappels avant chaque révision et un cahier de preuves prêt à imprimer.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Commencez l'essai avec ce bouton et vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
@@ -1789,7 +1849,7 @@
     <value>Outils gratuits pour les employeurs de l&apos;Ontario</value>
   </data>
   <data name="ToolsDescription" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs de l&apos;Ontario : trouvez les règles du travail qui s&apos;appliquent à vous, vérifiez une offre d&apos;emploi et calculez le préavis, les indemnités de licenciement et de cessation d&apos;emploi et l&apos;indemnité de vacances.</value>
+    <value>Outils gratuits pour les employeurs de l&apos;Ontario : trouvez les règles du travail qui peuvent s&apos;appliquer à vous, vérifiez une offre d&apos;emploi et calculez le préavis, les indemnités de licenciement et de cessation d&apos;emploi et l&apos;indemnité de vacances.</value>
   </data>
   <data name="ToolsIntro" xml:space="preserve">
     <value>Aucun compte requis, rien n&apos;est enregistré. Chaque outil renvoie aux sources officielles.</value>
@@ -2875,7 +2935,7 @@
     <value>Embauche et offres d&apos;emploi</value>
   </data>
   <data name="GuideGroup_policies" xml:space="preserve">
-    <value>Politiques, affiches et formation obligatoires</value>
+    <value>Politiques, affiches et formations que la loi exige de certains employeurs</value>
   </data>
   <data name="GuideGroup_pay" xml:space="preserve">
     <value>Paie, licenciement et accueil des nouvelles recrues</value>
@@ -4314,7 +4374,7 @@
     <value>Outils gratuits pour les employeurs du Québec</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s'appliquent à vous, et calculez l'avis de cessation d'emploi, l'indemnité de vacances et l'indemnité pour jour férié.</value>
+    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui peuvent s'appliquer à vous, et calculez l'avis de cessation d'emploi, l'indemnité de vacances et l'indemnité pour jour férié.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>Langue française</value>
@@ -5217,10 +5277,10 @@
     <value>Pour votre page de ressources ou votre infolettre, en français et en anglais. Raccourcissez-la ou modifiez-la à votre guise.</value>
   </data>
   <data name="SnBlurb" xml:space="preserve">
-    <value>Complice : des outils gratuits pour les employeurs de l&apos;Ontario. Trouvez les règles de normes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à votre entreprise, calculez les indemnités de licenciement, de vacances et de jour férié, vérifiez une offre d&apos;emploi et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
+    <value>Complice : des outils gratuits pour les employeurs de l&apos;Ontario. Trouvez les règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à votre entreprise, calculez les indemnités de licenciement, de vacances et de jour férié, vérifiez une offre d&apos;emploi et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
   </data>
   <data name="SnBlurb__QC" xml:space="preserve">
-    <value>Complice : des outils gratuits pour les employeurs du Québec. Trouvez les règles de normes du travail, de santé et sécurité du travail et de français au travail qui s&apos;appliquent à votre entreprise, calculez l&apos;avis de cessation d&apos;emploi, l&apos;indemnité de vacances et l&apos;indemnité de jour férié, et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
+    <value>Complice : des outils gratuits pour les employeurs du Québec. Trouvez les règles de normes du travail, de santé et sécurité du travail et de français au travail qui peuvent s&apos;appliquer à votre entreprise, calculez l&apos;avis de cessation d&apos;emploi, l&apos;indemnité de vacances et l&apos;indemnité de jour férié, et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
   </data>
   <data name="SnInFrench" xml:space="preserve">
     <value>En français</value>
@@ -5274,10 +5334,10 @@
     <value>Ce que Complice fait pour vos entreprises clientes</value>
   </data>
   <data name="AccWhat1" xml:space="preserve">
-    <value>La liste des règles de normes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
+    <value>La liste des règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
   </data>
   <data name="AccWhat1__QC" xml:space="preserve">
-    <value>La liste des règles de normes du travail, de santé et sécurité du travail et de français au travail qui s&apos;appliquent à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
+    <value>La liste des règles de normes du travail, de santé et sécurité du travail et de français au travail qui peuvent s&apos;appliquer à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
   </data>
   <data name="AccWhat2" xml:space="preserve">
     <value>Des modèles de politiques que la loi peut exiger, comme le harcèlement au travail, la violence au travail, la déconnexion du travail et la surveillance électronique, à remplir, adopter et faire signer par le personnel.</value>
@@ -5313,7 +5373,7 @@
     <value>Un lien à envoyer à une entreprise cliente</value>
   </data>
   <data name="AccShareText" xml:space="preserve">
-    <value>Le questionnaire gratuit montre à une entreprise les règles qui s&apos;appliquent à elle, avec les sources officielles, sans compte. C&apos;est un bon premier pas avant de parler d&apos;un forfait.</value>
+    <value>Le questionnaire gratuit montre à une entreprise les règles qui peuvent s&apos;appliquer à elle, avec les sources officielles, sans compte. C&apos;est un bon premier pas avant de parler d&apos;un forfait.</value>
   </data>
   <data name="AccLimitsTitle" xml:space="preserve">
     <value>Limites</value>
@@ -5556,7 +5616,7 @@
     <value>Pas encore d'abonnement? Achetez une politique une seule fois pour {0}, ou toutes les politiques pour {1} : vous les remplissez, les adoptez et les imprimez, et vous recevez leurs nouvelles versions pendant {2} mois. Les signatures du personnel, les rappels et le cahier sont inclus dans les forfaits.</value>
   </data>
   <data name="PrFree" xml:space="preserve">
-    <value>Sans abonnement, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
+    <value>Sans abonnement, le forfait gratuit garde votre liste des règles qui peuvent s&apos;appliquer et une politique.</value>
   </data>
   <data name="PrAccountants" xml:space="preserve">
     <value>Pour les cabinets comptables : {0} pour un maximum de 25 entreprises clientes.</value>
@@ -5784,7 +5844,7 @@
     <value>Quand Complice vous convient</value>
   </data>
   <data name="PrBetterComplice" xml:space="preserve">
-    <value>Quand vous voulez savoir quelles règles peuvent s&apos;appliquer à vous, adopter des politiques remplies à partir de vos réponses, faire signer votre personnel et garder la preuve, pour un prix mensuel et sans contrat.</value>
+    <value>Quand vous voulez savoir quelles règles peuvent s&apos;appliquer à vous, remplir des modèles de politique avec vos propres réponses et les adopter, faire signer votre personnel et garder la preuve, pour un prix mensuel et sans contrat.</value>
   </data>
   <data name="PrNotAdvice" xml:space="preserve">
     <value>Complice offre de l&apos;information et des outils, et non des avis juridiques, et ne garantit pas que votre entreprise respecte la loi.</value>
@@ -6222,7 +6282,7 @@
     <value>Une fois la liste terminée ou masquée, trois cases s'affichent : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[UnsignedTitle]] : chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection, avec [[UnsignedSendLink]] pour les lui envoyer.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Plus bas se trouve la liste des obligations de votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
+    <value>Plus bas se trouve la liste des règles qui peuvent s'appliquer à votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Cliquez sur une obligation pour voir ce qu'elle demande, ses sources officielles et quoi faire dans Complice.</value>
@@ -6249,7 +6309,7 @@
     <value>La liste de départ : quatre étapes pour démarrer.</value>
   </data>
   <data name="UgDashboardShot2" xml:space="preserve">
-    <value>La liste des obligations de votre entreprise, chacune avec son statut.</value>
+    <value>La liste des règles qui peuvent s'appliquer à votre entreprise, chacune avec son statut.</value>
   </data>
   <data name="UgStaffTitle" xml:space="preserve">
     <value>Ajouter votre personnel</value>
@@ -6633,7 +6693,7 @@
     <value>Annulez en tout temps : votre abonnement prend fin à la fin du mois ou de l'année déjà payés. Un mois ou une année commencés ne sont pas remboursés, sauf si la loi l'exige.</value>
   </data>
   <data name="UgBillingNote2" xml:space="preserve">
-    <value>Sans abonnement, le forfait gratuit garde votre liste d'obligations et une politique.</value>
+    <value>Sans abonnement, le forfait gratuit garde votre liste des règles qui peuvent s'appliquer et une politique.</value>
   </data>
   <data name="UgBillingNote3" xml:space="preserve">
     <value>Pas d'abonnement? Sous [[OnceTitle]], achetez une politique une seule fois, ou toutes les politiques : vous recevez ses nouvelles versions pendant 12 mois. Les signatures, les rappels et le cahier viennent avec un forfait.</value>
@@ -6996,7 +7056,7 @@
     <value>Votre équipe change, les textes changent, les certificats expirent : c&apos;est ce que le prix mensuel couvre. Si vous avez seulement besoin du texte, l&apos;achat d&apos;une politique à {0} ou les modèles gratuits de la CNESST vous conviennent peut-être mieux.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>Pour les petites entreprises sans service RH : vos politiques remplies à partir de vos réponses, puis le suivi, mois après mois. Gardez le fil de vos obligations RH.</value>
+    <value>Pour les petites entreprises sans service RH : des modèles de politique que vous remplissez avec vos propres réponses, puis le suivi, mois après mois. Gardez le fil des règles RH qui peuvent s'appliquer à votre entreprise.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
     <value>De l&apos;information qui cite ses sources officielles, et des outils : pas des conseils juridiques. Nous ne garantissons pas la conformité.</value>

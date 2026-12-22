@@ -54,7 +54,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         int tenantId, PlanInfo plan, string jurisdictionCode, string planCode, string interval, string legalName, string email,
         string language, string returnUrl, CancellationToken cancellationToken)
     {
-        var customerId = plan.StripeCustomerId ?? await CreateCustomerAsync(tenantId, legalName, email, language, cancellationToken);
+        var customerId = await CustomerIdAsync(plan.StripeCustomerId, jurisdictionCode, language, () => CreateCustomerAsync(tenantId, legalName, email, jurisdictionCode, language, cancellationToken), cancellationToken);
         var session = await new SessionService(Client).CreateAsync(Prepared(new SessionCreateOptions
         {
             Mode = "subscription",
@@ -77,7 +77,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
     public async Task<string> PracticeCheckoutUrlAsync(
         Practice practice, string jurisdictionCode, string interval, string email, string language, string returnUrl, CancellationToken cancellationToken)
     {
-        var customerId = practice.StripeCustomerId ?? await CreatePracticeCustomerAsync(practice, email, language, cancellationToken);
+        var customerId = await CustomerIdAsync(practice.StripeCustomerId, jurisdictionCode, language, () => CreatePracticeCustomerAsync(practice, email, jurisdictionCode, language, cancellationToken), cancellationToken);
         var session = await new SessionService(Client).CreateAsync(Prepared(new SessionCreateOptions
         {
             Mode = "subscription",
@@ -146,7 +146,7 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
         int tenantId, PlanInfo plan, string jurisdictionCode, string? templateCode, string legalName, string email,
         string language, string returnUrl, CancellationToken cancellationToken)
     {
-        var customerId = plan.StripeCustomerId ?? await CreateCustomerAsync(tenantId, legalName, email, language, cancellationToken);
+        var customerId = await CustomerIdAsync(plan.StripeCustomerId, jurisdictionCode, language, () => CreateCustomerAsync(tenantId, legalName, email, jurisdictionCode, language, cancellationToken), cancellationToken);
         var metadata = new Dictionary<string, string>
         {
             ["tenant_id"] = tenantId.ToString(), ["purchase"] = templateCode ?? Purchases.AllPolicies,
@@ -324,26 +324,36 @@ public sealed class StripeBilling(StripeOptions options, BillingData billing, Pr
     internal static string? PlanFromLookupKey(string? lookupKey) =>
         lookupKey?.Split('_') is [_, _, var plan, ..] && Plans.IsKnown(plan) ? plan : null;
 
-    private async Task<string> CreateCustomerAsync(int tenantId, string legalName, string email, string language, CancellationToken cancellationToken)
+    /// <summary>The Stripe customer to bill, created when there is none. A Québec customer created earlier with English
+    /// invoices is switched to French before it pays again (<see cref="InvoiceLanguage"/>).</summary>
+    private async Task<string> CustomerIdAsync(string? existing, string jurisdictionCode, string language, Func<Task<string>> create, CancellationToken cancellationToken)
+    {
+        if (existing is null) return await create();
+        if (jurisdictionCode == "QC")
+            await new CustomerService(Client).UpdateAsync(existing, new CustomerUpdateOptions { PreferredLocales = [InvoiceLanguage.Locale(jurisdictionCode, language)] }, cancellationToken: cancellationToken);
+        return existing;
+    }
+
+    private async Task<string> CreateCustomerAsync(int tenantId, string legalName, string email, string jurisdictionCode, string language, CancellationToken cancellationToken)
     {
         var customer = await new CustomerService(Client).CreateAsync(new CustomerCreateOptions
         {
             Name = legalName,
             Email = email,
-            PreferredLocales = [language == "fr" ? "fr-CA" : "en-CA"],
+            PreferredLocales = [InvoiceLanguage.Locale(jurisdictionCode, language)],
             Metadata = new Dictionary<string, string> { ["tenant_id"] = tenantId.ToString() },
         }, new RequestOptions { IdempotencyKey = $"customer-tenant-{tenantId}" }, cancellationToken);
         await billing.SetCustomerAsync(tenantId, customer.Id, cancellationToken);
         return customer.Id;
     }
 
-    private async Task<string> CreatePracticeCustomerAsync(Practice practice, string email, string language, CancellationToken cancellationToken)
+    private async Task<string> CreatePracticeCustomerAsync(Practice practice, string email, string jurisdictionCode, string language, CancellationToken cancellationToken)
     {
         var customer = await new CustomerService(Client).CreateAsync(new CustomerCreateOptions
         {
             Name = practice.Name,
             Email = email,
-            PreferredLocales = [language == "fr" ? "fr-CA" : "en-CA"],
+            PreferredLocales = [InvoiceLanguage.Locale(jurisdictionCode, language)],
             Metadata = new Dictionary<string, string> { ["practice_id"] = practice.PracticeId.ToString() },
         }, new RequestOptions { IdempotencyKey = $"customer-practice-{practice.PracticeId}" }, cancellationToken);
         await practices.SetCustomerAsync(practice.PracticeId, customer.Id, cancellationToken);

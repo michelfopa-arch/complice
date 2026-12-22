@@ -8,7 +8,7 @@
     system-assigned managed identity). One instance on purpose: the background workers (email outbox, reminders,
     trial emails, newsletter, retention, monitoring) must run once. B1 cannot scale out by itself.
   - Azure SQL server (Microsoft Entra sign-in only, you as admin) and the Complice database (Basic, geo-redundant
-    backups, 7 days of point-in-time restore, long-term backups 5 weeks / 12 months / 7 years). The firewall lets in
+    backups, 7 days of point-in-time restore, long-term backups 5 weeks / 3 months, no yearly copy). The firewall lets in
     the web app's outbound addresses only (and, during a script run, this laptop).
   - Storage account (geo-redundant, inside Canada): "files" for documents and "dataprotection" for sign-in keys
     (soft delete 30 days, versioning with old versions deleted after 30 days, no public access)
@@ -179,10 +179,11 @@ $dbExists = Invoke-AzQuiet sql db show --server $n.SqlServer --resource-group $r
 if (-not $dbExists) {
     Invoke-Az sql db create --server $n.SqlServer --resource-group $rg --name $n.Database --edition Basic --capacity 5 --backup-storage-redundancy Geo | Out-Null
 }
-# Point-in-time restore: 7 days (the most Basic allows). Long-term backups: weekly 5 weeks, monthly 12 months,
-# yearly 7 years, as the privacy policy says ("up to 7 years").
+# Point-in-time restore: 7 days (the most Basic allows). Long-term backups: weekly 5 weeks, monthly 3 months, no
+# yearly copy (PT0S turns it off), as the privacy policy says ("up to 3 months"). Director decision 2026-12-22 (Law 25
+# s. 23, destroy when the purpose is met; was monthly 12 months and yearly 7 years).
 Invoke-Az sql db str-policy set --server $n.SqlServer --resource-group $rg --name $n.Database --retention-days 7 | Out-Null
-Invoke-Az sql db ltr-policy set --server $n.SqlServer --resource-group $rg --name $n.Database --weekly-retention P5W --monthly-retention P12M --yearly-retention P7Y --week-of-year 1 | Out-Null
+Invoke-Az sql db ltr-policy set --server $n.SqlServer --resource-group $rg --name $n.Database --weekly-retention P5W --monthly-retention P3M --yearly-retention PT0S | Out-Null
 
 # Firewall: the web app's outbound addresses only, not "all Azure services" (which lets in any Azure customer's
 # resources). The list changes only if the plan changes tier: run this script again after such a change.
