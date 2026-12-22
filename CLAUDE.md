@@ -70,6 +70,9 @@ a commit that passed the release check is deployed. The site stays private (noin
     tickets, search queries once Search Console is on, and law watch changes.
   - **Once a month** Mary writes a short market scan under docs/research/ (competitors, prices, new rules, demand
     signals), with sources and dates, and says which gap it confirms or contradicts.
+  - **Events to meet customers (ongoing, owner request 2026-12-22):** with the monthly scan, Mary refreshes
+    docs/marketing/events-2027.md (official page, date, place, cost, why it fits); the Director adds the ones worth
+    attending to the owner's tasks with their date.
   - **After each pilot's end call** a one-page lesson goes under docs/research/pilots/.
   - What we learn may change the plan; the change and its reason go into the roadmap.
 - The GitHub repository is public. Security findings stay in docs/private/ (ignored by git) until they are fixed and
