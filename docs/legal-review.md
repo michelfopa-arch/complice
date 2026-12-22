@@ -3,6 +3,206 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-22 Does Complice practise law? Part 1: the reserved acts, the public tool first
+
+Legal checker (not a lawyer, no legal opinion). Builds on "Question 1" of 2026-12-15 (section "For the reviewing
+professional") and the standing rule of #94; does not repeat them. All texts below were read on **2026-12-22**.
+
+**Texts read today**
+- Québec, *Loi sur le Barreau* (B-1), LégisQuébec, version "à jour au 15 octobre 2026": s. 128(1) reserves, "exécutés
+  pour le compte d'autrui", "a) donner des consultations et avis d'ordre juridique" and (b) court documents, (c) documents
+  on a legal person's constitution; s. 133: illegal practice includes a non-member who "c) agit de manière à donner lieu
+  de croire qu'elle est autorisée à remplir les fonctions d'avocat"; s. 134: presumed illegal practice when sharing a
+  lawyer's fees. https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1
+- Québec, *Loi sur le notariat* (N-3), same version date: s. 15 "nul autre qu'un notaire ne peut, pour le compte
+  d'autrui: [...] 5° donner des avis ou des consultations d'ordre juridique". https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-3
+- Ontario, *Law Society Act* (R.S.O. 1990, c. L.8), e-Laws version from 2024-12-04 (read through the e-Laws data
+  service behind https://www.ontario.ca/laws/statute/90l08): s. 1(5) "application of legal principles and legal judgment
+  with regard to the circumstances or objectives of a person"; s. 1(6) para. 1 "Gives a person advice with respect to the
+  legal interests, rights or responsibilities of the person", para. 2 vi "Selects, drafts, completes or revises, on behalf
+  of a person, [...] a document that affects the legal interests, rights or responsibilities of a person"; s. 1(8) para. 3
+  (a person acting on their own behalf is deemed not to provide legal services); s. 26.1(1) and (2) (no practice and no
+  holding out); s. 26.2(1) fines up to $25,000, then $50,000.
+- Guidance: no Barreau du Québec or Law Society of Ontario page on legal information vs. advice was read. The only
+  official text found and read is Justice Canada's research appendix "Canadian Regulatory Frameworks: Jurisdiction by
+  Jurisdiction" (modified 2022-08-15; a research report, not guidance): "it is generally accepted, in Ontario and across
+  Canada, that the provision of only legal information does not constitute an activity falling into the categories of the
+  practice of law or the provision of legal services." https://justice.gc.ca/eng/rp-pr/jr/ecjh-eamjc/appendix-annexe.html
+
+**What the texts point to.** The line is "pour le compte d'autrui" and "with regard to the circumstances of a person":
+general rules with their source, which the owner applies to their own business, stay information; telling one business
+what applies *to it* or what it should do, or completing its document for it, is the side to stay off. The live tool
+already says "may" everywhere; the gaps are what it leaves unsaid.
+
+### A. The public tool "Which rules apply" (checked first, live)
+
+Tried live on 2026-12-22: complicequebec.ca FR (1 to 5, retail), complicequebec.ca EN (25 to 49, construction, payroll
+over $2 million), compliceontario.ca EN (6 to 9, office), compliceontario.ca FR (25 to 49, construction, AI in hiring).
+Code: src/Complice.Web/Pages/Tools/WhichRules.cshtml, WhichRules.cshtml.cs, _WhichRulesResult.cshtml,
+Pages/Shared/_ObligationWhy.cshtml; texts in Resources/SharedResource(.fr).resx; summaries in
+src/Complice.Database/Seed/Obligations{Quebec,Ontario}.sql.
+
+Already right (keep): every result says "may apply" (`QuizResultCount`, resx line 1555); each item says why it is listed
+and links its official source (#94); no "you must" written by Complice in the interface; no recommendation, no ranking,
+no "you comply"; answers not stored; outside the province, no list (`QuizOutsideProvince`); the emailed result carries
+the disclaimer (Tools/ToolResultEmailer.cs:101 and 114); the footer says not a law firm, no guarantee, ask a lawyer
+(`Disclaimer`, line 28).
+
+**Must change before launch**
+1. **Say what the list is not, next to the list.** Today the only caveat is `PublicDisclaimer` (resx 1504), small and
+   grey, *after* the trial offer (WhichRules.cshtml:29). It never says the list is incomplete, yet the tool asks about the
+   sector and a union and then shows nothing sector- or union-specific (seen live: QC construction 25 to 49 shows no
+   construction rule; "unionized" changes nothing). A business can read the list as "this is everything that applies to
+   me": a verdict on its situation. Add a new key `QuizResultLimits` right under the count, inside
+   _WhichRulesResult.cshtml (line 14) so the email gets it too:
+   - EN: "This list is general information, built only from your answers and from the rules Complice presents. It is not
+     a review of your business and it is not complete: other rules may apply, for example those of your sector or of a
+     collective agreement. A rule that is not listed may still apply to you. Read each rule's official source; for your own
+     situation, ask a lawyer or the government body named in the source."
+   - FR: « Cette liste est de l'information générale, établie seulement à partir de vos réponses et des règles que
+     Complice présente. Ce n'est pas une analyse de votre entreprise et elle n'est pas complète : d'autres règles peuvent
+     s'appliquer, par exemple celles de votre secteur ou d'une convention collective. Une règle absente de la liste peut
+     quand même s'appliquer à vous. Lisez la source officielle de chaque règle; pour votre situation, consultez une avocate
+     ou un avocat, ou l'organisme public nommé dans la source. »
+
+**Should change**
+2. **Summaries written as orders to this business.** Under "may apply to your business", second-person imperatives read
+   as instructions to the reader, e.g. ObligationsQuebec.sql:24-25 "have a written action plan" / « ayez un plan d'action
+   écrit »; :39-40 "set up a health and safety committee" / « formez un comité »; :44-45 « Fournissez [...] Ayez »; :49-50
+   « Inscrivez-vous à la CNESST »; ObligationsOntario.sql:27-28 "write a health and safety policy" / « rédigez »;
+   :37-38 "Have a workplace violence policy" / « Ayez ». Rewrite as what the rule says, in the third person, same meaning
+   (no new row needed: the meaning does not change). Pattern, QC action plan:
+   - EN: "The Act requires an establishment with 19 workers or fewer to have a written action plan that identifies the
+     risks [...]. The employer has 1 year from the time the obligation applies, unless [...]."
+   - FR: « La loi exige qu'un établissement de 19 travailleuses et travailleurs ou moins ait un plan d'action écrit qui
+     identifie les risques [...]. L'employeur dispose d'un an à compter du moment où l'obligation s'applique, sauf [...]. »
+   Same pattern for every summary that starts with an imperative (about 20 rows; the harassment, francization, French at
+   work and personal information rows already state the rule).
+3. **The "why" line applies a threshold for the reader.** "Why it is listed: you answered “25 to 49” to “How many people
+   work for your business in Québec?”" (`ObligationWhyAnswer`, _ObligationWhy.cshtml:13) is shown for rules counted per
+   *establishment* (QC prevention program, committee) or per *workers regularly employed* (ON). Add the rule's own
+   threshold so the reader checks it: EN "you answered “{0}” to “{1}”; the rule's threshold: {2}" / FR « vous avez
+   répondu « {0} » à « {1} »; seuil de la règle : {2} » (needs the condition as text; effort M). Until then, append
+   EN "check the exact threshold in the source" / FR « vérifiez le seuil exact dans la source ».
+4. **Title promises a verdict.** `QuizTitle` (resx 1537) "Which workplace rules apply to my business?" / « Quelles
+   règles du travail s'appliquent à mon entreprise? » → EN "Which workplace rules may apply to my business?" / FR
+   « Quelles règles du travail peuvent s'appliquer à mon entreprise? ». Keep "apply" in `QuizDescription` for search if
+   wanted; it already says "may".
+5. **Offer under the result.** `QuizCtaTitle`/`QuizCtaText` (resx 1561, 1564) "Turn this list into a plan [...] each
+   rule becomes a task you can check off" suggests the list is the business's plan. EN "Keep track of these rules in
+   Complice" / "Official models and templates you choose and adapt, staff signatures, reminders before each review and a
+   proof binder ready to print." FR « Suivez ces règles dans Complice » / « Des modèles officiels et des modèles à
+   choisir et à adapter, la signature du personnel, des rappels avant chaque révision et un cahier de preuves prêt à
+   imprimer. »
+
+### B. The rest of the product
+
+| Feature or wording | Verdict | Change |
+|---|---|---|
+| Templates and adoption (form per policy, `TemplateNotice` resx 403 "Model to review and adapt", owner clicks Adopt on each, guided pass) | Fine: the owner completes and adopts their own document (Ontario s. 1(8) para. 3) | Keep the #94 rule: never adopt, select or prefill a *choice* for the owner |
+| Marketing "policies filled in from your answers": `HomeLead` (resx 6999) "your policies filled in from your answers" / « vos politiques remplies à partir de vos réponses »; `PrBetterComplice` (5787) "adopt policies filled in from your answers" | Should: reads as Complice completing the document "on behalf of" the business (s. 1(6) para. 2 vi) | EN "policy templates you complete with your own answers" / FR « des modèles de politique que vous remplissez avec vos propres réponses » |
+| "Your obligations" as fact: `HomeLead` "Keep track of your HR obligations" / « Gardez le fil de vos obligations RH »; `PrFree` "keeps your obligations list"; `UgDashboardStep4`, `UgDashboardShot2` (6225, 6252) "the list of obligations for your business" | Should | EN "the rules that may apply to your business" / FR « les règles qui peuvent s'appliquer à votre entreprise » |
+| Privacy policy purpose: _PrivacyEn.cshtml:53 "show the rules that apply to your business"; _PrivacyFr.cshtml:53 « afficher les règles qui s'appliquent à votre entreprise » (a contract document) | Should | "show the rules that may apply to your business" / « afficher les règles qui peuvent s'appliquer à votre entreprise » |
+| `GuideGroup_policies` (2878) "Required policies, posters and training" / « Politiques, affiches et formation obligatoires » | Should, low | "Policies, posters and training the law requires of some employers" / « Politiques, affiches et formations que la loi exige de certains employeurs » |
+| Harassment complaint kit: blank forms, the employer ticks "founded / partly founded / not founded" itself (_ComplaintForm*.cshtml) | Fine | Never prefill or suggest a conclusion |
+| Support: AI drafts only, a person sends; prompt forbids advice (Core/Support/SupportPrompts.cs:68) | Fine | Should: when support starts (pilots), a written rule for the person answering: point to the rule and its source, never "in your case you must / you need not" |
+| Holding out (B-1 s. 133 c, LSA s. 26.1(2)): "not a law firm" in the footer and terms; lawyer referral link takes no fee (_LawyerLink.cshtml) | Fine | Never take a fee or share revenue with a lawyer for referrals (B-1 s. 134) |
+| Guides | Fine (each checked against its source in earlier entries) | none |
+
+### C. Options beyond wording (risk reduced vs. effort)
+
+1. **Limits box with every result** (item A1): high reduction, low effort. **Pick.**
+2. **The owner confirms each criterion.** Each listed rule shows its condition and source ("from 20 workers in an
+   establishment") with "This applies to my business / Not sure / Does not apply", and only confirmed rules move to the
+   dashboard. The owner applies the law to their own situation (s. 1(8) para. 3); Complice only shows the rule. High
+   reduction, effort M (dashboard and quiz). **Pick, after A1 to A3.**
+3. **Government model first.** Where an official model exists (docs/legal/government-models-2026-12-16.md), show it
+   first and present our template as that model with the owner's answers in it, with a link to the original. Medium to
+   high reduction for Ontario (s. 1(6) para. 2 vi), effort M. **Pick for the Ontario policies.**
+4. **Stop prefilling from key people** (owner types each field): low extra reduction (it is the owner's own data,
+   placed mechanically), real loss of ease. Do not pick.
+5. **Rename.** "Complice" (an accomplice or partner) suggests no lawyer or expert; no rename needed. Keep the retired
+   words of #94 and the HomeMessageTests ban ("compliance", "conforme", "guarantee") in claims; drop "your obligations"
+   as fact (table above). Low effort.
+6. **Status "Done" / « Fait » on an obligation** can read as "compliant": optional "Marked done by you" / « Marqué fait
+   par vous ». Low reduction, low effort.
+
+**Could not verify:** any Barreau du Québec or Law Society of Ontario guidance (the Barreau's guide on generative AI,
+https://cms.barreau.qc.ca/media/evwoin2s/guide-intelligence-artificielle-generative-personnes-seules-cour.pdf, returned a
+web page instead of the PDF; no LSO page found); case law on online legal tools (not searched); whether a regulator
+would see a rules engine applying thresholds to answers as "legal judgment": no text answers it, which is why A1 to A3
+and option 2 put the judgment back with the owner.
+
+## 2026-12-22 Rules that apply to Complice itself (part 2)
+
+Same checker, same day; read 2026-12-22 unless said. Complice as a business selling to businesses in Québec and Ontario.
+
+**Must**
+1. **Law 25, written records Complice does not have yet** (CQLR c. P-39.1, LégisQuébec "à jour au 15 octobre 2026",
+   https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1). s. 3.2: governance policies, including roles, retention and
+   destruction and "un processus de traitement des plaintes", "approuvées par le responsable"; s. 3.3: a privacy impact
+   assessment of "tout projet [...] de développement [...] de système d'information" handling personal information;
+   s. 17: before communicating outside Québec, an assessment, and "Elle doit faire l'objet d'une entente écrite"; s. 3.8:
+   "tenir un registre des incidents de confidentialité". The site already says so: _PrivacyFr.cshtml:60 « nous évaluons
+   s'ils y bénéficieront d'une protection adéquate » (Azure Toronto, Stripe in the United States, line 68) and
+   _SecurityFr.cshtml:78 « Nous suivons ces règles ». No such assessment, register or approved governance document was
+   found in the repository or docs/private. Write them (short, in docs/private): our own incident register, a one-page
+   assessment for the app (s. 3.3) and for Toronto and Stripe (s. 17) naming the written agreements relied on (the
+   Microsoft and Stripe data processing terms: not read), and the governance note approved by the person in charge (the
+   owner, s. 3.1). Until then the two sentences claim more than we can show.
+
+**Should**
+2. **Charter of the French language s. 57** (C-11, same version date): "Les factures, les reçus [...] sont rédigés en
+   français. Nul ne peut transmettre un tel document dans une autre langue que le français lorsque sa version française
+   n'est pas accessible [...]". Stripe invoices follow the page language (src/Complice.Web/Billing/StripeBilling.cs:333
+   and 346 `PreferredLocales`), so a Québec customer who pays from the English page gets English-only invoices. On the
+   Québec site, always "fr-CA".
+3. **Retention** (Law 25 s. 23: destroy or anonymize "lorsque les fins [...] sont accomplies"; PIPEDA Principle 5, OPC
+   page "PIPEDA fair information principles", modified 2025-05-29,
+   https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/:
+   "must only be kept as long as required"): backups "jusqu'à 7 ans" (_PrivacyFr.cshtml:85) need a written reason in
+   the s. 3.3 assessment, or a shorter period.
+
+**Fine**
+- Law 25 s. 3.1 (title and contact of the person in charge published): Privacy §1 (_PrivacyFr.cshtml:9-12), provided
+  the privacy address is set in production (else the page shows "to be completed"). s. 8.2 (published privacy policy in
+  plain terms): yes.
+- **Law 25 s. 12.1 (decision "fondée exclusivement sur un traitement automatisé")**: not triggered. The rules check
+  decides nothing about a person (it shows general rules from business answers); the support AI only drafts, "Nothing is
+  sent without you" (Core/Support/SupportAgent.cs:276), and person-only topics get an acknowledgement. The AI use is
+  disclosed (_PrivacyFr.cshtml:63). Keep a person between the AI and any reply.
+- **AI disclosure**: Ontario ESA (2000, c. 41, e-Laws version from 2026-12-10) s. 8.4(1) binds "Every employer who
+  advertises a publicly advertised job posting and who uses artificial intelligence to screen, assess or select
+  applicants". Complice posts no jobs and uses no AI on applicants (its job posting checker is rule-based), so it does
+  not apply to us; our ON rule `ai_disclosure` covers customers. No Québec or Ontario text read today requires saying
+  that texts were drafted with AI.
+- Charter s. 52 and 52.1 (public documents and software in French, other languages only if the French is at least as
+  available), s. 50.2 (serve business customers in French): the French site and app are complete. s. 55 (adhesion
+  contract French first): done in #94; the folded English version is still open in the 2026-12-15 list.
+- CASL: CRTC regulations SOR/2012-36 s. 2(1), Canada Gazette Part II 2012-03-28 (re-read today): a commercial message
+  needs the sender's "mailing address, and either a telephone number [...], an email address or a web address".
+  LegalInfo.cs:14 shows "never an address" on pages, and since 2026-12-19 the newsletter, "Email me this result" offers
+  and the trial's purchase invitation stay off until `Newsletter:MailingAddress` is set. Keep that gate. Act and
+  consolidated regulations not re-read (Justice Laws and CRTC: HTTP 403).
+- Consumer law does not apply to our customers: Québec CPA (P-40.1) s. 1 e) "consommateur": "une personne physique,
+  sauf un commerçant qui se procure un bien ou un service pour les fins de son commerce"; Ontario CPA 2002 (e-Laws
+  version from 2025-12-11) s. 1 "consumer [...] does not include a person who is acting for business purposes". So their
+  automatic renewal and cancellation rules do not apply; the terms (_TermsEn.cshtml:16, business use only) and the 30-day
+  price notice already fit. The Civil Code adhesion rules do apply to business customers (art. 1379 contract of adhesion,
+  1435 external clause void unless "expressément portée à la connaissance", 1436 illegible clause, 1437 abusive clause):
+  no new finding; the liability cap question of 2026-12-15 (item 3) stays open.
+- AODA, O. Reg. 191/11 (e-Laws version from 2026-03-30): "small organization" means "at least one but fewer than 50
+  employees in Ontario"; Complice has no employee in Ontario, so it is not an obligated organization; the website rule
+  (s. 14(4)) covers large organizations only.
+- **Sales taxes (for the owner, information only):** QST Act (T-0.1, "à jour au 15 octobre 2026") s. 294: a person is a
+  small supplier for a calendar quarter if taxable supplies by the person and its associates over the four preceding
+  quarters do not exceed $30,000. The GST/HST rule (Excise Tax Act s. 148) was **not read** (Justice Laws 403;
+  Revenu Québec pages 403/410): check it with the accountant before the first revenue.
+
+**Could not verify today:** PIPEDA's own text, CASL's consolidated text, Excise Tax Act s. 148 (Justice Laws refused);
+the CRTC and Revenu Québec pages; the Microsoft and Stripe data processing terms; whether the company's registered
+details are set in production.
+
 ## 2026-12-21 Training the owner imports (#39, phase 1); who is responsible for the content, what the proof says
 
 New (docs/design/imported-training-2026-12-16.md): the owner adds their own training (a PDF or a video link, up to 5
