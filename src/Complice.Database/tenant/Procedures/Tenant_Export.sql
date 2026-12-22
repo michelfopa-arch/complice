@@ -77,4 +77,6 @@ BEGIN
     FROM [tenant].[TrainingCompletion] c
     LEFT JOIN [auth].[SigningToken] t ON t.[SigningTokenId] = c.[SigningTokenId] AND t.[TenantId] = @TenantId
     WHERE c.[TenantId] = @TenantId ORDER BY c.[TrainingCompletionId];
+    -- Roadmap #121: job postings written with the Ontario job posting builder.
+    SELECT * FROM [tenant].[JobPosting] WHERE [TenantId] = @TenantId ORDER BY [JobPostingId];
 END;

@@ -56,7 +56,8 @@
 }
 @if (obligation.ObligationCode is "job_postings" or "ai_disclosure")
 {
-    <p><a asp-page="/Tools/JobPostingChecker" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["JobCheckFromObligation"]</a></p>
+    <p><a asp-page="/App/JobPostings" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-job-post-link>@T["JobPostFromObligation"]</a>
+       <a asp-page="/Tools/JobPostingChecker" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary">@T["JobCheckFromObligation"]</a></p>
 }
 
 <p class="small">

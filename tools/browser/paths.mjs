@@ -3957,6 +3957,74 @@ step('Guided pass: review and adopt one after another, skip, stop, summary', asy
   await passOwner.context.close();
 });
 
+// Roadmap #121: the Ontario job posting builder. The owner fills the short form; the checklist lists the items Ontario's
+// rules name with their sources, flags a range wider than $50,000 a year and a Canadian experience requirement, and the
+// text comes in English and French (copy or PDF). Saved per business, reopened, deleted. Québec businesses get a 404.
+const jobOwner = { email: `e2e-check-jobs-${suffix}@example.com` };
+step('Job posting builder: checklist, too wide a range, text in both languages, PDF, save and delete', async () => {
+  jobOwner.context = await newContext();
+  await setUpBusiness(await signIn(jobOwner, 'en'), `E2E check jobs ${suffix}`);
+  const rule = await open(jobOwner.context, '/en/app/obligation/job_postings');
+  check(await rule.locator('a[data-job-post-link][href="/en/app/jobpostings"]').count() === 1, 'the job posting rule does not link to the builder');
+
+  const page = await open(jobOwner.context, '/en/app/jobpostings');
+  check(await page.locator('[data-job-post-notice]').isVisible(), 'the builder does not show the no-guarantee notice');
+  check(/no guarantee of compliance/i.test(await page.locator('[data-job-post-notice]').innerText()), 'the notice does not say there is no guarantee');
+  check(await page.locator('#ai-yes').isChecked(), 'the AI answer does not start from the business profile');
+  check(await page.locator('#page-help').count() === 1, 'the builder has no "?" help link');
+  await page.fill('#Title', 'Line cook');
+  await page.fill('#Duties', 'Prepare meals on the line.');
+  await page.fill('#Qualifications', 'Canadian experience required.');
+  await page.fill('#PayMin', '40000');
+  await page.fill('#PayMax', '95000');
+  await page.selectOption('#PayPeriod', 'Year');
+  await page.check('#vacancy-yes');
+  await submit(page, '[data-job-post-preview]');
+
+  check(await page.locator('[data-job-post-applies="Yes"]').count() === 1, 'a 25-49 business is not told the rules may apply');
+  check(await page.locator('[data-job-post-check="pay"][data-status="Warning"] [data-job-post-too-wide]').count() === 1, 'a $55,000 range is not flagged as too wide');
+  check(await page.locator('[data-job-post-check="canadian_experience"][data-status="Warning"]').count() === 1, 'Canadian experience is not flagged');
+  check(await page.locator('[data-job-post-check="ai"][data-status="Included"]').count() === 1, 'the AI statement is not listed as included');
+  check(await page.locator('[data-job-post-check="pay"] a[href="https://www.ontario.ca/laws/regulation/r24476"]').count() === 1, 'the pay item does not cite the regulation');
+  const english = await page.inputValue('[data-job-post-text="en"]');
+  const french = await page.inputValue('[data-job-post-text="fr"]');
+  check(english.includes('This posting is for an existing vacancy.') && english.includes('We use artificial intelligence') && english.includes('Pay: $40,000 to $95,000 a year.'),
+    `the English text misses a statement: ${english}`);
+  check(french.includes('Cette offre vise un poste vacant existant.') && french.includes('intelligence artificielle') && french.includes('40\u00a0000\u00a0$'),
+    `the French text misses a statement: ${french}`);
+  check(!/\bcompl(ies|iant)\b/i.test((await page.locator('[data-job-post-result]').innerText()).replace(/not a statement that the posting complies/i, '')),
+    'the builder says the posting complies');
+
+  // The PDF, from what is typed.
+  const pdfFacts = await page.evaluate(async () => {
+    const response = await fetch('?handler=Pdf&lang=fr', { method: 'POST', body: new FormData(document.querySelector('#job-post-form')) });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return { status: response.status, type: response.headers.get('content-type'), head: String.fromCharCode(...bytes.slice(0, 4)) };
+  });
+  check(pdfFacts.status === 200 && pdfFacts.type === 'application/pdf' && pdfFacts.head === '%PDF', `the posting PDF answered ${JSON.stringify(pdfFacts)}`);
+
+  // Narrowed and saved; it comes back from the list, then goes.
+  await page.fill('#PayMax', '85000');
+  await page.fill('#Qualifications', 'Two years in a busy kitchen.');
+  await submit(page, '[data-job-post-save]');
+  check(/"Line cook" is saved/.test(await expectAlert(page)), 'saving does not say the posting is saved');
+  check(await page.locator('[data-job-post-check="pay"][data-status="Included"]').count() === 1, 'a $45,000 range is not listed as included');
+  check(await page.locator('[data-job-post-item]').count() === 1, 'the saved posting is not listed');
+  const reopened = await open(jobOwner.context, '/fr/app/jobpostings');
+  await submit(reopened, '[data-job-post-item] a');
+  check(await reopened.inputValue('#Title') === 'Line cook' && await reopened.inputValue('#PayMax') !== '', 'the saved posting does not reopen with its answers');
+  check(/Rémunération\u00a0: de 40\u00a0000\u00a0\$ à 85\u00a0000\u00a0\$ par année\./.test(await reopened.inputValue('[data-job-post-text="fr"]')), 'the reopened French text has not the pay');
+  await submit(reopened, '[data-job-post-delete]');
+  check(await reopened.locator('[data-job-post-item]').count() === 0, 'the deleted posting is still listed');
+
+  // Ontario only.
+  const quebec = await quebecOwner.context.newPage();
+  const response = await quebec.goto('/fr/app/jobpostings');
+  check(response?.status() === 404, `the builder answered ${response?.status()} to a Québec business`);
+  await quebec.close();
+  await jobOwner.context.close();
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with

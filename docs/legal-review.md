@@ -245,6 +245,55 @@ Same checker, same day; read 2026-12-22 unless said. Complice as a business sell
 the CRTC and Revenu Québec pages; the Microsoft and Stripe data processing terms; whether the company's registered
 details are set in production.
 
+## 2026-12-22 Ontario job posting builder (#121): sections read, what the checker must re-read
+
+New page /app/jobpostings (Ontario businesses only; a Québec business gets a 404): the owner types a title, duties,
+optional qualifications, pay (fixed or a range, per hour, month or year, hours a week for hourly pay), "existing
+vacancy" yes or no, "AI used" yes or no, and the employee count; the page lists the items the rules name, each with its
+section, says whether the text includes it, warns when a range is wider than $50,000 a year or an answer is missing,
+and writes the posting in English and French (copy, PDF). It never says a posting complies ("This list is not a
+statement that the posting complies"); the notice "Information and a tool, not legal advice; no guarantee of
+compliance" is on the page and in the PDF footer. Code: src/Complice.Core/Hiring/JobPostingBuilder.cs.
+
+**Texts read today (2026-12-22)** through the e-Laws data service behind ontario.ca/laws (the pages need JavaScript):
+- ESA 2000 (S.O. 2000, c. 41), current version from **2026-12-10**: Part III.1 ss. 8.1 (definitions; "employer"
+  includes a prospective employer), 8.2 (expected compensation or range; (2) prescribed exception; (3) prescribed range
+  limits), 8.3 (no requirement related to Canadian experience "in the posting or in any associated application form"),
+  8.4 (statement when AI is used "to screen, assess or select applicants for the position"), 8.5 (statement "whether
+  the posting is for an existing vacancy or not"), 8.6 (tell interviewed applicants), 8.7 (job posting platforms, not
+  shown: it binds platform operators); s. 15 (7.1) (keep each posting and its application form 3 years after it is
+  removed) and (7.1.1) (keep what was told under s. 8.6 for 3 years). All in force 2026-01-01 (2024, c. 3, Sched. 2;
+  2024, c. 19, Sched. 2; 2025, c. 13, Sched. 2). https://www.ontario.ca/laws/statute/00e41
+- O. Reg. 476/24 "Rules and exemptions re job postings" (only version, source law, filed 2024-11-29): s. 1 (Part III.1
+  does not apply under 25 employees on the posting day); s. 2 (1) (definitions of artificial intelligence and publicly
+  advertised job posting, with its four exclusions), 2 (2) ("compensation" means wages; "interview"); s. 3 (no pay
+  required above the equivalent of $200,000 a year, or a range ending above it); s. 4 (a range "shall not exceed an
+  amount equivalent to $50,000 annually"); s. 5 (45 days after the last interview; whether a hiring decision was made;
+  in person, in writing or using technology). https://www.ontario.ca/laws/regulation/r24476
+- ontario.ca "Your guide to the ESA: publicly advertised job postings" (updated 2026-02-24): every employee counts once,
+  part-time and casual included; "existing vacancy" means "a position that is imminently available for a qualified
+  candidate to fill"; the $85,000 to $135,000 and $85,000 to $140,000 examples; AI used by a recruiting firm counts.
+
+**Guides vs. the law (Complice's guides ontario-job-posting-rules, pay-ranges-in-job-postings, ai-in-hiring-disclosure,
+canadian-experience-in-job-postings):** they match the sections above on the 25 threshold, the $50,000 and $200,000
+figures, the four statements and the 45 days. To re-read: (1) pay-ranges "Use the same pay information wherever the
+same posting appears" has no source in the Act, the regulation or the ontario.ca page read today; (2) the guides say
+"Under 25, these rules do not apply": true for Part III.1 (reg. s. 1), but the 3-year retention is in s. 15 (7.1),
+outside Part III.1, and reg. s. 1 does not name it; whether it still binds an employer under 25 is open (the builder
+lists it as "to do after posting" for everyone without saying it applies under 25); (3) the ESA notes that s. 8.2 "is
+repealed" on a day to be named by proclamation (2024, c. 3, Sched. 2, s. 2 (2), not in force): watch it (law watch);
+(4) the brief named the "Working for Workers Act, 2024"; the amending Acts are the Working for Workers Four Act, 2024
+(c. 3) and Five Act, 2024 (c. 19), as the regulation's s. 6 says. No guide was changed.
+
+**For the checker to re-read:** (a) the hourly conversion: the regulation sets no method; the builder compares an
+hourly range at the hours a week the owner types (40 if empty) × 52 and says so on the page; (b) the statements the
+builder writes: "This posting is for an existing vacancy." / "This posting is not for an existing vacancy." / "We use
+artificial intelligence to screen, assess or select applicants for this position." and the French "Cette offre vise
+(ne vise pas) un poste vacant existant." / "Nous utilisons l'intelligence artificielle pour trier, évaluer ou choisir
+les candidatures à ce poste."; (c) the French section titles of the ESA ("Loi de 2000 sur les normes d'emploi") were
+not opened in French today; (d) the Canadian experience check reuses the public checker's word list on the owner's own
+text, a warning only. Status: open, low.
+
 ## 2026-12-21 Training the owner imports (#39, phase 1); who is responsible for the content, what the proof says
 
 New (docs/design/imported-training-2026-12-16.md): the owner adds their own training (a PDF or a video link, up to 5

@@ -8690,4 +8690,307 @@
   <data name="OwnTrainingBinderThroughLink" xml:space="preserve">
     <value>Completed through the link, confirmed with the typed name</value>
   </data>
+  <data name="JobPostTitle" xml:space="preserve">
+    <value>Job posting builder</value>
+  </data>
+  <data name="JobPostIntro" xml:space="preserve">
+    <value>Write a job posting with the statements Ontario&apos;s rules for public job postings name. Complice lists the items that may apply, with their official source, and shows which ones your text includes. It does not review your hiring or say that a posting complies.</value>
+  </data>
+  <data name="JobPostNotice" xml:space="preserve">
+    <value>Information and a tool, not legal advice; no guarantee of compliance. Review the text before you post it.</value>
+  </data>
+  <data name="JobPostFieldTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="JobPostFieldDuties" xml:space="preserve">
+    <value>Duties</value>
+  </data>
+  <data name="JobPostDutiesHint" xml:space="preserve">
+    <value>What the person will do. Your text is used as you type it.</value>
+  </data>
+  <data name="JobPostFieldQualifications" xml:space="preserve">
+    <value>Qualifications (optional)</value>
+  </data>
+  <data name="JobPostQualificationsHint" xml:space="preserve">
+    <value>The skills, experience and licences the job needs. Do not ask for Canadian experience.</value>
+  </data>
+  <data name="JobPostPayTitle" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="JobPostPayHint" xml:space="preserve">
+    <value>A fixed pay: fill in the minimum only. A range: the minimum and the maximum.</value>
+  </data>
+  <data name="JobPostPayMin" xml:space="preserve">
+    <value>Minimum, or fixed pay ($)</value>
+  </data>
+  <data name="JobPostPayMax" xml:space="preserve">
+    <value>Maximum ($)</value>
+  </data>
+  <data name="JobPostPeriod" xml:space="preserve">
+    <value>Per</value>
+  </data>
+  <data name="JobPostPeriodHour" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="JobPostPeriodMonth" xml:space="preserve">
+    <value>month</value>
+  </data>
+  <data name="JobPostPeriodYear" xml:space="preserve">
+    <value>year</value>
+  </data>
+  <data name="JobPostHours" xml:space="preserve">
+    <value>Hours a week (hourly pay)</value>
+  </data>
+  <data name="JobPostHoursHint" xml:space="preserve">
+    <value>Used only to compare an hourly range with the yearly limit. Empty: {0} hours.</value>
+  </data>
+  <data name="JobPostVacancyQuestion" xml:space="preserve">
+    <value>Is this posting for an existing vacancy?</value>
+  </data>
+  <data name="JobPostVacancyHint" xml:space="preserve">
+    <value>An existing vacancy is a position that is available now for a qualified person to fill.</value>
+  </data>
+  <data name="JobPostVacancyYes" xml:space="preserve">
+    <value>Yes, an existing vacancy</value>
+  </data>
+  <data name="JobPostVacancyNo" xml:space="preserve">
+    <value>No, not an existing vacancy</value>
+  </data>
+  <data name="JobPostAiQuestion" xml:space="preserve">
+    <value>Do you use artificial intelligence to screen, assess or select applicants for this job?</value>
+  </data>
+  <data name="JobPostAiHint" xml:space="preserve">
+    <value>Ask your job board or hiring software whether it ranks, scores or filters applicants automatically. A recruiting firm acting for you counts too.</value>
+  </data>
+  <data name="JobPostEmployees" xml:space="preserve">
+    <value>Employees on the day the posting goes up</value>
+  </data>
+  <data name="JobPostEmployeesHint" xml:space="preserve">
+    <value>Count every employee once, part-time and casual included.</value>
+  </data>
+  <data name="JobPostEmployeesProfile" xml:space="preserve">
+    <value>Your business profile says {0}.</value>
+  </data>
+  <data name="JobPostPreview" xml:space="preserve">
+    <value>Show the checklist and the text</value>
+  </data>
+  <data name="JobPostSave" xml:space="preserve">
+    <value>Save this posting</value>
+  </data>
+  <data name="JobPostSaveChanges" xml:space="preserve">
+    <value>Save the changes</value>
+  </data>
+  <data name="JobPostSaved" xml:space="preserve">
+    <value>&quot;{0}&quot; is saved.</value>
+  </data>
+  <data name="JobPostDeleted" xml:space="preserve">
+    <value>The posting is deleted.</value>
+  </data>
+  <data name="JobPostNotFound" xml:space="preserve">
+    <value>This posting was not found.</value>
+  </data>
+  <data name="JobPostNotAllowed" xml:space="preserve">
+    <value>Only a person of this business can save its postings.</value>
+  </data>
+  <data name="JobPostDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="JobPostNew" xml:space="preserve">
+    <value>Start a new posting</value>
+  </data>
+  <data name="JobPostSavedTitle" xml:space="preserve">
+    <value>Saved postings</value>
+  </data>
+  <data name="JobPostUpdatedOn" xml:space="preserve">
+    <value>Last changed {0}</value>
+  </data>
+  <data name="JobPostErr_title_required" xml:space="preserve">
+    <value>Enter the job title.</value>
+  </data>
+  <data name="JobPostErr_duties_required" xml:space="preserve">
+    <value>Enter the duties.</value>
+  </data>
+  <data name="JobPostErr_pay_invalid" xml:space="preserve">
+    <value>Enter pay amounts above zero.</value>
+  </data>
+  <data name="JobPostErr_pay_order" xml:space="preserve">
+    <value>The maximum pay is lower than the minimum.</value>
+  </data>
+  <data name="JobPostErr_hours_invalid" xml:space="preserve">
+    <value>Enter between 1 and 80 hours a week.</value>
+  </data>
+  <data name="JobPostErr_employees_invalid" xml:space="preserve">
+    <value>Enter the number of employees, 0 or more.</value>
+  </data>
+  <data name="JobPostChecklistTitle" xml:space="preserve">
+    <value>What Ontario&apos;s rules list for this posting</value>
+  </data>
+  <data name="JobPostApplies_Yes" xml:space="preserve">
+    <value>With {0} or more employees on the posting day, these rules may apply to your public job postings.</value>
+  </data>
+  <data name="JobPostApplies_No" xml:space="preserve">
+    <value>With fewer than {0} employees on the posting day, these rules do not apply to your postings (O. Reg. 476/24, s. 1). You may still include the items below.</value>
+  </data>
+  <data name="JobPostApplies_Unknown" xml:space="preserve">
+    <value>These rules apply only to employers with {0} or more employees on the posting day. Enter your number of employees.</value>
+  </data>
+  <data name="JobPostAppliesFromProfile" xml:space="preserve">
+    <value>(from your business profile&apos;s number of employees)</value>
+  </data>
+  <data name="JobPostChecklistIntro" xml:space="preserve">
+    <value>Each item says whether the text below includes it. This list is not a statement that the posting complies.</value>
+  </data>
+  <data name="JobPostItem_pay" xml:space="preserve">
+    <value>Expected pay or pay range</value>
+  </data>
+  <data name="JobPostItem_vacancy" xml:space="preserve">
+    <value>Statement on an existing vacancy</value>
+  </data>
+  <data name="JobPostItem_ai" xml:space="preserve">
+    <value>Statement on the use of artificial intelligence</value>
+  </data>
+  <data name="JobPostItem_canadian_experience" xml:space="preserve">
+    <value>No Canadian experience requirement</value>
+  </data>
+  <data name="JobPostItem_interview_follow_up" xml:space="preserve">
+    <value>Telling interviewed applicants</value>
+  </data>
+  <data name="JobPostItem_keep_copies" xml:space="preserve">
+    <value>Keeping copies</value>
+  </data>
+  <data name="JobPostRule_pay" xml:space="preserve">
+    <value>The posting gives the expected pay or a range. A range may not be wider than the equivalent of {0} a year. Not required when the pay, or the top of the range, is above the equivalent of {1} a year.</value>
+  </data>
+  <data name="JobPostRule_vacancy" xml:space="preserve">
+    <value>The posting says whether it is for an existing vacancy.</value>
+  </data>
+  <data name="JobPostRule_ai" xml:space="preserve">
+    <value>If artificial intelligence screens, assesses or selects applicants for the position, the posting says so.</value>
+  </data>
+  <data name="JobPostRule_canadian_experience" xml:space="preserve">
+    <value>The posting and its application form include no requirement related to Canadian experience.</value>
+  </data>
+  <data name="JobPostRule_interview_follow_up" xml:space="preserve">
+    <value>After the posting: tell each applicant you interview whether a hiring decision has been made, within {2} days of their last interview, in person, in writing or using technology.</value>
+  </data>
+  <data name="JobPostRule_keep_copies" xml:space="preserve">
+    <value>After the posting: keep a copy of the posting and its application form for {3} years after it is taken down, and what you told each interviewed applicant for {3} years.</value>
+  </data>
+  <data name="JobPostStatus_Included" xml:space="preserve">
+    <value>Included in the text</value>
+  </data>
+  <data name="JobPostStatus_NotNeeded" xml:space="preserve">
+    <value>No statement needed</value>
+  </data>
+  <data name="JobPostStatus_Missing" xml:space="preserve">
+    <value>Answer missing</value>
+  </data>
+  <data name="JobPostStatus_Warning" xml:space="preserve">
+    <value>To fix</value>
+  </data>
+  <data name="JobPostStatus_After" xml:space="preserve">
+    <value>To do after posting</value>
+  </data>
+  <data name="JobPostMissing_pay" xml:space="preserve">
+    <value>Enter the pay, unless it is above the limit of the exception.</value>
+  </data>
+  <data name="JobPostMissing_vacancy" xml:space="preserve">
+    <value>Answer whether the posting is for an existing vacancy: the text needs the statement either way.</value>
+  </data>
+  <data name="JobPostMissing_ai" xml:space="preserve">
+    <value>Answer whether artificial intelligence is used: a statement is needed when it is.</value>
+  </data>
+  <data name="JobPostPayTooWide" xml:space="preserve">
+    <value>The range is {0} wide a year, wider than the {1} limit. Narrow the range.</value>
+  </data>
+  <data name="JobPostPayExempt" xml:space="preserve">
+    <value>The pay is above the equivalent of {0} a year: including it is not required. Your text includes it as entered.</value>
+  </data>
+  <data name="JobPostAnnualNote" xml:space="preserve">
+    <value>Hourly range compared at {0} hours a week, 52 weeks: {1} wide a year. The regulation does not say how to convert an hourly range.</value>
+  </data>
+  <data name="JobPostCanadianFound" xml:space="preserve">
+    <value>Your text names Canadian experience: </value>
+  </data>
+  <data name="JobPostSourceAct_pay" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.2</value>
+  </data>
+  <data name="JobPostSourceReg_pay" xml:space="preserve">
+    <value>O. Reg. 476/24, ss. 3 and 4</value>
+  </data>
+  <data name="JobPostSourceAct_vacancy" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.5</value>
+  </data>
+  <data name="JobPostSourceAct_ai" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.4</value>
+  </data>
+  <data name="JobPostSourceReg_ai" xml:space="preserve">
+    <value>O. Reg. 476/24, s. 2 (1) (definition)</value>
+  </data>
+  <data name="JobPostSourceAct_canadian_experience" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.3</value>
+  </data>
+  <data name="JobPostSourceAct_interview_follow_up" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.6</value>
+  </data>
+  <data name="JobPostSourceReg_interview_follow_up" xml:space="preserve">
+    <value>O. Reg. 476/24, s. 5</value>
+  </data>
+  <data name="JobPostSourceAct_keep_copies" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 15 (7.1) and (7.1.1)</value>
+  </data>
+  <data name="JobPostExcluded" xml:space="preserve">
+    <value>Not covered: a general recruitment campaign or &quot;help wanted&quot; sign that names no specific position, a posting open only to your current employees, and work done outside Ontario (O. Reg. 476/24, s. 2 (1)).</value>
+  </data>
+  <data name="JobPostTextTitle" xml:space="preserve">
+    <value>Your posting</value>
+  </data>
+  <data name="JobPostTextIntro" xml:space="preserve">
+    <value>Your title, duties and qualifications stay as you typed them; Complice adds the pay, vacancy and artificial intelligence statements in each language. Translate your own text for the French version.</value>
+  </data>
+  <data name="JobPostTextEn" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="JobPostTextFr" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="JobPostPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="JobPostPdfFooter" xml:space="preserve">
+    <value>Draft prepared on {0}. Review it before posting. Information, not legal advice; no guarantee of compliance.</value>
+  </data>
+  <data name="JobPostFromObligation" xml:space="preserve">
+    <value>Write a job posting</value>
+  </data>
+  <data name="DashJobPostTitle" xml:space="preserve">
+    <value>Job postings</value>
+  </data>
+  <data name="DashJobPostHint" xml:space="preserve">
+    <value>Write a public job posting with the statements Ontario&apos;s rules name, in English and French.</value>
+  </data>
+  <data name="DashJobPostButton" xml:space="preserve">
+    <value>Write a posting</value>
+  </data>
+  <data name="JobPostBand_n1_5" xml:space="preserve">
+    <value>1 to 5 employees</value>
+  </data>
+  <data name="JobPostBand_n6_9" xml:space="preserve">
+    <value>6 to 9 employees</value>
+  </data>
+  <data name="JobPostBand_n10_19" xml:space="preserve">
+    <value>10 to 19 employees</value>
+  </data>
+  <data name="JobPostBand_n20_24" xml:space="preserve">
+    <value>20 to 24 employees</value>
+  </data>
+  <data name="JobPostBand_n25_49" xml:space="preserve">
+    <value>25 to 49 employees</value>
+  </data>
+  <data name="JobPostBand_n50_99" xml:space="preserve">
+    <value>50 to 99 employees</value>
+  </data>
+  <data name="JobPostBand_n100_plus" xml:space="preserve">
+    <value>100 employees or more</value>
+  </data>
 </root>

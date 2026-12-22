@@ -33,6 +33,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<PracticeData>();
         services.AddSingleton<Complice.Core.Complaints.ComplaintData>();
         services.AddSingleton<Complice.Core.Privacy.IncidentData>();
+        services.AddSingleton<Complice.Core.Hiring.JobPostingData>();
         // Explicit factory: the container would otherwise pick the IEnumerable<Guide> constructor and pass no guides.
         services.AddSingleton(_ => new Complice.Core.Guides.GuideLibrary());
         services.AddSingleton(_ => new Complice.Core.News.NewsLibrary());

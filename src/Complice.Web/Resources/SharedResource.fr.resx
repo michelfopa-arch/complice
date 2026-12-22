@@ -8690,4 +8690,307 @@
   <data name="OwnTrainingBinderThroughLink" xml:space="preserve">
     <value>Faite au moyen du lien, confirmée par le nom tapé</value>
   </data>
+  <data name="JobPostTitle" xml:space="preserve">
+    <value>Rédaction d&apos;offres d&apos;emploi</value>
+  </data>
+  <data name="JobPostIntro" xml:space="preserve">
+    <value>Rédigez une offre d&apos;emploi avec les mentions que nomment les règles de l&apos;Ontario sur les offres d&apos;emploi publiques. Complice liste les éléments qui peuvent s&apos;appliquer, avec leur source officielle, et indique lesquels votre texte contient. Il n&apos;examine pas votre embauche et ne dit pas qu&apos;une offre est conforme.</value>
+  </data>
+  <data name="JobPostNotice" xml:space="preserve">
+    <value>Information et outil, et non un avis juridique; aucune garantie de conformité. Relisez le texte avant de le publier.</value>
+  </data>
+  <data name="JobPostFieldTitle" xml:space="preserve">
+    <value>Titre du poste</value>
+  </data>
+  <data name="JobPostFieldDuties" xml:space="preserve">
+    <value>Tâches</value>
+  </data>
+  <data name="JobPostDutiesHint" xml:space="preserve">
+    <value>Ce que la personne fera. Votre texte est repris tel que vous l&apos;écrivez.</value>
+  </data>
+  <data name="JobPostFieldQualifications" xml:space="preserve">
+    <value>Qualifications (facultatif)</value>
+  </data>
+  <data name="JobPostQualificationsHint" xml:space="preserve">
+    <value>Les compétences, l&apos;expérience et les permis que le poste exige. N&apos;exigez pas d&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobPostPayTitle" xml:space="preserve">
+    <value>Rémunération</value>
+  </data>
+  <data name="JobPostPayHint" xml:space="preserve">
+    <value>Un salaire fixe : remplissez seulement le minimum. Une fourchette : le minimum et le maximum.</value>
+  </data>
+  <data name="JobPostPayMin" xml:space="preserve">
+    <value>Minimum, ou salaire fixe ($)</value>
+  </data>
+  <data name="JobPostPayMax" xml:space="preserve">
+    <value>Maximum ($)</value>
+  </data>
+  <data name="JobPostPeriod" xml:space="preserve">
+    <value>Par</value>
+  </data>
+  <data name="JobPostPeriodHour" xml:space="preserve">
+    <value>heure</value>
+  </data>
+  <data name="JobPostPeriodMonth" xml:space="preserve">
+    <value>mois</value>
+  </data>
+  <data name="JobPostPeriodYear" xml:space="preserve">
+    <value>année</value>
+  </data>
+  <data name="JobPostHours" xml:space="preserve">
+    <value>Heures par semaine (salaire horaire)</value>
+  </data>
+  <data name="JobPostHoursHint" xml:space="preserve">
+    <value>Sert seulement à comparer une fourchette horaire avec la limite annuelle. Vide : {0} heures.</value>
+  </data>
+  <data name="JobPostVacancyQuestion" xml:space="preserve">
+    <value>Cette offre vise-t-elle un poste vacant existant?</value>
+  </data>
+  <data name="JobPostVacancyHint" xml:space="preserve">
+    <value>Un poste vacant existant est un poste disponible dès maintenant pour une personne qualifiée.</value>
+  </data>
+  <data name="JobPostVacancyYes" xml:space="preserve">
+    <value>Oui, un poste vacant existant</value>
+  </data>
+  <data name="JobPostVacancyNo" xml:space="preserve">
+    <value>Non, pas un poste vacant existant</value>
+  </data>
+  <data name="JobPostAiQuestion" xml:space="preserve">
+    <value>Utilisez-vous l&apos;intelligence artificielle pour trier, évaluer ou choisir les candidatures à ce poste?</value>
+  </data>
+  <data name="JobPostAiHint" xml:space="preserve">
+    <value>Demandez à votre site d&apos;emploi ou à votre logiciel d&apos;embauche s&apos;il classe, note ou filtre les candidatures automatiquement. Une agence de recrutement qui agit pour vous compte aussi.</value>
+  </data>
+  <data name="JobPostEmployees" xml:space="preserve">
+    <value>Personnes employées le jour de la publication</value>
+  </data>
+  <data name="JobPostEmployeesHint" xml:space="preserve">
+    <value>Comptez chaque personne employée une fois, temps partiel et occasionnel compris.</value>
+  </data>
+  <data name="JobPostEmployeesProfile" xml:space="preserve">
+    <value>Le profil de votre entreprise indique {0}.</value>
+  </data>
+  <data name="JobPostPreview" xml:space="preserve">
+    <value>Afficher la liste et le texte</value>
+  </data>
+  <data name="JobPostSave" xml:space="preserve">
+    <value>Enregistrer cette offre</value>
+  </data>
+  <data name="JobPostSaveChanges" xml:space="preserve">
+    <value>Enregistrer les modifications</value>
+  </data>
+  <data name="JobPostSaved" xml:space="preserve">
+    <value>« {0} » est enregistrée.</value>
+  </data>
+  <data name="JobPostDeleted" xml:space="preserve">
+    <value>L&apos;offre est supprimée.</value>
+  </data>
+  <data name="JobPostNotFound" xml:space="preserve">
+    <value>Cette offre est introuvable.</value>
+  </data>
+  <data name="JobPostNotAllowed" xml:space="preserve">
+    <value>Seule une personne de cette entreprise peut enregistrer ses offres.</value>
+  </data>
+  <data name="JobPostDelete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="JobPostNew" xml:space="preserve">
+    <value>Commencer une nouvelle offre</value>
+  </data>
+  <data name="JobPostSavedTitle" xml:space="preserve">
+    <value>Offres enregistrées</value>
+  </data>
+  <data name="JobPostUpdatedOn" xml:space="preserve">
+    <value>Modifiée le {0}</value>
+  </data>
+  <data name="JobPostErr_title_required" xml:space="preserve">
+    <value>Entrez le titre du poste.</value>
+  </data>
+  <data name="JobPostErr_duties_required" xml:space="preserve">
+    <value>Entrez les tâches.</value>
+  </data>
+  <data name="JobPostErr_pay_invalid" xml:space="preserve">
+    <value>Entrez des montants supérieurs à zéro.</value>
+  </data>
+  <data name="JobPostErr_pay_order" xml:space="preserve">
+    <value>Le maximum est inférieur au minimum.</value>
+  </data>
+  <data name="JobPostErr_hours_invalid" xml:space="preserve">
+    <value>Entrez de 1 à 80 heures par semaine.</value>
+  </data>
+  <data name="JobPostErr_employees_invalid" xml:space="preserve">
+    <value>Entrez le nombre de personnes employées, 0 ou plus.</value>
+  </data>
+  <data name="JobPostChecklistTitle" xml:space="preserve">
+    <value>Ce que les règles de l&apos;Ontario énumèrent pour cette offre</value>
+  </data>
+  <data name="JobPostApplies_Yes" xml:space="preserve">
+    <value>Avec {0} personnes employées ou plus le jour de la publication, ces règles peuvent viser vos offres publiques.</value>
+  </data>
+  <data name="JobPostApplies_No" xml:space="preserve">
+    <value>Avec moins de {0} personnes employées le jour de la publication, ces règles ne visent pas vos offres (Règl. de l&apos;Ont. 476/24, art. 1). Vous pouvez quand même inclure les éléments ci-dessous.</value>
+  </data>
+  <data name="JobPostApplies_Unknown" xml:space="preserve">
+    <value>Ces règles visent seulement les employeurs de {0} personnes employées ou plus le jour de la publication. Entrez votre nombre de personnes employées.</value>
+  </data>
+  <data name="JobPostAppliesFromProfile" xml:space="preserve">
+    <value>(selon le nombre de personnes employées du profil de votre entreprise)</value>
+  </data>
+  <data name="JobPostChecklistIntro" xml:space="preserve">
+    <value>Chaque élément indique si le texte ci-dessous le contient. Cette liste n&apos;affirme pas que l&apos;offre est conforme.</value>
+  </data>
+  <data name="JobPostItem_pay" xml:space="preserve">
+    <value>Salaire prévu ou fourchette</value>
+  </data>
+  <data name="JobPostItem_vacancy" xml:space="preserve">
+    <value>Mention d&apos;un poste vacant existant</value>
+  </data>
+  <data name="JobPostItem_ai" xml:space="preserve">
+    <value>Mention de l&apos;utilisation de l&apos;intelligence artificielle</value>
+  </data>
+  <data name="JobPostItem_canadian_experience" xml:space="preserve">
+    <value>Aucune exigence d&apos;expérience canadienne</value>
+  </data>
+  <data name="JobPostItem_interview_follow_up" xml:space="preserve">
+    <value>Réponse aux personnes reçues en entrevue</value>
+  </data>
+  <data name="JobPostItem_keep_copies" xml:space="preserve">
+    <value>Conservation des copies</value>
+  </data>
+  <data name="JobPostRule_pay" xml:space="preserve">
+    <value>L&apos;offre indique le salaire prévu ou une fourchette. L&apos;écart d&apos;une fourchette ne peut pas dépasser l&apos;équivalent de {0} par année. Non requis lorsque le salaire, ou le haut de la fourchette, dépasse l&apos;équivalent de {1} par année.</value>
+  </data>
+  <data name="JobPostRule_vacancy" xml:space="preserve">
+    <value>L&apos;offre précise si elle vise un poste vacant existant.</value>
+  </data>
+  <data name="JobPostRule_ai" xml:space="preserve">
+    <value>Si l&apos;intelligence artificielle sert à trier, évaluer ou choisir les candidatures au poste, l&apos;offre le mentionne.</value>
+  </data>
+  <data name="JobPostRule_canadian_experience" xml:space="preserve">
+    <value>L&apos;offre et son formulaire de candidature ne contiennent aucune exigence liée à l&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobPostRule_interview_follow_up" xml:space="preserve">
+    <value>Après l&apos;offre : dites à chaque personne reçue en entrevue si une décision d&apos;embauche a été prise, dans les {2} jours suivant sa dernière entrevue, en personne, par écrit ou par un moyen technologique.</value>
+  </data>
+  <data name="JobPostRule_keep_copies" xml:space="preserve">
+    <value>Après l&apos;offre : conservez une copie de l&apos;offre et de son formulaire de candidature pendant {3} ans après son retrait, et ce que vous avez dit à chaque personne reçue en entrevue pendant {3} ans.</value>
+  </data>
+  <data name="JobPostStatus_Included" xml:space="preserve">
+    <value>Inclus dans le texte</value>
+  </data>
+  <data name="JobPostStatus_NotNeeded" xml:space="preserve">
+    <value>Aucune mention requise</value>
+  </data>
+  <data name="JobPostStatus_Missing" xml:space="preserve">
+    <value>Réponse manquante</value>
+  </data>
+  <data name="JobPostStatus_Warning" xml:space="preserve">
+    <value>À corriger</value>
+  </data>
+  <data name="JobPostStatus_After" xml:space="preserve">
+    <value>À faire après la publication</value>
+  </data>
+  <data name="JobPostMissing_pay" xml:space="preserve">
+    <value>Entrez le salaire, sauf s&apos;il dépasse la limite de l&apos;exception.</value>
+  </data>
+  <data name="JobPostMissing_vacancy" xml:space="preserve">
+    <value>Indiquez si l&apos;offre vise un poste vacant existant : le texte doit le préciser dans les deux cas.</value>
+  </data>
+  <data name="JobPostMissing_ai" xml:space="preserve">
+    <value>Indiquez si l&apos;intelligence artificielle est utilisée : une mention est requise si c&apos;est le cas.</value>
+  </data>
+  <data name="JobPostPayTooWide" xml:space="preserve">
+    <value>L&apos;écart de la fourchette est de {0} par année, plus que la limite de {1}. Réduisez la fourchette.</value>
+  </data>
+  <data name="JobPostPayExempt" xml:space="preserve">
+    <value>Le salaire dépasse l&apos;équivalent de {0} par année : l&apos;indiquer n&apos;est pas requis. Votre texte l&apos;inclut tel qu&apos;il est entré.</value>
+  </data>
+  <data name="JobPostAnnualNote" xml:space="preserve">
+    <value>Fourchette horaire comparée à {0} heures par semaine, 52 semaines : écart de {1} par année. Le règlement ne précise pas comment convertir une fourchette horaire.</value>
+  </data>
+  <data name="JobPostCanadianFound" xml:space="preserve">
+    <value>Votre texte mentionne l&apos;expérience canadienne : </value>
+  </data>
+  <data name="JobPostSourceAct_pay" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.2</value>
+  </data>
+  <data name="JobPostSourceReg_pay" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, art. 3 et 4</value>
+  </data>
+  <data name="JobPostSourceAct_vacancy" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.5</value>
+  </data>
+  <data name="JobPostSourceAct_ai" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.4</value>
+  </data>
+  <data name="JobPostSourceReg_ai" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, par. 2 (1) (définition)</value>
+  </data>
+  <data name="JobPostSourceAct_canadian_experience" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.3</value>
+  </data>
+  <data name="JobPostSourceAct_interview_follow_up" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.6</value>
+  </data>
+  <data name="JobPostSourceReg_interview_follow_up" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, art. 5</value>
+  </data>
+  <data name="JobPostSourceAct_keep_copies" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, par. 15 (7.1) et (7.1.1)</value>
+  </data>
+  <data name="JobPostExcluded" xml:space="preserve">
+    <value>Ne sont pas visés : une campagne de recrutement générale ou une affiche « On embauche » qui ne nomme aucun poste précis, une offre réservée à votre personnel actuel et le travail exercé hors de l&apos;Ontario (Règl. de l&apos;Ont. 476/24, par. 2 (1)).</value>
+  </data>
+  <data name="JobPostTextTitle" xml:space="preserve">
+    <value>Votre offre</value>
+  </data>
+  <data name="JobPostTextIntro" xml:space="preserve">
+    <value>Votre titre, vos tâches et vos qualifications restent tels que vous les avez écrits; Complice ajoute les mentions sur le salaire, le poste vacant et l&apos;intelligence artificielle dans chaque langue. Traduisez votre propre texte pour la version française.</value>
+  </data>
+  <data name="JobPostTextEn" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="JobPostTextFr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="JobPostPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="JobPostPdfFooter" xml:space="preserve">
+    <value>Brouillon préparé le {0}. Relisez-le avant de le publier. Information, et non un avis juridique; aucune garantie de conformité.</value>
+  </data>
+  <data name="JobPostFromObligation" xml:space="preserve">
+    <value>Rédiger une offre d&apos;emploi</value>
+  </data>
+  <data name="DashJobPostTitle" xml:space="preserve">
+    <value>Offres d&apos;emploi</value>
+  </data>
+  <data name="DashJobPostHint" xml:space="preserve">
+    <value>Rédigez une offre d&apos;emploi publique avec les mentions que nomment les règles de l&apos;Ontario, en anglais et en français.</value>
+  </data>
+  <data name="DashJobPostButton" xml:space="preserve">
+    <value>Rédiger une offre</value>
+  </data>
+  <data name="JobPostBand_n1_5" xml:space="preserve">
+    <value>1 à 5 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n6_9" xml:space="preserve">
+    <value>6 à 9 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n10_19" xml:space="preserve">
+    <value>10 à 19 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n20_24" xml:space="preserve">
+    <value>20 à 24 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n25_49" xml:space="preserve">
+    <value>25 à 49 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n50_99" xml:space="preserve">
+    <value>50 à 99 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n100_plus" xml:space="preserve">
+    <value>100 personnes employées ou plus</value>
+  </data>
 </root>

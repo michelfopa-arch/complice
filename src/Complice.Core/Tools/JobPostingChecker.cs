@@ -144,6 +144,18 @@ public static class JobPostingChecker
         };
     }
 
+    /// <summary>
+    /// The sentence of a text that names Canadian (or Ontario, North American) experience, with how it reads:
+    /// <see cref="CheckStatus.Problem"/> as a requirement, <see cref="CheckStatus.Review"/> when unclear;
+    /// null when the text names none (or says it is not required). Used by the job posting builder (roadmap #121).
+    /// </summary>
+    public static PostingCheck? CanadianExperienceMention(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var check = CheckCanadianExperience(Normalize(text.Length > MaxLength ? text[..MaxLength] : text));
+        return check.Status == CheckStatus.Ok ? null : check;
+    }
+
     private static PostingCheck CheckCanadianExperience(string posting)
     {
         if (Find(posting, CanadianExperience) is { } quote)

@@ -334,6 +334,19 @@ else
         </div>
     }
 
+    @* Roadmap #121: the Ontario job posting builder (Ontario businesses only, after set-up). *@
+    @if (business.JurisdictionCode == "ON" && !setup)
+    {
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white" data-job-post-card>
+            <icon name="briefcase" class="card-icon" />
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["DashJobPostTitle"]</div>
+                <div class="small text-muted">@T["DashJobPostHint"]</div>
+            </div>
+            <a asp-page="/App/JobPostings" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashJobPostButton"]</a>
+        </div>
+    }
+
     @if (!setup)
     {
         <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white" data-reminders-card>
