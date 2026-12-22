@@ -344,3 +344,175 @@ Search volumes for every query; count of Québec syndicates, STR principal resid
 landlords, Florida 25+ unit associations; Condoaide, CondoFix, RentEasy, Florida vendor and Weglot prices on their own
 pages; Bill 20 status; OQLF regulation text; C.c.Q. art. 1942 notice windows; Florida SaaS sales tax; whether
 restaurants must keep temperature logs.
+
+---
+
+## App stores and online ads (2026-12-22)
+
+Mary, second pass the same day. The owner now wants ideas that find customers **without heavy marketing**. Online ads
+(Google, Meta, LinkedIn) are allowed; nothing offline. All sources accessed **2026-12-22**. Ratings and review counts
+were read on the store page that day unless marked *(search snippet)* or *(third-party tracker)*. Exchange rate used:
+**1 CAD = 0.6961 USD**, the rate shown on the Shopify App Store pages that day (so US$1 ≈ CA$1.44).
+
+### A. What the stores charge and require
+
+| Store | Commission | Listing rules that matter for us | Source |
+|---|---|---|---|
+| Shopify App Store | 0% on the first US$1M **lifetime** app revenue (counted from 2025-01-01; lifetime model since 2025-06-16), then 15%; 2.9% processing fee; US$19 one-time registration | Charges must go through Shopify's Billing API (no Stripe); mandatory privacy webhooks (customers/data_request, customers/redact, shop/redact); human review, 4 days to 4–5 weeks (developer reports, unverified) | [revenue share](https://shopify.dev/docs/apps/launch/distribution/revenue-share), [changelog 2025-04-24](https://shopify.dev/changelog/update-to-shopifys-app-developer-revenue-share), [requirements](https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements), [privacy webhooks](https://shopify.dev/apps/build/privacy-law-compliance), [developer thread](https://community.shopify.com/t/shipped-my-first-shopify-app-after-3-months-what-app-store-review-actually-checks-for-and-5-things-id-do-differently/623050) |
+| QuickBooks (Intuit) App Store | No revenue share found this run (**unverified**). API fees: Builder tier free (Core API uncapped, 500,000 CorePlus credits/month, blocked above); Silver US$300/month (Apideck, third-party) | Self-assessment questionnaire for any production app; listing = technical, security and marketing review; one app card per country; annual security review once listed or above 500 connections | [partner FAQ](https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq), [Apideck](https://www.apideck.com/blog/quickbooks-api-pricing-and-the-intuit-app-partner-program), [review process](https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review), [compliance](https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/maintaining-compliance) |
+| Xero App Store | 15% revenue share **retired 2026-03-02**; tiers by connections: free (5), AUD 35 (50), AUD 245 (1,000), AUD 1,445 (10,000); App Store billing wound down, we bill ourselves | Certification by checkpoints; minimum active connections 10 (Xero page) or 5 (other source), **conflict**; granular scopes only for apps created after 2026-03-02 | [Xero pricing](https://developer.xero.com/pricing), [The Register 2025-12-04](https://www.theregister.com/2025/12/04/xero_api_fees_change/), [grow with Xero](https://developer.xero.com/grow-with-xero), [Codat checkpoints](https://docs.codat.io/integrations/accounting/xero/partner-certification/checkpoints-app-store) |
+| Microsoft AppSource / Marketplace | 3% on transactable offers; free to list | Partner Center account; a Teams app needs Microsoft 365 certification for trust (not checked) | [Marketplace FAQ](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide) |
+| Chrome Web Store | US$5 one-time (2010 source, current amount **unverified**); no built-in payments since 2021 (we bill ourselves) | Standard review | [register](https://developer.chrome.com/docs/webstore/register), [payments deprecation](https://developer.chrome.com/webstore/cws-payments-deprecation) |
+
+All of these fit our stack: Shopify apps are plain OAuth + webhooks + GraphQL Admin API and can be hosted on
+ASP.NET Core in Azure (the embedded admin page needs App Bridge, a JavaScript library); QuickBooks and Xero are
+OAuth 2.0 REST APIs. Nothing here needs Node or a store-specific host.
+
+### B. App store needs checked
+
+**A1. Shopify: Québec French (Bill 96) storefront check.** *Store need:* a merchant selling to Québec wants to know
+what is still English-only and fix it in Québec French.
+- Lexibond: French Compliance (TerraLuz Collections): **0.0, 0 reviews**, launched 2026-09-08; Free scan, Core
+  CA$70.39/month (≈US$49), Pro CA$142.21/month (≈US$99) ([listing](https://apps.shopify.com/localeguard-1)). A
+  tracker says no new installs in 12 weeks *(third-party tracker, [StoreCensus](https://www.storecensus.com/shopify-apps/localeguard-1))*.
+- FrancoCheck: launched 2026-06-18 *(third-party listing)*, now "not currently available on the Shopify App Store"
+  ([listing](https://apps.shopify.com/francocheck)).
+- Generic translators: Shopify Translate & Adapt, free, **4.4 (1,349)**, no regional French mentioned, a reviewer
+  complains the 2-language limit is unclear ([listing](https://apps.shopify.com/translate-and-adapt)); Weglot **4.5
+  (818)**, CA$24.42–124.97/month, no fr-CA mentioned ([listing](https://apps.shopify.com/weglot)).
+- *Reading:* the gap is real (no Québec French specialist with reviews) but **the two specialists that tried got no
+  visible traction**, which argues weak in-store demand. Same advice-line risk as idea 3. Fit: good (Admin API reads
+  products, pages, policies; writes translations).
+
+**A2. Shopify: legal displays for durable goods (Québec warranty of good working order, France repairability and
+durability indices, EU guarantee notice).**
+- Rule (official): Québec *garantie de bon fonctionnement* for goods bought from **2026-10-05**: stoves, fridges,
+  freezers, air conditioners, heat pumps 6 years; washers, dryers, dishwashers 5; TVs 4; computers, consoles, phones,
+  tablets 3; the merchant must show the duration "de manière évidente … à proximité de son prix annoncé", online too
+  ([OPC, updated 2026-11-10](https://www.opc.gouv.qc.ca/en/consumer/new-protections); [Québec release 2026-09-15](https://www.quebec.ca/nouvelles/actualites/details/nouvelle-garantie-de-bon-fonctionnement-en-vigueur-bientot-72462)).
+  LPC s. 38.8 and the "$3,000 minimum fine" come from law-firm summaries (**not read**).
+- Apps: PREPA: Quebec Warranty (WEB PREPA), free, **0 reviews** *(search snippet)*; PREPA: EU Guarantee Notice, 0
+  reviews, free / CA$1.42 per month, launched 2026-10-07, cites Reg. (EU) 2025/1960 from 2026-09-27 (**not checked on
+  EUR-Lex**) ([listing](https://apps.shopify.com/eu-guarantee-label-notice)); Fiche Conforme FR, 0 reviews, free /
+  CA$11.48 / CA$21.53 per month, launched **2026-12-09** ([listing](https://apps.shopify.com/fiche-conforme-fr));
+  Indice de réparabilité (Quadracode), 0 reviews, from US$5/month *(search snippet, [AppNavigator](https://appnavigator.io/app/repair-score-manager/))*;
+  RepairIndexKit US$6.99/month *(search snippet; listing now returns 404)*.
+- *Reading:* every new rule already has 1–3 tiny apps priced US$0–15/month within weeks. **No gap worth a product.**
+
+**A3. Shopify, for comparison: EU-wide rules (Omnibus 30-day lowest price, withdrawal button).** Omnibus: Omnibus
+Price On Autopilot 4.9 (547), Omnibus Price History 4.9 (170) from US$9.99, Complimus 4.8 (53) US$14.99, plus several
+at 0 reviews *(search snippets)*. Withdrawal button (EU deadline 2026-06-19 per listings): 15+ apps; "EW: EU
+Withdrawal Button & Form" **4.9 (2,335)** with a free plan (shown on the PREPA page), most others 0–50 reviews.
+*Lesson:* a rule that hits every EU shop produces real installs, but the first app with a free plan takes the
+reviews and the rest get nothing. A Québec-only rule is a far smaller pool. We would need to be first, not cheaper.
+
+**A4. Shopify: GST/HST/QST bilingual invoices.** Order Printer Pro **4.9 (2,271)** already adds GST/HST/QST numbers
+and French receipts (reviews); complaints on other apps about QST/HST on shipping versus GST on goods
+([reviews](https://apps.shopify.com/reviews/1889663)); "Facture Québec Loi 96" is no longer available
+([listing](https://apps.shopify.com/facture-loi-96-quebec)). **No gap.**
+
+**A5. QuickBooks Online and Xero: invoices in Québec French with TPS/TVQ labels.**
+- Intuit says QBO generates French invoices for Québec clients "helping you stay compliant with Bill 96"
+  ([Intuit](https://quickbooks.intuit.com/ca/quickbooks-vs-alternatives/)), but its own community has users whose
+  invoices will not show TPS/TVQ in French; a reply says tax-name language follows the language chosen when the
+  account was created ([thread 1](https://quickbooks.intuit.com/learn-support/en-ca/taxes/how-do-you-display-sales-taxes-with-french-acronyms/00/717620),
+  [thread 2](https://quickbooks.intuit.com/learn-support/en-ca/taxes/is-there-a-french-version-of-the-gst-qst-sales-tax-that-will/00/1499005)).
+- Xero: no French invoice option or app found; **unverified** (not ruled out: custom templates may work).
+- No dedicated app found in either store. Charter s. 57 on invoices **not read** this run.
+- Build: read invoices through the QBO/Xero API, produce a French PDF with the right labels, send it. Fees: Intuit
+  Builder tier free; Xero free up to 5 connections, then AUD 35/month.
+- *Reading:* a real, small gap with written complaints; volume unknown; Intuit may fix it itself.
+
+**A6. QuickBooks/Xero/Shopify: GST/HST and QST small-supplier threshold watch.** Rule (official): CA$30,000 of
+worldwide taxable supplies over four consecutive quarters or in one quarter
+([CRA](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge),
+[Revenu Québec](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/small-suppliers/)).
+No dedicated app found in any store. *Reading:* easy to build, but low price, accountants already watch this, and the
+exact date of loss of status is contested (a [Mondaq](https://www.mondaq.com/canada/sales-taxes-vat-gst/1794824/beware-the-tax-trap-when-exactly-does-a-business-cease-to-qualify-as-a-small-supplier-and-lose-gsthst-exemption)
+article), so close to tax advice.
+
+**Checked and dropped (app stores).**
+- Xero Canada payroll: few apps (Wagepoint; PaymentEvolution **3.2 (29)** per [Xero listing](https://apps.xero.com/ca/app/payment-evolution/); Payworks), but
+  payroll (RL-1, CNESST, source deductions) is too heavy and too risky for a small test.
+- Microsoft AppSource, Law 25 incident register in Teams: closest is AccessPoint, which needs its own subscription
+  ([listing](https://marketplace.microsoft.com/fr-ch/product/wa200010591)); none names Law 25. Belongs in Complice (Law 25 records), not a new product.
+- Browser extension for pay-transparency in job postings: JobPostGuard on Firefox, free core and US$99 one-time,
+  covers EU Directive 2023/970 ([listing](https://addons.mozilla.org/firefox/addon/jobpostguard/)); no Chrome
+  equivalent found. Could become a free Complice lead tool for the Ontario rule, not a separate product.
+
+### C. Online ads to test ideas
+
+**What a click costs (published benchmarks, no keyword-level data).** Google Keyword Planner was not available and no
+public tool gave keyword-level CPC this run. Figures below are **industry averages, mostly US, in USD**, and Québec
+French niche keywords may well be cheaper (**unverified**).
+- Google/Microsoft search, LocaliQ 2026 benchmarks (updated 2026-06-01) ([LocaliQ](https://localiq.com/blog/search-advertising-benchmarks/)):
+  Real Estate US$3.22 CPC, 3.70% conversion; Business Services US$5.87, 4.85%; Attorneys & Legal US$9.87; Shopping
+  US$4.14; all industries US$5.42. WordStream 2025: all industries US$5.26 ([Search Engine Land](https://searchengineland.com/google-ads-costs-rising-but-conversion-rates-improved-in-2025-477927)).
+- Meta traffic campaigns: US$0.70 average CPC in 2025, US$0.60 in 2026 ([WordStream 2025](https://www.wordstream.com/blog/facebook-ads-benchmarks-2025),
+  [WordStream 2026](https://www.wordstream.com/blog/facebook-ads-benchmarks-2026)). Cheap clicks, low intent.
+- LinkedIn: US$9.39 (Metadata, B2B, 2025) to US$11.12–13.94 (Search Engine Land), minimum US$10/day
+  ([Search Engine Land](https://searchengineland.com/linkedin-ads-cpc-benchmarks-how-costs-compare-with-google-ads-481010),
+  [LinkedIn](https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget)). Too dear for CA$150–300 tests.
+- Shopify App Store search ads: pay per click; Shopify suggests US$1 when no other app bids on a keyword; minimum
+  budget US$5/day; needs a listed app ([Shopify](https://shopify.dev/docs/apps/store/advertising/creating-ads)).
+
+**Honest limit.** At CA$4.60 a click (Real Estate benchmark), CA$300 buys about 65 clicks; at a 5–10% sign-up rate
+that is 3–7 sign-ups. A CA$150–300 test reads **click-through and rough interest**, not willingness to pay. Each
+landing page shows a price and a "reserve" button (no card taken) to get a stronger signal.
+
+| Idea | Platform | Keywords / audience | CPC assumed (CA$) | Test (2 weeks) | Keep / kill |
+|---|---|---|---|---|---|
+| 1. Québec condo syndicates | Google Search, Québec, FR | "carnet d'entretien copropriété", "loi 16 copropriété date limite", "fonds de prévoyance condo" | 3–5 (Real Estate) | CA$200 Google + CA$100 Meta (Québec, FR, interests such as condo/copropriété) | Keep ≥ 8 sign-ups; kill ≤ 2 |
+| 2. Québec rent-increase notices | Google Search, Québec, FR; run **2027-01-05 → 01-19** (peak) | "avis augmentation loyer 2027", "augmentation de loyer 2026 formulaire" | 3–5 | CA$250 Google; Meta only as Housing category (see rules) | Keep ≥ 10 sign-ups; kill ≤ 3 |
+| 3. Florida condo websites | Google Search, Florida, EN | "florida condo website requirements", "condo association website florida" | 4.6–8.5 (Real Estate to Business Services) | CA$300 Google only (board members hard to target on Meta; LinkedIn too dear) | Keep ≥ 5 sign-ups incl. 2 "reserve at US$29/month"; kill ≤ 1 |
+| A1. Shopify French check | Google Search, Canada, EN+FR, before building; then Shopify App Store ads once listed | "shopify bill 96", "shopify french quebec", "site web loi 96" | 4–8 (Google); ~1.45 (Shopify store) | CA$150 Google to a landing page with a free one-page scan | Keep ≥ 5 sign-ups → build and list, then US$5/day store ads; kill ≤ 1 |
+| A5. French invoices for QBO/Xero | Google Search, Québec + Canada, FR+EN | "facture quickbooks en français", "quickbooks tps tvq français", "xero french invoice" | 6–8.5 (Business Services) | CA$150 Google; plus free answers in the Intuit community threads above | Keep ≥ 4 sign-ups; kill ≤ 1 |
+
+**Ad rules that matter.**
+- **Google, housing/employment/credit:** for ads serving in the US and Canada, no targeting by age, gender, marital
+  or parental status, and no postal-code targeting; Google judges by target location
+  ([restricted targeting](https://support.google.com/adspolicy/answer/143465?hl=en), [FAQ](https://support.google.com/adspolicy/answer/9997418?hl=en)).
+  Our condo and landlord tools do not sell or rent housing, so they may fall outside it, but **that classification
+  is unverified**: plan search ads by keyword and province only, which the rule allows anyway.
+- **Google, financial services verification:** a Search Engine Roundtable headline (2026-10-20) says it now extends to
+  the US and Canada; details **unverified** ([Google list](https://support.google.com/adspolicy/answer/12390454?hl=en)).
+  None of our ideas is a financial product; wording on the fonds de prévoyance page must not sound like investment
+  advice.
+- **Meta, Special Ad Category "Housing":** required for housing ads aimed at the US, Canada or Europe; no gender,
+  postal-code or lookalike targeting, age fixed 18+ ([Meta developers](https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category),
+  [Meta ad standards](https://transparency.meta.com/policies/ad-standards/unacceptable-content/discriminatory-practices/)).
+  Rent-increase ads to landlords risk being flagged; declare Housing up front and target all of Québec.
+- No restriction found this run for "legal information" ads; our usual rule stays: never "conforme" or "compliant"
+  in ad text, cite the official source on the page.
+
+### D. Updated ranked table (all candidates)
+
+| Rank | Idea | Market / channel | Score /25 | What changed today | Cheapest fast test |
+|---|---|---|---|---|---|
+| 1 | Condo syndicate carnet and fonds tracker | Québec, web | 20 | Unchanged; Google + Meta test priced | CA$300 Google+Meta, 2 weeks |
+| 2 | Rent-increase notice calendar | Québec, web | 17 | Ads must run in January peak; Meta Housing category | CA$250 Google, 2027-01-05 → 01-19 |
+| 3 | Florida condo document website | US (FL), web | 17 | Clicks dearer (US Business Services) | CA$300 Google, price shown |
+| 4 | French-language check (website + Shopify app A1) | Québec, web + Shopify | 15 | Store gap confirmed (0-review specialist, one delisted) but that also signals weak demand | CA$150 Google before building |
+| 5 | French invoices with TPS/TVQ for QBO/Xero (A5) | Québec/Canada, QuickBooks + Xero stores | 14 (demand 2, pay 2, gap 3, fit 4, risk 3) | New; written user complaints, no app found | CA$150 Google + community answers |
+| 6 | STR host registration tracker | Québec | 13 | – | – |
+| 7 | Tradespeople quotes and invoices | Québec | 13 | – | – |
+| 8 | Syndic bénévole PPPT and register | France | 13 | – | – |
+| 9 | Small-supplier threshold watch (A6) | Canada, QBO/Xero/Shopify | 13 (2, 2, 3, 4, 2) | New; close to tax advice | – |
+| 10 | Durable-goods legal displays (A2) | Québec/France/EU, Shopify | 11 (2, 1, 1, 5, 2) | New; already 5 tiny apps at US$0–15 | – |
+| 11 | AI literacy record | EU | 11 | – | – |
+| 12 | Food-safety logs | Québec | 10 | – | – |
+| 13 | UK landlord certificate tracker | UK | 10 | – | – |
+| – | GST/HST/QST invoices on Shopify (A4) | Shopify | – | Dropped: Order Printer Pro 4.9 (2,271) | – |
+| – | Xero Canada payroll | Xero | – | Dropped: too heavy, risky | – |
+| – | Law 25 register (AppSource), job-posting extension | Microsoft / Chrome | – | Fold into Complice | – |
+| – | Ontario job postings | Ontario | – | Built inside Complice | – |
+
+**Main lesson for "customers without heavy marketing":** app stores bring merchants who search, but a rule-based app
+only wins when the rule hits many stores and we are first with a free plan (the EU withdrawal-button leader has 2,335
+reviews; Québec-only apps launched in 2026 have zero). Search ads are the fastest test; the store is a second
+channel for an idea that has already shown demand.
+
+**Unverified after this pass:** keyword-level CPC and volume for every query; Intuit revenue share; Shopify review
+time; Xero minimum connections for certification; Chrome fee today; LPC s. 38.8 text and fine; Reg. (EU) 2025/1960;
+Charter s. 57; whether Xero can produce French invoices; whether Google or Meta classify condo/landlord tools as
+housing ads; Google financial-services verification in Canada.
