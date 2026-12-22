@@ -36,10 +36,9 @@ a commit that passed the release check is deployed. The site stays private (noin
 
   People the team cannot replace (asked of the owner when due): later an accountant for sales taxes. No lawyer in
   either province, ever (owner decision 2026-12-15, accepted by the Director): small businesses only, and we say
-  clearly that we cannot guarantee compliance. Exception (2026-12-17): the owner incorporated through a Québec
-  lawyer; one targeted, fixed-price review of our own legal texts (terms, disclaimer, privacy, pilot terms, the
-  harassment template) was proposed, brief in docs/private/lawyer-review-brief-2026-12-17.md. No ongoing lawyer, no
-  review of customers' documents. docs/legal-review.md is the legal checker's own list. Protection comes
+  clearly that we cannot guarantee compliance. The one-time review of our own legal texts proposed on
+  2026-12-17 was dropped on 2026-12-22 (owner: the fees are too high; accepted by the Director): no lawyer reviews
+  our texts, and launch does not wait for one. docs/legal-review.md is the legal checker's own list. Protection comes
   from: staying information and tools (government models where they exist, an official source for every legal
   statement, no opinion on a customer's own situation or documents), "no guarantee" stated in the terms, before every
   purchase, on every template and in the footer, never promising compliance in marketing, and professional liability

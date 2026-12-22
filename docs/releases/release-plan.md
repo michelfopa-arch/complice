@@ -15,8 +15,8 @@ numbers them in their roadmap order:
 | L4 | Try it with 3 real small businesses (one in Québec) before announcing it |
 | L5 | Stripe live payments |
 | L6 | Google Search Console |
-| L7 | Expert review of the 9 policy templates (5 Ontario, 4 Québec) |
-| L8 | Lawyer review of the legal pages, then fill in operator name, privacy email, support email, mailing address |
+| L7 | Dropped (2026-12-22): no lawyer review of the templates; the legal checker checks every source instead |
+| L8 | Fill in operator name, privacy email, support email, mailing address (no lawyer review: dropped 2026-12-22) |
 | L9 | Errors and omissions insurance |
 | L10 | Application Insights alerts and an outside check that the site is up |
 | L11 | Restore the database from a backup once |
@@ -42,8 +42,8 @@ Three changes from the suggested shape, each from something found in the repo:
    to a date", logged on the admin page; it is also what support needs later. No Stripe coupon is needed while
    Stripe is in test mode.
 
-The lawyer is engaged at R0, not at R2. The lawyer review (L7, L8) is the longest wait on the way to the first
-payment, and nothing the team builds can shorten it. Starting it now lets it run during the pilot.
+No lawyer review (owner decision 2026-12-22, the fees were too high): nothing on the way to the first payment waits
+for one. The legal checker's final pass over our own texts replaces it.
 
 ## Calendar (targets; the entry and exit criteria decide, not the dates)
 
@@ -51,7 +51,7 @@ payment, and nothing the team builds can shorten it. Starting it now lets it run
 |---|---|---|
 | R0 Private on Azure | week of 2026-12-14 | DevOps audit of the 3 scripts, owner's `az login` |
 | R1 Pilot | Rolling, no end date (Director decision 2026-12-21, after the owner said not to rush): each business starts when it is ready and has 4 weeks from its own start; the pilot offer stays open after the launch | applications through the pilot page (live 2026-12-14); `r1` is tagged when the first pilot business starts |
-| R2 Public launch | Not before Monday 2027-02-01 (Director decision 2026-12-21): it waits for the lawyer's review of our own legal texts while that review is coming; if the lawyer declines or cannot do it, the launch goes ahead without it | go/no-go (pilots are not a gate, Director decision 2026-12-14): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, E&O insurance at first revenue |
+| R2 Public launch | Not before Monday 2027-02-01 (Director decision 2026-12-21): no lawyer review (dropped 2026-12-22); the legal checker's final pass over our own texts comes first | go/no-go (pilots are not a gate, Director decision 2026-12-14): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, E&O insurance at first revenue |
 | First paying customer | February 2027 | a pilot business converting at R2, or a trial started at R2 ending 14 days later |
 | R3 First monthly release | 2027-03-01 | release check |
 | R4, R5, ... | first Monday of each month | release check |
