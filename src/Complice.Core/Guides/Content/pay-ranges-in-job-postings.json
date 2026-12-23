@@ -3,12 +3,13 @@
   "slugFr": "echelle-salariale-offres-emploi",
   "group": "hiring",
   "order": 2,
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "next": { "page": "/Tools/JobPostingChecker" },
   "obligations": ["job_postings"],
   "tools": ["/Tools/JobPostingChecker"],
   "sources": [
     { "en": "Your guide to the Employment Standards Act: Publicly advertised job postings", "fr": "Guide de la Loi sur les normes d'emploi : offres d'emploi annoncées publiquement", "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job" },
+    { "en": "Employment Standards Act, 2000: section 8.2", "fr": "Loi de 2000 sur les normes d'emploi : article 8.2", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
     { "en": "O. Reg. 476/24: Job postings", "fr": "Règl. de l'Ont. 476/24 : offres d'emploi", "url": "https://www.ontario.ca/laws/regulation/r24476", "urlFr": "https://www.ontario.ca/fr/lois/reglement/r24476" }
   ],
   "en": {
@@ -22,12 +23,12 @@
     "steps": [
       "Write one amount (\"$22 an hour\") or a range (\"$55,000 to $65,000 a year\").",
       "Keep the gap between the bottom and the top of the range at $50,000 or less.",
-      "For jobs paying more than $200,000 a year, or with a range that ends above $200,000, you may leave the pay out.",
-      "Use the same pay information wherever the same posting appears."
+      "For jobs paying more than $200,000 a year, or with a range that ends above $200,000, you may leave the pay out."
     ],
     "notes": [
       "A range of $40,000 to $95,000 is too wide: the gap is $55,000. Stay at $50,000 or less.",
-      "Under 25 employees, showing pay is not required, but many applicants skip ads without it."
+      "Under 25 employees, showing pay is not required, but many applicants skip ads without it.",
+      "The pay rule is in section 8.2 of the Employment Standards Act. An amendment that repeals section 8.2 on a day to be named by proclamation has been passed but is not in force (S.O. 2024, c. 3, Sched. 2, s. 2 (2))."
     ],
     "nextText": "The free checker reads your posting and tells you if the pay is missing or the range is too wide.",
     "nextButton": "Check a job posting"
@@ -43,12 +44,12 @@
     "steps": [
       "Indiquez un montant (« 22 $ de l'heure ») ou une fourchette (« de 55 000 $ à 65 000 $ par année »).",
       "Gardez l'écart entre le bas et le haut de la fourchette à 50 000 $ ou moins.",
-      "Pour un emploi payé plus de 200 000 $ par année, ou une fourchette dont le haut dépasse 200 000 $, vous pouvez omettre le salaire.",
-      "Donnez la même information salariale partout où la même offre paraît."
+      "Pour un emploi payé plus de 200 000 $ par année, ou une fourchette dont le haut dépasse 200 000 $, vous pouvez omettre le salaire."
     ],
     "notes": [
       "Une fourchette de 40 000 $ à 95 000 $ est trop large : l'écart est de 55 000 $. Restez à 50 000 $ ou moins.",
-      "Avec moins de 25 personnes employées, indiquer le salaire n'est pas obligatoire, mais bien des personnes ignorent les offres qui ne le donnent pas."
+      "Avec moins de 25 personnes employées, indiquer le salaire n'est pas obligatoire, mais bien des personnes ignorent les offres qui ne le donnent pas.",
+      "La règle sur le salaire figure à l'article 8.2 de la Loi de 2000 sur les normes d'emploi. Une modification qui abroge l'article 8.2 à une date à fixer par proclamation a été adoptée, mais elle n'est pas en vigueur (L.O. 2024, chap. 3, annexe 2, par. 2 (2))."
     ],
     "nextText": "Le vérificateur gratuit lit votre offre et vous dit si le salaire manque ou si la fourchette est trop large.",
     "nextButton": "Vérifier une offre d'emploi"

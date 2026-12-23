@@ -3,6 +3,44 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-23 Ontario job posting guides corrected (the four items of the #121 entry below)
+
+**Texts read today (2026-12-23)** through the e-Laws data service behind ontario.ca/laws (doc-search, EN and FR):
+- ESA 2000, current version from 2026-12-10, https://www.ontario.ca/laws/statute/00e41 (FR
+  https://www.ontario.ca/fr/lois/loi/00e41): s. 8.2 (1) to (3) and its note "On a day to be named by proclamation of
+  the Lieutenant Governor, section 8.2 of the Act is repealed. (See: 2024, c. 3, Sched. 2, s. 2 (2))", amendment table
+  "2024, c. 3, Sched. 2, s. 2 (2) - not in force" (FR: « Le jour que le lieutenant-gouverneur fixe par proclamation,
+  l'article 8.2 de la Loi est abrogé »); s. 15 (7.1) (copies of every publicly advertised job posting "within the
+  meaning of Part III.1" and any associated application form, three years after public access is removed) and
+  (7.1.1) (information provided under s. 8.6, three years); s. 141 (2.0.3.8), which ties the "Working for Workers
+  Four Act, 2024" to 2024, c. 3.
+- O. Reg. 476/24, https://www.ontario.ca/laws/regulation/r24476 (EN and FR): s. 1 "Part III.1 of the Act does not
+  apply to an employer that employs fewer than 25 employees on the day the publicly advertised job posting is posted";
+  s. 6 (2) and (3) name the "Working for Workers Four Act, 2024" and the "Working for Workers Five Act, 2024" (FR
+  « Loi de 2024 visant à œuvrer pour les travailleurs, quatre » and « cinq »).
+
+**What changed** (guides ontario-job-posting-rules and pay-ranges-in-job-postings, EN and FR, updated 2026-12-23):
+1. pay-ranges: the step "Use the same pay information wherever the same posting appears" (FR « Donnez la même
+   information salariale partout où la même offre paraît. ») is removed: no source in the Act, the regulation or the
+   ontario.ca guide.
+2. ontario-job-posting-rules: "Under 25, these rules do not apply" now reads "Under 25, the job posting rules of Part
+   III.1 of the Employment Standards Act do not apply (O. Reg. 476/24, s. 1)". The retention sentence is a separate
+   note saying it is in s. 15 (7.1) and (7.1.1), not Part III.1, and to read s. 15 for whom it covers. **The guide does
+   not say whether s. 15 (7.1) binds an employer under 25: still open for the checker** (reg. s. 1 names Part III.1;
+   s. 15 (7.1) refers to a posting "within the meaning of Part III.1").
+3. pay-ranges: new note that the pay rule is in s. 8.2 and that its repeal on a day to be named by proclamation has
+   been passed but is not in force (S.O. 2024, c. 3, Sched. 2, s. 2 (2)). The other three guides did not cite s. 8.2.
+4. No guide named an amending Act ("Working for Workers Act, 2024" appeared only in the #121 brief); nothing to change.
+   A test now refuses that name and any "Loi de 2024 visant à œuvrer pour les travailleurs" without "quatre" or "cinq".
+The ESA is added as a source on both guides. Tests: tests/Complice.Tests/JobPostingGuideLawTests.cs.
+
+**From memory:** nothing. Not verified from the official text: that c. 19 is the Five Act (the ESA notes cite
+"2024, c. 19, Sched. 2, s. 1" for s. 8.5 and 8.6, and reg. s. 6 (3) ties s. 8.6's start to Sched. 2, s. 1 of the Five
+Act; the Five Act's own title page was not opened); the guides do not cite chapter 19. Not changed: the builder's
+"JobPostApplies_No" text ("these rules do not apply to your postings (O. Reg. 476/24, s. 1)") in
+src/Complice.Web/Resources/SharedResource.resx, outside the guides. Status: items 1, 3, 4 closed; item 2 reworded,
+the question whether s. 15 (7.1) applies under 25 stays open, low.
+
 ## 2026-12-22 Done: part 1 (A1 to A5, B) and part 2 item 2 applied; Law 25 backup retention shortened
 
 Developer, same day. Nothing below came from memory except where said; the checker re-reads the items marked **Re-read**.
