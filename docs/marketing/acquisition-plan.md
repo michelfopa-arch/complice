@@ -3,8 +3,16 @@
 Owner of this plan: Clio (marketing). Written 2026-12-13, revised the same day to inbound only. Claude drives the
 order and may change it (CLAUDE.md); changes go in the change log at the bottom, with the reason.
 
-**The direction (owner, 2026-12-13):** customers find us; we do not chase them. No paid ads (owner's constraint from
-the start), no walk-ins, no cold emails, no cold calls. Everything below makes Complice easy to find, easy to try and
+**Readjusted 2026-12-23 (owner: all our projects find customers through online ads; Director decision the same day):**
+paid online ads are now the main way to find customers, for Complice and every other project. The free guides and
+tools stay: they cost nothing more, ads land on them, and search keeps bringing free visitors over time. Rules for
+every ad: a small test budget first with a stop rule written before it starts; French in Québec; measured without ad
+cookies (a source label on each link, recorded by the app); never a promise of compliance; a channel grows only when
+what it costs per paying customer comes back within about 3 months of that customer's subscription. Cold emails, walk-ins and
+cold calls stay out.
+
+**The direction before (owner, 2026-12-13):** customers find us; we do not chase them. No paid ads (owner's constraint from
+the start, lifted 2026-12-23), no walk-ins, no cold emails, no cold calls. Everything below makes Complice easy to find, easy to try and
 easy to recommend. The owner's person-only time is about 1 to 2 hours a week.
 
 **Labels used in this file.** [ASSUMPTION] = our guess, to test. [TO VERIFY] = a fact to check before acting on it.
@@ -399,7 +407,8 @@ minutes per accepted pilot).
 
 ## 8. What we do not do, and why
 
-- **No paid ads.** Owner's constraint; search and recommendations build an asset that ads do not.
+- **No paid ads: lifted 2026-12-23.** Online ads are now the main channel (see the top of this file); search and
+  recommendations still build an asset that ads do not, so the guides continue.
 - **No walk-ins, cold emails or cold calls (dropped 2026-12-13).** The owner wants customers to come to us, and the
   owner's time is better spent on the 1 to 2 hours above. Cold email also carries CASL risk (consent rules and large
   penalties; from memory, CASL ss. 6 and 20 [TO VERIFY]), which matters more for a compliance brand. The cost: slower
