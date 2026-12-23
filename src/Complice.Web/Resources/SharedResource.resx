@@ -8829,7 +8829,7 @@
     <value>With {0} or more employees on the posting day, these rules may apply to your public job postings.</value>
   </data>
   <data name="JobPostApplies_No" xml:space="preserve">
-    <value>With fewer than {0} employees on the posting day, these rules do not apply to your postings (O. Reg. 476/24, s. 1). You may still include the items below.</value>
+    <value>With fewer than {0} employees on the posting day, the job posting rules of Part III.1 of the Employment Standards Act do not apply to your postings (O. Reg. 476/24, s. 1). You may still include the items below.</value>
   </data>
   <data name="JobPostApplies_Unknown" xml:space="preserve">
     <value>These rules apply only to employers with {0} or more employees on the posting day. Enter your number of employees.</value>

@@ -8829,7 +8829,7 @@
     <value>Avec {0} personnes employées ou plus le jour de la publication, ces règles peuvent viser vos offres publiques.</value>
   </data>
   <data name="JobPostApplies_No" xml:space="preserve">
-    <value>Avec moins de {0} personnes employées le jour de la publication, ces règles ne visent pas vos offres (Règl. de l&apos;Ont. 476/24, art. 1). Vous pouvez quand même inclure les éléments ci-dessous.</value>
+    <value>Avec moins de {0} personnes employées le jour de la publication, les règles sur les offres d&apos;emploi de la partie III.1 de la Loi de 2000 sur les normes d&apos;emploi ne visent pas vos offres (Règl. de l&apos;Ont. 476/24, art. 1). Vous pouvez quand même inclure les éléments ci-dessous.</value>
   </data>
   <data name="JobPostApplies_Unknown" xml:space="preserve">
     <value>Ces règles visent seulement les employeurs de {0} personnes employées ou plus le jour de la publication. Entrez votre nombre de personnes employées.</value>
