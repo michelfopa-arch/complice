@@ -17,11 +17,16 @@ CREATE TABLE [ops].[PilotApplication]
     -- "What do you hope Complice will help you fix?"
     [Hope]               NVARCHAR(2000) NOT NULL,
     [ConsentText]        NVARCHAR(500)  NOT NULL,
+    -- Where the applicant came from: the label on the link they followed (for example /fr/pilot?src=gads-jan), so
+    -- each paid or free channel is judged by the applications it brings. A campaign name, never about the person;
+    -- no cookie. NULL when the link had none. Lower-case letters, digits and hyphens only (PilotData.CleanSource).
+    [Source]             VARCHAR(40)    NULL,
     [CreatedUtc]         DATETIME2(0)   NOT NULL CONSTRAINT [DF_PilotApplication_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT [PK_PilotApplication] PRIMARY KEY CLUSTERED ([PilotApplicationId]),
     CONSTRAINT [FK_PilotApplication_Jurisdiction] FOREIGN KEY ([JurisdictionCode]) REFERENCES [rules].[Jurisdiction] ([JurisdictionCode]),
     CONSTRAINT [CK_PilotApplication_Culture] CHECK ([Culture] IN ('en', 'fr')),
     CONSTRAINT [CK_PilotApplication_EmployeeBand] CHECK ([EmployeeBand] IN ('n1_4', 'n5_19', 'n20_49', 'n50_plus')),
+    CONSTRAINT [CK_PilotApplication_Source] CHECK ([Source] IS NULL OR ([Source] <> '' AND [Source] NOT LIKE '%[^a-z0-9-]%' COLLATE Latin1_General_BIN2)),
     CONSTRAINT [CK_PilotApplication_Sector] CHECK ([Sector] IN ('food', 'retail', 'health', 'construction', 'industrial', 'office', 'other'))
 );
 GO

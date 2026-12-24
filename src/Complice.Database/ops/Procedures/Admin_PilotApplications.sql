@@ -6,7 +6,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT TOP (@Top) [PilotApplicationId], [JurisdictionCode], [Culture], [BusinessName], [ContactName], [Email],
-           [EmployeeBand], [Sector], [Hope], [ConsentText], [CreatedUtc]
+           [EmployeeBand], [Sector], [Hope], [ConsentText], [Source], [CreatedUtc]
     FROM [ops].[PilotApplication]
     ORDER BY [CreatedUtc] DESC, [PilotApplicationId] DESC;
 END;

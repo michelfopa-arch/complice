@@ -11,6 +11,7 @@ CREATE PROCEDURE [ops].[PilotApplication_Create]
     @Sector              VARCHAR(20),
     @Hope                NVARCHAR(2000),
     @ConsentText         NVARCHAR(500),
+    @Source              VARCHAR(40) = NULL,
     @NotifyTo            NVARCHAR(256) = NULL,
     @Subject             NVARCHAR(400) = NULL,
     @HtmlBody            NVARCHAR(MAX) = NULL,
@@ -37,8 +38,8 @@ BEGIN
 
     BEGIN TRANSACTION;
 
-    INSERT INTO [ops].[PilotApplication] ([JurisdictionCode], [Culture], [BusinessName], [ContactName], [Email], [EmployeeBand], [Sector], [Hope], [ConsentText])
-    VALUES (@JurisdictionCode, @Culture, @BusinessName, @ContactName, @Email, @EmployeeBand, @Sector, @Hope, @ConsentText);
+    INSERT INTO [ops].[PilotApplication] ([JurisdictionCode], [Culture], [BusinessName], [ContactName], [Email], [EmployeeBand], [Sector], [Hope], [ConsentText], [Source])
+    VALUES (@JurisdictionCode, @Culture, @BusinessName, @ContactName, @Email, @EmployeeBand, @Sector, @Hope, @ConsentText, @Source);
 
     IF @NotifyTo IS NOT NULL
         INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [JurisdictionCode])

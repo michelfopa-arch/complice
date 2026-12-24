@@ -33,6 +33,15 @@ public class PilotModel(PilotData pilot, PilotOptions options, SupportOptions su
     [BindProperty] public string? Hope { get; set; }
     [BindProperty] public bool Consent { get; set; }
 
+    /// <summary>
+    /// The source label of the link that brought the visitor (/fr/pilot?src=gads-jan), carried in a hidden field so
+    /// the application records which channel brought it. No cookie; a label that is not clean is dropped.
+    /// </summary>
+    [BindProperty(SupportsGet = true, Name = "src")] public string? Source { get; set; }
+
+    /// <summary>The source label as the form carries it, or null.</summary>
+    public string? CleanSource => PilotData.CleanSource(Source);
+
     /// <summary>Hidden from people; a value means a bot filled in the form.</summary>
     [BindProperty] public string? Website { get; set; }
 
@@ -54,7 +63,7 @@ public class PilotModel(PilotData pilot, PilotOptions options, SupportOptions su
 
         var application = new PilotApplication(
             RequestJurisdiction.Get(HttpContext), Culture, businessName, contactName, email, EmployeeBand, Sector, hope,
-            t["PilotConsent"].Value);
+            t["PilotConsent"].Value, CleanSource);
         var notice = string.IsNullOrWhiteSpace(support.Email) ? null : Notice(support.Email, application);
 
         switch (await pilot.CreateAsync(application, notice, cancellationToken))
@@ -83,12 +92,12 @@ public class PilotModel(PilotData pilot, PilotOptions options, SupportOptions su
     {
         var subject = $"[Complice {a.JurisdictionCode}] Pilot application: {a.BusinessName}";
         var text = $"Business: {a.BusinessName}\nContact: {a.ContactName} <{a.Email}>\nProvince: {a.JurisdictionCode}\nLanguage: {a.Culture}\n" +
-                   $"Employees: {a.EmployeeBand}\nSector: {a.Sector}\n\nWhat they hope to fix:\n{a.Hope}\n\nConsent: {a.ConsentText}\n\n" +
+                   $"Employees: {a.EmployeeBand}\nSector: {a.Sector}\nSource: {a.Source ?? "none"}\n\nWhat they hope to fix:\n{a.Hope}\n\nConsent: {a.ConsentText}\n\n" +
                    $"Reply to {a.Email}, about the pilot only.\n";
         var html = $"""
             <div style="font-family:Segoe UI,Arial,sans-serif;color:#1d2a33;max-width:620px">
               <p><b>Business:</b> {WebUtility.HtmlEncode(a.BusinessName)}<br><b>Contact:</b> {WebUtility.HtmlEncode($"{a.ContactName} <{a.Email}>")}<br>
-              <b>Province:</b> {a.JurisdictionCode}<br><b>Language:</b> {a.Culture}<br><b>Employees:</b> {a.EmployeeBand}<br><b>Sector:</b> {a.Sector}</p>
+              <b>Province:</b> {a.JurisdictionCode}<br><b>Language:</b> {a.Culture}<br><b>Employees:</b> {a.EmployeeBand}<br><b>Sector:</b> {a.Sector}<br><b>Source:</b> {WebUtility.HtmlEncode(a.Source ?? "none")}</p>
               <p><b>What they hope to fix:</b></p>
               <p style="white-space:pre-wrap;border-left:3px solid {Complice.Core.Email.EmailBrand.Color(a.JurisdictionCode)};padding-left:12px">{WebUtility.HtmlEncode(a.Hope)}</p>
               <p><b>Consent:</b> {WebUtility.HtmlEncode(a.ConsentText)}</p>

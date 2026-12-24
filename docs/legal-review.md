@@ -3,6 +3,14 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-24 Pilot source label in the privacy policy (roadmap #122)
+
+The pilot application now keeps the label of the link followed (for example `gads-jan`), never about the person,
+no cookie. Privacy policy, "Pilot program application" item, EN and FR: added "when the link you followed carries
+one, the label of the channel it came from (for example the name of an ad campaign; it says nothing about you)" and
+its purpose "only to count which channels bring applications". Nothing from memory. For the checker: confirm the
+wording is enough under Law 25 s. 8 (information at collection) and PIPEDA principle 4.2; no source re-read today.
+
 ## 2026-12-23 Ontario job posting guides corrected (the four items of the #121 entry below)
 
 **Texts read today (2026-12-23)** through the e-Laws data service behind ontario.ca/laws (doc-search, EN and FR):

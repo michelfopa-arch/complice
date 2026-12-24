@@ -422,6 +422,10 @@
                     <span class="badge text-bg-light border">@a.JurisdictionCode</span>
                     <strong>@a.BusinessName</strong> · @($"{a.ContactName} <{a.Email}>") · @a.Culture.ToUpperInvariant()
                     · @T["PilotBand_" + a.EmployeeBand] · @T["PilotSector_" + a.Sector]
+                    @if (a.Source is not null)
+                    {
+                        <span class="badge text-bg-info ms-1">src: @a.Source</span>
+                    }
                 </div>
                 <span class="text-muted">@When(a.CreatedUtc)</span>
             </div>

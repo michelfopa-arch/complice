@@ -129,6 +129,10 @@
                                 </div>
                             </div>
                         </div>
+                        @if (Model.CleanSource is { } source)
+                        {
+                            <input type="hidden" name="src" value="@source" />
+                        }
                         <div class="visually-hidden" aria-hidden="true">
                             <label for="Website">Website</label>
                             <input asp-for="Website" tabindex="-1" autocomplete="off" />

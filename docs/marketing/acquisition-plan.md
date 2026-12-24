@@ -16,6 +16,13 @@ the start, lifted 2026-12-23), no walk-ins, no cold emails, no cold calls. Every
 easy to recommend. The owner's person-only time is about 1 to 2 hours a week.
 
 **Labels used in this file.** [ASSUMPTION] = our guess, to test. [TO VERIFY] = a fact to check before acting on it.
+**Source labels (built 2026-12-24, roadmap #122, live 2027-01-03):** every link to the pilot page carries
+`?src=<label>`, lower-case letters, digits and hyphens, at most 40 characters. The admin page and the notice to
+support show it with each application. Labels in use: `gads-jan` (Google Ads, January, French search in Québec;
+the ad's final URL is https://complicequebec.ca/fr/pilot?src=gads-jan), `newsletter-<network>` for a support
+network's newsletter, `guide-<slug>` for a link from one of our guides, `video-<nn>` for a video description.
+A link without a label is counted as "none".
+
 [ESTIMATE] = a number made up to plan with, no source. "From memory" = a legal point not re-read on the official
 source; each is also listed in section 10 for docs/legal-review.md.
 
