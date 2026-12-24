@@ -3,6 +3,41 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-24 Does ESA s. 15 (7.1) bind employers under 25? Not settled by the texts; guide states both
+
+**Texts read today (2026-12-24)**, e-Laws data service behind ontario.ca/laws
+(`/laws/api/v2/legislation/{en|fr}/doc-search/{statute/00e41|regulation/r24476}`; the pages themselves are script-rendered):
+- ESA 2000, current version from 2026-12-10 (e-Laws updated 2026-12-18), EN and FR. s. 15 (7.1): "An employer shall
+  retain or arrange for some other person to retain copies of every publicly advertised job posting within the meaning
+  of Part III.1 and any associated application form for three years after access to the posting by the general public
+  is removed." (FR « chaque annonce publique de poste au sens de la partie III.1 et des formulaires de candidature
+  afférents »). s. 15 (7.1.1): "copies of all prescribed information provided under section 8.6 for three years"
+  (FR « fournis en application de l'article 8.6 »). s. 8.1 defines the Part III.1 terms "In this Part, and for the
+  purposes of Part XXI ... Part XXVII"; "publicly advertised job posting" "has the meaning set out in the regulations".
+- O. Reg. 476/24 (source version, filed 2024-11-29, no amendment shown), EN and FR. s. 1: "Part III.1 of the Act does
+  not apply to an employer that employs fewer than 25 employees on the day the publicly advertised job posting is
+  posted." (FR « La partie III.1 de la Loi ne s'applique pas aux employeurs qui emploient moins de 25 employés »). s. 2
+  (1) defines "publicly advertised job posting" "For the purposes of section 8.1 of the Act". No mention of s. 15.
+- ontario.ca guide, chapter "Requirements related to publicly advertised job postings" (updated 2026-02-24),
+  https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job:
+  under "When the requirements do not apply": "The requirements for publicly advertised job postings do not apply to an
+  employer that employs fewer than 25 employees on the day the publicly advertised job posting is posted." The same
+  chapter has a "Record-keeping requirements" section ("Employers must retain ... a copy of every publicly advertised
+  job posting ... for 3 years") that names no size threshold. The "Record keeping" chapter (updated 2026-02-05) lists
+  the same retention, also without a threshold. The French guide was not read.
+
+**Finding:** neither the Act, the regulation nor the guide says in words whether s. 15 (7.1) or (7.1.1) applies to an
+employer under 25. The guide places record keeping in the chapter whose exemption covers "the requirements for
+publicly advertised job postings", but does not say the exemption covers it. Not settled; we do not answer it.
+
+**What changed** (ontario-job-posting-rules, EN and FR, updated 2026-12-24): the retention note now quotes "within the
+meaning of Part III.1" (« au sens de la partie III.1 ») and "provided under section 8.6" (« en application de
+l'article 8.6 »), says O. Reg. 476/24 s. 1 exempts employers under 25 from Part III.1 and does not name s. 15, and
+points the reader to s. 15 and the record-keeping part of the ontario.ca job postings guide. It does not say whether
+s. 15 binds them. New test `Retention_note_quotes_section_15_and_does_not_say_whether_it_binds_employers_under_25`.
+pay-ranges-in-job-postings has no retention text: unchanged. **From memory:** nothing. **Open (low):** re-read if the
+ministry's guide or a regulation states the answer (law watch covers both); the French ontario.ca guide chapter.
+
 ## 2026-12-24 Pilot source label in the privacy policy (roadmap #122)
 
 The pilot application now keeps the label of the link followed (for example `gads-jan`), never about the person,

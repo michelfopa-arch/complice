@@ -58,6 +58,28 @@ public class JobPostingGuideLawTests
     }
 
     [Fact]
+    public void Retention_note_quotes_section_15_and_does_not_say_whether_it_binds_employers_under_25()
+    {
+        // ESA s. 15 (7.1): "publicly advertised job posting within the meaning of Part III.1"; O. Reg. 476/24 s. 1
+        // exempts employers under 25 from Part III.1 only. Neither text nor the ontario.ca guide says whether s. 15 (7.1)
+        // binds them (legal-review 2026-12-24): the note states both texts and must not answer the question.
+        var rules = Library.Find("ontario-job-posting-rules")!;
+        var en = rules.En.Notes!.Single(n => n.Contains("15 (7.1)"));
+        var fr = rules.Fr.Notes!.Single(n => n.Contains("15 (7.1)"));
+        Assert.Contains("within the meaning of Part III.1", en);
+        Assert.Contains("section 8.6", en);
+        Assert.Contains("O. Reg. 476/24, s. 1", en);
+        Assert.Contains("au sens de la partie III.1", fr);
+        Assert.Contains("article 8.6", fr);
+        Assert.Contains("476/24", fr);
+        foreach (var bad in new[] { "also applies to", "does not apply to section 15", "small employers must keep", "small employers do not" })
+            Assert.DoesNotContain(bad, en);
+        foreach (var bad in new[] { "s'applique aussi", "ne s'applique pas à l'article 15" })
+            Assert.DoesNotContain(bad, fr);
+        Assert.Contains(rules.Sources, s => s.Url.Contains("your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job"));
+    }
+
+    [Fact]
     public void The_pay_range_guide_notes_that_the_repeal_of_section_8_2_is_not_in_force()
     {
         var pay = Library.Find("pay-ranges-in-job-postings")!;
