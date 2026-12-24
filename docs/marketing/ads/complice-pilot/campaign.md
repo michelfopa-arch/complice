@@ -37,8 +37,31 @@ say, in the same words where possible:
   a link without an account, onboarding kit, reminders for training certificates, one evidence binder PDF ("cahier de
   preuves"), official sources cited.
 - **Never:** conforme, conformité, garanti, amendes, évitez, pénalités, en règle, obligatoire, 100 %, légal,
-  certifié, approuvé. Every ad carries "Pas un avis juridique" in description 4. (Keywords may contain
+  certifié, approuvé. Every ad carries "Pas un avis juridique" in description 4, pinned to position 2 (step 10). (Keywords may contain
   "conformité": that is what people type; it never appears in the ad text.)
+
+**Read 2026-12-24 (legal checker, then Québec French editor; entry in docs/legal-review.md).** Where each feature
+headline is shown on the site (FR texts in SharedResource.fr.resx):
+
+| Ad wording | Where the site says it |
+|---|---|
+| 3 places au programme pilote, Il y a 3 places | Pilot page `PilotSelection` "Il y a 3 places."; banner `PilotBannerText__QC` "3 PME du Québec" ("3 places seulement" removed: the page does not say "seulement") |
+| Gratuit pendant 4 semaines, Aide à l’installation incluse, Adoptez votre 1re politique | `PilotIntro__QC`, `PilotGet1`, `PilotGet2` |
+| Aucune carte (de crédit) | `PilotEnd1` "nous ne demandons jamais de carte pendant le programme pilote" |
+| Sources officielles citées | Home `HomeNotLawFirm` "De l’information qui cite ses sources officielles, et des outils" |
+| Le fil de vos obligations RH | Home `HomeTitle__QC`, `HomeDescription__QC` |
+| Règles du Québec qui peuvent s’appliquer | `HomeDescription__QC` |
+| Modèles à remplir, plan d’action, programme de prévention | Home `HomeLead` "des modèles de politique que vous remplissez avec vos propres réponses"; TemplatesQuebec.sql `prevention_action_plan`, `prevention_program`, `harassment_policy` |
+| Formations à renouveler, Rappels avant l’échéance | Home `HomeGetDates` "Les certificats de formation à renouveler … vous sont rappelés avant d’expirer" |
+| Cahier de preuves en PDF | `HomeGetDates` "un seul cahier de preuves PDF"; sample `Sample_binder` on the pilot page |
+| Trousse d’accueil du personnel | Home `HomeGetPack` "Chaque nouvelle personne reçoit sa trousse d’accueil" |
+| Signature sur cellulaire, par un lien et sans compte | Home `HomeGetSign` "Votre personnel signe sur son téléphone, à partir d’un lien et sans compte" |
+| Certificats de signature, Voyez un exemple de politique | Pilot page samples `Sample_certificate`, `Sample_policy` |
+| Pas un avis juridique (description 4, every ad) | `HomeNotLawFirm`, `PilotLimits` "de l’information et des outils, et non des conseils juridiques" |
+
+Keyword "loi 42 harcèlement employeur" kept: the Assemblée nationale's bill page names it "Projet de loi n° 42, Loi
+visant à prévenir et à combattre le harcèlement psychologique et la violence à caractère sexuel en milieu de travail"
+(sanctioned 2024-03-27, L.Q. 2024, c. 4), read 2026-12-24.
 
 ## Settings
 
@@ -113,22 +136,22 @@ Keywords: "politique harcèlement psychologique", [politique harcèlement psycho
 | 2 | Harcèlement psychologique | 25 |
 | 3 | Adoptez votre 1re politique | 27 |
 | 4 | Prévention du harcèlement | 25 |
-| 5 | Signature sur téléphone | 23 |
+| 5 | Signature sur cellulaire | 24 |
 | 6 | Certificats de signature | 24 |
-| 7 | Voyez un exemple en PDF | 23 |
+| 7 | Voyez un exemple de politique | 29 |
 | 8 | Programme pilote gratuit | 24 |
 | 9 | Gratuit pendant 4 semaines | 26 |
 | 10 | PME de 5 à 49 personnes | 23 |
 | 11 | Pour les PME sans service RH | 28 |
 | 12 | Aide à l’installation incluse | 29 |
 | 13 | Aucune carte de crédit | 22 |
-| 14 | 3 places seulement | 18 |
+| 14 | 3 places au programme pilote | 28 |
 | 15 | Proposez votre entreprise | 25 |
 
 | # | Description | Chars |
 |---|---|---|
-| 1 | Essayez Complice 4 semaines sans frais, avec de l’aide pour adopter votre 1re politique. | 88 |
-| 2 | Pour les PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte. | 84 |
+| 1 | Essayez Complice gratuitement 4 semaines. Nous vous aidons à adopter votre 1re politique. | 89 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
 | 3 | Votre personnel signe la politique sur son téléphone, par un lien et sans compte. | 81 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
@@ -136,7 +159,7 @@ Keywords: "politique harcèlement psychologique", [politique harcèlement psycho
 
 Display URL: complicequebec.ca/pilote/prévention
 
-Keywords: "programme de prévention cnesst", "programme de prévention pme", "programme de prévention entreprise", [programme de prévention], "plan d'action sst", "plan d'action santé sécurité", "plan d'action cnesst", "mécanismes de prévention cnesst", "régime intérimaire cnesst", "nouveau règlement prévention cnesst", "obligations sst employeur", "santé sécurité travail pme obligations".
+Keywords: "programme de prévention cnesst", "programme de prévention pme", "programme de prévention entreprise", [programme de prévention], "plan d'action sst", "plan d'action santé sécurité", "plan d'action cnesst", "mécanismes de prévention cnesst", "règlement sur les mécanismes de prévention", "nouveau règlement prévention cnesst", "obligations sst employeur", "obligations santé sécurité travail".
 
 | # | Headline | Chars |
 |---|---|---|
@@ -153,14 +176,14 @@ Keywords: "programme de prévention cnesst", "programme de prévention pme", "pr
 | 11 | Pour les PME sans service RH | 28 |
 | 12 | Aide à l’installation incluse | 29 |
 | 13 | Aucune carte de crédit | 22 |
-| 14 | 3 places seulement | 18 |
+| 14 | 3 places au programme pilote | 28 |
 | 15 | Proposez votre entreprise | 25 |
 
 | # | Description | Chars |
 |---|---|---|
 | 1 | Modèles de plan d’action et de programme de prévention à remplir avec vos réponses. | 83 |
-| 2 | Pour les PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte. | 84 |
-| 3 | Rappels des formations à renouveler et un seul cahier de preuves en PDF. | 72 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
+| 3 | Rappel des certificats de formation à renouveler et un seul cahier de preuves en PDF. | 85 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
 #### Ad group « QC - Obligations employeur »
@@ -184,14 +207,14 @@ Keywords: "obligations employeur québec", "obligations de l'employeur québec",
 | 11 | Pour les PME sans service RH | 28 |
 | 12 | Aide à l’installation incluse | 29 |
 | 13 | Aucune carte de crédit | 22 |
-| 14 | 3 places seulement | 18 |
+| 14 | 3 places au programme pilote | 28 |
 | 15 | Proposez votre entreprise | 25 |
 
 | # | Description | Chars |
 |---|---|---|
 | 1 | Gardez le fil de vos obligations RH, même sans service RH. Gratuit pendant 4 semaines. | 86 |
-| 2 | Pour les PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte. | 84 |
-| 3 | Règles du Québec qui peuvent s’appliquer, vos politiques, signatures et rappels. | 80 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
+| 3 | Règles du Québec qui peuvent s’appliquer, politiques à signer et rappels avant l’échéance. | 90 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
 #### Ad group « QC - Logiciel RH PME »
@@ -206,7 +229,7 @@ Keywords: "logiciel rh pme", "logiciel rh québec", "logiciel rh petite entrepri
 | 2 | Outil RH pour PME du Québec | 27 |
 | 3 | Politiques et signatures | 24 |
 | 4 | Trousse d’accueil du personnel | 30 |
-| 5 | Signature sur téléphone | 23 |
+| 5 | Signature sur cellulaire | 24 |
 | 6 | Cahier de preuves en PDF | 24 |
 | 7 | Rappels avant l’échéance | 24 |
 | 8 | Programme pilote gratuit | 24 |
@@ -215,13 +238,13 @@ Keywords: "logiciel rh pme", "logiciel rh québec", "logiciel rh petite entrepri
 | 11 | Pour les PME sans service RH | 28 |
 | 12 | Aide à l’installation incluse | 29 |
 | 13 | Aucune carte de crédit | 22 |
-| 14 | 3 places seulement | 18 |
+| 14 | 3 places au programme pilote | 28 |
 | 15 | Proposez votre entreprise | 25 |
 
 | # | Description | Chars |
 |---|---|---|
-| 1 | Politiques à signer, trousse d’accueil, rappels et cahier de preuves, pour les PME. | 83 |
-| 2 | Pour les PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte. | 84 |
+| 1 | Politiques à signer, trousse d’accueil, rappels et un seul cahier de preuves en PDF. | 84 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
 | 3 | Votre personnel signe sur son téléphone, par un lien, sans compte. Aide à l’installation. | 89 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
@@ -257,7 +280,9 @@ The checker makes sure no negative blocks one of our own keywords.
 9. **Account > Import > From file**: first `keywords.csv`, then `negatives.csv`, then `ads.csv` (in that order: the
    ad groups are created by the keyword file). Check the column mapping: "Match type" → "Criterion type"; Path 1 and
    Path 2 → "Path 1", "Path 2"; if asked, the ad type is "Responsive search ad". Click **Keep** on the review screen.
-10. In Editor, look over the 4 ad groups (each 15 headlines, 4 descriptions), then **Post**. In ads.google.com, ads
+10. In Editor, look over the 4 ad groups (each 15 headlines, 4 descriptions). In each ad, **pin Description 4**
+    ("… Pas un avis juridique.") **to position 2** (pin icon next to the description): Google shows at most 2 of the
+    4 descriptions, and the disclaimer must be one of them. Then **Post**. In ads.google.com, ads
     show "Under review" for up to a working day.
 11. Tell the Director when it is posted, and give access to read the reports (or send a screenshot of the Search
     terms report every 2 to 3 days).

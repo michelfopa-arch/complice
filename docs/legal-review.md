@@ -3,6 +3,50 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-24 Pilot ads (January) read
+
+Google Ads campaign `CP-JAN27-QC-FR` (docs/marketing/ads/complice-pilot/), read by the legal checker (not a lawyer)
+then the Québec French editor. Rule: an ad says only what the pilot page or the Québec public pages say, or names a
+feature the app has.
+
+**Sources read today (2026-12-24):**
+- Assemblée nationale, https://www.assnat.qc.ca/fr/travaux-parlementaires/projets-loi/projet-loi-42-43-1.html:
+  "Projet de loi n° 42, Loi visant à prévenir et à combattre le harcèlement psychologique et la violence à caractère
+  sexuel en milieu de travail", presented 2023-11-23, adopted 2024-03-21, sanctioned 2024-03-27, L.Q. 2024, c. 4.
+- Québec.ca news release of 2024-03-21,
+  https://www.quebec.ca/nouvelles/actualites/details/adoption-de-la-loi-visant-a-prevenir-et-a-combattre-le-harcelement-psychologique-et-la-violence-a-caractere-sexuel-en-milieu-de-travail-54541:
+  "le projet de loi no 42, Loi visant à prévenir et à combattre le harcèlement psychologique et la violence à
+  caractère sexuel en milieu de travail". So the keyword "loi 42 harcèlement employeur" names the real bill number:
+  kept (keyword only, never in the ad text).
+- Our own pages (SharedResource.fr.resx): `PilotSelection` "Il y a 3 places.", `PilotEnd1`, `PilotGet1`, `PilotGet2`,
+  `PilotLimits`, `HomeTitle__QC`, `HomeDescription__QC`, `HomeLead`, `HomeGetSign`, `HomeGetPack`, `HomeGetDates`,
+  `HomeNotLawFirm`, the sample PDFs (`Sample_*`); TemplatesQuebec.sql (harassment policy, plan d'action en SST,
+  programme de prévention). campaign.md now has a table of where each feature headline is shown.
+
+**Changed:**
+- "3 places seulement" → "3 places au programme pilote"; description 2 → "… Il y a 3 places. Aucune carte." (the page
+  says "Il y a 3 places", not "seulement": no added urgency).
+- "Voyez un exemple en PDF" → "Voyez un exemple de politique" (the sample is the harassment policy).
+- Description 4 ("… Pas un avis juridique.") is now to be **pinned to position 2** in every ad (campaign.md step 10):
+  Google shows at most 2 of the 4 descriptions, so unpinned the disclaimer could be left out.
+- Language: harassment description 1 split in two sentences; "Signature sur cellulaire"; SST description 3 says
+  "certificats de formation à renouveler" as the home page does; Obligations description 3 and Logiciel description 1
+  smoothed. Keywords: "régime intérimaire cnesst" (regime ended when the prevention regulation came into force on
+  2025-10-01) → "règlement sur les mécanismes de prévention"; "santé sécurité travail pme obligations" →
+  "obligations santé sécurité travail" (word order people type).
+- Kept, each shown on the site: Sources officielles citées, Rappels avant l'échéance, Formations à renouveler, Trousse
+  d'accueil du personnel, Modèles à remplir, Le fil de vos obligations RH. No ad promises compliance; check-ads.js passes.
+
+**Open:**
+- The pin of description 4 is a manual click in Google Ads Editor (not in the CSV): check it on the owner's
+  screenshot after posting.
+- "Formations à renouveler" alone could be read as Complice selling training; it means reminders of training
+  certificates (home page). Watch the Search terms report; the "formation gratuite", "formation en ligne", "cours"
+  negatives stay.
+- Keyword "signature politiques employés" is not gender-neutral; kept because it is what people type (never in ad
+  text).
+- "Pas un avis juridique" vs the site's "pas des conseils juridiques": same meaning; left as is.
+
 ## 2026-12-24 Does ESA s. 15 (7.1) bind employers under 25? Not settled by the texts; guide states both
 
 **Texts read today (2026-12-24)**, e-Laws data service behind ontario.ca/laws
