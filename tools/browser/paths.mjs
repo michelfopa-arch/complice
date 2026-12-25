@@ -536,6 +536,11 @@ step('Pilot programme: banner, page and application', async () => {
     // Quality round 3: the thank-you certificate, as the pilot terms say it (docs/marketing/pilot-terms.md).
     check(quebec.includes('Certificat de remerciement : après notre appel de fin du programme pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
       'the Québec pilot page does not name the thank-you certificate as the terms do');
+    // Pilot ads review 2026-12-25: the page says what the ads sell, and the apply button under the intro jumps to the form.
+    check(quebec.includes('sur son téléphone') && quebec.includes('trousse d\'accueil') && quebec.includes('Aucune carte de crédit. Il y a 3 places.'),
+      'the Québec pilot page does not say what the ads sell');
+    await page.locator('[data-pilot-apply-top]').click();
+    check(/#apply$/.test(page.url()), 'the apply button under the intro does not jump to the form');
 
     // The consent box is required: the browser refuses to send without it, and so does the server.
     await page.fill('input[name=BusinessName]', `${business} Pilote`);
