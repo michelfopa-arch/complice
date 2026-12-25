@@ -5553,7 +5553,7 @@
     <value>Nous utilisons ces renseignements seulement pour étudier votre demande et vous répondre au sujet du programme pilote, et nous les gardons 1 an.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Merci, votre demande est envoyée. Nous la lirons et vous répondrons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non.</value>
+    <value>Merci, votre demande est envoyée. Nous la lirons et vous répondrons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non. Vous n&apos;avez pas besoin de créer de compte d&apos;ici là : si votre entreprise est retenue, nous le créons avec vous au premier appel, pour les 4 semaines gratuites.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>Les places du programme pilote sont comblées. Merci de votre intérêt. Vous pouvez quand même essayer Complice gratuitement pendant 14 jours, sans carte.</value>

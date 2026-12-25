@@ -5553,7 +5553,7 @@
     <value>We use this information only to consider your application and reply about the pilot, and we keep it for 1 year.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Thank you, your application is sent. We will read it and reply by email within 3 business days, whether or not your business is chosen.</value>
+    <value>Thank you, your application is sent. We will read it and reply by email within 3 business days, whether or not your business is chosen. You don't need to create an account before then: if your business is chosen, we set it up with you at the first call, for the 4 free weeks.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>The pilot places are filled. Thank you for your interest. You can still try Complice free for 14 days, with no card.</value>

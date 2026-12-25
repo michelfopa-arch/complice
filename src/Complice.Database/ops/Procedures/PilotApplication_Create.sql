@@ -1,6 +1,8 @@
 -- Saves a pilot programme application (roadmap #58) and, when @NotifyTo is given, queues the notice to the support
 -- address. At most @MaxPerAddressPerDay from one address and @MaxPerHour for the whole site (the web app also limits
 -- each IP). Returns Outcome: 'saved', 'limited' (this address) or 'busy' (site cap); nothing is saved unless 'saved'.
+-- The same application sent again within a day (the Back button, then Send) answers 'saved' without a second row or
+-- a second notice (pilot ads QA 2026-12-25, m2).
 CREATE PROCEDURE [ops].[PilotApplication_Create]
     @JurisdictionCode    CHAR(2),
     @Culture             CHAR(2),
@@ -28,6 +30,12 @@ BEGIN
     IF (SELECT COUNT(*) FROM [ops].[PilotApplication] WHERE [CreatedUtc] > DATEADD(HOUR, -1, @Now)) >= @MaxPerHour
     BEGIN
         SELECT 'busy' AS [Outcome];
+        RETURN;
+    END;
+    IF EXISTS (SELECT 1 FROM [ops].[PilotApplication] WHERE [Email] = @Email AND [BusinessName] = @BusinessName AND [Hope] = @Hope
+               AND [CreatedUtc] > DATEADD(DAY, -1, @Now))
+    BEGIN
+        SELECT 'saved' AS [Outcome];
         RETURN;
     END;
     IF (SELECT COUNT(*) FROM [ops].[PilotApplication] WHERE [Email] = @Email AND [CreatedUtc] > DATEADD(DAY, -1, @Now)) >= @MaxPerAddressPerDay

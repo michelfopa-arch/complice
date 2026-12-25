@@ -58,9 +58,20 @@ public partial class PilotTests : IAsyncLifetime
     [Fact]
     public async Task One_address_applies_at_most_three_times_a_day()
     {
-        for (var i = 0; i < 3; i++) Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), null));
-        Assert.Equal(PilotOutcome.Limited, await _pilot.CreateAsync(Application(), null));
+        for (var i = 0; i < 3; i++) Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(business: $"Café {i}"), null));
+        Assert.Equal(PilotOutcome.Limited, await _pilot.CreateAsync(Application(business: "Café 4"), null));
         Assert.Equal(3, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.PilotApplication WHERE Email = @Email"));
+    }
+
+    /// <summary>Pilot ads QA 2026-12-25 m2: Back, then Send again, answers sent without a second row or a second notice.</summary>
+    [Fact]
+    public async Task The_same_application_sent_again_is_not_saved_twice()
+    {
+        var notice = new EmailMessage(_support, "Pilot application", "<p>x</p>", "x");
+        Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), notice));
+        Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), notice));
+        Assert.Equal(1, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.PilotApplication WHERE Email = @Email"));
+        Assert.Equal(1, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @Support"));
     }
 
     [Fact]
