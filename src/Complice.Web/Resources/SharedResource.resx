@@ -5403,10 +5403,16 @@
     <value>Try Complice free for 4 weeks, with our help to set it up: a pilot program for small employers in Québec with no HR department.</value>
   </data>
   <data name="PilotIntro" xml:space="preserve">
-    <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+    <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up. No credit card. There are 3 places.</value>
   </data>
   <data name="PilotIntro__QC" xml:space="preserve">
-    <value>You have 5 to 49 people working for you in Québec and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+    <value>You have 5 to 49 people working for you in Québec and no HR department? Try Complice free for 4 weeks, with our help to set it up. No credit card. There are 3 places.</value>
+  </data>
+  <data name="PilotWhat" xml:space="preserve">
+    <value>Complice helps you keep track of your HR obligations: the Ontario rules that may apply, with their official sources; policy templates you complete with your own answers; your team signs on their phone from a link, no account; the welcome pack for every new hire; reminders of training to renew, and one PDF proof binder.</value>
+  </data>
+  <data name="PilotWhat__QC" xml:space="preserve">
+    <value>Complice helps you keep track of your HR obligations: the Québec rules that may apply, with their official sources; templates for policies, action plans and prevention programs you complete with your own answers; your team signs on their phone from a link, no account; the welcome pack for every new hire; reminders of training to renew, and one PDF proof binder.</value>
   </data>
   <data name="PilotWhoTitle" xml:space="preserve">
     <value>Who can apply</value>
@@ -5469,7 +5475,7 @@
     <value>Either of us can end the pilot at any time, by email, at no cost.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
-    <value>There are 3 places. We read every application and reply by email, whether or not your business is chosen.</value>
+    <value>There are 3 places. We read every application and reply by email within 3 business days, whether or not your business is chosen.</value>
   </data>
   <data name="PilotLimits" xml:space="preserve">
     <value>Complice gives information and tools, not legal advice. Taking part in the pilot does not make a business compliant: each employer stays responsible for its own obligations.</value>
@@ -5547,7 +5553,7 @@
     <value>We use this information only to consider your application and reply about the pilot, and we keep it for 1 year.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Thank you, your application is sent. We will reply by email.</value>
+    <value>Thank you, your application is sent. We will read it and reply by email within 3 business days, whether or not your business is chosen.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>The pilot places are filled. Thank you for your interest. You can still try Complice free for 14 days, with no card.</value>

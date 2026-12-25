@@ -534,7 +534,7 @@ step('Pilot programme: banner, page and application', async () => {
     check(quebec.includes('4 semaines') && quebec.includes('au Québec') && !quebec.includes('Ontario'), 'the Québec pilot page is not about Québec only');
     check(await page.locator('#pilot-banner').count() === 0, 'the pilot page shows its own banner');
     // Quality round 3: the thank-you certificate, as the pilot terms say it (docs/marketing/pilot-terms.md).
-    check(quebec.includes('Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
+    check(quebec.includes('Certificat de remerciement : après notre appel de fin du programme pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
       'the Québec pilot page does not name the thank-you certificate as the terms do');
 
     // The consent box is required: the browser refuses to send without it, and so does the server.

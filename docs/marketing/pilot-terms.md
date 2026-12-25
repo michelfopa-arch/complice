@@ -72,7 +72,7 @@ To agree, reply "I agree" to the email that sent you these terms.
   politique adoptée, première signature). Nous n'utilisons pas les renseignements sur votre personnel à d'autres fins.
 
 **À la fin des 4 semaines**
-- **Certificat de remerciement.** Après notre appel de fin de projet pilote, vous recevez un certificat de projet
+- **Certificat de remerciement.** Après notre appel de fin du programme pilote, vous recevez un certificat du programme
   pilote : **3 mois de plus gratuits**, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines.
   Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent ni cédé à une autre entreprise. Si vous vous abonnez avant l'appel, les 3 mois sont crédités à votre abonnement.
 - **Aucun prélèvement automatique.** Nous ne demandons jamais de carte pendant le programme pilote : rien ne peut

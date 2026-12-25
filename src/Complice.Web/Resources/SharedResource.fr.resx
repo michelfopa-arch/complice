@@ -5403,10 +5403,16 @@
     <value>Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer : un programme pilote pour les PME du Québec sans service RH.</value>
   </data>
   <data name="PilotIntro" xml:space="preserve">
-    <value>Vous avez de 5 à 49 personnes à votre emploi en Ontario et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+    <value>Vous avez de 5 à 49 personnes à votre emploi en Ontario et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer. Aucune carte de crédit. Il y a 3 places.</value>
   </data>
   <data name="PilotIntro__QC" xml:space="preserve">
-    <value>Vous avez de 5 à 49 personnes à votre emploi au Québec et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+    <value>Vous avez de 5 à 49 personnes à votre emploi au Québec et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer. Aucune carte de crédit. Il y a 3 places.</value>
+  </data>
+  <data name="PilotWhat" xml:space="preserve">
+    <value>Complice vous aide à garder le fil de vos obligations RH : les règles de l&apos;Ontario qui peuvent s&apos;appliquer, avec leurs sources officielles; des modèles de politique que vous remplissez avec vos propres réponses; la signature de votre personnel sur son téléphone, à partir d&apos;un lien et sans compte; la trousse d&apos;accueil de chaque nouvelle personne; les rappels des formations à renouveler, et un seul cahier de preuves PDF.</value>
+  </data>
+  <data name="PilotWhat__QC" xml:space="preserve">
+    <value>Complice vous aide à garder le fil de vos obligations RH : les règles du Québec qui peuvent s&apos;appliquer, avec leurs sources officielles; des modèles de politique, de plan d&apos;action et de programme de prévention que vous remplissez avec vos propres réponses; la signature de votre personnel sur son téléphone, à partir d&apos;un lien et sans compte; la trousse d&apos;accueil de chaque nouvelle personne; les rappels des formations à renouveler, et un seul cahier de preuves PDF.</value>
   </data>
   <data name="PilotWhoTitle" xml:space="preserve">
     <value>Qui peut participer</value>
@@ -5457,7 +5463,7 @@
     <value>À la fin des 4 semaines</value>
   </data>
   <data name="PilotCertificate" xml:space="preserve">
-    <value>Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines. Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.</value>
+    <value>Certificat de remerciement : après notre appel de fin du programme pilote, 3 mois de plus gratuits, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines. Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.</value>
   </data>
   <data name="PilotEnd1" xml:space="preserve">
     <value>Aucun prélèvement automatique : nous ne demandons jamais de carte pendant le programme pilote, donc rien ne peut être facturé.</value>
@@ -5469,7 +5475,7 @@
     <value>Chacune des parties peut mettre fin au programme pilote en tout temps, par courriel, sans frais.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
-    <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel, que votre entreprise soit retenue ou non.</value>
+    <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non.</value>
   </data>
   <data name="PilotLimits" xml:space="preserve">
     <value>Complice donne de l&apos;information et des outils, et non des conseils juridiques. Participer au programme pilote ne rend pas une entreprise conforme : chaque employeur reste responsable de ses obligations.</value>
@@ -5547,7 +5553,7 @@
     <value>Nous utilisons ces renseignements seulement pour étudier votre demande et vous répondre au sujet du programme pilote, et nous les gardons 1 an.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Merci, votre demande est envoyée. Nous vous répondrons par courriel.</value>
+    <value>Merci, votre demande est envoyée. Nous la lirons et vous répondrons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>Les places du programme pilote sont comblées. Merci de votre intérêt. Vous pouvez quand même essayer Complice gratuitement pendant 14 jours, sans carte.</value>

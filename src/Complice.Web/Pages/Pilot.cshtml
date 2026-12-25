@@ -16,6 +16,12 @@
     <div class="col-lg-9">
         <h1 class="h3 mb-2">@T["PilotTitle"]</h1>
         <p class="lead fs-6">@T["PilotIntro"]</p>
+        @* Pilot ads review 2026-12-25: the ads sell these features, so the page they land on says them (home page wording). *@
+        <p data-pilot-what>@T["PilotWhat"]</p>
+        @if (Model.Open && !Model.Sent)
+        {
+            <a href="#apply" class="btn btn-primary" data-pilot-apply-top>@T["PilotBannerLink"]</a>
+        }
 
         <section class="mt-4" aria-labelledby="who-title">
             <h2 id="who-title" class="h5">@T["PilotWhoTitle"]</h2>
