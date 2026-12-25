@@ -15,7 +15,7 @@ here; the Director may refuse it). No deploys from Dec 24 to Jan 2, so no pilot 
 
 | Check | Why |
 |---|---|
-| The page and the pilot terms say the same thing | The page says "a 30-minute session" and "one 15-minute call at the end" (`PilotGet2`, `PilotAsk2`); the pilot terms say two calls of about 20 minutes. One of them must change before the first acceptance email. Recommended: change the 2 page lines to match the terms (a resource edit, both languages). |
+| The page and the pilot terms say the same thing | Done: the page now says two calls of about 20 minutes (`PilotAsk2`), the same as the terms (checked 2026-12-25). Keep them word for word the same when either changes. |
 | Customer support is staffed (section 8) | The acceptance email is the first support conversation. |
 | An Ontario sender exists | support@compliceontario.ca is not created yet (#66). An Ontario pilot must not get mail from the Québec domain. Until it exists, accept Ontario pilots only once the address works. |
 | Stripe is live | Done: Stripe takes real payments since 2026-12-13 (the owner tested a real payment). Pilots who choose a plan at the end pay through the normal page. |

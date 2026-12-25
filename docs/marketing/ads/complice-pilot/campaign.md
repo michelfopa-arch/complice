@@ -49,7 +49,7 @@ headline is shown on the site (FR texts in SharedResource.fr.resx):
 | Gratuit pendant 4 semaines, Aide à l’installation incluse, Adoptez votre 1re politique | `PilotIntro__QC`, `PilotGet1`, `PilotGet2` |
 | Aucune carte (de crédit) | `PilotEnd1` "nous ne demandons jamais de carte pendant le programme pilote" |
 | Sources officielles citées | Home `HomeNotLawFirm` "De l’information qui cite ses sources officielles, et des outils" |
-| Le fil de vos obligations RH | Home `HomeTitle__QC`, `HomeDescription__QC` |
+| Gardez le fil de vos règles RH | Home `HomeTitle__QC`, `HomeDescription__QC` |
 | Règles du Québec qui peuvent s’appliquer | `HomeDescription__QC` |
 | Modèles à remplir, plan d’action, programme de prévention | Home `HomeLead` "des modèles de politique que vous remplissez avec vos propres réponses"; TemplatesQuebec.sql `prevention_action_plan`, `prevention_program`, `harassment_policy` |
 | Formations à renouveler, Rappels avant l’échéance | Home `HomeGetDates` "Les certificats de formation à renouveler … vous sont rappelés avant d’expirer" |
@@ -151,7 +151,7 @@ Keywords: "politique harcèlement psychologique", [politique harcèlement psycho
 | # | Description | Chars |
 |---|---|---|
 | 1 | Essayez Complice gratuitement 4 semaines. Nous vous aidons à adopter votre 1re politique. | 89 |
-| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte de crédit. | 85 |
 | 3 | Votre personnel signe la politique sur son téléphone, par un lien et sans compte. | 81 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
@@ -182,8 +182,8 @@ Keywords: "programme de prévention cnesst", "programme de prévention pme", "pr
 | # | Description | Chars |
 |---|---|---|
 | 1 | Modèles de plan d’action et de programme de prévention à remplir avec vos réponses. | 83 |
-| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
-| 3 | Rappel des certificats de formation à renouveler et un seul cahier de preuves en PDF. | 85 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte de crédit. | 85 |
+| 3 | Rappels des formations à renouveler, et un seul cahier de preuves en PDF. | 73 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
 #### Ad group « QC - Obligations employeur »
@@ -195,9 +195,9 @@ Keywords: "obligations employeur québec", "obligations de l'employeur québec",
 | # | Headline | Chars |
 |---|---|---|
 | 1 | Obligations de l’employeur | 26 |
-| 2 | Vos obligations RH au Québec | 28 |
+| 2 | Obligations RH au Québec | 24 |
 | 3 | Règles du Québec pour PME | 25 |
-| 4 | Le fil de vos obligations RH | 28 |
+| 4 | Gardez le fil de vos règles RH | 30 |
 | 5 | Sources officielles citées | 26 |
 | 6 | Politiques et signatures | 24 |
 | 7 | Rappels avant l’échéance | 24 |
@@ -213,7 +213,7 @@ Keywords: "obligations employeur québec", "obligations de l'employeur québec",
 | # | Description | Chars |
 |---|---|---|
 | 1 | Gardez le fil de vos obligations RH, même sans service RH. Gratuit pendant 4 semaines. | 86 |
-| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte de crédit. | 85 |
 | 3 | Règles du Québec qui peuvent s’appliquer, politiques à signer et rappels avant l’échéance. | 90 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
@@ -244,7 +244,7 @@ Keywords: "logiciel rh pme", "logiciel rh québec", "logiciel rh petite entrepri
 | # | Description | Chars |
 |---|---|---|
 | 1 | Politiques à signer, trousse d’accueil, rappels et un seul cahier de preuves en PDF. | 84 |
-| 2 | PME du Québec de 5 à 49 personnes, sans service RH. Il y a 3 places. Aucune carte. | 82 |
+| 2 | PME du Québec de 5 à 49 personnes, sans service RH. 3 places. Aucune carte de crédit. | 85 |
 | 3 | Votre personnel signe sur son téléphone, par un lien, sans compte. Aide à l’installation. | 89 |
 | 4 | De l’information qui cite ses sources officielles, et des outils. Pas un avis juridique. | 88 |
 
