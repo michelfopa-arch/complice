@@ -22,6 +22,23 @@ https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entr
 - **To check:** the wording `IncidentRiskReasonsHint` and `IncidentPublicNoticeHint`, EN and FR. The page does not say
   that the register is complete or compliant, and the owner alone answers whether the risk is serious.
 
+## 2026-12-26 Two Québec guides on Law 25: requests from people, keeping and destroying
+
+**Read again the same day by the legal checker** (EN and FR, against the CAI and CNESST pages): four corrections applied. **Open, needs
+the Act:** whether keeping the information covered by a refused request is a duty rather than our suggestion.
+
+Content writer (not a lawyer). Guides `quebec-personal-information-access-request` (42) and
+`quebec-personal-information-retention-destruction` (43). Nothing stated from memory.
+- **Read on cai.gouv.qc.ca (HTML comments removed):** the business pages on responsibilities, collection, and keeping and destroying;
+  the citizen pages on rights and recourses; the fact sheet CAI_FIC_ENTR_Reperage_RP.pdf (March 2025) and the annex on the
+  examen de mésentente (2020).
+- **Read on cnesst.gouv.qc.ca:** "Conservez ces documents pour une période de 6 ans" (documents used for the Statement of Wages).
+  It is the only period from another law named in the guides.
+- **Open:** LégisQuébec refused the automated reading (403), so the Act and the anonymization regulation were not read: the
+  guides rest on the CAI's summaries, cite no section numbers and do not list every ground for refusal. Compare them with
+  the Act. Revenu Québec also refused (403): no tax record period is named.
+- **Open:** no independent reading of the two languages yet.
+
 
 ## 2026-12-26 law watch of December 21 triaged: Ontario Bill 105 compared line by line
 

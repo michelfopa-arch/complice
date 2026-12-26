@@ -2228,12 +2228,123 @@
       }
     },
     {
+      "id": "qc-cai-citoyens-protection-renseignements-personnels-acces-et-protection-renseig",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: people's rights, access and correction (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/citoyens-protection-renseignements-personnels/acces-et-protection-renseignements-personnels",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-access-request"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-cai-citoyens-protection-renseignements-personnels-recours-devant-commission",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: recourses (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/citoyens-protection-renseignements-personnels/recours-devant-commission",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-access-request"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-cai-information-entreprises-privees-collecte-renseignements-personnels-entrep",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: collecting personal information (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/collecte-renseignements-personnels_entreprises",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-retention-destruction"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-cai-information-entreprises-privees-conservation-destruction-renseignements-p",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: keeping and destroying personal information (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/conservation-destruction-renseignements-personnels",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-retention-destruction"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
       "id": "qc-cai-information-entreprises-privees-incidents-confidentialite-mesures-securit",
       "province": "QC",
       "kind": "guidance",
-      "title": null,
+      "title": "Commission d'accès à l'information: confidentiality incidents and security measures (in French)",
       "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises",
       "dependsOn": {
+        "guides": [
+          "quebec-confidentiality-incident-register"
+        ],
         "legalReview": [
           "docs/legal-review.md"
         ]
@@ -2252,6 +2363,77 @@
           "aside",
           "form"
         ]
+      }
+    },
+    {
+      "id": "qc-cai-information-entreprises-privees-responsable-protection-renseignements-per",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: responsibilities of businesses (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-access-request",
+          "quebec-personal-information-retention-destruction",
+          "quebec-privacy-impact-assessment"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-cai-information-entreprises-privees-utilisation-communication-renseignements",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: using and communicating personal information (in French)",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/utilisation-communication-renseignements-personnels",
+      "dependsOn": {
+        "guides": [
+          "quebec-privacy-impact-assessment"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-cai-pdfs-cai-fic-entr-reperage-rp-pdf",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "Commission d'accès à l'information: finding all the personal information requested, fact sheet for businesses (PDF, in French)",
+      "url": "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_FIC_ENTR_Reperage_RP.pdf",
+      "dependsOn": {
+        "guides": [
+          "quebec-personal-information-access-request"
+        ]
+      },
+      "extract": {
+        "type": "hash"
       }
     },
     {
@@ -2602,6 +2784,7 @@
         "guides": [
           "quebec-cnesst-registration",
           "quebec-cnesst-statement-of-wages",
+          "quebec-personal-information-retention-destruction",
           "quebec-self-employed-or-worker-cnesst"
         ]
       },
@@ -5781,13 +5964,15 @@
       "id": "qc-legisquebec-lc-p-39-1",
       "province": "QC",
       "kind": "law",
-      "title": "Act respecting the protection of personal information in the private sector, section 3.2",
+      "title": "Act respecting the protection of personal information in the private sector",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
       "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
       "dependsOn": {
         "guides": [
+          "quebec-confidentiality-incident-register",
           "quebec-employee-handbook",
-          "quebec-law-25-personal-information"
+          "quebec-law-25-personal-information",
+          "quebec-privacy-impact-assessment"
         ],
         "legalReview": [
           "docs/legal-review.md"

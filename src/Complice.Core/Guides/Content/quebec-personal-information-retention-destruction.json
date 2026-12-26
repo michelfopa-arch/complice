@@ -1,0 +1,87 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-personal-information-retention-destruction",
+  "slugFr": "conservation-destruction-renseignements-personnels-quebec",
+  "group": "policies",
+  "order": 43,
+  "updated": "2026-12-26",
+  "next": {
+    "page": "/Obligations/Detail",
+    "slug": "privacy-officer"
+  },
+  "obligations": [
+    "privacy_officer"
+  ],
+  "sources": [
+    {
+      "en": "Commission d'accès à l'information: keeping and destroying personal information (in French)",
+      "fr": "Commission d'accès à l'information : conservation et destruction des renseignements personnels",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/conservation-destruction-renseignements-personnels"
+    },
+    {
+      "en": "Commission d'accès à l'information: responsibilities of businesses (in French)",
+      "fr": "Commission d'accès à l'information : responsabilité des entreprises",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise"
+    },
+    {
+      "en": "Commission d'accès à l'information: collecting personal information (in French)",
+      "fr": "Commission d'accès à l'information : collecte de renseignements personnels",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/collecte-renseignements-personnels_entreprises"
+    },
+    {
+      "en": "CNESST: obligation to declare wages (in French)",
+      "fr": "CNESST : obligation de déclarer les salaires",
+      "url": "https://www.cnesst.gouv.qc.ca/fr/demarches-formulaires/employeurs/assurance-sante-securite-travail/obligations-annuelles-prime-assurance/declaration-salaires/obligation-declarer-salaires"
+    }
+  ],
+  "en": {
+    "title": "How long can I keep résumés, employee files and customer information in Québec?",
+    "description": "Job applicants, former employees, customers: when a Québec business must destroy personal information, when another law makes you keep it, and how to destroy it safely.",
+    "answer": "Keep personal information only as long as you need it for the purpose you collected it for. After that, you must destroy it securely, unless a law sets a period for keeping it. The Commission d'accès à l'information (CAI) page gives no single number of months or years: the period depends on your purpose and on the laws that apply to each document.",
+    "who": [
+      "Every private business in Québec that holds personal information about job applicants, staff, former employees or customers.",
+      "The rule covers every format: paper, email, databases, images and recordings."
+    ],
+    "steps": [
+      "List the documents that contain personal information, such as staff files, résumés and customer lists, where they are and what each one is for.",
+      "Write a retention schedule that respects the periods set by law. For each type of document, we suggest noting the purpose, the event that ends it (position filled, last pay and tax documents done, customer account closed) and the date to destroy it.",
+      "Check the laws that apply before you destroy anything. For example, the CNESST asks employers to keep the documents used for the Statement of Wages for 6 years. Other laws may set other periods.",
+      "Destroy for good, in a way that suits the format: a shredder for paper, copies included; secure erasing software for a drive you will reuse; physical destruction for one you will not. Think of the hard drive in a photocopier.",
+      "If a supplier destroys documents for you, sign a written contract that covers the method, confidentiality and reports on the destruction. Keep the documents secure until they are picked up."
+    ],
+    "notes": [
+      "Instead of destroying the information, you may anonymize it, only to use it for serious and legitimate purposes. It must then be irreversibly impossible to identify the person, directly or indirectly, following generally recognized best practices and the government regulation. The CAI calls this a complex process and considers it almost impossible to guarantee.",
+      "Removing names is not enough: information that can still identify a person indirectly is still personal information.",
+      "Your governance policies must include rules on keeping and destroying personal information. People you collect information from can ask how long you keep it, and you must tell them.",
+      "We suggest a fixed date each year to review old files, and not destroying anything covered by a request or a dispute in progress.",
+      "This guide is general information. To set the period for a particular document, check the law that applies or get help from a specialist."
+    ],
+    "nextText": "See the Québec rule on personal information and what Complice helps you keep.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "CV, dossiers du personnel, clientèle : combien de temps garder les renseignements?",
+    "description": "Candidatures, anciens membres du personnel, clientèle : quand une entreprise du Québec doit détruire les renseignements personnels, quand une autre loi oblige à les garder, et comment les détruire.",
+    "answer": "Gardez les renseignements personnels seulement le temps nécessaire à l'objectif pour lequel vous les avez recueillis. Ensuite, vous devez les détruire de façon sécuritaire, sauf si une loi prévoit un délai de conservation. La page de la Commission d'accès à l'information (CAI) ne donne pas un nombre unique de mois ou d'années : la durée dépend de votre objectif et des lois qui s'appliquent à chaque document.",
+    "who": [
+      "Toute entreprise privée du Québec qui détient des renseignements personnels sur des personnes candidates, son personnel, d'anciens membres du personnel ou sa clientèle.",
+      "La règle vise tous les supports : papier, courriels, bases de données, images et enregistrements."
+    ],
+    "steps": [
+      "Dressez la liste des documents qui contiennent des renseignements personnels, comme les dossiers du personnel, les CV et les listes de clientèle, avec leur emplacement et leur utilité.",
+      "Établissez un calendrier de conservation qui respecte les délais prévus par la loi. Pour chaque type de document, nous suggérons de noter l'objectif, l'événement qui y met fin (poste pourvu, dernière paie et documents fiscaux terminés, compte fermé) et la date de destruction.",
+      "Vérifiez les lois applicables avant de détruire quoi que ce soit. Par exemple, la CNESST demande aux employeurs de conserver pendant 6 ans les documents qui servent à la déclaration des salaires. D'autres lois peuvent prévoir d'autres délais.",
+      "Détruisez de façon définitive, selon le support : déchiqueteuse pour le papier, copies comprises; logiciel d'effacement sécuritaire pour un disque à réutiliser; destruction physique pour un disque qui ne servira plus. Pensez au disque dur du photocopieur.",
+      "Si un fournisseur détruit les documents pour vous, signez un contrat écrit qui précise le procédé, la confidentialité et les comptes rendus de destruction. Gardez les documents en sécurité jusqu'à leur ramassage."
+    ],
+    "notes": [
+      "Au lieu de détruire les renseignements, vous pouvez les anonymiser, seulement pour les utiliser à des fins sérieuses et légitimes. Ils ne doivent alors plus permettre, de façon irréversible, d'identifier la personne, directement ou indirectement, selon les meilleures pratiques généralement reconnues et le règlement du gouvernement. La CAI parle d'un processus complexe, quasi impossible à garantir.",
+      "Retirer les noms ne suffit pas : un renseignement qui permet encore d'identifier une personne indirectement reste un renseignement personnel.",
+      "Vos politiques de gouvernance doivent prévoir des règles sur la conservation et la destruction des renseignements personnels. Les personnes auprès de qui vous en recueillez peuvent demander combien de temps vous les gardez, et vous devez le leur dire.",
+      "Nous suggérons de fixer une date chaque année pour revoir les vieux dossiers, et de ne rien détruire qui soit visé par une demande ou un litige en cours.",
+      "Ce guide est de l'information générale. Pour fixer la durée de conservation d'un document précis, vérifiez la loi applicable ou faites-vous aider par une personne spécialisée."
+    ],
+    "nextText": "Voyez la règle québécoise sur les renseignements personnels et ce que Complice vous aide à garder.",
+    "nextButton": "Voir la règle"
+  }
+}

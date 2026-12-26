@@ -365,10 +365,45 @@
       "lastOk": "2026-12-21",
       "lastChanged": "2026-12-21"
     },
+    "qc-cai-citoyens-protection-renseignements-personnels-acces-et-protection-renseig": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
+    "qc-cai-citoyens-protection-renseignements-personnels-recours-devant-commission": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
+    "qc-cai-information-entreprises-privees-collecte-renseignements-personnels-entrep": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
+    "qc-cai-information-entreprises-privees-conservation-destruction-renseignements-p": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
     "qc-cai-information-entreprises-privees-incidents-confidentialite-mesures-securit": {
       "ok": true,
       "lastOk": "2026-12-21",
       "lastChanged": "2026-12-21"
+    },
+    "qc-cai-information-entreprises-privees-responsable-protection-renseignements-per": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
+    "qc-cai-information-entreprises-privees-utilisation-communication-renseignements": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
+    },
+    "qc-cai-pdfs-cai-fic-entr-reperage-rp-pdf": {
+      "ok": true,
+      "lastOk": "2026-12-26",
+      "lastChanged": "2026-12-26"
     },
     "qc-cdn-contenu-quebec-modernisation-07-ligne-temps-charte-napperon-pdf": {
       "ok": true,

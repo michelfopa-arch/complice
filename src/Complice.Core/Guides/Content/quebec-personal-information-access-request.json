@@ -1,0 +1,87 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-personal-information-access-request",
+  "slugFr": "demande-acces-renseignements-personnels-quebec",
+  "group": "policies",
+  "order": 42,
+  "updated": "2026-12-26",
+  "next": {
+    "page": "/Obligations/Detail",
+    "slug": "privacy-officer"
+  },
+  "obligations": [
+    "privacy_officer"
+  ],
+  "sources": [
+    {
+      "en": "Commission d'accès à l'information: responsibilities of businesses (in French)",
+      "fr": "Commission d'accès à l'information : responsabilité des entreprises",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise"
+    },
+    {
+      "en": "Commission d'accès à l'information: finding all the personal information requested, fact sheet for businesses (PDF, in French)",
+      "fr": "Commission d'accès à l'information : repérage complet et sérieux des renseignements personnels en entreprise (PDF)",
+      "url": "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_FIC_ENTR_Reperage_RP.pdf"
+    },
+    {
+      "en": "Commission d'accès à l'information: people's rights, access and correction (in French)",
+      "fr": "Commission d'accès à l'information : droits des personnes, accès et rectification",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/citoyens-protection-renseignements-personnels/acces-et-protection-renseignements-personnels"
+    },
+    {
+      "en": "Commission d'accès à l'information: recourses (in French)",
+      "fr": "Commission d'accès à l'information : recours devant la Commission",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/citoyens-protection-renseignements-personnels/recours-devant-commission"
+    }
+  ],
+  "en": {
+    "title": "An employee asks to see their file in Québec: what do I have to answer?",
+    "description": "Employee, former employee or customer: who answers a request to see, correct or get a copy of personal information, the 30-day deadline, what may be refused, and the fees.",
+    "answer": "Your person in charge of personal information must answer in writing, promptly and no later than 30 days after receiving the written request. No answer within that time counts as a refusal, and the person can then turn to the Commission d'accès à l'information (CAI). In principle you give access; if you refuse, you must give the reason, name the section of the law and explain the recourse.",
+    "who": [
+      "Every private business in Québec that holds personal information about its staff, its customers or other people.",
+      "The person concerned can ask: an employee, a former employee or a customer. A representative or an heir, for example, can also ask, with proof of their role and identity."
+    ],
+    "steps": [
+      "Note the date you received the request and check the person's identity. If the request is vague, that is not a reason to refuse it: contact the person to make it clear, and help them if they ask.",
+      "Look everywhere: paper file, software, email, instant messages, and suppliers that keep information for you. The CAI recommends keeping a written record of your search.",
+      "Read everything before you send it. Information about another person may have to be removed. You may also refuse, for example, when disclosure could harm certain security investigations or affect court proceedings in which one of the parties has an interest.",
+      "For a correction, check whether the information is inaccurate, incomplete or ambiguous, or whether the law did not allow you to collect, communicate or keep it. In those cases, the person can require the correction.",
+      "Answer in writing within 30 days. If you refuse, give the reason, the section of the law, the recourse to the CAI and its deadline; help the person understand the refusal if they ask."
+    ],
+    "notes": [
+      "Access is free in principle. You may charge no more than the cost of transcribing, reproducing or sending the information, and you must give the approximate amount first.",
+      "On request, computerized information collected from the person is provided in a structured, commonly used technological format, unless this raises serious practical difficulties. This does not cover information you created or inferred, or obtained from someone else.",
+      "The person has 30 days after the refusal, or after the end of your time to answer, to apply to the CAI in writing.",
+      "We suggest keeping a simple list of requests: date received, date answered, and the answer given.",
+      "This guide is general information. For a refusal or a dispute, get help from a specialist."
+    ],
+    "nextText": "See the Québec rule on personal information and what Complice helps you keep.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "Une personne de votre équipe demande à voir son dossier : que répondre, et dans quel délai?",
+    "description": "Membre du personnel, ancien membre du personnel ou clientèle : qui répond à une demande d'accès, de rectification ou de copie, le délai de 30 jours, les refus possibles et les frais.",
+    "answer": "La personne responsable de la protection des renseignements personnels doit répondre par écrit, avec diligence et au plus tard 30 jours après la réception de la demande écrite. L'absence de réponse dans ce délai équivaut à un refus, et la personne peut alors s'adresser à la Commission d'accès à l'information (CAI). En principe, vous donnez accès; si vous refusez, vous devez motiver le refus, indiquer l'article de la loi et expliquer le recours.",
+    "who": [
+      "Toute entreprise privée du Québec qui détient des renseignements personnels sur son personnel, sa clientèle ou d'autres personnes.",
+      "La personne concernée peut faire la demande, qu'elle travaille pour vous, y ait déjà travaillé ou fasse partie de votre clientèle. Une personne qui la représente ou qui hérite d'elle, par exemple, le peut aussi, en prouvant son rôle et son identité."
+    ],
+    "steps": [
+      "Notez la date de réception et vérifiez l'identité de la personne. Une demande vague n'est pas un motif de refus : communiquez avec la personne pour la préciser, et aidez-la si elle le demande.",
+      "Cherchez partout : dossier papier, logiciels, courriels, messagerie instantanée et fournisseurs qui conservent des renseignements pour vous. La CAI recommande de garder une trace écrite de vos recherches.",
+      "Lisez tout avant l'envoi. Il peut falloir retrancher ce qui concerne une autre personne. Vous pouvez aussi refuser, par exemple, quand la divulgation risquerait de nuire à certaines enquêtes de sécurité ou d'avoir un effet sur une procédure judiciaire dans laquelle une des parties a un intérêt.",
+      "Pour une rectification, vérifiez si le renseignement est inexact, incomplet ou équivoque, ou si la loi ne vous permettait pas de le recueillir, de le communiquer ou de le conserver. Dans ces cas, la personne peut exiger la rectification.",
+      "Répondez par écrit dans les 30 jours. En cas de refus, indiquez le motif, l'article de la loi, le recours devant la CAI et son délai; aidez la personne à comprendre le refus si elle le demande."
+    ],
+    "notes": [
+      "L'accès est gratuit en principe. Vous pouvez exiger des frais qui ne dépassent pas le coût de la transcription, de la reproduction ou de la transmission, et vous devez d'abord en indiquer le montant approximatif.",
+      "Sur demande, les renseignements informatisés recueillis auprès de la personne sont remis dans un format technologique structuré et couramment utilisé, sauf si cela soulève des difficultés pratiques sérieuses. Ce droit ne vise pas les renseignements que vous avez créés ou inférés, ni ceux obtenus d'un tiers.",
+      "La personne a 30 jours après le refus, ou après la fin de votre délai de réponse, pour s'adresser par écrit à la CAI.",
+      "Nous suggérons de tenir une liste simple des demandes : date de réception, date de réponse et réponse donnée.",
+      "Ce guide est de l'information générale. En cas de refus ou de désaccord, faites-vous aider par une personne spécialisée."
+    ],
+    "nextText": "Voyez la règle québécoise sur les renseignements personnels et ce que Complice vous aide à garder.",
+    "nextButton": "Voir la règle"
+  }
+}

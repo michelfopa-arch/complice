@@ -1,0 +1,3 @@
+sha256 6fbcc1c0710d0bbfe4fbf920c14c35c349cf9f3bf00eab86cf03dbd38220964e
+bytes 759589
+content-type application/pdf
