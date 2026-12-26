@@ -15,7 +15,7 @@ s. 96.1 also in French. Nothing stated from memory.
 - **Added:** one note on s. 96.1, EN and FR, in the guides on job postings, disconnecting and electronic monitoring.
 - **OQLF:** its page (readable again) asks to register through the Portail OQLF (the Word form is only in the page's hidden comments). Québec guide on 25 employees updated.
 **Checked the same day** by an independent reading of both languages: wording corrected in the three notes and the OQLF step.
-- **To check:** the news item ontario-complaint-inspections-2026, written after that reading.
+- **News item** ontario-complaint-inspections-2026: read the same way the same day, two sentences corrected.
 
 ## 2026-12-24 Pilot ads (January) read
 
