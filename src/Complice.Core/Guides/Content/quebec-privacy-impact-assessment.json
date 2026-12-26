@@ -1,0 +1,79 @@
+{
+  "jurisdiction": "QC",
+  "slug": "quebec-privacy-impact-assessment",
+  "slugFr": "evaluation-facteurs-vie-privee-efvp-quebec",
+  "group": "policies",
+  "order": 41,
+  "updated": "2026-12-26",
+  "next": {
+    "page": "/Obligations/Detail",
+    "slug": "privacy-officer"
+  },
+  "obligations": [
+    "privacy_officer"
+  ],
+  "sources": [
+    {
+      "en": "Commission d'accès à l'information: person in charge and privacy impact assessment (in French)",
+      "fr": "Commission d'accès à l'information : responsable et évaluation des facteurs relatifs à la vie privée",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise"
+    },
+    {
+      "en": "Commission d'accès à l'information: using and communicating personal information (in French)",
+      "fr": "Commission d'accès à l'information : utilisation et communication de renseignements personnels",
+      "url": "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/utilisation-communication-renseignements-personnels"
+    },
+    {
+      "en": "Act respecting the protection of personal information in the private sector",
+      "fr": "Loi sur la protection des renseignements personnels dans le secteur privé",
+      "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+      "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1"
+    }
+  ],
+  "en": {
+    "title": "Privacy impact assessment in Québec: does my small business need one?",
+    "description": "Payroll software, cloud storage or a supplier outside Québec: when Law 25 requires a privacy impact assessment (PIA), what it looks at, and how detailed it has to be.",
+    "answer": "Yes, in some situations, whatever your size. The two most likely ones for a small business: before personal information goes to a person or a supplier outside Québec, even in another province, and when you buy, develop or overhaul a system that handles personal information. The assessment is proportionate: simple for a little ordinary information, deeper for sensitive information.",
+    "who": [
+      "Every private business in Québec that holds personal information, about its staff or its customers.",
+      "Outside Québec includes the other provinces, not only other countries."
+    ],
+    "steps": [
+      "List the tools and suppliers that receive personal information: payroll, scheduling, email, cloud storage, customer lists. Ask each one where the information is kept.",
+      "Consult your person in charge of personal information at the start of any project to buy or change a system that handles personal information.",
+      "Write down which information is involved, how sensitive it is, how much, why and on what support; then the privacy risks, and how you avoid or reduce them.",
+      "Outside Québec: the information may go only if the assessment shows it will be adequately protected, and a written agreement is always needed.",
+      "We suggest keeping the dated assessment with your privacy documents and reading it again when the tool or the supplier changes."
+    ],
+    "notes": [
+      "The CAI publishes a guide and a report template for the assessment, in French, on the pages linked below.",
+      "You stay responsible for the information you entrust to a supplier.",
+      "This guide is general information. For sensitive information, such as health or biometric data, get help from a specialist."
+    ],
+    "nextText": "See the Québec rule on personal information and what Complice helps you keep.",
+    "nextButton": "See the rule"
+  },
+  "fr": {
+    "title": "EFVP : ma petite entreprise doit-elle évaluer les facteurs relatifs à la vie privée?",
+    "description": "Logiciel de paie, stockage infonuagique ou fournisseur hors du Québec : quand la Loi 25 exige une évaluation des facteurs relatifs à la vie privée (EFVP), et ce qu'elle examine.",
+    "answer": "Oui, dans certaines situations, peu importe votre taille. Les deux plus probables pour une petite entreprise : avant que des renseignements personnels aillent à une personne ou à un fournisseur hors du Québec, même dans une autre province, et quand vous achetez, développez ou refaites un système qui traite des renseignements personnels. L'évaluation est proportionnée : simple pour peu de renseignements courants, plus poussée pour des renseignements sensibles.",
+    "who": [
+      "Toute entreprise privée du Québec qui détient des renseignements personnels, sur son personnel ou sa clientèle.",
+      "Hors du Québec comprend les autres provinces, pas seulement les autres pays."
+    ],
+    "steps": [
+      "Dressez la liste des outils et des fournisseurs qui reçoivent des renseignements personnels : paie, horaires, courriel, stockage infonuagique, listes de clientèle. Demandez à chacun où les renseignements sont conservés.",
+      "Consultez la personne responsable de la protection des renseignements personnels dès le début d'un projet d'achat ou de modification d'un système qui traite de tels renseignements.",
+      "Écrivez quels renseignements sont visés, leur sensibilité, leur quantité, leur utilité et leur support; puis les risques pour la vie privée et la façon de les éviter ou de les réduire.",
+      "Hors du Québec : la communication est possible seulement si l'évaluation démontre que les renseignements seront protégés adéquatement, et une entente écrite est toujours nécessaire.",
+      "Nous suggérons de garder l'évaluation datée avec vos documents sur la vie privée et de la relire quand l'outil ou le fournisseur change."
+    ],
+    "notes": [
+      "La CAI publie un guide et un modèle de rapport pour l'évaluation, sur les pages en lien ci-dessous.",
+      "Vous restez responsable des renseignements que vous confiez à un fournisseur.",
+      "Ce guide est de l'information générale. Pour des renseignements sensibles, comme des données de santé ou biométriques, faites-vous aider par une personne spécialisée."
+    ],
+    "nextText": "Voyez la règle québécoise sur les renseignements personnels et ce que Complice vous aide à garder.",
+    "nextButton": "Voir la règle"
+  }
+}
