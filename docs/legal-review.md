@@ -3,6 +3,13 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-26 Law 25 guides: confidentiality incidents, privacy impact assessment
+
+Written by the Director from three CAI pages read the same day (incidents, person in charge, use and communication); read again
+by the legal checker, six corrections applied. LégisQuébec refused (403): **not checked against the Act.**
+- **Open:** outside Québec, how the consent duty the CAI lists combines with its exception for written service contracts
+  (P-39.1, ss. 17 and 18.3, numbers from memory). The guide mentions both and does not conclude.
+
 ## 2026-12-26 law watch of December 21 triaged: Ontario Bill 105 compared line by line
 
 Director. Read on e-Laws (its API): ESA and OHSA before and after 2026-12-10, and S.O. 2026, c. 13 (Bill 105), English; ESA

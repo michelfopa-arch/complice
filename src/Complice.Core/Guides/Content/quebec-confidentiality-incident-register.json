@@ -28,17 +28,17 @@
   "en": {
     "title": "Confidentiality incident in Québec: what do I do, and what goes in the register?",
     "description": "An email sent to the wrong person, a lost phone, a hacked account: what a Québec business must do under Law 25, when to notify, and what the incident register must contain.",
-    "answer": "Act quickly to reduce the harm, then assess the risk with your person in charge of personal information. If there is a risk of serious injury, notify the Commission d'accès à l'information (CAI) in writing and the people concerned. In every case, even a minor one, write the incident in your register and keep the entry for at least 5 years.",
+    "answer": "Act quickly to reduce the harm, then assess the risk with your person in charge of personal information. If there is a risk of serious injury, notify the Commission d'accès à l'information (CAI) in writing and the people concerned. In every case, even a minor one, write the incident in your register and keep the entry for at least 5 years after you learned of it.",
     "who": [
       "Every private business in Québec that holds personal information, about its staff or its customers.",
       "You stay responsible when a supplier keeps the information for you."
     ],
     "steps": [
-      "Recognize it: access, use or communication not authorized by the law, or the loss of personal information. The CAI gives examples: a staff member looks at a file without authorization, information is sent to the wrong recipient, or the business is the victim of phishing or ransomware.",
+      "Recognize it: access, use or communication not authorized by the law, or the loss of personal information or any other breach of its protection. The CAI gives examples: a staff member looks at a file without authorization, information is sent to the wrong recipient, or the business is the victim of phishing or ransomware.",
       "Limit the harm and prevent another incident of the same kind. Note who is concerned, how many people, which information, when, where and why.",
       "Assess the risk of serious injury with your person in charge: how sensitive the information is, what its use could lead to, and how likely a harmful use is.",
-      "If the risk is serious, notify the CAI with its form and each person concerned, promptly. The person's notice covers the information involved, the circumstances, the date, what you did, what they can do, and who to contact.",
-      "Fill in the register: the information involved, the date or period you learned of the incident, the number of people, why you concluded the risk was serious or not, the dates of any notices, and the measures taken."
+      "If there is a risk of serious injury, notify the CAI with its form and each person concerned, promptly. The person's notice covers the information involved, the circumstances, the date, what you did, what they can do, and who to contact.",
+      "Fill in the register: the information involved (or why you cannot describe it), the circumstances, the date or period of the incident and when you learned of it, the number of people (approximate dates and numbers if unknown), why you concluded there was a risk of serious injury or not, the dates of notices to the CAI and the people concerned, any public notice and its reason, and the measures taken."
     ],
     "notes": [
       "The CAI may ask for a copy of your register.",
@@ -51,17 +51,17 @@
   "fr": {
     "title": "Incident de confidentialité : que faire, et que doit contenir le registre?",
     "description": "Courriel au mauvais destinataire, téléphone perdu, compte piraté : ce qu'une entreprise du Québec doit faire selon la Loi 25, quand donner un avis et ce que le registre doit contenir.",
-    "answer": "Agissez vite pour réduire les risques, puis évaluez la gravité avec la personne responsable de la protection des renseignements personnels. S'il y a un risque de préjudice sérieux, avisez par écrit la Commission d'accès à l'information (CAI) et les personnes concernées. Dans tous les cas, même mineurs, inscrivez l'incident dans votre registre et gardez l'inscription au moins 5 ans.",
+    "answer": "Agissez vite pour réduire les risques, puis évaluez la gravité avec la personne responsable de la protection des renseignements personnels. S'il y a un risque de préjudice sérieux, avisez par écrit la Commission d'accès à l'information (CAI) et les personnes concernées. Dans tous les cas, même mineurs, inscrivez l'incident dans votre registre et gardez l'inscription au moins 5 ans après avoir appris l'incident.",
     "who": [
       "Toute entreprise privée du Québec qui détient des renseignements personnels, sur son personnel ou sa clientèle.",
       "Vous restez responsable quand un fournisseur conserve les renseignements pour vous."
     ],
     "steps": [
-      "Reconnaissez-le : un accès, une utilisation ou une communication non autorisés par la loi, ou la perte d'un renseignement personnel. La CAI donne des exemples : un membre du personnel consulte un dossier sans autorisation, des renseignements partent au mauvais destinataire, ou l'entreprise est victime d'hameçonnage ou d'un rançongiciel.",
+      "Reconnaissez-le : un accès, une utilisation ou une communication non autorisés par la loi, ou la perte d'un renseignement personnel ou toute autre atteinte à sa protection. La CAI donne des exemples : un membre du personnel consulte un dossier sans autorisation, des renseignements partent au mauvais destinataire, ou l'entreprise est victime d'hameçonnage ou d'un rançongiciel.",
       "Limitez les risques et prenez des mesures pour que ce genre d'incident ne se reproduise pas. Notez quelles personnes sont en cause, combien de personnes, quels renseignements, quand, où et pourquoi.",
       "Évaluez le risque de préjudice sérieux avec la personne responsable : la sensibilité des renseignements, les conséquences possibles de leur utilisation et la probabilité d'une utilisation préjudiciable.",
-      "Si le risque est sérieux, avisez avec diligence la CAI, avec son formulaire, et chaque personne concernée. L'avis à la personne décrit les renseignements visés, les circonstances, la date, les mesures prises, ce qu'elle peut faire et qui joindre.",
-      "Remplissez le registre : les renseignements visés, la date ou la période où vous avez appris l'incident, le nombre de personnes, ce qui vous amène à conclure que le risque est sérieux ou non, les dates des avis donnés et les mesures prises."
+      "S'il y a un risque de préjudice sérieux, avisez avec diligence la CAI, avec son formulaire, et chaque personne concernée. L'avis à la personne décrit les renseignements visés, les circonstances, la date, les mesures prises, ce qu'elle peut faire et qui joindre.",
+      "Remplissez le registre : les renseignements visés (ou la raison pour laquelle vous ne pouvez pas les décrire), les circonstances, la date ou la période de l'incident et celle où vous l'avez appris, le nombre de personnes concernées (une approximation si les dates ou le nombre sont inconnus), ce qui vous amène à conclure à un risque de préjudice sérieux ou non, les dates des avis à la CAI et aux personnes concernées, tout avis public et sa raison, et les mesures prises."
     ],
     "notes": [
       "La CAI peut demander une copie de votre registre.",
