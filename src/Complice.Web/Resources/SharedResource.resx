@@ -4685,26 +4685,32 @@
   <data name="IncidentDiscoveredOn" xml:space="preserve">
     <value>Date you learned of it</value>
   </data>
+  <data name="IncidentDiscoveredOnHint" xml:space="preserve">
+    <value>For a period, enter the last day.</value>
+  </data>
   <data name="IncidentCircumstances" xml:space="preserve">
     <value>What happened</value>
   </data>
   <data name="IncidentCircumstancesHint" xml:space="preserve">
-    <value>The circumstances, and how you learned of it.</value>
+    <value>The circumstances, and how you learned of it. If a date is approximate or covers a period, say so here.</value>
   </data>
   <data name="IncidentInformationKinds" xml:space="preserve">
     <value>Kinds of information involved</value>
   </data>
   <data name="IncidentInformationKindsHint" xml:space="preserve">
-    <value>For example: addresses, social insurance numbers, banking details.</value>
+    <value>For example: addresses, social insurance numbers, banking details. If you do not know, write why.</value>
   </data>
   <data name="IncidentPeopleCount" xml:space="preserve">
     <value>Number of people concerned</value>
+  </data>
+  <data name="IncidentPeopleCountHint" xml:space="preserve">
+    <value>If you do not know, enter an approximate number.</value>
   </data>
   <data name="IncidentSeriousRisk" xml:space="preserve">
     <value>Is there a risk of serious injury?</value>
   </data>
   <data name="IncidentSeriousRiskHint" xml:space="preserve">
-    <value>Think of how sensitive the information is, what could be done with it, and how likely misuse is. Write the reasons for your answer under “Measures taken”: the register must include them.</value>
+    <value>You assess the risk. Write your reasons just below.</value>
   </data>
   <data name="IncidentRiskUnknown" xml:space="preserve">
     <value>Not assessed yet</value>
@@ -4715,11 +4721,23 @@
   <data name="IncidentRiskNo" xml:space="preserve">
     <value>No</value>
   </data>
+  <data name="IncidentRiskReasons" xml:space="preserve">
+    <value>Reasons for your answer on the risk</value>
+  </data>
+  <data name="IncidentRiskReasonsHint" xml:space="preserve">
+    <value>How sensitive the information is, how it could be misused, the consequences you fear and how likely they are.</value>
+  </data>
   <data name="IncidentCaiNotifiedOn" xml:space="preserve">
     <value>Date the Commission was notified</value>
   </data>
   <data name="IncidentPeopleNotifiedOn" xml:space="preserve">
     <value>Date the people concerned were notified</value>
+  </data>
+  <data name="IncidentPublicNotice" xml:space="preserve">
+    <value>Public notices</value>
+  </data>
+  <data name="IncidentPublicNoticeHint" xml:space="preserve">
+    <value>If you gave any: the date, where and why. If not, write “None”.</value>
   </data>
   <data name="IncidentMeasures" xml:space="preserve">
     <value>Measures taken</value>

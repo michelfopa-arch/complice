@@ -3,6 +3,18 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-26 Québec incident register: the CAI's list, item by item
+
+Developer; to be read by the legal checker. Source read today, nothing from memory: the CAI page "Incidents de
+confidentialité et mesures de sécurité", section "Tenir un registre des incidents de confidentialité",
+https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises
+- **Added:** a field for the reasons behind the answer on the risk (before, the page asked to write them under "Measures
+  taken"; older entries may have them there), and a field for public notices and their reason.
+- **Help text only:** a date that is approximate or a period, an approximate number of people, why the information is
+  not known.
+- **To check:** the wording `IncidentRiskReasonsHint` and `IncidentPublicNoticeHint`, EN and FR. The page does not say
+  that the register is complete or compliant, and the owner alone answers whether the risk is serious.
+
 ## 2026-12-26 law watch of December 21 triaged: Ontario Bill 105 compared line by line
 
 Director. Read on e-Laws (its API): ESA and OHSA before and after 2026-12-10, and S.O. 2026, c. 13 (Bill 105), English; ESA
