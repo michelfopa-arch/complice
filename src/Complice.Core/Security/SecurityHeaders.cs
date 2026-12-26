@@ -18,8 +18,9 @@ public static class SecurityHeaders
         "img-src 'self' data:",
         "font-src 'self'",
         development ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
-        // Guide videos (roadmap #64): the youtube-nocookie.com player, added to the page only after a click.
-        "frame-src https://www.youtube-nocookie.com",
+        // Guide videos (roadmap #64) and a business's own training videos (roadmap #39): the youtube-nocookie.com or Vimeo
+        // player (dnt=1), added to the page only after a click.
+        "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
         "object-src 'none'",
         "base-uri 'self'",
         "frame-ancestors 'none'",

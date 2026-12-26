@@ -15,8 +15,8 @@ numbers them in their roadmap order:
 | L4 | Try it with 3 real small businesses (one in Québec) before announcing it |
 | L5 | Stripe live payments |
 | L6 | Google Search Console |
-| L7 | Expert review of the 9 policy templates (5 Ontario, 4 Québec) |
-| L8 | Lawyer review of the legal pages, then fill in operator name, privacy email, support email, mailing address |
+| L7 | Dropped (2026-12-22): no lawyer review of the templates; the legal checker checks every source instead |
+| L8 | Fill in operator name, privacy email, support email, mailing address (no lawyer review: dropped 2026-12-22) |
 | L9 | Errors and omissions insurance |
 | L10 | Application Insights alerts and an outside check that the site is up |
 | L11 | Restore the database from a backup once |
@@ -42,16 +42,16 @@ Three changes from the suggested shape, each from something found in the repo:
    to a date", logged on the admin page; it is also what support needs later. No Stripe coupon is needed while
    Stripe is in test mode.
 
-The lawyer is engaged at R0, not at R2. The lawyer review (L7, L8) is the longest wait on the way to the first
-payment, and nothing the team builds can shorten it. Starting it now lets it run during the pilot.
+No lawyer review (owner decision 2026-12-22, the fees were too high): nothing on the way to the first payment waits
+for one. The legal checker's final pass over our own texts replaces it.
 
 ## Calendar (targets; the entry and exit criteria decide, not the dates)
 
 | Release | Target | Gate that usually decides the date |
 |---|---|---|
 | R0 Private on Azure | week of 2026-12-14 | DevOps audit of the 3 scripts, owner's `az login` |
-| R1 Pilot | 2027-01-04 to 2027-01-29 (4 weeks) | applications through the pilot page (live 2026-12-14), at least the Québec pilot accepted |
-| R2 Public launch | Monday 2027-02-01 (Director decision 2026-12-14) | go/no-go (pilots no longer a gate, Director decision 2026-12-14: they can mostly find us only after launch; the pilot offer stays open after launch, docs/marketing/first-3-pilots.md): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, no lawyer (owner decision 2026-12-14), E&O insurance at first revenue |
+| R1 Pilot | Rolling, no end date (Director decision 2026-12-21, after the owner said not to rush): each business starts when it is ready and has 4 weeks from its own start; the pilot offer stays open after the launch | applications through the pilot page (live 2026-12-14); `r1` is tagged when the first pilot business starts |
+| R2 Public launch | Not before Monday 2027-02-01 (Director decision 2026-12-21): no lawyer review (dropped 2026-12-22); the legal checker's final pass over our own texts comes first | go/no-go (pilots are not a gate, Director decision 2026-12-14): QA blockers and majors fixed, Winston's security review must-do list done, alert email tested; Stripe live is done, E&O insurance at first revenue |
 | First paying customer | February 2027 | a pilot business converting at R2, or a trial started at R2 ending 14 days later |
 | R3 First monthly release | 2027-03-01 | release check |
 | R4, R5, ... | first Monday of each month | release check |
@@ -127,7 +127,8 @@ free, before anyone else is told about it. We learn what they get stuck on and f
   both sites answer on HTTPS; emails leave from each province's own domain (Québec emails from complicequebec.ca).
 - Support address receives mail (mail forwarding set up); `Support:Email`, `Legal:PrivacyEmail` and
   `Legal:PrivacyEmails:QC` set in Azure app settings.
-- #55 still on (no indexing) on both domains.
+- Public pages indexed, app and link pages noindex (changed 2026-12-14 for Québec and 2026-12-17 for Ontario: the public pages of both
+  sites were opened to search engines early, so guides and tools bring visitors before the launch).
 - #56 built and tested.
 - Each pilot business has agreed in writing, in plain words: free during the pilot, the legal texts are drafts
   marked as such, information and tools and not legal advice, real data may be used, and how to delete it.
@@ -156,6 +157,13 @@ free, before anyone else is told about it. We learn what they get stuck on and f
 can start with 2 and add the third). DNS and email record checks taking days. The holidays (Dec 24 to Jan 2):
 nothing is deployed in that week. A pilot finds a wrong rule: fix it with `law-change.ps1` and add it to
 legal-review.md.
+
+**Go/no-go dry run, 2026-12-21 (Director).** Ready on the team's side: CI green on 1e17660 (release check,
+unit tests, browser paths, packages); both sites Healthy and answering /health/commit; privacy and support addresses
+set per province; the daily purge ran on Azure at 03:29 UTC; public pages indexed, app pages noindex; Stripe live
+since 2026-12-14 (both lines of the checklist updated to match). Missing: no pilot business has signed the pilot
+terms yet (owner's outreach), and the `r1` tag waits for the first pilot business to start (the pilot is rolling since 2026-12-21). Nothing is deployed from
+December 24 to January 2 except a fix for an outage or a security problem.
 
 ---
 
@@ -247,3 +255,6 @@ domains bought (owner, now) -> azure-domain.ps1 -> Québec pilot can start.
 
 - 2026-12-13: plan written. Domains moved to R0 (the Québec site needs its domain); #55 and #56 proposed (to be
   added to the roadmap by Claude).
+- 2026-12-21: R1 becomes rolling with no end date; R2 is "not before 2027-02-01" and waits for the lawyer's review
+  of our own texts while it is coming (Director, after the owner said not to rush and that the lawyer may not be
+  available).

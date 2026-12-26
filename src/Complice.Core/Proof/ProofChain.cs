@@ -26,6 +26,8 @@ public sealed class ActivityEntry
     public byte[] PayloadHash { get; init; } = [];
     public byte[] PrevHash { get; init; } = [];
     public byte[] EntryHash { get; init; } = [];
+    /// <summary>The Seq of the <c>details.erased</c> entry that blanked this entry's Detail (Law 25); null when never erased.</summary>
+    public int? ErasedBySeq { get; init; }
 }
 
 /// <summary>The end of a business's chain (ops.ProofChainHead).</summary>
@@ -163,7 +165,8 @@ public sealed record ProofRows(
 
 /// <summary>What a check of the journal found.</summary>
 /// <param name="Problem">Null when intact; otherwise <see cref="ProofChain.Problems"/>: where the chain first breaks.</param>
-public sealed record ProofCheck(bool Intact, int Entries, int? BrokenAtSeq, string? Problem);
+/// <param name="Erased">Entries whose details were erased (each one by a <c>details.erased</c> entry that checks out).</param>
+public sealed record ProofCheck(bool Intact, int Entries, int? BrokenAtSeq, string? Problem, int Erased = 0);
 
 /// <summary>
 /// The journal's hash chain (roadmap #93, docs/design/proof-that-holds-up.md), written so an expert can read it.
@@ -208,6 +211,11 @@ public static class ProofChain
         public const string RecordChanged = "record_changed";
         /// <summary>The chain head does not match the last entry: entries at the end were removed, or the head was changed.</summary>
         public const string Head = "head";
+        /// <summary>
+        /// An entry marked as erased does not match the <c>details.erased</c> entry it names (missing, not after it, or
+        /// its fingerprint of what is left of the erased entries no longer matches), or an erasure entry erased nothing.
+        /// </summary>
+        public const string Erasure = "erasure";
     }
 
     public static string Field(string? value) =>
@@ -293,14 +301,44 @@ public static class ProofChain
         _ => null,
     };
 
+    /// <summary>The action of the entry that records an erasure of other entries' details (Law 25).</summary>
+    public const string ErasedAction = "details.erased";
+
+    /// <summary>
+    /// What is left of an entry once its Detail is erased (docs/design/journal-erasure-2026-12-21.md): every field of
+    /// <see cref="EntryCanonical"/> but Detail, with Seq first and the original PayloadHash last, so it stays tied to the
+    /// entry as it was written. The same form in tenant.ActivityLog_EraseDetails.
+    /// </summary>
+    public static string ErasedCanonical(ActivityEntry e) => Canonical(
+        Version, "activity_erased", Int(e.Seq), Int(e.TenantId), Time(e.OccurredUtc), e.ActorKind, Int(e.ActorUserId),
+        Int(e.ActorEmployeeId), e.Action, e.SubjectKind, Int(e.SubjectId), Int(e.EmployeeId), Int(e.RecordId),
+        Bit(e.EmployerSignedIn), Hex(e.RecordHash), Hex(e.PayloadHash));
+
+    /// <summary>
+    /// The form whose SHA-256 is the RecordHash of a <c>details.erased</c> entry: <c>v1|erasure</c>, then the SHA-256
+    /// (lowercase hex) of each erased entry's <see cref="ErasedCanonical"/>, in Seq order.
+    /// </summary>
+    public static string ErasureCanonical(IEnumerable<ActivityEntry> erased) =>
+        Canonical([Version, "erasure", .. erased.OrderBy(e => e.Seq).Select(e => Hex(Hash(ErasedCanonical(e))))]);
+
     /// <summary>
     /// Recomputes every hash of the journal, in number order, and reports the first break: a missing or extra entry, an
-    /// entry whose content, link or hash does not match, a proof row changed or missing since its entry, or a head
-    /// that is not the last entry.
+    /// entry whose content, link or hash does not match, a proof row changed or missing since its entry, an erasure that
+    /// does not check out, or a head that is not the last entry. An entry whose details were erased cannot have its
+    /// payload recomputed: instead, the <c>details.erased</c> entry it names, written after it and chained like any
+    /// other, must fingerprint exactly what is left of it (and of every entry erased with it).
     /// </summary>
     public static ProofCheck Verify(IEnumerable<ActivityEntry> entries, ChainHead? head, ProofRows rows)
     {
         var ordered = entries.OrderBy(e => e.Seq).ToList();
+        var erasedBy = ordered.Where(e => e.ErasedBySeq is not null).ToLookup(e => e.ErasedBySeq!.Value);
+        var erasureOk = new Dictionary<int, bool>();
+        bool ErasureChecksOut(int seq) => erasureOk.TryGetValue(seq, out var ok) ? ok : erasureOk[seq] =
+            ordered.FirstOrDefault(x => x.Seq == seq) is { Action: ErasedAction, RecordHash: { } recorded }
+            && erasedBy[seq].Any()
+            && erasedBy[seq].All(x => x.Seq < seq && x.Detail is null)
+            && Hash(ErasureCanonical(erasedBy[seq])).AsSpan().SequenceEqual(recorded);
+
         var prev = Genesis;
         var expectedSeq = 1;
         foreach (var e in ordered)
@@ -308,7 +346,12 @@ public static class ProofChain
             ProofCheck Broken(string problem) => new(false, ordered.Count, e.Seq, problem);
 
             if (e.Seq != expectedSeq) return new(false, ordered.Count, expectedSeq, Problems.Gap);
-            if (!Hash(EntryCanonical(e)).AsSpan().SequenceEqual(e.PayloadHash)) return Broken(Problems.Payload);
+            if (e.ErasedBySeq is { } by)
+            {
+                if (!ErasureChecksOut(by)) return Broken(Problems.Erasure);
+            }
+            else if (!Hash(EntryCanonical(e)).AsSpan().SequenceEqual(e.PayloadHash)) return Broken(Problems.Payload);
+            if (e.Action == ErasedAction && !ErasureChecksOut(e.Seq)) return Broken(Problems.Erasure);
             if (!e.PrevHash.AsSpan().SequenceEqual(prev)) return Broken(Problems.Link);
             if (!EntryHash(e.PrevHash, e.Seq, e.PayloadHash).AsSpan().SequenceEqual(e.EntryHash)) return Broken(Problems.Entry);
             if (e.RecordId is not null)
@@ -323,6 +366,6 @@ public static class ProofChain
         var lastSeq = expectedSeq - 1;
         if (head is null ? lastSeq != 0 : head.LastSeq != lastSeq || !head.LastHash.AsSpan().SequenceEqual(prev))
             return new(false, ordered.Count, lastSeq + 1, Problems.Head);
-        return new(true, ordered.Count, null, null);
+        return new(true, ordered.Count, null, null, ordered.Count(e => e.ErasedBySeq is not null));
     }
 }

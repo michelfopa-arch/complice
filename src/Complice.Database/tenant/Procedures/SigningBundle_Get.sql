@@ -77,4 +77,23 @@ BEGIN
       AND (p.[AdoptedPolicyId] IS NOT NULL OR l.[AdoptedPolicyId] IS NOT NULL OR a.[AdoptedPolicyId] = @LinkPolicyId)
       AND EXISTS (SELECT 1 FROM [tenant].[Employee] e WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId)
     ORDER BY CASE WHEN t.[SortOrder] IS NULL THEN 1 ELSE 0 END, t.[SortOrder], a.[OwnPolicyId], a.[AdoptedPolicyId];
+
+    -- Result 3 (roadmap #39): the business's own trainings the page deals with, after the policies: each one this
+    -- person has to take (IsPending, the latest version) and each one completed through this link (that version,
+    -- CompletedUtc). Opened: the version to take was already opened through a link (the confirm button is enabled).
+    SELECT v.[OwnTrainingId], v.[OwnTrainingVersionId], v.[Title], v.[Culture], v.[Kind], v.[FileName], v.[PageCount],
+           v.[VideoUrl], v.[VideoHost], v.[QuizJson], v.[ContentHash],
+           CAST(CASE WHEN x.[IsPending] = 1 THEN 1 ELSE 0 END AS BIT) AS [IsPending], x.[CompletedUtc],
+           CAST(CASE WHEN x.[IsPending] = 1 AND EXISTS (SELECT 1 FROM [tenant].[TrainingAssignment] a
+                                                         WHERE a.[TenantId] = @TenantId AND a.[TrainingAssignmentId] = x.[TrainingAssignmentId]
+                                                           AND a.[OpenedVersionId] = v.[OwnTrainingVersionId]) THEN 1 ELSE 0 END AS BIT) AS [Opened]
+    FROM (SELECT p.[OwnTrainingVersionId], 1 AS [IsPending], CAST(NULL AS DATETIME2(0)) AS [CompletedUtc], p.[TrainingAssignmentId]
+          FROM [tenant].[fn_PendingTrainings](@TenantId) p WHERE p.[EmployeeId] = @EmployeeId
+          UNION ALL
+          SELECT c.[OwnTrainingVersionId], 0, MIN(c.[CompletedUtc]), NULL
+          FROM [tenant].[TrainingCompletion] c
+          WHERE c.[TenantId] = @TenantId AND c.[EmployeeId] = @EmployeeId AND c.[SigningTokenId] = @SigningTokenId
+          GROUP BY c.[OwnTrainingVersionId]) x
+    JOIN [tenant].[OwnTrainingVersion] v ON v.[TenantId] = @TenantId AND v.[OwnTrainingVersionId] = x.[OwnTrainingVersionId]
+    ORDER BY v.[OwnTrainingId];
 END;

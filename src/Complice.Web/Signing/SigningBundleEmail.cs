@@ -31,7 +31,7 @@ public static class SigningBundleEmail
 
     public static (string Subject, string Html, string Text) Build(
         IStringLocalizer<SharedResource> t, string language, string jurisdictionCode, string businessName, string employeeName,
-        IReadOnlyList<string> titles, int minutes, string link, SigningEmailKind kind = SigningEmailKind.Request)
+        IReadOnlyList<string> titles, int minutes, string link, SigningEmailKind kind = SigningEmailKind.Request, bool withTraining = false)
     {
         var (culture, uiCulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
@@ -44,6 +44,8 @@ public static class SigningBundleEmail
                 SigningEmailKind.Renew => ("RenewEmailSubject", "RenewEmailIntro"),
                 _ => ("SignBundleEmailSubject", "SignBundleEmailIntro"),
             };
+            // Roadmap #39: the link also has trainings to take: "things to do", not "policies to sign".
+            if (withTraining) (subjectKey, introKey) = (subjectKey + "Steps", introKey + "Steps");
             var subject = t[subjectKey, businessName, titles.Count].Value;
             var hello = t["PackEmailHello", employeeName].Value;
             var intro = t[introKey, businessName, titles.Count, minutes].Value;

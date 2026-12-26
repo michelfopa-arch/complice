@@ -3,6 +3,7 @@
 -- journal entry per row (roadmap #93) in the same transaction.
 -- @EmployeeIdsJson: [3, 7, 9], the people ticked; duplicates count once. Each must be an active employee of this business.
 -- @ExpiresOn NULL: the course's validity (ValidMonths) is applied, if it has one.
+-- @TrainingCode: a course of the province (rules.TrainingCourse) or one of this business's own trainings, 'own-{id}' (roadmap #39).
 -- Returns the new TrainingRecordIds, one row each, in the order they were inserted.
 -- Errors: 50031 COMPLETED_DATE_INVALID, 50070 TRAINING_INVALID (unknown course, nobody ticked, or an employee unknown
 -- to this business or archived), 50071 EXPIRY_INVALID, 50060 PLAN_REQUIRED (training records are a paid feature).
@@ -36,6 +37,15 @@ BEGIN
     FROM [tenant].[Tenant] t
     JOIN [rules].[TrainingCourse] c ON c.[JurisdictionCode] = t.[JurisdictionCode] AND c.[TrainingCode] = @TrainingCode
     WHERE t.[TenantId] = @TenantId AND t.[IsArchived] = 0;
+
+    -- Roadmap #39: a training this business imported ('own-{OwnTrainingId}', not removed), given in person. Never
+    -- another business's.
+    IF @Found = 0 AND @TrainingCode LIKE 'own-%'
+        SELECT @ValidMonths = o.[ValidMonths], @Found = 1
+        FROM [tenant].[OwnTraining] o
+        JOIN [tenant].[Tenant] t ON t.[TenantId] = o.[TenantId] AND t.[IsArchived] = 0
+        WHERE o.[TenantId] = @TenantId AND o.[RemovedUtc] IS NULL
+          AND o.[OwnTrainingId] = TRY_CAST(SUBSTRING(@TrainingCode, 5, 36) AS INT);
 
     IF @Found = 0
        OR NOT EXISTS (SELECT 1 FROM @Asked)

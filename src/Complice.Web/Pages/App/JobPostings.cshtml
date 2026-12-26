@@ -1,0 +1,240 @@
+@page
+@model Complice.Web.Pages.App.JobPostingsModel
+@using Complice.Core.Hiring
+@using Complice.Core.Tools
+@{
+    ViewData["Title"] = T["JobPostTitle"];
+    var culture = Model.Culture;
+    var fr = culture == "fr";
+    var assessment = Model.Assessment;
+    var colon = Cultures.Colon(culture);
+    var statute = fr ? "https://www.ontario.ca/fr/lois/loi/00e41" : "https://www.ontario.ca/laws/statute/00e41";
+    var regulation = fr ? "https://www.ontario.ca/fr/lois/reglement/r24476" : "https://www.ontario.ca/laws/regulation/r24476";
+    var money = (decimal amount) => JobPostingBuilder.Money(amount, fr);
+    var bandLow = JobPostingBuilder.EmployeesFromBand(Model.HeadcountBand);
+    string StatusText(PostingItem item) => item.Code is "interview_follow_up" or "keep_copies"
+        ? T["JobPostStatus_After"] : T["JobPostStatus_" + item.Status];
+    string StatusClass(PostingItem item) => item.Code is "interview_follow_up" or "keep_copies" ? "text-bg-secondary" : item.Status switch
+    {
+        PostingItemStatus.Included => "text-bg-success",
+        PostingItemStatus.NotNeeded => "text-bg-light border",
+        PostingItemStatus.Missing => "text-bg-warning",
+        _ => "text-bg-danger",
+    };
+}
+
+<h1 class="h3">@T["JobPostTitle"]</h1>
+<p class="text-muted">@T["JobPostIntro"]</p>
+
+<div class="alert alert-info small" role="note" data-job-post-notice>
+    <p class="mb-0 fw-semibold">@T["JobPostNotice"]</p>
+</div>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-success small" role="status">@message</div>
+}
+@if (Model.Error is { } error)
+{
+    <div class="alert alert-danger small" role="alert">@error</div>
+}
+
+@if (Model.Saved.Count > 0)
+{
+    <section class="mb-4" aria-labelledby="saved-title" data-job-post-saved>
+        <h2 id="saved-title" class="h5">@T["JobPostSavedTitle"]</h2>
+        <ul class="list-group">
+            @foreach (var saved in Model.Saved)
+            {
+                <li class="list-group-item d-flex flex-wrap align-items-center gap-2" data-job-post-item="@saved.JobPostingId">
+                    <a class="fw-semibold me-auto" asp-page="/App/JobPostings" asp-route-culture="@culture" asp-route-id="@saved.JobPostingId" asp-fragment="result">@saved.Title</a>
+                    <span class="small text-muted">@T["JobPostUpdatedOn", DateOnly.FromDateTime(saved.UpdatedUtc).ToLongText()]</span>
+                    <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="d-inline">
+                        <input type="hidden" name="jobPostingId" value="@saved.JobPostingId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger" data-job-post-delete>@T["JobPostDelete"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+        @if (Model.JobPostingId is not null)
+        {
+            <p class="mt-2 mb-0"><a asp-page="/App/JobPostings" asp-route-culture="@culture" class="small">@T["JobPostNew"]</a></p>
+        }
+    </section>
+}
+
+<form method="post" asp-route-culture="@culture" id="job-post-form" class="border rounded p-4 bg-white mb-4">
+    <input type="hidden" asp-for="JobPostingId" />
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label fw-semibold">@T["JobPostFieldTitle"]</label>
+        <input asp-for="Title" class="form-control" maxlength="@JobPostingBuilder.MaxTitle" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Duties" class="form-label fw-semibold">@T["JobPostFieldDuties"]</label>
+        <textarea asp-for="Duties" class="form-control" rows="6" maxlength="@JobPostingBuilder.MaxDuties" required aria-describedby="duties-hint"></textarea>
+        <div id="duties-hint" class="form-text">@T["JobPostDutiesHint"]</div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Qualifications" class="form-label fw-semibold">@T["JobPostFieldQualifications"]</label>
+        <textarea asp-for="Qualifications" class="form-control" rows="4" maxlength="@JobPostingBuilder.MaxQualifications" aria-describedby="qualifications-hint"></textarea>
+        <div id="qualifications-hint" class="form-text">@T["JobPostQualificationsHint"]</div>
+    </div>
+
+    <fieldset class="mb-3 p-3 border rounded">
+        <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["JobPostPayTitle"]</legend>
+        <p class="text-muted small mb-2">@T["JobPostPayHint"]</p>
+        <div class="row g-2">
+            <div class="col-sm-4">
+                <label asp-for="PayMin" class="form-label small">@T["JobPostPayMin"]</label>
+                <input asp-for="PayMin" type="number" min="0.01" step="0.01" class="form-control" />
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="PayMax" class="form-label small">@T["JobPostPayMax"]</label>
+                <input asp-for="PayMax" type="number" min="0.01" step="0.01" class="form-control" />
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="PayPeriod" class="form-label small">@T["JobPostPeriod"]</label>
+                <select asp-for="PayPeriod" class="form-select">
+                    <option value="@PayPeriod.Hour">@T["JobPostPeriodHour"]</option>
+                    <option value="@PayPeriod.Month">@T["JobPostPeriodMonth"]</option>
+                    <option value="@PayPeriod.Year">@T["JobPostPeriodYear"]</option>
+                </select>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="HoursPerWeek" class="form-label small">@T["JobPostHours"]</label>
+                <input asp-for="HoursPerWeek" type="number" min="1" max="80" step="0.5" class="form-control" placeholder="@JobPostingBuilder.DefaultHoursPerWeek" aria-describedby="hours-hint" />
+            </div>
+            <div class="col-sm-8 align-self-end">
+                <div id="hours-hint" class="form-text">@T["JobPostHoursHint", JobPostingBuilder.DefaultHoursPerWeek]</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-3 p-3 border rounded">
+        <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["JobPostVacancyQuestion"]</legend>
+        <p class="text-muted small mb-2">@T["JobPostVacancyHint"]</p>
+        @foreach (var value in new[] { "yes", "no" })
+        {
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="ExistingVacancy" id="vacancy-@value" value="@value" checked="@(Model.ExistingVacancy == value)" />
+                <label class="form-check-label" for="vacancy-@value">@T[value == "yes" ? "JobPostVacancyYes" : "JobPostVacancyNo"]</label>
+            </div>
+        }
+    </fieldset>
+
+    <fieldset class="mb-3 p-3 border rounded">
+        <legend class="fs-6 fw-semibold float-none w-auto mb-1">@T["JobPostAiQuestion"]</legend>
+        <p class="text-muted small mb-2">@T["JobPostAiHint"]</p>
+        @foreach (var value in new[] { "yes", "no" })
+        {
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="UsesAi" id="ai-@value" value="@value" checked="@(Model.UsesAi == value)" />
+                <label class="form-check-label" for="ai-@value">@T[value == "yes" ? "JobCheckYes" : "JobCheckNo"]</label>
+            </div>
+        }
+    </fieldset>
+
+    <div class="mb-3">
+        <label asp-for="EmployeeCount" class="form-label fw-semibold">@T["JobPostEmployees"]</label>
+        <input asp-for="EmployeeCount" type="number" min="0" step="1" class="form-control w-auto" aria-describedby="employees-hint" />
+        <div id="employees-hint" class="form-text">
+            @T["JobPostEmployeesHint"]
+            @if (bandLow is not null)
+            {
+                <span data-job-post-band>@T["JobPostEmployeesProfile", T["JobPostBand_" + Model.HeadcountBand]]</span>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn text-white bg-brand" formaction="?handler=Preview#result" data-job-post-preview>@T["JobPostPreview"]</button>
+        <button type="submit" class="btn btn-outline-dark" formaction="?handler=Save" data-job-post-save>@T[Model.JobPostingId is null ? "JobPostSave" : "JobPostSaveChanges"]</button>
+    </div>
+</form>
+
+@if (assessment is not null)
+{
+    <section id="result" class="mb-4" aria-live="polite" data-job-post-result>
+        @if (assessment.Errors.Count > 0)
+        {
+            <div class="alert alert-danger small" role="alert" data-job-post-errors>
+                <ul class="mb-0">
+                    @foreach (var code in assessment.Errors)
+                    {
+                        <li>@T["JobPostErr_" + code]</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <h2 class="h5">@T["JobPostChecklistTitle"]</h2>
+        <p class="small" data-job-post-applies="@assessment.RulesApply">
+            @T["JobPostApplies_" + assessment.RulesApply, JobPostingBuilder.EmployeeThreshold]
+            @if (Model.CountFromProfile)
+            {
+                <span class="text-muted">@T["JobPostAppliesFromProfile"]</span>
+            }
+        </p>
+        <p class="small text-muted">@T["JobPostChecklistIntro"]</p>
+        <ul class="list-group mb-2">
+            @foreach (var item in assessment.Items)
+            {
+                <li class="list-group-item" data-job-post-check="@item.Code" data-status="@item.Status">
+                    <div class="d-flex flex-wrap align-items-baseline gap-2">
+                        <span class="fw-semibold me-auto">@T["JobPostItem_" + item.Code]</span>
+                        <span class="badge @StatusClass(item)">@StatusText(item)</span>
+                    </div>
+                    <div class="small">@T["JobPostRule_" + item.Code, money(JobPostingBuilder.MaxRangeWidth), money(JobPostingBuilder.PayExemptAbove), JobPostingBuilder.FollowUpDays, JobPostingBuilder.KeepYears]</div>
+                    @if (item.Code == "pay" && assessment.Pay is { } pay)
+                    {
+                        @if (item.Detail == "too_wide")
+                        {
+                            <div class="small text-danger fw-semibold mt-1" data-job-post-too-wide>@T["JobPostPayTooWide", money(decimal.Round(pay.AnnualWidth, 0)), money(JobPostingBuilder.MaxRangeWidth)]</div>
+                        }
+                        else if (item.Detail == "exempt")
+                        {
+                            <div class="small text-muted mt-1">@T["JobPostPayExempt", money(JobPostingBuilder.PayExemptAbove)]</div>
+                        }
+                        @if (pay.Period == PayPeriod.Hour && pay.IsRange)
+                        {
+                            <div class="small text-muted mt-1">@T["JobPostAnnualNote", pay.HoursPerWeek, money(decimal.Round(pay.AnnualWidth, 0))]</div>
+                        }
+                    }
+                    @if (item.Code == "canadian_experience" && item.Detail is { } quote)
+                    {
+                        <div class="small text-danger fw-semibold mt-1">@T["JobPostCanadianFound"]<q>@quote</q></div>
+                    }
+                    @if (item.Status == PostingItemStatus.Missing)
+                    {
+                        <div class="small text-warning-emphasis fw-semibold mt-1">@T["JobPostMissing_" + item.Code]</div>
+                    }
+                    <div class="small text-muted mt-1">@T["SourcesLabel"]
+                        <a href="@statute" target="_blank" rel="noopener">@T["JobPostSourceAct_" + item.Code]</a>@if (item.Code is "pay" or "ai" or "interview_follow_up")
+                        {
+                            <text> · </text><a href="@regulation" target="_blank" rel="noopener">@T["JobPostSourceReg_" + item.Code]</a>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+        <p class="small text-muted">@T["JobPostExcluded"]</p>
+
+        @if (assessment.Errors.Count == 0)
+        {
+            <h2 class="h5 mt-4">@T["JobPostTextTitle"]</h2>
+            <p class="small text-muted">@T["JobPostTextIntro"]</p>
+            @foreach (var (language, text, label) in new[] { ("en", Model.TextEn!, T["JobPostTextEn"].Value), ("fr", Model.TextFr!, T["JobPostTextFr"].Value) })
+            {
+                <div class="mb-3">
+                    <label for="posting-@language" class="form-label fw-semibold">@label</label>
+                    <textarea id="posting-@language" class="form-control font-monospace small" rows="12" readonly lang="@language" data-job-post-text="@language">@text</textarea>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-copy="#posting-@language">@T["CopyButton"]</button>
+                        <button type="submit" form="job-post-form" formaction="?handler=Pdf&amp;lang=@language" formtarget="_blank" class="btn btn-sm btn-outline-secondary" data-job-post-pdf="@language">@T["JobPostPdf"]</button>
+                    </div>
+                    <p class="small text-muted mt-1 mb-0" aria-live="polite" data-copy-status="#posting-@language" data-copied-text="@T["CopiedMessage"]"></p>
+                </div>
+            }
+        }
+    </section>
+}

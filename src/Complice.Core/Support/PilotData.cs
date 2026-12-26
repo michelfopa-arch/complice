@@ -10,7 +10,7 @@ public enum PilotOutcome { Saved, Limited, Busy }
 /// <summary>An application to the pilot programme, as it is stored (roadmap #58).</summary>
 public sealed record PilotApplication(
     string JurisdictionCode, string Culture, string BusinessName, string ContactName, string Email,
-    string EmployeeBand, string Sector, string Hope, string ConsentText);
+    string EmployeeBand, string Sector, string Hope, string ConsentText, string? Source = null);
 
 /// <summary>An application as the admin page lists it.</summary>
 public sealed record AdminPilotApplication
@@ -25,6 +25,7 @@ public sealed record AdminPilotApplication
     public string Sector { get; init; } = "";
     public string Hope { get; init; } = "";
     public string ConsentText { get; init; } = "";
+    public string? Source { get; init; }
     public DateTime CreatedUtc { get; init; }
 }
 
@@ -63,6 +64,19 @@ public sealed class PilotData(SqlConnectionFactory connections)
         return line.Length == 0 ? null : line.Length > max ? line[..max] : line;
     }
 
+    public const int MaxSourceLength = 40;
+
+    /// <summary>
+    /// The source label of the link the applicant followed (?src=gads-jan): lower case, letters, digits and hyphens
+    /// only, at most 40 characters; null when absent or not a clean label (it is then not kept at all).
+    /// </summary>
+    public static string? CleanSource(string? input)
+    {
+        var label = (input ?? "").Trim().ToLowerInvariant();
+        return label.Length is > 0 and <= MaxSourceLength && label.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '-')
+            ? label : null;
+    }
+
     /// <summary>Trims each line and drops runs of blank lines; false when too short or too long.</summary>
     public static bool TryCleanHope(string? input, out string hope)
     {
@@ -88,6 +102,7 @@ public sealed class PilotData(SqlConnectionFactory connections)
             application.Sector,
             application.Hope,
             application.ConsentText,
+            Source = CleanSource(application.Source),
             NotifyTo = notice?.To,
             notice?.Subject,
             notice?.HtmlBody,

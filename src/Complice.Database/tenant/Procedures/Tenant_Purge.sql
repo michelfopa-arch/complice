@@ -31,6 +31,11 @@ BEGIN
     DELETE FROM [tenant].[NewHireStep] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PosterRecord] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[TrainingRecord] WHERE [TenantId] = @TenantId;
+    -- Roadmap #39: after the records that point to the completions; the files go with the business's folder.
+    DELETE FROM [tenant].[TrainingCompletion] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[TrainingAssignment] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[OwnTrainingVersion] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[OwnTraining] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PaperSignature] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId;
     -- Contracts (roadmap #102): proof rows, then the links they point to, then the copies and the contracts.
@@ -44,6 +49,7 @@ BEGIN
     DELETE FROM [tenant].[Employee] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[AdoptedPolicy] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[OwnPolicyDraft] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[PolicyDraft] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[OwnPolicy] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[ObligationEvidence] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[TenantProfileAnswer] WHERE [TenantId] = @TenantId;
@@ -52,6 +58,7 @@ BEGIN
     DELETE FROM [auth].[TermsAcceptance] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[ComplaintCase] WHERE [TenantId] = @TenantId;
     DELETE FROM [tenant].[PrivacyIncident] WHERE [TenantId] = @TenantId;
+    DELETE FROM [tenant].[JobPosting] WHERE [TenantId] = @TenantId;
     DELETE FROM [billing].[Subscription] WHERE [TenantId] = @TenantId;
     DELETE FROM [billing].[StripeEvent] WHERE [TenantId] = @TenantId;
     DELETE FROM [ops].[ContactMessage] WHERE [TenantId] = @TenantId;

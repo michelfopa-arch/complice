@@ -40,7 +40,8 @@ BEGIN
       AND s.[UsedUtc] IS NULL AND s.[ExpiresUtc] <= @Now;
 
     IF @EmployeeId IS NULL
-       OR NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId)
+       OR (NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId)
+           AND NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingTrainings](@TenantId) WHERE [EmployeeId] = @EmployeeId))   -- roadmap #39
     BEGIN
         COMMIT TRANSACTION;
         SELECT 'none' AS [Outcome];

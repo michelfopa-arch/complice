@@ -31,7 +31,8 @@ BEGIN
     END;
 
     DECLARE @Pending TABLE ([EmployeeId] INT PRIMARY KEY);
-    INSERT INTO @Pending SELECT DISTINCT [EmployeeId] FROM [tenant].[fn_PendingSignatures](@TenantId);
+    INSERT INTO @Pending SELECT [EmployeeId] FROM [tenant].[fn_PendingSignatures](@TenantId)
+                         UNION SELECT [EmployeeId] FROM [tenant].[fn_PendingTrainings](@TenantId);   -- roadmap #39: trainings too
 
     DECLARE @Reminder TABLE
     (

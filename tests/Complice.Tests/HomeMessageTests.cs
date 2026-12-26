@@ -188,14 +188,17 @@ public partial class HomeMessageTests
     }
 
     [Theory]
-    [InlineData("SharedResource.resx", "The proof that keeps up with your team", "Keep track of your HR obligations", "then the follow-up, month after month", "subcontractor documents with an expiry date are reminded before they expire")]
-    [InlineData("SharedResource.fr.resx", "La preuve qui avance avec votre équipe", "Gardez le fil de vos obligations RH", "puis le suivi, mois après mois", "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer")]
-    public void The_home_page_says_the_proof_that_keeps_up_with_the_team(string file, string headline, string keepTrack, string followUp, string dates)
+    [InlineData("SharedResource.resx", "The proof that keeps up with your team", "Keep track of your HR obligations", "Keep track of the HR rules that may apply to your business", "then the follow-up, month after month", "subcontractor documents with an expiry date are reminded before they expire")]
+    [InlineData("SharedResource.fr.resx", "La preuve qui avance avec votre équipe", "Gardez le fil de vos obligations RH", "Gardez le fil des règles RH qui peuvent s'appliquer à votre entreprise", "puis le suivi, mois après mois", "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer")]
+    public void The_home_page_says_the_proof_that_keeps_up_with_the_team(string file, string headline, string keepTrack, string leadKeepTrack, string followUp, string dates)
     {
         var texts = Texts(file);
         Assert.Equal(headline, texts["HomeHeadline"]);
         Assert.Contains(followUp, texts["HomeLead"]);
-        Assert.Contains(keepTrack, texts["HomeLead"]);
+        // Legal review 2026-12-22 (B): the lead says "rules that may apply", never "your obligations" as a fact.
+        Assert.Contains(leadKeepTrack, texts["HomeLead"]);
+        Assert.DoesNotContain("filled in from your answers", texts["HomeLead"]);
+        Assert.DoesNotContain("remplies à partir de vos réponses", texts["HomeLead"]);
         Assert.Contains(dates, texts["HomeGetDates"]);
         foreach (var jurisdiction in new[] { "ON", "QC" })
         {

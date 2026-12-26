@@ -58,9 +58,20 @@ public partial class PilotTests : IAsyncLifetime
     [Fact]
     public async Task One_address_applies_at_most_three_times_a_day()
     {
-        for (var i = 0; i < 3; i++) Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), null));
-        Assert.Equal(PilotOutcome.Limited, await _pilot.CreateAsync(Application(), null));
+        for (var i = 0; i < 3; i++) Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(business: $"Café {i}"), null));
+        Assert.Equal(PilotOutcome.Limited, await _pilot.CreateAsync(Application(business: "Café 4"), null));
         Assert.Equal(3, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.PilotApplication WHERE Email = @Email"));
+    }
+
+    /// <summary>Pilot ads QA 2026-12-25 m2: Back, then Send again, answers sent without a second row or a second notice.</summary>
+    [Fact]
+    public async Task The_same_application_sent_again_is_not_saved_twice()
+    {
+        var notice = new EmailMessage(_support, "Pilot application", "<p>x</p>", "x");
+        Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), notice));
+        Assert.Equal(PilotOutcome.Saved, await _pilot.CreateAsync(Application(), notice));
+        Assert.Equal(1, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.PilotApplication WHERE Email = @Email"));
+        Assert.Equal(1, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.EmailOutbox WHERE ToAddress = @Support"));
     }
 
     [Fact]
@@ -91,6 +102,52 @@ public partial class PilotTests : IAsyncLifetime
 
         Assert.True((await new RetentionData(Connections).PurgeAsync()).PilotApplications >= 1);
         Assert.Equal(0, await ScalarAsync<int>("SELECT COUNT(*) FROM ops.PilotApplication WHERE Email = @Email"));
+    }
+
+    [Fact]
+    public async Task Keeps_the_source_label_of_the_link_and_shows_it_on_the_admin_list()
+    {
+        await _pilot.CreateAsync(Application() with { Source = "GAds-Jan" }, null);
+        await _pilot.CreateAsync(Application(business: "Sans lien"), null);
+        await _pilot.CreateAsync(Application(business: "Bad label") with { Source = "<script>" }, null);
+
+        var mine = (await _pilot.ListAsync(500)).Where(a => a.Email == _email).ToDictionary(a => a.BusinessName, a => a.Source);
+        Assert.Equal("gads-jan", mine["Café Soleil"]);
+        Assert.Null(mine["Sans lien"]);
+        Assert.Null(mine["Bad label"]);
+    }
+
+    [Fact]
+    public async Task The_database_refuses_a_label_that_is_not_clean()
+    {
+        await _pilot.CreateAsync(Application(), null);
+        await using var connection = await Connections.OpenAsync();
+        await Assert.ThrowsAsync<Microsoft.Data.SqlClient.SqlException>(() => connection.ExecuteAsync(
+            "UPDATE ops.PilotApplication SET Source = 'Gads Jan' WHERE Email = @Email", new { Email = _email }));
+    }
+
+    [Fact]
+    public void Cleans_the_source_label()
+    {
+        Assert.Equal("gads-jan", PilotData.CleanSource("  GADS-jan "));
+        Assert.Equal("newsletter-cfib-2027", PilotData.CleanSource("newsletter-cfib-2027"));
+        Assert.Null(PilotData.CleanSource(null));
+        Assert.Null(PilotData.CleanSource(""));
+        Assert.Null(PilotData.CleanSource("gads jan"));
+        Assert.Null(PilotData.CleanSource("gads_jan"));
+        Assert.Null(PilotData.CleanSource("émission"));
+        Assert.Null(PilotData.CleanSource(new string('a', PilotData.MaxSourceLength + 1)));
+    }
+
+    [Fact]
+    public void The_form_carries_the_label_in_a_hidden_field_and_the_notice_shows_it()
+    {
+        var page = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "Pilot.cshtml"));
+        Assert.Contains("""<input type="hidden" name="src" value="@source" />""", page);
+        var model = File.ReadAllText(Path.Combine(Root(), "src", "Complice.Web", "Pages", "Pilot.cshtml.cs"));
+        Assert.Contains("""[BindProperty(SupportsGet = true, Name = "src")]""", model);
+        Assert.Contains("""Source: {a.Source ?? "none"}""", model);
+        Assert.Contains("t[\"PilotConsent\"].Value, CleanSource)", model);
     }
 
     [Fact]

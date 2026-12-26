@@ -110,7 +110,8 @@ public class BinderModel(
                     t["TrainingState_" + r.State],
                     r.Latest?.CompletedOn.ToLongText(),
                     r.Latest?.ExpiresOn?.ToLongText(),
-                    r.Latest?.Provider))
+                    // Roadmap #39: a business's own training taken through the person's link says so (the full proof is T3).
+                    r.Latest is { ThroughLink: true } ? t["OwnTrainingBinderThroughLink"].Value : r.Latest?.Provider))
                 .ToList()))
             .ToList();
 

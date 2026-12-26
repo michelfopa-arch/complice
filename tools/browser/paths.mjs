@@ -278,6 +278,15 @@ step('Home page in English and French', async () => {
   }
   const missing = await visitor.request.get('/en/page-that-does-not-exist');
   check(missing.status() === 404, `an unknown page answered ${missing.status()}, not 404`);
+  // A short address typed without the language ("/pilot") opens the page in the visitor's language; a file name stays 404.
+  const short = await visitor.request.get('/pilot?from=flyer', { maxRedirects: 0 });
+  check(short.status() === 302 && /^\/(en|fr)\/pilot\?from=flyer$/.test(short.headers()['location'] ?? ''), `/pilot answered ${short.status()} to ${short.headers()['location']}`);
+  const pilot = await open(visitor, '/pilot');
+  check(/\/(en|fr)\/pilot$/.test(new URL(pilot.url()).pathname), `/pilot went to ${pilot.url()}`);
+  const bot = await visitor.request.get('/wp-login.php', { maxRedirects: 0 });
+  check(bot.status() === 404, `/wp-login.php answered ${bot.status()}, not 404`);
+  const head = await visitor.request.head('/', { maxRedirects: 0 });
+  check(head.status() === 302, `HEAD / answered ${head.status()}, not 302`);
 });
 
 // "Continue with Google / Microsoft" shows only for a configured provider; the test app configures none
@@ -296,10 +305,10 @@ const EN_HERO = 'The proof that keeps up with your team';
 const FR_HERO = 'La preuve qui avance avec votre équipe';
 step('Home page message and the free trial page', async () => {
   const sites = [
-    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
-    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
-    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil de vos obligations RH', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
-    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of your HR obligations', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
+    [visitor, 'Ontario', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of the HR rules that may apply to your business', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Law 25', 'Québec', 'CNESST']],
+    [visitor, 'Ontario', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil des règles RH qui peuvent s\'appliquer à votre entreprise', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Loi 25', 'Québec', 'CNESST']],
+    [quebecOwner.context, 'Québec', 'fr', [FR_HERO, 'sans service RH', 'puis le suivi, mois après mois', 'Gardez le fil des règles RH qui peuvent s\'appliquer à votre entreprise', "les documents de vos sous-traitants qui ont une date d'expiration vous sont rappelés avant d'expirer", 'pas des conseils juridiques', 'Nous ne garantissons pas la conformité', 'cahier de preuves PDF', '29', 'Aucun contrat', '14', 'sans carte de crédit'], ['Ontario', 'WSIB']],
+    [quebecOwner.context, 'Québec', 'en', [EN_HERO, 'without an HR department', 'then the follow-up, month after month', 'Keep track of the HR rules that may apply to your business', 'subcontractor documents with an expiry date are reminded before they expire', 'not legal advice', 'We do not guarantee compliance', 'PDF proof binder', '$29/month', 'No contract', '14 days', 'no credit card'], ['Ontario', 'WSIB']],
   ];
   for (const [context, site, language, expected, absent] of sites) {
     const home = await open(context, `/${language}`);
@@ -341,6 +350,18 @@ step('Which rules apply to my business', async () => {
   check(rules >= 5, `the result lists ${rules} rules`);
   for (const slug of ['ohs-policy', 'ohs-program', 'violence-policy', 'violence-program', 'harassment-policy', 'harassment-program'])
     check(await page.locator(`#result a[href="/en/obligations/${slug}"]`).count() === 1, `the result does not list ${slug}`);
+  // Legal review 2026-12-22: the limits of the list right under its count, before the trial offer; the "why" line gives
+  // the rule's own threshold; the title says "may apply".
+  const limits = page.locator('#result [data-quiz-limits]');
+  check(await limits.isVisible() && (await limits.innerText()).includes('it is not complete'), 'the result does not say what the list is not');
+  check(await page.evaluate(() => {
+    const notice = document.querySelector('#result [data-quiz-limits]'), first = document.querySelector('#result a[href*="/obligations/"]'),
+      offer = document.querySelector('#result a[href*="/account/signin"]');
+    return !!(notice.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(notice.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), 'the limits of the list do not come before the list and the trial offer');
+  check((await page.locator('main h1').innerText()).includes('may apply'), 'the quiz title does not say "may apply"');
+  const whyPolicy = await page.locator('#result li', { has: page.locator('a[href="/en/obligations/ohs-policy"]') }).locator('[data-why]').innerText();
+  check(whyPolicy.includes("the rule's threshold: more than 5 workers regularly employed"), `the "why" line of the health and safety policy reads "${whyPolicy}"`);
 
   // Roadmap #77: "yes" to subcontractors points to the WSIB clearance guide, which leads back to the quiz.
   const guideLink = page.locator('#result a[href="/en/guides/wsib-clearance-certificate"]');
@@ -513,8 +534,13 @@ step('Pilot programme: banner, page and application', async () => {
     check(quebec.includes('4 semaines') && quebec.includes('au Québec') && !quebec.includes('Ontario'), 'the Québec pilot page is not about Québec only');
     check(await page.locator('#pilot-banner').count() === 0, 'the pilot page shows its own banner');
     // Quality round 3: the thank-you certificate, as the pilot terms say it (docs/marketing/pilot-terms.md).
-    check(quebec.includes('Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
+    check(quebec.includes('Certificat de remerciement : après notre appel de fin du programme pilote, 3 mois de plus gratuits') && quebec.includes('il ne peut pas être échangé contre de l\'argent'),
       'the Québec pilot page does not name the thank-you certificate as the terms do');
+    // Pilot ads review 2026-12-25: the page says what the ads sell, and the apply button under the intro jumps to the form.
+    check(quebec.includes('sur son téléphone') && quebec.includes('trousse d\'accueil') && quebec.includes('Aucune carte de crédit. Il y a 3 places.'),
+      'the Québec pilot page does not say what the ads sell');
+    await page.locator('[data-pilot-apply-top]').click();
+    check(/#apply$/.test(page.url()), 'the apply button under the intro does not jump to the form');
 
     // The consent box is required: the browser refuses to send without it, and so does the server.
     await page.fill('input[name=BusinessName]', `${business} Pilote`);
@@ -912,6 +938,7 @@ step('Québec: email me this result, on a phone', async () => {
     const picks = { all_in_province: 'yes', headcount: 'n6_9', sector: 'office', unionized: 'no', payroll_2m: 'no', subcontractors: 'no' };
     for (const [question, answer] of Object.entries(picks)) await quiz.check(`input[name="Answers[${question}]"][value="${answer}"]`);
     await submit(quiz, 'main form button[type=submit]');
+    check((await quiz.locator('#result [data-quiz-limits]').innerText()).includes("Ce n'est pas une analyse de votre entreprise"), 'the Québec result does not say what the list is not');
     const box = quiz.locator('#email-result');
     if (await box.count() === 0) return;   // no mailing address configured: the box is not offered
     const label = await quiz.locator('label[for=result-newsletter]').innerText();
@@ -933,6 +960,8 @@ step('Québec: email me this result, on a phone', async () => {
     check(shown.focused, 'after sending, the "Sent" message does not have the focus');
     const mail = await mailTo(address, before, /demandé sur notre site/);
     check(!mail.includes("Vous ne recevrez pas d'autres courriels") && mail.includes('confirmez'), 'the result email says "no other emails" after the box was ticked');
+    // Legal review 2026-12-22 (A1): the email carries the limits of the list too.
+    check(mail.includes('data-quiz-limits') && mail.includes('pas une analyse de votre entreprise'), 'the result email does not say what the list is not');
     // QA-013: the French example in "Suggest a question" fits in its box on a phone.
     const suggest = (await open(phone, '/fr/tools')).locator('#suggest-question');
     check(await suggest.evaluate(t => { t.value = t.placeholder; const fits = t.scrollHeight <= t.clientHeight; t.value = ''; return fits; }),
@@ -1597,6 +1626,7 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     // Quality round 1: the person reads a finished document: the filled-in blanks are not tinted.
     check(await sign.locator('[data-signed-document] .policy-field').first().evaluate(e => getComputedStyle(e).backgroundColor) === 'rgba(0, 0, 0, 0)',
       'the filled-in blanks are tinted on the signing page');
+    const signingStarted = Date.now();
     for (let n = 1; n <= 3; n++) {
       check(squash(await sign.locator('[data-progress] [data-position]').first().innerText()) === `Politique ${n} sur 3`, `policy ${n}: no "Politique ${n} sur 3"`);
       check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, `policy ${n}: the page is wider than the phone`);
@@ -1649,6 +1679,9 @@ step('Ask for signatures; the employee signs three policies from one link on a p
     const receipt = await fetchAs(phone, new URL(await receiptLink.getAttribute('href'), base).href, 'application/pdf');
     check((await receipt.body()).subarray(0, 5).toString() === '%PDF-', 'the receipt is not a PDF');
     check(/recu-dana-tremblay-\d{8}\.pdf/.test(receipt.headers()['content-disposition'] ?? ''), `the receipt is named "${receipt.headers()['content-disposition']}"`);
+    // Roadmap #93, slice 3: each signature also sends the person their receipt by email, the PDF attached ("JVBERi0" is "%PDF-").
+    const mailed = await mailTo(dana.email, signingStarted, /filename="recu-dana-tremblay-[a-z0-9-]+-\d{8}\.pdf"[\s\S]*JVBERi0/);
+    check(mailed.includes('Gardez ce courriel') && !/\/sign\//.test(mailed), 'the receipt email does not say to keep it, or holds a signing link');
     const texts = sign.locator('[data-receipt-text]');
     check(await texts.count() === 3, `the last screen offers ${await texts.count()} exact texts, not 3`);
     const text = await fetchAs(phone, new URL(await texts.first().getAttribute('href'), base).href, 'text/plain');
@@ -2325,6 +2358,102 @@ step('Training on a phone', async () => {
     const button = await form.locator('button[type=submit]').evaluate(b => b.getBoundingClientRect().height);
     check(button >= 44, `the record button is less than 44 px tall (${button} px)`);
   } finally { await page.close(); }
+}, ['Record training with a certificate']);
+
+// Roadmap #39 phase 1: training the owner imports. The owner adds a one-page PDF with one question and a 12-month
+// validity, sends it to Dana; Dana opens the emailed link on a 390 px phone in French ("contenu en anglais"), must open
+// the PDF first, answers wrongly then rightly, confirms with her name; the owner sees "1 of 1 done" and the record.
+// Then a YouTube link: no player (and nothing from YouTube) before the click, the youtube-nocookie player after it.
+step('Imported training taken through the person\'s link on a phone', async () => {
+  const list = await open(owner.context, '/en/app/training');
+  await Promise.all([list.waitForNavigation({ waitUntil: 'load' }), list.click('[data-own-training-add]')]);
+  const form = '#training-form';
+  await list.fill(`${form} input[name=Title]`, `Forklift safety ${suffix}`);
+  await list.check('#kind-pdf');
+  await list.locator(`${form} input[name=File]`).setInputFiles({ name: 'forklift.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await list.check('#lang-en');
+  await list.fill(`${form} input[name=ValidMonths]`, '12');
+  await list.locator('[data-own-training-quiz]').evaluate(d => { d.open = true; });
+  await list.fill(`${form} input[name="Questions[0].Text"]`, 'Who may drive the forklift?');
+  await list.fill(`${form} input[name="Questions[0].Choices[0]"]`, 'Anyone');
+  await list.fill(`${form} input[name="Questions[0].Choices[1]"]`, 'Trained people');
+  await list.check(`${form} input[name="Questions[0].Right"][value="1"]`);
+  check(await list.locator('[data-own-training-responsibility]').count() === 1, 'the form does not say the content is the owner\'s responsibility');
+  await submit(list, `${form} button[type=submit]`);
+  const id = new URL(list.url()).pathname.match(/\/owntraining\/(\d+)$/i)?.[1];
+  check(id, `saving the training went to ${list.url()}`);
+
+  async function sendToDana(page) {
+    const before = Date.now();
+    await page.locator('[data-own-training-send] input[name=EmployeeIds]').evaluateAll(boxes => boxes.forEach(b => { b.checked = false; }));
+    await page.check(`[data-own-training-send] input[name=EmployeeIds][value="${dana.id}"]`);
+    await submit(page, '[data-own-training-send-button]');
+    check((await expectAlert(page)).includes('Sent by email to 1 person'), 'sending the training to Dana is not confirmed');
+    return linkIn(await mailTo(dana.email, before, /\/fr\/sign\//), '/fr/sign/');
+  }
+  const link = await sendToDana(list);
+
+  const phone = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const fromYouTube = [];
+  await phone.route(/youtube|ytimg|googlevideo/, route => { fromYouTube.push(route.request().url()); return route.abort(); });
+  try {
+    const sign = await phone.newPage();
+    lastPage = sign;
+    await sign.goto(link, { waitUntil: 'load' });
+    const start = sign.locator(`[data-training-start][href$="/training/${id}"]`);
+    check(await start.count() === 1, 'the link\'s page does not list the training to take');
+    await Promise.all([sign.waitForNavigation({ waitUntil: 'load' }), start.click()]);
+    check(squash(await sign.locator('[data-training-title]').innerText()) === `Forklift safety ${suffix}`, 'the training page shows another title');
+    check((await sign.locator('[data-content-language]').innerText()).includes('(contenu en anglais)'), 'the French page does not say the content is in English');
+    check(await sign.evaluate(() => document.documentElement.scrollWidth) <= 390, 'the training page is wider than the phone');
+
+    // Confirming before opening the PDF records nothing.
+    await sign.check('input[name="Answers[0]"][value="1"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(await sign.locator('[data-training-not-opened]').count() === 1, 'confirming without opening the PDF is not refused');
+
+    const file = await phone.request.get(await sign.locator('[data-training-open]').getAttribute('href'));
+    check(file.ok() && (await file.body()).subarray(0, 5).toString() === '%PDF-', 'opening the training does not give back the PDF');
+    check((file.headers()['x-content-type-options'] ?? '') === 'nosniff', 'the training PDF is served without nosniff');
+
+    await sign.check('input[name="Answers[0]"][value="0"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(await sign.locator('[data-quiz-error]').count() === 1, 'a wrong answer shows no message');
+    await sign.check('input[name="Answers[0]"][value="1"]');
+    await sign.fill('input[name=TypedName]', dana.name);
+    await submit(sign, '[data-training-confirm]');
+    check(!new URL(sign.url()).pathname.includes('/training/'), `confirming the training stayed on ${sign.url()}`);
+
+    const owner1 = await open(owner.context, `/en/app/owntraining/${id}`);
+    check(squash(await owner1.locator('[data-own-training-done]').innerText()) === '1 of 1 done', 'the owner does not see "1 of 1 done"');
+    const state = squash(await owner1.locator(`[data-own-training-person="${dana.id}"] [data-person-state="done"]`).innerText());
+    check(state.includes(dana.name) && state.includes('0/1'), `Dana's line does not show her typed name and first try: ${state}`);
+    const training = await open(owner.context, '/en/app/training');
+    check(squash(await training.locator(`[data-own-training="${id}"] [data-own-training-count]`).innerText()) === '1 of 1 done', 'the training list does not count Dana');
+
+    // A YouTube link: the player comes only after the click, from youtube-nocookie.com.
+    const video = await open(owner.context, '/en/app/owntraining');
+    await video.fill(`${form} input[name=Title]`, `Ladder video ${suffix}`);
+    await video.check('#kind-video');
+    await video.fill(`${form} input[name=VideoUrl]`, 'https://youtu.be/dQw4w9WgXcQ');
+    await submit(video, `${form} button[type=submit]`);
+    const videoId = new URL(video.url()).pathname.match(/\/owntraining\/(\d+)$/i)?.[1];
+    check(videoId, `saving the video training went to ${video.url()}`);
+    const videoLink = await sendToDana(video);
+    await sign.goto(`${videoLink}/training/${videoId}`, { waitUntil: 'load' });
+    check(await sign.locator('iframe').count() === 0, 'the video player is on the page before the click');
+    await Promise.all([sign.waitForURL(/play=true/, { waitUntil: 'domcontentloaded' }), sign.click('[data-training-play]')]);
+    const frame = await sign.locator('[data-training-player] iframe').getAttribute('src');
+    check(frame === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', `the player is not the youtube-nocookie one: ${frame}`);
+    check(fromYouTube.every(u => u.includes('youtube-nocookie.com')), `the page asked YouTube for ${fromYouTube.find(u => !u.includes('youtube-nocookie.com'))}`);
+    await sign.fill('input[name=TypedName]', dana.name);
+    await Promise.all([sign.waitForNavigation({ waitUntil: 'domcontentloaded' }), sign.click('[data-training-confirm]')]);
+    check(!new URL(sign.url()).pathname.includes('/training/'), `confirming the video training stayed on ${sign.url()}`);
+    const owner2 = await open(owner.context, `/en/app/owntraining/${videoId}`);
+    check(squash(await owner2.locator('[data-own-training-done]').innerText()) === '1 of 1 done', 'the video training is not done');
+  } finally { await phone.close(); }
 }, ['Record training with a certificate']);
 
 // Roadmap #101: subcontractor documents. Ontario: the WSIB clearance only, its expiry filled in (at most 90 days),
@@ -3778,6 +3907,129 @@ step('Update in progress: the banner in both languages, and a signature kept dur
   }
 });
 
+// Roadmap #87, slice H: "Review and adopt, one after another", on a phone. The pass lists what it will open, then each
+// policy's own form ("Policy 2 of 5"); the owner skips or adopts each one themself; the summary lists both. Nothing is
+// adopted without the owner's click on that policy, and there is no "adopt all" (roadmap #94).
+const passOwner = { email: `e2e-check-pass-${suffix}@example.com` };
+step('Guided pass: review and adopt one after another, skip, stop, summary', async () => {
+  passOwner.context = await browser.newContext({ ignoreHTTPSErrors: true, baseURL: base, viewport: { width: 390, height: 844 } });
+  await setUpBusiness(await signIn(passOwner, 'en'), `E2E check pass ${suffix}`);
+  const page = await open(passOwner.context, '/en/app/policies');
+  check(await page.locator('[data-guided-pass]').isVisible(), 'the policies page does not offer the guided pass');
+  check(!/adopt all/i.test(await page.locator('main').innerText()), 'the policies page offers to adopt all');
+  await submit(page, '[data-guided-pass-open]');
+  check(new URL(page.url()).pathname === '/en/app/policypass', `the pass opened ${page.url()}`);
+  const codes = await page.locator('[data-pass-item]').evaluateAll(items => items.map(i => i.getAttribute('data-pass-item')));
+  const total = codes.length;
+  check(total >= 3, `the pass lists ${total} policies for a 25-49 Ontario business`);
+  check(await page.locator('[data-pass-rule]').isVisible(), 'the pass does not say the owner decides on each policy');
+  check(await page.locator('main form').count() === 0, 'the pass list has a form that could adopt');
+
+  await submit(page, '[data-pass-start]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[0]}`, `the pass opened ${page.url()} first, not ${codes[0]}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 1 of ${total}`, 'the first form does not say "Policy 1 of ..."');
+  await submit(page, '[data-pass-skip]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[1]}`, `"Skip for now" went to ${page.url()}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 2 of ${total}`, 'the second form does not say "Policy 2 of ..."');
+
+  // A preview keeps the pass; then the owner adopts this one themself.
+  await submit(page, '#policy-form button[formaction*="handler=Preview"]');
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 2 of ${total}`, 'a preview lost the pass');
+  for (const box of await page.locator('#policy-form input:not([type]), #policy-form input[type=text], #policy-form textarea').all())
+    if (await box.isVisible() && !(await box.inputValue()) && await box.getAttribute('required') !== null) await box.fill('Alex Martin');
+  await submit(page, '#policy-form button[formaction*="handler=Adopt"]');
+  check(new URL(page.url()).pathname === `/en/app/policy/${codes[2]}`, `adopting in the pass went to ${page.url()}`);
+  check(squash(await page.locator('[data-pass-step]').innerText()) === `Policy 3 of ${total}`, 'the third form does not say "Policy 3 of ..."');
+
+  // The same pass in French: the address carries it, nothing is stored.
+  const query = new URL(page.url()).search;
+  const french = await open(passOwner.context, `/fr/app/policy/${codes[2]}${query}`);
+  check(squash(await french.locator('[data-pass-step]').innerText()) === `Politique 3 sur ${total}`, 'the French form does not say "Politique 3 sur ..."');
+  await submit(french, '[data-pass-stop]');
+  check(await french.locator('[data-pass-summary]').isVisible(), `"Arrêter ici" went to ${french.url()}`);
+  check(await french.locator('[data-pass-adopted-item]').count() === 1 && await french.locator(`[data-pass-adopted-item="${codes[1]}"]`).count() === 1,
+    'the summary does not list the one policy adopted');
+  check(await french.locator(`[data-pass-later-item="${codes[0]}"]`).count() === 1, 'the summary does not list the skipped policy');
+  check(await french.locator(`[data-pass-later-item="${codes[2]}"]`).count() === 1, 'the summary does not list the policy not opened');
+  check(await french.locator('[data-send-all], [data-pass-add-staff]').count() >= 1, 'the summary offers no next step for the staff');
+
+  // Only the policy the owner adopted is adopted; the skipped one is not, and opened alone it has no pass bar.
+  const list = await open(passOwner.context, '/en/app/policies');
+  check(await list.locator(`a[href="/en/app/policydocument/${codes[1]}"]`).count() === 1, 'the policy adopted in the pass is not adopted');
+  check(await list.locator(`a[href="/en/app/policydocument/${codes[0]}"]`).count() === 0, 'the skipped policy was adopted');
+  const alone = await open(passOwner.context, `/en/app/policy/${codes[0]}`);
+  check(await alone.locator('[data-pass-bar]').count() === 0, 'a policy opened outside the pass shows the pass bar');
+  await passOwner.context.close();
+});
+
+// Roadmap #121: the Ontario job posting builder. The owner fills the short form; the checklist lists the items Ontario's
+// rules name with their sources, flags a range wider than $50,000 a year and a Canadian experience requirement, and the
+// text comes in English and French (copy or PDF). Saved per business, reopened, deleted. Québec businesses get a 404.
+const jobOwner = { email: `e2e-check-jobs-${suffix}@example.com` };
+step('Job posting builder: checklist, too wide a range, text in both languages, PDF, save and delete', async () => {
+  jobOwner.context = await newContext();
+  await setUpBusiness(await signIn(jobOwner, 'en'), `E2E check jobs ${suffix}`);
+  const rule = await open(jobOwner.context, '/en/app/obligation/job_postings');
+  check(await rule.locator('a[data-job-post-link][href="/en/app/jobpostings"]').count() === 1, 'the job posting rule does not link to the builder');
+
+  const page = await open(jobOwner.context, '/en/app/jobpostings');
+  check(await page.locator('[data-job-post-notice]').isVisible(), 'the builder does not show the no-guarantee notice');
+  check(/no guarantee of compliance/i.test(await page.locator('[data-job-post-notice]').innerText()), 'the notice does not say there is no guarantee');
+  check(await page.locator('#ai-yes').isChecked(), 'the AI answer does not start from the business profile');
+  check(await page.locator('#page-help').count() === 1, 'the builder has no "?" help link');
+  await page.fill('#Title', 'Line cook');
+  await page.fill('#Duties', 'Prepare meals on the line.');
+  await page.fill('#Qualifications', 'Canadian experience required.');
+  await page.fill('#PayMin', '40000');
+  await page.fill('#PayMax', '95000');
+  await page.selectOption('#PayPeriod', 'Year');
+  await page.check('#vacancy-yes');
+  await submit(page, '[data-job-post-preview]');
+
+  check(await page.locator('[data-job-post-applies="Yes"]').count() === 1, 'a 25-49 business is not told the rules may apply');
+  check(await page.locator('[data-job-post-check="pay"][data-status="Warning"] [data-job-post-too-wide]').count() === 1, 'a $55,000 range is not flagged as too wide');
+  check(await page.locator('[data-job-post-check="canadian_experience"][data-status="Warning"]').count() === 1, 'Canadian experience is not flagged');
+  check(await page.locator('[data-job-post-check="ai"][data-status="Included"]').count() === 1, 'the AI statement is not listed as included');
+  check(await page.locator('[data-job-post-check="pay"] a[href="https://www.ontario.ca/laws/regulation/r24476"]').count() === 1, 'the pay item does not cite the regulation');
+  const english = await page.inputValue('[data-job-post-text="en"]');
+  const french = await page.inputValue('[data-job-post-text="fr"]');
+  check(english.includes('This posting is for an existing vacancy.') && english.includes('We use artificial intelligence') && english.includes('Pay: $40,000 to $95,000 a year.'),
+    `the English text misses a statement: ${english}`);
+  check(french.includes('Cette offre vise un poste vacant existant.') && french.includes('intelligence artificielle') && french.includes('40\u00a0000\u00a0$'),
+    `the French text misses a statement: ${french}`);
+  check(!/\bcompl(ies|iant)\b/i.test((await page.locator('[data-job-post-result]').innerText()).replace(/not a statement that the posting complies/i, '')),
+    'the builder says the posting complies');
+
+  // The PDF, from what is typed.
+  const pdfFacts = await page.evaluate(async () => {
+    const response = await fetch('?handler=Pdf&lang=fr', { method: 'POST', body: new FormData(document.querySelector('#job-post-form')) });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return { status: response.status, type: response.headers.get('content-type'), head: String.fromCharCode(...bytes.slice(0, 4)) };
+  });
+  check(pdfFacts.status === 200 && pdfFacts.type === 'application/pdf' && pdfFacts.head === '%PDF', `the posting PDF answered ${JSON.stringify(pdfFacts)}`);
+
+  // Narrowed and saved; it comes back from the list, then goes.
+  await page.fill('#PayMax', '85000');
+  await page.fill('#Qualifications', 'Two years in a busy kitchen.');
+  await submit(page, '[data-job-post-save]');
+  check(/"Line cook" is saved/.test(await expectAlert(page)), 'saving does not say the posting is saved');
+  check(await page.locator('[data-job-post-check="pay"][data-status="Included"]').count() === 1, 'a $45,000 range is not listed as included');
+  check(await page.locator('[data-job-post-item]').count() === 1, 'the saved posting is not listed');
+  const reopened = await open(jobOwner.context, '/fr/app/jobpostings');
+  await submit(reopened, '[data-job-post-item] a');
+  check(await reopened.inputValue('#Title') === 'Line cook' && await reopened.inputValue('#PayMax') !== '', 'the saved posting does not reopen with its answers');
+  check(/Rémunération\u00a0: de 40\u00a0000\u00a0\$ à 85\u00a0000\u00a0\$ par année\./.test(await reopened.inputValue('[data-job-post-text="fr"]')), 'the reopened French text has not the pay');
+  await submit(reopened, '[data-job-post-delete]');
+  check(await reopened.locator('[data-job-post-item]').count() === 0, 'the deleted posting is still listed');
+
+  // Ontario only.
+  const quebec = await quebecOwner.context.newPage();
+  const response = await quebec.goto('/fr/app/jobpostings');
+  check(response?.status() === 404, `the builder answered ${response?.status()} to a Québec business`);
+  await quebec.close();
+  await jobOwner.context.close();
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 // --- Run ---
 
 // COMPLICE_PATHS_ONLY (while working on a path): a regular expression; only the paths whose name matches run, with
@@ -3786,6 +4038,24 @@ const only = process.env.COMPLICE_PATHS_ONLY ? new RegExp(process.env.COMPLICE_P
 const wanted = new Set();
 const want = name => { if (wanted.has(name)) return; wanted.add(name); paths.find(p => p.name === name)?.needs.forEach(want); };
 if (only) paths.filter(p => only.test(p.name)).forEach(p => want(p.name));
+
+// Roadmap #87, slice E: what the owner typed in a policy's form is saved as they type and comes back the next time,
+// with a note; "Start over" drops it; adopting the policy deletes it.
+const draftOwner = { email: `e2e-check-draft-${suffix}@example.com` };
+step('Policy drafts: answers typed come back until the policy is adopted, and "Start over"', async () => {
+  draftOwner.context = await newContext();
+  await setUpBusiness(await signIn(draftOwner, 'en'), `E2E check draft ${suffix}`);
+  const form = await open(draftOwner.context, '/en/app/policy/harassment_policy');
+  check(await form.locator('[data-draft-kept]').count() === 0, 'a new form says answers were kept');
+  await form.fill('#field-report_to_name', 'Draft Person');
+  await form.locator('[data-autosave-status]').filter({ hasText: 'Answers saved.' }).waitFor({ timeout: 10000 });
+  const back = await open(draftOwner.context, '/en/app/policy/harassment_policy');
+  check(await back.inputValue('#field-report_to_name') === 'Draft Person', 'the answer typed did not come back');
+  check(await back.locator('[data-draft-kept]').isVisible(), 'the form does not say the answers were kept');
+  await submit(back, '[data-draft-start-over]');
+  check(await back.inputValue('#field-report_to_name') !== 'Draft Person', '"Start over" kept the answer');
+  check(await back.locator('[data-draft-kept]').count() === 0, '"Start over" still says answers were kept');
+});
 
 const results = [];
 for (const p of paths) {

@@ -1,0 +1,85 @@
+@page
+@model Complice.Web.Pages.App.PolicyPassModel
+@{
+    ViewData["Title"] = T["PassTitle"];
+    var culture = Model.Culture;
+    var pass = Model.Pass;
+}
+
+<p><a asp-page="/App/Policies" asp-route-culture="@culture">← @T["PoliciesTitle"]</a></p>
+<h1 class="h3">@T["PassTitle"]</h1>
+
+@if (!Model.IsSummary)
+{
+    @* The list first: what the pass will open and why, and that the owner decides on each (roadmap #94). *@
+    @if (pass.Remaining.Count == 0)
+    {
+        <p data-pass-empty>@T["PassNothing"]</p>
+        <a asp-page="/App/Policies" asp-route-culture="@culture" class="btn btn-outline-secondary">@T["PoliciesTitle"]</a>
+    }
+    else
+    {
+        <p>@T["PassIntro", pass.Remaining.Count]</p>
+        <p class="small text-muted" data-pass-rule>@T["PassOwnerDecides"]</p>
+        <ol class="list-group list-group-numbered mb-3" data-pass-queue>
+            @foreach (var policy in pass.Remaining)
+            {
+                <li class="list-group-item" data-pass-item="@policy.TemplateCode">@policy.Title(culture)</li>
+            }
+        </ol>
+        <a asp-page="/App/PolicyPass" asp-route-culture="@culture" asp-route-go="true" class="btn text-white bg-brand" data-pass-start>@T["PassStart"]</a>
+    }
+}
+else
+{
+    <div data-pass-summary>
+        @if (pass.Adopted.Count > 0)
+        {
+            <h2 class="h5 mt-3">@T["PassAdoptedTitle", pass.Adopted.Count]</h2>
+            <ul class="list-group mb-3" data-pass-adopted>
+                @foreach (var policy in pass.Adopted)
+                {
+                    <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" data-pass-adopted-item="@policy.TemplateCode">
+                        <span><span class="text-brand fw-bold" aria-hidden="true">✓</span> @policy.Title(culture)</span>
+                        <a asp-page="/App/PolicyDocument" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="small">@T["PolicyView"]</a>
+                    </li>
+                }
+            </ul>
+            @* Slice D: every unsigned policy, the ones just adopted included, to the staff in one click. *@
+            @if (Model.SendAll.WithEmail > 0 || Model.SendAll.WithoutEmail > 0)
+            {
+                <p class="mb-2">@T["PassSendHint"]</p>
+                <partial name="_SendAll" model="Model.SendAll" />
+            }
+            else
+            {
+                <p class="small" data-pass-add-staff>@T["PassNoStaff"] <a asp-page="/App/Employees" asp-route-culture="@culture">@T["PassAddStaff"]</a></p>
+            }
+        }
+        else
+        {
+            <p data-pass-none-adopted>@T["PassNoneAdopted"]</p>
+        }
+
+        @if (pass.Skipped.Count > 0 || pass.Remaining.Count > 0)
+        {
+            <h2 class="h5 mt-4">@T["PassLaterTitle"]</h2>
+            <ul class="list-group mb-3" data-pass-later>
+                @foreach (var policy in pass.Skipped.Concat(pass.Remaining))
+                {
+                    var skipped = pass.Skipped.Contains(policy);
+                    <li class="list-group-item d-flex flex-wrap justify-content-between gap-2" data-pass-later-item="@policy.TemplateCode">
+                        <span>@policy.Title(culture) <span class="small text-muted">· @(skipped ? T["PassSkippedBadge"] : T["PassNotOpenedBadge"])</span></span>
+                        <a asp-page="/App/Policy" asp-route-culture="@culture" asp-route-code="@policy.TemplateCode" class="small">@T["PolicyFillIn"]</a>
+                    </li>
+                }
+            </ul>
+            <a asp-page="/App/PolicyPass" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-pass-again>@T["PassAgain"]</a>
+        }
+        @if (Model.NeedPlan.Count > 0)
+        {
+            <p class="small mt-3" data-pass-need-plan>@T["PassNeedPlan", Model.NeedPlan.Count] <a asp-page="/App/Billing" asp-route-culture="@culture">@T["SeePlans"]</a></p>
+        }
+        <p class="mt-4"><a asp-page="/App/Policies" asp-route-culture="@culture">@T["PassBackToPolicies"]</a></p>
+    </div>
+}

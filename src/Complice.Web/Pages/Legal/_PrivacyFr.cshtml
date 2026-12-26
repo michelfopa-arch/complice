@@ -19,13 +19,14 @@
     <li>Adresse courriel, nom s'il est donné, langue préférée, rôle (propriétaire, gestionnaire ou comptable) et, pour un cabinet comptable, son nom et ses entreprises clientes, date de création du compte et de la dernière utilisation.</li>
     <li>Si vous choisissez « Continuer avec Google » ou « Continuer avec Microsoft » plutôt qu'un code par courriel : Google ou Microsoft nous confirme votre adresse courriel, et c'est tout ce que nous conservons. Nous ne conservons ni votre nom, ni votre photo, ni vos contacts, ni aucune clé d'accès à votre compte Google ou Microsoft. Ce choix vous appartient; le code par courriel fonctionne toujours.</li>
     <li>Le nom légal de l'entreprise et ses réponses aux questions sur l'entreprise (par exemple la taille de son personnel) et, si elle choisit de répondre, la façon dont elle a connu Complice. Nous comptons ces réponses ensemble pour savoir quels moyens de découvrir Complice fonctionnent.</li>
-    <li>Ce que l'entreprise consigne : règles marquées comme faites, politiques adoptées, notes, fichiers et photos téléversés. Pour une plainte de harcèlement, seulement une référence choisie par la personne propriétaire et la date de chaque étape : aucun nom ni aucun détail.</li>
+    <li>Ce que l'entreprise consigne : règles marquées comme faites, politiques adoptées, réponses saisies dans le formulaire d'une politique (gardées comme brouillon jusqu'à l'adoption de cette politique, puis supprimées), notes, fichiers et photos téléversés. Pour une plainte de harcèlement, seulement une référence choisie par la personne propriétaire et la date de chaque étape : aucun nom ni aucun détail.</li>
     <li>Facturation : forfait, état de l'abonnement et numéro de client attribué par Stripe. Stripe recueille la carte de paiement; nous ne voyons jamais le numéro de carte complet.</li>
 </ul>
 <h3 class="h6">Personnel inscrit par une entreprise</h3>
 <ul>
     <li>Nom, adresse courriel, titre du poste, date d'entrée en fonction et langue préférée.</li>
     <li>Lorsqu'une personne signe une politique : le nom tapé, la date et l'heure, une empreinte du texte exact signé, l'adresse IP et le navigateur, et les réponses aux courtes questions de la page de signature.</li>
+    <li>Après la signature, la personne dont l'adresse courriel est au dossier reçoit son propre reçu par courriel : ce qu'elle a signé, sa version, la date et l'heure, et le texte exact avec son empreinte (sans l'adresse IP). Le PDF est produit au moment de l'envoi et nous ne le conservons pas.</li>
     <li>Les registres et attestations de formation, et les étapes de la trousse d'accueil.</li>
 </ul>
 <h3 class="h6">Personnes qui visitent le site public</h3>
@@ -35,7 +36,7 @@
     <li><strong>Infolettre :</strong> votre adresse courriel, votre langue, les mots que vous avez acceptés et les dates de votre demande, de votre confirmation ou de votre désabonnement.</li>
     <li><strong>Questions suggérées :</strong> la question et la page d'où elle a été envoyée. Aucun nom ni courriel n'est demandé; n'y incluez pas de renseignements personnels.</li>
     <li><strong>Formulaire de contact :</strong> votre adresse courriel, votre nom si vous le donnez, le sujet et votre message, la page d'où vous écrivez et, après une erreur, son code de référence et, s'il est envoyé pendant une session ouverte, le compte d'où il vient. Nous nous en servons pour vous répondre.</li>
-    <li><strong>Demande au programme pilote :</strong> le nom de l'entreprise, le nombre de personnes à son emploi et son secteur, votre nom et votre adresse courriel, ce que vous espérez régler et les mots que vous avez acceptés. Nous nous en servons seulement pour étudier votre demande et vous répondre au sujet du programme pilote; votre adresse n'est jamais ajoutée à l'infolettre.</li>
+    <li><strong>Demande au programme pilote :</strong> le nom de l'entreprise, le nombre de personnes à son emploi et son secteur, votre nom et votre adresse courriel, ce que vous espérez régler, les mots que vous avez acceptés et, lorsque le lien que vous avez suivi en porte une, l'étiquette du canal d'où il vient (par exemple le nom d'une campagne publicitaire; elle ne dit rien sur vous). Nous nous en servons seulement pour étudier votre demande et vous répondre au sujet du programme pilote, et l'étiquette seulement pour compter les demandes qu'amène chaque canal; votre adresse n'est jamais ajoutée à l'infolettre.</li>
 </ul>
 <h3 class="h6">Personnes qui écrivent à nos adresses d'assistance ou de vie privée</h3>
 <ul>
@@ -49,7 +50,7 @@
 </ul>
 
 <h2 class="h5">3. Pourquoi nous les utilisons</h2>
-<p>Pour fournir le service : vous connecter, afficher les règles qui s'appliquent à votre entreprise, conserver vos registres, envoyer les courriels que vous ou votre entreprise demandez (codes de connexion, demandes de signature, trousses d'accueil, rappels, invitations, résultats), facturer les forfaits payants, protéger le service contre les abus et répondre à vos questions. L'infolettre est envoyée seulement aux personnes qui l'ont demandée et ont confirmé par courriel. Nous ne vendons pas de renseignements personnels et ne les utilisons pas à des fins publicitaires.</p>
+<p>Pour fournir le service : vous connecter, afficher les règles qui peuvent s'appliquer à votre entreprise, conserver vos registres, envoyer les courriels que vous ou votre entreprise demandez (codes de connexion, demandes de signature, trousses d'accueil, rappels, invitations, résultats), facturer les forfaits payants, protéger le service contre les abus et répondre à vos questions. L'infolettre est envoyée seulement aux personnes qui l'ont demandée et ont confirmé par courriel. Nous ne vendons pas de renseignements personnels et ne les utilisons pas à des fins publicitaires.</p>
 
 <h2 class="h5">4. Consentement</h2>
 <p>En créant un compte, vous acceptez les usages décrits ici. L'infolettre demande un consentement distinct, que vous pouvez retirer en tout temps avec le lien présent dans chaque courriel. Une entreprise qui inscrit les renseignements de son personnel est responsable de l'en informer, comme l'exigent nos <a asp-page="/Legal/Terms" asp-route-culture="fr">conditions d'utilisation</a>.</p>
@@ -81,7 +82,7 @@
         <tr><th scope="row">Courriels à nos adresses d'assistance et de vie privée</th><td>Le texte du message : 90 jours dans Complice. La trace de la demande (adresse, objet, court extrait, catégorie) : 1 an. Les courriels eux-mêmes sont supprimés de notre boîte d'assistance après 1 an.</td></tr>
         <tr><th scope="row">Journaux d'erreurs</th><td>30 jours</td></tr>
         <tr><th scope="row">Registres de facturation</th><td>Aussi longtemps que l'exigent les lois fiscales</td></tr>
-        <tr><th scope="row">Sauvegardes</th><td>Des copies de la base de données sont conservées jusqu'à 7 ans pour la reprise après sinistre. Elles servent seulement à rétablir le service et jamais à faire revenir autrement des renseignements supprimés.</td></tr>
+        <tr><th scope="row">Sauvegardes</th><td>Des copies de la base de données sont conservées jusqu'à 3 mois pour la reprise après sinistre. Elles servent seulement à rétablir le service et jamais à faire revenir autrement des renseignements supprimés.</td></tr>
     </tbody>
 </table>
 

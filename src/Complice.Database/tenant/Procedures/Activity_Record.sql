@@ -5,7 +5,8 @@
 -- @ActorKind NULL is derived: @ActorEmployeeId set -> 'employee'; @ActorUserId of this business -> its Role (owner or
 -- manager); a user of another business (an accountant acting on a client) -> 'accountant'; nobody -> 'system'.
 -- @RecordId/@RecordKind: the proof row recorded ('acknowledgment', 'paper', 'paper_removal', 'adopted_policy'); its
--- hash is read from tenant.fn_ProofRecord.
+-- hash is read from tenant.fn_ProofRecord. @RecordHash without @RecordId: a ready fingerprint (the erasure form of a
+-- 'details.erased' entry, written by tenant.ActivityLog_EraseDetails).
 CREATE PROCEDURE [tenant].[Activity_Record]
     @TenantId         INT,
     @Action           VARCHAR(40),
@@ -18,7 +19,8 @@ CREATE PROCEDURE [tenant].[Activity_Record]
     @Detail           NVARCHAR(400) = NULL,
     @RecordKind       VARCHAR(20)   = NULL,
     @RecordId         INT           = NULL,
-    @EmployerSignedIn BIT           = NULL
+    @EmployerSignedIn BIT           = NULL,
+    @RecordHash       BINARY(32)    = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -32,9 +34,8 @@ BEGIN
     SET @ActorKind = ISNULL(@ActorKind, 'system');
     IF @ActorKind = 'employee' SET @ActorUserId = NULL;
 
-    DECLARE @RecordHash BINARY(32) = NULL;
     IF @RecordId IS NOT NULL
-        SELECT @RecordHash = [RecordHash] FROM [tenant].[fn_ProofRecord](@TenantId)
+        SELECT @RecordHash = NULL, @RecordHash = [RecordHash] FROM [tenant].[fn_ProofRecord](@TenantId)
         WHERE [RecordKind] = @RecordKind AND [RecordId] = @RecordId;
 
     DECLARE @Now DATETIME2(0) = SYSUTCDATETIME();

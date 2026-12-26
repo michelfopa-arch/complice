@@ -184,7 +184,7 @@ public class EmployeeModel(
 
         Training = await training.RecordsAsync(tenantId, Id, cancellationToken);
         if (Training.Count > 0)
-            CourseTitles = (await training.CoursesAsync(profile.JurisdictionCode, cancellationToken)).ToDictionary(c => c.TrainingCode, c => c.Title(Culture));
+            CourseTitles = (await training.CoursesForTenantAsync(tenantId, profile.JurisdictionCode, cancellationToken)).ToDictionary(c => c.TrainingCode, c => c.Title(Culture));
 
         if (Current.IsArchived) return true;
         // QA-003: staff who were already working when added have no new-hire steps.

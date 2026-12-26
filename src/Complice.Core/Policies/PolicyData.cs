@@ -392,6 +392,41 @@ public sealed partial class PolicyData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
     }
 
+    /// <summary>Roadmap #87, slice E: saves what the owner typed in a policy's form, not adopted yet. Empty answers are left
+    /// out; nothing is saved past 32,000 characters (the form's limits keep a real draft far below).</summary>
+    public async Task SaveDraftAsync(int tenantId, int userId, string templateCode, IReadOnlyDictionary<string, string?> values,
+        DateOnly? adoptedOn, CancellationToken cancellationToken = default)
+    {
+        var json = JsonSerializer.Serialize(values.Where(v => !string.IsNullOrWhiteSpace(v.Value)).ToDictionary(v => v.Key, v => v.Value));
+        if (json.Length > 32000) return;
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        await connection.ExecuteAsync(new CommandDefinition("tenant.PolicyDraft_Save", new
+        {
+            TenantId = tenantId, UserId = userId, TemplateCode = templateCode, ValuesJson = json,
+            AdoptedOn = adoptedOn?.ToDateTime(TimeOnly.MinValue),
+        }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
+    /// <summary>The draft of a policy's form, or null.</summary>
+    public async Task<PolicyDraft?> GetDraftAsync(int tenantId, string templateCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        var row = await connection.QuerySingleOrDefaultAsync<PolicyDraftRow>(new CommandDefinition(
+            "tenant.PolicyDraft_Get", new { TenantId = tenantId, TemplateCode = templateCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+        if (row is not { } draft) return null;
+        var values = JsonSerializer.Deserialize<Dictionary<string, string?>>(draft.ValuesJson) ?? [];
+        return new PolicyDraft(values, draft.AdoptedOn is { } on ? DateOnly.FromDateTime(on) : null, DateTime.SpecifyKind(draft.UpdatedUtc, DateTimeKind.Utc));
+    }
+
+    /// <summary>"Start over": the draft goes.</summary>
+    public async Task RemoveDraftAsync(int tenantId, string templateCode, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
+        await connection.ExecuteAsync(new CommandDefinition("tenant.PolicyDraft_Remove", new { TenantId = tenantId, TemplateCode = templateCode },
+            commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+    }
+
     /// <summary>Adopts a template version. Also marks its obligation done on <paramref name="adoptedOn"/> when it applies.</summary>
     /// <param name="hashes">The wording in each language: employees who signed the same wording before keep their signature.</param>
     public async Task<AdoptResult> AdoptAsync(
@@ -427,3 +462,8 @@ public sealed partial class PolicyData(SqlConnectionFactory connections)
         }
     }
 }
+
+/// <summary>Roadmap #87, slice E: what the owner typed in a policy's form and has not adopted yet.</summary>
+public sealed record PolicyDraft(IReadOnlyDictionary<string, string?> Values, DateOnly? AdoptedOn, DateTime UpdatedUtc);
+
+internal sealed record PolicyDraftRow(string ValuesJson, DateTime? AdoptedOn, DateTime UpdatedUtc);

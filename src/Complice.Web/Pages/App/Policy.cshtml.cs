@@ -36,6 +36,20 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
     public bool JustSetUp { get; private set; }
     /// <summary>Which answers came from the key people, as they are now in the form.</summary>
     public PolicyPrefill? Prefill { get; private set; }
+    /// <summary>Roadmap #87, slice E: when the answers shown were last saved as a draft (they were kept from then).</summary>
+    public DateTime? DraftSavedUtc { get; private set; }
+
+    /// <summary>Roadmap #87, slice H: opened by the guided pass ("Review and adopt, one after another"); <see cref="Skip"/>
+    /// and <see cref="Done"/> carry what the owner skipped and adopted in it. Kept through previews (hidden fields).</summary>
+    [BindProperty(SupportsGet = true)] public bool Pass { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Skip { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Done { get; set; }
+    /// <summary>The guided pass as it stands, when this form is its next step ("Policy 2 of 5"); null otherwise.</summary>
+    public GuidedPass? PassState { get; private set; }
+    /// <summary>The address values of this page, keeping the pass going (Start over, a newer version).</summary>
+    private object Here => PassState is null
+        ? new { culture = Culture, code = Code }
+        : new { culture = Culture, code = Code, pass = true, skip = PassState.SkipValue, done = PassState.DoneValue };
 
     public PolicyFieldInput FieldInput(TemplateField field) => new(field, Values, Culture,
         Prefill?.FromKeyPeople.Contains(field.FieldCode) == true, Prefill?.FromList.Contains(field.FieldCode) == true,
@@ -57,6 +71,15 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         JustSetUp = TempData[BusinessModel.JustSetUpKey] is true;
         Values = Prefill!.Values;
         AdoptedOn = Today;
+        // Roadmap #87, slice E: the answers typed last time and not adopted come back, over the pre-filled ones.
+        if (await policies.GetDraftAsync(UserClaims.TenantId(User)!.Value, Code, cancellationToken) is { } draft)
+        {
+            Values = new Dictionary<string, string?>(Values);
+            foreach (var (key, value) in draft.Values) Values[key] = value;
+            if (draft.AdoptedOn is { } on && on <= Today) AdoptedOn = on;
+            DraftSavedUtc = draft.UpdatedUtc;
+            Prefill = Prefill.StillMatching(Values);
+        }
         FormOpenedUtc = DateTime.UtcNow;
         BuildPreview();
         return Page();
@@ -71,6 +94,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
     {
         if (await LoadAsync(cancellationToken) is { } stop) return stop;
         ModelState.Clear();
+        await SaveDraftAsync(cancellationToken);
         if (copySamePerson)
         {
             SamePersonAsAbove.Copy(Template!.Fields, Values);
@@ -100,18 +124,30 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         else values[TemplateRenderer.PreparedOnField] = PolicyValues.PreparedOn(Latest, AdoptedOn.Value);
 
         BuildPreview();
-        if (!ModelState.IsValid) return Page();
+        if (!ModelState.IsValid)
+        {
+            await SaveDraftAsync(cancellationToken);
+            return Page();
+        }
 
         // The business name at adoption time is part of the adopted text.
         values[TemplateRenderer.BusinessNameField] = _business!.LegalName;
 
         var hashes = PolicyText.ContentHashes(Template, values.ToDictionary(v => v.Key, v => (string?)v.Value), _business.LegalName);
+        // Roadmap #87, slice H: the owner's own click on Adopt, on this policy; the pass only records how it was opened.
         var result = await policies.AdoptAsync(
             UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Template.TemplateVersionId, values, AdoptedOn!.Value, hashes, cancellationToken,
-            new AdoptTiming(FormOpenedUtc is { } opened ? DateTime.SpecifyKind(opened.Kind == DateTimeKind.Local ? opened.ToUniversalTime() : opened, DateTimeKind.Utc) : null));
+            new AdoptTiming(FormOpenedUtc is { } opened ? DateTime.SpecifyKind(opened.Kind == DateTimeKind.Local ? opened.ToUniversalTime() : opened, DateTimeKind.Utc) : null,
+                PassState is null ? AdoptTiming.Form : AdoptTiming.Guided));
         switch (result.Status)
         {
             case AdoptStatus.Adopted:
+                if (PassState is { } pass)
+                {
+                    // Slice H: on to the next policy of the pass (or its summary); the pass never adopts anything itself.
+                    var (skip, done) = pass.AfterAdopt(Code);
+                    return RedirectToPage("/App/PolicyPass", new { culture = Culture, go = true, skip, done });
+                }
                 TempData[AdoptedKey] = true;
                 // QT-13: a fragment of its own, so the URL does not keep the form's "#form-errors"; it opens on the next step (QT-05).
                 return RedirectToPage("/App/PolicyDocument", null, new { culture = Culture, code = Code }, "adopted");
@@ -119,7 +155,7 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
                 ModelState.AddModelError(nameof(AdoptedOn), t["DateInFuture"]);
                 return Page();
             case AdoptStatus.NotCurrent:
-                return RedirectToPage(new { culture = Culture, code = Code });
+                return RedirectToPage(Here);
             case AdoptStatus.PlanRequired:
                 TempData[BillingModel.MessageKey] = t["PlanRequiredPolicy"].Value;
                 return RedirectToPage("/App/Billing", new { culture = Culture });
@@ -128,6 +164,26 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
                 return Page();
         }
     }
+
+    /// <summary>Roadmap #87, slice E: the form saves itself as the owner types (page.js, data-autosave); no page comes back.</summary>
+    public async Task<IActionResult> OnPostAutoSaveAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop is RedirectToPageResult ? new UnauthorizedResult() : stop;
+        await SaveDraftAsync(cancellationToken);
+        return new NoContentResult();
+    }
+
+    /// <summary>"Start over": the draft goes and the form opens as it was before any answer was typed.</summary>
+    public async Task<IActionResult> OnPostStartOverAsync(CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(cancellationToken) is { } stop) return stop;
+        await policies.RemoveDraftAsync(UserClaims.TenantId(User)!.Value, Code, cancellationToken);
+        return RedirectToPage(Here);
+    }
+
+    private Task SaveDraftAsync(CancellationToken cancellationToken) =>
+        policies.SaveDraftAsync(UserClaims.TenantId(User)!.Value, UserClaims.UserId(User), Code, Values,
+            AdoptedOn is { } on && on <= Today ? on : null, cancellationToken);
 
     private void BuildPreview()
     {
@@ -157,6 +213,12 @@ public class PolicyModel(PolicyData policies, BusinessData business, KeyPeopleDa
         Prefill = PolicyPrefill.For(Template, Latest, await keyPeople.GetAsync(tenantId, cancellationToken), Culture);
         // After a post the form holds what was typed: a key person answer the owner changed is no longer "from key people".
         if (HttpMethods.IsPost(Request.Method)) Prefill = Prefill.StillMatching(Values);
+        // Slice H: the pass bar shows only when this policy is the pass's next one (computed again, nothing stored).
+        if (Pass && !string.Equals(Request.Query["handler"], "AutoSave", StringComparison.OrdinalIgnoreCase))
+        {
+            var state = GuidedPass.Of(await policies.ListAsync(tenantId, cancellationToken), GuidedPass.Parse(Skip), GuidedPass.Parse(Done));
+            if (state.IsNext(Code)) PassState = state;
+        }
         return null;
     }
 }

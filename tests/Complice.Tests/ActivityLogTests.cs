@@ -363,6 +363,72 @@ public class ActivityLogTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Erasing_a_persons_details_keeps_the_journal_intact_and_is_itself_recorded()
+    {
+        var entries = await FourEntriesAsync();   // adopted; Ana's link shown and her signature; Ben's link shown
+        var ana = entries[1].EmployeeId!.Value;
+
+        Assert.Equal(2, await _proof.EraseDetailsAsync(_tenantId, ProofData.ErasureReasons.PersonRequest, employeeId: ana, actorUserId: _userId));
+
+        var after = await EntriesAsync();
+        Assert.Equal(5, after.Count);
+        Assert.All(after.Where(e => e.EmployeeId == ana && e.Action != ProofChain.ErasedAction), e =>
+        {
+            Assert.Null(e.Detail);
+            Assert.Equal(5, e.ErasedBySeq);
+        });
+        Assert.NotNull(after[3].Detail);   // Ben's entry is untouched
+        var erasure = after[4];
+        Assert.Equal((ProofChain.ErasedAction, "owner", "employee", ana, "person_request 2"),
+            (erasure.Action, erasure.ActorKind, erasure.SubjectKind, erasure.SubjectId, erasure.Detail));
+        // Checked in C# with the forms tenant.ActivityLog_EraseDetails wrote: intact, two entries erased.
+        Assert.Equal(new ProofCheck(true, 5, null, null, Erased: 2), await _proof.VerifyAsync(_tenantId));
+
+        // Nothing left to erase: no new entry. The erasure's own reason is never erased.
+        Assert.Equal(0, await _proof.EraseDetailsAsync(_tenantId, ProofData.ErasureReasons.PersonRequest, employeeId: ana, actorUserId: _userId));
+        Assert.Equal(5, (await EntriesAsync()).Count);
+
+        // The export shows which entries were erased and by which entry.
+        var log = (await new AccountData(Connections).ExportBusinessAsync(_tenantId)).Single(t => t.Name == "activity-log");
+        var columns = log.Columns.ToList();
+        var erasedBy = columns.IndexOf("ErasedBySeq");
+        Assert.Equal(["5", "5"], log.Rows.Where(r => r[erasedBy] is not null and not DBNull).Select(r => Convert.ToString(r[erasedBy])));
+
+        // A later entry chains after the erasure as usual.
+        await ShownLinkAsync(await AddAsync("Cleo"));
+        Assert.Equal(new ProofCheck(true, 6, null, null, Erased: 2), await _proof.VerifyAsync(_tenantId));
+    }
+
+    [Fact]
+    public async Task A_change_made_after_an_erasure_is_still_found()
+    {
+        var entries = await FourEntriesAsync();
+        var ana = entries[1].EmployeeId!.Value;
+        await _proof.EraseDetailsAsync(_tenantId, ProofData.ErasureReasons.PersonRequest, employeeId: ana, actorUserId: _userId);
+
+        // Another field of an erased entry is changed.
+        await TamperAsync("UPDATE tenant.ActivityLog SET OccurredUtc = DATEADD(DAY, -1, OccurredUtc) WHERE TenantId = @T AND Seq = 3", new { T = _tenantId });
+        Assert.Equal(new ProofCheck(false, 5, 2, ProofChain.Problems.Erasure), await _proof.VerifyAsync(_tenantId));
+    }
+
+    [Fact]
+    public async Task An_erasure_refuses_to_cover_an_earlier_change()
+    {
+        var entries = await FourEntriesAsync();
+        var ana = entries[1].EmployeeId!.Value;
+        await TamperAsync("UPDATE tenant.ActivityLog SET Detail = N'something else' WHERE TenantId = @T AND Seq = 2", new { T = _tenantId });
+
+        var refused = await Assert.ThrowsAsync<SqlException>(() =>
+            _proof.EraseDetailsAsync(_tenantId, ProofData.ErasureReasons.PersonRequest, employeeId: ana, actorUserId: _userId));
+        Assert.Equal(50180, refused.Number);
+        // Nothing changed: the change is still found where it was made.
+        Assert.Equal(new ProofCheck(false, 4, 2, ProofChain.Problems.Payload), await _proof.VerifyAsync(_tenantId));
+
+        var invalid = await Assert.ThrowsAsync<SqlException>(() => _proof.EraseDetailsAsync(_tenantId, "because"));
+        Assert.Equal(50181, invalid.Number);
+    }
+
+    [Fact]
     public async Task A_new_business_starts_with_an_empty_chain()
     {
         var (_, tenantId) = await BusinessAsync("fresh");

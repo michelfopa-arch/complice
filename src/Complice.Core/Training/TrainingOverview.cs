@@ -18,7 +18,10 @@ public sealed class TrainingOverview(TrainingData training, ObligationData oblig
     public async Task<TrainingSnapshot> ForTenantAsync(int tenantId, string jurisdictionCode, DateOnly today, CancellationToken cancellationToken = default)
     {
         var applicable = await obligations.ForTenantAsync(tenantId, today, cancellationToken);
-        var courses = TrainingStatus.Applicable(await training.CoursesAsync(jurisdictionCode, cancellationToken), applicable.Select(o => o.ObligationCode));
+        // Roadmap #39: the trainings the business imported always apply (they tie to no obligation).
+        var all = await training.CoursesForTenantAsync(tenantId, jurisdictionCode, cancellationToken);
+        var courses = TrainingStatus.Applicable(all, applicable.Select(o => o.ObligationCode))
+            .Concat(all.Where(c => OwnTrainings.IdOf(c.TrainingCode) is not null)).ToList();
         if (courses.Count == 0) return new TrainingSnapshot([]);
         var records = await training.RecordsAsync(tenantId, null, cancellationToken);
         var active = (await employees.ListAsync(tenantId, false, cancellationToken)).Select(e => (e.EmployeeId, e.FullName));

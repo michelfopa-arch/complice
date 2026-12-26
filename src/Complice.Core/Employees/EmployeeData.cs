@@ -108,6 +108,12 @@ public sealed record SigningPolicy
 }
 
 /// <summary>What an employee sees on the signing page: who they are, the business, and the policies (roadmap #87).</summary>
+/// <summary>
+/// Roadmap #93, slice 3: the receipt email queued with a signature, to the person's address on file (none: not sent).
+/// The receipt PDF is attached when it is sent, built from the signature.
+/// </summary>
+public sealed record SignatureReceiptEmail(string Subject, string HtmlBody, string TextBody, string? FromName, string FileName);
+
 public sealed record SigningBundle
 {
     public int TenantId { get; init; }
@@ -141,8 +147,11 @@ public sealed record SigningBundle
     public bool BusinessClosed { get; init; }
     /// <summary>In the suggested order (template order, then the business's own policies).</summary>
     public IReadOnlyList<SigningPolicy> Policies { get; init; } = [];
+    /// <summary>Roadmap #39: the business's own trainings to take, then those completed through this link.</summary>
+    public IReadOnlyList<Training.SigningTraining> Trainings { get; init; } = [];
 
     public bool IsPerPerson => LinkPolicyId is null;
+    public IReadOnlyList<Training.SigningTraining> TrainingsToTake => Trainings.Where(t => t.IsPending).ToList();
     public IReadOnlyList<SigningPolicy> Pending => Policies.Where(p => p.IsPending).ToList();
     public IReadOnlyList<SigningPolicy> SignedThroughLink => Policies.Where(p => p.SignedThroughLink).ToList();
     /// <summary>The policy of a one-policy link; null for a per-person link.</summary>
@@ -500,10 +509,13 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
         var bundle = await results.ReadSingleOrDefaultAsync<SigningBundle>();
         var policies = (await results.ReadAsync<SigningPolicy>()).AsList();
+        var trainings = (await results.ReadAsync<Training.SigningTraining>()).AsList();   // roadmap #39
         return bundle is null ? null : bundle with
         {
             TenantId = link.TenantId, EmployeeId = link.EmployeeId, LinkPolicyId = link.AdoptedPolicyId, LinkStatus = link.Status,
             IsPastExpiry = DateTime.SpecifyKind(link.ExpiresUtc, DateTimeKind.Utc) <= DateTime.UtcNow, Policies = policies,
+            // A one-policy link made before #87 deals with its policy only.
+            Trainings = link.AdoptedPolicyId is null ? trainings : [],
         };
     }
 
@@ -516,7 +528,8 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
     public async Task<SignStatus> SignAsync(
         int tenantId, string token, string typedName, string culture, string documentText, string? ipAddress, string? userAgent,
         IReadOnlyDictionary<string, string>? quizAnswers = null, int? adoptedPolicyId = null, byte[]? shownHash = null,
-        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null, byte[]? documentHash = null)
+        CancellationToken cancellationToken = default, bool? employerSignedIn = null, string? nameEntry = null, byte[]? documentHash = null,
+        SignatureReceiptEmail? receipt = null)
     {
         await using var connection = await connections.OpenForTenantAsync(tenantId, cancellationToken);
         try
@@ -536,6 +549,11 @@ public sealed class EmployeeData(SqlConnectionFactory connections)
                 ShownHash = shownHash,
                 EmployerSignedIn = employerSignedIn,
                 NameEntry = nameEntry,
+                ReceiptSubject = receipt?.Subject,
+                ReceiptHtml = receipt?.HtmlBody,
+                ReceiptText = receipt?.TextBody,
+                ReceiptFromName = receipt?.FromName,
+                ReceiptFileName = receipt?.FileName,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return result switch
             {

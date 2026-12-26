@@ -37,7 +37,8 @@ public sealed record SheetPolicy(string TemplateCode, TemplateVersion Version, A
 /// Builds the per-person "read and sign" emails (roadmap #87): one email and one link per person, listing what they
 /// have to sign (tenant.fn_PendingSignatures). The tokens stay here; only their hashes reach the database.
 /// </summary>
-public sealed class SigningRequests(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, NewHireData newHires, IStringLocalizer<SharedResource> t)
+public sealed class SigningRequests(EmployeeData employees, PolicyData policies, PolicyQuiz quiz, NewHireData newHires, IStringLocalizer<SharedResource> t,
+    Complice.Core.Training.OwnTrainingData? ownTrainings = null)
 {
     /// <summary>The policies in force, in the list's order, with their title and reading time in each language.</summary>
     public async Task<IReadOnlyDictionary<int, PolicyToRead>> PoliciesAsync(int tenantId, string jurisdictionCode, CancellationToken cancellationToken = default)
@@ -95,7 +96,11 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
         var people = (await employees.ListAsync(tenantId, cancellationToken: cancellationToken))
             .Where(e => e.Email is not null).ToDictionary(e => e.EmployeeId);
         var pending = await employees.PendingAsync(tenantId, cancellationToken);
-        if (!pending.Any(p => people.ContainsKey(p.EmployeeId))) return [];
+        // Roadmap #39: the same email lists the trainings the person has to take (not for one policy's button).
+        var trainings = onlyForPolicy is null && ownTrainings is not null
+            ? (await ownTrainings.PendingAsync(tenantId, cancellationToken)).ToLookup(p => p.EmployeeId)
+            : Enumerable.Empty<Complice.Core.Training.PendingTraining>().ToLookup(p => p.EmployeeId);
+        if (!pending.Any(p => people.ContainsKey(p.EmployeeId)) && !trainings.Any(g => people.ContainsKey(g.Key))) return [];
         var toRead = await PoliciesAsync(tenantId, jurisdictionCode, cancellationToken);
         var today = OntarioClock.Today;
         var packFor = kind == SigningEmailKind.Request
@@ -105,25 +110,39 @@ public sealed class SigningRequests(EmployeeData employees, PolicyData policies,
             : [];
 
         var requests = new List<SignatureRequest>();
-        foreach (var person in pending.GroupBy(p => p.EmployeeId))
+        var byPerson = pending.ToLookup(p => p.EmployeeId);
+        foreach (var personId in pending.Select(p => p.EmployeeId).Concat(trainings.Select(g => g.Key)).Distinct())
         {
-            if (!people.TryGetValue(person.Key, out var employee)) continue;
-            if (onlyPeople is not null && !onlyPeople.Contains(person.Key)) continue;
+            var person = byPerson[personId];
+            if (!people.TryGetValue(personId, out var employee)) continue;
+            if (onlyPeople is not null && !onlyPeople.Contains(personId)) continue;
             if (onlyForPolicy is { } only && person.All(p => p.AdoptedPolicyId != only)) continue;
             var list = person.Select(p => toRead.GetValueOrDefault(p.AdoptedPolicyId)).OfType<PolicyToRead>().OrderBy(p => p.Order).ToList();
-            if (list.Count == 0) continue;
+            var toTake = trainings[personId].ToList();
+            if (list.Count == 0 && toTake.Count == 0) continue;
 
             var language = employee.PreferredCulture;
             var token = LoginCodes.GenerateLinkToken();
-            var titles = list.Select(p => p.Title(language)).ToList();
+            var titles = list.Select(p => p.Title(language))
+                .Concat(toTake.Select(x => TrainingTitle(language, x.Title))).ToList();
+            var minutes = list.Sum(p => p.Minutes(language)) + toTake.Sum(x => x.Minutes);
             var isPack = packFor.TryGetValue(employee.EmployeeId, out var hire);
             var (subject, html, text) = isPack
                 ? NewHirePackEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName, titles, linkFor(language, token),
                     DateOnly.FromDateTime(hire!.StartedOn))
                 : SigningBundleEmail.Build(t, language, jurisdictionCode, businessName, employee.FullName,
-                    titles, list.Sum(p => p.Minutes(language)), linkFor(language, token), kind);
+                    titles, minutes, linkFor(language, token), kind, withTraining: toTake.Count > 0);
             requests.Add(new SignatureRequest(employee.EmployeeId, token, subject, html, text, isPack));
         }
         return requests;
+    }
+
+    /// <summary>"Training: Forklift safety" / « Formation : Sécurité des chariots élévateurs », as the emails list it.</summary>
+    private string TrainingTitle(string language, string title)
+    {
+        var (culture, uiCulture) = (System.Globalization.CultureInfo.CurrentCulture, System.Globalization.CultureInfo.CurrentUICulture);
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.CurrentUICulture = Cultures.ToCultureInfo(language);
+        try { return t["OwnTrainingEmailItem", title].Value; }
+        finally { (System.Globalization.CultureInfo.CurrentCulture, System.Globalization.CultureInfo.CurrentUICulture) = (culture, uiCulture); }
     }
 }

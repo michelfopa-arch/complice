@@ -120,11 +120,12 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
         data/       One CSV file per kind of record (UTF-8, comma-separated). Times are UTC.
                     business, business-answers, team, employees, policies-adopted, signatures,
                     obligation-records, training, posters, new-hire-steps, subscription, paper-signatures,
-                    subcontractors, subcontractor-documents, own-policy-drafts (PDFs uploaded and not adopted yet).
+                    subcontractors, subcontractor-documents, own-policy-drafts (PDFs uploaded and not adopted yet),
+                    own-trainings, own-training-versions, training-assignments, training-completions (your own trainings).
         policies/   The text of each policy in force, in English (-en) and French (-fr).
         files/      The proof files you uploaded (training certificates, poster photos, signed paper sheets, subcontractor documents),
-                    your own policies uploaded as PDF (adopted or still drafts) and your logo.
-                    The FileKey column of training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv, policies-adopted.csv and own-policy-drafts.csv gives each file's place here.
+                    your own policies uploaded as PDF (adopted or still drafts), your own trainings uploaded as PDF and your logo.
+                    The FileKey column of training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv, policies-adopted.csv, own-policy-drafts.csv and own-training-versions.csv gives each file's place here.
 
         ---
 
@@ -133,8 +134,8 @@ public sealed class BusinessExport(AccountData account, BusinessData business, P
         data/       Un fichier CSV par type de données (UTF-8, séparé par des virgules). Heures en UTC.
         policies/   Le texte de chaque politique en vigueur, en anglais (-en) et en français (-fr).
         files/      Les preuves téléversées (attestations de formation, photos d'affiches, feuilles signées sur papier, documents de sous-traitance),
-                    vos propres politiques téléversées en PDF (adoptées ou encore à l'état de brouillon) et votre logo.
-                    La colonne FileKey de training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv, policies-adopted.csv et own-policy-drafts.csv indique où trouver chaque fichier.
+                    vos propres politiques téléversées en PDF (adoptées ou encore à l'état de brouillon), vos propres formations téléversées en PDF et votre logo.
+                    La colonne FileKey de training.csv, posters.csv, paper-signatures.csv, subcontractor-documents.csv, policies-adopted.csv, own-policy-drafts.csv et own-training-versions.csv indique où trouver chaque fichier.
 
         """;
 }

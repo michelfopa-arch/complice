@@ -27,7 +27,14 @@ CREATE PROCEDURE [tenant].[Acknowledgment_Sign]
     @AdoptedPolicyId INT            = NULL,
     @ShownHash       BINARY(32)     = NULL,
     @EmployerSignedIn BIT           = NULL,
-    @NameEntry       VARCHAR(5)     = NULL
+    @NameEntry       VARCHAR(5)     = NULL,
+    -- Roadmap #93, slice 3: the receipt email to the person, queued with the signature when they have an address. The
+    -- receipt PDF is attached when the email is sent (EmailOutboxWorker), built from this signature: no copy is stored.
+    @ReceiptSubject  NVARCHAR(400)  = NULL,
+    @ReceiptHtml     NVARCHAR(MAX)  = NULL,
+    @ReceiptText     NVARCHAR(MAX)  = NULL,
+    @ReceiptFromName NVARCHAR(200)  = NULL,
+    @ReceiptFileName NVARCHAR(200)  = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -135,8 +142,9 @@ BEGIN
     IF @LinkPolicyId IS NOT NULL
         UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
     ELSE IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId) WHERE [EmployeeId] = @EmployeeId)
+        AND NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingTrainings](@TenantId) WHERE [EmployeeId] = @EmployeeId)   -- roadmap #39
     BEGIN
-        -- Nothing left to sign: the per-person link is used up. Counted with how many were signed through it.
+        -- Nothing left to sign or to take: the per-person link is used up. Counted with how many were signed through it.
         UPDATE [auth].[SigningToken] SET [UsedUtc] = @Now WHERE [SigningTokenId] = @SigningTokenId;
         DECLARE @SignedThrough INT =
             (SELECT COUNT(*) FROM [tenant].[Acknowledgment] WHERE [TenantId] = @TenantId AND [SigningTokenId] = @SigningTokenId);
@@ -156,6 +164,15 @@ BEGIN
     EXEC [tenant].[Activity_Record] @TenantId = @TenantId, @Action = 'policy.signed', @ActorEmployeeId = @EmployeeId,
         @SubjectKind = 'adopted_policy', @SubjectId = @AdoptedPolicyId, @EmployeeId = @EmployeeId, @Detail = @LogDetail,
         @RecordKind = 'acknowledgment', @RecordId = @AcknowledgmentId, @EmployerSignedIn = @EmployerSignedIn;
+
+    IF @ReceiptSubject IS NOT NULL
+        INSERT INTO [ops].[EmailOutbox] ([ToAddress], [Subject], [HtmlBody], [TextBody], [IsSensitive], [JurisdictionCode], [FromName],
+                                         [AttachmentFileKey], [AttachmentName], [AttachmentContentType])
+        SELECT e.[Email], @ReceiptSubject, @ReceiptHtml, @ReceiptText, 0, @JurisdictionCode, @ReceiptFromName,
+               CONCAT(N'proof-receipt/', @TenantId, N'/', @AcknowledgmentId), ISNULL(@ReceiptFileName, N'receipt.pdf'), 'application/pdf'
+        FROM [tenant].[Employee] e
+        JOIN [tenant].[Tenant] tn ON tn.[TenantId] = e.[TenantId] AND tn.[IsTest] = 0   -- the two test businesses email nobody
+        WHERE e.[TenantId] = @TenantId AND e.[EmployeeId] = @EmployeeId AND e.[Email] IS NOT NULL;
 
     COMMIT TRANSACTION;
 

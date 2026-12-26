@@ -3,6 +3,485 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-24 Pilot ads (January) read
+
+Google Ads campaign `CP-JAN27-QC-FR` (docs/marketing/ads/complice-pilot/), read by the legal checker (not a lawyer)
+then the Québec French editor. Rule: an ad says only what the pilot page or the Québec public pages say, or names a
+feature the app has.
+
+**Sources read today (2026-12-24):**
+- Assemblée nationale, https://www.assnat.qc.ca/fr/travaux-parlementaires/projets-loi/projet-loi-42-43-1.html:
+  "Projet de loi n° 42, Loi visant à prévenir et à combattre le harcèlement psychologique et la violence à caractère
+  sexuel en milieu de travail", presented 2023-11-23, adopted 2024-03-21, sanctioned 2024-03-27, L.Q. 2024, c. 4.
+- Québec.ca news release of 2024-03-21,
+  https://www.quebec.ca/nouvelles/actualites/details/adoption-de-la-loi-visant-a-prevenir-et-a-combattre-le-harcelement-psychologique-et-la-violence-a-caractere-sexuel-en-milieu-de-travail-54541:
+  "le projet de loi no 42, Loi visant à prévenir et à combattre le harcèlement psychologique et la violence à
+  caractère sexuel en milieu de travail". So the keyword "loi 42 harcèlement employeur" names the real bill number:
+  kept (keyword only, never in the ad text).
+- Our own pages (SharedResource.fr.resx): `PilotSelection` "Il y a 3 places.", `PilotEnd1`, `PilotGet1`, `PilotGet2`,
+  `PilotLimits`, `HomeTitle__QC`, `HomeDescription__QC`, `HomeLead`, `HomeGetSign`, `HomeGetPack`, `HomeGetDates`,
+  `HomeNotLawFirm`, the sample PDFs (`Sample_*`); TemplatesQuebec.sql (harassment policy, plan d'action en SST,
+  programme de prévention). campaign.md now has a table of where each feature headline is shown.
+
+**Changed:**
+- "3 places seulement" → "3 places au programme pilote"; description 2 → "… Il y a 3 places. Aucune carte." (the page
+  says "Il y a 3 places", not "seulement": no added urgency).
+- "Voyez un exemple en PDF" → "Voyez un exemple de politique" (the sample is the harassment policy).
+- Description 4 ("… Pas un avis juridique.") is now to be **pinned to position 2** in every ad (campaign.md step 10):
+  Google shows at most 2 of the 4 descriptions, so unpinned the disclaimer could be left out.
+- Language: harassment description 1 split in two sentences; "Signature sur cellulaire"; SST description 3 says
+  "certificats de formation à renouveler" as the home page does; Obligations description 3 and Logiciel description 1
+  smoothed. Keywords: "régime intérimaire cnesst" (regime ended when the prevention regulation came into force on
+  2025-10-01) → "règlement sur les mécanismes de prévention"; "santé sécurité travail pme obligations" →
+  "obligations santé sécurité travail" (word order people type).
+- Kept, each shown on the site: Sources officielles citées, Rappels avant l'échéance, Formations à renouveler, Trousse
+  d'accueil du personnel, Modèles à remplir, Le fil de vos obligations RH. No ad promises compliance; check-ads.js passes.
+
+**Open:**
+- The pin of description 4 is a manual click in Google Ads Editor (not in the CSV): check it on the owner's
+  screenshot after posting.
+- "Formations à renouveler" alone could be read as Complice selling training; it means reminders of training
+  certificates (home page). Watch the Search terms report; the "formation gratuite", "formation en ligne", "cours"
+  negatives stay.
+- Keyword "signature politiques employés" is not gender-neutral; kept because it is what people type (never in ad
+  text).
+- "Pas un avis juridique" vs the site's "pas des conseils juridiques": same meaning; left as is.
+
+## 2026-12-24 Does ESA s. 15 (7.1) bind employers under 25? Not settled by the texts; guide states both
+
+**Texts read today (2026-12-24)**, e-Laws data service behind ontario.ca/laws
+(`/laws/api/v2/legislation/{en|fr}/doc-search/{statute/00e41|regulation/r24476}`; the pages themselves are script-rendered):
+- ESA 2000, current version from 2026-12-10 (e-Laws updated 2026-12-18), EN and FR. s. 15 (7.1): "An employer shall
+  retain or arrange for some other person to retain copies of every publicly advertised job posting within the meaning
+  of Part III.1 and any associated application form for three years after access to the posting by the general public
+  is removed." (FR « chaque annonce publique de poste au sens de la partie III.1 et des formulaires de candidature
+  afférents »). s. 15 (7.1.1): "copies of all prescribed information provided under section 8.6 for three years"
+  (FR « fournis en application de l'article 8.6 »). s. 8.1 defines the Part III.1 terms "In this Part, and for the
+  purposes of Part XXI ... Part XXVII"; "publicly advertised job posting" "has the meaning set out in the regulations".
+- O. Reg. 476/24 (source version, filed 2024-11-29, no amendment shown), EN and FR. s. 1: "Part III.1 of the Act does
+  not apply to an employer that employs fewer than 25 employees on the day the publicly advertised job posting is
+  posted." (FR « La partie III.1 de la Loi ne s'applique pas aux employeurs qui emploient moins de 25 employés »). s. 2
+  (1) defines "publicly advertised job posting" "For the purposes of section 8.1 of the Act". No mention of s. 15.
+- ontario.ca guide, chapter "Requirements related to publicly advertised job postings" (updated 2026-02-24),
+  https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job:
+  under "When the requirements do not apply": "The requirements for publicly advertised job postings do not apply to an
+  employer that employs fewer than 25 employees on the day the publicly advertised job posting is posted." The same
+  chapter has a "Record-keeping requirements" section ("Employers must retain ... a copy of every publicly advertised
+  job posting ... for 3 years") that names no size threshold. The "Record keeping" chapter (updated 2026-02-05) lists
+  the same retention, also without a threshold. The French guide was not read.
+
+**Finding:** neither the Act, the regulation nor the guide says in words whether s. 15 (7.1) or (7.1.1) applies to an
+employer under 25. The guide places record keeping in the chapter whose exemption covers "the requirements for
+publicly advertised job postings", but does not say the exemption covers it. Not settled; we do not answer it.
+
+**What changed** (ontario-job-posting-rules, EN and FR, updated 2026-12-24): the retention note now quotes "within the
+meaning of Part III.1" (« au sens de la partie III.1 ») and "provided under section 8.6" (« en application de
+l'article 8.6 »), says O. Reg. 476/24 s. 1 exempts employers under 25 from Part III.1 and does not name s. 15, and
+points the reader to s. 15 and the record-keeping part of the ontario.ca job postings guide. It does not say whether
+s. 15 binds them. New test `Retention_note_quotes_section_15_and_does_not_say_whether_it_binds_employers_under_25`.
+pay-ranges-in-job-postings has no retention text: unchanged. **From memory:** nothing. **Open (low):** re-read if the
+ministry's guide or a regulation states the answer (law watch covers both); the French ontario.ca guide chapter.
+
+## 2026-12-24 Pilot source label in the privacy policy (roadmap #122)
+
+The pilot application now keeps the label of the link followed (for example `gads-jan`), never about the person,
+no cookie. Privacy policy, "Pilot program application" item, EN and FR: added "when the link you followed carries
+one, the label of the channel it came from (for example the name of an ad campaign; it says nothing about you)" and
+its purpose "only to count which channels bring applications". Nothing from memory. For the checker: confirm the
+wording is enough under Law 25 s. 8 (information at collection) and PIPEDA principle 4.2; no source re-read today.
+
+## 2026-12-23 Ontario job posting guides corrected (the four items of the #121 entry below)
+
+**Texts read today (2026-12-23)** through the e-Laws data service behind ontario.ca/laws (doc-search, EN and FR):
+- ESA 2000, current version from 2026-12-10, https://www.ontario.ca/laws/statute/00e41 (FR
+  https://www.ontario.ca/fr/lois/loi/00e41): s. 8.2 (1) to (3) and its note "On a day to be named by proclamation of
+  the Lieutenant Governor, section 8.2 of the Act is repealed. (See: 2024, c. 3, Sched. 2, s. 2 (2))", amendment table
+  "2024, c. 3, Sched. 2, s. 2 (2) - not in force" (FR: « Le jour que le lieutenant-gouverneur fixe par proclamation,
+  l'article 8.2 de la Loi est abrogé »); s. 15 (7.1) (copies of every publicly advertised job posting "within the
+  meaning of Part III.1" and any associated application form, three years after public access is removed) and
+  (7.1.1) (information provided under s. 8.6, three years); s. 141 (2.0.3.8), which ties the "Working for Workers
+  Four Act, 2024" to 2024, c. 3.
+- O. Reg. 476/24, https://www.ontario.ca/laws/regulation/r24476 (EN and FR): s. 1 "Part III.1 of the Act does not
+  apply to an employer that employs fewer than 25 employees on the day the publicly advertised job posting is posted";
+  s. 6 (2) and (3) name the "Working for Workers Four Act, 2024" and the "Working for Workers Five Act, 2024" (FR
+  « Loi de 2024 visant à œuvrer pour les travailleurs, quatre » and « cinq »).
+
+**What changed** (guides ontario-job-posting-rules and pay-ranges-in-job-postings, EN and FR, updated 2026-12-23):
+1. pay-ranges: the step "Use the same pay information wherever the same posting appears" (FR « Donnez la même
+   information salariale partout où la même offre paraît. ») is removed: no source in the Act, the regulation or the
+   ontario.ca guide.
+2. ontario-job-posting-rules: "Under 25, these rules do not apply" now reads "Under 25, the job posting rules of Part
+   III.1 of the Employment Standards Act do not apply (O. Reg. 476/24, s. 1)". The retention sentence is a separate
+   note saying it is in s. 15 (7.1) and (7.1.1), not Part III.1, and to read s. 15 for whom it covers. **The guide does
+   not say whether s. 15 (7.1) binds an employer under 25: still open for the checker** (reg. s. 1 names Part III.1;
+   s. 15 (7.1) refers to a posting "within the meaning of Part III.1").
+3. pay-ranges: new note that the pay rule is in s. 8.2 and that its repeal on a day to be named by proclamation has
+   been passed but is not in force (S.O. 2024, c. 3, Sched. 2, s. 2 (2)). The other three guides did not cite s. 8.2.
+4. No guide named an amending Act ("Working for Workers Act, 2024" appeared only in the #121 brief); nothing to change.
+   A test now refuses that name and any "Loi de 2024 visant à œuvrer pour les travailleurs" without "quatre" or "cinq".
+The ESA is added as a source on both guides. Tests: tests/Complice.Tests/JobPostingGuideLawTests.cs.
+
+**From memory:** nothing. Not verified from the official text: that c. 19 is the Five Act (the ESA notes cite
+"2024, c. 19, Sched. 2, s. 1" for s. 8.5 and 8.6, and reg. s. 6 (3) ties s. 8.6's start to Sched. 2, s. 1 of the Five
+Act; the Five Act's own title page was not opened); the guides do not cite chapter 19. Not changed: the builder's
+"JobPostApplies_No" text ("these rules do not apply to your postings (O. Reg. 476/24, s. 1)") in
+src/Complice.Web/Resources/SharedResource.resx, outside the guides. Status: items 1, 3, 4 closed; item 2 reworded,
+the question whether s. 15 (7.1) applies under 25 stays open, low.
+
+## 2026-12-22 Done: part 1 (A1 to A5, B) and part 2 item 2 applied; Law 25 backup retention shortened
+
+Developer, same day. Nothing below came from memory except where said; the checker re-reads the items marked **Re-read**.
+
+- **A1 limits notice**: new key `QuizResultLimits` (the checker's EN and FR text, word for word) right under the count in
+  _WhichRulesResult.cshtml, so it shows on the page (both sites, both languages), before the trial offer, and in the
+  emailed result. Sector and union: the smaller fix, the questions' "Why we ask" now says what the list leaves out
+  (ReferenceData.sql): QC sector "Complice does not list them yet: check the rules of your sector with the CNESST";
+  ON sector "Complice lists only a few of them, such as working at heights training in construction: check the rules of
+  your sector with the Ministry of Labour"; union (both) "Complice does not take collective agreements into account:
+  check yours". **Re-read** the three texts (FR in the same file).
+- **A2 summaries in the third person**: every summary that ordered the reader (12 QC rows checked, 8 rewritten; 23 ON
+  rows, 22 rewritten, EN and FR) now states the rule: "The Act requires…", "The regulation requires…" (first aid in
+  both provinces, ON awareness training), "The accessibility rules require…" (AODA), « La loi exige… ». Changed in place
+  (the seed MERGE), no new row: the checker said the meaning does not change, and a new version would mark every
+  business's rule as changed. **Re-read** all summaries in ObligationsQuebec.sql and ObligationsOntario.sql, especially
+  the subject chosen ("the Act" vs "the regulation"): taken from each row's first source, not re-read today.
+- **A3 threshold**: the "why" line adds "the rule's threshold: {0}" / « seuil de la règle : {0} » for every rule counted by
+  headcount (resx `ObligationThreshold_{code}`, `__QC` for Québec), else "check the exact threshold in the source".
+  Thresholds copied from the existing summaries (QC per establishment for the prevention program, action plan,
+  committee and liaison officer; ON "regularly employed", "on January 1", "on the day the job is posted"). **Re-read**
+  the 17 texts; the ON AODA one says "in the province" (the test bans "Ontario" in a text the Québec site could show).
+- **A4, A5**: `QuizTitle` "Which workplace rules may apply to my business?" / « Quelles règles du travail peuvent
+  s'appliquer à mon entreprise? » (URL unchanged); also "may apply" in `PublicRulesCta`, `ToolsDescription(__QC)`,
+  `SnBlurb(__QC)`, `AccWhat1(__QC)`, `AccShareText`. Offer: the checker's text.
+- **B**: `HomeLead` "policy templates you complete with your own answers … Keep track of the HR rules that may apply to
+  your business"; `PrBetterComplice`; "obligations list" → "list of rules that may apply" in `PrFree`, `UgBillingNote2`,
+  `BillingTrialHint`, `BillingFreeHint`; `UgDashboardStep4`, `UgDashboardShot2`; `GuideGroup_policies`. Not changed:
+  `HomeTitle`/`HomeDescription` (search titles, still "keep track of your HR obligations") and the accountant invitations
+  (`…HR obligations`): **decide** whether they need it too.
+- **Privacy policy, 2026-12-22**: §3 now "show the rules that **may** apply to your business" (EN and FR). `LegalInfo.Updated`
+  was not moved (wording only, as for the 2026-12-20 and 12-21 privacy changes), so no one is asked to accept again.
+- **Part 2 item 2, Charter s. 57**: Stripe customers of the Québec site get French invoices and receipts
+  (`preferred_locales` fr-CA) whatever the page language; an existing Québec customer is switched to French before it
+  pays again (Core/Billing `InvoiceLanguage`, StripeBilling.cs). The Checkout page itself still follows the page
+  language. Not tried against Stripe (no test mode run): **check** one Québec test invoice at the first test payment.
+- **Law 25 backups (Director decision 2026-12-22, part 2 item 3)**: long-term database copies weekly for 5 weeks and
+  monthly for 3 months, no yearly copy (azure-provision.ps1 `--monthly-retention P3M --yearly-retention PT0S`;
+  point-in-time 7 days unchanged). Privacy §retention "up to 3 months", retention and security policies changed to
+  match (EN and FR). The live Azure setting is applied by the Director (not run here). `PT0S` as "no yearly copy" is
+  from memory of the Azure CLI: **check** with `az sql db ltr-policy show` after it is applied.
+
+## 2026-12-22 Does Complice practise law? Part 1: the reserved acts, the public tool first
+
+Legal checker (not a lawyer, no legal opinion). Builds on "Question 1" of 2026-12-15 (section "For the reviewing
+professional") and the standing rule of #94; does not repeat them. All texts below were read on **2026-12-22**.
+
+**Texts read today**
+- Québec, *Loi sur le Barreau* (B-1), LégisQuébec, version "à jour au 15 octobre 2026": s. 128(1) reserves, "exécutés
+  pour le compte d'autrui", "a) donner des consultations et avis d'ordre juridique" and (b) court documents, (c) documents
+  on a legal person's constitution; s. 133: illegal practice includes a non-member who "c) agit de manière à donner lieu
+  de croire qu'elle est autorisée à remplir les fonctions d'avocat"; s. 134: presumed illegal practice when sharing a
+  lawyer's fees. https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1
+- Québec, *Loi sur le notariat* (N-3), same version date: s. 15 "nul autre qu'un notaire ne peut, pour le compte
+  d'autrui: [...] 5° donner des avis ou des consultations d'ordre juridique". https://www.legisquebec.gouv.qc.ca/fr/document/lc/N-3
+- Ontario, *Law Society Act* (R.S.O. 1990, c. L.8), e-Laws version from 2024-12-04 (read through the e-Laws data
+  service behind https://www.ontario.ca/laws/statute/90l08): s. 1(5) "application of legal principles and legal judgment
+  with regard to the circumstances or objectives of a person"; s. 1(6) para. 1 "Gives a person advice with respect to the
+  legal interests, rights or responsibilities of the person", para. 2 vi "Selects, drafts, completes or revises, on behalf
+  of a person, [...] a document that affects the legal interests, rights or responsibilities of a person"; s. 1(8) para. 3
+  (a person acting on their own behalf is deemed not to provide legal services); s. 26.1(1) and (2) (no practice and no
+  holding out); s. 26.2(1) fines up to $25,000, then $50,000.
+- Guidance: no Barreau du Québec or Law Society of Ontario page on legal information vs. advice was read. The only
+  official text found and read is Justice Canada's research appendix "Canadian Regulatory Frameworks: Jurisdiction by
+  Jurisdiction" (modified 2022-08-15; a research report, not guidance): "it is generally accepted, in Ontario and across
+  Canada, that the provision of only legal information does not constitute an activity falling into the categories of the
+  practice of law or the provision of legal services." https://justice.gc.ca/eng/rp-pr/jr/ecjh-eamjc/appendix-annexe.html
+
+**What the texts point to.** The line is "pour le compte d'autrui" and "with regard to the circumstances of a person":
+general rules with their source, which the owner applies to their own business, stay information; telling one business
+what applies *to it* or what it should do, or completing its document for it, is the side to stay off. The live tool
+already says "may" everywhere; the gaps are what it leaves unsaid.
+
+### A. The public tool "Which rules apply" (checked first, live)
+
+Tried live on 2026-12-22: complicequebec.ca FR (1 to 5, retail), complicequebec.ca EN (25 to 49, construction, payroll
+over $2 million), compliceontario.ca EN (6 to 9, office), compliceontario.ca FR (25 to 49, construction, AI in hiring).
+Code: src/Complice.Web/Pages/Tools/WhichRules.cshtml, WhichRules.cshtml.cs, _WhichRulesResult.cshtml,
+Pages/Shared/_ObligationWhy.cshtml; texts in Resources/SharedResource(.fr).resx; summaries in
+src/Complice.Database/Seed/Obligations{Quebec,Ontario}.sql.
+
+Already right (keep): every result says "may apply" (`QuizResultCount`, resx line 1555); each item says why it is listed
+and links its official source (#94); no "you must" written by Complice in the interface; no recommendation, no ranking,
+no "you comply"; answers not stored; outside the province, no list (`QuizOutsideProvince`); the emailed result carries
+the disclaimer (Tools/ToolResultEmailer.cs:101 and 114); the footer says not a law firm, no guarantee, ask a lawyer
+(`Disclaimer`, line 28).
+
+**Must change before launch**
+1. **Say what the list is not, next to the list.** Today the only caveat is `PublicDisclaimer` (resx 1504), small and
+   grey, *after* the trial offer (WhichRules.cshtml:29). It never says the list is incomplete, yet the tool asks about the
+   sector and a union and then shows nothing sector- or union-specific (seen live: QC construction 25 to 49 shows no
+   construction rule; "unionized" changes nothing). A business can read the list as "this is everything that applies to
+   me": a verdict on its situation. Add a new key `QuizResultLimits` right under the count, inside
+   _WhichRulesResult.cshtml (line 14) so the email gets it too:
+   - EN: "This list is general information, built only from your answers and from the rules Complice presents. It is not
+     a review of your business and it is not complete: other rules may apply, for example those of your sector or of a
+     collective agreement. A rule that is not listed may still apply to you. Read each rule's official source; for your own
+     situation, ask a lawyer or the government body named in the source."
+   - FR: « Cette liste est de l'information générale, établie seulement à partir de vos réponses et des règles que
+     Complice présente. Ce n'est pas une analyse de votre entreprise et elle n'est pas complète : d'autres règles peuvent
+     s'appliquer, par exemple celles de votre secteur ou d'une convention collective. Une règle absente de la liste peut
+     quand même s'appliquer à vous. Lisez la source officielle de chaque règle; pour votre situation, consultez une avocate
+     ou un avocat, ou l'organisme public nommé dans la source. »
+
+**Should change**
+2. **Summaries written as orders to this business.** Under "may apply to your business", second-person imperatives read
+   as instructions to the reader, e.g. ObligationsQuebec.sql:24-25 "have a written action plan" / « ayez un plan d'action
+   écrit »; :39-40 "set up a health and safety committee" / « formez un comité »; :44-45 « Fournissez [...] Ayez »; :49-50
+   « Inscrivez-vous à la CNESST »; ObligationsOntario.sql:27-28 "write a health and safety policy" / « rédigez »;
+   :37-38 "Have a workplace violence policy" / « Ayez ». Rewrite as what the rule says, in the third person, same meaning
+   (no new row needed: the meaning does not change). Pattern, QC action plan:
+   - EN: "The Act requires an establishment with 19 workers or fewer to have a written action plan that identifies the
+     risks [...]. The employer has 1 year from the time the obligation applies, unless [...]."
+   - FR: « La loi exige qu'un établissement de 19 travailleuses et travailleurs ou moins ait un plan d'action écrit qui
+     identifie les risques [...]. L'employeur dispose d'un an à compter du moment où l'obligation s'applique, sauf [...]. »
+   Same pattern for every summary that starts with an imperative (about 20 rows; the harassment, francization, French at
+   work and personal information rows already state the rule).
+3. **The "why" line applies a threshold for the reader.** "Why it is listed: you answered “25 to 49” to “How many people
+   work for your business in Québec?”" (`ObligationWhyAnswer`, _ObligationWhy.cshtml:13) is shown for rules counted per
+   *establishment* (QC prevention program, committee) or per *workers regularly employed* (ON). Add the rule's own
+   threshold so the reader checks it: EN "you answered “{0}” to “{1}”; the rule's threshold: {2}" / FR « vous avez
+   répondu « {0} » à « {1} »; seuil de la règle : {2} » (needs the condition as text; effort M). Until then, append
+   EN "check the exact threshold in the source" / FR « vérifiez le seuil exact dans la source ».
+4. **Title promises a verdict.** `QuizTitle` (resx 1537) "Which workplace rules apply to my business?" / « Quelles
+   règles du travail s'appliquent à mon entreprise? » → EN "Which workplace rules may apply to my business?" / FR
+   « Quelles règles du travail peuvent s'appliquer à mon entreprise? ». Keep "apply" in `QuizDescription` for search if
+   wanted; it already says "may".
+5. **Offer under the result.** `QuizCtaTitle`/`QuizCtaText` (resx 1561, 1564) "Turn this list into a plan [...] each
+   rule becomes a task you can check off" suggests the list is the business's plan. EN "Keep track of these rules in
+   Complice" / "Official models and templates you choose and adapt, staff signatures, reminders before each review and a
+   proof binder ready to print." FR « Suivez ces règles dans Complice » / « Des modèles officiels et des modèles à
+   choisir et à adapter, la signature du personnel, des rappels avant chaque révision et un cahier de preuves prêt à
+   imprimer. »
+
+### B. The rest of the product
+
+| Feature or wording | Verdict | Change |
+|---|---|---|
+| Templates and adoption (form per policy, `TemplateNotice` resx 403 "Model to review and adapt", owner clicks Adopt on each, guided pass) | Fine: the owner completes and adopts their own document (Ontario s. 1(8) para. 3) | Keep the #94 rule: never adopt, select or prefill a *choice* for the owner |
+| Marketing "policies filled in from your answers": `HomeLead` (resx 6999) "your policies filled in from your answers" / « vos politiques remplies à partir de vos réponses »; `PrBetterComplice` (5787) "adopt policies filled in from your answers" | Should: reads as Complice completing the document "on behalf of" the business (s. 1(6) para. 2 vi) | EN "policy templates you complete with your own answers" / FR « des modèles de politique que vous remplissez avec vos propres réponses » |
+| "Your obligations" as fact: `HomeLead` "Keep track of your HR obligations" / « Gardez le fil de vos obligations RH »; `PrFree` "keeps your obligations list"; `UgDashboardStep4`, `UgDashboardShot2` (6225, 6252) "the list of obligations for your business" | Should | EN "the rules that may apply to your business" / FR « les règles qui peuvent s'appliquer à votre entreprise » |
+| Privacy policy purpose: _PrivacyEn.cshtml:53 "show the rules that apply to your business"; _PrivacyFr.cshtml:53 « afficher les règles qui s'appliquent à votre entreprise » (a contract document) | Should | "show the rules that may apply to your business" / « afficher les règles qui peuvent s'appliquer à votre entreprise » |
+| `GuideGroup_policies` (2878) "Required policies, posters and training" / « Politiques, affiches et formation obligatoires » | Should, low | "Policies, posters and training the law requires of some employers" / « Politiques, affiches et formations que la loi exige de certains employeurs » |
+| Harassment complaint kit: blank forms, the employer ticks "founded / partly founded / not founded" itself (_ComplaintForm*.cshtml) | Fine | Never prefill or suggest a conclusion |
+| Support: AI drafts only, a person sends; prompt forbids advice (Core/Support/SupportPrompts.cs:68) | Fine | Should: when support starts (pilots), a written rule for the person answering: point to the rule and its source, never "in your case you must / you need not" |
+| Holding out (B-1 s. 133 c, LSA s. 26.1(2)): "not a law firm" in the footer and terms; lawyer referral link takes no fee (_LawyerLink.cshtml) | Fine | Never take a fee or share revenue with a lawyer for referrals (B-1 s. 134) |
+| Guides | Fine (each checked against its source in earlier entries) | none |
+
+### C. Options beyond wording (risk reduced vs. effort)
+
+1. **Limits box with every result** (item A1): high reduction, low effort. **Pick.**
+2. **The owner confirms each criterion.** Each listed rule shows its condition and source ("from 20 workers in an
+   establishment") with "This applies to my business / Not sure / Does not apply", and only confirmed rules move to the
+   dashboard. The owner applies the law to their own situation (s. 1(8) para. 3); Complice only shows the rule. High
+   reduction, effort M (dashboard and quiz). **Pick, after A1 to A3.**
+3. **Government model first.** Where an official model exists (docs/legal/government-models-2026-12-16.md), show it
+   first and present our template as that model with the owner's answers in it, with a link to the original. Medium to
+   high reduction for Ontario (s. 1(6) para. 2 vi), effort M. **Pick for the Ontario policies.**
+4. **Stop prefilling from key people** (owner types each field): low extra reduction (it is the owner's own data,
+   placed mechanically), real loss of ease. Do not pick.
+5. **Rename.** "Complice" (an accomplice or partner) suggests no lawyer or expert; no rename needed. Keep the retired
+   words of #94 and the HomeMessageTests ban ("compliance", "conforme", "guarantee") in claims; drop "your obligations"
+   as fact (table above). Low effort.
+6. **Status "Done" / « Fait » on an obligation** can read as "compliant": optional "Marked done by you" / « Marqué fait
+   par vous ». Low reduction, low effort.
+
+**Could not verify:** any Barreau du Québec or Law Society of Ontario guidance (the Barreau's guide on generative AI,
+https://cms.barreau.qc.ca/media/evwoin2s/guide-intelligence-artificielle-generative-personnes-seules-cour.pdf, returned a
+web page instead of the PDF; no LSO page found); case law on online legal tools (not searched); whether a regulator
+would see a rules engine applying thresholds to answers as "legal judgment": no text answers it, which is why A1 to A3
+and option 2 put the judgment back with the owner.
+
+## 2026-12-22 Rules that apply to Complice itself (part 2)
+
+Same checker, same day; read 2026-12-22 unless said. Complice as a business selling to businesses in Québec and Ontario.
+
+**Must**
+1. **Law 25, written records Complice does not have yet** (CQLR c. P-39.1, LégisQuébec "à jour au 15 octobre 2026",
+   https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1). s. 3.2: governance policies, including roles, retention and
+   destruction and "un processus de traitement des plaintes", "approuvées par le responsable"; s. 3.3: a privacy impact
+   assessment of "tout projet [...] de développement [...] de système d'information" handling personal information;
+   s. 17: before communicating outside Québec, an assessment, and "Elle doit faire l'objet d'une entente écrite"; s. 3.8:
+   "tenir un registre des incidents de confidentialité". The site already says so: _PrivacyFr.cshtml:60 « nous évaluons
+   s'ils y bénéficieront d'une protection adéquate » (Azure Toronto, Stripe in the United States, line 68) and
+   _SecurityFr.cshtml:78 « Nous suivons ces règles ». No such assessment, register or approved governance document was
+   found in the repository or docs/private. Write them (short, in docs/private): our own incident register, a one-page
+   assessment for the app (s. 3.3) and for Toronto and Stripe (s. 17) naming the written agreements relied on (the
+   Microsoft and Stripe data processing terms: not read), and the governance note approved by the person in charge (the
+   owner, s. 3.1). Until then the two sentences claim more than we can show.
+
+**Should**
+2. **Charter of the French language s. 57** (C-11, same version date): "Les factures, les reçus [...] sont rédigés en
+   français. Nul ne peut transmettre un tel document dans une autre langue que le français lorsque sa version française
+   n'est pas accessible [...]". Stripe invoices follow the page language (src/Complice.Web/Billing/StripeBilling.cs:333
+   and 346 `PreferredLocales`), so a Québec customer who pays from the English page gets English-only invoices. On the
+   Québec site, always "fr-CA".
+3. **Retention** (Law 25 s. 23: destroy or anonymize "lorsque les fins [...] sont accomplies"; PIPEDA Principle 5, OPC
+   page "PIPEDA fair information principles", modified 2025-05-29,
+   https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/:
+   "must only be kept as long as required"): backups "jusqu'à 7 ans" (_PrivacyFr.cshtml:85) need a written reason in
+   the s. 3.3 assessment, or a shorter period.
+
+**Fine**
+- Law 25 s. 3.1 (title and contact of the person in charge published): Privacy §1 (_PrivacyFr.cshtml:9-12), provided
+  the privacy address is set in production (else the page shows "to be completed"). s. 8.2 (published privacy policy in
+  plain terms): yes.
+- **Law 25 s. 12.1 (decision "fondée exclusivement sur un traitement automatisé")**: not triggered. The rules check
+  decides nothing about a person (it shows general rules from business answers); the support AI only drafts, "Nothing is
+  sent without you" (Core/Support/SupportAgent.cs:276), and person-only topics get an acknowledgement. The AI use is
+  disclosed (_PrivacyFr.cshtml:63). Keep a person between the AI and any reply.
+- **AI disclosure**: Ontario ESA (2000, c. 41, e-Laws version from 2026-12-10) s. 8.4(1) binds "Every employer who
+  advertises a publicly advertised job posting and who uses artificial intelligence to screen, assess or select
+  applicants". Complice posts no jobs and uses no AI on applicants (its job posting checker is rule-based), so it does
+  not apply to us; our ON rule `ai_disclosure` covers customers. No Québec or Ontario text read today requires saying
+  that texts were drafted with AI.
+- Charter s. 52 and 52.1 (public documents and software in French, other languages only if the French is at least as
+  available), s. 50.2 (serve business customers in French): the French site and app are complete. s. 55 (adhesion
+  contract French first): done in #94; the folded English version is still open in the 2026-12-15 list.
+- CASL: CRTC regulations SOR/2012-36 s. 2(1), Canada Gazette Part II 2012-03-28 (re-read today): a commercial message
+  needs the sender's "mailing address, and either a telephone number [...], an email address or a web address".
+  LegalInfo.cs:14 shows "never an address" on pages, and since 2026-12-19 the newsletter, "Email me this result" offers
+  and the trial's purchase invitation stay off until `Newsletter:MailingAddress` is set. Keep that gate. Act and
+  consolidated regulations not re-read (Justice Laws and CRTC: HTTP 403).
+- Consumer law does not apply to our customers: Québec CPA (P-40.1) s. 1 e) "consommateur": "une personne physique,
+  sauf un commerçant qui se procure un bien ou un service pour les fins de son commerce"; Ontario CPA 2002 (e-Laws
+  version from 2025-12-11) s. 1 "consumer [...] does not include a person who is acting for business purposes". So their
+  automatic renewal and cancellation rules do not apply; the terms (_TermsEn.cshtml:16, business use only) and the 30-day
+  price notice already fit. The Civil Code adhesion rules do apply to business customers (art. 1379 contract of adhesion,
+  1435 external clause void unless "expressément portée à la connaissance", 1436 illegible clause, 1437 abusive clause):
+  no new finding; the liability cap question of 2026-12-15 (item 3) stays open.
+- AODA, O. Reg. 191/11 (e-Laws version from 2026-03-30): "small organization" means "at least one but fewer than 50
+  employees in Ontario"; Complice has no employee in Ontario, so it is not an obligated organization; the website rule
+  (s. 14(4)) covers large organizations only.
+- **Sales taxes (for the owner, information only):** QST Act (T-0.1, "à jour au 15 octobre 2026") s. 294: a person is a
+  small supplier for a calendar quarter if taxable supplies by the person and its associates over the four preceding
+  quarters do not exceed $30,000. The GST/HST rule (Excise Tax Act s. 148) was **not read** (Justice Laws 403;
+  Revenu Québec pages 403/410): check it with the accountant before the first revenue.
+
+**Could not verify today:** PIPEDA's own text, CASL's consolidated text, Excise Tax Act s. 148 (Justice Laws refused);
+the CRTC and Revenu Québec pages; the Microsoft and Stripe data processing terms; whether the company's registered
+details are set in production.
+
+## 2026-12-22 Ontario job posting builder (#121): sections read, what the checker must re-read
+
+New page /app/jobpostings (Ontario businesses only; a Québec business gets a 404): the owner types a title, duties,
+optional qualifications, pay (fixed or a range, per hour, month or year, hours a week for hourly pay), "existing
+vacancy" yes or no, "AI used" yes or no, and the employee count; the page lists the items the rules name, each with its
+section, says whether the text includes it, warns when a range is wider than $50,000 a year or an answer is missing,
+and writes the posting in English and French (copy, PDF). It never says a posting complies ("This list is not a
+statement that the posting complies"); the notice "Information and a tool, not legal advice; no guarantee of
+compliance" is on the page and in the PDF footer. Code: src/Complice.Core/Hiring/JobPostingBuilder.cs.
+
+**Texts read today (2026-12-22)** through the e-Laws data service behind ontario.ca/laws (the pages need JavaScript):
+- ESA 2000 (S.O. 2000, c. 41), current version from **2026-12-10**: Part III.1 ss. 8.1 (definitions; "employer"
+  includes a prospective employer), 8.2 (expected compensation or range; (2) prescribed exception; (3) prescribed range
+  limits), 8.3 (no requirement related to Canadian experience "in the posting or in any associated application form"),
+  8.4 (statement when AI is used "to screen, assess or select applicants for the position"), 8.5 (statement "whether
+  the posting is for an existing vacancy or not"), 8.6 (tell interviewed applicants), 8.7 (job posting platforms, not
+  shown: it binds platform operators); s. 15 (7.1) (keep each posting and its application form 3 years after it is
+  removed) and (7.1.1) (keep what was told under s. 8.6 for 3 years). All in force 2026-01-01 (2024, c. 3, Sched. 2;
+  2024, c. 19, Sched. 2; 2025, c. 13, Sched. 2). https://www.ontario.ca/laws/statute/00e41
+- O. Reg. 476/24 "Rules and exemptions re job postings" (only version, source law, filed 2024-11-29): s. 1 (Part III.1
+  does not apply under 25 employees on the posting day); s. 2 (1) (definitions of artificial intelligence and publicly
+  advertised job posting, with its four exclusions), 2 (2) ("compensation" means wages; "interview"); s. 3 (no pay
+  required above the equivalent of $200,000 a year, or a range ending above it); s. 4 (a range "shall not exceed an
+  amount equivalent to $50,000 annually"); s. 5 (45 days after the last interview; whether a hiring decision was made;
+  in person, in writing or using technology). https://www.ontario.ca/laws/regulation/r24476
+- ontario.ca "Your guide to the ESA: publicly advertised job postings" (updated 2026-02-24): every employee counts once,
+  part-time and casual included; "existing vacancy" means "a position that is imminently available for a qualified
+  candidate to fill"; the $85,000 to $135,000 and $85,000 to $140,000 examples; AI used by a recruiting firm counts.
+
+**Guides vs. the law (Complice's guides ontario-job-posting-rules, pay-ranges-in-job-postings, ai-in-hiring-disclosure,
+canadian-experience-in-job-postings):** they match the sections above on the 25 threshold, the $50,000 and $200,000
+figures, the four statements and the 45 days. To re-read: (1) pay-ranges "Use the same pay information wherever the
+same posting appears" has no source in the Act, the regulation or the ontario.ca page read today; (2) the guides say
+"Under 25, these rules do not apply": true for Part III.1 (reg. s. 1), but the 3-year retention is in s. 15 (7.1),
+outside Part III.1, and reg. s. 1 does not name it; whether it still binds an employer under 25 is open (the builder
+lists it as "to do after posting" for everyone without saying it applies under 25); (3) the ESA notes that s. 8.2 "is
+repealed" on a day to be named by proclamation (2024, c. 3, Sched. 2, s. 2 (2), not in force): watch it (law watch);
+(4) the brief named the "Working for Workers Act, 2024"; the amending Acts are the Working for Workers Four Act, 2024
+(c. 3) and Five Act, 2024 (c. 19), as the regulation's s. 6 says. No guide was changed.
+
+**For the checker to re-read:** (a) the hourly conversion: the regulation sets no method; the builder compares an
+hourly range at the hours a week the owner types (40 if empty) × 52 and says so on the page; (b) the statements the
+builder writes: "This posting is for an existing vacancy." / "This posting is not for an existing vacancy." / "We use
+artificial intelligence to screen, assess or select applicants for this position." and the French "Cette offre vise
+(ne vise pas) un poste vacant existant." / "Nous utilisons l'intelligence artificielle pour trier, évaluer ou choisir
+les candidatures à ce poste."; (c) the French section titles of the ESA ("Loi de 2000 sur les normes d'emploi") were
+not opened in French today; (d) the Canadian experience check reuses the public checker's word list on the owner's own
+text, a warning only. Status: open, low.
+
+## 2026-12-21 Training the owner imports (#39, phase 1); who is responsible for the content, what the proof says
+
+New (docs/design/imported-training-2026-12-16.md): the owner adds their own training (a PDF or a video link, up to 5
+questions they write, an optional validity); staff take it through their personal link and confirm with their typed
+name. Complice writes no training content and ties these trainings to no obligation: the app never says a training
+meets a legal requirement. Wording for the checker: (1) on the form, "You choose this content and are responsible forit. Complice does not review it and does not say whether it meets a legal requirement." (EN and FR,
+`OwnTrainingResponsibility`); (2) on the person's page, "Your name, the date and time, when you opened the training and
+your quiz answers are kept as proof for {business}. The content was chosen by {business}; Complice does not review it."
+(`OwnTrainingRecordNote`): the proof says what Complice knows (opened, answered, confirmed), never that the PDF was read
+or the video watched to the end; (3) a video stays on YouTube, Vimeo or the owner's site: YouTube plays from
+youtube-nocookie.com and Vimeo with dnt=1, only after the person clicks; another site opens in a new tab under that
+site's own privacy terms. **From memory** (no official text opened today): (a) Law 25 (CQLR c. P-39.1, s. 8 and 28) and
+PIPEDA Principle 4.5: the completion keeps the IP address and browser like a policy signature, until the account is
+closed and purged; whether the privacy policy's list "What the business records" must name imported trainings and the
+quiz answers explicitly; (b) whether a video host's own tracking after the click needs a sentence in the privacy
+policy. No legal statement was added to the app. Status: open, medium.
+
+## 2026-12-21 Erasing a person's details from the journal without breaking its proof (#93)
+
+New (docs/design/journal-erasure-2026-12-21.md): the details of the journal entries about or by one person (or about
+one record) can be erased; the erasure is itself a chained entry, "details erased", with its date, who did it, the
+reason (`person_request`: the person asked to delete or anonymize what is about them; `retention`: no longer needed)
+and how many entries, and never the erased text. The journal check then still says "intact" and counts the erased
+entries; any other change is still found. An erasure is refused when an entry already no longer matches its
+fingerprint, so it can never hide an earlier change. Not erased: the signature rows themselves (typed name, IP
+address, browser), which are the employer's proof. No owner button yet: used through support for now, and by the
+future employee deletion. For the checker, **from memory** (no official text opened today): (1) Law 25 / Act respecting
+the protection of personal information in the private sector, CQLR c. P-39.1, s. 28 (deletion of information no
+longer needed or collected unlawfully) and s. 28.1 (de-indexing), and PIPEDA Principle 4.5 (retention): whether
+keeping the signature rows (typed name, IP, browser) after a person's deletion request is justified by the employer's
+need to prove the signature, and for how long; (2) whether the record of the erasure (date, reason, count, actor id) is
+itself personal information that must be kept or may be kept. No legal statement was added to the app. Status: open,
+medium.
+
+## 2026-12-21 Guided pass "Review and adopt, one after another" (#87, slice H); who chooses
+
+New: from the policies page (and the dashboard once one policy is adopted), a pass opens, one at a time, the templates
+listed as "may apply, based on your answers" that are not adopted and not covered by the owner's own policy, in the
+policies page's order ("Policy 2 of 5"). On each, the owner reads the usual form and either clicks that policy's own
+Adopt button or "Skip for now"; there is no "adopt all", the pass page has no form, and adoptions are recorded with
+AdoptedVia = 'guided'. The standing rule of #94 (Ontario Law Society Act s. 1(6): the owner chooses and completes each
+policy) is kept. Wording that could read as us choosing for the owner, for the checker: (1) the queue itself, "These
+{0} policies may apply, based on your answers" / « Ces {0} politiques peuvent s'appliquer selon vos réponses » (the
+same basis as the list's existing "May apply" badge, no new legal statement); (2) the order we open them in; (3) "Next
+step: send the policies to your staff to sign" on the summary. No legal statement was added; nothing came from memory.
+Status: open, low.
+
+## 2026-12-21 Policy form drafts (#87, slice E); privacy policy words
+
+New: the answers typed in a policy form (key people's names, phone numbers, emails, business details) are saved as a
+draft while the owner types, kept until that policy is adopted, then deleted; they are included in the data export and
+deleted with the account. The privacy policy (EN and FR) list "What the business records" gained those words. No legal
+statement was added; nothing came from memory. For the checker: the wording in both languages. Status: open, low.
+
+## 2026-12-21 Receipt emailed to the employee after signing (#93, slice 3); privacy policy sentence
+
+New: after each signature, a person whose email address is on file gets their receipt PDF by email (what they signed,
+version, date and time, exact text and fingerprint; no IP address). The PDF is built when the email leaves and is not
+stored. The privacy policy (EN and FR) gained one sentence saying so, under "When an employee signs a policy". No legal
+statement was added; nothing came from memory. For the checker: (1) the wording of that sentence; (2) whether the
+email may be read as a promise about the legal value of the signature (it says only what is attached and to keep it).
+Status: open, low.
+
 ## 2026-12-20 Québec prevention program and action plan obligations: the 1 year given
 
 Read the same day on LégisQuébec, French and English: Regulation respecting prevention and participation mechanisms in

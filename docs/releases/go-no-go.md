@@ -49,10 +49,10 @@ entry in `release-plan.md` (date, Go or No-go, what was missing). One unticked l
 
 | Check | R0 | R1 | R2 | M |
 |---|---|---|---|---|
-| Indexing off: `robots.txt` says `Disallow: /` and pages send `X-Robots-Tag: noindex` (#55) | x | x | | |
-| Indexing on, sitemaps read in Google Search Console for both domains | | | x | |
-| Stripe in test mode | x | x | | |
-| Stripe live: live key in Key Vault through the hidden prompt, webhook answered, one small real payment made and refunded | | | x | |
+| Indexing off: `robots.txt` says `Disallow: /` and pages send `X-Robots-Tag: noindex` (#55) | x | | | |
+| Indexing on for public pages only (app and link pages stay noindex), sitemaps read in Google Search Console for both domains (opened early: Québec 2026-12-14, Ontario 2026-12-17) | | x | x | |
+| Stripe in test mode | x | | | |
+| Stripe live: live key in Key Vault through the hidden prompt, webhook answered, one small real payment made and refunded (live since 2026-12-14) | | x | x | |
 
 ## Backups, monitoring, rollback
 
@@ -70,9 +70,8 @@ entry in `release-plan.md` (date, Go or No-go, what was missing). One unticked l
 
 | Check | R0 | R1 | R2 | M |
 |---|---|---|---|---|
-| Lawyer engaged and the review packet sent | x | | | |
-| Every item in docs/legal-review.md section 2 answered by the lawyer and closed, including Québec (Law 25, Charter of the French language, the 12 Québec obligations) and CASL | | | x | |
-| The 9 templates reviewed (L7); corrections published with `law-change.ps1` | | | x | |
+| No lawyer review (owner decision 2026-12-15; the one-time review was dropped 2026-12-22): the legal checker has read the official source behind every legal statement in the terms, disclaimer, privacy policy, pilot terms and templates, and docs/legal-review.md has no open "from memory" item | | | x | |
+| "No guarantee of compliance" shown in the terms, before every purchase, on every template and in the footer | | | x | |
 | `Legal:OperatorName`, `Support:Email`, `Newsletter:MailingAddress` set; no "[to be completed]" on any page; `Legal:Reviewed=true` | | | x | |
 | Errors and omissions insurance in force (L9) | | | x | x |
 | New legal statements in this release noted in docs/legal-review.md with sources and what came from memory | x | x | x | x |

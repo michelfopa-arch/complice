@@ -22,7 +22,7 @@ namespace Complice.Web.Pages.App;
 [RequestSizeLimit(2 * Complice.Core.Storage.ProofFile.MaxBytes)]
 public class TrainingModel(
     BusinessData business, TrainingData training, TrainingOverview overview, EmployeeData employees, BillingData billing,
-    IFileStore files, IStringLocalizer<SharedResource> t) : PageModel
+    IFileStore files, IStringLocalizer<SharedResource> t, OwnTrainingData ownTrainings) : PageModel
 {
     public const string SavedKey = "TrainingSaved";
 
@@ -36,6 +36,8 @@ public class TrainingModel(
     public TrainingSnapshot Snapshot { get; private set; } = new([]);
     public IReadOnlyList<TrainingRecord> Records { get; private set; } = [];
     public IReadOnlyList<Employee> ActiveEmployees { get; private set; } = [];
+    /// <summary>Roadmap #39: the trainings the business imported, sent to its staff like a policy.</summary>
+    public IReadOnlyList<OwnTrainingSummary> OwnTrainings { get; private set; } = [];
     public string? SavedMessage { get; private set; }
     public DateOnly Today => OntarioClock.Today;
     public string Culture => Cultures.Current(HttpContext);
@@ -137,6 +139,7 @@ public class TrainingModel(
         Snapshot = await overview.ForTenantAsync(tenantId, profile.JurisdictionCode, Today, cancellationToken);
         Records = await training.RecordsAsync(tenantId, null, cancellationToken);
         ActiveEmployees = await employees.ListAsync(tenantId, false, cancellationToken);
+        OwnTrainings = await ownTrainings.ListAsync(tenantId, cancellationToken);
         return true;
     }
 }

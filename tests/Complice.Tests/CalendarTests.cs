@@ -146,6 +146,17 @@ public class CalendarDataTests : IAsyncLifetime
 
     public async Task DisposeAsync()
     {
+        // Another test class cleaning up at the same moment can pick this one as a deadlock victim (error 1205, CI
+        // 2026-12-21): the cleanup is safe to repeat, so it is tried again.
+        for (var attempt = 1; ; attempt++)
+        {
+            try { await CleanUpAsync(); return; }
+            catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number == 1205 && attempt < 3) { await Task.Delay(200 * attempt); }
+        }
+    }
+
+    private async Task CleanUpAsync()
+    {
         await using var connection = await Connections.OpenAsync();
         await connection.ExecuteAsync("""
             DELETE FROM auth.CalendarFeed WHERE TenantId = @TenantId;

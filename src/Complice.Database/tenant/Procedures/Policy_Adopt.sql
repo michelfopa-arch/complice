@@ -93,6 +93,9 @@ BEGIN
     JOIN [rules].[TemplateVersion] v ON v.[TemplateVersionId] = ap.[TemplateVersionId]
     WHERE ap.[TenantId] = @TenantId AND v.[TemplateId] = @TemplateId
     ORDER BY ap.[AdoptedPolicyId] DESC;
+    -- Roadmap #87, slice E: once adopted, the form's draft has served (also when the same text was already adopted).
+    DELETE FROM [tenant].[PolicyDraft] WHERE [TenantId] = @TenantId AND [TemplateCode] = @TemplateCode;
+
     IF @Same IS NOT NULL
     BEGIN
         COMMIT TRANSACTION;

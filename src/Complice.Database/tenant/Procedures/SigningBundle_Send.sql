@@ -53,8 +53,10 @@ BEGIN
         ([employeeId] INT, [tokenHash] CHAR(64), [subject] NVARCHAR(400), [html] NVARCHAR(MAX), [text] NVARCHAR(MAX), [isPack] BIT) r
     JOIN [tenant].[Employee] e ON e.[EmployeeId] = r.[employeeId] AND e.[TenantId] = @TenantId
     WHERE e.[IsArchived] = 0 AND e.[Email] IS NOT NULL
-      AND EXISTS (SELECT 1 FROM @Pending p
-                  WHERE p.[EmployeeId] = e.[EmployeeId] AND (@AdoptedPolicyId IS NULL OR p.[AdoptedPolicyId] = @AdoptedPolicyId))
+      AND (EXISTS (SELECT 1 FROM @Pending p
+                   WHERE p.[EmployeeId] = e.[EmployeeId] AND (@AdoptedPolicyId IS NULL OR p.[AdoptedPolicyId] = @AdoptedPolicyId))
+           -- Roadmap #39: the same link covers the trainings the person has to take.
+           OR (@AdoptedPolicyId IS NULL AND EXISTS (SELECT 1 FROM [tenant].[fn_PendingTrainings](@TenantId) t WHERE t.[EmployeeId] = e.[EmployeeId])))
       AND (@SkipEmailedAfterUtc IS NULL OR NOT EXISTS
            (SELECT 1 FROM [auth].[SigningToken] s
             WHERE s.[TenantId] = @TenantId AND s.[EmployeeId] = e.[EmployeeId] AND s.[Channel] = 'email'

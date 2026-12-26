@@ -51,6 +51,30 @@
         }
     }
 
+    // Roadmap #39: the business's own trainings this link still has to take, after the policies, each opening its page.
+    async Task TrainingsToTake()
+    {
+        var toTake = Model.TrainingsToTake;
+        <section class="border rounded p-3 mb-3" data-training-todo>
+            <h2 class="h5 mb-1">@T["OwnTrainingToTakeTitle", toTake.Count]</h2>
+            <p class="small text-muted mb-2">@T["OwnTrainingToTakeIntro", link!.LegalName]</p>
+            <ul class="list-unstyled mb-0">
+                @foreach (var training in toTake)
+                {
+                    <li class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 border-top">
+                        <span>@training.Title
+                            @if (training.Minutes is { } minutes)
+                            {
+                                <span class="d-block small text-muted">@T["PackMinutes", minutes]</span>
+                            }
+                        </span>
+                        <a class="btn text-white bg-brand px-3" href="@Model.TrainingUrl(training.OwnTrainingId)" data-training-start>@T["PackStart"]</a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
     // An expired link (roadmap #87, slice G): "Ask for a new link", then the same answer whatever happened.
     async Task Expired()
     {
@@ -119,9 +143,32 @@
         else if (link.IsPerPerson && Model.Current is null)
         {
             var signed = link.SignedThroughLink;
+            var trainingsDone = link.Trainings.Where(x => x.CompletedUtc is not null).ToList();
             if (link.LinkStatus == "expired")
             {
                 await Expired();
+            }
+            else if (Model.TrainingsToTake.Count > 0)
+            {
+                if (signed.Count > 0)
+                {
+                    <div class="alert alert-success py-2" data-all-signed>@T["SignAllDone", signed.Count, link.FullName]</div>
+                }
+                await TrainingsToTake();
+                await Receipt();
+            }
+            else if (signed.Count == 0 && trainingsDone.Count > 0)
+            {
+                @* Roadmap #39: only trainings were taken through this link. *@
+                <div class="alert alert-success" data-trainings-done>
+                    <ul class="mb-2">
+                        @foreach (var training in trainingsDone)
+                        {
+                            <li>@training.Title <span class="small">(@T["PackStepDoneOn", OntarioClock.FromUtc(training.CompletedUtc!.Value).ToLongText()])</span></li>
+                        }
+                    </ul>
+                    <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>
+                </div>
             }
             else if (signed.Count > 0)
             {
@@ -136,6 +183,10 @@
                                     <span class="small">· <a href="@(Model.ReceiptUrl("ReceiptText"))&amp;policy=@policy.AdoptedPolicyId" data-receipt-text>@T[policy.Pdf is null ? "SignReceiptText" : "SignReceiptPdf"]</a></span>
                                 }
                             </li>
+                        }
+                        @foreach (var training in trainingsDone)
+                        {
+                            <li data-training-done>@training.Title <span class="small">(@T["PackStepDoneOn", OntarioClock.FromUtc(training.CompletedUtc!.Value).ToLongText()])</span></li>
                         }
                     </ul>
                     <p class="mb-0">@T["SignDoneNote", link.LegalName]</p>

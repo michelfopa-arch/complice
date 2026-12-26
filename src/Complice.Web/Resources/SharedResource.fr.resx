@@ -159,6 +159,63 @@
   <data name="ObligationWhyAnswer" xml:space="preserve">
     <value>vous avez répondu « {0} » à « {1} »</value>
   </data>
+  <data name="ObligationWhyThreshold" xml:space="preserve">
+    <value>seuil de la règle : {0}</value>
+  </data>
+  <data name="ObligationWhyCheckThreshold" xml:space="preserve">
+    <value>vérifiez le seuil exact dans la source</value>
+  </data>
+  <data name="ObligationThreshold_prevention_action_plan__QC" xml:space="preserve">
+    <value>19 travailleuses et travailleurs ou moins dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_hs_liaison_officer__QC" xml:space="preserve">
+    <value>19 travailleuses et travailleurs ou moins dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_prevention_program__QC" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_hs_committee__QC" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus dans un établissement</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity__QC" xml:space="preserve">
+    <value>une moyenne de 10 personnes salariées ou plus</value>
+  </data>
+  <data name="ObligationThreshold_francization__QC" xml:space="preserve">
+    <value>25 personnes ou plus au Québec pendant une période de 6 mois</value>
+  </data>
+  <data name="ObligationThreshold_ohs_policy" xml:space="preserve">
+    <value>plus de 5 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_ohs_program" xml:space="preserve">
+    <value>plus de 5 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_hs_representative" xml:space="preserve">
+    <value>de 6 à 19 travailleuses et travailleurs de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_jhsc" xml:space="preserve">
+    <value>20 travailleuses et travailleurs ou plus de façon régulière</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity" xml:space="preserve">
+    <value>10 personnes employées ou plus en Ontario</value>
+  </data>
+  <data name="ObligationThreshold_aoda_report" xml:space="preserve">
+    <value>20 personnes employées ou plus dans la province</value>
+  </data>
+  <data name="ObligationThreshold_disconnect_policy" xml:space="preserve">
+    <value>25 personnes employées ou plus le 1er janvier</value>
+  </data>
+  <data name="ObligationThreshold_monitoring_policy" xml:space="preserve">
+    <value>25 personnes employées ou plus le 1er janvier</value>
+  </data>
+  <data name="ObligationThreshold_new_hire_info" xml:space="preserve">
+    <value>25 personnes employées ou plus le premier jour de la nouvelle personne</value>
+  </data>
+  <data name="ObligationThreshold_job_postings" xml:space="preserve">
+    <value>25 personnes employées ou plus le jour de la publication de l'offre</value>
+  </data>
+  <data name="ObligationThreshold_ai_disclosure" xml:space="preserve">
+    <value>25 personnes employées ou plus le jour de la publication de l'offre</value>
+  </data>
   <data name="ObligationWhyEveryEmployer" xml:space="preserve">
     <value>elle peut s'appliquer à tout employeur de l'Ontario</value>
   </data>
@@ -1123,13 +1180,13 @@
     <value>Essai gratuit : {0} {0:plural:jour restant|jours restants}</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
-    <value>Toutes les fonctionnalités sont accessibles jusqu'au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste d'obligations et une politique.</value>
+    <value>Toutes les fonctionnalités sont accessibles jusqu'au {0}, sans carte. Ensuite, le forfait gratuit garde votre liste des règles qui peuvent s'appliquer et une politique.</value>
   </data>
   <data name="BillingFree" xml:space="preserve">
     <value>Forfait gratuit</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>Vous gardez votre liste d&apos;obligations et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels, ou achetez une politique une seule fois.</value>
+    <value>Vous gardez votre liste des règles qui peuvent s&apos;appliquer et une politique. Abonnez-vous pour adopter toutes les politiques, recueillir les signatures, imprimer le cahier et recevoir les rappels, ou achetez une politique une seule fois.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>M&apos;abonner à {0}</value>
@@ -1456,7 +1513,7 @@
     <value>Les règles de normes d&apos;emploi et de santé-sécurité au travail qui peuvent s&apos;appliquer à une entreprise ayant du personnel en {0}, en langage clair, avec la source officielle de chacune. Celles qui vous visent dépendent de votre taille et de votre travail.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>Découvrez quelles règles s&apos;appliquent à vous</value>
+    <value>Découvrez quelles règles peuvent s'appliquer à vous</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>Toutes les règles du travail pour les employeurs de l&apos;{0}</value>
@@ -1534,7 +1591,7 @@
     <value>Embauche</value>
   </data>
   <data name="QuizTitle" xml:space="preserve">
-    <value>Quelles règles du travail s&apos;appliquent à mon entreprise?</value>
+    <value>Quelles règles du travail peuvent s'appliquer à mon entreprise?</value>
   </data>
   <data name="QuizDescription" xml:space="preserve">
     <value>Répondez à quelques questions sur votre entreprise en Ontario et obtenez la liste des règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à vous, avec les sources officielles. Gratuit, sans compte.</value>
@@ -1554,14 +1611,17 @@
   <data name="QuizResultCount" xml:space="preserve">
     <value>Selon vos réponses, {0} règles du travail peuvent s&apos;appliquer à votre entreprise :</value>
   </data>
+  <data name="QuizResultLimits" xml:space="preserve">
+    <value>Cette liste est de l'information générale, établie seulement à partir de vos réponses et des règles que Complice présente. Ce n'est pas une analyse de votre entreprise et elle n'est pas complète : d'autres règles peuvent s'appliquer, par exemple celles de votre secteur ou d'une convention collective. Une règle absente de la liste peut quand même s'appliquer à vous. Lisez la source officielle de chaque règle; pour votre situation, consultez une avocate ou un avocat, ou l'organisme public nommé dans la source.</value>
+  </data>
   <data name="QuizOutsideProvince" xml:space="preserve">
     <value>Complice vise les entreprises dont tout le personnel travaille en Ontario. Si une partie du personnel travaille dans une autre province, les règles de cette province s&apos;appliquent aussi, et Complice ne peut pas encore les présenter.</value>
   </data>
   <data name="QuizCtaTitle" xml:space="preserve">
-    <value>Transformez cette liste en plan</value>
+    <value>Suivez ces règles dans Complice</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>Avec Complice, chaque règle devient une tâche à cocher : modèles à adopter, signature du personnel, rappels avant chaque révision et un cahier de preuves prêt en un clic.</value>
+    <value>Des modèles officiels et des modèles à choisir et à adapter, la signature du personnel, des rappels avant chaque révision et un cahier de preuves prêt à imprimer.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Commencez l'essai avec ce bouton et vos réponses vous suivent : pas besoin de répondre de nouveau.</value>
@@ -1789,7 +1849,7 @@
     <value>Outils gratuits pour les employeurs de l&apos;Ontario</value>
   </data>
   <data name="ToolsDescription" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs de l&apos;Ontario : trouvez les règles du travail qui s&apos;appliquent à vous, vérifiez une offre d&apos;emploi et calculez le préavis, les indemnités de licenciement et de cessation d&apos;emploi et l&apos;indemnité de vacances.</value>
+    <value>Outils gratuits pour les employeurs de l&apos;Ontario : trouvez les règles du travail qui peuvent s&apos;appliquer à vous, vérifiez une offre d&apos;emploi et calculez le préavis, les indemnités de licenciement et de cessation d&apos;emploi et l&apos;indemnité de vacances.</value>
   </data>
   <data name="ToolsIntro" xml:space="preserve">
     <value>Aucun compte requis, rien n&apos;est enregistré. Chaque outil renvoie aux sources officielles.</value>
@@ -2875,7 +2935,7 @@
     <value>Embauche et offres d&apos;emploi</value>
   </data>
   <data name="GuideGroup_policies" xml:space="preserve">
-    <value>Politiques, affiches et formation obligatoires</value>
+    <value>Politiques, affiches et formations que la loi exige de certains employeurs</value>
   </data>
   <data name="GuideGroup_pay" xml:space="preserve">
     <value>Paie, licenciement et accueil des nouvelles recrues</value>
@@ -4314,7 +4374,7 @@
     <value>Outils gratuits pour les employeurs du Québec</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui s'appliquent à vous, et calculez l'avis de cessation d'emploi, l'indemnité de vacances et l'indemnité pour jour férié.</value>
+    <value>Outils gratuits pour les employeurs du Québec : trouvez les règles du travail qui peuvent s'appliquer à vous, et calculez l'avis de cessation d'emploi, l'indemnité de vacances et l'indemnité pour jour férié.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>Langue française</value>
@@ -5217,10 +5277,10 @@
     <value>Pour votre page de ressources ou votre infolettre, en français et en anglais. Raccourcissez-la ou modifiez-la à votre guise.</value>
   </data>
   <data name="SnBlurb" xml:space="preserve">
-    <value>Complice : des outils gratuits pour les employeurs de l&apos;Ontario. Trouvez les règles de normes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à votre entreprise, calculez les indemnités de licenciement, de vacances et de jour férié, vérifiez une offre d&apos;emploi et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
+    <value>Complice : des outils gratuits pour les employeurs de l&apos;Ontario. Trouvez les règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à votre entreprise, calculez les indemnités de licenciement, de vacances et de jour férié, vérifiez une offre d&apos;emploi et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
   </data>
   <data name="SnBlurb__QC" xml:space="preserve">
-    <value>Complice : des outils gratuits pour les employeurs du Québec. Trouvez les règles de normes du travail, de santé et sécurité du travail et de français au travail qui s&apos;appliquent à votre entreprise, calculez l&apos;avis de cessation d&apos;emploi, l&apos;indemnité de vacances et l&apos;indemnité de jour férié, et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
+    <value>Complice : des outils gratuits pour les employeurs du Québec. Trouvez les règles de normes du travail, de santé et sécurité du travail et de français au travail qui peuvent s&apos;appliquer à votre entreprise, calculez l&apos;avis de cessation d&apos;emploi, l&apos;indemnité de vacances et l&apos;indemnité de jour férié, et lisez des guides en langage clair, chacun avec sa source officielle. Gratuit, en français et en anglais, sans compte. De l&apos;information, pas un avis juridique.</value>
   </data>
   <data name="SnInFrench" xml:space="preserve">
     <value>En français</value>
@@ -5274,10 +5334,10 @@
     <value>Ce que Complice fait pour vos entreprises clientes</value>
   </data>
   <data name="AccWhat1" xml:space="preserve">
-    <value>La liste des règles de normes d&apos;emploi et de santé-sécurité qui s&apos;appliquent à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
+    <value>La liste des règles de normes d&apos;emploi et de santé-sécurité qui peuvent s&apos;appliquer à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
   </data>
   <data name="AccWhat1__QC" xml:space="preserve">
-    <value>La liste des règles de normes du travail, de santé et sécurité du travail et de français au travail qui s&apos;appliquent à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
+    <value>La liste des règles de normes du travail, de santé et sécurité du travail et de français au travail qui peuvent s&apos;appliquer à chaque entreprise, selon sa taille et son travail, avec la source officielle.</value>
   </data>
   <data name="AccWhat2" xml:space="preserve">
     <value>Des modèles de politiques que la loi peut exiger, comme le harcèlement au travail, la violence au travail, la déconnexion du travail et la surveillance électronique, à remplir, adopter et faire signer par le personnel.</value>
@@ -5313,7 +5373,7 @@
     <value>Un lien à envoyer à une entreprise cliente</value>
   </data>
   <data name="AccShareText" xml:space="preserve">
-    <value>Le questionnaire gratuit montre à une entreprise les règles qui s&apos;appliquent à elle, avec les sources officielles, sans compte. C&apos;est un bon premier pas avant de parler d&apos;un forfait.</value>
+    <value>Le questionnaire gratuit montre à une entreprise les règles qui peuvent s&apos;appliquer à elle, avec les sources officielles, sans compte. C&apos;est un bon premier pas avant de parler d&apos;un forfait.</value>
   </data>
   <data name="AccLimitsTitle" xml:space="preserve">
     <value>Limites</value>
@@ -5343,10 +5403,16 @@
     <value>Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer : un programme pilote pour les PME du Québec sans service RH.</value>
   </data>
   <data name="PilotIntro" xml:space="preserve">
-    <value>Vous avez de 5 à 49 personnes à votre emploi en Ontario et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+    <value>Vous avez de 5 à 49 personnes à votre emploi en Ontario et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer. Aucune carte de crédit. Il y a 3 places.</value>
   </data>
   <data name="PilotIntro__QC" xml:space="preserve">
-    <value>Vous avez de 5 à 49 personnes à votre emploi au Québec et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer.</value>
+    <value>Vous avez de 5 à 49 personnes à votre emploi au Québec et pas de service RH? Essayez Complice gratuitement pendant 4 semaines, avec notre aide pour l&apos;installer. Aucune carte de crédit. Il y a 3 places.</value>
+  </data>
+  <data name="PilotWhat" xml:space="preserve">
+    <value>Complice vous aide à garder le fil de vos obligations RH : les règles de l&apos;Ontario qui peuvent s&apos;appliquer, avec leurs sources officielles; des modèles de politique que vous remplissez avec vos propres réponses; la signature de votre personnel sur son téléphone, à partir d&apos;un lien et sans compte; la trousse d&apos;accueil de chaque nouvelle personne; les rappels des formations à renouveler, et un seul cahier de preuves PDF.</value>
+  </data>
+  <data name="PilotWhat__QC" xml:space="preserve">
+    <value>Complice vous aide à garder le fil de vos obligations RH : les règles du Québec qui peuvent s&apos;appliquer, avec leurs sources officielles; des modèles de politique, de plan d&apos;action et de programme de prévention que vous remplissez avec vos propres réponses; la signature de votre personnel sur son téléphone, à partir d&apos;un lien et sans compte; la trousse d&apos;accueil de chaque nouvelle personne; les rappels des formations à renouveler, et un seul cahier de preuves PDF.</value>
   </data>
   <data name="PilotWhoTitle" xml:space="preserve">
     <value>Qui peut participer</value>
@@ -5397,7 +5463,7 @@
     <value>À la fin des 4 semaines</value>
   </data>
   <data name="PilotCertificate" xml:space="preserve">
-    <value>Certificat de remerciement : après notre appel de fin de projet pilote, 3 mois de plus gratuits, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines. Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.</value>
+    <value>Certificat de remerciement : après notre appel de fin du programme pilote, 3 mois de plus gratuits, toutes les fonctions payantes comprises, à compter de la fin des 4 semaines. Aucune carte, aucun engagement; il ne peut pas être échangé contre de l'argent.</value>
   </data>
   <data name="PilotEnd1" xml:space="preserve">
     <value>Aucun prélèvement automatique : nous ne demandons jamais de carte pendant le programme pilote, donc rien ne peut être facturé.</value>
@@ -5409,7 +5475,7 @@
     <value>Chacune des parties peut mettre fin au programme pilote en tout temps, par courriel, sans frais.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
-    <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel, que votre entreprise soit retenue ou non.</value>
+    <value>Il y a 3 places. Nous lisons chaque demande et répondons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non.</value>
   </data>
   <data name="PilotLimits" xml:space="preserve">
     <value>Complice donne de l&apos;information et des outils, et non des conseils juridiques. Participer au programme pilote ne rend pas une entreprise conforme : chaque employeur reste responsable de ses obligations.</value>
@@ -5487,7 +5553,7 @@
     <value>Nous utilisons ces renseignements seulement pour étudier votre demande et vous répondre au sujet du programme pilote, et nous les gardons 1 an.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Merci, votre demande est envoyée. Nous vous répondrons par courriel.</value>
+    <value>Merci, votre demande est envoyée. Nous la lirons et vous répondrons par courriel d&apos;ici 3 jours ouvrables, que votre entreprise soit retenue ou non. Vous n&apos;avez pas besoin de créer de compte d&apos;ici là : si votre entreprise est retenue, nous le créons avec vous au premier appel, pour les 4 semaines gratuites.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>Les places du programme pilote sont comblées. Merci de votre intérêt. Vous pouvez quand même essayer Complice gratuitement pendant 14 jours, sans carte.</value>
@@ -5556,7 +5622,7 @@
     <value>Pas encore d'abonnement? Achetez une politique une seule fois pour {0}, ou toutes les politiques pour {1} : vous les remplissez, les adoptez et les imprimez, et vous recevez leurs nouvelles versions pendant {2} mois. Les signatures du personnel, les rappels et le cahier sont inclus dans les forfaits.</value>
   </data>
   <data name="PrFree" xml:space="preserve">
-    <value>Sans abonnement, le forfait gratuit garde votre liste d&apos;obligations et une politique.</value>
+    <value>Sans abonnement, le forfait gratuit garde votre liste des règles qui peuvent s&apos;appliquer et une politique.</value>
   </data>
   <data name="PrAccountants" xml:space="preserve">
     <value>Pour les cabinets comptables : {0} pour un maximum de 25 entreprises clientes.</value>
@@ -5784,7 +5850,7 @@
     <value>Quand Complice vous convient</value>
   </data>
   <data name="PrBetterComplice" xml:space="preserve">
-    <value>Quand vous voulez savoir quelles règles peuvent s&apos;appliquer à vous, adopter des politiques remplies à partir de vos réponses, faire signer votre personnel et garder la preuve, pour un prix mensuel et sans contrat.</value>
+    <value>Quand vous voulez savoir quelles règles peuvent s&apos;appliquer à vous, remplir des modèles de politique avec vos propres réponses et les adopter, faire signer votre personnel et garder la preuve, pour un prix mensuel et sans contrat.</value>
   </data>
   <data name="PrNotAdvice" xml:space="preserve">
     <value>Complice offre de l&apos;information et des outils, et non des avis juridiques, et ne garantit pas que votre entreprise respecte la loi.</value>
@@ -6222,7 +6288,7 @@
     <value>Une fois la liste terminée ou masquée, trois cases s'affichent : [[ProgressLabel]], [[NextReviewLabel]] et [[SignaturesKpi]]. Sous [[SignaturesKpi]], [[DashSeeUnsigned]] ouvre [[UnsignedTitle]] : chaque personne et les politiques qu'elle doit encore signer, prêtes à montrer lors d'une inspection, avec [[UnsignedSendLink]] pour les lui envoyer.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Plus bas se trouve la liste des obligations de votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
+    <value>Plus bas se trouve la liste des règles qui peuvent s'appliquer à votre entreprise. Tant que la liste de départ est affichée, elle donne leur nom, et [[DashObligationsWhy]] montre pourquoi chacune y figure. Ensuite, chacune affiche son statut : [[Status_missing]], [[Status_done]], [[Status_review_due]] ou [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Cliquez sur une obligation pour voir ce qu'elle demande, ses sources officielles et quoi faire dans Complice.</value>
@@ -6249,7 +6315,7 @@
     <value>La liste de départ : quatre étapes pour démarrer.</value>
   </data>
   <data name="UgDashboardShot2" xml:space="preserve">
-    <value>La liste des obligations de votre entreprise, chacune avec son statut.</value>
+    <value>La liste des règles qui peuvent s'appliquer à votre entreprise, chacune avec son statut.</value>
   </data>
   <data name="UgStaffTitle" xml:space="preserve">
     <value>Ajouter votre personnel</value>
@@ -6633,7 +6699,7 @@
     <value>Annulez en tout temps : votre abonnement prend fin à la fin du mois ou de l'année déjà payés. Un mois ou une année commencés ne sont pas remboursés, sauf si la loi l'exige.</value>
   </data>
   <data name="UgBillingNote2" xml:space="preserve">
-    <value>Sans abonnement, le forfait gratuit garde votre liste d'obligations et une politique.</value>
+    <value>Sans abonnement, le forfait gratuit garde votre liste des règles qui peuvent s'appliquer et une politique.</value>
   </data>
   <data name="UgBillingNote3" xml:space="preserve">
     <value>Pas d'abonnement? Sous [[OnceTitle]], achetez une politique une seule fois, ou toutes les politiques : vous recevez ses nouvelles versions pendant 12 mois. Les signatures, les rappels et le cahier viennent avec un forfait.</value>
@@ -6996,7 +7062,7 @@
     <value>Votre équipe change, les textes changent, les certificats expirent : c&apos;est ce que le prix mensuel couvre. Si vous avez seulement besoin du texte, l&apos;achat d&apos;une politique à {0} ou les modèles gratuits de la CNESST vous conviennent peut-être mieux.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>Pour les petites entreprises sans service RH : vos politiques remplies à partir de vos réponses, puis le suivi, mois après mois. Gardez le fil de vos obligations RH.</value>
+    <value>Pour les petites entreprises sans service RH : des modèles de politique que vous remplissez avec vos propres réponses, puis le suivi, mois après mois. Gardez le fil des règles RH qui peuvent s'appliquer à votre entreprise.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
     <value>De l&apos;information qui cite ses sources officielles, et des outils : pas des conseils juridiques. Nous ne garantissons pas la conformité.</value>
@@ -8305,5 +8371,632 @@
   </data>
   <data name="TermSourceRegulation" xml:space="preserve">
     <value>Règl. de l'Ont. 288/01 (calcul de la durée de l'emploi)</value>
+  </data>
+  <data name="SignReceiptEmailSubject" xml:space="preserve">
+    <value>Votre copie : {0} ({1})</value>
+  </data>
+  <data name="SignReceiptEmailBody" xml:space="preserve">
+    <value>Vous avez signé « {0} » pour {1}. Votre reçu est joint : ce que vous avez signé, sa version, la date et l'heure, et le texte exact avec son empreinte.</value>
+  </data>
+  <data name="SignReceiptEmailKeep" xml:space="preserve">
+    <value>Gardez ce courriel : c'est votre propre copie, distincte des dossiers de votre employeur. Vous pouvez le transférer à une adresse personnelle.</value>
+  </data>
+  <data name="PolicyDraftKept" xml:space="preserve">
+    <value>Vos réponses du {0} ont été gardées.</value>
+  </data>
+  <data name="PolicyDraftStartOver" xml:space="preserve">
+    <value>Recommencer</value>
+  </data>
+  <data name="PolicyDraftSaved" xml:space="preserve">
+    <value>Réponses enregistrées.</value>
+  </data>
+  <data name="PassTitle" xml:space="preserve">
+    <value>Réviser et adopter, une politique à la fois</value>
+  </data>
+  <data name="PassOpen" xml:space="preserve">
+    <value>Réviser et adopter, une politique à la fois</value>
+  </data>
+  <data name="PassCardTitle" xml:space="preserve">
+    <value>{0} politiques qui peuvent s'apos;appliquer selon vos réponses ne sont pas encore adoptées.</value>
+  </data>
+  <data name="PassCardHint" xml:space="preserve">
+    <value>Ouvrez-les une à une. Pour chacune, vous la lisez et décidez : l'apos;adopter vous-même ou la passer pour l'apos;instant.</value>
+  </data>
+  <data name="PassIntro" xml:space="preserve">
+    <value>Ces {0} politiques peuvent s'apos;appliquer selon vos réponses et ne sont pas encore adoptées. Elles s'apos;ouvrent une à la fois, dans cet ordre, dans leur formulaire habituel : les réponses communes à plusieurs politiques sont déjà remplies et ce que vous tapez est conservé.</value>
+  </data>
+  <data name="PassOwnerDecides" xml:space="preserve">
+    <value>Vous décidez pour chacune. Lisez-la, modifiez ce qu'apos;il faut, puis adoptez-la vous-même avec son propre bouton, ou passez-la pour l'apos;instant. Rien n'apos;est adopté sans votre clic sur ce bouton, et il n'apos;est pas possible de toutes les adopter d'apos;un coup.</value>
+  </data>
+  <data name="PassStart" xml:space="preserve">
+    <value>Ouvrir la première</value>
+  </data>
+  <data name="PassNothing" xml:space="preserve">
+    <value>Aucune politique qui peut s'apos;appliquer selon vos réponses n'apos;attend d'apos;être adoptée. La liste complète est sur la page Politiques.</value>
+  </data>
+  <data name="PassStep" xml:space="preserve">
+    <value>Politique {0} sur {1}</value>
+  </data>
+  <data name="PassSkip" xml:space="preserve">
+    <value>Passer pour l'apos;instant</value>
+  </data>
+  <data name="PassStop" xml:space="preserve">
+    <value>Arrêter ici</value>
+  </data>
+  <data name="PassReviewHint" xml:space="preserve">
+    <value>Lisez cette politique et modifiez ce qu'apos;il faut. Elle n'apos;est adoptée que si vous cliquez sur son bouton Adopter.</value>
+  </data>
+  <data name="PassAdoptedTitle" xml:space="preserve">
+    <value>Adoptées par vous pendant ce parcours ({0})</value>
+  </data>
+  <data name="PassSendHint" xml:space="preserve">
+    <value>Prochaine étape : envoyer les politiques au personnel pour signature.</value>
+  </data>
+  <data name="PassNoStaff" xml:space="preserve">
+    <value>Pour les faire signer, ajoutez d'apos;abord votre personnel.</value>
+  </data>
+  <data name="PassAddStaff" xml:space="preserve">
+    <value>Ajouter du personnel</value>
+  </data>
+  <data name="PassNoneAdopted" xml:space="preserve">
+    <value>Aucune politique n'apos;a été adoptée pendant ce parcours.</value>
+  </data>
+  <data name="PassLaterTitle" xml:space="preserve">
+    <value>Encore à réviser</value>
+  </data>
+  <data name="PassSkippedBadge" xml:space="preserve">
+    <value>passée</value>
+  </data>
+  <data name="PassNotOpenedBadge" xml:space="preserve">
+    <value>pas encore ouverte</value>
+  </data>
+  <data name="PassAgain" xml:space="preserve">
+    <value>Recommencer le parcours</value>
+  </data>
+  <data name="PassNeedPlan" xml:space="preserve">
+    <value>{0} autres politiques qui peuvent s'apos;appliquer demandent un abonnement pour être adoptées.</value>
+  </data>
+  <data name="PassBackToPolicies" xml:space="preserve">
+    <value>Retour aux politiques</value>
+  </data>
+  <data name="OwnTrainingEmailItem" xml:space="preserve">
+    <value>Formation : {0}</value>
+  </data>
+  <data name="SignBundleEmailSubjectSteps" xml:space="preserve">
+    <value>{0} : {1} {1:plural:élément|éléments} à faire</value>
+  </data>
+  <data name="SignBundleEmailIntroSteps" xml:space="preserve">
+    <value>{0} vous demande de faire {1} {1:plural:élément|éléments} (politiques à lire et à signer, formation à suivre), sur votre téléphone ou votre ordinateur. Cela prend environ {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="StaffReminderEmailSubjectSteps" xml:space="preserve">
+    <value>{0} : rappel, {1} {1:plural:élément|éléments} à faire</value>
+  </data>
+  <data name="StaffReminderEmailIntroSteps" xml:space="preserve">
+    <value>Nous vous rappelons qu'il vous reste {1} {1:plural:élément|éléments} à faire pour {0} (politiques à lire et à signer, formation à suivre). Cela prend environ {2} {2:plural:minute|minutes}, sur votre téléphone ou votre ordinateur. C'est {0} qui a demandé à Complice de vous envoyer ce rappel.</value>
+  </data>
+  <data name="RenewEmailSubjectSteps" xml:space="preserve">
+    <value>{0} : votre nouveau lien, {1} {1:plural:élément|éléments} à faire</value>
+  </data>
+  <data name="RenewEmailIntroSteps" xml:space="preserve">
+    <value>Voici le nouveau lien que vous avez demandé. {0} vous demande de faire {1} {1:plural:élément|éléments} (politiques à lire et à signer, formation à suivre). Cela prend environ {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="OwnTrainingStep" xml:space="preserve">
+    <value>Formation : {0}</value>
+  </data>
+  <data name="OwnTrainingFewMinutes" xml:space="preserve">
+    <value>Quelques minutes</value>
+  </data>
+  <data name="OwnTrainingToTakeTitle" xml:space="preserve">
+    <value>{0} {0:plural:formation|formations} à suivre</value>
+  </data>
+  <data name="OwnTrainingToTakeIntro" xml:space="preserve">
+    <value>{0} vous demande de suivre cette formation, puis de confirmer avec votre nom.</value>
+  </data>
+  <data name="OwnTrainingBack" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="OwnTrainingFrom" xml:space="preserve">
+    <value>de {0}</value>
+  </data>
+  <data name="OwnTrainingContentIn_en" xml:space="preserve">
+    <value>(contenu en anglais)</value>
+  </data>
+  <data name="OwnTrainingContentIn_fr" xml:space="preserve">
+    <value>(contenu en français)</value>
+  </data>
+  <data name="OwnTrainingChanged" xml:space="preserve">
+    <value>{0} a modifié cette formation. Veuillez l'ouvrir à nouveau.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstPdf" xml:space="preserve">
+    <value>Veuillez d'abord ouvrir le document, puis confirmer.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstVideo" xml:space="preserve">
+    <value>Veuillez d'abord lire la vidéo, puis confirmer.</value>
+  </data>
+  <data name="OwnTrainingOpenPdf" xml:space="preserve">
+    <value>Ouvrir le document (PDF)</value>
+  </data>
+  <data name="OwnTrainingVideoTrouble" xml:space="preserve">
+    <value>Si la vidéo ne joue pas, avisez {0}.</value>
+  </data>
+  <data name="OwnTrainingPlay" xml:space="preserve">
+    <value>Lire la vidéo. Elle se charge depuis {0}.</value>
+  </data>
+  <data name="OwnTrainingOpenSite" xml:space="preserve">
+    <value>Ouvrir la vidéo sur {0}</value>
+  </data>
+  <data name="OwnTrainingQuizTryAgain" xml:space="preserve">
+    <value>Pas tout à fait. Réessayez.</value>
+  </data>
+  <data name="OwnTrainingConfirm" xml:space="preserve">
+    <value>J'ai suivi cette formation</value>
+  </data>
+  <data name="OwnTrainingRecordNote" xml:space="preserve">
+    <value>Votre nom, la date et l'heure, le moment où vous avez ouvert la formation et vos réponses au questionnaire sont conservés comme preuve pour {0}. Le contenu a été choisi par {0}; Complice ne le vérifie pas.</value>
+  </data>
+  <data name="OwnTrainingAddTitle" xml:space="preserve">
+    <value>Ajouter votre formation</value>
+  </data>
+  <data name="OwnTrainingWhoTitle" xml:space="preserve">
+    <value>Qui doit la suivre?</value>
+  </data>
+  <data name="OwnTrainingDoneCount" xml:space="preserve">
+    <value>{0} sur {1} faits</value>
+  </data>
+  <data name="OwnTrainingKindPdf" xml:space="preserve">
+    <value>Un fichier PDF</value>
+  </data>
+  <data name="OwnTrainingKindVideo" xml:space="preserve">
+    <value>Un lien vidéo</value>
+  </data>
+  <data name="OwnTrainingVideo" xml:space="preserve">
+    <value>vidéo</value>
+  </data>
+  <data name="OwnTrainingVersionOf" xml:space="preserve">
+    <value>version du {0}</value>
+  </data>
+  <data name="OwnTrainingOpenFile" xml:space="preserve">
+    <value>Ouvrir le fichier</value>
+  </data>
+  <data name="OwnTrainingOpenLink" xml:space="preserve">
+    <value>Ouvrir la vidéo</value>
+  </data>
+  <data name="OwnTrainingPersonDone" xml:space="preserve">
+    <value>Faite le {0}, nom tapé : {1}</value>
+  </data>
+  <data name="OwnTrainingFirstTry" xml:space="preserve">
+    <value>questionnaire : {0} au premier essai</value>
+  </data>
+  <data name="OwnTrainingPersonSent" xml:space="preserve">
+    <value>Envoyée le {0}, pas encore faite</value>
+  </data>
+  <data name="OwnTrainingShowLink" xml:space="preserve">
+    <value>Afficher le lien et le code QR</value>
+  </data>
+  <data name="OwnTrainingNoEmail" xml:space="preserve">
+    <value>Pas de courriel : vous obtiendrez son lien à texter ou à montrer.</value>
+  </data>
+  <data name="OwnTrainingSendButton" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="OwnTrainingChangeTitle" xml:space="preserve">
+    <value>Modifier cette formation</value>
+  </data>
+  <data name="OwnTrainingChangeHint" xml:space="preserve">
+    <value>Une modification crée une nouvelle version. Les personnes qui l'ont déjà suivie gardent leur preuve; les autres reçoivent la nouvelle version.</value>
+  </data>
+  <data name="OwnTrainingTitleLabel" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="OwnTrainingKindLabel" xml:space="preserve">
+    <value>De quoi s'agit-il?</value>
+  </data>
+  <data name="OwnTrainingFileHint" xml:space="preserve">
+    <value>PDF seulement, 10 Mo max., sans mot de passe. Une présentation? Enregistrez-la d'abord en PDF.</value>
+  </data>
+  <data name="OwnTrainingFileKeep" xml:space="preserve">
+    <value>Laissez vide pour garder {0}.</value>
+  </data>
+  <data name="OwnTrainingVideoHint" xml:space="preserve">
+    <value>YouTube, Vimeo ou un autre site. La vidéo reste sur ce site : gardez-la en ligne tant que vous avez besoin de la preuve.</value>
+  </data>
+  <data name="OwnTrainingLanguageLabel" xml:space="preserve">
+    <value>Langue du contenu</value>
+  </data>
+  <data name="OwnTrainingValidLabel" xml:space="preserve">
+    <value>Valide pendant (mois)</value>
+  </data>
+  <data name="OwnTrainingValidHint" xml:space="preserve">
+    <value>Laissez vide si elle n'expire pas.</value>
+  </data>
+  <data name="OwnTrainingQuizToggle" xml:space="preserve">
+    <value>Ajouter un questionnaire (facultatif, jusqu'à {0} questions)</value>
+  </data>
+  <data name="OwnTrainingQuizHint" xml:space="preserve">
+    <value>Écrivez la question et de 2 à 4 réponses, puis cochez la bonne. Laissez une question vide pour la passer.</value>
+  </data>
+  <data name="OwnTrainingQuestionLabel" xml:space="preserve">
+    <value>Question {0}</value>
+  </data>
+  <data name="OwnTrainingRightAnswer" xml:space="preserve">
+    <value>La réponse {0} est la bonne</value>
+  </data>
+  <data name="OwnTrainingAnswerLabel" xml:space="preserve">
+    <value>Réponse {0}</value>
+  </data>
+  <data name="OwnTrainingResponsibility" xml:space="preserve">
+    <value>Vous choisissez ce contenu et en êtes responsable. Complice ne le vérifie pas et n'indique pas s'il répond à une exigence légale.</value>
+  </data>
+  <data name="OwnTrainingSaveButton" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="OwnTrainingRemoveHint" xml:space="preserve">
+    <value>Les preuves déjà faites restent dans le registre.</value>
+  </data>
+  <data name="OwnTrainingTitleRequired" xml:space="preserve">
+    <value>Donnez un titre à la formation.</value>
+  </data>
+  <data name="OwnTrainingValidMonthsRange" xml:space="preserve">
+    <value>Entrez de 1 à {0} mois, ou laissez vide.</value>
+  </data>
+  <data name="OwnTrainingVideoInvalid" xml:space="preserve">
+    <value>Ce n'est pas un lien web (https://…).</value>
+  </data>
+  <data name="OwnTrainingFileTooLarge" xml:space="preserve">
+    <value>Ce fichier dépasse 10 Mo.</value>
+  </data>
+  <data name="OwnTrainingFileNotPdf" xml:space="preserve">
+    <value>Veuillez téléverser un PDF. Une présentation peut être enregistrée en PDF.</value>
+  </data>
+  <data name="OwnTrainingFileRequired" xml:space="preserve">
+    <value>Choisissez le fichier PDF.</value>
+  </data>
+  <data name="OwnTrainingSavedNew" xml:space="preserve">
+    <value>Enregistrée. Qui doit la suivre?</value>
+  </data>
+  <data name="OwnTrainingSavedVersion" xml:space="preserve">
+    <value>Enregistrée comme nouvelle version. Les personnes qui l'ont déjà suivie gardent leur preuve.</value>
+  </data>
+  <data name="OwnTrainingSavedSame" xml:space="preserve">
+    <value>Enregistrée.</value>
+  </data>
+  <data name="OwnTrainingLimit" xml:space="preserve">
+    <value>Vous avez {0} formations. Retirez-en une pour en ajouter une autre.</value>
+  </data>
+  <data name="OwnTrainingSent" xml:space="preserve">
+    <value>Envoyée par courriel à {0} {0:plural:personne|personnes}.</value>
+  </data>
+  <data name="OwnTrainingSentNoEmail" xml:space="preserve">
+    <value>{0} sans courriel : affichez son lien ci-dessous.</value>
+  </data>
+  <data name="OwnTrainingRemoved" xml:space="preserve">
+    <value>Formation retirée. Les preuves déjà faites restent dans le registre.</value>
+  </data>
+  <data name="OwnTrainingQuizQuestionRequired" xml:space="preserve">
+    <value>Écrivez la question au-dessus de ses réponses.</value>
+  </data>
+  <data name="OwnTrainingQuizTooLong" xml:space="preserve">
+    <value>Une question compte au plus 300 caractères et une réponse 150.</value>
+  </data>
+  <data name="OwnTrainingQuizChoices" xml:space="preserve">
+    <value>Donnez de 2 à 4 réponses à chaque question.</value>
+  </data>
+  <data name="OwnTrainingQuizRight" xml:space="preserve">
+    <value>Cochez la bonne réponse.</value>
+  </data>
+  <data name="OwnTrainingQuizTooMany" xml:space="preserve">
+    <value>5 questions au plus.</value>
+  </data>
+  <data name="OwnTrainingListTitle" xml:space="preserve">
+    <value>Vos formations</value>
+  </data>
+  <data name="OwnTrainingListEmpty" xml:space="preserve">
+    <value>Téléversez votre propre formation (un PDF ou un lien vidéo) et envoyez-la à votre personnel comme une politique.</value>
+  </data>
+  <data name="OwnTrainingBinderThroughLink" xml:space="preserve">
+    <value>Faite au moyen du lien, confirmée par le nom tapé</value>
+  </data>
+  <data name="JobPostTitle" xml:space="preserve">
+    <value>Rédaction d&apos;offres d&apos;emploi</value>
+  </data>
+  <data name="JobPostIntro" xml:space="preserve">
+    <value>Rédigez une offre d&apos;emploi avec les mentions que nomment les règles de l&apos;Ontario sur les offres d&apos;emploi publiques. Complice liste les éléments qui peuvent s&apos;appliquer, avec leur source officielle, et indique lesquels votre texte contient. Il n&apos;examine pas votre embauche et ne dit pas qu&apos;une offre est conforme.</value>
+  </data>
+  <data name="JobPostNotice" xml:space="preserve">
+    <value>Information et outil, et non un avis juridique; aucune garantie de conformité. Relisez le texte avant de le publier.</value>
+  </data>
+  <data name="JobPostFieldTitle" xml:space="preserve">
+    <value>Titre du poste</value>
+  </data>
+  <data name="JobPostFieldDuties" xml:space="preserve">
+    <value>Tâches</value>
+  </data>
+  <data name="JobPostDutiesHint" xml:space="preserve">
+    <value>Ce que la personne fera. Votre texte est repris tel que vous l&apos;écrivez.</value>
+  </data>
+  <data name="JobPostFieldQualifications" xml:space="preserve">
+    <value>Qualifications (facultatif)</value>
+  </data>
+  <data name="JobPostQualificationsHint" xml:space="preserve">
+    <value>Les compétences, l&apos;expérience et les permis que le poste exige. N&apos;exigez pas d&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobPostPayTitle" xml:space="preserve">
+    <value>Rémunération</value>
+  </data>
+  <data name="JobPostPayHint" xml:space="preserve">
+    <value>Un salaire fixe : remplissez seulement le minimum. Une fourchette : le minimum et le maximum.</value>
+  </data>
+  <data name="JobPostPayMin" xml:space="preserve">
+    <value>Minimum, ou salaire fixe ($)</value>
+  </data>
+  <data name="JobPostPayMax" xml:space="preserve">
+    <value>Maximum ($)</value>
+  </data>
+  <data name="JobPostPeriod" xml:space="preserve">
+    <value>Par</value>
+  </data>
+  <data name="JobPostPeriodHour" xml:space="preserve">
+    <value>heure</value>
+  </data>
+  <data name="JobPostPeriodMonth" xml:space="preserve">
+    <value>mois</value>
+  </data>
+  <data name="JobPostPeriodYear" xml:space="preserve">
+    <value>année</value>
+  </data>
+  <data name="JobPostHours" xml:space="preserve">
+    <value>Heures par semaine (salaire horaire)</value>
+  </data>
+  <data name="JobPostHoursHint" xml:space="preserve">
+    <value>Sert seulement à comparer une fourchette horaire avec la limite annuelle. Vide : {0} heures.</value>
+  </data>
+  <data name="JobPostVacancyQuestion" xml:space="preserve">
+    <value>Cette offre vise-t-elle un poste vacant existant?</value>
+  </data>
+  <data name="JobPostVacancyHint" xml:space="preserve">
+    <value>Un poste vacant existant est un poste disponible dès maintenant pour une personne qualifiée.</value>
+  </data>
+  <data name="JobPostVacancyYes" xml:space="preserve">
+    <value>Oui, un poste vacant existant</value>
+  </data>
+  <data name="JobPostVacancyNo" xml:space="preserve">
+    <value>Non, pas un poste vacant existant</value>
+  </data>
+  <data name="JobPostAiQuestion" xml:space="preserve">
+    <value>Utilisez-vous l&apos;intelligence artificielle pour trier, évaluer ou choisir les candidatures à ce poste?</value>
+  </data>
+  <data name="JobPostAiHint" xml:space="preserve">
+    <value>Demandez à votre site d&apos;emploi ou à votre logiciel d&apos;embauche s&apos;il classe, note ou filtre les candidatures automatiquement. Une agence de recrutement qui agit pour vous compte aussi.</value>
+  </data>
+  <data name="JobPostEmployees" xml:space="preserve">
+    <value>Personnes employées le jour de la publication</value>
+  </data>
+  <data name="JobPostEmployeesHint" xml:space="preserve">
+    <value>Comptez chaque personne employée une fois, temps partiel et occasionnel compris.</value>
+  </data>
+  <data name="JobPostEmployeesProfile" xml:space="preserve">
+    <value>Le profil de votre entreprise indique {0}.</value>
+  </data>
+  <data name="JobPostPreview" xml:space="preserve">
+    <value>Afficher la liste et le texte</value>
+  </data>
+  <data name="JobPostSave" xml:space="preserve">
+    <value>Enregistrer cette offre</value>
+  </data>
+  <data name="JobPostSaveChanges" xml:space="preserve">
+    <value>Enregistrer les modifications</value>
+  </data>
+  <data name="JobPostSaved" xml:space="preserve">
+    <value>« {0} » est enregistrée.</value>
+  </data>
+  <data name="JobPostDeleted" xml:space="preserve">
+    <value>L&apos;offre est supprimée.</value>
+  </data>
+  <data name="JobPostNotFound" xml:space="preserve">
+    <value>Cette offre est introuvable.</value>
+  </data>
+  <data name="JobPostNotAllowed" xml:space="preserve">
+    <value>Seule une personne de cette entreprise peut enregistrer ses offres.</value>
+  </data>
+  <data name="JobPostDelete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="JobPostNew" xml:space="preserve">
+    <value>Commencer une nouvelle offre</value>
+  </data>
+  <data name="JobPostSavedTitle" xml:space="preserve">
+    <value>Offres enregistrées</value>
+  </data>
+  <data name="JobPostUpdatedOn" xml:space="preserve">
+    <value>Modifiée le {0}</value>
+  </data>
+  <data name="JobPostErr_title_required" xml:space="preserve">
+    <value>Entrez le titre du poste.</value>
+  </data>
+  <data name="JobPostErr_duties_required" xml:space="preserve">
+    <value>Entrez les tâches.</value>
+  </data>
+  <data name="JobPostErr_pay_invalid" xml:space="preserve">
+    <value>Entrez des montants supérieurs à zéro.</value>
+  </data>
+  <data name="JobPostErr_pay_order" xml:space="preserve">
+    <value>Le maximum est inférieur au minimum.</value>
+  </data>
+  <data name="JobPostErr_hours_invalid" xml:space="preserve">
+    <value>Entrez de 1 à 80 heures par semaine.</value>
+  </data>
+  <data name="JobPostErr_employees_invalid" xml:space="preserve">
+    <value>Entrez le nombre de personnes employées, 0 ou plus.</value>
+  </data>
+  <data name="JobPostChecklistTitle" xml:space="preserve">
+    <value>Ce que les règles de l&apos;Ontario énumèrent pour cette offre</value>
+  </data>
+  <data name="JobPostApplies_Yes" xml:space="preserve">
+    <value>Avec {0} personnes employées ou plus le jour de la publication, ces règles peuvent viser vos offres publiques.</value>
+  </data>
+  <data name="JobPostApplies_No" xml:space="preserve">
+    <value>Avec moins de {0} personnes employées le jour de la publication, les règles sur les offres d&apos;emploi de la partie III.1 de la Loi de 2000 sur les normes d&apos;emploi ne visent pas vos offres (Règl. de l&apos;Ont. 476/24, art. 1). Vous pouvez quand même inclure les éléments ci-dessous.</value>
+  </data>
+  <data name="JobPostApplies_Unknown" xml:space="preserve">
+    <value>Ces règles visent seulement les employeurs de {0} personnes employées ou plus le jour de la publication. Entrez votre nombre de personnes employées.</value>
+  </data>
+  <data name="JobPostAppliesFromProfile" xml:space="preserve">
+    <value>(selon le nombre de personnes employées du profil de votre entreprise)</value>
+  </data>
+  <data name="JobPostChecklistIntro" xml:space="preserve">
+    <value>Chaque élément indique si le texte ci-dessous le contient. Cette liste n&apos;affirme pas que l&apos;offre est conforme.</value>
+  </data>
+  <data name="JobPostItem_pay" xml:space="preserve">
+    <value>Salaire prévu ou fourchette</value>
+  </data>
+  <data name="JobPostItem_vacancy" xml:space="preserve">
+    <value>Mention d&apos;un poste vacant existant</value>
+  </data>
+  <data name="JobPostItem_ai" xml:space="preserve">
+    <value>Mention de l&apos;utilisation de l&apos;intelligence artificielle</value>
+  </data>
+  <data name="JobPostItem_canadian_experience" xml:space="preserve">
+    <value>Aucune exigence d&apos;expérience canadienne</value>
+  </data>
+  <data name="JobPostItem_interview_follow_up" xml:space="preserve">
+    <value>Réponse aux personnes reçues en entrevue</value>
+  </data>
+  <data name="JobPostItem_keep_copies" xml:space="preserve">
+    <value>Conservation des copies</value>
+  </data>
+  <data name="JobPostRule_pay" xml:space="preserve">
+    <value>L&apos;offre indique le salaire prévu ou une fourchette. L&apos;écart d&apos;une fourchette ne peut pas dépasser l&apos;équivalent de {0} par année. Non requis lorsque le salaire, ou le haut de la fourchette, dépasse l&apos;équivalent de {1} par année.</value>
+  </data>
+  <data name="JobPostRule_vacancy" xml:space="preserve">
+    <value>L&apos;offre précise si elle vise un poste vacant existant.</value>
+  </data>
+  <data name="JobPostRule_ai" xml:space="preserve">
+    <value>Si l&apos;intelligence artificielle sert à trier, évaluer ou choisir les candidatures au poste, l&apos;offre le mentionne.</value>
+  </data>
+  <data name="JobPostRule_canadian_experience" xml:space="preserve">
+    <value>L&apos;offre et son formulaire de candidature ne contiennent aucune exigence liée à l&apos;expérience canadienne.</value>
+  </data>
+  <data name="JobPostRule_interview_follow_up" xml:space="preserve">
+    <value>Après l&apos;offre : dites à chaque personne reçue en entrevue si une décision d&apos;embauche a été prise, dans les {2} jours suivant sa dernière entrevue, en personne, par écrit ou par un moyen technologique.</value>
+  </data>
+  <data name="JobPostRule_keep_copies" xml:space="preserve">
+    <value>Après l&apos;offre : conservez une copie de l&apos;offre et de son formulaire de candidature pendant {3} ans après son retrait, et ce que vous avez dit à chaque personne reçue en entrevue pendant {3} ans.</value>
+  </data>
+  <data name="JobPostStatus_Included" xml:space="preserve">
+    <value>Inclus dans le texte</value>
+  </data>
+  <data name="JobPostStatus_NotNeeded" xml:space="preserve">
+    <value>Aucune mention requise</value>
+  </data>
+  <data name="JobPostStatus_Missing" xml:space="preserve">
+    <value>Réponse manquante</value>
+  </data>
+  <data name="JobPostStatus_Warning" xml:space="preserve">
+    <value>À corriger</value>
+  </data>
+  <data name="JobPostStatus_After" xml:space="preserve">
+    <value>À faire après la publication</value>
+  </data>
+  <data name="JobPostMissing_pay" xml:space="preserve">
+    <value>Entrez le salaire, sauf s&apos;il dépasse la limite de l&apos;exception.</value>
+  </data>
+  <data name="JobPostMissing_vacancy" xml:space="preserve">
+    <value>Indiquez si l&apos;offre vise un poste vacant existant : le texte doit le préciser dans les deux cas.</value>
+  </data>
+  <data name="JobPostMissing_ai" xml:space="preserve">
+    <value>Indiquez si l&apos;intelligence artificielle est utilisée : une mention est requise si c&apos;est le cas.</value>
+  </data>
+  <data name="JobPostPayTooWide" xml:space="preserve">
+    <value>L&apos;écart de la fourchette est de {0} par année, plus que la limite de {1}. Réduisez la fourchette.</value>
+  </data>
+  <data name="JobPostPayExempt" xml:space="preserve">
+    <value>Le salaire dépasse l&apos;équivalent de {0} par année : l&apos;indiquer n&apos;est pas requis. Votre texte l&apos;inclut tel qu&apos;il est entré.</value>
+  </data>
+  <data name="JobPostAnnualNote" xml:space="preserve">
+    <value>Fourchette horaire comparée à {0} heures par semaine, 52 semaines : écart de {1} par année. Le règlement ne précise pas comment convertir une fourchette horaire.</value>
+  </data>
+  <data name="JobPostCanadianFound" xml:space="preserve">
+    <value>Votre texte mentionne l&apos;expérience canadienne : </value>
+  </data>
+  <data name="JobPostSourceAct_pay" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.2</value>
+  </data>
+  <data name="JobPostSourceReg_pay" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, art. 3 et 4</value>
+  </data>
+  <data name="JobPostSourceAct_vacancy" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.5</value>
+  </data>
+  <data name="JobPostSourceAct_ai" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.4</value>
+  </data>
+  <data name="JobPostSourceReg_ai" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, par. 2 (1) (définition)</value>
+  </data>
+  <data name="JobPostSourceAct_canadian_experience" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.3</value>
+  </data>
+  <data name="JobPostSourceAct_interview_follow_up" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, art. 8.6</value>
+  </data>
+  <data name="JobPostSourceReg_interview_follow_up" xml:space="preserve">
+    <value>Règl. de l&apos;Ont. 476/24, art. 5</value>
+  </data>
+  <data name="JobPostSourceAct_keep_copies" xml:space="preserve">
+    <value>Loi de 2000 sur les normes d&apos;emploi, par. 15 (7.1) et (7.1.1)</value>
+  </data>
+  <data name="JobPostExcluded" xml:space="preserve">
+    <value>Ne sont pas visés : une campagne de recrutement générale ou une affiche « On embauche » qui ne nomme aucun poste précis, une offre réservée à votre personnel actuel et le travail exercé hors de l&apos;Ontario (Règl. de l&apos;Ont. 476/24, par. 2 (1)).</value>
+  </data>
+  <data name="JobPostTextTitle" xml:space="preserve">
+    <value>Votre offre</value>
+  </data>
+  <data name="JobPostTextIntro" xml:space="preserve">
+    <value>Votre titre, vos tâches et vos qualifications restent tels que vous les avez écrits; Complice ajoute les mentions sur le salaire, le poste vacant et l&apos;intelligence artificielle dans chaque langue. Traduisez votre propre texte pour la version française.</value>
+  </data>
+  <data name="JobPostTextEn" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="JobPostTextFr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="JobPostPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="JobPostPdfFooter" xml:space="preserve">
+    <value>Brouillon préparé le {0}. Relisez-le avant de le publier. Information, et non un avis juridique; aucune garantie de conformité.</value>
+  </data>
+  <data name="JobPostFromObligation" xml:space="preserve">
+    <value>Rédiger une offre d&apos;emploi</value>
+  </data>
+  <data name="DashJobPostTitle" xml:space="preserve">
+    <value>Offres d&apos;emploi</value>
+  </data>
+  <data name="DashJobPostHint" xml:space="preserve">
+    <value>Rédigez une offre d&apos;emploi publique avec les mentions que nomment les règles de l&apos;Ontario, en anglais et en français.</value>
+  </data>
+  <data name="DashJobPostButton" xml:space="preserve">
+    <value>Rédiger une offre</value>
+  </data>
+  <data name="JobPostBand_n1_5" xml:space="preserve">
+    <value>1 à 5 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n6_9" xml:space="preserve">
+    <value>6 à 9 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n10_19" xml:space="preserve">
+    <value>10 à 19 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n20_24" xml:space="preserve">
+    <value>20 à 24 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n25_49" xml:space="preserve">
+    <value>25 à 49 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n50_99" xml:space="preserve">
+    <value>50 à 99 personnes employées</value>
+  </data>
+  <data name="JobPostBand_n100_plus" xml:space="preserve">
+    <value>100 personnes employées ou plus</value>
   </data>
 </root>

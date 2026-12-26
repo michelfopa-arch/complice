@@ -42,7 +42,7 @@ public class QualityRound3Tests
         foreach (var words in new[] { "Thank-you certificate", "after our end-of-pilot call", "3 more months free", "every paid feature included",
                      "starting when the 4 weeks end", "No card, no commitment", "cannot be exchanged for money" })
             Assert.Contains(words, English["PilotCertificate"]);
-        foreach (var words in new[] { "Certificat de remerciement", "Après notre appel de fin de projet pilote".ToLowerInvariant(), "3 mois de plus gratuits",
+        foreach (var words in new[] { "Certificat de remerciement", "Après notre appel de fin du programme pilote".ToLowerInvariant(), "3 mois de plus gratuits",
                      "toutes les fonctions payantes comprises", "à compter de la fin des 4 semaines", "Aucune carte, aucun engagement",
                      "il ne peut pas être échangé contre de l'argent" })
             Assert.Contains(words, French["PilotCertificate"]);

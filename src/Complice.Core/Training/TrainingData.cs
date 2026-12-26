@@ -38,8 +38,11 @@ public sealed record TrainingRecord
     /// <summary>The certificate's file name, when one was uploaded.</summary>
     public string? FileName { get; init; }
     public DateTime RecordedUtc { get; init; }
+    /// <summary>Roadmap #39: the person took the business's own training through their link (and confirmed with their name).</summary>
+    public int? TrainingCompletionId { get; init; }
 
     public bool HasCertificate => FileName is not null;
+    public bool ThroughLink => TrainingCompletionId is not null;
 }
 
 /// <summary>Where a certificate is kept (a key in the file store) and how to send it back.</summary>
@@ -77,6 +80,23 @@ public sealed class TrainingData(SqlConnectionFactory connections)
             "rules.TrainingCourse_List", new { JurisdictionCode = jurisdictionCode },
             commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken))).AsList();
     }
+
+    /// <summary>
+    /// The courses of the province and, after them, the trainings this business imported (roadmap #39, "own-{id}"): those
+    /// tie to no obligation (Complice never says they meet one) and list only the people who have a record.
+    /// </summary>
+    public async Task<IReadOnlyList<TrainingCourse>> CoursesForTenantAsync(int tenantId, string jurisdictionCode, CancellationToken cancellationToken = default)
+    {
+        var courses = (await CoursesAsync(jurisdictionCode, cancellationToken)).ToList();
+        courses.AddRange((await new OwnTrainingData(connections).ListAsync(tenantId, cancellationToken)).Select(AsCourse));
+        return courses;
+    }
+
+    /// <summary>An imported training as a course: same title in both languages (the owner's), no obligation, its validity.</summary>
+    public static TrainingCourse AsCourse(OwnTrainingSummary own) => new()
+    {
+        TrainingCode = own.Code, ObligationCode = "", TitleEn = own.Title, TitleFr = own.Title, ValidMonths = own.ValidMonths, EveryEmployee = false,
+    };
 
     /// <summary>The records that were not removed, newest first; only one employee's when <paramref name="employeeId"/> is set.</summary>
     public async Task<IReadOnlyList<TrainingRecord>> RecordsAsync(int tenantId, int? employeeId = null, CancellationToken cancellationToken = default)

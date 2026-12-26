@@ -219,14 +219,14 @@ public class TrustPagesTests
         Assert.Contains("[ops].[ContactMessage] WHERE [CreatedUtc] < DATEADD(YEAR, -1", purge);
         Assert.Contains("[ops].[AppError] WHERE [LastSeenUtc] < DATEADD(DAY, -30", purge);
         var provision = File.ReadAllText(Path.Combine(Root(), "scripts", "azure-provision.ps1"));
-        Assert.Contains("--weekly-retention P5W --monthly-retention P12M --yearly-retention P7Y", provision);
+        Assert.Contains("--weekly-retention P5W --monthly-retention P3M --yearly-retention PT0S", provision);
         Assert.Contains("--retention-days 7", provision);
         Assert.Contains("--delete-retention-days 30", provision);
         Assert.Contains("daysAfterCreationGreaterThan = 30", provision);
         Assert.Contains("--allow-shared-key-access false", provision);
         Assert.Contains("--enable-ad-only-auth", provision);
         var en = Web("Pages", "Legal", "_RetentionEn.cshtml");
-        foreach (var phrase in new[] { "weekly for 5 weeks, monthly for 12 months, yearly for 7 years", "Any moment of the last 7 days", "Recoverable for 30 days", "Deleted 90 days after sending", "30 days, then deleted" })
+        foreach (var phrase in new[] { "weekly for 5 weeks and monthly for 3 months, no yearly copy", "Any moment of the last 7 days", "Recoverable for 30 days", "Deleted 90 days after sending", "30 days, then deleted" })
             Assert.Contains(phrase, en);
     }
 }

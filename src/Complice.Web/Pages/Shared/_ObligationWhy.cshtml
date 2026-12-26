@@ -1,12 +1,19 @@
 @model Complice.Core.Rules.Obligation
 @* Roadmap #94: one short line saying why an obligation is listed, built from the rule's conditions and the answers
    that match them (rules.Obligation_Evaluate*, result 3), with its first official source. No text per obligation:
-   a rule without conditions may apply to every employer of the province. The owner decides what to do. *@
+   a rule without conditions may apply to every employer of the province. The owner decides what to do.
+   Legal review 2026-12-22 (A3): a headcount answer is a band, not the rule's own count (per establishment, workers
+   regularly employed, on January 1...), so the line also gives the rule's threshold ("ObligationThreshold_{code}",
+   "__QC" for Québec) for the reader to check, or asks them to check it in the source when no text exists. *@
 @{
     var culture = Cultures.Current(Context);
-    var why = Model.Reasons.Count == 0
-        ? T["ObligationWhyEveryEmployer"].Value
-        : string.Join("; ", Model.Reasons.Select(r => T["ObligationWhyAnswer", r.Option(culture), r.Question(culture)].Value));
+    var parts = Model.Reasons.Select(r => T["ObligationWhyAnswer", r.Option(culture), r.Question(culture)].Value).ToList();
+    if (Model.Reasons.Any(r => r.QuestionCode == "headcount"))
+    {
+        var threshold = T["ObligationThreshold_" + Model.ObligationCode];
+        parts.Add(threshold.ResourceNotFound ? T["ObligationWhyCheckThreshold"].Value : T["ObligationWhyThreshold", threshold.Value].Value);
+    }
+    var why = parts.Count == 0 ? T["ObligationWhyEveryEmployer"].Value : string.Join("; ", parts);
     var source = Model.Sources.FirstOrDefault();
 }
 <div class="small obligation-why" data-why>

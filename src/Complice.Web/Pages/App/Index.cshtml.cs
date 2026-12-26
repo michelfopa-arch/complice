@@ -45,6 +45,8 @@ public class IndexModel(
     public IReadOnlyList<OwnPolicySummary> OwnReviews { get; private set; } = [];
     /// <summary>How many policies are adopted (B4: the signatures tile says "no employees yet" rather than "no policy").</summary>
     public int AdoptedPolicies { get; private set; }
+    /// <summary>Roadmap #87, slice H: required templates not adopted yet that the guided pass would open.</summary>
+    public int PassCount { get; private set; }
     /// <summary>Open harassment complaint cases (roadmap #25); only the owner sees any.</summary>
     public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> OpenComplaints { get; private set; } = [];
     /// <summary>Confidentiality incidents whose risk is not assessed or whose notifications are missing (roadmap #32).</summary>
@@ -98,6 +100,7 @@ public class IndexModel(
             // Round 7: the policies in force, templates and own policies (it counted every template of the province).
             AdoptedPolicies = adopted.Count(p => p.AdoptedPolicyId is not null) + own.Count;
             OutdatedPolicies = adopted.Where(p => p.IsOutdated).ToList();
+            PassCount = GuidedPass.Queue(adopted).Count;
             OwnReviews = ReminderDigest.OwnReviewsOf(own, OntarioClock.Today);
             Training = await training.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
             Posters = await posters.ForTenantAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);

@@ -114,6 +114,8 @@ public class ProvinceWordingTests
         "PackRightsWhy",
         // The other-province page: names the business's own province, on purpose, on either site (ProvinceSite).
         "OtherProvinceTitle_ON",
+        // Roadmap #121: the job posting builder and its dashboard card, shown only to Ontario businesses (the page answers 404 to others).
+        "JobPostIntro", "JobPostChecklistTitle", "JobPostExcluded", "DashJobPostHint",
     ];
 
     private static string Resources()

@@ -344,3 +344,25 @@ document.querySelectorAll("[data-add-send]").forEach(button => {
     email.addEventListener("input", update);
     update();
 });
+
+// Roadmap #87, slice E: a policy's form saves itself as the owner types (data-autosave: the address to post to), a
+// moment after the last change, and when the page is left. The answers come back when the policy is opened again.
+(() => {
+    const form = document.querySelector("form[data-autosave]");
+    if (!form || !window.fetch) return;
+    const status = form.querySelector("[data-autosave-status]");
+    let timer = 0, dirty = false;
+    const save = keepalive => {
+        if (!dirty) return;
+        dirty = false;
+        clearTimeout(timer);
+        fetch(form.dataset.autosave, { method: "POST", body: new FormData(form), credentials: "same-origin", keepalive })
+            .then(r => { if (r.ok && status) status.textContent = form.dataset.autosaveDone; })
+            .catch(() => { dirty = true; });
+    };
+    const changed = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => save(false), 1500); };
+    form.addEventListener("input", changed);
+    form.addEventListener("change", changed);
+    form.addEventListener("submit", () => { dirty = false; clearTimeout(timer); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(true); });
+})();

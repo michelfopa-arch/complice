@@ -31,7 +31,7 @@
         <tr><th scope="row">Billing</th><td>Complice's own copy (plan, status, Stripe customer number, the terms accepted before each purchase) is deleted with the business. Payments and invoices stay in our Stripe account, as part of Complice's own accounting records, for as long as tax law requires.</td><td>Businesses must generally keep their records six years from the end of the last tax year they relate to (<a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/keeping-records/where-keep-your-records-long-request-permission-destroy-them-early.html" target="_blank" rel="noopener">Canada Revenue Agency</a>).</td></tr>
         <tr><th scope="row">Error logs and performance measures</th><td>30 days</td><td>To find and fix problems. Designed not to contain names or email addresses.</td></tr>
         <tr><th scope="row">Daily usage counts</th><td>Kept</td><td>They contain no information about who used Complice.</td></tr>
-        <tr><th scope="row">Database backups</th><td>Any moment of the last 7 days; long-term copies weekly for 5 weeks, monthly for 12 months, yearly for 7 years</td><td>Disaster recovery only.</td></tr>
+        <tr><th scope="row">Database backups</th><td>Any moment of the last 7 days; long-term copies weekly for 5 weeks and monthly for 3 months, no yearly copy</td><td>Disaster recovery only.</td></tr>
         <tr><th scope="row">Deleted or replaced files</th><td>Recoverable for 30 days, then gone</td><td>To undo a mistake.</td></tr>
     </tbody>
 </table>
@@ -41,7 +41,7 @@
     <li><strong>Database.</strong> Every day, a job deletes the rows whose period is over, as listed above.</li>
     <li><strong>Closing a business.</strong> The owner closes the business from <strong>My account</strong>, after typing its name. The subscription stops, everyone loses access, signing links and the calendar address stop working, and the owner's account is erased at once. A copy of the records is saved and linked in the closing email. 30 days later, every row of the business is deleted from the database, then its files and that copy are deleted from storage.</li>
     <li><strong>Files.</strong> A deleted file can be recovered for 30 days (a protection against mistakes), and then it is gone; older versions of a file are also deleted 30 days after they are replaced.</li>
-    <li><strong>Backups.</strong> Information deleted from the database stays in the backups until each backup expires (up to 7 years for the yearly copies). Backups are encrypted, used only to restore the service after a disaster, and never used to bring back deleted information otherwise.</li>
+    <li><strong>Backups.</strong> Information deleted from the database stays in the backups until each backup expires (up to 3 months for the monthly copies). Backups are encrypted, used only to restore the service after a disaster, and never used to bring back deleted information otherwise.</li>
     <li><strong>Support mailbox.</strong> Emails are deleted automatically after 1 year.</li>
 </ul>
 

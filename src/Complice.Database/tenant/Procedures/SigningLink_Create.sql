@@ -25,8 +25,10 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM [tenant].[Employee] WHERE [TenantId] = @TenantId AND [EmployeeId] = @EmployeeId AND [IsArchived] = 0)
         THROW 50055, N'SIGNATURE_EMPLOYEE_INVALID', 1;
 
+    -- Roadmap #39: with no policy given, a training to take is enough.
     IF NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingSignatures](@TenantId)
                    WHERE [EmployeeId] = @EmployeeId AND (@AdoptedPolicyId IS NULL OR [AdoptedPolicyId] = @AdoptedPolicyId))
+       AND (@AdoptedPolicyId IS NOT NULL OR NOT EXISTS (SELECT 1 FROM [tenant].[fn_PendingTrainings](@TenantId) WHERE [EmployeeId] = @EmployeeId))
         THROW 50056, N'ALREADY_SIGNED', 1;
 
     IF EXISTS (SELECT 1 FROM [billing].[fn_Access](@TenantId, SYSUTCDATETIME()) WHERE [Access] = 'free')

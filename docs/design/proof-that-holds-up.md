@@ -158,7 +158,8 @@ Design:
 - `tenant.Activity_Record`, in the caller's transaction, just before COMMIT: `UPDLOCK` on the head row; `Seq = LastSeq + 1`;
   `PayloadHash = SHA-256` of the canonical payload; `EntryHash = SHA-256(PrevHash || Seq || PayloadHash)`; update the head.
   Separating the payload hash means a later Law 25 erasure of `Detail` (for example an invited person's email) can
-  blank the text and keep the chain valid.
+  blank the text and keep the chain valid. (2026-12-21: that alone was not enough, the payload hash includes `Detail`;
+  see [journal-erasure-2026-12-21.md](journal-erasure-2026-12-21.md) for the erasure entry that solves it.)
 - Canonical form (version `v1`, written once in this document and in `ProofChain.cs`): fields in a fixed order, each
   written as `{length}:{value}`, joined by `|`; NULL is `-`; dates `yyyy-MM-ddTHH:mm:ssZ`; binary as lowercase hex;
   hashed with `HASHBYTES('SHA2_256', @s)` on NVARCHAR, so **UTF-16LE** bytes (C# `Encoding.Unicode`). Genesis `PrevHash`

@@ -8,7 +8,7 @@ BEGIN
 
     SELECT [ActivityId], [TenantId], [OccurredUtc], [ActorKind], [ActorUserId], [ActorEmployeeId], [Action], [SubjectKind],
            [SubjectId], [EmployeeId], [Detail], [RecordId], [EmployerSignedIn], [Seq], [RecordHash], [PayloadHash],
-           [PrevHash], [EntryHash]
+           [PrevHash], [EntryHash], [ErasedBySeq]
     FROM [tenant].[ActivityLog] WHERE [TenantId] = @TenantId ORDER BY [Seq];
 
     SELECT [TenantId], [LastSeq], [LastHash] FROM [ops].[ProofChainHead] WHERE [TenantId] = @TenantId;

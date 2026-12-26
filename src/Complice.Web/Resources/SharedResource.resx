@@ -159,6 +159,63 @@
   <data name="ObligationWhyAnswer" xml:space="preserve">
     <value>you answered “{0}” to “{1}”</value>
   </data>
+  <data name="ObligationWhyThreshold" xml:space="preserve">
+    <value>the rule's threshold: {0}</value>
+  </data>
+  <data name="ObligationWhyCheckThreshold" xml:space="preserve">
+    <value>check the exact threshold in the source</value>
+  </data>
+  <data name="ObligationThreshold_prevention_action_plan__QC" xml:space="preserve">
+    <value>19 workers or fewer in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_hs_liaison_officer__QC" xml:space="preserve">
+    <value>19 workers or fewer in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_prevention_program__QC" xml:space="preserve">
+    <value>20 or more workers in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_hs_committee__QC" xml:space="preserve">
+    <value>20 or more workers in an establishment</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity__QC" xml:space="preserve">
+    <value>an average of 10 or more employees</value>
+  </data>
+  <data name="ObligationThreshold_francization__QC" xml:space="preserve">
+    <value>25 or more people employed in Québec over a period of 6 months</value>
+  </data>
+  <data name="ObligationThreshold_ohs_policy" xml:space="preserve">
+    <value>more than 5 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_ohs_program" xml:space="preserve">
+    <value>more than 5 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_hs_representative" xml:space="preserve">
+    <value>6 to 19 workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_jhsc" xml:space="preserve">
+    <value>20 or more workers regularly employed</value>
+  </data>
+  <data name="ObligationThreshold_pay_equity" xml:space="preserve">
+    <value>10 or more employees in Ontario</value>
+  </data>
+  <data name="ObligationThreshold_aoda_report" xml:space="preserve">
+    <value>20 or more employees in the province</value>
+  </data>
+  <data name="ObligationThreshold_disconnect_policy" xml:space="preserve">
+    <value>25 or more employees on January 1</value>
+  </data>
+  <data name="ObligationThreshold_monitoring_policy" xml:space="preserve">
+    <value>25 or more employees on January 1</value>
+  </data>
+  <data name="ObligationThreshold_new_hire_info" xml:space="preserve">
+    <value>25 or more employees on the new hire's first day</value>
+  </data>
+  <data name="ObligationThreshold_job_postings" xml:space="preserve">
+    <value>25 or more employees on the day the job is posted</value>
+  </data>
+  <data name="ObligationThreshold_ai_disclosure" xml:space="preserve">
+    <value>25 or more employees on the day the job is posted</value>
+  </data>
   <data name="ObligationWhyEveryEmployer" xml:space="preserve">
     <value>it may apply to every employer in Ontario</value>
   </data>
@@ -1123,13 +1180,13 @@
     <value>Free trial: {0} {0:plural:day|days} left</value>
   </data>
   <data name="BillingTrialHint" xml:space="preserve">
-    <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your obligations list and one policy.</value>
+    <value>Every feature is open until {0}, with no card needed. After that, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="BillingFree" xml:space="preserve">
     <value>Free plan</value>
   </data>
   <data name="BillingFreeHint" xml:space="preserve">
-    <value>You keep your obligations list and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders, or buy a policy once.</value>
+    <value>You keep your list of rules that may apply and one policy. Subscribe to adopt every policy, collect signatures, print the binder and get reminders, or buy a policy once.</value>
   </data>
   <data name="BillingSubscribe" xml:space="preserve">
     <value>Subscribe to {0}</value>
@@ -1456,7 +1513,7 @@
     <value>The employment standards and workplace safety rules that can apply to a business with employees in {0}, in plain language, with the official source for each. Which ones apply to you depends on your size and your work.</value>
   </data>
   <data name="PublicRulesCta" xml:space="preserve">
-    <value>Find out which rules apply to you</value>
+    <value>Find out which rules may apply to you</value>
   </data>
   <data name="PublicRulesBack" xml:space="preserve">
     <value>All workplace rules for {0} employers</value>
@@ -1534,7 +1591,7 @@
     <value>Hiring</value>
   </data>
   <data name="QuizTitle" xml:space="preserve">
-    <value>Which workplace rules apply to my business?</value>
+    <value>Which workplace rules may apply to my business?</value>
   </data>
   <data name="QuizDescription" xml:space="preserve">
     <value>Answer a few questions about your Ontario business and get the list of employment standards and workplace safety rules that may apply to you, with official sources. Free, no account needed.</value>
@@ -1554,14 +1611,17 @@
   <data name="QuizResultCount" xml:space="preserve">
     <value>Based on your answers, {0} workplace rules may apply to your business:</value>
   </data>
+  <data name="QuizResultLimits" xml:space="preserve">
+    <value>This list is general information, built only from your answers and from the rules Complice presents. It is not a review of your business and it is not complete: other rules may apply, for example those of your sector or of a collective agreement. A rule that is not listed may still apply to you. Read each rule's official source; for your own situation, ask a lawyer or the government body named in the source.</value>
+  </data>
   <data name="QuizOutsideProvince" xml:space="preserve">
     <value>Complice covers businesses whose employees all work in Ontario. With employees in another province, the rules of that province also apply to them, and Complice can&apos;t list them yet.</value>
   </data>
   <data name="QuizCtaTitle" xml:space="preserve">
-    <value>Turn this list into a plan</value>
+    <value>Keep track of these rules in Complice</value>
   </data>
   <data name="QuizCtaText" xml:space="preserve">
-    <value>With Complice, each rule becomes a task you can check off: templates to adopt, employee signatures, reminders before each review and a proof binder ready in one click.</value>
+    <value>Official models and templates you choose and adapt, staff signatures, reminders before each review and a proof binder ready to print.</value>
   </data>
   <data name="QuizCtaHint" xml:space="preserve">
     <value>Start your trial with this button and your answers come with you: no need to answer again.</value>
@@ -1789,7 +1849,7 @@
     <value>Free tools for Ontario employers</value>
   </data>
   <data name="ToolsDescription" xml:space="preserve">
-    <value>Free tools for Ontario employers: find which workplace rules apply to you, check a job posting, and calculate termination, severance and vacation pay.</value>
+    <value>Free tools for Ontario employers: find which workplace rules may apply to you, check a job posting, and calculate termination, severance and vacation pay.</value>
   </data>
   <data name="ToolsIntro" xml:space="preserve">
     <value>No account needed, nothing saved. Each tool links to the official sources.</value>
@@ -2875,7 +2935,7 @@
     <value>Hiring and job postings</value>
   </data>
   <data name="GuideGroup_policies" xml:space="preserve">
-    <value>Required policies, posters and training</value>
+    <value>Policies, posters and training the law requires of some employers</value>
   </data>
   <data name="GuideGroup_pay" xml:space="preserve">
     <value>Pay, termination and new employees</value>
@@ -4314,7 +4374,7 @@
     <value>Free tools for Québec employers</value>
   </data>
   <data name="ToolsDescription__QC" xml:space="preserve">
-    <value>Free tools for Québec employers: find which workplace rules apply to you, and calculate the notice of termination, vacation pay and statutory holiday pay.</value>
+    <value>Free tools for Québec employers: find which workplace rules may apply to you, and calculate the notice of termination, vacation pay and statutory holiday pay.</value>
   </data>
   <data name="Category_language" xml:space="preserve">
     <value>French language</value>
@@ -5217,10 +5277,10 @@
     <value>For your resource page or your newsletter, in French and in English. Shorten or change it as you like.</value>
   </data>
   <data name="SnBlurb" xml:space="preserve">
-    <value>Complice: free tools for Ontario employers. Find which employment standards and health and safety rules apply to your business, calculate termination, vacation and public holiday pay, check a job posting, and read plain-language guides, each with its official source. Free, in English and French, no account needed. Information, not legal advice.</value>
+    <value>Complice: free tools for Ontario employers. Find which employment standards and health and safety rules may apply to your business, calculate termination, vacation and public holiday pay, check a job posting, and read plain-language guides, each with its official source. Free, in English and French, no account needed. Information, not legal advice.</value>
   </data>
   <data name="SnBlurb__QC" xml:space="preserve">
-    <value>Complice: free tools for Québec employers. Find which labour standards, health and safety and French-at-work rules apply to your business, calculate the notice of termination, vacation pay and statutory holiday pay, and read plain-language guides, each with its official source. Free, in French and English, no account needed. Information, not legal advice.</value>
+    <value>Complice: free tools for Québec employers. Find which labour standards, health and safety and French-at-work rules may apply to your business, calculate the notice of termination, vacation pay and statutory holiday pay, and read plain-language guides, each with its official source. Free, in French and English, no account needed. Information, not legal advice.</value>
   </data>
   <data name="SnInFrench" xml:space="preserve">
     <value>In French</value>
@@ -5274,10 +5334,10 @@
     <value>What Complice does for your clients</value>
   </data>
   <data name="AccWhat1" xml:space="preserve">
-    <value>The list of employment standards and health and safety rules that apply to each business, by its size and its work, with the official source.</value>
+    <value>The list of employment standards and health and safety rules that may apply to each business, by its size and its work, with the official source.</value>
   </data>
   <data name="AccWhat1__QC" xml:space="preserve">
-    <value>The list of labour standards, health and safety and French-at-work rules that apply to each business, by its size and its work, with the official source.</value>
+    <value>The list of labour standards, health and safety and French-at-work rules that may apply to each business, by its size and its work, with the official source.</value>
   </data>
   <data name="AccWhat2" xml:space="preserve">
     <value>Templates of policies the law may require, such as workplace harassment, workplace violence, disconnecting from work and electronic monitoring, to fill in, adopt and have signed by staff.</value>
@@ -5313,7 +5373,7 @@
     <value>A link to send to a client</value>
   </data>
   <data name="AccShareText" xml:space="preserve">
-    <value>The free quiz shows a business which rules apply to it, with the official sources, without an account. It is a good first step before talking about a plan.</value>
+    <value>The free quiz shows a business which rules may apply to it, with the official sources, without an account. It is a good first step before talking about a plan.</value>
   </data>
   <data name="AccLimitsTitle" xml:space="preserve">
     <value>Limits</value>
@@ -5343,10 +5403,16 @@
     <value>Try Complice free for 4 weeks, with our help to set it up: a pilot program for small employers in Québec with no HR department.</value>
   </data>
   <data name="PilotIntro" xml:space="preserve">
-    <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+    <value>You have 5 to 49 people working for you in Ontario and no HR department? Try Complice free for 4 weeks, with our help to set it up. No credit card. There are 3 places.</value>
   </data>
   <data name="PilotIntro__QC" xml:space="preserve">
-    <value>You have 5 to 49 people working for you in Québec and no HR department? Try Complice free for 4 weeks, with our help to set it up.</value>
+    <value>You have 5 to 49 people working for you in Québec and no HR department? Try Complice free for 4 weeks, with our help to set it up. No credit card. There are 3 places.</value>
+  </data>
+  <data name="PilotWhat" xml:space="preserve">
+    <value>Complice helps you keep track of your HR obligations: the Ontario rules that may apply, with their official sources; policy templates you complete with your own answers; your team signs on their phone from a link, no account; the welcome pack for every new hire; reminders of training to renew, and one PDF proof binder.</value>
+  </data>
+  <data name="PilotWhat__QC" xml:space="preserve">
+    <value>Complice helps you keep track of your HR obligations: the Québec rules that may apply, with their official sources; templates for policies, action plans and prevention programs you complete with your own answers; your team signs on their phone from a link, no account; the welcome pack for every new hire; reminders of training to renew, and one PDF proof binder.</value>
   </data>
   <data name="PilotWhoTitle" xml:space="preserve">
     <value>Who can apply</value>
@@ -5409,7 +5475,7 @@
     <value>Either of us can end the pilot at any time, by email, at no cost.</value>
   </data>
   <data name="PilotSelection" xml:space="preserve">
-    <value>There are 3 places. We read every application and reply by email, whether or not your business is chosen.</value>
+    <value>There are 3 places. We read every application and reply by email within 3 business days, whether or not your business is chosen.</value>
   </data>
   <data name="PilotLimits" xml:space="preserve">
     <value>Complice gives information and tools, not legal advice. Taking part in the pilot does not make a business compliant: each employer stays responsible for its own obligations.</value>
@@ -5487,7 +5553,7 @@
     <value>We use this information only to consider your application and reply about the pilot, and we keep it for 1 year.</value>
   </data>
   <data name="PilotSent" xml:space="preserve">
-    <value>Thank you, your application is sent. We will reply by email.</value>
+    <value>Thank you, your application is sent. We will read it and reply by email within 3 business days, whether or not your business is chosen. You don't need to create an account before then: if your business is chosen, we set it up with you at the first call, for the 4 free weeks.</value>
   </data>
   <data name="PilotClosed" xml:space="preserve">
     <value>The pilot places are filled. Thank you for your interest. You can still try Complice free for 14 days, with no card.</value>
@@ -5556,7 +5622,7 @@
     <value>No subscription yet? Buy one policy once for {0}, or every policy for {1}: you fill it in, adopt it and print it, and you get its new versions for {2} months. Employee signatures, reminders and the binder come with a plan.</value>
   </data>
   <data name="PrFree" xml:space="preserve">
-    <value>Without a plan, the free plan keeps your obligations list and one policy.</value>
+    <value>Without a plan, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="PrAccountants" xml:space="preserve">
     <value>For accountants: {0} for up to 25 client businesses.</value>
@@ -5784,7 +5850,7 @@
     <value>When Complice fits</value>
   </data>
   <data name="PrBetterComplice" xml:space="preserve">
-    <value>When you want to know which rules may apply to you, adopt policies filled in from your answers, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
+    <value>When you want to know which rules may apply to you, complete policy templates with your own answers and adopt them, get your team&apos;s signatures and keep the proof, for a monthly price and without a contract.</value>
   </data>
   <data name="PrNotAdvice" xml:space="preserve">
     <value>Complice gives information and tools, not legal advice, and does not guarantee that your business follows the law.</value>
@@ -6222,7 +6288,7 @@
     <value>Once the list is done or hidden, three boxes show: [[ProgressLabel]], [[NextReviewLabel]] and [[SignaturesKpi]]. Under [[SignaturesKpi]], [[DashSeeUnsigned]] opens [[UnsignedTitle]]: each person and the policies they still have to sign, ready to show an inspector, with [[UnsignedSendLink]] to send them.</value>
   </data>
   <data name="UgDashboardStep4" xml:space="preserve">
-    <value>Below is the list of obligations for your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
+    <value>Below is the list of rules that may apply to your business. While the set-up list shows, it gives their names, and [[DashObligationsWhy]] shows why each one is listed. Afterwards, each one shows its status: [[Status_missing]], [[Status_done]], [[Status_review_due]] or [[Status_changed]].</value>
   </data>
   <data name="UgDashboardStep5" xml:space="preserve">
     <value>Click an obligation to see what it asks, its official sources and what to do in Complice.</value>
@@ -6249,7 +6315,7 @@
     <value>The checklist: four steps to get set up.</value>
   </data>
   <data name="UgDashboardShot2" xml:space="preserve">
-    <value>The list of obligations for your business, each with its status.</value>
+    <value>The list of rules that may apply to your business, each with its status.</value>
   </data>
   <data name="UgStaffTitle" xml:space="preserve">
     <value>Add your staff</value>
@@ -6633,7 +6699,7 @@
     <value>Cancel any time: your plan ends at the end of the month or year already paid. A month or year already started is not refunded, except where the law requires it.</value>
   </data>
   <data name="UgBillingNote2" xml:space="preserve">
-    <value>Without a plan, the free plan keeps your obligations list and one policy.</value>
+    <value>Without a plan, the free plan keeps your list of rules that may apply and one policy.</value>
   </data>
   <data name="UgBillingNote3" xml:space="preserve">
     <value>No subscription? Under [[OnceTitle]], buy one policy once, or every policy: you get its new versions for 12 months. Signatures, reminders and the binder come with a plan.</value>
@@ -6996,7 +7062,7 @@
     <value>Your team changes, texts change, certificates expire: that is what the monthly price covers. If you only need the text, one policy for {0} or the free CNESST templates may suit you better.</value>
   </data>
   <data name="HomeLead" xml:space="preserve">
-    <value>For small businesses without an HR department: your policies filled in from your answers, then the follow-up, month after month. Keep track of your HR obligations.</value>
+    <value>For small businesses without an HR department: policy templates you complete with your own answers, then the follow-up, month after month. Keep track of the HR rules that may apply to your business.</value>
   </data>
   <data name="HomeNotLawFirm" xml:space="preserve">
     <value>Information that cites its official sources, and tools: not legal advice. We do not guarantee compliance.</value>
@@ -8305,5 +8371,632 @@
   </data>
   <data name="TermSourceRegulation" xml:space="preserve">
     <value>O. Reg. 288/01 (counting employment)</value>
+  </data>
+  <data name="SignReceiptEmailSubject" xml:space="preserve">
+    <value>Your copy: {0} ({1})</value>
+  </data>
+  <data name="SignReceiptEmailBody" xml:space="preserve">
+    <value>You signed "{0}" for {1}. Your receipt is attached: what you signed, its version, the date and time, and the exact text with its fingerprint.</value>
+  </data>
+  <data name="SignReceiptEmailKeep" xml:space="preserve">
+    <value>Keep this email: it is your own copy, separate from your employer's records. You can forward it to a personal address.</value>
+  </data>
+  <data name="PolicyDraftKept" xml:space="preserve">
+    <value>Your answers from {0} were kept.</value>
+  </data>
+  <data name="PolicyDraftStartOver" xml:space="preserve">
+    <value>Start over</value>
+  </data>
+  <data name="PolicyDraftSaved" xml:space="preserve">
+    <value>Answers saved.</value>
+  </data>
+  <data name="PassTitle" xml:space="preserve">
+    <value>Review and adopt, one after another</value>
+  </data>
+  <data name="PassOpen" xml:space="preserve">
+    <value>Review and adopt, one after another</value>
+  </data>
+  <data name="PassCardTitle" xml:space="preserve">
+    <value>{0} policies that may apply, based on your answers, are not adopted yet.</value>
+  </data>
+  <data name="PassCardHint" xml:space="preserve">
+    <value>Open them one after another. On each one, you read it and decide: adopt it yourself or skip it for now.</value>
+  </data>
+  <data name="PassIntro" xml:space="preserve">
+    <value>These {0} policies may apply, based on your answers, and are not adopted yet. They open one at a time, in this order, in their usual form: answers shared by several policies are already filled in, and what you type is kept.</value>
+  </data>
+  <data name="PassOwnerDecides" xml:space="preserve">
+    <value>You decide on each one. Read it, change what you need, then adopt it yourself with its own button, or skip it for now. Nothing is adopted unless you click that button, and there is no way to adopt them all at once.</value>
+  </data>
+  <data name="PassStart" xml:space="preserve">
+    <value>Open the first one</value>
+  </data>
+  <data name="PassNothing" xml:space="preserve">
+    <value>No policy that may apply, based on your answers, is waiting to be adopted. The full list is on the Policies page.</value>
+  </data>
+  <data name="PassStep" xml:space="preserve">
+    <value>Policy {0} of {1}</value>
+  </data>
+  <data name="PassSkip" xml:space="preserve">
+    <value>Skip for now</value>
+  </data>
+  <data name="PassStop" xml:space="preserve">
+    <value>Stop here</value>
+  </data>
+  <data name="PassReviewHint" xml:space="preserve">
+    <value>Read this policy and change what you need. It is adopted only when you click its Adopt button.</value>
+  </data>
+  <data name="PassAdoptedTitle" xml:space="preserve">
+    <value>Adopted by you in this pass ({0})</value>
+  </data>
+  <data name="PassSendHint" xml:space="preserve">
+    <value>Next step: send the policies to your staff to sign.</value>
+  </data>
+  <data name="PassNoStaff" xml:space="preserve">
+    <value>To have them signed, add your staff first.</value>
+  </data>
+  <data name="PassAddStaff" xml:space="preserve">
+    <value>Add your staff</value>
+  </data>
+  <data name="PassNoneAdopted" xml:space="preserve">
+    <value>No policy was adopted in this pass.</value>
+  </data>
+  <data name="PassLaterTitle" xml:space="preserve">
+    <value>Still to review</value>
+  </data>
+  <data name="PassSkippedBadge" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="PassNotOpenedBadge" xml:space="preserve">
+    <value>not opened yet</value>
+  </data>
+  <data name="PassAgain" xml:space="preserve">
+    <value>Start the pass again</value>
+  </data>
+  <data name="PassNeedPlan" xml:space="preserve">
+    <value>{0} other policies that may apply need a plan to be adopted.</value>
+  </data>
+  <data name="PassBackToPolicies" xml:space="preserve">
+    <value>Back to the policies</value>
+  </data>
+  <data name="OwnTrainingEmailItem" xml:space="preserve">
+    <value>Training: {0}</value>
+  </data>
+  <data name="SignBundleEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="SignBundleEmailIntroSteps" xml:space="preserve">
+    <value>{0} asks you to complete {1} {1:plural:thing|things} (policies to read and sign, training to take), on your phone or computer. It takes about {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="StaffReminderEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: reminder, {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="StaffReminderEmailIntroSteps" xml:space="preserve">
+    <value>A reminder: you still have {1} {1:plural:thing|things} to do for {0} (policies to read and sign, training to take). It takes about {2} {2:plural:minute|minutes}, on your phone or computer. {0} asked Complice to send you this reminder.</value>
+  </data>
+  <data name="RenewEmailSubjectSteps" xml:space="preserve">
+    <value>{0}: your new link, {1} {1:plural:thing|things} to do</value>
+  </data>
+  <data name="RenewEmailIntroSteps" xml:space="preserve">
+    <value>Here is the new link you asked for. {0} asks you to complete {1} {1:plural:thing|things} (policies to read and sign, training to take). It takes about {2} {2:plural:minute|minutes}.</value>
+  </data>
+  <data name="OwnTrainingStep" xml:space="preserve">
+    <value>Training: {0}</value>
+  </data>
+  <data name="OwnTrainingFewMinutes" xml:space="preserve">
+    <value>A few minutes</value>
+  </data>
+  <data name="OwnTrainingToTakeTitle" xml:space="preserve">
+    <value>{0} {0:plural:training|trainings} to take</value>
+  </data>
+  <data name="OwnTrainingToTakeIntro" xml:space="preserve">
+    <value>{0} asks you to take this training, then confirm with your name.</value>
+  </data>
+  <data name="OwnTrainingBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="OwnTrainingFrom" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="OwnTrainingContentIn_en" xml:space="preserve">
+    <value>(content in English)</value>
+  </data>
+  <data name="OwnTrainingContentIn_fr" xml:space="preserve">
+    <value>(content in French)</value>
+  </data>
+  <data name="OwnTrainingChanged" xml:space="preserve">
+    <value>{0} changed this training. Please open it again.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstPdf" xml:space="preserve">
+    <value>Please open the document first, then confirm.</value>
+  </data>
+  <data name="OwnTrainingOpenFirstVideo" xml:space="preserve">
+    <value>Please play the video first, then confirm.</value>
+  </data>
+  <data name="OwnTrainingOpenPdf" xml:space="preserve">
+    <value>Open the document (PDF)</value>
+  </data>
+  <data name="OwnTrainingVideoTrouble" xml:space="preserve">
+    <value>If the video does not play, tell {0}.</value>
+  </data>
+  <data name="OwnTrainingPlay" xml:space="preserve">
+    <value>Play the video. It loads from {0}.</value>
+  </data>
+  <data name="OwnTrainingOpenSite" xml:space="preserve">
+    <value>Open the video on {0}</value>
+  </data>
+  <data name="OwnTrainingQuizTryAgain" xml:space="preserve">
+    <value>Not quite. Try again.</value>
+  </data>
+  <data name="OwnTrainingConfirm" xml:space="preserve">
+    <value>I have taken this training</value>
+  </data>
+  <data name="OwnTrainingRecordNote" xml:space="preserve">
+    <value>Your name, the date and time, when you opened the training and your quiz answers are kept as proof for {0}. The content was chosen by {0}; Complice does not review it.</value>
+  </data>
+  <data name="OwnTrainingAddTitle" xml:space="preserve">
+    <value>Add your own training</value>
+  </data>
+  <data name="OwnTrainingWhoTitle" xml:space="preserve">
+    <value>Who should take it?</value>
+  </data>
+  <data name="OwnTrainingDoneCount" xml:space="preserve">
+    <value>{0} of {1} done</value>
+  </data>
+  <data name="OwnTrainingKindPdf" xml:space="preserve">
+    <value>A PDF file</value>
+  </data>
+  <data name="OwnTrainingKindVideo" xml:space="preserve">
+    <value>A video link</value>
+  </data>
+  <data name="OwnTrainingVideo" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="OwnTrainingVersionOf" xml:space="preserve">
+    <value>version of {0}</value>
+  </data>
+  <data name="OwnTrainingOpenFile" xml:space="preserve">
+    <value>Open the file</value>
+  </data>
+  <data name="OwnTrainingOpenLink" xml:space="preserve">
+    <value>Open the video</value>
+  </data>
+  <data name="OwnTrainingPersonDone" xml:space="preserve">
+    <value>Done {0}, name typed: {1}</value>
+  </data>
+  <data name="OwnTrainingFirstTry" xml:space="preserve">
+    <value>quiz {0} on the first try</value>
+  </data>
+  <data name="OwnTrainingPersonSent" xml:space="preserve">
+    <value>Sent {0}, not done yet</value>
+  </data>
+  <data name="OwnTrainingShowLink" xml:space="preserve">
+    <value>Show the link and QR code</value>
+  </data>
+  <data name="OwnTrainingNoEmail" xml:space="preserve">
+    <value>No email: you will get their link to text or show.</value>
+  </data>
+  <data name="OwnTrainingSendButton" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="OwnTrainingChangeTitle" xml:space="preserve">
+    <value>Change this training</value>
+  </data>
+  <data name="OwnTrainingChangeHint" xml:space="preserve">
+    <value>A change makes a new version. People who already took it keep their proof; people who have not get the new version.</value>
+  </data>
+  <data name="OwnTrainingTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="OwnTrainingKindLabel" xml:space="preserve">
+    <value>What is it?</value>
+  </data>
+  <data name="OwnTrainingFileHint" xml:space="preserve">
+    <value>PDF only, 10 MB max, no password. Slides? Save them as PDF first.</value>
+  </data>
+  <data name="OwnTrainingFileKeep" xml:space="preserve">
+    <value>Leave empty to keep {0}.</value>
+  </data>
+  <data name="OwnTrainingVideoHint" xml:space="preserve">
+    <value>YouTube, Vimeo or another site. The video stays on that site: keep it online as long as you need the proof.</value>
+  </data>
+  <data name="OwnTrainingLanguageLabel" xml:space="preserve">
+    <value>Language of the content</value>
+  </data>
+  <data name="OwnTrainingValidLabel" xml:space="preserve">
+    <value>Valid for (months)</value>
+  </data>
+  <data name="OwnTrainingValidHint" xml:space="preserve">
+    <value>Leave empty if it does not expire.</value>
+  </data>
+  <data name="OwnTrainingQuizToggle" xml:space="preserve">
+    <value>Add a quiz (optional, up to {0} questions)</value>
+  </data>
+  <data name="OwnTrainingQuizHint" xml:space="preserve">
+    <value>Write the question and 2 to 4 answers, and tick the right one. Leave a question empty to skip it.</value>
+  </data>
+  <data name="OwnTrainingQuestionLabel" xml:space="preserve">
+    <value>Question {0}</value>
+  </data>
+  <data name="OwnTrainingRightAnswer" xml:space="preserve">
+    <value>Answer {0} is the right one</value>
+  </data>
+  <data name="OwnTrainingAnswerLabel" xml:space="preserve">
+    <value>Answer {0}</value>
+  </data>
+  <data name="OwnTrainingResponsibility" xml:space="preserve">
+    <value>You choose this content and are responsible for it. Complice does not review it and does not say whether it meets a legal requirement.</value>
+  </data>
+  <data name="OwnTrainingSaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="OwnTrainingRemoveHint" xml:space="preserve">
+    <value>Records already made stay in the binder.</value>
+  </data>
+  <data name="OwnTrainingTitleRequired" xml:space="preserve">
+    <value>Give the training a title.</value>
+  </data>
+  <data name="OwnTrainingValidMonthsRange" xml:space="preserve">
+    <value>Enter 1 to {0} months, or leave it empty.</value>
+  </data>
+  <data name="OwnTrainingVideoInvalid" xml:space="preserve">
+    <value>This is not a web link (https://…).</value>
+  </data>
+  <data name="OwnTrainingFileTooLarge" xml:space="preserve">
+    <value>This file is over 10 MB.</value>
+  </data>
+  <data name="OwnTrainingFileNotPdf" xml:space="preserve">
+    <value>Please upload a PDF. Slides can be saved as PDF.</value>
+  </data>
+  <data name="OwnTrainingFileRequired" xml:space="preserve">
+    <value>Choose the PDF file.</value>
+  </data>
+  <data name="OwnTrainingSavedNew" xml:space="preserve">
+    <value>Saved. Who should take it?</value>
+  </data>
+  <data name="OwnTrainingSavedVersion" xml:space="preserve">
+    <value>Saved as a new version. People who already took it keep their proof.</value>
+  </data>
+  <data name="OwnTrainingSavedSame" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="OwnTrainingLimit" xml:space="preserve">
+    <value>You have {0} trainings. Remove one to add another.</value>
+  </data>
+  <data name="OwnTrainingSent" xml:space="preserve">
+    <value>Sent by email to {0} {0:plural:person|people}.</value>
+  </data>
+  <data name="OwnTrainingSentNoEmail" xml:space="preserve">
+    <value>{0} without email: show their link below.</value>
+  </data>
+  <data name="OwnTrainingRemoved" xml:space="preserve">
+    <value>Training removed. Records already made stay in the binder.</value>
+  </data>
+  <data name="OwnTrainingQuizQuestionRequired" xml:space="preserve">
+    <value>Write the question above its answers.</value>
+  </data>
+  <data name="OwnTrainingQuizTooLong" xml:space="preserve">
+    <value>A question is at most 300 characters and an answer 150.</value>
+  </data>
+  <data name="OwnTrainingQuizChoices" xml:space="preserve">
+    <value>Give each question 2 to 4 answers.</value>
+  </data>
+  <data name="OwnTrainingQuizRight" xml:space="preserve">
+    <value>Tick the right answer.</value>
+  </data>
+  <data name="OwnTrainingQuizTooMany" xml:space="preserve">
+    <value>5 questions at most.</value>
+  </data>
+  <data name="OwnTrainingListTitle" xml:space="preserve">
+    <value>Your trainings</value>
+  </data>
+  <data name="OwnTrainingListEmpty" xml:space="preserve">
+    <value>Upload your own training (a PDF or a video link) and send it to your staff like a policy.</value>
+  </data>
+  <data name="OwnTrainingBinderThroughLink" xml:space="preserve">
+    <value>Completed through the link, confirmed with the typed name</value>
+  </data>
+  <data name="JobPostTitle" xml:space="preserve">
+    <value>Job posting builder</value>
+  </data>
+  <data name="JobPostIntro" xml:space="preserve">
+    <value>Write a job posting with the statements Ontario&apos;s rules for public job postings name. Complice lists the items that may apply, with their official source, and shows which ones your text includes. It does not review your hiring or say that a posting complies.</value>
+  </data>
+  <data name="JobPostNotice" xml:space="preserve">
+    <value>Information and a tool, not legal advice; no guarantee of compliance. Review the text before you post it.</value>
+  </data>
+  <data name="JobPostFieldTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="JobPostFieldDuties" xml:space="preserve">
+    <value>Duties</value>
+  </data>
+  <data name="JobPostDutiesHint" xml:space="preserve">
+    <value>What the person will do. Your text is used as you type it.</value>
+  </data>
+  <data name="JobPostFieldQualifications" xml:space="preserve">
+    <value>Qualifications (optional)</value>
+  </data>
+  <data name="JobPostQualificationsHint" xml:space="preserve">
+    <value>The skills, experience and licences the job needs. Do not ask for Canadian experience.</value>
+  </data>
+  <data name="JobPostPayTitle" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="JobPostPayHint" xml:space="preserve">
+    <value>A fixed pay: fill in the minimum only. A range: the minimum and the maximum.</value>
+  </data>
+  <data name="JobPostPayMin" xml:space="preserve">
+    <value>Minimum, or fixed pay ($)</value>
+  </data>
+  <data name="JobPostPayMax" xml:space="preserve">
+    <value>Maximum ($)</value>
+  </data>
+  <data name="JobPostPeriod" xml:space="preserve">
+    <value>Per</value>
+  </data>
+  <data name="JobPostPeriodHour" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="JobPostPeriodMonth" xml:space="preserve">
+    <value>month</value>
+  </data>
+  <data name="JobPostPeriodYear" xml:space="preserve">
+    <value>year</value>
+  </data>
+  <data name="JobPostHours" xml:space="preserve">
+    <value>Hours a week (hourly pay)</value>
+  </data>
+  <data name="JobPostHoursHint" xml:space="preserve">
+    <value>Used only to compare an hourly range with the yearly limit. Empty: {0} hours.</value>
+  </data>
+  <data name="JobPostVacancyQuestion" xml:space="preserve">
+    <value>Is this posting for an existing vacancy?</value>
+  </data>
+  <data name="JobPostVacancyHint" xml:space="preserve">
+    <value>An existing vacancy is a position that is available now for a qualified person to fill.</value>
+  </data>
+  <data name="JobPostVacancyYes" xml:space="preserve">
+    <value>Yes, an existing vacancy</value>
+  </data>
+  <data name="JobPostVacancyNo" xml:space="preserve">
+    <value>No, not an existing vacancy</value>
+  </data>
+  <data name="JobPostAiQuestion" xml:space="preserve">
+    <value>Do you use artificial intelligence to screen, assess or select applicants for this job?</value>
+  </data>
+  <data name="JobPostAiHint" xml:space="preserve">
+    <value>Ask your job board or hiring software whether it ranks, scores or filters applicants automatically. A recruiting firm acting for you counts too.</value>
+  </data>
+  <data name="JobPostEmployees" xml:space="preserve">
+    <value>Employees on the day the posting goes up</value>
+  </data>
+  <data name="JobPostEmployeesHint" xml:space="preserve">
+    <value>Count every employee once, part-time and casual included.</value>
+  </data>
+  <data name="JobPostEmployeesProfile" xml:space="preserve">
+    <value>Your business profile says {0}.</value>
+  </data>
+  <data name="JobPostPreview" xml:space="preserve">
+    <value>Show the checklist and the text</value>
+  </data>
+  <data name="JobPostSave" xml:space="preserve">
+    <value>Save this posting</value>
+  </data>
+  <data name="JobPostSaveChanges" xml:space="preserve">
+    <value>Save the changes</value>
+  </data>
+  <data name="JobPostSaved" xml:space="preserve">
+    <value>&quot;{0}&quot; is saved.</value>
+  </data>
+  <data name="JobPostDeleted" xml:space="preserve">
+    <value>The posting is deleted.</value>
+  </data>
+  <data name="JobPostNotFound" xml:space="preserve">
+    <value>This posting was not found.</value>
+  </data>
+  <data name="JobPostNotAllowed" xml:space="preserve">
+    <value>Only a person of this business can save its postings.</value>
+  </data>
+  <data name="JobPostDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="JobPostNew" xml:space="preserve">
+    <value>Start a new posting</value>
+  </data>
+  <data name="JobPostSavedTitle" xml:space="preserve">
+    <value>Saved postings</value>
+  </data>
+  <data name="JobPostUpdatedOn" xml:space="preserve">
+    <value>Last changed {0}</value>
+  </data>
+  <data name="JobPostErr_title_required" xml:space="preserve">
+    <value>Enter the job title.</value>
+  </data>
+  <data name="JobPostErr_duties_required" xml:space="preserve">
+    <value>Enter the duties.</value>
+  </data>
+  <data name="JobPostErr_pay_invalid" xml:space="preserve">
+    <value>Enter pay amounts above zero.</value>
+  </data>
+  <data name="JobPostErr_pay_order" xml:space="preserve">
+    <value>The maximum pay is lower than the minimum.</value>
+  </data>
+  <data name="JobPostErr_hours_invalid" xml:space="preserve">
+    <value>Enter between 1 and 80 hours a week.</value>
+  </data>
+  <data name="JobPostErr_employees_invalid" xml:space="preserve">
+    <value>Enter the number of employees, 0 or more.</value>
+  </data>
+  <data name="JobPostChecklistTitle" xml:space="preserve">
+    <value>What Ontario&apos;s rules list for this posting</value>
+  </data>
+  <data name="JobPostApplies_Yes" xml:space="preserve">
+    <value>With {0} or more employees on the posting day, these rules may apply to your public job postings.</value>
+  </data>
+  <data name="JobPostApplies_No" xml:space="preserve">
+    <value>With fewer than {0} employees on the posting day, the job posting rules of Part III.1 of the Employment Standards Act do not apply to your postings (O. Reg. 476/24, s. 1). You may still include the items below.</value>
+  </data>
+  <data name="JobPostApplies_Unknown" xml:space="preserve">
+    <value>These rules apply only to employers with {0} or more employees on the posting day. Enter your number of employees.</value>
+  </data>
+  <data name="JobPostAppliesFromProfile" xml:space="preserve">
+    <value>(from your business profile&apos;s number of employees)</value>
+  </data>
+  <data name="JobPostChecklistIntro" xml:space="preserve">
+    <value>Each item says whether the text below includes it. This list is not a statement that the posting complies.</value>
+  </data>
+  <data name="JobPostItem_pay" xml:space="preserve">
+    <value>Expected pay or pay range</value>
+  </data>
+  <data name="JobPostItem_vacancy" xml:space="preserve">
+    <value>Statement on an existing vacancy</value>
+  </data>
+  <data name="JobPostItem_ai" xml:space="preserve">
+    <value>Statement on the use of artificial intelligence</value>
+  </data>
+  <data name="JobPostItem_canadian_experience" xml:space="preserve">
+    <value>No Canadian experience requirement</value>
+  </data>
+  <data name="JobPostItem_interview_follow_up" xml:space="preserve">
+    <value>Telling interviewed applicants</value>
+  </data>
+  <data name="JobPostItem_keep_copies" xml:space="preserve">
+    <value>Keeping copies</value>
+  </data>
+  <data name="JobPostRule_pay" xml:space="preserve">
+    <value>The posting gives the expected pay or a range. A range may not be wider than the equivalent of {0} a year. Not required when the pay, or the top of the range, is above the equivalent of {1} a year.</value>
+  </data>
+  <data name="JobPostRule_vacancy" xml:space="preserve">
+    <value>The posting says whether it is for an existing vacancy.</value>
+  </data>
+  <data name="JobPostRule_ai" xml:space="preserve">
+    <value>If artificial intelligence screens, assesses or selects applicants for the position, the posting says so.</value>
+  </data>
+  <data name="JobPostRule_canadian_experience" xml:space="preserve">
+    <value>The posting and its application form include no requirement related to Canadian experience.</value>
+  </data>
+  <data name="JobPostRule_interview_follow_up" xml:space="preserve">
+    <value>After the posting: tell each applicant you interview whether a hiring decision has been made, within {2} days of their last interview, in person, in writing or using technology.</value>
+  </data>
+  <data name="JobPostRule_keep_copies" xml:space="preserve">
+    <value>After the posting: keep a copy of the posting and its application form for {3} years after it is taken down, and what you told each interviewed applicant for {3} years.</value>
+  </data>
+  <data name="JobPostStatus_Included" xml:space="preserve">
+    <value>Included in the text</value>
+  </data>
+  <data name="JobPostStatus_NotNeeded" xml:space="preserve">
+    <value>No statement needed</value>
+  </data>
+  <data name="JobPostStatus_Missing" xml:space="preserve">
+    <value>Answer missing</value>
+  </data>
+  <data name="JobPostStatus_Warning" xml:space="preserve">
+    <value>To fix</value>
+  </data>
+  <data name="JobPostStatus_After" xml:space="preserve">
+    <value>To do after posting</value>
+  </data>
+  <data name="JobPostMissing_pay" xml:space="preserve">
+    <value>Enter the pay, unless it is above the limit of the exception.</value>
+  </data>
+  <data name="JobPostMissing_vacancy" xml:space="preserve">
+    <value>Answer whether the posting is for an existing vacancy: the text needs the statement either way.</value>
+  </data>
+  <data name="JobPostMissing_ai" xml:space="preserve">
+    <value>Answer whether artificial intelligence is used: a statement is needed when it is.</value>
+  </data>
+  <data name="JobPostPayTooWide" xml:space="preserve">
+    <value>The range is {0} wide a year, wider than the {1} limit. Narrow the range.</value>
+  </data>
+  <data name="JobPostPayExempt" xml:space="preserve">
+    <value>The pay is above the equivalent of {0} a year: including it is not required. Your text includes it as entered.</value>
+  </data>
+  <data name="JobPostAnnualNote" xml:space="preserve">
+    <value>Hourly range compared at {0} hours a week, 52 weeks: {1} wide a year. The regulation does not say how to convert an hourly range.</value>
+  </data>
+  <data name="JobPostCanadianFound" xml:space="preserve">
+    <value>Your text names Canadian experience: </value>
+  </data>
+  <data name="JobPostSourceAct_pay" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.2</value>
+  </data>
+  <data name="JobPostSourceReg_pay" xml:space="preserve">
+    <value>O. Reg. 476/24, ss. 3 and 4</value>
+  </data>
+  <data name="JobPostSourceAct_vacancy" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.5</value>
+  </data>
+  <data name="JobPostSourceAct_ai" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.4</value>
+  </data>
+  <data name="JobPostSourceReg_ai" xml:space="preserve">
+    <value>O. Reg. 476/24, s. 2 (1) (definition)</value>
+  </data>
+  <data name="JobPostSourceAct_canadian_experience" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.3</value>
+  </data>
+  <data name="JobPostSourceAct_interview_follow_up" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 8.6</value>
+  </data>
+  <data name="JobPostSourceReg_interview_follow_up" xml:space="preserve">
+    <value>O. Reg. 476/24, s. 5</value>
+  </data>
+  <data name="JobPostSourceAct_keep_copies" xml:space="preserve">
+    <value>Employment Standards Act, 2000, s. 15 (7.1) and (7.1.1)</value>
+  </data>
+  <data name="JobPostExcluded" xml:space="preserve">
+    <value>Not covered: a general recruitment campaign or &quot;help wanted&quot; sign that names no specific position, a posting open only to your current employees, and work done outside Ontario (O. Reg. 476/24, s. 2 (1)).</value>
+  </data>
+  <data name="JobPostTextTitle" xml:space="preserve">
+    <value>Your posting</value>
+  </data>
+  <data name="JobPostTextIntro" xml:space="preserve">
+    <value>Your title, duties and qualifications stay as you typed them; Complice adds the pay, vacancy and artificial intelligence statements in each language. Translate your own text for the French version.</value>
+  </data>
+  <data name="JobPostTextEn" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="JobPostTextFr" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="JobPostPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="JobPostPdfFooter" xml:space="preserve">
+    <value>Draft prepared on {0}. Review it before posting. Information, not legal advice; no guarantee of compliance.</value>
+  </data>
+  <data name="JobPostFromObligation" xml:space="preserve">
+    <value>Write a job posting</value>
+  </data>
+  <data name="DashJobPostTitle" xml:space="preserve">
+    <value>Job postings</value>
+  </data>
+  <data name="DashJobPostHint" xml:space="preserve">
+    <value>Write a public job posting with the statements Ontario&apos;s rules name, in English and French.</value>
+  </data>
+  <data name="DashJobPostButton" xml:space="preserve">
+    <value>Write a posting</value>
+  </data>
+  <data name="JobPostBand_n1_5" xml:space="preserve">
+    <value>1 to 5 employees</value>
+  </data>
+  <data name="JobPostBand_n6_9" xml:space="preserve">
+    <value>6 to 9 employees</value>
+  </data>
+  <data name="JobPostBand_n10_19" xml:space="preserve">
+    <value>10 to 19 employees</value>
+  </data>
+  <data name="JobPostBand_n20_24" xml:space="preserve">
+    <value>20 to 24 employees</value>
+  </data>
+  <data name="JobPostBand_n25_49" xml:space="preserve">
+    <value>25 to 49 employees</value>
+  </data>
+  <data name="JobPostBand_n50_99" xml:space="preserve">
+    <value>50 to 99 employees</value>
+  </data>
+  <data name="JobPostBand_n100_plus" xml:space="preserve">
+    <value>100 employees or more</value>
   </data>
 </root>
