@@ -3,6 +3,20 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-26 Two Québec guides on Law 25: requests from people, keeping and destroying
+
+Content writer (not a lawyer). Guides `quebec-personal-information-access-request` (42) and
+`quebec-personal-information-retention-destruction` (43). Nothing stated from memory.
+- **Read on cai.gouv.qc.ca (HTML comments removed):** the business pages on responsibilities, collection, and keeping and destroying;
+  the citizen pages on rights and recourses; the fact sheet CAI_FIC_ENTR_Reperage_RP.pdf (March 2025) and the annex on the
+  examen de mésentente (2020).
+- **Read on cnesst.gouv.qc.ca:** "Conservez ces documents pour une période de 6 ans" (documents used for the Statement of Wages).
+  It is the only period from another law named in the guides.
+- **Open:** LégisQuébec refused the automated reading (403), so the Act and the anonymization regulation were not read: the
+  guides rest on the CAI's summaries, cite no section numbers and do not list every ground for refusal. Compare them with
+  the Act. Revenu Québec also refused (403): no tax record period is named.
+- **Open:** no independent reading of the two languages yet.
+
 ## 2026-12-26 law watch of December 21 triaged: Ontario Bill 105 compared line by line
 
 Director. Read on e-Laws (its API): ESA and OHSA before and after 2026-12-10, and S.O. 2026, c. 13 (Bill 105), English; ESA
