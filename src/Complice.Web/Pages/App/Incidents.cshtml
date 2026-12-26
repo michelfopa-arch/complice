@@ -17,6 +17,8 @@
         CaiNotifiedOn = Model.IncidentId is null ? Model.CaiNotifiedOn?.ToDateTime(TimeOnly.MinValue) : null,
         PeopleNotifiedOn = Model.IncidentId is null ? Model.PeopleNotifiedOn?.ToDateTime(TimeOnly.MinValue) : null,
         Measures = Model.IncidentId is null ? Model.Measures : null,
+        RiskReasons = Model.IncidentId is null ? Model.RiskReasons : null,
+        PublicNotice = Model.IncidentId is null ? Model.PublicNotice : null,
     };
 }
 

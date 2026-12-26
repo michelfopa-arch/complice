@@ -1157,9 +1157,14 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   await page.fill(`${form} #incident0-what`, 'Portable oublié dans l’autobus');
   await page.fill(`${form} #incident0-kinds`, 'Noms et adresses du personnel');
   await page.check(`${form} #incident0-risk-yes`);
+  await page.fill(`${form} #incident0-reasons`, 'Numéros d’assurance sociale, vol d’identité possible');
+  await page.fill(`${form} #incident0-public`, 'Aucun');
   await submit(page, `${form} button[type=submit]`);
   await expectAlert(page, 'info');
   check(/Risque sérieux\s: avis à envoyer/.test(await page.locator('main').innerText()), 'a serious incident without notices is not flagged');
+  const saved = page.locator('li[id^="incident-"]').filter({ hasText: `Portable perdu ${suffix}` });
+  check((await saved.locator('[name=RiskReasons]').inputValue()).includes('vol d’identité'), 'the reasons for the risk are not shown in the register');
+  check(await saved.locator('[name=PublicNotice]').inputValue() === 'Aucun', 'the public notices are not shown in the register');
   const dashboard = await (await open(quebecOwner.context, '/fr/app')).locator('main').innerText();
   check(/Incidents à évaluer ou à signaler\s: 1/.test(dashboard), 'the Québec dashboard does not count the incident to notify');
 

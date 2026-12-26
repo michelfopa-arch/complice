@@ -31,6 +31,12 @@ public sealed record PrivacyIncident
     public DateTime? PeopleNotifiedOn { get; init; }
     public string? Measures { get; init; }
 
+    /// <summary>What led the owner to the answer on the risk. Null on entries recorded before the field existed.</summary>
+    public string? RiskReasons { get; init; }
+
+    /// <summary>Whether public notices were given, and why, in the owner's words.</summary>
+    public string? PublicNotice { get; init; }
+
     /// <summary>A risk of serious injury and the Commission or the people concerned not notified yet.</summary>
     public bool NotificationsMissing => SeriousRisk == true && (CaiNotifiedOn is null || PeopleNotifiedOn is null);
 
@@ -44,7 +50,8 @@ public sealed record PrivacyIncident
 /// <summary>What the owner enters.</summary>
 public sealed record PrivacyIncidentInput(
     string Reference, DateOnly? OccurredOn, DateOnly DiscoveredOn, string Circumstances, string InformationKinds,
-    int? PeopleCount, bool? SeriousRisk, DateOnly? CaiNotifiedOn, DateOnly? PeopleNotifiedOn, string? Measures);
+    int? PeopleCount, bool? SeriousRisk, DateOnly? CaiNotifiedOn, DateOnly? PeopleNotifiedOn, string? Measures,
+    string? RiskReasons = null, string? PublicNotice = null);
 
 public enum SaveIncidentStatus { Saved, OwnerRequired, ReferenceRequired, DetailsRequired, DatesInvalid, NotFound }
 
@@ -80,6 +87,7 @@ public sealed class IncidentData(SqlConnectionFactory connections)
                 input.Reference, OccurredOn = Date(input.OccurredOn), DiscoveredOn = Date(input.DiscoveredOn),
                 input.Circumstances, input.InformationKinds, input.PeopleCount, input.SeriousRisk,
                 CaiNotifiedOn = Date(input.CaiNotifiedOn), PeopleNotifiedOn = Date(input.PeopleNotifiedOn), input.Measures,
+                input.RiskReasons, input.PublicNotice,
             }, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
             return new SaveIncidentResult(SaveIncidentStatus.Saved, id);
         }

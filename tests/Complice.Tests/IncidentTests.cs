@@ -121,6 +121,41 @@ public class IncidentDataTests : IAsyncLifetime
         Assert.Empty(await _incidents.ListAsync(_tenantId, _ownerId));
     }
 
+    /// <summary>The two items of the CAI's list that had no field: why the risk is serious or not, and public notices.</summary>
+    [Fact]
+    public async Task The_reasons_for_the_risk_and_the_public_notices_are_kept_and_exported()
+    {
+        var input = Input("Lost laptop", Today, serious: false) with { RiskReasons = " Encrypted disk, misuse unlikely ", PublicNotice = " None " };
+        var id = (await _incidents.SaveAsync(_tenantId, _ownerId, null, input)).PrivacyIncidentId!.Value;
+        var listed = Assert.Single(await _incidents.ListAsync(_tenantId, _ownerId));
+        Assert.Equal(("Encrypted disk, misuse unlikely", "None"), (listed.RiskReasons, listed.PublicNotice));
+
+        var changed = input with { SeriousRisk = true, RiskReasons = "Bank details", PublicNotice = "Website, to reach former customers" };
+        Assert.Equal(SaveIncidentStatus.Saved, (await _incidents.SaveAsync(_tenantId, _ownerId, id, changed)).Status);
+        listed = Assert.Single(await _incidents.ListAsync(_tenantId, _ownerId));
+        Assert.Equal(("Bank details", "Website, to reach former customers"), (listed.RiskReasons, listed.PublicNotice));
+
+        var export = (await new Complice.Core.Account.AccountData(Connections).ExportBusinessAsync(_tenantId)).Single(t => t.Name == "privacy-incidents");
+        var row = Assert.Single(export.Rows);
+        Assert.Equal("Bank details", row[export.Columns.ToList().IndexOf("RiskReasons")]);
+        Assert.Equal("Website, to reach former customers", row[export.Columns.ToList().IndexOf("PublicNotice")]);
+    }
+
+    /// <summary>An entry from before the two fields: neither is required, nothing new is flagged, and it saves as it is.</summary>
+    [Fact]
+    public async Task An_entry_without_the_reasons_or_public_notices_still_lists_and_saves()
+    {
+        var old = Input("Old entry", Today.AddDays(-3), serious: true, cai: Today.AddDays(-2), people: Today.AddDays(-2));
+        var id = (await _incidents.SaveAsync(_tenantId, _ownerId, null, old)).PrivacyIncidentId!.Value;
+        Assert.Equal(SaveIncidentStatus.Saved, (await _incidents.SaveAsync(_tenantId, _ownerId, id, old with { RiskReasons = "", PublicNotice = "  " })).Status);
+
+        var listed = Assert.Single(await _incidents.ListAsync(_tenantId, _ownerId));
+        Assert.Null(listed.RiskReasons);
+        Assert.Null(listed.PublicNotice);
+        Assert.False(listed.NotificationsMissing || listed.RiskToAssess);
+        Assert.Equal("Remote wipe", listed.Measures);
+    }
+
     [Fact]
     public async Task A_manager_neither_sees_nor_changes_the_register()
     {

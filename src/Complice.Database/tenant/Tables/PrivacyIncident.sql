@@ -4,6 +4,9 @@
 -- Only the owner, by default the person in charge of personal information, sees the register.
 -- SeriousRisk: the owner's assessment of a risk of serious injury (NULL: not assessed yet). When there is one, the
 -- Commission d'accès à l'information and the people concerned must be notified (CaiNotifiedOn, PeopleNotifiedOn).
+-- RiskReasons: what led the owner to that answer. PublicNotice: whether public notices were given, and why. Both are on
+-- the CAI's list of what a register contains; NULL on entries recorded before 2026-12-26. They stay last, so that a
+-- publish adds them without rebuilding the table.
 CREATE TABLE [tenant].[PrivacyIncident]
 (
     [PrivacyIncidentId] INT            IDENTITY (1, 1) NOT NULL,
@@ -21,6 +24,8 @@ CREATE TABLE [tenant].[PrivacyIncident]
     [CreatedByUserId]   INT            NOT NULL,
     [CreatedUtc]        DATETIME2(0)   NOT NULL CONSTRAINT [DF_PrivacyIncident_CreatedUtc] DEFAULT (SYSUTCDATETIME()),
     [UpdatedUtc]        DATETIME2(0)   NOT NULL CONSTRAINT [DF_PrivacyIncident_UpdatedUtc] DEFAULT (SYSUTCDATETIME()),
+    [RiskReasons]       NVARCHAR(1000) NULL,
+    [PublicNotice]      NVARCHAR(500)  NULL,
     CONSTRAINT [PK_PrivacyIncident] PRIMARY KEY CLUSTERED ([PrivacyIncidentId]),
     CONSTRAINT [FK_PrivacyIncident_Tenant] FOREIGN KEY ([TenantId]) REFERENCES [tenant].[Tenant] ([TenantId]),
     CONSTRAINT [FK_PrivacyIncident_CreatedBy] FOREIGN KEY ([CreatedByUserId]) REFERENCES [auth].[AppUser] ([UserId]),

@@ -16,7 +16,9 @@ CREATE PROCEDURE [tenant].[PrivacyIncident_Save]
     @SeriousRisk       BIT            = NULL,
     @CaiNotifiedOn     DATE           = NULL,
     @PeopleNotifiedOn  DATE           = NULL,
-    @Measures          NVARCHAR(1000) = NULL
+    @Measures          NVARCHAR(1000) = NULL,
+    @RiskReasons       NVARCHAR(1000) = NULL,
+    @PublicNotice      NVARCHAR(500)  = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -29,6 +31,8 @@ BEGIN
     SET @Circumstances = NULLIF(LTRIM(RTRIM(@Circumstances)), N'');
     SET @InformationKinds = NULLIF(LTRIM(RTRIM(@InformationKinds)), N'');
     SET @Measures = NULLIF(LTRIM(RTRIM(@Measures)), N'');
+    SET @RiskReasons = NULLIF(LTRIM(RTRIM(@RiskReasons)), N'');
+    SET @PublicNotice = NULLIF(LTRIM(RTRIM(@PublicNotice)), N'');
     IF @Circumstances IS NULL OR @InformationKinds IS NULL
         THROW 50106, N'INCIDENT_DETAILS_REQUIRED', 1;
     IF @PeopleCount < 0 SET @PeopleCount = NULL;
@@ -43,9 +47,9 @@ BEGIN
     IF @PrivacyIncidentId IS NULL
     BEGIN
         INSERT INTO [tenant].[PrivacyIncident] ([TenantId], [Reference], [OccurredOn], [DiscoveredOn], [Circumstances], [InformationKinds],
-            [PeopleCount], [SeriousRisk], [CaiNotifiedOn], [PeopleNotifiedOn], [Measures], [CreatedByUserId])
+            [PeopleCount], [SeriousRisk], [CaiNotifiedOn], [PeopleNotifiedOn], [Measures], [RiskReasons], [PublicNotice], [CreatedByUserId])
         VALUES (@TenantId, @Reference, @OccurredOn, @DiscoveredOn, @Circumstances, @InformationKinds,
-            @PeopleCount, @SeriousRisk, @CaiNotifiedOn, @PeopleNotifiedOn, @Measures, @ActorUserId);
+            @PeopleCount, @SeriousRisk, @CaiNotifiedOn, @PeopleNotifiedOn, @Measures, @RiskReasons, @PublicNotice, @ActorUserId);
         SET @PrivacyIncidentId = SCOPE_IDENTITY();
     END
     ELSE
@@ -53,7 +57,8 @@ BEGIN
         UPDATE [tenant].[PrivacyIncident]
         SET [Reference] = @Reference, [OccurredOn] = @OccurredOn, [DiscoveredOn] = @DiscoveredOn, [Circumstances] = @Circumstances,
             [InformationKinds] = @InformationKinds, [PeopleCount] = @PeopleCount, [SeriousRisk] = @SeriousRisk,
-            [CaiNotifiedOn] = @CaiNotifiedOn, [PeopleNotifiedOn] = @PeopleNotifiedOn, [Measures] = @Measures, [UpdatedUtc] = SYSUTCDATETIME()
+            [CaiNotifiedOn] = @CaiNotifiedOn, [PeopleNotifiedOn] = @PeopleNotifiedOn, [Measures] = @Measures,
+            [RiskReasons] = @RiskReasons, [PublicNotice] = @PublicNotice, [UpdatedUtc] = SYSUTCDATETIME()
         WHERE [PrivacyIncidentId] = @PrivacyIncidentId AND [TenantId] = @TenantId;
         IF @@ROWCOUNT = 0
             THROW 50105, N'INCIDENT_NOT_FOUND', 1;

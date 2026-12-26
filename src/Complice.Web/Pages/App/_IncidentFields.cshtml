@@ -19,7 +19,8 @@
 </div>
 <div class="col-sm-6 col-lg-3">
     <label class="form-label small" for="@(p)discovered">@T["IncidentDiscoveredOn"]</label>
-    <input class="form-control" type="date" id="@(p)discovered" name="DiscoveredOn" value="@(discovered ?? max)" max="@max" required />
+    <input class="form-control" type="date" id="@(p)discovered" name="DiscoveredOn" value="@(discovered ?? max)" max="@max" required aria-describedby="@(p)discovered-hint" />
+    <div class="form-text" id="@(p)discovered-hint">@T["IncidentDiscoveredOnHint"]</div>
 </div>
 <div class="col-12">
     <label class="form-label small" for="@(p)what">@T["IncidentCircumstances"]</label>
@@ -33,7 +34,8 @@
 </div>
 <div class="col-sm-4">
     <label class="form-label small" for="@(p)count">@T["IncidentPeopleCount"]</label>
-    <input class="form-control" type="number" min="0" id="@(p)count" name="PeopleCount" value="@i.PeopleCount" />
+    <input class="form-control" type="number" min="0" id="@(p)count" name="PeopleCount" value="@i.PeopleCount" aria-describedby="@(p)count-hint" />
+    <div class="form-text" id="@(p)count-hint">@T["IncidentPeopleCountHint"]</div>
 </div>
 <div class="col-12">
     <fieldset>
@@ -49,6 +51,11 @@
         }
     </fieldset>
 </div>
+<div class="col-12">
+    <label class="form-label small" for="@(p)reasons">@T["IncidentRiskReasons"]</label>
+    <textarea class="form-control" id="@(p)reasons" name="RiskReasons" rows="2" maxlength="1000" aria-describedby="@(p)reasons-hint">@i.RiskReasons</textarea>
+    <div class="form-text" id="@(p)reasons-hint">@T["IncidentRiskReasonsHint"]</div>
+</div>
 <div class="col-sm-6">
     <label class="form-label small" for="@(p)cai">@T["IncidentCaiNotifiedOn"]</label>
     <input class="form-control" type="date" id="@(p)cai" name="CaiNotifiedOn" value="@D(i.CaiNotifiedOn)" max="@max" />
@@ -56,6 +63,11 @@
 <div class="col-sm-6">
     <label class="form-label small" for="@(p)people">@T["IncidentPeopleNotifiedOn"]</label>
     <input class="form-control" type="date" id="@(p)people" name="PeopleNotifiedOn" value="@D(i.PeopleNotifiedOn)" max="@max" />
+</div>
+<div class="col-12">
+    <label class="form-label small" for="@(p)public">@T["IncidentPublicNotice"]</label>
+    <input class="form-control" id="@(p)public" name="PublicNotice" value="@i.PublicNotice" maxlength="500" aria-describedby="@(p)public-hint" />
+    <div class="form-text" id="@(p)public-hint">@T["IncidentPublicNoticeHint"]</div>
 </div>
 <div class="col-12">
     <label class="form-label small" for="@(p)measures">@T["IncidentMeasures"]</label>

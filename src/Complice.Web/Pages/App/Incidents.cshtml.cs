@@ -28,6 +28,8 @@ public class IncidentsModel(IncidentData incidents, BusinessData business, IStri
     [BindProperty] public DateOnly? CaiNotifiedOn { get; set; }
     [BindProperty] public DateOnly? PeopleNotifiedOn { get; set; }
     [BindProperty] public string? Measures { get; set; }
+    [BindProperty] public string? RiskReasons { get; set; }
+    [BindProperty] public string? PublicNotice { get; set; }
 
     public bool IsOwner => UserClaims.IsOwner(User);
     public bool IsQuebec { get; private set; }
@@ -57,7 +59,7 @@ public class IncidentsModel(IncidentData incidents, BusinessData business, IStri
             return Page();
         }
         var input = new PrivacyIncidentInput(Reference ?? "", OccurredOn, discovered, Circumstances ?? "", InformationKinds ?? "",
-            PeopleCount, ParseRisk(SeriousRisk), CaiNotifiedOn, PeopleNotifiedOn, Measures);
+            PeopleCount, ParseRisk(SeriousRisk), CaiNotifiedOn, PeopleNotifiedOn, Measures, RiskReasons, PublicNotice);
         var result = await incidents.SaveAsync(tenantId, UserClaims.UserId(User), IncidentId, input, cancellationToken);
         if (result.Status == SaveIncidentStatus.Saved)
         {
