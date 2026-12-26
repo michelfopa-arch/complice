@@ -1,6 +1,6 @@
 {
   "$comment": "Built by tools/law-watch/build-sources.mjs from what our content cites, plus the official feeds. Rebuild after adding a citation; entries with \"manual\": true are kept as written. See docs/law-watch/README.md.",
-  "built": "2026-12-20",
+  "built": "2026-12-26",
   "userAgent": "Complice law watch (+https://complicequebec.ca)",
   "sources": [
     {
@@ -1336,6 +1336,9 @@
           "ontario-job-posting-rules",
           "pay-ranges-in-job-postings"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "news": [
           "job-posting-rules-in-force-2026"
         ],
@@ -1876,6 +1879,7 @@
           "electronic-monitoring-policy",
           "ontario-eating-periods-and-rest",
           "ontario-family-responsibility-and-bereavement-leave",
+          "ontario-job-posting-rules",
           "ontario-minimum-wage",
           "ontario-overtime-pay",
           "ontario-pregnancy-and-parental-leave",
@@ -1887,17 +1891,25 @@
           "ontario-tips-and-tip-pooling",
           "ontario-uniforms-breakage-and-pay-deductions",
           "ontario-wage-statement",
+          "pay-ranges-in-job-postings",
           "public-holiday-pay",
           "right-to-disconnect-policy",
           "severance-pay",
           "termination-pay",
           "vacation-pay"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
+        "news": [
+          "ontario-complaint-inspections-2026"
+        ],
         "obligations": [
           "ON/disconnect_policy",
           "ON/monitoring_policy"
         ],
         "pages": [
+          "src/Complice.Web/Pages/App/JobPostings.cshtml",
           "src/Complice.Web/Pages/_HelpFr.cshtml"
         ],
         "templates": [
@@ -2025,6 +2037,23 @@
       "extract": {
         "type": "elaws-versions",
         "alias": "statute/97w16"
+      }
+    },
+    {
+      "id": "on-ontario-statute-s26013",
+      "province": "ON",
+      "kind": "law",
+      "title": "S.O. 2026, c. 13 (Bill 105), as passed",
+      "url": "https://www.ontario.ca/laws/statute/s26013",
+      "urlAlt": "https://www.ontario.ca/fr/lois/loi/s26013",
+      "dependsOn": {
+        "news": [
+          "ontario-complaint-inspections-2026"
+        ]
+      },
+      "extract": {
+        "type": "elaws-versions",
+        "alias": "statute/s26013"
       }
     },
     {
@@ -2179,6 +2208,9 @@
           "ontario-job-posting-rules",
           "pay-ranges-in-job-postings"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ],
         "news": [
           "job-posting-rules-in-force-2026"
         ],
@@ -2186,6 +2218,7 @@
           "ON/job_postings"
         ],
         "pages": [
+          "src/Complice.Web/Pages/App/JobPostings.cshtml",
           "src/Complice.Web/Pages/Tools/JobPostingChecker.cshtml"
         ]
       },
@@ -4471,11 +4504,35 @@
       "title": "OQLF: Francization process for businesses",
       "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html",
       "dependsOn": {
-        "guides": [
-          "quebec-francization-25-employees"
-        ],
         "legalReview": [
           "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-oqlf-francisation-entreprises",
+      "province": "QC",
+      "kind": "guidance",
+      "title": "OQLF: Francization process for businesses",
+      "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/",
+      "dependsOn": {
+        "guides": [
+          "quebec-francization-25-employees"
         ]
       },
       "extract": {
@@ -4562,6 +4619,12 @@
       "dependsOn": {
         "guides": [
           "quebec-sexual-violence-regulation"
+        ],
+        "obligations": [
+          "QC/harassment_policy"
+        ],
+        "templates": [
+          "QC/harassment_policy"
         ]
       },
       "extract": {
@@ -4633,6 +4696,33 @@
         "guides": [
           "quebec-revenu-quebec-attestation"
         ],
+        "legalReview": [
+          "docs/legal-review.md"
+        ]
+      },
+      "extract": {
+        "type": "html",
+        "select": [
+          "main",
+          "article",
+          "body"
+        ],
+        "drop": [
+          "nav",
+          "header",
+          "footer",
+          "aside",
+          "form"
+        ]
+      }
+    },
+    {
+      "id": "qc-quebec-details-adoption-de-la-loi-visant-a-prevenir-et-a-combattre-le-harcele",
+      "province": "QC",
+      "kind": "guidance",
+      "title": null,
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/adoption-de-la-loi-visant-a-prevenir-et-a-combattre-le-harcelement-psychologique-et-la-violence-a-caractere-sexuel-en-milieu-de-travail-54541",
+      "dependsOn": {
         "legalReview": [
           "docs/legal-review.md"
         ]
@@ -5829,11 +5919,20 @@
       "id": "qc-legisquebec-rc-s-2-1-r-8-3",
       "province": "QC",
       "kind": "regulation",
-      "title": null,
+      "title": "Regulation respecting prevention and participation mechanisms in an establishment, section 4",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%208.3",
+      "urlAlt": "https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%208.3",
       "dependsOn": {
         "legalReview": [
           "docs/legal-review.md"
+        ],
+        "obligations": [
+          "QC/prevention_action_plan",
+          "QC/prevention_program"
+        ],
+        "templates": [
+          "QC/prevention_action_plan",
+          "QC/prevention_program"
         ]
       },
       "extract": {

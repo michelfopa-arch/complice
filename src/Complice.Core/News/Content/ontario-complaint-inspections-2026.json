@@ -1,0 +1,43 @@
+{
+  "slug": "ontario-complaint-inspections-2026",
+  "slugFr": "ontario-inspections-apres-une-plainte-2026",
+  "jurisdiction": "ON",
+  "kind": "change",
+  "date": "2026-12-10",
+  "published": "2026-12-26",
+  "send": false,
+  "obligations": ["job_postings", "ai_disclosure", "disconnect_policy", "monitoring_policy"],
+  "guides": ["ontario-job-posting-rules", "right-to-disconnect-policy", "electronic-monitoring-policy", "ontario-uniforms-breakage-and-pay-deductions"],
+  "sources": [
+    { "en": "Employment Standards Act, 2000, section 96.1", "fr": "Loi de 2000 sur les normes d'emploi, article 96.1", "url": "https://www.ontario.ca/laws/statute/00e41", "urlFr": "https://www.ontario.ca/fr/lois/loi/00e41" },
+    { "en": "S.O. 2026, c. 13 (Bill 105), as passed", "fr": "L.O. 2026, chap. 13 (projet de loi 105), version adoptée", "url": "https://www.ontario.ca/laws/statute/s26013", "urlFr": "https://www.ontario.ca/fr/lois/loi/s26013" }
+  ],
+  "en": {
+    "title": "Ontario: some employee complaints may now lead to an inspection",
+    "summary": "Since December 10, 2026, complaints about job postings, the disconnecting policy and copies of the electronic monitoring policy may be assigned to an officer for an inspection. The rules themselves have not changed.",
+    "body": [
+      "Since December 10, 2026, the Director of Employment Standards may assign certain complaints to an employment standards officer for an inspection, to determine whether the rule is being followed. An investigation remains possible too.",
+      "This covers complaints about public job postings and the answer to interviewed applicants (sections 8.2 to 8.6), the written policy on disconnecting from work (section 21.1.2) and giving a copy of the electronic monitoring policy (subsections 41.1.1 (3) to (5)). It also covers some rules on temporary help agencies and recruiters.",
+      "You may have read that Ontario would ban charging staff for uniforms from January 1, 2027. The Act as passed contains no such rule."
+    ],
+    "steps": [
+      "See whether your current job postings show what the rules ask for.",
+      "If the two written policies apply to you, see whether each employee received a copy.",
+      "Keep the postings, the policies and the proof that copies were given where you can find them."
+    ]
+  },
+  "fr": {
+    "title": "Ontario : certaines plaintes du personnel peuvent maintenant mener à une inspection",
+    "summary": "Depuis le 10 décembre 2026, une plainte sur les offres d'emploi, la politique de déconnexion ou la remise de la politique de surveillance électronique peut donner lieu à une inspection. Les règles elles-mêmes n'ont pas changé.",
+    "body": [
+      "Depuis le 10 décembre 2026, la directrice ou le directeur des normes d'emploi peut confier certaines plaintes à une agente ou à un agent des normes d'emploi, pour une inspection visant à établir si la règle est respectée. Une enquête reste aussi possible.",
+      "Cela vise les plaintes sur les offres d'emploi publiques et la réponse aux personnes reçues en entrevue (articles 8.2 à 8.6), la politique écrite sur la déconnexion du travail (article 21.1.2) et la remise d'une copie de la politique de surveillance électronique (paragraphes 41.1.1 (3) à (5)). Certaines règles sur les agences de placement temporaire et le recrutement sont aussi visées.",
+      "Vous avez peut-être lu que l'Ontario interdirait de faire payer les uniformes au personnel à partir du 1er janvier 2027. La loi adoptée ne contient aucune règle de ce genre."
+    ],
+    "steps": [
+      "Voyez si vos offres d'emploi actuelles indiquent ce que les règles demandent.",
+      "Si les deux politiques écrites s'appliquent à vous, voyez si chaque personne en a reçu une copie.",
+      "Gardez les offres, les politiques et la preuve de leur remise à un endroit facile à retrouver."
+    ]
+  }
+}

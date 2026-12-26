@@ -10,7 +10,7 @@
   "sources": [
     { "en": "Charter of the French language", "fr": "Charte de la langue française", "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11", "urlFr": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11" },
     { "en": "Québec: Language obligations of businesses", "fr": "Québec : Obligations des entreprises en matière de langue française", "url": "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations" },
-    { "en": "OQLF: Francization process for businesses", "fr": "OQLF : Démarche de francisation des entreprises", "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/entreprises_plus/demarche.html" },
+    { "en": "OQLF: Francization process for businesses", "fr": "OQLF : Démarche de francisation des entreprises", "url": "https://www.oqlf.gouv.qc.ca/francisation/entreprises/" },
     { "en": "Québec: Businesses with 25 to 49 employees are invited to register with the OQLF", "fr": "Québec : les entreprises employant de 25 à 49 personnes sont invitées à s'inscrire à l'OQLF", "url": "https://www.quebec.ca/nouvelles/actualites/details/demarche-de-francisation-les-entreprises-employant-de-25-a-49-personnes-sont-invitees-a-sinscrire-a-loffice-quebecois-de-la-langue-francaise-sans-attendre-55609" }
   ],
   "en": {
@@ -23,7 +23,7 @@
     ],
     "steps": [
       "Count the people you employ in Québec each month; once you have had 25 or more over 6 months, note the end of that period.",
-      "Register with the OQLF within 6 months after that date. The OQLF recommends its online portal (Portail OQLF); its francization page also has a form in Word format.",
+      "Register with the OQLF within 6 months after that date. The OQLF asks businesses to register through its online portal (Portail OQLF).",
       "Within 3 months of the registration certificate, assess the use of French in your business and send the result to the OQLF.",
       "If the OQLF asks for a francization program, submit it within the time it gives, carry it out and report on it until you get the francization certificate."
     ],
@@ -43,7 +43,7 @@
     ],
     "steps": [
       "Comptez chaque mois les personnes que vous employez au Québec; dès que vous en avez eu 25 ou plus pendant 6 mois, notez la fin de cette période.",
-      "Inscrivez-vous à l'OQLF au plus tard 6 mois après cette date. L'OQLF recommande d'utiliser le Portail OQLF; sa page sur la démarche de francisation offre aussi un formulaire en format Word.",
+      "Inscrivez-vous à l'OQLF au plus tard 6 mois après cette date. L'OQLF demande de faire l'inscription dans le Portail OQLF.",
       "Dans les 3 mois suivant la délivrance de l'attestation d'inscription, évaluez l'utilisation du français dans l'entreprise et transmettez le résultat à l'OQLF.",
       "Si l'OQLF exige un programme de francisation, remettez-le dans le délai indiqué, appliquez-le et faites rapport jusqu'à l'obtention du certificat de francisation."
     ],

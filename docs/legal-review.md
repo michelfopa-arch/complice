@@ -13,8 +13,9 @@ s. 96.1 also in French. Nothing stated from memory.
 - **OHSA:** wording ("occupational illnesses"), recognition of outside standards (ss. 32.2 and 32.5), an exposure registry kept by
   the Ministry; headwear reimbursement for construction (s. 21.1) waits for an order. No change to our policies or rules.
 - **Added:** one note on s. 96.1, EN and FR, in the guides on job postings, disconnecting and electronic monitoring.
-- **OQLF:** its page (readable again) recommends the Portail OQLF to register; the Word form remains. Québec guide on 25 employees updated.
-**To check:** those three notes in both languages (the French replaces « le directeur peut réaffecter » by a neutral passive).
+- **OQLF:** its page (readable again) asks to register through the Portail OQLF (the Word form is only in the page's hidden comments). Québec guide on 25 employees updated.
+**Checked the same day** by an independent reading of both languages: wording corrected in the three notes and the OQLF step.
+- **To check:** the news item ontario-complaint-inspections-2026, written after that reading.
 
 ## 2026-12-24 Pilot ads (January) read
 
