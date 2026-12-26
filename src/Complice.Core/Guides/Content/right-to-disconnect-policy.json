@@ -3,7 +3,7 @@
   "slugFr": "politique-deconnexion",
   "group": "policies",
   "order": 8,
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "next": { "page": "/Obligations/Detail", "slug": "disconnect-policy" },
   "obligations": ["disconnect_policy"],
   "sources": [
@@ -26,7 +26,8 @@
       "Keep a copy of every version for 3 years after it stops applying."
     ],
     "notes": [
-      "The policy does not create a new right to refuse work outside hours: it records your rules."
+      "The policy does not create a new right to refuse work outside hours: it records your rules.",
+      "Complaints: since December 10, 2026, the Director of Employment Standards may assign a complaint about this policy (section 21.1.2) to an employment standards officer, who inspects whether the rule is being followed (Employment Standards Act, section 96.1)."
     ],
     "nextText": "Complice has a bilingual disconnecting-from-work template and tracks who received and signed it. One adopted policy is free.",
     "nextButton": "See the rule and its template"
@@ -47,7 +48,8 @@
       "Conservez chaque version pendant 3 ans après qu'elle a cessé de s'appliquer."
     ],
     "notes": [
-      "La politique ne crée pas de nouveau droit de refuser le travail hors des heures : elle consigne vos règles."
+      "La politique ne crée pas de nouveau droit de refuser le travail hors des heures : elle consigne vos règles.",
+      "Plaintes : depuis le 10 décembre 2026, une plainte sur cette politique (article 21.1.2) peut être confiée à une agente ou à un agent des normes d'emploi, qui fait une inspection pour établir si la règle est respectée (Loi de 2000 sur les normes d'emploi, article 96.1)."
     ],
     "nextText": "Complice offre un modèle bilingue de politique de déconnexion et suit qui l'a reçue et signée. Une politique adoptée est gratuite.",
     "nextButton": "Voir la règle et son modèle"

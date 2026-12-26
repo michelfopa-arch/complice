@@ -1,0 +1,389 @@
+Matériel de premiers secours
+## Trousses de premiers secours
+Chaque employeur doit fournir un nombre adéquat de trousses de premiers secours. Elles doivent être dans des endroits faciles d’accès pour les travailleuses et travailleurs et le plus près possible des lieux de travail.
+L’employeur doit s’assurer que le contenu de la trousse est propre, complet et en bon état. Le matériel doit être renouvelé au besoin, par exemple si le matériel n’a pas été remplacé après son utilisation, s’il est jauni ou sale, ou si la date d’expiration du matériel est passée. La trousse de secourisme devrait être vérifiée à chaque fois qu’elle est utilisée, et le matériel utilisé devrait être remplacé.
+Pour les milieux de travail avec risque de réaction allergique grave, il est recommandé de rendre disponible pour le secouriste un auto-injecteur d’épinéphrine près des trousses de premiers secours.
+## Choisir la bonne trousse de premiers secours
+Le contenu minimal des trousses de premiers secours doit être conforme à la norme Trousses de secourisme en milieu de travail CSA Z1220. Le matériel qu’elles contiennent est déterminé en fonction des risques présents dans le milieu de travail. La quantité de matériel est établie en fonction du nombre de travailleurs par quart de travail.
+Important
+Les trousses dont le contenu respecte la norme CSA Z1220 peuvent être achetées n’importe où en vente libre. Aucune garantie ou certification de conformité n’est nécessaire pour le contenu de la trousse de premiers secours. Il n'est pas nécessaire de remplacer les trousses tous les 3 ans.
+### Choix de la trousse selon le niveau de risque du milieu de travail
+C’est l’employeur qui doit évaluer le niveau de risque de son milieu de travail pour déterminer le type de trousse à rendre disponible.
+L'évaluation du niveau de risque est une évaluation des types de blessures ou maladies pouvant survenir sur les lieux de travail, de la probabilité qu'elles surviennent et leur gravité potentielle. Elle permet ensuite à l'employeur de déterminer s'il a tout le matériel nécessaire pour faire face aux différentes blessures qui peuvent survenir dans son milieu de travail.
+Tableau de répartition des trousses de premiers secours
+| Type de trousse
+| 1 à 25 travailleurs
+| 26 à 50 travailleurs
+| 51 à 100 travailleurs
+| Trousse de base (risque faible ou modéré)
+| 1 petite trousse
+| 1 moyenne trousse, ou 2 petites trousses
+- 1 grande trousse, ou
+- 2 moyennes trousses, ou
+- 2 petites trousses et 1 moyenne trousse, ou
+- 4 petites trousses
+| Trousse intermédiaire (risque élevé)
+| 1 petite trousse
+| 1 moyenne trousse, ou 2 petites trousses
+- 1 grande trousse, ou
+- 2 moyennes trousses, ou
+- 2 petites trousses et 1 moyenne trousse, ou
+- 4 petites trousses
+Dès qu’il y a plus de 100 travailleurs par quart de travail, l’employeur doit augmenter le nombre de trousses et les répartir de façon proportionnelle sur les lieux de travail.
+## Matériel obligatoire par type de trousse
+Nous recommandons de mettre dans les trousses, en plus du matériel, le Guide pratique des secouristes en milieu de travail – Protocoles d’intervention. Ce guide peut être utile à la mise à jour des connaissances et à la validation des interventions du secouriste.
+Des listes du contenu des trousses sont disponibles sur le site Web du Réseau de santé publique en santé au travail.
+### Trousse de base (de type 2) – Milieu de travail à risque faible ou modéré
+La trousse de base doit être utilisée dans la majorité des milieux de travail.
+La formation de secourisme en milieu de travail fait référence à la trousse de base.
+Ce type de trousse doit aussi se trouver dans les véhicules destinés au transport ou à l’usage des travailleurs qui se déplacent dans des lieux où aucune trousse n’est accessible. La trousse de base est celle à utiliser dans les véhicules qui ont une capacité d’accueil de plus de 5 travailleurs qui se trouvent à plus de 30 minutes d’un service médical.
+Petite trousse – 1 à 25 travailleurs par quart de travail
+| Articles
+| Quantité
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 25
+| Bandages élastiques, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 1 rouleau
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 1 rouleau
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po x 9 po)
+| 1
+| Compresses de gaze stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 12
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 2
+| Couverture de secours, en aluminium, minimum 132 cm x 213 cm (52 po x 84 po)
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 2
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Gants d’examen, jetables de qualité médicale, taille unique, sans latex, sans poudre
+| 4 paires
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 6
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 25
+| Liste du contenu de la trousse
+| 1
+| Garrot artériel
+| 1
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 2,3 m (2,5 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 1
+Moyenne trousse – 26 à 50 travailleurs par quart de travail
+| Articles
+| Quantité
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 50
+| Bandages élastiques, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 2 rouleaux
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 2 rouleaux
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po x 9 po)
+| 2
+| Compresses de gaze stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 24
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 4
+| Couverture de secours, en aluminium minimum 132 cm x 213 cm (52 po x 84 po)
+| 1
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 4
+| Gants d’examen, jetables de qualité médicale, taille unique, sans latex, sans poudre
+| 8 paires
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 12
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 50
+| Liste du contenu de la trousse
+| 1
+| Garrot artériel
+| 1
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 4,6 m (5 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 2
+Grande trousse – 51 à 100 travailleurs par quart de travail
+| Articles
+| Quantité
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 100
+| Bandages élastiques, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 4 rouleaux
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 4 rouleaux
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po × 9 po)
+| 4
+| Compresses de gaze stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 48
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 8
+| Couverture de secours, en aluminium, minimum 132 cm x 213 cm (52 po x 84 po)
+| 1
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 8
+| Gants d’examen, jetables, de qualité médicale, taille unique, sans latex, sans poudre
+| 16 paires
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 24
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 100
+| Liste du contenu de la trousse
+| 1
+| Garrot artériel
+| 1
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 9,1 m (10 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 2
+### Trousse intermédiaire (de type 3) – Milieu de travail à risque élevé
+Cette trousse convient aux milieux de travail avec un environnement à risque élevé, par exemple les chantiers de construction ou le travail en forêt. Ces secteurs présentent des activités ayant une plus forte probabilité de blessures et une plus grande gravité de ces blessures. Elle contient les articles de la trousse de base et des articles supplémentaires ajoutés pour faire face aux blessures graves.
+Petite trousse – 1 à 25 travailleurs par quart de travail
+| Articles
+| Quantité
+| Attelle, matelassée, malléable, une pièce, taille minimale 10,2 cm x 61 cm (4 po x 24 po)
+| 1
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 25
+| Bandages élastique, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 1 rouleau
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 1 rouleau
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po x 9 po)
+| 2
+| Compresses de gaze, stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 12
+| Compresses de gaze, stériles, emballées individuellement, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 6
+| Compresses froides, instantanées (ou équivalent)
+| 1
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 1
+| Compresses / pansements compressifs avec attaches, stériles, 15,2 cm x 15,2 cm (6 po x 6 po)
+| 1
+| Source de glucose conforme aux recommandations de Diabète Canada
+| 1 dose
+| Couverture de secours, en aluminium, minimum 132 cm x 213 cm (52 po x 84 po)
+| 1
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 2
+| Gants d’examen, jetables, de qualité médicale, taille unique, sans latex, sans poudre
+| 4 paires
+| Garrot artériel
+| 1
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 6
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 25
+| Liste du contenu de la trousse
+| 1
+| Pansement de soutien élastique ou compressif, 7,6 cm (3 po)
+| 1
+| Pansements non adhérents, stériles, emballés individuellement, 5,1 cm x 7,6 cm (2 po x 3 po)
+| 4
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 2,3 m (2,5 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 2
+| Tampons oculaires, stériles, et couvre-œil avec bande élastique
+| 2 ensembles
+Moyenne trousse – 26 à 50 travailleurs par quart de travail
+| Articles
+| Quantité
+| Attelle, matelassée, malléable, une pièce, taille minimale 10,2 cm x 61 cm (4 po x 24 po)
+| 1
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 50
+| Bandages élastiques, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 2 rouleaux
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 2 rouleaux
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po x 9 po)
+| 4
+| Compresses de gaze, stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 24
+| Compresses de gaze, stériles, emballées individuellement, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 12
+| Compresses froides, instantanées (ou équivalent)
+| 2
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 2
+| Compresses / pansements compressifs avec attaches, stériles, 15,2 cm x 15,2 cm (6 po x 6 po)
+| 2
+| Source de glucose conforme aux recommandations de Diabète Canada
+| 2 doses
+| Couverture de secours, en aluminium, minimum 132 cm x 213 cm (52 po x 84 po)
+| 2
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 4
+| Gants d’examen, jetables, de qualité médicale, taille unique, sans latex, sans poudre
+| 8 paires
+| Garrot artériel
+| 1
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 12
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 50
+| Liste du contenu de la trousse
+| 1
+| Pansements de soutien élastiques ou compressifs, 7,6 cm (3 po)
+| 2
+| Pansements non adhérents, stériles, emballés individuellement, 5,1 cm x 7,6 cm (2 po x 3 po)
+| 8
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 4,6 m (5 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 4
+| Tampons oculaires, stériles, et couvre-œil avec bande élastique
+| 2 ensembles
+Grande trousse – 51 à 100 travailleurs par quart de travail
+| Articles
+| Quantité
+| Attelle, matelassée, malléable, une pièce, taille minimale 10,2 cm x 61 cm (4 po x 24 po)
+| 2
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 100
+| Bandages élastiques, longueur non étirée, emballés individuellement, 5,1 cm x 1,8 m (2 po x 2 verges)
+| 4 rouleaux
+| Bandages élastiques, longueur non étirée, emballés individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 4 rouleaux
+| Ciseaux à bandage en acier inoxydable (avec pointe en angle, arrondie), minimum 14 cm (5,5 po)
+| 1 paire
+| Compresses abdominales, stériles, emballées individuellement, 12,7 cm x 22,9 cm (5 po x 9 po)
+| 6
+| Compresses de gaze, stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 48
+| Compresses de gaze, stériles, emballées individuellement, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 24
+| Compresses froides, instantanées (ou équivalent)
+| 4
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 4
+| Compresses / pansements compressifs avec attaches, stériles, 15,2 cm x 15,2 cm (6 po x 6 po)
+| 4
+| Source de glucose conforme aux recommandations de Diabète Canada
+| 2 doses
+| Couverture de secours, en aluminium, minimum 132 cm x 213 cm (52 po x 84 po)
+| 2
+| Dispositif de barrière pour réanimation cardio-pulmonaire (RCP), avec clapet unidirectionnel
+| 1
+| Écharpe triangulaire, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 8
+| Gants d’examen, jetables, de qualité médicale, taille unique, sans latex, sans poudre
+| 16 paires
+| Garrot artériel
+| 1
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 24
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 100
+| Liste du contenu de la trousse
+| 1
+| Pansements de soutien élastiques ou compressifs, 7,6 cm (3 po)
+| 2
+| Pansements non adhérents, stériles, emballés individuellement, 5,1 cm x 7,6 cm (2 po x 3 po)
+| 16
+| Pince à écharde / pince à épiler pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm (1 po)
+| 9,1 m (10 verges)
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 8
+| Tampons oculaires, stériles, et couvre-œil avec bande élastique
+| 4 ensembles
+#### Trousse de secourisme en forêt
+Lorsqu’il y a 10 travailleurs et plus sur un lieu de travail en forêt, le secouriste qui a une formation de secourisme en forêt de 40 h doit avoir accès à une grande trousse de type intermédiaire.
+#### Particularités pour le travail en forêt
+Lorsqu’il y a 5 travailleurs et plus sur un lieu de travail, l’employeur doit s’assurer :
+- qu’une civière rigide, une planche dorsale ou un équipement qui combine les 2 fonctions est disponible et situé à proximité des lieux où sont concentrés les travailleurs
+- qu’un collet cervical rigide, un immobilisateur de tête et une couverture sont disponibles
+- que la planche dorsale, le collet cervical rigide et l’équipement qui combine les 2 fonctions sont utilisés par une personne habilitée
+Lorsque le lieu de travail est accessible par voie terrestre, le matériel doit être disponible en 30 minutes et en 60 minutes lorsque les travailleurs sont déployés sur un territoire pour répondre à une situation d’urgence.
+Si le lieu de travail n’est pas accessible par voie terrestre, le matériel doit être disponible le plus rapidement possible.
+### Trousse personnelle (de type 1)
+Cette trousse est destinée aux travailleurs qui effectuent un travail isolé et qui n’ont pas accès à une trousse de premiers secours. Cette trousse peut aussi être utilisée dans les véhicules qui ont une capacité d’accueil de 1 à 5 travailleurs, par exemple des travailleurs municipaux qui utilisent un véhicule de la ville pour effectuer un travail dans un parc municipal où il n’y a pas de trousse. C’est aussi le type de trousse à utiliser dans un véhicule qui a une capacité d’accueil de plus de 5 travailleurs qui se trouvent à moins de 30 minutes d’un service médical.
+Trousse personnelle (travail isolé ou véhicule de transport)
+| Articles
+| Quantité
+| Bandages adhésifs, stériles, de tailles assorties (ex. bande standard, grand, bout du doigt, jointure, grande plaque)
+| 16
+| Bandage élastique, longueur non étirée, emballé individuellement, 7,6 cm x 1,8 m (3 po x 2 verges)
+| 1 rouleau
+| Compresses de gaze, stériles, emballées individuellement, 7,6 cm x 7,6 cm (3 po x 3 po)
+| 6
+| Compresses / pansements compressifs avec attaches, stériles, 10,2 cm x 10,2 cm (4 po x 4 po)
+| 2
+| Écharpes triangulaires, coton, avec 2 épingles de sécurité, 101,6 cm x 101,6 cm x 142,2 cm (40 po x 40 po x 56 po)
+| 1
+| Gants d’examen, jetables, de qualité médicale, taille unique, sans latex, sans poudre
+| 2 paires
+| Lingettes de nettoyage des mains et de la peau, emballées individuellement (ou équivalent)
+| 4
+| Lingettes de nettoyage des plaies, antiseptiques, emballées individuellement
+| 6
+| Liste du contenu de la trousse
+| 1
+| Couverture de secours, aluminée, minimum 132 cm x 213 cm (52 po x 84 po)
+| 1
+| Pince à écharde / pince à épiler, pointe fine, acier inoxydable, minimum 11,4 cm (4,5 po)
+| 1
+| Ruban adhésif, 2,5 cm x 2,3 m (1 po x 2,5 vg)
+| 1 rouleau
+| Sac pour le recueil de déchets biomédicaux, à usage unique
+| 1
+Toutes les trousses de secourisme en milieu de travail doivent comporter des matériaux sans latex.
+## Local pour le secouriste
+L’employeur d’un établissement de plus de 100 travailleurs ou le maître d’œuvre d’un chantier de construction de plus de 100 travailleurs doit aménager un local où le secouriste peut offrir les premiers secours.
+### Exigences pour le local
+- Être facile d’accès
+- Être accessible en tout temps pendant les heures de travail
+- Être maintenu propre et en bon état
+- Être ventilé
+- Être éclairé
+- Être chauffé
+- Être approvisionné en eau
+### Matériel obligatoire dans le local
+- 1 civière ou un équipement permettant à un travailleur de s’allonger confortablement et dont la surface peut facilement être désinfectée
+- 1 table et 2 chaises
+- Du savon et 1 brosse pour les ongles
+- Du papier pour essuyer les mains
+- Contenu minimal d’une trousse de premiers secours
+En lien avec ce sujet
+Application Secourisme en milieu de travail
+Listes du contenu des trousses du Réseau de santé publique en santé au travail
+Formulaires et publications
+Manuel de secourisme en milieu de travail - 9e édition (Documents d’information)
+Registre d'accidents, d'incidents et de premiers secours – Secouriste (Outils et communication)
+Lois et règlements
+Règlement sur les normes minimales de premiers secours et de premiers soins
+## Aidez-nous à améliorer notre site Web

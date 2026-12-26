@@ -80,6 +80,10 @@ week: look at it by hand.
   is agreed with the Publications du Québec (or an official open-data copy is used), the Québec laws and regulations
   are covered through the Gazette officielle Partie 2 (every new regulation and law is published there) and the
   CNESST pages, and the LégisQuébec texts are checked by hand when the Gazette shows something about our subjects.
+- **The CNESST answers 403 to GitHub's servers** since 2026-12-21, but reads normally from the laptops with the same honest user
+  agent. After each Monday run, the Director reruns the failed sources on the `law-watch/<date>` branch from a laptop
+  (`node tools/law-watch/law-watch.mjs --only <ids>`) and commits the snapshots. That partial run overwrites
+  `report-latest.md`: restore the Monday report before committing. LégisQuébec and Revenu Québec refuse both.
 - A page that moved returns 404: find its new address, update the citation in our content, rebuild the list.
 - A page whose layout changed may give almost no text ("almost no text extracted"): adjust its `extract.select`.
 

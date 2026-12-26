@@ -3,6 +3,19 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-26 law watch of December 21 triaged: Ontario Bill 105 compared line by line
+
+Director. Read on e-Laws (its API): ESA and OHSA before and after 2026-12-10, and S.O. 2026, c. 13 (Bill 105), English; ESA
+s. 96.1 also in French. Nothing stated from memory.
+- **ESA:** the only change in force is s. 96.1: a complaint about ss. 8.2 to 8.6, 21.1.2, 41.1.1 (3) to (5) or the listed
+  s. 74.1 provisions may be assigned to an officer for an inspection. Changes to s. 128 (sharing collected money) wait for
+  an order. No rule on uniforms: our guide is right. Several law-firm pages still announce that rule for 2027-01-01.
+- **OHSA:** wording ("occupational illnesses"), recognition of outside standards (ss. 32.2 and 32.5), an exposure registry kept by
+  the Ministry; headwear reimbursement for construction (s. 21.1) waits for an order. No change to our policies or rules.
+- **Added:** one note on s. 96.1, EN and FR, in the guides on job postings, disconnecting and electronic monitoring.
+- **OQLF:** its page (readable again) recommends the Portail OQLF to register; the Word form remains. Québec guide on 25 employees updated.
+**To check:** those three notes in both languages (the French replaces « le directeur peut réaffecter » by a neutral passive).
+
 ## 2026-12-24 Pilot ads (January) read
 
 Google Ads campaign `CP-JAN27-QC-FR` (docs/marketing/ads/complice-pilot/), read by the legal checker (not a lawyer)

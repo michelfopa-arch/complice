@@ -1,20 +1,19 @@
-Wages - Employees receiving tips
-The minimum wage for employees receiving gratuities and tips is currently $13.30 per hour.
-## Who can be paid the minimum tipped wage?
-Only people who are considered to be tipped workers can be paid at the minimum tipped wage rate.
-Tipped workers are people who usually receive tips and who work full time or part time:
-- in a restaurant (except for fast-food restaurants or those where customers choose the products and pay before eating)
-- for an enterprise that sells, delivers or serves meals to be eaten off the premises
-- in a room where alcoholic beverages sold and consumed on site are served
-- in an establishment that offers tourist accommodations, including a campground
-Tipped workers must receive an hourly wage that is equal to or higher than the minimum rate to which they are entitled, not including tips.
-Visit the Tips and tip-sharing arrangement page to learn more about the:
-- notion of tips
-- collection of tips by the employer
-- tip-sharing arrangement
-Forms and publications
+Salaire au pourboire
+Le taux du salaire minimum au pourboire est actuellement de 13,30 $ l’heure. Il est réservé à une catégorie précise de travailleuses et de travailleurs dans certaines entreprises.
+## Qui peut être payé au salaire minimum au pourboire?
+Seules les personnes considérées comme étant des travailleurs au pourboire peuvent être payées au taux du salaire minimum au pourboire. Les travailleurs au pourboire sont des personnes qui reçoivent habituellement des pourboires et qui travaillent à temps plein ou à temps partiel :
+- dans un restaurant (sauf les établissements de restauration rapide ou ceux où les clients choisissent les produits et paient avant de manger)
+- pour une entreprise qui vend, livre ou sert des repas à consommer à l’extérieur
+- dans un local où l’on sert des boissons alcoolisées vendues et consommées sur place
+- dans un établissement qui offre de l’hébergement touristique, y compris un établissement de camping
+Les travailleurs au pourboire doivent recevoir un salaire horaire égal ou supérieur au taux minimum auquel ils ont droit, sans compter les pourboires.
+Consultez la page Pourboire et convention de partage pour en savoir plus sur la :
+- notion de pourboire
+- perception du pourboire par l’employeur
+- convention de partage des pourboires
+Formulaires et publications
 Les normes du travail au Québec (Documents d’information)
-Laws and regulations
+Lois et règlements
 Loi sur les normes du travail (LNT) – Articles 39.1 à 51.1
-Interpretation Guide – Section 39.1 to 51.1
+Guide Interprétation et jurisprudence – Articles 39.1 à 51.1
 ## Aidez-nous à améliorer notre site Web
