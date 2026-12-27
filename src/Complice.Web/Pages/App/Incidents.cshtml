@@ -40,7 +40,7 @@
         <li>@T["IncidentsStep1"]</li>
         <li>@T["IncidentsStep2"]</li>
         <li>@(Model.IsQuebec ? T["IncidentsStep3Quebec"] : T["IncidentsStep3"])</li>
-        <li>@T["IncidentsStep4", Incidents.KeepYears]</li>
+        <li>@(Model.IsQuebec ? T["IncidentsStep4", Incidents.KeepYears] : T["IncidentsStep4Federal"])</li>
     </ol>
     @if (Model.IsQuebec)
     {
@@ -66,11 +66,14 @@
             <ul class="list-group mb-3">
                 @foreach (var i in Model.Incidents)
                 {
+                    // A refused correction comes back open, with what was typed.
+                    var refused = Model.Error is not null && Model.IncidentId == i.PrivacyIncidentId;
+                    var fields = refused ? Model.Typed(i) : i;
                     <li class="list-group-item" id="incident-@i.PrivacyIncidentId">
                         <div class="d-flex flex-wrap justify-content-between gap-2">
                             <div>
                                 <div class="fw-semibold">@i.Reference</div>
-                                <div class="small text-muted">@T["IncidentDiscovered", i.DiscoveredOn.ToLongText()] · @T["IncidentKeepUntil", i.KeepUntil.ToLongText()]</div>
+                                <div class="small text-muted">@T["IncidentDiscovered", i.DiscoveredOn.ToLongText()]@if (Model.IsQuebec) {<text> · @T["IncidentKeepUntil", i.KeepUntil.ToLongText()]</text>}</div>
                             </div>
                             <div class="small text-end">
                                 @if (i.NotificationsMissing)
@@ -87,18 +90,22 @@
                                 }
                             </div>
                         </div>
-                        <details class="mt-2 small">
-                            <summary>@T["CaseUpdate"]<span class="visually-hidden"> @i.Reference</span></summary>
+                        <details class="mt-2 small" open="@refused">
+                            <summary>@T["IncidentCorrect"]<span class="visually-hidden"> @i.Reference</span></summary>
                             <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2 mt-1">
                                 <input type="hidden" name="IncidentId" value="@i.PrivacyIncidentId" />
-                                <partial name="_IncidentFields" model="@((i, Model.Today))" />
+                                <partial name="_IncidentFields" model="@((fields, Model.Today, Model.IsQuebec))" />
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-sm text-white bg-brand">@T["CaseSave"]</button>
                                 </div>
                             </form>
                             <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="mt-2">
                                 <input type="hidden" name="incidentId" value="@i.PrivacyIncidentId" />
-                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["IncidentDelete"]</button>
+                                <details>
+                                    <summary class="text-danger">@T["IncidentDelete"]</summary>
+                                    <p class="my-2">@T["IncidentDeleteHint"]</p>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">@T["IncidentDeleteConfirm"]</button>
+                                </details>
                             </form>
                         </details>
                     </li>
@@ -109,7 +116,7 @@
         <div class="border rounded p-3">
             <h3 class="h6">@T["IncidentRecordTitle"]</h3>
             <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2">
-                <partial name="_IncidentFields" model="@((draft, Model.Today))" />
+                <partial name="_IncidentFields" model="@((draft, Model.Today, Model.IsQuebec))" />
                 <div class="col-12">
                     <button type="submit" class="btn text-white bg-brand">@T["IncidentRecordButton"]</button>
                 </div>

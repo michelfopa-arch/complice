@@ -4611,10 +4611,10 @@
     <value>Confidentiality incident register</value>
   </data>
   <data name="IncidentsIntro" xml:space="preserve">
-    <value>Keep a record of every time personal information about your staff or customers is lost, or seen, used or shared without permission. It is good practice.</value>
+    <value>Keep a record of every time personal information about your staff or customers is lost, or seen, used or shared without permission. The federal privacy law (PIPEDA) requires it of the organizations it covers; for others, it is good practice.</value>
   </data>
   <data name="IncidentsIntroQuebec" xml:space="preserve">
-    <value>Québec's private-sector privacy law, as amended by Law 25, asks every business to keep a register of confidentiality incidents: any access, use or sharing of personal information that the law does not allow, and any loss of it. Keep every incident here, even a small one.</value>
+    <value>Québec's private-sector privacy law, as amended by Law 25, asks every business to keep a register of confidentiality incidents: any access, use or sharing of personal information that the law does not allow, and any loss of it or other breach of its protection. Keep every incident here, even a small one.</value>
   </data>
   <data name="IncidentsStepsTitle" xml:space="preserve">
     <value>What to do when it happens</value>
@@ -4629,10 +4629,13 @@
     <value>If the risk of serious harm is real, tell the people concerned promptly, and check which privacy authority you must notify.</value>
   </data>
   <data name="IncidentsStep3Quebec" xml:space="preserve">
-    <value>If there is a risk of serious injury, notify the Commission d'accès à l'information and the people concerned promptly, using the Commission's form.</value>
+    <value>If there is a risk of serious injury, promptly notify the Commission d'accès à l'information, with its form, and the people concerned.</value>
   </data>
   <data name="IncidentsStep4" xml:space="preserve">
     <value>Record the incident here and keep it for at least {0} years after you learned of it. The Commission can ask to see the register.</value>
+  </data>
+  <data name="IncidentsStep4Federal" xml:space="preserve">
+    <value>Record the incident here. If the federal privacy law (PIPEDA) applies to you, keep the record for at least 2 years.</value>
   </data>
   <data name="IncidentsSourceQuebec" xml:space="preserve">
     <value>Forms and guidance from the Commission d'accès à l'information:</value>
@@ -4656,7 +4659,7 @@
     <value>keep until {0}</value>
   </data>
   <data name="IncidentNotifyNow" xml:space="preserve">
-    <value>Serious risk: notifications missing</value>
+    <value>Serious risk: notice date missing</value>
   </data>
   <data name="IncidentAssessRisk" xml:space="preserve">
     <value>Risk to assess</value>
@@ -4665,10 +4668,19 @@
     <value>Notifications sent</value>
   </data>
   <data name="IncidentNoSeriousRisk" xml:space="preserve">
-    <value>No risk of serious injury</value>
+    <value>Your assessment: no serious risk</value>
   </data>
   <data name="IncidentDelete" xml:space="preserve">
     <value>Delete this incident</value>
+  </data>
+  <data name="IncidentCorrect" xml:space="preserve">
+    <value>Correct or delete this incident</value>
+  </data>
+  <data name="IncidentDeleteHint" xml:space="preserve">
+    <value>Only for an entry made by mistake. It cannot be recovered.</value>
+  </data>
+  <data name="IncidentDeleteConfirm" xml:space="preserve">
+    <value>Yes, delete it</value>
   </data>
   <data name="IncidentRecordTitle" xml:space="preserve">
     <value>Record an incident</value>
@@ -4729,6 +4741,9 @@
   </data>
   <data name="IncidentCaiNotifiedOn" xml:space="preserve">
     <value>Date the Commission was notified</value>
+  </data>
+  <data name="IncidentAuthorityNotifiedOn" xml:space="preserve">
+    <value>Date the privacy authority was notified</value>
   </data>
   <data name="IncidentPeopleNotifiedOn" xml:space="preserve">
     <value>Date the people concerned were notified</value>

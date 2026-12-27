@@ -4611,10 +4611,10 @@
     <value>Registre des incidents de confidentialité</value>
   </data>
   <data name="IncidentsIntro" xml:space="preserve">
-    <value>Notez chaque fois que des renseignements personnels sur votre personnel ou votre clientèle sont perdus, ou consultés, utilisés ou communiqués sans autorisation. C'est une bonne pratique.</value>
+    <value>Notez chaque fois que des renseignements personnels sur votre personnel ou votre clientèle sont perdus, ou consultés, utilisés ou communiqués sans autorisation. La loi fédérale (LPRPDE) l'exige des organisations qu'elle vise; pour les autres, c'est une bonne pratique.</value>
   </data>
   <data name="IncidentsIntroQuebec" xml:space="preserve">
-    <value>La Loi sur la protection des renseignements personnels dans le secteur privé, modifiée par la Loi 25, oblige chaque entreprise à tenir un registre des incidents de confidentialité : tout accès, toute utilisation ou toute communication de renseignements personnels que la loi n'autorise pas, et toute perte de ces renseignements. Notez ici chaque incident, même mineur.</value>
+    <value>La Loi sur la protection des renseignements personnels dans le secteur privé, modifiée par la Loi 25, oblige chaque entreprise à tenir un registre des incidents de confidentialité : tout accès, toute utilisation ou toute communication de renseignements personnels que la loi n'autorise pas, et toute perte de ces renseignements ou autre atteinte à leur protection. Notez ici chaque incident, même mineur.</value>
   </data>
   <data name="IncidentsStepsTitle" xml:space="preserve">
     <value>Que faire en cas d'incident</value>
@@ -4629,10 +4629,13 @@
     <value>Si le risque de préjudice sérieux est réel, avisez rapidement les personnes concernées et vérifiez quelle autorité de protection des renseignements personnels vous devez aviser.</value>
   </data>
   <data name="IncidentsStep3Quebec" xml:space="preserve">
-    <value>S'il y a un risque de préjudice sérieux, avisez avec diligence la Commission d'accès à l'information et les personnes concernées, avec le formulaire de la Commission.</value>
+    <value>S'il y a un risque de préjudice sérieux, avisez avec diligence la Commission d'accès à l'information, avec son formulaire, et les personnes concernées.</value>
   </data>
   <data name="IncidentsStep4" xml:space="preserve">
     <value>Notez l'incident ici et gardez-le au moins {0} ans après en avoir pris connaissance. La Commission peut demander à voir le registre.</value>
+  </data>
+  <data name="IncidentsStep4Federal" xml:space="preserve">
+    <value>Notez l'incident ici. Si la loi fédérale (LPRPDE) s'applique à vous, gardez-le au moins 2 ans.</value>
   </data>
   <data name="IncidentsSourceQuebec" xml:space="preserve">
     <value>Formulaires et explications de la Commission d'accès à l'information :</value>
@@ -4656,7 +4659,7 @@
     <value>à garder jusqu'au {0}</value>
   </data>
   <data name="IncidentNotifyNow" xml:space="preserve">
-    <value>Risque sérieux : avis à envoyer</value>
+    <value>Risque sérieux : date d'avis manquante</value>
   </data>
   <data name="IncidentAssessRisk" xml:space="preserve">
     <value>Risque à évaluer</value>
@@ -4665,10 +4668,19 @@
     <value>Avis envoyés</value>
   </data>
   <data name="IncidentNoSeriousRisk" xml:space="preserve">
-    <value>Aucun risque de préjudice sérieux</value>
+    <value>Votre évaluation : pas de risque sérieux</value>
   </data>
   <data name="IncidentDelete" xml:space="preserve">
     <value>Supprimer cet incident</value>
+  </data>
+  <data name="IncidentCorrect" xml:space="preserve">
+    <value>Corriger ou supprimer cet incident</value>
+  </data>
+  <data name="IncidentDeleteHint" xml:space="preserve">
+    <value>Seulement pour une inscription faite par erreur. Elle ne pourra pas être récupérée.</value>
+  </data>
+  <data name="IncidentDeleteConfirm" xml:space="preserve">
+    <value>Oui, supprimer</value>
   </data>
   <data name="IncidentRecordTitle" xml:space="preserve">
     <value>Noter un incident</value>
@@ -4729,6 +4741,9 @@
   </data>
   <data name="IncidentCaiNotifiedOn" xml:space="preserve">
     <value>Date de l'avis à la Commission</value>
+  </data>
+  <data name="IncidentAuthorityNotifiedOn" xml:space="preserve">
+    <value>Date de l'avis à l'autorité</value>
   </data>
   <data name="IncidentPeopleNotifiedOn" xml:space="preserve">
     <value>Date de l'avis aux personnes concernées</value>

@@ -15,7 +15,13 @@ public sealed record GuideSource(string En, string Fr, string Url, string? UrlFr
     public string Link(string culture) => culture == "fr" && UrlFr is not null ? UrlFr : Url;
     /// <summary>True when a French reader only gets an English page: no French address, and the one address is not a French page.</summary>
     public bool EnglishOnly(string culture) => culture == "fr" && UrlFr is null
-        && !Url.Contains("/fr/", StringComparison.OrdinalIgnoreCase) && !Url.Contains("/fr-", StringComparison.OrdinalIgnoreCase);
+        && !Url.Contains("/fr/", StringComparison.OrdinalIgnoreCase) && !Url.Contains("/fr-", StringComparison.OrdinalIgnoreCase)
+        && !IsQuebecGovernmentFrench;
+
+    /// <summary>Québec government sites are in French unless the address says /en/ (cai.gouv.qc.ca and quebec.ca have no /fr/).</summary>
+    private bool IsQuebecGovernmentFrench => Uri.TryCreate(Url, UriKind.Absolute, out var uri)
+        && (uri.Host.EndsWith(".gouv.qc.ca", StringComparison.OrdinalIgnoreCase) || uri.Host.EndsWith("quebec.ca", StringComparison.OrdinalIgnoreCase))
+        && !uri.AbsolutePath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>An answer to a setup question (rules.ProfileOption) that points to the guide in the public quiz's result.</summary>

@@ -1,5 +1,5 @@
 @using Complice.Core.Privacy
-@model (PrivacyIncident Incident, DateOnly Today)
+@model (PrivacyIncident Incident, DateOnly Today, bool IsQuebec)
 @{
     // The fields of a confidentiality incident (roadmap #32). Ids carry the entry so several forms on one page stay distinct.
     var i = Model.Incident;
@@ -57,7 +57,7 @@
     <div class="form-text" id="@(p)reasons-hint">@T["IncidentRiskReasonsHint"]</div>
 </div>
 <div class="col-sm-6">
-    <label class="form-label small" for="@(p)cai">@T["IncidentCaiNotifiedOn"]</label>
+    <label class="form-label small" for="@(p)cai">@T[Model.IsQuebec ? "IncidentCaiNotifiedOn" : "IncidentAuthorityNotifiedOn"]</label>
     <input class="form-control" type="date" id="@(p)cai" name="CaiNotifiedOn" value="@D(i.CaiNotifiedOn)" max="@max" />
 </div>
 <div class="col-sm-6">

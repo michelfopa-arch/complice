@@ -12,6 +12,11 @@ by the legal checker, six corrections applied. LégisQuébec refused (403): **no
 
 ## 2026-12-26 Québec incident register: the CAI's list, item by item
 
+**Read by the legal checker the same day; seven corrections applied.** The page showed Québec's rules (the Commission, 5 years) to Ontario
+businesses too: they now see the federal rule, 2 years for organizations subject to PIPEDA (Privacy Commissioner's guide, read:
+https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/gd_pb_201810/). The privacy policy now
+names incidents. **Open:** PIPEDA itself refused (403).
+
 Developer; to be read by the legal checker. Source read today, nothing from memory: the CAI page "Incidents de
 confidentialité et mesures de sécurité", section "Tenir un registre des incidents de confidentialité",
 https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/incidents-confidentialite-mesures-securite-entreprises
