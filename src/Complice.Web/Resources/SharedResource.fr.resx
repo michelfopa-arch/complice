@@ -4772,6 +4772,183 @@
   <data name="DashIncidentsButton" xml:space="preserve">
     <value>Ouvrir le registre</value>
   </data>
+  <data name="PrivacyRequestsTitle" xml:space="preserve">
+    <value>Demandes sur les renseignements personnels</value>
+  </data>
+  <data name="PrivacyRequestsIntro" xml:space="preserve">
+    <value>Notez les demandes des personnes qui veulent voir, copier ou faire corriger les renseignements personnels que vous détenez à leur sujet. Selon la Commission d'accès à l'information, il faut répondre à une demande écrite dans les {0} jours suivant sa réception; l'absence de réponse dans ce délai équivaut à un refus.</value>
+  </data>
+  <data name="PrivacyRequestsSource" xml:space="preserve">
+    <value>Source, Commission d'accès à l'information :</value>
+  </data>
+  <data name="PrivacyRequestsGuide" xml:space="preserve">
+    <value>Guide : comment répondre à une demande</value>
+  </data>
+  <data name="PrivacyRequestsListTitle" xml:space="preserve">
+    <value>Votre liste</value>
+  </data>
+  <data name="PrivacyRequestsListHint" xml:space="preserve">
+    <value>La date affichée est le {0}e jour après la date de réception.</value>
+  </data>
+  <data name="PrivacyRequestsNone" xml:space="preserve">
+    <value>Aucune demande notée.</value>
+  </data>
+  <data name="PrivacyRequestsNotice" xml:space="preserve">
+    <value>Cette liste vous aide à suivre les dates. Elle ne dit pas si une réponse est la bonne. Information, pas un avis juridique.</value>
+  </data>
+  <data name="PrivacyRequestOwnerOnly" xml:space="preserve">
+    <value>Seule la personne propriétaire de l'entreprise peut voir et tenir cette liste.</value>
+  </data>
+  <data name="PrivacyRequestRecordTitle" xml:space="preserve">
+    <value>Noter une demande</value>
+  </data>
+  <data name="PrivacyRequestRecordButton" xml:space="preserve">
+    <value>Noter la demande</value>
+  </data>
+  <data name="PrivacyRequestReference" xml:space="preserve">
+    <value>Référence</value>
+  </data>
+  <data name="PrivacyRequestReferenceHint" xml:space="preserve">
+    <value>Par exemple : « Demande de dossier, mars ». Évitez le nom complet de la personne quand une référence suffit.</value>
+  </data>
+  <data name="PrivacyRequestChoose" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="PrivacyRequestWho" xml:space="preserve">
+    <value>Qui fait la demande?</value>
+  </data>
+  <data name="PrivacyRequestWho_staff" xml:space="preserve">
+    <value>Personnel</value>
+  </data>
+  <data name="PrivacyRequestWho_former_staff" xml:space="preserve">
+    <value>Ancien personnel</value>
+  </data>
+  <data name="PrivacyRequestWho_applicant" xml:space="preserve">
+    <value>Candidature à un poste</value>
+  </data>
+  <data name="PrivacyRequestWho_customer" xml:space="preserve">
+    <value>Clientèle</value>
+  </data>
+  <data name="PrivacyRequestWho_other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="PrivacyRequestKind" xml:space="preserve">
+    <value>Pour quoi?</value>
+  </data>
+  <data name="PrivacyRequestKind_see" xml:space="preserve">
+    <value>Voir les renseignements</value>
+  </data>
+  <data name="PrivacyRequestKind_copy" xml:space="preserve">
+    <value>Obtenir une copie</value>
+  </data>
+  <data name="PrivacyRequestKind_correct" xml:space="preserve">
+    <value>Faire corriger les renseignements</value>
+  </data>
+  <data name="PrivacyRequestReceivedOn" xml:space="preserve">
+    <value>Date de réception</value>
+  </data>
+  <data name="PrivacyRequestReceived" xml:space="preserve">
+    <value>reçue le {0}</value>
+  </data>
+  <data name="PrivacyRequestOpen" xml:space="preserve">
+    <value>Ouverte : répondre au plus tard le {0}</value>
+  </data>
+  <data name="PrivacyRequestDueSoon" xml:space="preserve">
+    <value>Bientôt due : répondre au plus tard le {0}</value>
+  </data>
+  <data name="PrivacyRequestLate" xml:space="preserve">
+    <value>En retard : aucune réponse notée au {0}</value>
+  </data>
+  <data name="PrivacyRequestAnswered_granted" xml:space="preserve">
+    <value>Réponse donnée le {0} : acceptée</value>
+  </data>
+  <data name="PrivacyRequestAnswered_partly" xml:space="preserve">
+    <value>Réponse donnée le {0} : acceptée en partie</value>
+  </data>
+  <data name="PrivacyRequestAnswered_refused" xml:space="preserve">
+    <value>Réponse donnée le {0} : refusée</value>
+  </data>
+  <data name="PrivacyRequestAnswerTitle" xml:space="preserve">
+    <value>Noter la réponse</value>
+  </data>
+  <data name="PrivacyRequestAnswerChange" xml:space="preserve">
+    <value>Voir ou modifier la réponse</value>
+  </data>
+  <data name="PrivacyRequestAnsweredOn" xml:space="preserve">
+    <value>Date de la réponse</value>
+  </data>
+  <data name="PrivacyRequestAnswer" xml:space="preserve">
+    <value>Réponse</value>
+  </data>
+  <data name="PrivacyRequestNoAnswerYet" xml:space="preserve">
+    <value>Pas encore de réponse</value>
+  </data>
+  <data name="PrivacyRequestAnswer_granted" xml:space="preserve">
+    <value>Acceptée</value>
+  </data>
+  <data name="PrivacyRequestAnswer_partly" xml:space="preserve">
+    <value>Acceptée en partie</value>
+  </data>
+  <data name="PrivacyRequestAnswer_refused" xml:space="preserve">
+    <value>Refusée</value>
+  </data>
+  <data name="PrivacyRequestNotes" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="PrivacyRequestNotesHint" xml:space="preserve">
+    <value>Par exemple, les raisons d'un refus. Ne recopiez pas les renseignements personnels eux-mêmes.</value>
+  </data>
+  <data name="PrivacyRequestCorrect" xml:space="preserve">
+    <value>Corriger ou supprimer cette demande</value>
+  </data>
+  <data name="PrivacyRequestDelete" xml:space="preserve">
+    <value>Supprimer cette demande</value>
+  </data>
+  <data name="PrivacyRequestRecorded" xml:space="preserve">
+    <value>Demande notée.</value>
+  </data>
+  <data name="PrivacyRequestSaved" xml:space="preserve">
+    <value>Demande enregistrée.</value>
+  </data>
+  <data name="PrivacyRequestDeleted" xml:space="preserve">
+    <value>Demande supprimée.</value>
+  </data>
+  <data name="PrivacyRequestNotFound" xml:space="preserve">
+    <value>Cette demande n'est plus dans la liste. Choisissez-en une dans la liste.</value>
+  </data>
+  <data name="PrivacyRequestKindRequired" xml:space="preserve">
+    <value>Choisissez qui fait la demande et pour quoi.</value>
+  </data>
+  <data name="PrivacyRequestAnswerIncomplete" xml:space="preserve">
+    <value>Inscrivez la date et la réponse, ou laissez les deux vides tant que la demande est ouverte.</value>
+  </data>
+  <data name="PrivacyRequestDatesInvalid" xml:space="preserve">
+    <value>Vérifiez les dates : aucune dans le futur, et la réponse au plus tôt le jour de la réception de la demande.</value>
+  </data>
+  <data name="DashPrivacyRequestsTitle" xml:space="preserve">
+    <value>Demandes sur les renseignements personnels (Loi 25)</value>
+  </data>
+  <data name="DashPrivacyRequestsHint" xml:space="preserve">
+    <value>Notez chaque demande pour voir, copier ou faire corriger des renseignements personnels, et suivez la date de réponse.</value>
+  </data>
+  <data name="DashPrivacyRequestsOpen" xml:space="preserve">
+    <value>Demandes ouvertes : {0}. Prochaine réponse au plus tard le {1}.</value>
+  </data>
+  <data name="DashPrivacyRequestsLate" xml:space="preserve">
+    <value>Demandes en retard, sans réponse notée : {0}.</value>
+  </data>
+  <data name="DashPrivacyRequestsButton" xml:space="preserve">
+    <value>Ouvrir la liste</value>
+  </data>
+  <data name="ReminderPrivacyRequests" xml:space="preserve">
+    <value>Demandes sur les renseignements personnels</value>
+  </data>
+  <data name="ReminderPrivacyRequestItem" xml:space="preserve">
+    <value>{0} : répondre au plus tard le {1}</value>
+  </data>
+  <data name="ReminderPrivacyRequestLate" xml:space="preserve">
+    <value>{0} : en retard, aucune réponse notée au {1}</value>
+  </data>
   <data name="LogoTitle" xml:space="preserve">
     <value>Logo</value>
   </data>

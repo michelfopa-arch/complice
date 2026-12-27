@@ -79,4 +79,7 @@ BEGIN
     WHERE c.[TenantId] = @TenantId ORDER BY c.[TrainingCompletionId];
     -- Roadmap #121: job postings written with the Ontario job posting builder.
     SELECT * FROM [tenant].[JobPosting] WHERE [TenantId] = @TenantId ORDER BY [JobPostingId];
+    -- Roadmap #92: requests to see, copy or correct personal information (Québec).
+    SELECT [Reference], [RequesterKind], [RequestKind], [ReceivedOn], [AnsweredOn], [Answer], [Notes], [CreatedUtc]
+    FROM [tenant].[PrivacyRequest] WHERE [TenantId] = @TenantId ORDER BY [PrivacyRequestId];
 END;

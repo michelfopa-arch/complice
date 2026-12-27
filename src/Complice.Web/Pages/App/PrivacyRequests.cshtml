@@ -1,0 +1,137 @@
+@page
+@model Complice.Web.Pages.App.PrivacyRequestsModel
+@using Complice.Core.Privacy
+@{
+    ViewData["Title"] = T["PrivacyRequestsTitle"];
+    var culture = Model.Culture;
+    var max = Model.Today.ToString("yyyy-MM-dd");
+    var guide = culture == "fr" ? "demande-acces-renseignements-personnels-quebec" : "quebec-personal-information-access-request";
+    // A refused form comes back with what was typed.
+    PrivacyRequest Typed(PrivacyRequest r) => r with
+    {
+        Reference = Model.Reference ?? "", RequesterKind = Model.RequesterKind ?? "", RequestKind = Model.RequestKind ?? "",
+        ReceivedOn = (Model.ReceivedOn ?? Model.Today).ToDateTime(TimeOnly.MinValue),
+    };
+    var draft = new PrivacyRequest { ReceivedOn = Model.Today.ToDateTime(TimeOnly.MinValue) };
+    if (Model.Refused == "save" && Model.RequestId is null) draft = Typed(draft);
+}
+
+<h1 class="h3">@T["PrivacyRequestsTitle"]</h1>
+<p class="text-muted mb-1">@T["PrivacyRequestsIntro", PrivacyRequests.AnswerDays]</p>
+<p class="small text-muted">
+    @T["PrivacyRequestsSource"] <a href="https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise" rel="noopener" target="_blank">cai.gouv.qc.ca</a><br />
+    <a asp-page="/Guides/Detail" asp-route-culture="@culture" asp-route-slug="@guide">@T["PrivacyRequestsGuide"]</a>
+</p>
+
+@if (Model.Message is { } message)
+{
+    <div class="alert alert-info small" role="status">@message</div>
+}
+@if (Model.Error is { } error)
+{
+    <div class="alert alert-danger small" role="alert">@error</div>
+}
+
+@if (!Model.IsOwner)
+{
+    <p class="text-muted">@T["PrivacyRequestOwnerOnly"]</p>
+}
+else
+{
+    <section class="mb-4" aria-labelledby="requests-title">
+        <h2 id="requests-title" class="h5">@T["PrivacyRequestsListTitle"]</h2>
+        @if (Model.Requests.Count == 0)
+        {
+            <p class="text-muted">@T["PrivacyRequestsNone"]</p>
+        }
+        else
+        {
+            <p class="small text-muted">@T["PrivacyRequestsListHint", PrivacyRequests.AnswerDays]</p>
+            <ul class="list-group mb-3">
+                @foreach (var r in Model.Requests)
+                {
+                    var p = $"request{r.PrivacyRequestId}-";
+                    var status = r.StatusOn(Model.Today);
+                    var refused = Model.RequestId == r.PrivacyRequestId ? Model.Refused : null;
+                    var answeredOn = refused == "answer" ? Model.AnsweredOn?.ToString("yyyy-MM-dd") : r.AnsweredOn?.ToString("yyyy-MM-dd");
+                    var answer = refused == "answer" ? Model.Answer : r.Answer;
+                    var notes = refused == "answer" ? Model.Notes : r.Notes;
+                    <li class="list-group-item" id="request-@r.PrivacyRequestId" data-request-status="@status">
+                        <div class="fw-semibold">@r.Reference</div>
+                        <div class="small text-muted">@T["PrivacyRequestWho_" + r.RequesterKind] · @T["PrivacyRequestKind_" + r.RequestKind] · @T["PrivacyRequestReceived", r.ReceivedOn.ToLongText()]</div>
+                        <div class="small">
+                            @switch (status)
+                            {
+                                case PrivacyRequestStatus.Late:
+                                    <span class="text-danger fw-semibold">@T["PrivacyRequestLate", r.DueOn.ToLongText()]</span>
+                                    break;
+                                case PrivacyRequestStatus.DueSoon:
+                                    <span class="text-warning-emphasis fw-semibold">@T["PrivacyRequestDueSoon", r.DueOn.ToLongText()]</span>
+                                    break;
+                                case PrivacyRequestStatus.Open:
+                                    <span>@T["PrivacyRequestOpen", r.DueOn.ToLongText()]</span>
+                                    break;
+                                default:
+                                    <span>@T["PrivacyRequestAnswered_" + r.Answer, r.AnsweredOn!.Value.ToLongText()]</span>
+                                    break;
+                            }
+                        </div>
+                        <details class="mt-2 small" open="@(refused == "answer")">
+                            <summary>@T[r.IsOpen ? "PrivacyRequestAnswerTitle" : "PrivacyRequestAnswerChange"]<span class="visually-hidden"> @r.Reference</span></summary>
+                            <form method="post" asp-page-handler="Answer" asp-route-culture="@culture" class="row g-2 mt-1">
+                                <input type="hidden" name="RequestId" value="@r.PrivacyRequestId" />
+                                <div class="col-sm-6">
+                                    <label class="form-label small" for="@(p)answered">@T["PrivacyRequestAnsweredOn"]</label>
+                                    <input class="form-control" type="date" id="@(p)answered" name="AnsweredOn" value="@answeredOn" min="@r.ReceivedOn.ToString("yyyy-MM-dd")" max="@max" />
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small" for="@(p)answer">@T["PrivacyRequestAnswer"]</label>
+                                    <select class="form-select" id="@(p)answer" name="Answer">
+                                        <option value="">@T["PrivacyRequestNoAnswerYet"]</option>
+                                        @foreach (var a in PrivacyRequests.Answers)
+                                        {
+                                            <option value="@a" selected="@(answer == a)">@T["PrivacyRequestAnswer_" + a]</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small" for="@(p)notes">@T["PrivacyRequestNotes"]</label>
+                                    <textarea class="form-control" id="@(p)notes" name="Notes" rows="2" maxlength="1000" aria-describedby="@(p)notes-hint">@notes</textarea>
+                                    <div class="form-text" id="@(p)notes-hint">@T["PrivacyRequestNotesHint"]</div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-sm text-white bg-brand">@T["CaseSave"]</button>
+                                </div>
+                            </form>
+                        </details>
+                        <details class="mt-2 small" open="@(refused == "save")">
+                            <summary>@T["PrivacyRequestCorrect"]<span class="visually-hidden"> @r.Reference</span></summary>
+                            <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2 mt-1">
+                                <input type="hidden" name="RequestId" value="@r.PrivacyRequestId" />
+                                <partial name="_PrivacyRequestFields" model="@((refused == "save" ? Typed(r) : r, Model.Today))" />
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-sm text-white bg-brand">@T["CaseSave"]</button>
+                                </div>
+                            </form>
+                            <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="mt-2">
+                                <input type="hidden" name="requestId" value="@r.PrivacyRequestId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["PrivacyRequestDelete"]</button>
+                            </form>
+                        </details>
+                    </li>
+                }
+            </ul>
+        }
+
+        <div class="border rounded p-3 bg-white">
+            <h3 class="h6">@T["PrivacyRequestRecordTitle"]</h3>
+            <form method="post" asp-page-handler="Save" asp-route-culture="@culture" class="row g-2">
+                <partial name="_PrivacyRequestFields" model="@((draft, Model.Today))" />
+                <div class="col-12">
+                    <button type="submit" class="btn text-white bg-brand">@T["PrivacyRequestRecordButton"]</button>
+                </div>
+            </form>
+        </div>
+        <p class="small text-muted mt-3 mb-0">@T["PrivacyRequestsNotice"]</p>
+    </section>
+}

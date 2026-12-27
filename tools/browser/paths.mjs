@@ -1174,6 +1174,64 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   check(guide.includes('registre des incidents'), 'the Law 25 guide does not mention the incident register');
 }, ['Québec site: French first, Québec rules and sign-up']);
 
+// Roadmap #92: a Québec owner records a request to see personal information from the dashboard (four fields), sees the
+// 30th day, finds a late one on the dashboard and in the weekly reminder, then records the answer. Not in Ontario.
+step('Québec: requests about personal information', async () => {
+  const page = await open(quebecOwner.context, '/fr/app/privacyrequests');
+  const day = offset => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date(Date.now() + offset * 86400000));
+  const form = 'form[action*="handler=Save"]:has(#request0-ref)';
+  const record = async (reference, received) => {
+    await page.fill(`${form} #request0-ref`, reference);
+    await page.selectOption(`${form} #request0-who`, 'staff');
+    await page.selectOption(`${form} #request0-kind`, 'see');
+    await page.fill(`${form} #request0-received`, received);
+    await submit(page, `${form} button[type=submit]`);
+    await expectAlert(page, 'info');
+  };
+  const entry = reference => page.locator('li[id^="request-"]').filter({ hasText: reference });
+  await record(`Demande A ${suffix}`, day(0));
+  check(await entry('Demande A').getAttribute('data-request-status') === 'Open', 'a new request is not open');
+  await record(`Demande B ${suffix}`, day(-31));
+  check(await entry('Demande B').getAttribute('data-request-status') === 'Late', 'a request is not late on day 31');
+
+  const home = await open(quebecOwner.context, '/fr/app');
+  check(/en retard, sans réponse notée\s: 1/.test(await home.locator('[data-privacy-requests-card]').innerText()), 'the dashboard does not show the late request');
+  const before = Date.now();
+  // The set-up dashboard has no reminder card: the test button's request is sent with the token of another form.
+  await Promise.all([home.waitForNavigation({ waitUntil: 'load' }), home.evaluate(() => {
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.action = '/fr/app?handler=TestReminder';
+    form.append(document.querySelector('input[name=__RequestVerificationToken]').cloneNode());
+    document.body.append(form);
+    form.submit();
+  })]);
+  // The reminder is written in the owner's language.
+  const mail = await mailTo(quebecOwner.email, before, /Demande B|Demande=20B/);
+  const words = mail.replace(/=\r?\n/g, '').replace(/\s+/g, ' ');
+  check(/Demande B \S+ ?: (en retard|late)/.test(words), 'the weekly reminder does not list the late request');
+  check(/Demande A \S+ ?: (répondre au plus tard le|answer by)/.test(words), 'the weekly reminder does not list the open request');
+
+  await open(quebecOwner.context, '/fr/app/privacyrequests');
+  await entry('Demande B').locator('summary').first().click();
+  await entry('Demande B').locator('[name=Answer]').selectOption('refused');
+  await entry('Demande B').locator('[name=Notes]').fill('Motif noté');
+  await submit(page, `li[data-request-status=Late] form[action*="handler=Answer"] button[type=submit]`);   // no date: refused, what was typed stays
+  await expectAlert(page, 'danger');
+  check(await entry('Demande B').locator('[name=Notes]').inputValue() === 'Motif noté', 'a refused answer loses the note');
+  await entry('Demande B').locator('[name=AnsweredOn]').fill(day(0));
+  await submit(page, `li[data-request-status=Late] form[action*="handler=Answer"] button[type=submit]`);
+  await expectAlert(page, 'info');
+  check(/Réponse donnée le .*\s: refusée/.test(await entry('Demande B').innerText()), 'the answer is not shown');
+  await open(quebecOwner.context, '/fr/app/privacyrequests');
+  await entry('Demande A').locator('summary').last().click();
+  await submit(page, 'li[data-request-status=Open] form[action*="handler=Delete"] button[type=submit]');
+  check(await entry('Demande A').count() === 0, 'a deleted request is still listed');
+
+  const guide = await page.goto(await page.locator('main a[href*="/guides/"]').first().getAttribute('href'));
+  check(guide?.status() === 200, `the guide linked from the list answered ${guide?.status()}`);
+}, ['Québec site: French first, Québec rules and sign-up']);
+
 // Director decision 2026-12-16: trust pages like a Canadian SaaS. The information security and the data retention and
 // disposal policies on both sites and in both languages, linked from the footer; the legal pages name the brand and
 // where it is based, never a street address, and show no "to be completed" marker for the operator or an address.

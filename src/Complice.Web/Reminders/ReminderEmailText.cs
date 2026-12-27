@@ -56,6 +56,9 @@ public static class ReminderEmailText
             Add("ReminderComplaints", digest.Complaints.Where(c => c.NextDueOn is not null).Select(c =>
                 (t[(c.IsLate(OntarioClock.Today) ? "ReminderComplaintLate_" : "ReminderComplaint_") + c.NextStep, c.Reference, c.NextDueOn!.Value.ToLongText()].Value,
                     $"{app}/complaints")));
+            Add("ReminderPrivacyRequests", digest.PrivacyRequests.Select(r =>
+                (t[r.IsLate(OntarioClock.Today) ? "ReminderPrivacyRequestLate" : "ReminderPrivacyRequestItem", r.Reference, r.DueOn.ToLongText()].Value,
+                    $"{app}/privacyrequests")));
             Add("ReminderPosters", digest.PostersMissing > 0
                 ? [(t["ReminderPostersItem", digest.PostersMissing].Value, $"{app}/posters")]
                 : Array.Empty<(string, string)>());

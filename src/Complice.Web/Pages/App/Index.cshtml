@@ -334,6 +334,21 @@ else
         </div>
     }
 
+    @* Roadmap #92: requests to see, copy or correct personal information (Québec businesses only). *@
+    @if (business.JurisdictionCode == "QC" && (!setup || Model.OpenRequests.Count > 0))
+    {
+        var lateRequests = Model.OpenRequests.Count(r => r.IsLate(OntarioClock.Today));
+        <div class="d-flex flex-wrap align-items-center gap-2 border rounded p-3 mb-4 bg-white" data-privacy-requests-card>
+            <icon name="folder2-open" class="card-icon" />
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["DashPrivacyRequestsTitle"]</div>
+                <div class="small @(lateRequests > 0 ? "text-danger fw-semibold" : "text-muted")">@(lateRequests > 0 ? T["DashPrivacyRequestsLate", lateRequests]
+                    : Model.OpenRequests.Count > 0 ? T["DashPrivacyRequestsOpen", Model.OpenRequests.Count, Model.OpenRequests[0].DueOn.ToLongText()] : T["DashPrivacyRequestsHint"])</div>
+            </div>
+            <a asp-page="/App/PrivacyRequests" asp-route-culture="@culture" class="btn btn-sm btn-outline-dark">@T["DashPrivacyRequestsButton"]</a>
+        </div>
+    }
+
     @* Roadmap #121: the Ontario job posting builder (Ontario businesses only, after set-up). *@
     @if (business.JurisdictionCode == "ON" && !setup)
     {

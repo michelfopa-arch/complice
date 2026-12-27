@@ -1,0 +1,37 @@
+@using Complice.Core.Privacy
+@model (PrivacyRequest Request, DateOnly Today)
+@{
+    // The four fields of a request about personal information (roadmap #92). Ids carry the request so several forms on one
+    // page stay distinct.
+    var r = Model.Request;
+    var p = $"request{r.PrivacyRequestId}-";
+}
+<div class="col-12">
+    <label class="form-label small" for="@(p)ref">@T["PrivacyRequestReference"]</label>
+    <input class="form-control" id="@(p)ref" name="Reference" value="@r.Reference" maxlength="40" required autocomplete="off" aria-describedby="@(p)ref-hint" />
+    <div class="form-text" id="@(p)ref-hint">@T["PrivacyRequestReferenceHint"]</div>
+</div>
+<div class="col-sm-4">
+    <label class="form-label small" for="@(p)who">@T["PrivacyRequestWho"]</label>
+    <select class="form-select" id="@(p)who" name="RequesterKind" required>
+        <option value="">@T["PrivacyRequestChoose"]</option>
+        @foreach (var kind in PrivacyRequests.RequesterKinds)
+        {
+            <option value="@kind" selected="@(r.RequesterKind == kind)">@T["PrivacyRequestWho_" + kind]</option>
+        }
+    </select>
+</div>
+<div class="col-sm-4">
+    <label class="form-label small" for="@(p)kind">@T["PrivacyRequestKind"]</label>
+    <select class="form-select" id="@(p)kind" name="RequestKind" required>
+        <option value="">@T["PrivacyRequestChoose"]</option>
+        @foreach (var kind in PrivacyRequests.RequestKinds)
+        {
+            <option value="@kind" selected="@(r.RequestKind == kind)">@T["PrivacyRequestKind_" + kind]</option>
+        }
+    </select>
+</div>
+<div class="col-sm-4">
+    <label class="form-label small" for="@(p)received">@T["PrivacyRequestReceivedOn"]</label>
+    <input class="form-control" type="date" id="@(p)received" name="ReceivedOn" value="@r.ReceivedOn.ToString("yyyy-MM-dd")" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+</div>

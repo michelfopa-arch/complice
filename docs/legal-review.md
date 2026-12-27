@@ -3,6 +3,30 @@
 Owner decision 2026-12-15: no lawyer in either province. This list is kept by the legal checker (not a lawyer); each
 item is closed by reading the official text, choosing the government model, or removing the wording.
 
+## 2026-12-26 Québec list of requests about personal information (#92): to be read
+
+Developer; **to be read by the legal checker and the Québec French editor.** Page `/app/privacyrequests`, Québec businesses only.
+Sources: the guide `quebec-personal-information-access-request` and the CAI page it cites,
+https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise
+("y répondre dans les 30 jours. L'absence de réponse dans ce délai équivaut à un refus"). Nothing else is stated about the law.
+- The due date is the 30th calendar day after the date received. How a last day on a weekend or holiday counts is **not** stated
+  anywhere, and was not checked. "Due soon" (the last 7 days) is our choice, not a rule.
+- "Granted in part" / « Acceptée en partie » is our label for what the guide describes (information removed before sending).
+- Exact wording (EN / FR; {0}, {1} are numbers, references or dates):
+  - `PrivacyRequestsIntro`: List the requests from people who want to see, copy or correct the personal information you hold about them. The Commission d'accès à l'information says to answer a written request within {0} days of receiving it; no answer within that time counts as a refusal. / Notez les demandes des personnes qui veulent voir, copier ou faire corriger les renseignements personnels que vous détenez à leur sujet. Selon la Commission d'accès à l'information, il faut répondre à une demande écrite dans les {0} jours suivant sa réception; l'absence de réponse dans ce délai équivaut à un refus.
+  - `PrivacyRequestsListHint`: The date shown is the {0}th day after the date received. / La date affichée est le {0}e jour après la date de réception.
+  - `PrivacyRequestReferenceHint`: For example: “File request, March”. Avoid the person's full name when a reference is enough. / Par exemple : « Demande de dossier, mars ». Évitez le nom complet de la personne quand une référence suffit.
+  - `PrivacyRequestOpen`: Open: answer by {0} / Ouverte : répondre au plus tard le {0}
+  - `PrivacyRequestDueSoon`: Due soon: answer by {0} / Bientôt due : répondre au plus tard le {0}
+  - `PrivacyRequestLate`: Late: no answer recorded by {0} / En retard : aucune réponse notée au {0}
+  - `PrivacyRequestNotesHint`: For example, your reasons for a refusal. Do not copy the personal information itself. / Par exemple, les raisons d'un refus. Ne recopiez pas les renseignements personnels eux-mêmes.
+  - `PrivacyRequestsNotice`: This list helps you follow the dates. It does not say whether an answer is the right one. Information, not legal advice. / Cette liste vous aide à suivre les dates. Elle ne dit pas si une réponse est la bonne. Information, pas un avis juridique.
+  - `DashPrivacyRequestsHint`: List each request to see, copy or correct personal information, and follow the date to answer. / Notez chaque demande pour voir, copier ou faire corriger des renseignements personnels, et suivez la date de réponse.
+  - `DashPrivacyRequestsOpen`: {0} open {0:plural:request|requests}. Next answer by {1}. / Demandes ouvertes : {0}. Prochaine réponse au plus tard le {1}.
+  - `DashPrivacyRequestsLate`: {0} late {0:plural:request|requests}: no answer recorded. / Demandes en retard, sans réponse notée : {0}.
+  - `ReminderPrivacyRequestItem`: {0}: answer by {1} / {0} : répondre au plus tard le {1}
+  - `ReminderPrivacyRequestLate`: {0}: late, no answer recorded by {1} / {0} : en retard, aucune réponse notée au {1}
+
 ## 2026-12-26 Law 25 guides: confidentiality incidents, privacy impact assessment
 
 Written by the Director from three CAI pages read the same day (incidents, person in charge, use and communication); read again

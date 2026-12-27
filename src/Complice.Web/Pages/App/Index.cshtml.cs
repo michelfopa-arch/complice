@@ -19,7 +19,7 @@ namespace Complice.Web.Pages.App;
 /// <summary>Owner dashboard: the business, its progress and its obligations. Sends a user without a business to the setup first.</summary>
 public class IndexModel(
     BusinessData business, ObligationData obligations, EmployeeData employees, PolicyData policies, ReminderService reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.IncidentData incidents, Complice.Core.Subcontractors.SubcontractorData subcontractors, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
+    ChecklistData checklists, Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.IncidentData incidents, Complice.Core.Privacy.PrivacyRequestData privacyRequests, Complice.Core.Subcontractors.SubcontractorData subcontractors, IWebHostEnvironment environment, IStringLocalizer<SharedResource> t) : PageModel
 {
     public string Email { get; private set; } = "";
     public BusinessProfile? Business { get; private set; }
@@ -51,6 +51,8 @@ public class IndexModel(
     public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> OpenComplaints { get; private set; } = [];
     /// <summary>Confidentiality incidents whose risk is not assessed or whose notifications are missing (roadmap #32).</summary>
     public int IncidentsToHandle { get; private set; }
+    /// <summary>Requests about personal information not answered yet, the soonest first (roadmap #92); only the owner sees any.</summary>
+    public IReadOnlyList<Complice.Core.Privacy.PrivacyRequest> OpenRequests { get; private set; } = [];
     public string Culture => Cultures.Current(HttpContext);
 
     public const string ReminderMessageKey = "ReminderMessage";
@@ -111,7 +113,10 @@ public class IndexModel(
         Subcontractors = await subcontractors.SnapshotAsync(tenantId, Business.JurisdictionCode, OntarioClock.Today, cancellationToken);
         OpenComplaints = (await complaints.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(c => c.IsOpen).ToList();
         if (Business.JurisdictionCode == "QC")
+        {
             IncidentsToHandle = (await incidents.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Count(i => i.NotificationsMissing || i.RiskToAssess);
+            OpenRequests = (await privacyRequests.ListAsync(tenantId, UserClaims.UserId(User), cancellationToken)).Where(r => r.IsOpen).ToList();
+        }
 
         Email = User.FindFirstValue(ClaimTypes.Email) ?? "";
         JustSaved = TempData[BusinessModel.SavedKey] is true;

@@ -73,6 +73,14 @@ public sealed record ReminderDigest(
     /// <summary>Open harassment complaint cases (roadmap #25): the reminder service keeps them for the owner's email only.</summary>
     public IReadOnlyList<Complice.Core.Complaints.ComplaintCase> Complaints { get; init; } = [];
 
+    /// <summary>Requests about personal information not answered yet (roadmap #92, Québec), for the owner's email only. All
+    /// the open ones: the email is weekly and a request has 30 days, so each is listed before its last day.</summary>
+    public IReadOnlyList<Complice.Core.Privacy.PrivacyRequest> PrivacyRequests { get; init; } = [];
+
+    /// <summary>What someone with this role may read: complaints and requests about personal information are the owner's.</summary>
+    public ReminderDigest ForRole(string role) =>
+        role == Complice.Core.Auth.UserRoles.Owner ? this : this with { Complaints = [], PrivacyRequests = [] };
+
     /// <summary>
     /// Roadmap #108: the business's own policies whose review, as the owner chose it when saving them, is due or comes
     /// within <see cref="UpcomingDays"/> days. The owner's own reminder, not a legal requirement.
@@ -86,7 +94,7 @@ public sealed record ReminderDigest(
     public bool IsEmpty => ItemCount == 0;
 
     /// <summary>How many things the reminder lists (the missing obligations count as one).</summary>
-    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + UnsignedPeople.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + SubcontractorDocs.Count + Complaints.Count + OwnReviews.Count + (MissingCount > 0 ? 1 : 0);
+    public int ItemCount => Deadlines.Count + Overdue.Count + Upcoming.Count + Changed.Count + Outdated.Count + UnsignedPeople.Count + Training.Count + NewHires.Count + (PostersMissing > 0 ? 1 : 0) + SubcontractorDocs.Count + Complaints.Count + PrivacyRequests.Count + OwnReviews.Count + (MissingCount > 0 ? 1 : 0);
 
     /// <param name="people">Who has policies to sign (tenant.PendingSignature_ByPerson), in the order to list them.</param>
     /// <param name="outdated">Policies with a newer version. Their signatures are not chased: the new version needs new ones.</param>

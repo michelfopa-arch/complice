@@ -21,7 +21,7 @@ public sealed record ReminderRun(ReminderOutcome Outcome, int Queued = 0);
 public sealed class ReminderService(
     BusinessData business, ObligationData obligations, PolicyData policies, EmployeeData employees,
     ReminderData reminders, BillingData billing, TrainingOverview training, PosterData posters, NewHireData newHires,
-    Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Subcontractors.SubcontractorData subcontractors, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
+    Complice.Core.Complaints.ComplaintData complaints, Complice.Core.Privacy.PrivacyRequestData privacyRequests, Complice.Core.Subcontractors.SubcontractorData subcontractors, JurisdictionOptions jurisdictions, OutboxSignal outbox, IStringLocalizer<SharedResource> t)
 {
     /// <param name="isTest">From the test button: sends even when reminders are off or one was sent this week.</param>
     public async Task<ReminderRun> RunAsync(int tenantId, bool isTest, CancellationToken cancellationToken)
@@ -52,8 +52,9 @@ public sealed class ReminderService(
         // Users who turned the weekly reminder off are left out (the development test button still reaches everyone).
         var emails = (await reminders.RecipientsAsync(tenantId, cancellationToken))
             .Where(r => r.WeeklyReminders || isTest)
-            // Complaint cases (roadmap #25) go to the owner only: a manager must not learn that a complaint exists.
-            .Select(r => (Recipient: r, Digest: r.Role == Complice.Core.Auth.UserRoles.Owner ? digest : digest with { Complaints = [] }))
+            // Complaint cases (roadmap #25) go to the owner only: a manager must not learn that a complaint exists. The same
+            // for requests about personal information (roadmap #92).
+            .Select(r => (Recipient: r, Digest: digest.ForRole(r.Role)))
             .Where(x => !x.Digest.IsEmpty)
             .Select(x =>
             {
@@ -88,6 +89,7 @@ public sealed class ReminderService(
             with
             {
                 Complaints = await complaints.ListOpenAsync(tenantId, cancellationToken),
+                PrivacyRequests = jurisdictionCode == "QC" ? await privacyRequests.ListOpenAsync(tenantId, cancellationToken) : [],
                 // Roadmap item 108: the reviews the owner chose for their own policies.
                 OwnReviews = ReminderDigest.OwnReviewsOf(await policies.ListOwnAsync(tenantId, cancellationToken), OntarioClock.Today),
                 // QA pre-pilot m-06: the subcontractor documents the dashboard counts (expired or ending within 30 days).
