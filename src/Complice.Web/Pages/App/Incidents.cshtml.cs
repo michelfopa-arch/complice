@@ -86,6 +86,17 @@ public class IncidentsModel(IncidentData incidents, BusinessData business, IStri
         return RedirectToPage(new { culture = Culture });
     }
 
+    /// <summary>The entry with what the owner just typed, so that a refused correction loses nothing.</summary>
+    public PrivacyIncident Typed(PrivacyIncident saved) => saved with
+    {
+        Reference = Reference ?? "", OccurredOn = Date(OccurredOn), DiscoveredOn = Date(DiscoveredOn) ?? saved.DiscoveredOn,
+        Circumstances = Circumstances ?? "", InformationKinds = InformationKinds ?? "", PeopleCount = PeopleCount,
+        SeriousRisk = ParseRisk(SeriousRisk), RiskReasons = RiskReasons, CaiNotifiedOn = Date(CaiNotifiedOn),
+        PeopleNotifiedOn = Date(PeopleNotifiedOn), PublicNotice = PublicNotice, Measures = Measures,
+    };
+
+    private static DateTime? Date(DateOnly? date) => date?.ToDateTime(TimeOnly.MinValue);
+
     /// <summary>"yes", "no", or anything else for not assessed yet.</summary>
     public static bool? ParseRisk(string? value) => value switch { "yes" => true, "no" => false, _ => null };
 

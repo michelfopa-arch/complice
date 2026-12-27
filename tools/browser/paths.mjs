@@ -1161,10 +1161,21 @@ step('Québec: Law 25 register, privacy policy and legal pages', async () => {
   await page.fill(`${form} #incident0-public`, 'Aucun');
   await submit(page, `${form} button[type=submit]`);
   await expectAlert(page, 'info');
-  check(/Risque sérieux\s: avis à envoyer/.test(await page.locator('main').innerText()), 'a serious incident without notices is not flagged');
+  check(/Risque sérieux\s: date d.avis manquante/.test(await page.locator('main').innerText()), 'a serious incident without notices is not flagged');
   const saved = page.locator('li[id^="incident-"]').filter({ hasText: `Portable perdu ${suffix}` });
   check((await saved.locator('[name=RiskReasons]').inputValue()).includes('vol d’identité'), 'the reasons for the risk are not shown in the register');
   check(await saved.locator('[name=PublicNotice]').inputValue() === 'Aucun', 'the public notices are not shown in the register');
+  // QA 2026-12-26: a refused correction keeps what was typed, and deleting takes two steps.
+  await saved.locator('details > summary').first().click();
+  await saved.locator('[name=Measures]').fill('Mots de passe changés');
+  await saved.locator('[name=CaiNotifiedOn]').fill('2020-01-01');
+  await submit(page, `#${await saved.getAttribute('id')} form[action*="handler=Save"] button[type=submit]`);
+  await expectAlert(page, 'danger');
+  check(await saved.locator('[name=Measures]').inputValue() === 'Mots de passe changés', 'a refused correction loses what was typed');
+  check(await saved.locator('[name=Measures]').isVisible(), 'a refused correction comes back closed');
+  check(!await saved.locator('form[action*="handler=Delete"] button').isVisible(), 'an incident can be deleted in one tap');
+  const rule = await open(quebecOwner.context, '/fr/app/obligation/privacy_officer');
+  check(await rule.locator('[data-incident-register-link]').count() === 1, 'the privacy rule does not lead to the register');
   const dashboard = await (await open(quebecOwner.context, '/fr/app')).locator('main').innerText();
   check(/Incidents à évaluer ou à signaler\s: 1/.test(dashboard), 'the Québec dashboard does not count the incident to notify');
 
@@ -1468,6 +1479,11 @@ step('Policies list shows the adopted version', async () => {
 // a position from the list fills both languages, free text asks for the other language. Then the harassment policy
 // form opens with its six key people fields filled in, the French position folded, and the list says names changed.
 step('Key people fill in every policy form', async () => {
+  // 2026-12-26: the incident register gives an Ontario business the federal rule, never the Québec Commission or its 5 years.
+  for (const language of ['en', 'fr']) {
+    const incidents = await (await open(owner.context, `/${language}/app/incidents`)).locator('main').innerText();
+    check(/PIPEDA|LPRPDE/.test(incidents) && !/Commission|5 (years|ans)/.test(incidents), `the Ontario incident register (${language}) shows a Québec rule`);
+  }
   const page = await open(owner.context, '/en/app/key-people');
   check(await page.locator('[data-key-people-suggested]').count() === 1, 'key people are not suggested from the adopted policy');
   check(await page.inputValue('#name-signer') === 'Test value', 'the signer is not suggested from the adopted policy');

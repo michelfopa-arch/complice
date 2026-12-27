@@ -82,6 +82,11 @@ public class QaRound2Tests
         Assert.DoesNotContain("Québec", English["IncidentsIntro"]);
         Assert.DoesNotContain("Québec", French["IncidentsIntro"]);
         Assert.Contains("IsQuebec ? T[\"IncidentsIntroQuebec\"] : T[\"IncidentsIntro\"]", Web("Pages", "App", "Incidents.cshtml"));
+        // The Commission and the 5 years are Québec rules: an Ontario business sees the federal one (2026-12-26).
+        Assert.Contains("IsQuebec ? T[\"IncidentsStep4\", Incidents.KeepYears] : T[\"IncidentsStep4Federal\"]", Web("Pages", "App", "Incidents.cshtml"));
+        Assert.Contains("IsQuebec ? \"IncidentCaiNotifiedOn\" : \"IncidentAuthorityNotifiedOn\"", Web("Pages", "App", "_IncidentFields.cshtml"));
+        Assert.DoesNotContain("Commission", English["IncidentsStep4Federal"]);
+        Assert.DoesNotContain("Commission", French["IncidentsStep4Federal"]);
     }
 
     /// <summary>QA2-014: one apostrophe in the interface texts, the straight one of the guides and policies.</summary>
