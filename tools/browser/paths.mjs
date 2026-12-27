@@ -1235,9 +1235,17 @@ step('Québec: requests about personal information', async () => {
   await expectAlert(page, 'info');
   check(/Réponse donnée le .*\s: refusée/.test(await entry('Demande B').innerText()), 'the answer is not shown');
   await open(quebecOwner.context, '/fr/app/privacyrequests');
-  await entry('Demande A').locator('summary').last().click();
+  check(await entry('Demande B').locator('[data-answered-late]').count() === 1, 'an answer after the 30th day does not show it was late');
+  await record(`Jour trente ${suffix}`, day(-30));
+  check((await entry('Jour trente').innerText()).includes('Réponse à donner aujourd'), 'the 30th day does not say the answer is due today');
+  await entry('Demande A').locator('summary').nth(1).click();
+  check(!await entry('Demande A').locator('form[action*="handler=Delete"] button').isVisible(), 'a request can be deleted in one tap');
+  await entry('Demande A').locator('form[action*="handler=Delete"] summary').click();
   await submit(page, 'li[data-request-status=Open] form[action*="handler=Delete"] button[type=submit]');
   check(await entry('Demande A').count() === 0, 'a deleted request is still listed');
+  const rule = await open(quebecOwner.context, '/fr/app/obligation/privacy_officer');
+  check(await rule.locator('[data-privacy-requests-link]').count() === 1, 'the rule page does not link to the list of requests');
+  await open(quebecOwner.context, '/fr/app/privacyrequests');
 
   const guide = await page.goto(await page.locator('main a[href*="/guides/"]').first().getAttribute('href'));
   check(guide?.status() === 200, `the guide linked from the list answered ${guide?.status()}`);

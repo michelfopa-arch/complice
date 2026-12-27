@@ -49,6 +49,9 @@ public sealed record PrivacyRequest
         : today >= DueOn.AddDays(-PrivacyRequests.SoonDays) ? PrivacyRequestStatus.DueSoon
         : PrivacyRequestStatus.Open;
 
+    /// <summary>Answered, but after the 30th day.</summary>
+    public bool AnsweredLate => AnsweredOn is { } answered && DateOnly.FromDateTime(answered) > DueOn;
+
     public bool IsLate(DateOnly today) => StatusOn(today) == PrivacyRequestStatus.Late;
 }
 

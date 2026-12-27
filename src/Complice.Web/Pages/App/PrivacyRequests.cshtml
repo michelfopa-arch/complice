@@ -66,13 +66,13 @@ else
                                     <span class="text-danger fw-semibold">@T["PrivacyRequestLate", r.DueOn.ToLongText()]</span>
                                     break;
                                 case PrivacyRequestStatus.DueSoon:
-                                    <span class="text-warning-emphasis fw-semibold">@T["PrivacyRequestDueSoon", r.DueOn.ToLongText()]</span>
+                                    <span class="text-warning-emphasis fw-semibold">@T[r.DueOn == Model.Today ? "PrivacyRequestDueToday" : "PrivacyRequestDueSoon", r.DueOn.ToLongText()]</span>
                                     break;
                                 case PrivacyRequestStatus.Open:
                                     <span>@T["PrivacyRequestOpen", r.DueOn.ToLongText()]</span>
                                     break;
                                 default:
-                                    <span>@T["PrivacyRequestAnswered_" + r.Answer, r.AnsweredOn!.Value.ToLongText()]</span>
+                                    <span>@T["PrivacyRequestAnswered_" + r.Answer, r.AnsweredOn!.Value.ToLongText()]@if (r.AnsweredLate) {<text> · </text><span class="text-danger" data-answered-late>@T["PrivacyRequestAnsweredLate", r.DueOn.ToLongText()]</span>}</span>
                                     break;
                             }
                         </div>
@@ -115,7 +115,11 @@ else
                             </form>
                             <form method="post" asp-page-handler="Delete" asp-route-culture="@culture" class="mt-2">
                                 <input type="hidden" name="requestId" value="@r.PrivacyRequestId" />
-                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["PrivacyRequestDelete"]</button>
+                                <details>
+                                    <summary class="text-danger">@T["PrivacyRequestDelete"]</summary>
+                                    <p class="my-2">@T["IncidentDeleteHint"]</p>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">@T["IncidentDeleteConfirm"]</button>
+                                </details>
                             </form>
                         </details>
                     </li>

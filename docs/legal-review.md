@@ -15,9 +15,9 @@ https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entr
 - Exact wording (EN / FR; {0}, {1} are numbers, references or dates):
   - `PrivacyRequestsIntro`: List the requests from people who want to see, copy or correct the personal information you hold about them. The Commission d'accès à l'information says to answer a written request within {0} days of receiving it; no answer within that time counts as a refusal. / Notez les demandes des personnes qui veulent voir, copier ou faire corriger les renseignements personnels que vous détenez à leur sujet. Selon la Commission d'accès à l'information, il faut répondre à une demande écrite dans les {0} jours suivant sa réception; l'absence de réponse dans ce délai équivaut à un refus.
   - `PrivacyRequestsListHint`: The date shown is the {0}th day after the date received. / La date affichée est le {0}e jour après la date de réception.
-  - `PrivacyRequestReferenceHint`: For example: “File request, March”. Avoid the person's full name when a reference is enough. / Par exemple : « Demande de dossier, mars ». Évitez le nom complet de la personne quand une référence suffit.
+  - `PrivacyRequestReferenceHint`: For example: “File request, March”. No names: it appears in your reminder emails. / Par exemple : « Demande de dossier, mars ». Aucun nom : elle figure dans vos courriels de rappel.
   - `PrivacyRequestOpen`: Open: answer by {0} / Ouverte : répondre au plus tard le {0}
-  - `PrivacyRequestDueSoon`: Due soon: answer by {0} / Bientôt due : répondre au plus tard le {0}
+  - `PrivacyRequestDueSoon`: Due soon: answer by {0} / Échéance proche : répondre au plus tard le {0}
   - `PrivacyRequestLate`: Late: no answer recorded by {0} / En retard : aucune réponse notée au {0}
   - `PrivacyRequestNotesHint`: For example, your reasons for a refusal. Do not copy the personal information itself. / Par exemple, les raisons d'un refus. Ne recopiez pas les renseignements personnels eux-mêmes.
   - `PrivacyRequestsNotice`: This list helps you follow the dates. It does not say whether an answer is the right one. Information, not legal advice. / Cette liste vous aide à suivre les dates. Elle ne dit pas si une réponse est la bonne. Information, pas un avis juridique.
@@ -26,6 +26,13 @@ https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entr
   - `DashPrivacyRequestsLate`: {0} late {0:plural:request|requests}: no answer recorded. / Demandes en retard, sans réponse notée : {0}.
   - `ReminderPrivacyRequestItem`: {0}: answer by {1} / {0} : répondre au plus tard le {1}
   - `ReminderPrivacyRequestLate`: {0}: late, no answer recorded by {1} / {0} : en retard, aucune réponse notée au {1}
+  - `PrivacyRequestKind`: What for? / Objet de la demande
+  - `PrivacyRequestDueToday`: The answer is due today, {0} / Réponse à donner aujourd'hui, le {0}
+  - `PrivacyRequestAnsweredLate`: late, the 30th day was {0} / en retard, le 30e jour était le {0}
+- **Corrected after the legal checker and the French editor:** the reference help text, « Échéance proche », « Objet de la demande ». **New, to be
+  read:** `PrivacyRequestDueToday` and `PrivacyRequestAnsweredLate` above; the request sentence in the privacy policy (EN and FR,
+  after the incident one); and the guide's note, EN "Complice has one for Québec businesses." / FR « Complice en comprend une
+  pour les entreprises du Québec. »
 
 ## 2026-12-26 Law 25 guides: confidentiality incidents, privacy impact assessment
 

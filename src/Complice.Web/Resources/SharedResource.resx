@@ -4824,7 +4824,7 @@
     <value>Reference</value>
   </data>
   <data name="PrivacyRequestReferenceHint" xml:space="preserve">
-    <value>For example: “File request, March”. Avoid the person's full name when a reference is enough.</value>
+    <value>For example: “File request, March”. No names: it appears in your reminder emails.</value>
   </data>
   <data name="PrivacyRequestChoose" xml:space="preserve">
     <value>Choose</value>
@@ -4882,6 +4882,12 @@
   </data>
   <data name="PrivacyRequestAnswered_refused" xml:space="preserve">
     <value>Answered {0}: refused</value>
+  </data>
+  <data name="PrivacyRequestDueToday" xml:space="preserve">
+    <value>The answer is due today, {0}</value>
+  </data>
+  <data name="PrivacyRequestAnsweredLate" xml:space="preserve">
+    <value>late, the 30th day was {0}</value>
   </data>
   <data name="PrivacyRequestAnswerTitle" xml:space="preserve">
     <value>Record the answer</value>

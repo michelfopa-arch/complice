@@ -41,6 +41,14 @@ public class PrivacyRequestStatusTests
         Assert.Equal(PrivacyRequestStatus.Answered, Request(Received.AddDays(40)).StatusOn(Received.AddDays(100)));
 
     [Fact]
+    public void An_answer_after_the_30th_day_still_shows_it_was_late()
+    {
+        Assert.False(Request(Received.AddDays(30)).AnsweredLate);
+        Assert.True(Request(Received.AddDays(31)).AnsweredLate);
+        Assert.False(Request().AnsweredLate);
+    }
+
+    [Fact]
     public void The_weekly_reminder_counts_open_requests_for_the_owner_only()
     {
         var digest = ReminderDigest.Build([], [], Received) with { PrivacyRequests = [Request()], Complaints = [new ComplaintCase { Reference = "C" }] };

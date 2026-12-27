@@ -56,7 +56,8 @@
 }
 @if (obligation.ObligationCode == "privacy_officer")
 {
-    <p><a asp-page="/App/Incidents" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-incident-register-link>@T["DashIncidentsButton"]</a></p>
+    <p><a asp-page="/App/Incidents" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-incident-register-link>@T["IncidentsTitle"]</a>
+       <a asp-page="/App/PrivacyRequests" asp-route-culture="@culture" class="btn btn-sm btn-outline-secondary" data-privacy-requests-link>@T["PrivacyRequestsTitle"]</a></p>
 }
 @if (obligation.ObligationCode is "job_postings" or "ai_disclosure")
 {

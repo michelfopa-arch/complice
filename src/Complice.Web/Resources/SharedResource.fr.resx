@@ -4824,7 +4824,7 @@
     <value>Référence</value>
   </data>
   <data name="PrivacyRequestReferenceHint" xml:space="preserve">
-    <value>Par exemple : « Demande de dossier, mars ». Évitez le nom complet de la personne quand une référence suffit.</value>
+    <value>Par exemple : « Demande de dossier, mars ». Aucun nom : elle figure dans vos courriels de rappel.</value>
   </data>
   <data name="PrivacyRequestChoose" xml:space="preserve">
     <value>Choisir</value>
@@ -4848,7 +4848,7 @@
     <value>Autre</value>
   </data>
   <data name="PrivacyRequestKind" xml:space="preserve">
-    <value>Pour quoi?</value>
+    <value>Objet de la demande</value>
   </data>
   <data name="PrivacyRequestKind_see" xml:space="preserve">
     <value>Voir les renseignements</value>
@@ -4869,7 +4869,7 @@
     <value>Ouverte : répondre au plus tard le {0}</value>
   </data>
   <data name="PrivacyRequestDueSoon" xml:space="preserve">
-    <value>Bientôt due : répondre au plus tard le {0}</value>
+    <value>Échéance proche : répondre au plus tard le {0}</value>
   </data>
   <data name="PrivacyRequestLate" xml:space="preserve">
     <value>En retard : aucune réponse notée au {0}</value>
@@ -4882,6 +4882,12 @@
   </data>
   <data name="PrivacyRequestAnswered_refused" xml:space="preserve">
     <value>Réponse donnée le {0} : refusée</value>
+  </data>
+  <data name="PrivacyRequestDueToday" xml:space="preserve">
+    <value>Réponse à donner aujourd'hui, le {0}</value>
+  </data>
+  <data name="PrivacyRequestAnsweredLate" xml:space="preserve">
+    <value>en retard, le 30e jour était le {0}</value>
   </data>
   <data name="PrivacyRequestAnswerTitle" xml:space="preserve">
     <value>Noter la réponse</value>
